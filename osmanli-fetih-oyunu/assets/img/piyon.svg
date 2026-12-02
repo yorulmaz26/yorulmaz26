@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" width="100" height="130">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".45" stop-color="#f1cf6b"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+    <linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#6e0f12"/><stop offset=".5" stop-color="#c3262b"/><stop offset="1" stop-color="#6e0f12"/></linearGradient>
+    <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#0f3d22"/><stop offset=".5" stop-color="#2f8a51"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
+  </defs>
+  <!-- taban -->
+  <path d="M16 106 v8 a34 11 0 0 0 68 0 v-8 z" fill="url(#g)" stroke="#4a3210" stroke-width="1.5"/>
+  <ellipse cx="50" cy="106" rx="34" ry="11" fill="url(#gr)" stroke="#e7c35a" stroke-width="2.5"/>
+  <!-- tuğ (at kuyruğu sancak) -->
+  <line x1="74" y1="104" x2="74" y2="10" stroke="#5a3a14" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="74" cy="10" r="4.5" fill="url(#g)" stroke="#4a3210"/>
+  <path d="M70 4 a6 6 0 1 0 8 0 a4.5 4.5 0 1 1 -8 0z" fill="#f1cf6b" stroke="#4a3210" stroke-width=".6"/>
+  <rect x="70.5" y="17" width="7" height="4" rx="1.5" fill="url(#g)"/>
+  <path d="M71 21 C 66 32, 70 40, 63 52 M73 21 C 71 34, 74 42, 69 55 M75 21 C 76 33, 80 42, 77 54 M77 21 C 81 31, 86 38, 84 50" stroke="#2a1a10" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M72 21 C 69 33, 72 41, 66 53 M76 21 C 78 33, 82 41, 80 52" stroke="#5b3a22" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <!-- komutan: kaftan -->
+  <path d="M32 104 C 33 88, 36 72, 40 64 Q 50 58 60 64 C 64 72, 67 88, 68 104 Q 50 109 32 104z" fill="url(#r)" stroke="#3d0809" stroke-width="1.5"/>
+  <path d="M50 62 L 50 104" stroke="#e7c35a" stroke-width="2"/>
+  <path d="M38 80 Q 50 85 62 80" stroke="#e7c35a" stroke-width="3" fill="none"/>
+  <!-- kollar, kılıç tutan el -->
+  <path d="M60 66 Q 70 74 72 84" stroke="#8f1a1e" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M40 66 Q 31 76 34 88" stroke="#8f1a1e" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- baş ve sarık -->
+  <circle cx="50" cy="52" r="8" fill="#d9a777" stroke="#5a3a22" stroke-width="1"/>
+  <path d="M40 46 Q 50 26 60 46 Q 50 50 40 46z" fill="#f6f0e0" stroke="#8b7d63" stroke-width="1.2"/>
+  <path d="M42 43 Q 50 37 58 43" stroke="#c9b991" stroke-width="1.2" fill="none"/>
+  <path d="M46 34 Q 50 24 54 34z" fill="#c3262b"/>
+  <circle cx="50" cy="40" r="2.2" fill="#2f8a51" stroke="#e7c35a" stroke-width=".8"/>
+</svg>

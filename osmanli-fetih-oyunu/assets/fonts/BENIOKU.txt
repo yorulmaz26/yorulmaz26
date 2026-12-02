@@ -1,0 +1,1 @@
+İsteğe bağlı yazı tipleri. Boş kalabilir: sistemdeki serif yazı tipleri kullanılır.

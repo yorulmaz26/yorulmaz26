@@ -1,0 +1,104 @@
+# Kuruluştan Fethe – Osmanlı Harita Fetih Oyunu
+
+Osmanlı Beyliği'nin kuruluşundan (1299) İstanbul'un fethine (1453) kadar olan dönemi anlatan, tarayıcıda çalışan eğitim oyunu (TÜBİTAK projesi).
+
+Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her durakta bir savaş (ya da barış/mühür) animasyonu oynar, ardından bir **ferman** açılır ve soru sorar. Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür. Bir durakta 3 soru da yanlış cevaplanırsa sefer yarım kalır.
+
+## Nasıl açılır?
+
+1. `assets/maps/` klasörüne haritaları kopyalayın (aşağıya bakın).
+2. `index.html` dosyasına **çift tıklayın**. İnternet gerekmez.
+
+Derleme adımı, framework, npm, CDN ya da dış font yoktur. Bütün dosyalar sıradan `<script>` etiketleriyle yüklenir, bu yüzden `file://` üzerinden çalışır. Chromium ile denendi; güncel Chrome, Edge ve Firefox'ta çalışması beklenir.
+
+**Klavye:** `Enter` cevap gönderir ya da "Devam/Fethet" düğmesine basar, `Esc` ana menüye döner.
+
+## Haritalar nereye konur?
+
+Zip içindeki `1_Osmanli_Serisi` klasörünün **içeriğini** `assets/maps/` klasörüne kopyalayın:
+
+```
+assets/maps/osmanli_1299.png
+assets/maps/osmanli_1326.png
+…
+assets/maps/osmanli_1453.png
+```
+
+Haritalar 1536×1024 piksel olmalıdır. Bir harita dosyası bulunamazsa oyun durmaz. Onun yerine parşömen renkli, durak noktalarını gösteren bir **yedek harita** çizer ve üzerine "Harita dosyası bulunamadı: …" yazar. Bu sayede hangi dosyanın eksik olduğu hemen görülür. (Eksik harita için tarayıcı konsolunda `ERR_FILE_NOT_FOUND` uyarısı da görünür. Haritalar yerine konunca bu uyarı kaybolur.)
+
+## Klasör yapısı
+
+```
+osmanli-fetih-oyunu/
+├── index.html
+├── css/style.css
+├── js/
+│   ├── main.js     oyun döngüsü, durum makinesi, HUD, zaman çizelgesi, debug modu
+│   ├── map.js      harita katmanları, letterbox ölçekleme, dairesel geçiş, sancaklar
+│   ├── pawn.js     komutan piyonu ve yürüyüş (denizde kadırga)
+│   ├── battle.js   kılıç / mühür / yenilgi animasyonu, kıvılcımlar, ekran sarsıntısı
+│   ├── ferman.js   soru penceresi
+│   ├── answer.js   cevap normalleştirme ve karşılaştırma (+ birim testleri)
+│   └── audio.js    Web Audio ile sentez sesler, sessize alma
+├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG
+└── assets/
+    ├── maps/       harita PNG'leri (siz kopyalayacaksınız)
+    ├── img/        piyon, kadırga, kılıç, sancak, mühür, tuğra süsü (SVG, kodla çizildi)
+    ├── sfx/        isteğe bağlı (boş kalabilir)
+    └── fonts/      isteğe bağlı (boş kalabilir)
+```
+
+## Ayarlar (`data/stages.js` → `CONFIG`)
+
+| Ayar | Varsayılan | Açıklama |
+|---|---|---|
+| `questionsPerStage` | `3` | Bir durakta sorulacak en fazla soru |
+| `mode` | `"perStage"` | `"perStage"`: her durakta 3 hak. `"global"`: bütün oyun boyunca toplam 3 can |
+| `marchSpeed` | `180` | Piyon hızı (harita pikseli/saniye) |
+| `battleMs` | `1500` | Kılıç/mühür animasyonu süresi |
+| `transitionMs` | `1800` | Harita geçişi süresi |
+| `infoCardMs` | `6000` | Bilgi kartının kendiliğinden kapanma süresi |
+| `bannerMs` | `900` | Yürüyüşten önce üst şeridin bekleme süresi |
+| `wrongDelayMs` | `0` | `0`: yanlış cevaptan sonra "Sıradaki Soru" düğmesi beklenir. Örneğin `2500` verilirse 2,5 sn sonra kendiliğinden geçer |
+| `volume` | `0.25` | Ses düzeyi (0–1) |
+
+Puanlama: ilk denemede 100, ikincide 60, üçüncüde 30.
+
+## Yeni soru nasıl eklenir?
+
+`data/stages.js` içinde ilgili durağın `questions` dizisine bir nesne ekleyin:
+
+```js
+{ q: "Soru metni?", a: "Ekranda gösterilecek doğru cevap", answers: ["kabul edilen yazim 1", "yazim 2"] }
+```
+
+- `answers`: kabul edilen bütün yazımlar. Büyük/küçük harf, Türkçe karakter (ç, ğ, ı, ö, ş, ü, â, î, û) ve noktalama önemli değildir; "orhan" ile "Orhan" aynıdır.
+- "bey, beyi, gazi, paşa, sultan, han, savaşı, savaş, muharebesi, ovası, kalesi, nehri, boğazı, şehri" kelimeleri iki taraftan da çıkarılır. "Orhan Gazi", "orhan bey" ve "Orhan" aynı sayılır.
+- Roma rakamları ve sıra sayıları sayıya çevrilir: "II. Murad", "2. Murad", "ikinci Murad" → `2 murad`. Sayılı cevapları bu biçimde yazın (`"2 murad"`).
+- 5 karakterden uzun cevaplarda en fazla 1 harf hatası kabul edilir.
+- `a` alanı isteğe bağlıdır. Yoksa `answers` dizisinin ilk elemanı gösterilir.
+
+Bir durakta 3'ten fazla soru yazarsanız yalnızca ilk `questionsPerStage` tanesi sorulur.
+
+Yeni bir **durak** eklemek için `STAGES` dizisine aynı yapıda bir nesne ekleyin ve haritasını `assets/maps/` klasörüne koyun. İsteğe bağlı alanlar:
+- `march`: yürüyüşte üst şeritte görünen yazı (örn. `"Bursa'ya sefer"`)
+- `lost`: bu durakta kaybedilen eski durakların yılları. Sancakları haritadan kalkar (1402 Ankara'da `[1397, 1400]`).
+- `type`: `"battle"` (kılıç), `"peace"` (mühür), `"defeat"` (kırılan kılıç), `"interlude"` (sorusuz ara sahne)
+
+## Koordinatlar geliştirici moduyla nasıl ayarlanır?
+
+1. Oyunu açın ve **`D`** tuşuna basın (ya da adresin sonuna `?debug=1` ekleyin). Sol altta sarı bir kutu çıkar.
+2. Bütün durakların yolları ve hedefleri renkli çizgilerle haritanın üstünde görünür. Kesikli çizgiler deniz bölümleridir.
+3. Haritada bir noktaya **tıklayın**. 1536×1024 uzayındaki koordinat sarı kutuda ve tarayıcı konsolunda (`F12`) `{x: 522, y: 308}` biçiminde yazar. Tarayıcı izin verirse panoya da kopyalanır.
+4. Bu değeri `data/stages.js` içindeki `target` ya da `path` alanına yazın, sayfayı yenileyin (`F5`).
+5. Soru sorulurken **`N`** tuşu soruyu atlar ve bir sonraki durağa geçer (yalnızca geliştirici modunda; cevap kutusu boşken çalışır).
+
+Ek geliştirici kısayolları:
+- `index.html?stage=1402` → oyuna doğrudan o yılın durağından başlar (`?stage=11` gibi sıra numarası da olur).
+- `index.html?test=1` → cevap kontrolünün birim testlerini ve veri kontrolünü bir tabloda gösterir.
+- Bir duraktan geçerken `path` içinde `{x, y, sea: true}` olan noktaya giden bölüm denizdir; piyon orada kadırgaya dönüşür.
+- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol üstündeki "Rumeli'ye" okunda (x≈25, y≈60) yapılır.
+
+## Ekran boyutları
+
+Oyun alanı her zaman 1536×1024 koordinatlarında çizilir ve ekrana orantılı sığdırılır. Geniş ekranlarda (16:9) yıl ve puan göstergeleri yan boşluklara yerleşir. Dar ekranlarda (4:3 tablet) üstte ince bir şerit olur. 1280×720, 1366×768, 1920×1080 ve 1024×768 boyutlarında denendi.

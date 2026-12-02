@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Kuruluştan Fethe – Osmanlı Fetih Oyunu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="MENU" class="in-menu">
+
+  <!-- Oyun alanı: 1536×1024 harita uzayı, ekrana orantılı ölçeklenir -->
+  <div id="viewport">
+    <div id="shake"><div id="stage"></div></div>
+  </div>
+  <div id="flash"></div>
+
+  <!-- HUD -->
+  <div id="hudLeft" class="hud">
+    <div class="hud-plate">
+      <div class="hud-year" id="hudYear">1299</div>
+      <div class="hud-ruler" id="hudRuler">Osman Bey</div>
+    </div>
+  </div>
+  <div id="hudRight" class="hud">
+    <div class="hud-plate hud-score" id="hudScoreBox"><small>Puan</small><b id="hudScore">0</b></div>
+    <div class="hud-btns">
+      <button class="icon-btn js-sound" type="button" aria-label="Ses aç/kapat">
+        <svg class="ic-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="hudMenu" type="button" aria-label="Ana menü (Esc)" title="Ana menü (Esc)">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="banner"></div>
+
+  <!-- Zaman çizelgesi -->
+  <footer id="timeline">
+    <div class="tl-inner">
+      <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+      <div class="tl-stops" id="tlStops"></div>
+    </div>
+  </footer>
+
+  <!-- Ana menü -->
+  <section id="menu" class="screen open">
+    <div class="screen-card menu-card">
+      <img class="menu-tugra" src="assets/img/tugra.svg" alt="">
+      <h1>Kuruluştan Fethe</h1>
+      <p class="subtitle">Osmanlı Beyliği'nden İstanbul'un Fethine · 1299 – 1453</p>
+      <div class="menu-btns">
+        <button class="btn btn-shield" id="btnStart" type="button">Başla</button>
+        <button class="btn btn-shield alt" id="btnHowto" type="button">Nasıl Oynanır</button>
+        <button class="btn btn-shield alt js-sound" type="button"><span class="lbl">Ses Açık</span></button>
+      </div>
+      <p class="menu-foot">TÜBİTAK Projesi · Eğitim amaçlı tarih oyunu</p>
+    </div>
+  </section>
+
+  <section id="howto" class="screen">
+    <div class="screen-card howto-card">
+      <h2>Nasıl Oynanır?</h2>
+      <ol>
+        <li>Komutan piyonu haritada tarih sırasıyla bir sonraki hedefe yürür.</li>
+        <li>Hedefe varınca savaş başlar ve bir <b>ferman</b> açılır.</li>
+        <li>Fermandaki soruyu kutuya yaz, <b>Enter</b>'a bas ya da <b>Cevapla</b>'ya dokun.</li>
+        <li>Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür.</li>
+        <li>Yanlış cevapta aynı durak için yeni bir soru gelir. Bir durakta <b>3 hakkın</b> var; üçü de yanlış olursa sefer yarım kalır.</li>
+        <li>Puan: ilk denemede <b>100</b>, ikincide <b>60</b>, üçüncüde <b>30</b>.</li>
+      </ol>
+      <p class="hint">Büyük/küçük harf ve Türkçe karakterler önemli değildir. "Bey", "Gazi", "Paşa", "Savaşı" gibi ekleri yazmasan da olur. Uzun kelimelerde bir harf hatası kabul edilir.</p>
+      <p class="hint">Klavye: <kbd>Enter</kbd> cevap gönderir · <kbd>Esc</kbd> menüye döner.</p>
+      <button class="btn btn-shield" id="btnHowtoBack" type="button">Geri</button>
+    </div>
+  </section>
+
+  <!-- Ferman (soru penceresi) -->
+  <div id="ferman" class="ferman-overlay"></div>
+
+  <!-- Bilgi kartı (STAGE_INFO) -->
+  <section id="infoCard" class="card-overlay" aria-live="polite">
+    <div class="info-card">
+      <div class="ic-year" id="icYear"></div>
+      <div class="ic-event" id="icEvent"></div>
+      <div class="ic-row"><span>Hükümdar</span><b id="icRuler"></b></div>
+      <p class="ic-info" id="icInfo"></p>
+      <div class="ic-row ic-next"><span>Sıradaki sefer</span><b id="icNext"></b></div>
+      <div class="ic-bar"><i id="icBar"></i></div>
+      <button class="btn btn-seal" id="icBtn" type="button">Devam</button>
+    </div>
+  </section>
+
+  <!-- Oyun sonu -->
+  <section id="gameover" class="screen">
+    <div class="screen-card end-card">
+      <h2>Sefer yarım kaldı</h2>
+      <p class="subtitle">Ordunun hakları tükendi. Tarih seni bekliyor!</p>
+      <div class="stats">
+        <div><span>Ulaşılan durak</span><b id="goYear"></b></div>
+        <div><span>Puan</span><b id="goScore"></b></div>
+      </div>
+      <div class="menu-btns">
+        <button class="btn btn-shield" id="goResume" type="button">Son Duraktan Devam Et</button>
+        <button class="btn btn-shield alt" id="goRetry" type="button">Tekrar Dene</button>
+        <button class="btn btn-shield alt" id="goMenu" type="button">Ana Menü</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="victory" class="screen">
+    <div class="screen-card end-card victory-card">
+      <img class="victory-flag" src="assets/img/sancak.svg" alt="">
+      <h2>İstanbul fethedildi</h2>
+      <p class="subtitle big">Yükselme Dönemi başlıyor!</p>
+      <div class="stats">
+        <div><span>Toplam puan</span><b id="vScore"></b></div>
+        <div><span>Doğru cevap oranı</span><b id="vRatio"></b></div>
+        <div><span>Süre</span><b id="vTime"></b></div>
+      </div>
+      <div class="menu-btns">
+        <button class="btn btn-shield" id="vReplay" type="button">Yeniden Oyna</button>
+        <button class="btn btn-shield alt" id="vMenu" type="button">Ana Menü</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="debugBox"></div>
+  <div id="testPanel"></div>
+
+  <!-- ES module ve fetch kullanılmaz: file:// üzerinde çift tıklamayla çalışır -->
+  <script src="data/stages.js"></script>
+  <script src="js/answer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/pawn.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/ferman.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
