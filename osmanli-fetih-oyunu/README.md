@@ -4,11 +4,17 @@ Osmanlı Beyliği'nin kuruluşundan (1299) İstanbul'un fethine (1453) kadar ola
 
 Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her durakta bir savaş (ya da barış/mühür) animasyonu oynar, ardından bir **ferman** açılır ve soru sorar. Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür. Bir durakta 3 soru da yanlış cevaplanırsa sefer yarım kalır.
 
+- **İki zorluk:** *Kolay* modda soru 4 şıkla sorulur (`1`–`4` tuşları da çalışır), puanın yarısı alınır. *Zor* modda cevap yazılır; takılan oyuncu "Şıkları göster" ile şıklara geçebilir, o soruda puanın yarısını alır.
+- **Soru havuzu:** Her durakta 6 soru vardır; her oyunda bunlardan rastgele 3'ü, karışık sırayla sorulur. Toplam 102 soru.
+- **Kaynaklar:** Her sorunun bilgisi TDV İslâm Ansiklopedisi'nin ilgili maddesinden kontrol edildi ve sorunun `src` alanına yazıldı. Bütün liste oyundaki **Hakkında** ekranındadır. Tarihi tartışmalı bilgiler soru yapılmadı. Yine de sorular sınıfta kullanılmadan önce bir tarih öğretmenine kontrol ettirilmelidir.
+- **Öğrendiklerin:** Oyun bitince (ya da sefer yarım kalınca) yanlış cevaplanan soruların doğru cevapları ve kısa açıklamaları listelenir.
+- **Müzik:** Ana menüde ney tarzı bir taksim, seferde mehter tarzı bir yürüyüş, zaferde kısa bir mehter nidası çalar. Hepsi bu proje için bilgisayarla bestelenip sentezlendi (bkz. `assets/sfx/BENIOKU.txt`).
+
 ## Nasıl açılır?
 
 `index.html` dosyasına **çift tıklayın**. İnternet gerekmez. 19 harita `assets/maps/` klasöründe hazırdır.
 
-Derleme adımı, framework, npm, CDN ya da dış font yoktur. Bütün dosyalar sıradan `<script>` etiketleriyle yüklenir, bu yüzden `file://` üzerinden çalışır. Chromium ile denendi; güncel Chrome, Edge ve Firefox'ta çalışması beklenir.
+Derleme adımı, framework, npm, CDN ya da internetten yüklenen font yoktur (EB Garamond yazı tipi `assets/fonts/` içinde gömülüdür). Bütün dosyalar sıradan `<script>` etiketleriyle yüklenir, bu yüzden `file://` üzerinden çalışır. Chromium ile denendi; güncel Chrome, Edge ve Firefox'ta çalışması beklenir.
 
 **Klavye:** `Enter` cevap gönderir ya da "Devam/Fethet" düğmesine basar, `Esc` ana menüye döner.
 
@@ -50,15 +56,16 @@ osmanli-fetih-oyunu/
     │               parsomen.jpg (kâğıt dokusu), menu_arka_plan.jpg, zafer_arka_plan.jpg, yenilgi_arka_plan.jpg
     │               kurdele (üst şerit), plaka (yıl/puan çerçevesi), damga_yesil/kirmizi (Doğru/Yanlış),
     │               cizelge_cubuk + durak_bos/gecildi/kaybedildi/simdiki (alttaki zaman çizelgesi)
-    ├── sfx/        isteğe bağlı (boş kalabilir)
-    └── fonts/      isteğe bağlı (boş kalabilir)
+    ├── sfx/        muzik_menu.mp3, muzik_sefer.mp3, muzik_zafer.mp3 (özgün müzikler)
+    └── fonts/      EB Garamond (SIL Open Font License)
 ```
 
 ## Ayarlar (`data/stages.js` → `CONFIG`)
 
 | Ayar | Varsayılan | Açıklama |
 |---|---|---|
-| `questionsPerStage` | `3` | Bir durakta sorulacak en fazla soru |
+| `questionsPerStage` | `3` | Bir durakta sorulacak en fazla soru (havuzdan rastgele seçilir) |
+| `shuffleQuestions` | `true` | `false` verilirse sorular havuzdaki sırayla sorulur |
 | `mode` | `"perStage"` | `"perStage"`: her durakta 3 hak. `"global"`: bütün oyun boyunca toplam 3 can |
 | `marchSpeed` | `180` | Piyon hızı (harita pikseli/saniye) |
 | `battleMs` | `1500` | Kılıç/mühür animasyonu süresi |
@@ -66,25 +73,36 @@ osmanli-fetih-oyunu/
 | `infoCardMs` | `6000` | Bilgi kartının kendiliğinden kapanma süresi |
 | `bannerMs` | `900` | Yürüyüşten önce üst şeridin bekleme süresi |
 | `wrongDelayMs` | `0` | `0`: yanlış cevaptan sonra "Sıradaki Soru" düğmesi beklenir. Örneğin `2500` verilirse 2,5 sn sonra kendiliğinden geçer |
-| `volume` | `0.25` | Ses düzeyi (0–1) |
+| `volume` | `0.25` | Efekt ses düzeyi (0–1) |
+| `music` | `true` | Arka plan müziği açık/kapalı |
+| `musicVolume` | `0.5` | Müzik ses düzeyi (0–1) |
 
-Puanlama: ilk denemede 100, ikincide 60, üçüncüde 30.
+Puanlama: ilk denemede 100, ikincide 60, üçüncüde 30. Kolay modda ya da şık ipucu kullanılınca puanın yarısı alınır.
+
+Zorluk menüden seçilir ve tarayıcıda hatırlanır. Adres çubuğuyla da verilebilir: `index.html?diff=zor` ya da `?diff=kolay`.
 
 ## Yeni soru nasıl eklenir?
 
 `data/stages.js` içinde ilgili durağın `questions` dizisine bir nesne ekleyin:
 
 ```js
-{ q: "Soru metni?", a: "Ekranda gösterilecek doğru cevap", answers: ["kabul edilen yazim 1", "yazim 2"] }
+{ q: "Soru metni?", a: "Ekranda gösterilecek doğru cevap", answers: ["kabul edilen yazim 1", "yazim 2"],
+  choices: ["yanlış şık 1", "yanlış şık 2", "yanlış şık 3"],
+  why: "Kısa açıklama (cevaptan sonra ve Öğrendiklerin ekranında görünür)",
+  src: "https://islamansiklopedisi.org.tr/..." }
 ```
 
 - `answers`: kabul edilen bütün yazımlar. Büyük/küçük harf, Türkçe karakter (ç, ğ, ı, ö, ş, ü, â, î, û) ve noktalama önemli değildir; "orhan" ile "Orhan" aynıdır.
 - "bey, beyi, gazi, paşa, sultan, han, savaşı, savaş, muharebesi, ovası, kalesi, nehri, boğazı, şehri" kelimeleri iki taraftan da çıkarılır. "Orhan Gazi", "orhan bey" ve "Orhan" aynı sayılır.
 - Roma rakamları ve sıra sayıları sayıya çevrilir: "II. Murad", "2. Murad", "ikinci Murad" → `2 murad`. Sayılı cevapları bu biçimde yazın (`"2 murad"`).
-- 5 karakterden uzun cevaplarda en fazla 1 harf hatası kabul edilir.
+- 5 karakterden uzun cevaplarda en fazla 1 harf hatası kabul edilir. Sayılar ise tam tutmalıdır ("II. Murad" yazan, "I. Murad" cevabını almaz).
+- `choices`: Kolay mod için 3 yanlış şık. Doğru şık `a` alanından alınır, şıklar her seferinde karışır. Doğru cevapla aynı türde olsun (kişi ise kişi, yıl ise yıl). Şık yoksa soru Kolay modda da yazılı sorulur.
+- `why`: Kısa açıklama. Yoksa durağın `info` metni gösterilir.
+- `src`: Bilginin kontrol edildiği kaynak. Oyunda görünmez; öğretmen kontrolü içindir.
+- `?test=1` adresiyle açılan test panelinde, doğru cevabı kabul eden bir yanlış şık ya da eksik şık varsa uyarı çıkar.
 - `a` alanı isteğe bağlıdır. Yoksa `answers` dizisinin ilk elemanı gösterilir.
 
-Bir durakta 3'ten fazla soru yazarsanız yalnızca ilk `questionsPerStage` tanesi sorulur.
+Bir durakta `questionsPerStage` sayısından fazla soru varsa her oyunda bunlardan rastgele seçilir. Havuzu büyüttükçe oyun tekrar oynandığında daha az tekrar eder.
 
 Yeni bir **durak** eklemek için `STAGES` dizisine aynı yapıda bir nesne ekleyin ve haritasını `assets/maps/` klasörüne koyun. İsteğe bağlı alanlar:
 - `march`: yürüyüşte üst şeritte görünen yazı (örn. `"Bursa'ya sefer"`)

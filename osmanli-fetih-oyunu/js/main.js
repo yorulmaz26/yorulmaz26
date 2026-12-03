@@ -35,9 +35,11 @@
     return shuffle([q.a || q.answers[0]].concat(q.choices.slice(0, 3)));
   }
 
+  var MUSIC_FOR = { MENU: "menu", GAME_OVER: "menu", VICTORY: "zafer" };
   function setState(s) {
     game.state = s;
     document.body.setAttribute("data-state", s);
+    SFX.music(MUSIC_FOR[s] || "sefer");
     if (game.debug) updateDebugBox();
   }
 

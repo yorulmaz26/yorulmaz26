@@ -458,6 +458,9 @@ body.hud-top #banner { top: 58px; }
 .choice:focus-visible { outline: 3px solid #e0a422; outline-offset: 1px; }
 .choice:disabled { cursor: default; }
 .ferman-choices.answered .choice { opacity: .55; }
+/* cevaptan sonra yer açmak için: yalnızca doğru ve seçilen şık kalır, tuğra gizlenir */
+.ferman-choices.answered .choice:not(.right):not(.wrong) { display: none; }
+.ferman:has(.ferman-choices.answered) .tugra { display: none; }
 .ferman-choices .choice.right { opacity: 1; background: rgba(60,170,90,.25); border-color: #1b7a3f; }
 .ferman-choices .choice.right b { background: radial-gradient(circle at 35% 30%, #5fe08f, #1d7a43); }
 .ferman-choices .choice.wrong { opacity: 1; background: rgba(200,40,40,.18); border-color: #b01d1d; text-decoration: line-through; }

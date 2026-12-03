@@ -3,7 +3,7 @@
   "use strict";
 
   var LETTERS = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "é": "e" };
-  var ROMAN = { i: "1", ii: "2", iii: "3", iv: "4", v: "5" };
+  var ROMAN = { i: "1", ii: "2", iii: "3", iv: "4", v: "5", vi: "6", vii: "7", viii: "8", ix: "9", x: "10", xi: "11", xii: "12" };
   var ORDINAL = { birinci: "1", ikinci: "2", ucuncu: "3", dorduncu: "4", besinci: "5" };
 
   // Karşılaştırmadan önce iki taraftan da çıkarılan kelimeler
@@ -16,7 +16,7 @@
     s = s.replace(/i̇/g, "i"); // "İ".toLowerCase() bazı ortamlarda i + birleşik nokta verir
     s = s.replace(/[çğıöşüâîûé]/g, function (c) { return LETTERS[c]; });
     // Roma rakamı + nokta: "ii." → "2", "i." → "1"
-    s = s.replace(/(^|[^a-z0-9])(iv|v|i{1,3})\.(?=\s|$|[^a-z0-9])/g, function (m, pre, r) { return pre + ROMAN[r] + " "; });
+    s = s.replace(/(^|[^a-z0-9])(xii|xi|x|ix|viii|vii|vi|iv|v|i{1,3})\.(?=\s|$|[^a-z0-9])/g, function (m, pre, r) { return pre + ROMAN[r] + " "; });
     // Tire ve eğik çizgi boşluğa, diğer noktalama silinir
     s = s.replace(/[-–—\/_]+/g, " ");
     s = s.replace(/[^a-z0-9\s]/g, "");
@@ -53,6 +53,8 @@
     return prev[n];
   }
 
+  function digits(s) { return (s.match(/[0-9]+/g) || []).join(" "); }
+
   /** Cevap doğru mu? answers: kabul edilen yazımlar dizisi */
   function check(input, answers) {
     var inNorm = normalize(input);
@@ -62,7 +64,8 @@
       var aNorm = normalize(answers[k]);
       var aKey = stripStopwords(aNorm);
       if (inNorm === aNorm || inKey === aKey) return true;
-      if (inKey.length > 5 && levenshtein(inKey, aKey) <= 1) return true;
+      // bir harf hatası kabul edilir; ama sayılar (II. / I. Murad, yıllar) tam tutmalı
+      if (inKey.length > 5 && digits(inKey) === digits(aKey) && levenshtein(inKey, aKey) <= 1) return true;
     }
     return false;
   }
@@ -73,6 +76,10 @@
     ["Orhan Gazi", ["orhan", "orhan bey", "orhan gazi"], true],
     ["orhan bey", ["orhan"], true],
     ["ORHAN", ["orhan bey"], true],
+    ["II. Murad", ["1 murad", "murad"], false],
+    ["II. Andronikos", ["3 andronikos"], false],
+    ["XI. Konstantinos", ["11 konstantinos"], true],
+    ["1435", ["1453"], false],
     ["  Orhan   Bey!! ", ["orhan"], true],
     ["Osman", ["orhan"], false],
     ["I. Murad", ["1 murad"], true],

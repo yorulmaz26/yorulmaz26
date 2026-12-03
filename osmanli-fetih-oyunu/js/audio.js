@@ -81,11 +81,60 @@
     muted = !!m;
     try { localStorage.setItem("kf_muted", muted ? "1" : "0"); } catch (e) { /* yok say */ }
     if (master) master.gain.value = muted ? 0 : (CONFIG.volume != null ? CONFIG.volume : 0.25);
+    Music.refresh();
     document.dispatchEvent(new CustomEvent("soundchange"));
   }
 
+  /* ---------- müzik: assets/sfx/muzik_*.mp3 (HTML Audio, file:// ile çalışır) ---------- */
+  var Music = (function () {
+    var TRACKS = { menu: { loop: true, vol: 0.55 }, sefer: { loop: true, vol: 0.7 }, zafer: { loop: false, vol: 0.9 } };
+    var els = {}, want = null, fades = {};
+    function base() { var v = window.CONFIG && CONFIG.musicVolume != null ? CONFIG.musicVolume : 0.5; return muted ? 0 : v; }
+    function el(name) {
+      if (!els[name]) {
+        var a = new Audio("assets/sfx/muzik_" + name + ".mp3");
+        a.loop = TRACKS[name].loop; a.preload = "auto"; a.volume = 0;
+        a.addEventListener("ended", function () { if (want === name && name === "zafer") set("menu"); });
+        els[name] = a;
+      }
+      return els[name];
+    }
+    function fade(name, to, ms, stopAfter) {
+      var a = els[name]; if (!a) return;
+      clearInterval(fades[name]);
+      var from = a.volume, n = Math.max(1, Math.round(ms / 50)), i = 0;
+      fades[name] = setInterval(function () {
+        i++; a.volume = Math.max(0, Math.min(1, from + (to - from) * i / n));
+        if (i >= n) { clearInterval(fades[name]); if (stopAfter) a.pause(); }
+      }, 50);
+    }
+    function start(name) {
+      var a = el(name);
+      if (name === "zafer") { try { a.currentTime = 0; } catch (e) { /* yok say */ } }
+      var p = a.play(); if (p && p.catch) p.catch(function () { /* ilk dokunuşu bekle */ });
+      fade(name, base() * TRACKS[name].vol, 1200);
+    }
+    function set(name) {
+      if (window.CONFIG && CONFIG.music === false) name = null;
+      if (want === name && (!name || !els[name] || !els[name].paused)) return;
+      var prev = want; want = name;
+      Object.keys(els).forEach(function (k) { if (k !== name) fade(k, 0, 900, true); });
+      if (name && !muted) start(name);
+      return prev;
+    }
+    function refresh() {
+      if (!want) return;
+      if (muted) fade(want, 0, 300, true);
+      else start(want);
+    }
+    // tarayıcılar ilk kullanıcı etkileşiminden önce sesi engeller
+    function kick() { if (want && !muted && (!els[want] || els[want].paused)) start(want); }
+    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, kick, true); });
+    return { set: set, refresh: refresh };
+  })();
+
   window.SFX = {
-    play: play, unlock: ensure,
+    play: play, unlock: ensure, music: Music.set,
     toggle: function () { setMuted(!muted); if (!muted) play("click"); return muted; },
     isMuted: function () { return muted; }
   };

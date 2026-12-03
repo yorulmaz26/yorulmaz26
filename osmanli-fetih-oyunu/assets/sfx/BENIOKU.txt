@@ -1,1 +1,19 @@
-İsteğe bağlı ses dosyaları. Boş kalabilir: sesler Web Audio ile kodla üretilir.
+Müzikler
+========
+
+muzik_menu.mp3   Ana menü: Hicaz makamında ney tarzı sakin bir taksim, dem (sürekli ses) ve hafif def.
+muzik_sefer.mp3  Sefer: mehter tarzı yürüyüş. Davul, kös, zil ve nakkare düyek benzeri bir usulle;
+                 melodi zurnaya benzer sesle, Hicaz dizisinde.
+muzik_zafer.mp3  Zafer: İstanbul'un fethinden sonra çalan kısa mehter nidası.
+
+Üç parça da bu proje için bilgisayarda bestelendi ve Python ile sentezlendi. Var olan bir eserin
+kopyası ya da kaydı değildir; telif hakkı sorunu yoktur. Gerçek çalgı kaydı değil, sentez sestir.
+
+Başka bir müzik kullanmak isterseniz aynı adla bir .mp3 dosyası koymanız yeterlidir. Müziği tamamen
+kapatmak için data/stages.js içinde CONFIG.music = false yapın; ses düzeyi CONFIG.musicVolume ile ayarlanır.
+
+Ses efektleri (kılıç, davul, mühür, doğru/yanlış, fanfar...) dosya gerektirmez; js/audio.js içinde
+Web Audio ile kodla üretilir.
+
+Müzikleri yeniden üretmek için: araclar/muzik_uret.py (Python + numpy). Çıkan .wav dosyaları
+ffmpeg ile mp3'e çevrildi: ffmpeg -i muzik_menu.wav -b:a 96k -ac 1 muzik_menu.mp3
