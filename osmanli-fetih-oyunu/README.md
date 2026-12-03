@@ -47,7 +47,9 @@ osmanli-fetih-oyunu/
     ├── img/        yapay zekâ ile üretilmiş görseller (arka planı temizlenmiş PNG):
     │               piyon, kadirga, kilic, sancak (yeşil hilalli), muhur, tugra (altın tuğra), rulo (ferman çubuğu),
     │               baris_belgesi, rumeli_isareti, buton_yesil/kirmizi, madalyon_yesil/kirmizi
-    │               parsomen.jpg (kâğıt dokusu), menu_arka_plan.jpg, zafer_arka_plan.jpg
+    │               parsomen.jpg (kâğıt dokusu), menu_arka_plan.jpg, zafer_arka_plan.jpg, yenilgi_arka_plan.jpg
+    │               kurdele (üst şerit), plaka (yıl/puan çerçevesi), damga_yesil/kirmizi (Doğru/Yanlış),
+    │               cizelge_cubuk + durak_bos/gecildi/kaybedildi/simdiki (alttaki zaman çizelgesi)
     ├── sfx/        isteğe bağlı (boş kalabilir)
     └── fonts/      isteğe bağlı (boş kalabilir)
 ```
@@ -112,4 +114,4 @@ Oyun alanı her zaman 1536×1024 koordinatlarında çizilir ve ekrana orantılı
 
 `assets/img/` içindeki bir görseli aynı adla yenisiyle değiştirmeniz yeterlidir. Kod değişmez. Yeni görsellerin arka planı gerçekten saydam olmalı (PNG, alfa kanallı). Yapay zekâ araçlarının çoğu "saydam" arka planı gri-beyaz dama deseni olarak boyar. Bu durumda arka planı bir arka plan silme aracıyla temizleyin. Görsel üretim komutları `gorsel-promptlari/` klasöründedir.
 
-Ferman rulosu (`rulo.png`) yatay bir ahşap çubuktur. Uçları sabit kalır, ortası fermanın genişliğine uzar.
+Ferman rulosu (`rulo.png`), üst kurdele (`kurdele.png`), yıl/puan çerçevesi (`plaka.png`) ve zaman çizelgesi çubuğu (`cizelge_cubuk.png`) esneyen görsellerdir: uçları ve köşeleri sabit kalır, ortaları gereken genişliğe uzar. Bunları değiştirirken süsleri uçlarda/köşelerde tutun, ortayı düz bırakın.
