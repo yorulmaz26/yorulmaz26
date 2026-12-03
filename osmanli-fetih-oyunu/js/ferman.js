@@ -142,10 +142,10 @@
   }
 
   /** Tek bir eylem düğmesi göster ve tıklanmasını bekle. autoMs verilirse kendiliğinden devam eder. */
-  function action(label, signal, autoMs) {
+  function action(label, signal, autoMs, variant) {
     actions.innerHTML = "";
     var b = document.createElement("button");
-    b.type = "button"; b.className = "btn btn-seal btn-go"; b.textContent = label;
+    b.type = "button"; b.className = "btn btn-seal btn-go" + (variant === "red" ? " btn-red" : ""); b.textContent = label;
     actions.appendChild(b);
     setTimeout(function () { b.focus(); b.scrollIntoView({ block: "nearest" }); }, 60);
     return new Promise(function (resolve, reject) {

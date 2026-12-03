@@ -299,11 +299,11 @@
       Ferman.showResult(false, "<div class='your-answer'>Senin cevabın: " + esc(ans) + "</div><div class='fb-answer'>Doğru cevap: <b>" + esc(disp) + "</b></div>" +
         (out ? "<div class='fb-info'>Hakların tükendi.</div>" : ""));
       if (out) {
-        await Ferman.action("Devam", signal);
+        await Ferman.action("Devam", signal, 0, "red");
         await Ferman.close();
         return false;
       }
-      await Ferman.action("Sıradaki Soru", signal, CONFIG.wrongDelayMs || 0);
+      await Ferman.action("Sıradaki Soru", signal, CONFIG.wrongDelayMs || 0, "red");
     }
     await Ferman.close();
     return false;

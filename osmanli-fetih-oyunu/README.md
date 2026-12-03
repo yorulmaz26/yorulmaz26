@@ -45,6 +45,7 @@ osmanli-fetih-oyunu/
 └── assets/
     ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)
     ├── img/        piyon, kadırga, kılıç, sancak, mühür, tuğra süsü (SVG, kodla çizildi)
+    │               buton_yesil/kirmizi.png, madalyon_yesil/kirmizi.png (buton görselleri, yazısız)
     ├── sfx/        isteğe bağlı (boş kalabilir)
     └── fonts/      isteğe bağlı (boş kalabilir)
 ```
