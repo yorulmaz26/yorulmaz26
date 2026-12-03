@@ -49,10 +49,18 @@
       <img class="menu-tugra" src="assets/img/tugra.png" alt="">
       <h1>Kuruluştan Fethe</h1>
       <p class="subtitle">Osmanlı Beyliği'nden İstanbul'un Fethine · 1299 – 1453</p>
+      <div class="diff" role="group" aria-label="Zorluk">
+        <span class="diff-label">Zorluk</span>
+        <button class="diff-btn" data-diff="kolay" type="button"><b>Kolay</b><small>Şıklı sorular</small></button>
+        <button class="diff-btn" data-diff="zor" type="button"><b>Zor</b><small>Cevabı yaz · 2 kat puan</small></button>
+      </div>
       <div class="menu-btns">
         <button class="btn btn-shield" id="btnStart" type="button">Başla</button>
-        <button class="btn btn-shield alt" id="btnHowto" type="button">Nasıl Oynanır</button>
-        <button class="btn btn-shield alt js-sound" type="button"><span class="lbl">Ses Açık</span></button>
+        <div class="btn-row">
+          <button class="btn btn-seal btn-red" id="btnHowto" type="button">Nasıl Oynanır</button>
+          <button class="btn btn-seal btn-red" id="btnAbout" type="button">Hakkında</button>
+          <button class="btn btn-seal btn-red js-sound" type="button"><span class="lbl">Ses Açık</span></button>
+        </div>
       </div>
       <p class="menu-foot">TÜBİTAK Projesi · Eğitim amaçlı tarih oyunu</p>
     </div>
@@ -64,14 +72,47 @@
       <ol>
         <li>Komutan piyonu haritada tarih sırasıyla bir sonraki hedefe yürür.</li>
         <li>Hedefe varınca savaş başlar ve bir <b>ferman</b> açılır.</li>
-        <li>Fermandaki soruyu kutuya yaz, <b>Enter</b>'a bas ya da <b>Cevapla</b>'ya dokun.</li>
+        <li><b>Kolay</b> modda soruyu 4 şıktan birini seçerek cevaplarsın (<kbd>1</kbd>–<kbd>4</kbd> tuşları da olur). <b>Zor</b> modda cevabı kutuya yazıp <b>Enter</b>'a basarsın; takılırsan <b>Şıkları göster</b>'e dokunabilirsin.</li>
         <li>Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür.</li>
         <li>Yanlış cevapta aynı durak için yeni bir soru gelir. Bir durakta <b>3 hakkın</b> var; üçü de yanlış olursa sefer yarım kalır.</li>
-        <li>Puan: ilk denemede <b>100</b>, ikincide <b>60</b>, üçüncüde <b>30</b>.</li>
+        <li>Puan: ilk denemede <b>100</b>, ikincide <b>60</b>, üçüncüde <b>30</b>. Kolay modda ve şık ipucu kullanılınca puanın yarısı alınır.</li>
+        <li>Her oyunda sorular değişir. Oyun sonunda <b>Öğrendiklerin</b> ekranında yanlış yaptığın soruların doğru cevaplarını ve açıklamalarını görürsün.</li>
       </ol>
       <p class="hint">Büyük/küçük harf ve Türkçe karakterler önemli değildir. "Bey", "Gazi", "Paşa", "Savaşı" gibi ekleri yazmasan da olur. Uzun kelimelerde bir harf hatası kabul edilir.</p>
       <p class="hint">Klavye: <kbd>Enter</kbd> cevap gönderir · <kbd>Esc</kbd> menüye döner.</p>
       <button class="btn btn-shield" id="btnHowtoBack" type="button">Geri</button>
+    </div>
+  </section>
+
+  <!-- Hakkında ve kaynakça -->
+  <section id="about" class="screen">
+    <div class="screen-card about-card">
+      <h2>Hakkında</h2>
+      <div class="scroll-box">
+        <p><b>Kuruluştan Fethe</b>, Osmanlı Beyliği'nin kuruluşundan (1299) İstanbul'un fethine (1453) kadar olan dönemi harita üzerinde adım adım anlatan eğitim amaçlı bir tarih oyunudur. TÜBİTAK projesi olarak hazırlanmıştır.</p>
+        <h3>Proje ekibi</h3>
+        <ul class="team">
+          <li><span>Proje sahibi:</span> <b>…</b></li>
+          <li><span>Danışman öğretmen:</span> <b>…</b></li>
+          <li><span>Okul:</span> <b>…</b></li>
+        </ul>
+        <h3>Kaynakça</h3>
+        <p class="hint">Soruların ve bilgi metinlerinin doğruluğu aşağıdaki kaynaklardan kontrol edilmiştir. Her sorunun kendi kaynak bağlantısı <code>data/stages.js</code> dosyasında yazılıdır.</p>
+        <ol class="sources" id="aboutSources"></ol>
+        <h3>Görseller ve sesler</h3>
+        <p class="hint">Haritalar ve oyun görselleri proje için yapay zekâ araçlarıyla üretilmiştir. Müzik ve ses kaynakları <code>assets/sfx/BENIOKU.txt</code> dosyasında listelenmiştir.</p>
+      </div>
+      <button class="btn btn-shield" id="btnAboutBack" type="button">Geri</button>
+    </div>
+  </section>
+
+  <!-- Öğrendiklerin -->
+  <section id="review" class="screen">
+    <div class="screen-card review-card">
+      <h2>Öğrendiklerin</h2>
+      <p class="subtitle">Yanlış cevapladığın soruların doğru cevapları</p>
+      <div class="scroll-box" id="reviewList"></div>
+      <button class="btn btn-shield" id="reviewBack" type="button">Geri</button>
     </div>
   </section>
 
@@ -102,8 +143,11 @@
       </div>
       <div class="menu-btns">
         <button class="btn btn-shield" id="goResume" type="button">Son Duraktan Devam Et</button>
-        <button class="btn btn-shield alt" id="goRetry" type="button">Tekrar Dene</button>
-        <button class="btn btn-shield alt" id="goMenu" type="button">Ana Menü</button>
+        <div class="btn-row">
+          <button class="btn btn-seal" id="goReview" type="button">Öğrendiklerin</button>
+          <button class="btn btn-seal btn-red" id="goRetry" type="button">Tekrar Dene</button>
+          <button class="btn btn-seal btn-red" id="goMenu" type="button">Ana Menü</button>
+        </div>
       </div>
     </div>
   </section>
@@ -120,7 +164,10 @@
       </div>
       <div class="menu-btns">
         <button class="btn btn-shield" id="vReplay" type="button">Yeniden Oyna</button>
-        <button class="btn btn-shield alt" id="vMenu" type="button">Ana Menü</button>
+        <div class="btn-row">
+          <button class="btn btn-seal" id="vReview" type="button">Öğrendiklerin</button>
+          <button class="btn btn-seal btn-red" id="vMenu" type="button">Ana Menü</button>
+        </div>
       </div>
     </div>
   </section>

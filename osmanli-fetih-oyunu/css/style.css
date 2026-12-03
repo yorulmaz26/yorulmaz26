@@ -1,6 +1,16 @@
 /* Kuruluştan Fethe – stil dosyası (harici font/CDN yok) */
+/* Yazı tipi: EB Garamond (SIL Open Font License, assets/fonts/OFL.txt). Türkçe harfler latin-ext dosyalarındadır. */
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
 :root {
-  --serif: "Palatino Linotype", "Book Antiqua", Palatino, "Georgia", "DejaVu Serif", "Times New Roman", serif;
+  --serif: "EB Garamond", "Palatino Linotype", "Book Antiqua", Palatino, "Georgia", "DejaVu Serif", "Times New Roman", serif;
   --ink: #3b2412;
   --ink-soft: #5c3c1f;
   --parch: #f1e2bf;
@@ -22,6 +32,7 @@
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
   font-family: var(--serif);
+  font-size-adjust: 0.45; /* EB Garamond'un küçük harfleri kısadır; okunurluk için büyütülür */
   color: var(--ink);
   background: #1b120a radial-gradient(ellipse at center, #3a2614 0%, #1b120a 70%);
   -webkit-tap-highlight-color: transparent;
@@ -304,7 +315,8 @@ body.hud-top #banner { top: 58px; }
 .howto-card h2, .end-card h2 { text-align: center; margin: 0 0 10px; font-size: clamp(30px, 5vh, 46px); color: #6b130f; }
 .howto-card ol { font-size: clamp(17px, 2.4vh, 21px); line-height: 1.5; padding-left: 26px; }
 .howto-card .hint { font-size: 16px; color: var(--ink-soft); }
-.howto-card .btn { display: block; margin: 18px auto 0; }
+.howto-card .btn, .about-card > .btn, .review-card > .btn { display: block; margin: 18px auto 0; }
+.about-card > .btn, .review-card > .btn { margin-top: 4px; flex: 0 0 auto; }
 .stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 10px 0 26px; }
 .stats div { min-width: 170px; padding: 10px 14px; border: 2px solid rgba(120,80,30,.45); border-radius: 8px; background: rgba(255,250,235,.4); }
 .stats span { display: block; font-size: 15px; color: var(--ink-soft); }
@@ -413,6 +425,72 @@ body.hud-top #banner { top: 58px; }
 #testPanel .bad { color: #b01d1d; }
 
 /* ---------- küçük ekranlar ---------- */
+/* ---------- zorluk seçimi (menü) ---------- */
+.diff { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin: -6px 0 10px; }
+.diff-label { align-self: center; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-right: 2px; }
+.diff-btn {
+  cursor: pointer; min-width: 150px; padding: 7px 14px 6px; border-radius: 8px; font-family: inherit; color: #4a2a10;
+  background: rgba(255,250,235,.55); border: 2px solid rgba(120,80,30,.45); transition: background .15s, border-color .15s, transform .12s;
+}
+.diff-btn b { display: block; font-size: 19px; }
+.diff-btn small { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; }
+.diff-btn:hover { background: rgba(255,250,235,.85); }
+.diff-btn.on { background: linear-gradient(180deg, #2f8f52, #1b6338); border-color: var(--gold); color: #fff4d4; box-shadow: 0 0 0 2px #4a3210, 0 3px 8px rgba(0,0,0,.35); }
+.diff-btn.on small { color: #e6f3dc; }
+.diff-btn:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; }
+.btn-row .btn-seal { min-width: 170px; padding-left: 30px; padding-right: 30px; font-size: 18px; }
+
+/* ---------- ferman şıkları ---------- */
+.ferman-choices { display: none; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 4px auto 0; max-width: 640px; }
+.ferman-choices.on { display: grid; }
+.choice {
+  display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; font-family: inherit;
+  padding: 9px 14px; min-height: 54px; border-radius: 8px; font-size: clamp(16px, 2.3vh, 20px); color: #2c1a0b;
+  background: rgba(255,252,240,.7); border: 2px solid rgba(110,70,30,.5); box-shadow: 0 2px 4px rgba(80,40,0,.18);
+  transition: background .15s, transform .1s, border-color .15s;
+}
+.choice b {
+  flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 16px;
+  color: #fff4d4; background: radial-gradient(circle at 35% 30%, #c94a3a, #7c1214); border: 2px solid var(--gold);
+}
+.choice:hover:not(:disabled) { background: rgba(255,252,240,.95); border-color: var(--gold); transform: translateY(-1px); }
+.choice:focus-visible { outline: 3px solid #e0a422; outline-offset: 1px; }
+.choice:disabled { cursor: default; }
+.ferman-choices.answered .choice { opacity: .55; }
+.ferman-choices .choice.right { opacity: 1; background: rgba(60,170,90,.25); border-color: #1b7a3f; }
+.ferman-choices .choice.right b { background: radial-gradient(circle at 35% 30%, #5fe08f, #1d7a43); }
+.ferman-choices .choice.wrong { opacity: 1; background: rgba(200,40,40,.18); border-color: #b01d1d; text-decoration: line-through; }
+.hint-btn {
+  flex-basis: 100%; margin: 2px auto 0; background: none; border: 0; cursor: pointer; font-family: inherit;
+  font-size: 16px; color: #6b130f; text-decoration: underline; text-underline-offset: 3px;
+}
+.hint-btn small { color: var(--ink-soft); }
+.hint-btn:hover { color: #9e1b1b; }
+
+/* ---------- Hakkında ve Öğrendiklerin ---------- */
+.about-card, .review-card { width: min(860px, 94vw); display: flex; flex-direction: column; max-height: calc(100vh - var(--tl-h) - 40px); }
+.about-card h2, .review-card h2 { margin: 0 0 6px; font-size: clamp(30px, 5vh, 44px); color: #6b130f; }
+.review-card .subtitle { margin: 0 0 12px; }
+.scroll-box { text-align: left; overflow-y: auto; flex: 1 1 auto; min-height: 120px; padding: 4px 14px 8px 6px; margin-bottom: 8px; font-size: 17px; line-height: 1.5; }
+.scroll-box h3 { margin: 16px 0 6px; font-size: 21px; color: #6b130f; border-bottom: 1px solid rgba(120,80,30,.35); padding-bottom: 2px; }
+.scroll-box .hint { font-size: 15px; color: var(--ink-soft); }
+.team { list-style: none; padding: 0; margin: 0; }
+.team span { display: inline-block; min-width: 170px; color: var(--ink-soft); }
+.sources { padding-left: 24px; font-size: 15px; }
+.sources li { margin-bottom: 5px; }
+.sources a { color: #6b130f; word-break: break-word; }
+#reviewList ol { padding-left: 0; list-style: none; margin: 0; counter-reset: rv; }
+#reviewList li { position: relative; padding: 10px 12px 10px 48px; margin-bottom: 10px; border-radius: 8px; background: rgba(255,250,235,.5); border: 1px solid rgba(120,80,30,.35); counter-increment: rv; }
+#reviewList li::before { content: counter(rv); position: absolute; left: 10px; top: 10px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: bold; color: #fff4d4; background: radial-gradient(circle at 35% 30%, #c94a3a, #7c1214); border: 2px solid var(--gold); font-size: 14px; }
+.rv-head { font-size: 14px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+.rv-year { font-weight: bold; color: #6b130f; }
+.rv-q { font-weight: bold; margin: 2px 0 4px; }
+.rv-a b { color: #1b6338; }
+.rv-your { color: var(--ink-soft); font-size: 15px; }
+.rv-why { font-style: italic; color: #3b2412; margin-top: 3px; }
+.review-empty { text-align: center; font-size: 22px; color: var(--green); margin-top: 30px; }
+
 @media (max-height: 760px) {
   .btn-shield { min-width: 250px; min-height: 84px; font-size: 21px; }
   .btn-seal { min-height: 64px; }
@@ -420,6 +498,9 @@ body.hud-top #banner { top: 58px; }
   .tl-track { top: 16px; }
   .tl-stop { top: 9px; }
   .tl-stop span { font-size: 12px; }
+  .tl-inner::before { top: 3px; }
+  .diff { margin-bottom: 6px; }
+  .diff-btn { padding: 4px 12px; }
   .ferman-inner { padding: 14px 40px 22px; }
   .tugra { width: 120px; }
   .menu-tugra { width: 150px; }
@@ -427,7 +508,7 @@ body.hud-top #banner { top: 58px; }
 @media (max-width: 1100px) {
   .tl-stop span { font-size: 11px; }
   .tl-stop.current span { font-size: 13px; }
-  .tl-inner { left: 22px; right: 22px; }
+  .tl-inner { left: 52px; right: 52px; }
   .ferman-inner { padding-left: 30px; padding-right: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {

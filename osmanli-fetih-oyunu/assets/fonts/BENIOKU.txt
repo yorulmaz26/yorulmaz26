@@ -1,1 +1,3 @@
-İsteğe bağlı yazı tipleri. Boş kalabilir: sistemdeki serif yazı tipleri kullanılır.
+Bu klasörde oyunun yazı tipi var: EB Garamond (woff2).
+Lisans: SIL Open Font License 1.1 (OFL.txt). Ücretsiz kullanılabilir ve oyunla birlikte dağıtılabilir.
+Kaynak: https://github.com/octaviopardo/EBGaramond12 (Fontsource paketi @fontsource/eb-garamond)

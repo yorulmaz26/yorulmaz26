@@ -6,15 +6,34 @@
   "use strict";
 
   var CANCEL = { cancelled: true };
+  // Puanlar: 1., 2., 3. deneme. Zor (yazılı) modda tam puan, Kolay (şıklı) modda ya da ipucu kullanılınca yarısı.
   var POINTS = [100, 60, 30];
   var game = {
     state: "MENU", ctrl: null, stage: 0, score: 0, lives: 3, correct: 0, answered: 0,
-    t0: 0, year: START.year, debug: false, snap: null
+    t0: 0, year: START.year, debug: false, snap: null,
+    diff: "kolay",   // "kolay": şıklı | "zor": yazılı
+    review: []       // yanlış cevaplanan sorular (oyun sonunda "Öğrendiklerin" ekranı)
   };
+  try { if (localStorage.getItem("kf_diff") === "zor") game.diff = "zor"; } catch (e) { /* yok say */ }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function isGlobal() { return CONFIG.mode === "global"; }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /** Bir durağın soru havuzundan bu sefer için rastgele soru seç (?test / geliştirici için CONFIG.shuffle=false sırayı korur) */
+  function pickQuestions(s) {
+    var pool = s.questions || [];
+    var list = CONFIG.shuffleQuestions === false ? pool : shuffle(pool);
+    return list.slice(0, CONFIG.questionsPerStage);
+  }
+  function choicesFor(q) {
+    if (!q.choices || !q.choices.length) return null;
+    return shuffle([q.a || q.answers[0]].concat(q.choices.slice(0, 3)));
+  }
 
   function setState(s) {
     game.state = s;
@@ -121,10 +140,10 @@
   }
 
   /* ---------- ekranlar ---------- */
-  var SCREENS = ["menu", "howto", "gameover", "victory"];
+  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review"];
   function showScreen(id) {
     SCREENS.forEach(function (s) { $(s).classList.toggle("open", s === id); });
-    document.body.classList.toggle("in-menu", id === "menu" || id === "howto");
+    document.body.classList.toggle("in-menu", id === "menu" || id === "howto" || id === "about");
     var first = id && $(id).querySelector("button");
     if (first) setTimeout(function () { first.focus(); }, 80);
   }
@@ -160,7 +179,7 @@
     Pawn.show(true);
     if (game.debug) MapView.drawDebug();
     if (fromStage === 0) {
-      game.score = 0; game.correct = 0; game.answered = 0; game.t0 = Date.now();
+      game.score = 0; game.correct = 0; game.answered = 0; game.t0 = Date.now(); game.review = [];
       game.lives = CONFIG.questionsPerStage; if (isGlobal()) game.lives = 3;
       setScore(0, true);
       MapView.clearFlags();
@@ -203,7 +222,7 @@
   async function runStage(i, signal) {
     var s = STAGES[i];
     game.stage = i;
-    game.snap = { score: game.score, correct: game.correct, answered: game.answered };
+    game.snap = { score: game.score, correct: game.correct, answered: game.answered, review: game.review.length };
 
     /* MARCH */
     setState("MARCH");
@@ -251,7 +270,7 @@
   }
 
   async function askQuestions(s, i, signal) {
-    var qs = s.questions.slice(0, CONFIG.questionsPerStage);
+    var qs = pickQuestions(s);
     var total = qs.length;
     var wrongHere = 0;
     await Ferman.open("FERMAN – " + s.year + " " + s.place);
@@ -263,25 +282,28 @@
       var q = qs[k % total];
       var attempt = wrongHere; // bu duraktaki kaçıncı deneme (0 tabanlı)
       setState("QUESTION");
-      Ferman.setQuestion(q.q, Math.min(attempt + 1, total), total);
+      Ferman.setQuestion(q.q, Math.min(attempt + 1, total), total, choicesFor(q), game.diff === "kolay" ? "choice" : "text");
       if (isGlobal()) Ferman.setSeals(3, 3 - game.lives);
       else Ferman.setSeals(total, wrongHere);
 
       var ans = await Ferman.ask(signal);
       var skipped = ans === "__SKIP__";
-      var ok = skipped || Answer.check(ans, q.answers);
       var disp = q.a || q.answers[0];
+      var ok = skipped || (Ferman.lastWasChoice() ? ans === disp : Answer.check(ans, q.answers));
+      var half = game.diff === "kolay" || Ferman.hintUsed();
+      var why = q.why || s.info;
       if (!skipped) game.answered++;
 
       if (ok) {
         setState("CORRECT");
         var pts = skipped ? 0 : (POINTS[attempt] != null ? POINTS[attempt] : 10);
+        if (half) pts = Math.round(pts / 2);
         if (!skipped) game.correct++;
         SFX.play("correct");
         Ferman.showResult(true,
           "<div class='fb-answer'>Cevap: <b>" + esc(disp) + "</b></div>" +
-          "<div class='fb-info'>" + esc(s.info) + "</div>" +
-          "<div class='fb-points'>" + (skipped ? "(Atlandı – geliştirici modu)" : "+" + pts + " puan") + "</div>");
+          "<div class='fb-info'>" + esc(why) + "</div>" +
+          "<div class='fb-points'>" + (skipped ? "(Atlandı – geliştirici modu)" : "+" + pts + " puan") + "</div>", disp);
         setScore(game.score + pts);
         var label = s.type === "defeat" ? "Devam" : s.type === "peace" ? "Topraklara Kat" : (i === STAGES.length - 1 ? "Fethet!" : "Fethet");
         await Ferman.action(label, signal);
@@ -295,9 +317,11 @@
       wrongHere++;
       if (isGlobal()) game.lives--;
       Ferman.loseSeal();
+      game.review.push({ year: s.year, place: s.place, q: q.q, a: disp, your: ans, why: why });
       var out = isGlobal() ? game.lives <= 0 : wrongHere >= total;
       Ferman.showResult(false, "<div class='your-answer'>Senin cevabın: " + esc(ans) + "</div><div class='fb-answer'>Doğru cevap: <b>" + esc(disp) + "</b></div>" +
-        (out ? "<div class='fb-info'>Hakların tükendi.</div>" : ""));
+        "<div class='fb-info'>" + esc(why) + "</div>" +
+        (out ? "<div class='fb-info'><b>Hakların tükendi.</b></div>" : ""), disp);
       if (out) {
         await Ferman.action("Devam", signal, 0, "red");
         await Ferman.close();
@@ -343,12 +367,35 @@
     var s = Math.round(ms / 1000), m = Math.floor(s / 60);
     return m + " dk " + (s % 60 < 10 ? "0" : "") + (s % 60) + " sn";
   }
+  /* ---------- Öğrendiklerin ---------- */
+  var reviewBack = "victory";
+  function reviewLabel() { return "Öğrendiklerin" + (game.review.length ? " (" + game.review.length + ")" : ""); }
+  function showReview(from) {
+    reviewBack = from;
+    var list = $("reviewList"), h = "";
+    if (!game.review.length) {
+      h = "<p class='review-empty'>Bu seferde hiç yanlış cevabın yok. Tebrikler!</p>";
+    } else {
+      game.review.forEach(function (r) {
+        h += "<li><div class='rv-head'><span class='rv-year'>" + r.year + "</span> " + esc(r.place) + "</div>" +
+          "<div class='rv-q'>" + esc(r.q) + "</div>" +
+          "<div class='rv-a'>Doğru cevap: <b>" + esc(r.a) + "</b> <span class='rv-your'>(senin cevabın: " + esc(r.your) + ")</span></div>" +
+          "<div class='rv-why'>" + esc(r.why) + "</div></li>";
+      });
+      h = "<ol>" + h + "</ol>";
+    }
+    list.innerHTML = h;
+    list.scrollTop = 0;
+    showScreen("review");
+  }
+
   function gameOver(i) {
     setState("GAME_OVER");
     var s = STAGES[i];
     $("goYear").textContent = s.year + " – " + s.place;
     $("goScore").textContent = game.score;
     $("goResume").style.display = "";
+    $("goReview").textContent = reviewLabel();
     showScreen("gameover");
     SFX.play("break");
   }
@@ -366,6 +413,7 @@
     $("vScore").textContent = game.score;
     $("vRatio").textContent = "%" + ratio + " (" + game.correct + "/" + game.answered + ")";
     $("vTime").textContent = fmtTime(Date.now() - game.t0);
+    $("vReview").textContent = reviewLabel();
     showScreen("victory");
   }
 
@@ -396,6 +444,8 @@
     STAGES.forEach(function (s) {
       (s.questions || []).forEach(function (q) {
         q.answers.forEach(function (a) { if (!Answer.check(a, q.answers)) dataErr.push(s.year + ": " + a); });
+        (q.choices || []).forEach(function (c) { if (Answer.check(c, q.answers)) dataErr.push(s.year + ": şık doğru cevapla eşleşiyor → " + c); });
+        if (!q.choices || q.choices.length < 3) dataErr.push(s.year + ": şık eksik → " + q.q);
       });
     });
     h += "</table><p>Veri kontrolü: " + (dataErr.length ? "<b class='bad'>Sorunlu: " + esc(dataErr.join(", ")) + "</b>" : "bütün cevaplar geçerli ✔") + "</p>";
@@ -411,6 +461,14 @@
     $("btnStart").onclick = function () { SFX.unlock(); SFX.play("click"); startGame(0); };
     $("btnHowto").onclick = function () { SFX.play("click"); showScreen("howto"); };
     $("btnHowtoBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
+    $("btnAbout").onclick = function () { SFX.play("click"); showScreen("about"); };
+    $("btnAboutBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
+    document.querySelectorAll(".diff-btn").forEach(function (b) {
+      b.onclick = function () { SFX.play("click"); setDiff(b.getAttribute("data-diff")); };
+    });
+    $("goReview").onclick = function () { SFX.play("click"); showReview("gameover"); };
+    $("vReview").onclick = function () { SFX.play("click"); showReview("victory"); };
+    $("reviewBack").onclick = function () { SFX.play("click"); showScreen(reviewBack); };
     document.querySelectorAll(".js-sound").forEach(function (b) {
       b.onclick = function (e) { e.stopPropagation(); SFX.unlock(); SFX.toggle(); };
     });
@@ -438,7 +496,8 @@
       var t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
       if (e.key === "Escape") {
         e.preventDefault();
-        if (game.state === "MENU") { if ($("howto").classList.contains("open")) showScreen("menu"); return; }
+        if (game.state === "MENU") { if (!$("menu").classList.contains("open")) showScreen("menu"); return; }
+        if ($("review").classList.contains("open")) { showScreen(reviewBack); return; }
         goMenu();
         return;
       }
@@ -457,6 +516,15 @@
     window.addEventListener("resize", layout);
   }
 
+  function setDiff(d) {
+    game.diff = d === "zor" ? "zor" : "kolay";
+    try { localStorage.setItem("kf_diff", game.diff); } catch (e) { /* yok say */ }
+    document.querySelectorAll(".diff-btn").forEach(function (b) {
+      var on = b.getAttribute("data-diff") === game.diff;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
   function init() {
     MapView.init($("stage"));
     Pawn.init($("stage"));
@@ -464,6 +532,7 @@
     Ferman.init();
     buildTimeline();
     bind();
+    setDiff(game.diff);
     updateSoundButtons();
     layout();
     // yazı tipleri / kaydırma çubukları sonrası tekrar ölç
@@ -471,6 +540,7 @@
 
     var params = new URLSearchParams(location.search);
     if (params.get("debug") === "1") setDebug(true);
+    if (params.get("diff")) setDiff(params.get("diff"));
     goMenu();
     if (params.get("test") === "1") showTests();
 
