@@ -45,7 +45,7 @@ osmanli-fetih-oyunu/
 └── assets/
     ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)
     ├── img/        yapay zekâ ile üretilmiş görseller (arka planı temizlenmiş PNG):
-    │               piyon, kadirga, kilic, sancak, muhur, tugra (tuğra süsü), rulo (ferman çubuğu),
+    │               piyon, kadirga, kilic, sancak (yeşil hilalli), muhur, tugra (altın tuğra), rulo (ferman çubuğu),
     │               baris_belgesi, rumeli_isareti, buton_yesil/kirmizi, madalyon_yesil/kirmizi
     │               parsomen.jpg (kâğıt dokusu), menu_arka_plan.jpg, zafer_arka_plan.jpg
     ├── sfx/        isteğe bağlı (boş kalabilir)
