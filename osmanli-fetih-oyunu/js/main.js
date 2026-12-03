@@ -57,11 +57,12 @@
     return shuffle([q.a || q.answers[0]].concat(q.choices.slice(0, 3)));
   }
 
-  var MUSIC_FOR = { MENU: "menu", GAME_OVER: "menu", VICTORY: "zafer" };
+  var MUSIC_FOR = { MENU: "menu", GAME_OVER: "menu", VICTORY: "zafer", CINEMATIC: null };
+  function musicFor(s) { return s in MUSIC_FOR ? MUSIC_FOR[s] : "sefer"; }
   function setState(s) {
     game.state = s;
     document.body.setAttribute("data-state", s);
-    SFX.music(MUSIC_FOR[s] || "sefer");
+    SFX.music(musicFor(s));
     if (game.debug) updateDebugBox();
   }
 
@@ -171,6 +172,7 @@
     document.body.classList.toggle("in-menu", MENU_SCREENS.indexOf(id) >= 0);
     if (id === "menu") { refreshContinue(); var n = Practice.count(); $("prBadge").textContent = n ? n : ""; }
     if (window.Speech && id) Speech.stop();
+    if (window.Intro) Intro.menuEmbers(id === "menu");
     var first = id && $(id).querySelector("button");
     if (first) setTimeout(function () { first.focus(); }, 80);
   }
@@ -183,6 +185,7 @@
     Ferman.hideNow(); hideInfoCard(); hideBanner(); MapView.hideRing();
     setState("MENU");
     showScreen("menu");
+    document.body.classList.remove("defeat-fade");
     MapView.setMap(START.map);
     MapView.clearFlags();
     Pawn.setPos(START.pos); Pawn.show(false);
@@ -203,6 +206,10 @@
   }
 
   async function run(fromStage, signal, skipIntro) {
+    document.body.classList.remove("defeat-fade");
+    // savaş temalı giriş animasyonu: perde hemen iner, harita arkada hazırlanır
+    var cine = null;
+    if (fromStage === 0 && !skipIntro && window.Intro) { setState("CINEMATIC"); cine = Intro.play(signal); }
     Pawn.show(true);
     if (game.debug) MapView.drawDebug();
     if (fromStage === 0) {
@@ -215,6 +222,8 @@
       setYear(START.year); setRuler(START.ruler);
       setTimeline(0, 0);
     }
+    if (cine) await cine;
+    if (signal.aborted) return;
     if (fromStage === 0 && !skipIntro) {
       // INTRO
       setState("INTRO");
@@ -242,7 +251,7 @@
 
     for (var i = fromStage; i < STAGES.length; i++) {
       var ok = await runStage(i, signal);
-      if (!ok) { gameOver(i); return; }
+      if (!ok) { await defeatFx(i, signal); gameOver(i); return; }
     }
     await victory(signal);
   }
@@ -275,7 +284,7 @@
     if (s.questions && s.questions.length) {
       if (s.type !== "interlude") {
         setState("BATTLE");
-        await Battle.play(s.type, s.target, CONFIG.battleMs, signal);
+        await Battle.play(s.type, s.target, CONFIG.battleMs, signal, { siege: !!s.siege });
       }
       var won = await askQuestions(s, i, signal);
       if (!won) return false;
@@ -292,8 +301,8 @@
     var last = i === STAGES.length - 1;
     if ((s.type === "battle" || s.type === "peace") && !last) {
       MapView.plantFlag(s.target, s.year);
-      Battle.burst(s.target, 24, Battle.GOLD, 4);
-      SFX.play("seal");
+      Battle.conquer(s.target, s.type === "peace" ? "BARIŞLA KATILDI" : "FETHEDİLDİ");
+      await wait(1100, signal);
     }
     if (last) return true;
 
@@ -387,6 +396,7 @@
         if (half) pts = Math.round(pts / 2);
         if (!skipped) game.correct++;
         SFX.play("correct");
+        Battle.vignette("good");
         Ferman.showResult(true,
           "<div class='fb-answer'>Cevap: <b>" + esc(disp) + "</b></div>" +
           "<div class='fb-info'>" + esc(why) + "</div>" +
@@ -402,6 +412,7 @@
       /* WRONG */
       setState("WRONG");
       SFX.play("wrong");
+      Battle.vignette("bad"); Battle.shake("shake");
       wrongHere++;
       if (isGlobal()) game.lives--;
       Ferman.loseSeal();
@@ -479,6 +490,16 @@
     showScreen("review");
   }
 
+  /** Hakların bitince: savaş kaybedilir, harita kararır */
+  async function defeatFx(i, signal) {
+    var s = STAGES[i];
+    setState("CINEMATIC");
+    Battle.smoke(s.target, 7, true);
+    Battle.flash("rgba(150,0,0,.5)"); Battle.shake("shake-hard");
+    SFX.play("break"); SFX.play("boom");
+    document.body.classList.add("defeat-fade");
+    await wait(1500, signal);
+  }
   function gameOver(i) {
     setState("GAME_OVER");
     var s = STAGES[i];
@@ -496,11 +517,9 @@
     var s = STAGES[STAGES.length - 1];
     MapView.plantFlag({ x: s.target.x + 45, y: s.target.y + 45 }, "victory", true);
     SFX.play("fanfare");
-    for (var k = 0; k < 4; k++) {
-      Battle.burst({ x: s.target.x + (Math.random() - .5) * 200, y: s.target.y + (Math.random() - .5) * 80 }, 50, Battle.GOLD, 7);
-      await wait(350, signal);
-    }
-    await wait(500, signal);
+    Battle.conquer(s.target, "İSTANBUL FETHEDİLDİ");
+    Battle.fireworks(s.target, 9, 520);
+    await wait(3900, signal);
     var ratio = game.answered ? Math.round(game.correct / game.answered * 100) : 100;
     $("vScore").textContent = game.score;
     $("vRatio").textContent = "%" + ratio + " (" + game.correct + "/" + game.answered + ")";
@@ -677,7 +696,7 @@
     document.body.classList.toggle("rotate-ok", !!S.rotateOk);
     CONFIG.music = !!S.music;
     if (S.mode === "global" || S.mode === "perStage") CONFIG.mode = S.mode;
-    SFX.music(MUSIC_FOR[game.state] || "sefer", true);
+    SFX.music(musicFor(game.state), true);
     var vals = { sound: SFX.isMuted() ? "0" : "1", music: S.music ? "1" : "0", tts: S.tts ? "1" : "0", font: String(S.font), cb: S.cb ? "1" : "0", mode: CONFIG.mode };
     document.querySelectorAll(".seg").forEach(function (g) {
       var v = vals[g.getAttribute("data-set")];
@@ -760,7 +779,7 @@
     $("goReport").onclick = function () { SFX.play("click"); showReport("gameover"); };
     $("vReport").onclick = function () { SFX.play("click"); showReport("victory"); };
     $("reportBack").onclick = function () { SFX.play("click"); showScreen(reportBack); };
-    $("reportPrint").onclick = function () { window.print(); };
+    $("reportPrint").onclick = function () { if (window.AndroidBridge) AndroidBridge.print(); else window.print(); };
     $("btnContinue").onclick = function () { SFX.unlock(); SFX.play("click"); continueSaved(); };
     $("btnSettings").onclick = function () { SFX.play("click"); applySettings(); showScreen("settings"); };
     $("settingsBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
@@ -836,6 +855,17 @@
     });
 
     window.addEventListener("resize", layout);
+
+    /* Android uygulamasında telefonun "Geri" tuşu (android/ klasörü). false dönerse uygulama çıkışı sorar. */
+    window.__androidBack = function () {
+      var esc = function () { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); };
+      if (window.Intro && Intro.isPlaying()) { esc(); return true; }
+      if (game.state === "MENU" && $("menu").classList.contains("open")) return false;
+      var inGame = ["MENU", "GAME_OVER", "VICTORY"].indexOf(game.state) < 0;
+      if (inGame && !confirm("Ana menüye dönülsün mü?\nGeçtiğin duraklar kaydedildi; \"Devam Et\" ile sürdürebilirsin.")) return true;
+      esc();
+      return true;
+    };
   }
 
   function saveProfile() {

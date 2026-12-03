@@ -24,7 +24,7 @@ window.CONFIG = {
   shuffleQuestions: true,  // false: sorular havuzdaki sırayla sorulur
   mode: "perStage",        // "perStage": her durakta 3 hak | "global": oyun boyunca toplam 3 can
   marchSpeed: 180,         // piyon hızı (harita pikseli / saniye)
-  battleMs: 1500,          // kılıç / mühür animasyonu süresi
+  battleMs: 1900,          // savaş animasyonu süresi (ok yağmuru, kılıçlar, mühür)
   transitionMs: 1800,      // harita geçişi (dairesel maske) süresi
   infoCardMs: 6000,        // bilgi kartının kendiliğinden kapanma süresi
   bannerMs: 900,           // yürüyüşten önce üst şeridin görünme süresi
@@ -617,7 +617,7 @@ window.STAGES = [
       why: "Çamurlu 1413'te yapıldı; II. Murad 1421'de tahta çıktı; Selanik 1430'da alındı.",
       src: "https://islamansiklopedisi.org.tr/selanik" } ] },
 
- { year: 1453, place: "İstanbul", type: "battle", ruler: "II. Mehmed (Fatih)", target: {x: 450, y: 110},
+ { year: 1453, place: "İstanbul", type: "battle", siege: true, ruler: "II. Mehmed (Fatih)", target: {x: 450, y: 110},
    march: "İstanbul'a sefer",
    path: [{x: 300, y: 330}, {x: 190, y: 320}, {x: 50, y: 235, sea: true}, {x: 120, y: 150}, {x: 300, y: 120}], map: "assets/maps/osmanli_1453.png",
    info: "29 Mayıs 1453'te II. Mehmed İstanbul'u fethetti ve Bizans İmparatorluğu sona erdi. Bu olay Orta Çağ'ın kapanışı ve Osmanlı'da Yükselme Dönemi'nin başlangıcı kabul edilir.",

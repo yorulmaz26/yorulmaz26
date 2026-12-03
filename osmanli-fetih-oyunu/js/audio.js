@@ -65,7 +65,72 @@
       tone(1047, t + 0.9, 1.2, "triangle", 0.25); tone(784, t + 0.9, 1.2, "triangle", 0.18);
       [0, 0.3, 0.6, 0.9].forEach(function (d) { tone(80, t + d, 0.3, "sine", 0.7, 40); });
     },
-    click: function (t) { tone(1200, t, 0.05, "triangle", 0.12); }
+    click: function (t) { tone(1200, t, 0.05, "triangle", 0.12); },
+    /* ---- giriş animasyonu ve savaş efektleri ---- */
+    wind: function (t) { // uzun rüzgâr uğultusu
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noiseBuf; s.loop = true; f.type = "bandpass"; f.Q.value = 0.8;
+      f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(700, t + 2.5); f.frequency.linearRampToValueAtTime(350, t + 5.5);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.28, t + 1.5); g.gain.linearRampToValueAtTime(0.0001, t + 6);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 6.1);
+    },
+    boom: function (t) { // ağır darbe (başlık, top)
+      tone(58, t, 1.1, "sine", 1, 28); tone(110, t, 0.35, "triangle", 0.4, 40);
+      noise(t, 0.6, 180, 0.7, 0.9, "lowpass"); noise(t, 0.12, 2400, 1, 0.3, "highpass");
+    },
+    whoosh: function (t) {
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noiseBuf; f.type = "bandpass"; f.Q.value = 2.5;
+      f.frequency.setValueAtTime(350, t); f.frequency.exponentialRampToValueAtTime(3200, t + 0.35);
+      env(g, t, 0.2, 0.55, 0.25); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.6);
+    },
+    mehter: function (t) { // kös/davul ritmi: düm . tek düm tek ... + zil (yaklaşık 4,8 sn)
+      var beat = 0.3;
+      for (var bar = 0; bar < 4; bar++) {
+        var b = t + bar * beat * 4;
+        tone(62, b, 0.45, "sine", 0.95, 34); noise(b, 0.1, 500, 1, 0.35, "lowpass");
+        tone(180, b + beat * 2, 0.12, "triangle", 0.25, 120); noise(b + beat * 2, 0.07, 1800, 1.5, 0.35);
+        tone(62, b + beat * 3, 0.4, "sine", 0.8, 34);
+        tone(180, b + beat * 3.5, 0.1, "triangle", 0.2, 120); noise(b + beat * 3.5, 0.06, 1800, 1.5, 0.3);
+        noise(b, 0.9, 6000, 0.7, bar % 2 ? 0.07 : 0.12, "highpass"); // zil
+      }
+    },
+    horn: function (t) { // boru / zurna sesi: iki nota, titreşimli
+      [[293.7, 0, 0.55], [440, 0.5, 1.4]].forEach(function (n) {
+        var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+        var f = ctx.createBiquadFilter(), g = ctx.createGain(), st = t + n[1], d = n[2];
+        o1.type = "sawtooth"; o2.type = "square"; o1.frequency.value = n[0]; o2.frequency.value = n[0] * 1.004;
+        lfo.frequency.value = 5.5; lg.gain.value = n[0] * 0.012; lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
+        f.type = "lowpass"; f.frequency.setValueAtTime(700, st); f.frequency.linearRampToValueAtTime(2200, st + 0.15); f.Q.value = 3;
+        g.gain.setValueAtTime(0.0001, st); g.gain.linearRampToValueAtTime(0.11, st + 0.08); g.gain.setValueAtTime(0.11, st + d - 0.2); g.gain.linearRampToValueAtTime(0.0001, st + d);
+        o1.connect(f); o2.connect(f); f.connect(g); g.connect(master);
+        [o1, o2, lfo].forEach(function (o) { o.start(st); o.stop(st + d + 0.05); });
+      });
+    },
+    arrows: function (t) { // ok yağmuru: hızlı vızıltılar
+      for (var i = 0; i < 6; i++) {
+        var st = t + i * 0.07 + Math.random() * 0.04;
+        var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        s.buffer = noiseBuf; f.type = "bandpass"; f.Q.value = 6;
+        f.frequency.setValueAtTime(2400 + Math.random() * 800, st); f.frequency.exponentialRampToValueAtTime(900, st + 0.3);
+        env(g, st, 0.03, 0.22, 0.27); s.connect(f); f.connect(g); g.connect(master); s.start(st); s.stop(st + 0.4);
+      }
+    },
+    cannon: function (t) {
+      noise(t, 0.08, 3000, 0.8, 0.8, "highpass");
+      tone(48, t, 1.3, "sine", 1, 24); noise(t, 1.2, 140, 0.6, 1, "lowpass");
+    },
+    stamp: function (t) { tone(80, t, 0.35, "sine", 1, 40); noise(t, 0.15, 400, 1, 0.7, "lowpass"); tone(1500, t + 0.02, 0.15, "triangle", 0.08); },
+    firework: function (t) {
+      noise(t, 0.6, 900, 0.5, 0.5, "lowpass"); tone(70, t, 0.4, "sine", 0.5, 40);
+      for (var i = 0; i < 9; i++) noise(t + 0.15 + Math.random() * 0.5, 0.03, 5000, 1, 0.25, "highpass"); // çıtırtı
+    },
+    rocket: function (t) {
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noiseBuf; f.type = "bandpass"; f.Q.value = 4;
+      f.frequency.setValueAtTime(800, t); f.frequency.exponentialRampToValueAtTime(4000, t + 0.6);
+      env(g, t, 0.05, 0.18, 0.55); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.7);
+    }
   };
 
   function play(name) {
@@ -127,6 +192,11 @@
       if (muted) fade(want, 0, 300, true);
       else start(want);
     }
+    // sekme / uygulama arka plana geçince müzik durur, dönünce devam eder
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { Object.keys(els).forEach(function (k) { els[k].pause(); }); if (ctx) ctx.suspend(); }
+      else { if (ctx) ctx.resume(); if (want && !muted) start(want); }
+    });
     // tarayıcılar ilk kullanıcı etkileşiminden önce sesi engeller
     function kick() { if (want && !muted && (!els[want] || els[want].paused)) start(want); }
     ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, kick, true); });

@@ -30,7 +30,37 @@ Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her dur
 
 Derleme adımı, framework, npm, CDN ya da internetten yüklenen font yoktur (EB Garamond yazı tipi `assets/fonts/` içinde gömülüdür). Bütün dosyalar sıradan `<script>` etiketleriyle yüklenir, bu yüzden `file://` üzerinden çalışır. Chromium ile denendi; güncel Chrome, Edge ve Firefox'ta çalışması beklenir.
 
-**Klavye:** `Enter` cevap gönderir ya da "Devam/Fethet" düğmesine basar, `Esc` ana menüye döner.
+**Klavye:** `Enter` cevap gönderir ya da "Devam/Fethet" düğmesine basar, `Esc` ana menüye döner (giriş animasyonunda `Esc`, `Enter` ya da "Geç" animasyonu atlar).
+
+## Giriş animasyonu ve efektler
+
+- **Giriş:** "Başla"ya basınca harita hemen gelmez. Yaklaşık 10 saniyelik bir giriş oynar: gün batımında sancaklı ordu yürür, mehter davulu ve boru çalar, "M.S. 1299 · Söğüt" yazıları çıkar, iki kılıç çarpışır, tuğra parlar, "KURULUŞTAN FETHE" başlığı iner ve iki kanatlı kapı açılarak harita görünür. Sağ alttaki **Geç** düğmesiyle atlanabilir. Bilgisayarda "hareketi azalt" ayarı açıksa giriş oynamaz. Kayıtlı oyuna "Devam Et" ile dönüldüğünde de gösterilmez.
+- **Yürüyüş:** komutanın arkasında toz bulutu, denizde kadırganın arkasında dalga izi.
+- **Savaş:** "SAVAŞ!" yazısı, iki yönden ok yağmuru, kılıç çarpışması, kıvılcım ve duman. İstanbul'da (1453) "KUŞATMA!" yazısı ve toplar ateşlenir.
+- **Fetih:** şok dalgası ve haritada "FETHEDİLDİ" (barışla katılan yerlerde "BARIŞLA KATILDI") mührü.
+- **Cevaplar:** doğruda ekran kenarı altın renginde, yanlışta kırmızı parlar ve ekran sarsılır (renk körü modunda mavi/turuncu).
+- **Yenilgi:** haklar bitince duman yükselir, harita kararır.
+- **Zafer:** "İSTANBUL FETHEDİLDİ" mührü ve havai fişekler.
+- **Ana menü:** arka planda süzülen korlar.
+
+Bütün sesler `js/audio.js` içinde sentezlenir; giriş animasyonu `js/intro.js` dosyasındadır.
+
+## Android uygulaması (APK)
+
+`android/` klasörü, oyunu tam ekran ve yatay açan küçük bir Android kabuğudur (Android 7.0 ve üstü). Oyun dosyaları derleme sırasında APK'nın içine kopyalanır; internet gerekmez. Tarayıcıda olmayan şeyleri kabuk sağlar:
+
+- Sesli okuma telefonun kendi Türkçe sesiyle yapılır (Ayarlar → Google Konuşma Hizmetleri'nde Türkçe yüklü olmalıdır).
+- Öğretmen ekranındaki CSV dosyası telefonun **İndirilenler** klasörüne kaydedilir; rapor ekranındaki **Yazdır** Android'in yazdırma / PDF'ye kaydetme penceresini açar.
+- Telefonun **Geri** tuşu ana menüye döner (oyun sırasında onay sorar); ana menüde çıkışı sorar.
+- Kaynak bağlantıları telefonun tarayıcısında açılır.
+
+APK'yı yeniden üretmek için JDK 17+, Gradle 8.9+ ve Android SDK (platform 34, build-tools 34.0.0) gerekir:
+
+```
+ANDROID_HOME=/android/sdk KF_KEYSTORE=/yol/anahtar.jks KF_KEYSTORE_PASS=şifre araclar/apk_yap.sh
+```
+
+Uygulamayı telefona yeniden kurmadan güncelleyebilmek için her sürüm **aynı imza anahtarıyla** imzalanmalıdır. Anahtar dosyası (`.jks`) depoya konmaz; güvenli bir yerde saklayın. Farklı anahtarla imzalanmış sürüm kurulamaz; eskisini kaldırmak gerekir ve bu da telefondaki sonuçları siler (önce öğretmen ekranından CSV alın).
 
 ## Haritalar
 
@@ -57,7 +87,8 @@ osmanli-fetih-oyunu/
 │   ├── main.js     oyun döngüsü, durum makinesi, HUD, zaman çizelgesi, debug modu
 │   ├── map.js      harita katmanları, letterbox ölçekleme, dairesel geçiş, sancaklar
 │   ├── pawn.js     komutan piyonu ve yürüyüş (denizde kadırga)
-│   ├── battle.js   kılıç / mühür / yenilgi animasyonu, kıvılcımlar, ekran sarsıntısı
+│   ├── battle.js   kılıç / mühür / yenilgi animasyonu, ok yağmuru, top, duman, fetih mührü, havai fişek
+│   ├── intro.js    "Başla"dan sonraki giriş animasyonu, menüdeki korlar
 │   ├── ferman.js   soru penceresi (yazılı, şıklı, harita, sıralama)
 │   ├── answer.js   cevap normalleştirme ve karşılaştırma (+ birim testleri)
 │   ├── audio.js    Web Audio ile sentez sesler, müzik, sessize alma
@@ -68,7 +99,9 @@ osmanli-fetih-oyunu/
 │   └── speech.js   soruları sesli okuma
 ├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG, ön/son test listesi (ASSESS)
 ├── data/ansiklopedi.js  ansiklopedi maddeleri (ENCYCLOPEDIA)
-├── araclar/        muzik_uret.py (müzikleri yeniden üretmek için)
+├── araclar/        muzik_uret.py (müzikler), word_belgesi.js (soru/ansiklopedi Word belgesi), apk_yap.sh (Android APK)
+├── android/        Android uygulama kabuğu (WebView)
+├── belgeler/       Sorular_ve_Ansiklopedi.docx
 └── assets/
     ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)
     ├── img/        yapay zekâ ile üretilmiş görseller (arka planı temizlenmiş PNG):
@@ -89,7 +122,7 @@ osmanli-fetih-oyunu/
 | `shuffleQuestions` | `true` | `false` verilirse sorular havuzdaki sırayla sorulur |
 | `mode` | `"perStage"` | `"perStage"`: her durakta 3 hak. `"global"`: bütün oyun boyunca toplam 3 can |
 | `marchSpeed` | `180` | Piyon hızı (harita pikseli/saniye) |
-| `battleMs` | `1500` | Kılıç/mühür animasyonu süresi |
+| `battleMs` | `1900` | Savaş animasyonu süresi (ok yağmuru, kılıçlar, mühür) |
 | `transitionMs` | `1800` | Harita geçişi süresi |
 | `infoCardMs` | `6000` | Bilgi kartının kendiliğinden kapanma süresi |
 | `bannerMs` | `900` | Yürüyüşten önce üst şeridin bekleme süresi |

@@ -1,0 +1,46 @@
+plugins { id "com.android.application" }
+
+// Oyunun web dosyaları (index.html, css, js, data, assets) derlemeden önce APK'nın assets/www klasörüne kopyalanır.
+def gameRoot = rootProject.projectDir.parentFile
+def wwwOut = layout.buildDirectory.dir("generated/www")
+tasks.register("copyGame", Sync) {
+    from(gameRoot) {
+        include "index.html", "css/**", "js/**", "data/**", "assets/**"
+        exclude "**/BENIOKU.txt"
+    }
+    into wwwOut.map { it.dir("www") }
+}
+
+android {
+    namespace "tr.kurulustanfethe.oyun"
+    compileSdk 34
+    defaultConfig {
+        applicationId "tr.kurulustanfethe.oyun"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    sourceSets { main { assets.srcDirs += [wwwOut] } }
+    aaptOptions { noCompress "png", "jpg", "mp3", "woff2" }
+    lint { checkReleaseBuilds false; abortOnError false }
+    signingConfigs {
+        release {
+            // İmza anahtarı depoya konmaz; yolu ve şifreleri ortam değişkenleriyle verin (araclar/apk_yap.sh).
+            if (System.getenv("KF_KEYSTORE")) {
+                storeFile file(System.getenv("KF_KEYSTORE"))
+                storePassword System.getenv("KF_KEYSTORE_PASS")
+                keyAlias System.getenv("KF_KEY_ALIAS") ?: "kf"
+                keyPassword System.getenv("KF_KEYSTORE_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("KF_KEYSTORE")) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+tasks.named("preBuild") { dependsOn "copyGame" }

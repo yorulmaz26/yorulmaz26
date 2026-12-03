@@ -4,6 +4,22 @@
 (function () {
   "use strict";
   var synth = window.speechSynthesis || null;
+  // Android uygulamasında WebView sesli okuma yapamaz; telefonun kendi Türkçe sesi kullanılır (android/ klasörü)
+  var nativeTTS = window.AndroidTTS || null;
+  if (nativeTTS) {
+    window.Speech = {
+      supported: function () { return true; },
+      hasTurkish: function () { try { return !!nativeTTS.hasTurkish(); } catch (e) { return false; } },
+      enabled: function () { return !!(window.Store && Store.Settings.get("tts")); },
+      say: function (text, force) {
+        if (!force && !(window.Store && Store.Settings.get("tts"))) return;
+        text = String(text || "").replace(/\s+/g, " ").trim();
+        if (text) try { nativeTTS.speak(text); } catch (e) { /* yok say */ }
+      },
+      stop: function () { try { nativeTTS.stop(); } catch (e) { /* yok say */ } }
+    };
+    return;
+  }
   var voice = null;
 
   function pickVoice() {

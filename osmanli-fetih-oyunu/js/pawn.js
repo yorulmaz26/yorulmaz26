@@ -22,6 +22,17 @@
     root.style.top = p.y + "px";
   }
 
+  /** yürürken toz bulutu, denizde dalga izi */
+  function dust(sea) {
+    if (!root.parentNode) return;
+    var d = document.createElement("div");
+    d.className = "dust" + (sea ? " sea" : "");
+    d.style.left = (pos.x + (Math.random() - 0.5) * 10) + "px";
+    d.style.top = (pos.y + (sea ? 0 : 4) + (Math.random() - 0.5) * 6) + "px";
+    root.parentNode.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1200);
+  }
+
   function setSea(on) { root.classList.toggle("at-sea", !!on); }
   function setFacing(dx) { if (Math.abs(dx) > 1) root.classList.toggle("face-left", dx < 0); }
   function show(on) { root.style.display = on ? "" : "none"; }
@@ -40,7 +51,7 @@
     });
     return new Promise(function (resolve, reject) {
       if (!segs.length) { if (onProgress) onProgress(1); return resolve(); }
-      var t0 = null, dur = total / speed * 1000;
+      var t0 = null, dur = total / speed * 1000, lastDust = 0;
       root.classList.add("walking");
       function frame(now) {
         if (signal && signal.aborted) { root.classList.remove("walking"); return reject(signal.reason); }
@@ -54,6 +65,7 @@
         setPos({ x: seg.a.x + (seg.b.x - seg.a.x) * u, y: seg.a.y + (seg.b.y - seg.a.y) * u });
         setFacing(seg.b.x - seg.a.x);
         setSea(seg.sea);
+        if (el - lastDust > (seg.sea ? 170 : 110)) { lastDust = el; dust(seg.sea); }
         var bob = seg.sea ? Math.sin(el / 260) * 3 : -Math.abs(Math.sin(el / 150)) * 7;
         var tilt = seg.sea ? Math.sin(el / 400) * 4 : Math.sin(el / 150) * 3;
         figure.style.transform = "translateY(" + bob.toFixed(2) + "px) rotate(" + tilt.toFixed(2) + "deg)";

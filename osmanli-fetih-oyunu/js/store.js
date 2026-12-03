@@ -94,6 +94,11 @@
     return "﻿" + rows.map(function (r) { return r.map(csvCell).join(";"); }).join("\r\n");
   }
   function download(filename, text, mime) {
+    if (window.AndroidBridge) { // Android uygulaması: dosya "İndirilenler" klasörüne kaydedilir
+      var where = AndroidBridge.saveFile(filename, text, mime || "text/csv");
+      alert(where ? "Dosya kaydedildi:\n" + where : "Dosya kaydedilemedi.");
+      return;
+    }
     var blob = new Blob([text], { type: mime || "text/csv;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = filename;
