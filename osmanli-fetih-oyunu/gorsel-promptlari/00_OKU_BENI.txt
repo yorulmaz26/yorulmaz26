@@ -19,6 +19,8 @@ DOSYALAR
   12_baris_belgesi.txt           Barış duraklarında açılan küçük belge
   13_menu_arka_plani.txt         (İsteğe bağlı) Ana menü arka planı
   14_zafer_arka_plani.txt        (İsteğe bağlı) 1453 zafer ekranının arka planı
+  15_eksik_gorseller.txt         Kalan 6 görsel tek dosyada: yenilgi arka planı, Osmanlı barış belgesi,
+                                 üst kurdele, Doğru/Yanlış damgası, yıl/puan çerçevesi, zaman çizelgesi
 
 ORTAK STİL
   Bütün görseller haritalarınızla aynı tarzda olmalı: elle boyanmış gibi, sıcak ve canlı renkli,

@@ -1,0 +1,316 @@
+EKSİK GÖRSELLER – TEK DOSYA
+==========================
+
+Bu dosyada oyunda hâlâ kodla çizilen 6 görselin promptları var. Her görsel için 10 prompt.
+
+ÖNEMLİ: Önceki görsellerin çoğunda "şeffaf" arka plan, gri-beyaz dama deseni olarak resmin
+içine boyanmıştı. Bu yüzden bu promptlarda "plain pure white background" (düz beyaz arka plan)
+yazıyor. Beyaz arka planlı gönderin, arka planı ben temizlerim. Arka plan tabloları (1) zaten
+tam sahne olduğu için bu kural onlar için geçerli değil.
+
+İÇİNDEKİLER
+  1 – SEFER YARIM KALDI EKRANI ARKA PLANI
+  2 – BARIŞ / ANTLAŞMA BELGESİ (YENİSİ, OSMANLI ÜSLUBUNDA)
+  3 – ÜST ŞERİT (KURDELE)
+  4 – DOĞRU / YANLIŞ DAMGASI
+  5 – YIL VE PUAN PLAKALARI (ÇERÇEVE)
+  6 – ZAMAN ÇİZELGESİ (ALT ÇUBUK VE DURAK MADALYONLARI)
+
+
+##############################################################################
+GÖRSEL 1 – SEFER YARIM KALDI EKRANI ARKA PLANI
+##############################################################################
+
+Oyunda nerede kullanılıyor: Bir durakta 3 soru da yanlış cevaplanınca açılan "Sefer yarım kaldı" ekranının arkası.
+Şu anki görsel: Haritanın üstüne inen koyu bir gölge (görsel yok)
+Üretilecek dosya: assets/img/yenilgi_arka_plan.jpg
+Oran / boyut: 16:9 yatay (en az 1920×1080)
+Arka plan: Tam sahne (şeffaf değil)
+
+Dikkat edilecekler:
+  - Ortası sakin ve koyu kalsın. Ortada parşömen kart duracak, figürleri kenarlara koyun.
+  - Hüzünlü ama umut bırakan bir hava olsun: alacakaranlık, yağmur, sis. Kan ve vahşet olmasın (okul projesi).
+  - Ordu kıyafetleri 14.–15. yüzyıl Osmanlı: beyaz börk/sarık, kaftan, yeşil ve kırmızı sancaklar.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, watermark, logo, gore, blood, corpses, modern objects, photo, 3D render, blurry, people in the center, bright cheerful colors
+
+--- PROMPT 1 ---
+Early Ottoman army retreating at dusk along a muddy road, tired soldiers in white börk caps and red kaftans walking away, green crescent banners lowered, distant castle on a hill under grey storm clouds, light rain, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 2 ---
+A lone fallen green Ottoman banner lying on a misty hillside at twilight, broken spears and a dented shield in the grass on the left, an army camp with dim campfires on the right, heavy clouds, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 3 ---
+Rainy evening outside the walls of a medieval Anatolian fortress, Ottoman soldiers with shields pulling back toward tents, wet ground reflecting torchlight, sombre blue and amber palette, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 4 ---
+Empty battlefield after a lost battle at sunset, smoke drifting, abandoned war drums and arrows stuck in the ground on the left side, a lone mounted commander looking back on the right side, melancholic mood, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 5 ---
+Ottoman war camp at night after a defeat, tents with green flags, soldiers sitting quietly by small fires, a commander studying a map by lantern light at the right edge, deep blue night with warm firelight, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 6 ---
+Foggy river crossing at dawn, Ottoman troops retreating over an old stone bridge on the left, crescent banners wet and drooping, distant mountains fading in mist, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 7 ---
+Autumn forest road in the rain, a column of Ottoman cavalry and infantry withdrawing into the distance, fallen orange leaves, grey sky with a single break of golden light suggesting hope, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 8 ---
+A ruined watchtower on a hill under a stormy purple sky, a torn green banner fluttering on its top, broken siege ladder on the left, crows in the sky, quiet and sad atmosphere, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 9 ---
+Wide view of a lost siege: high Byzantine-style city walls in grey mist in the far distance, small Ottoman camp with dim tents in the foreground corners, rain streaks, cold palette with warm lantern accents, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+--- PROMPT 10 ---
+Twilight valley with a winding road, weary Ottoman soldiers carrying banners rolled up, a war drum on a cart, setting sun hidden behind dark clouds, soft rays of light on the horizon, epic hand-painted digital painting, richly detailed historical strategy-game splash art, cinematic lighting, warm painterly colors, wide 16:9 composition, calm and darker center area, details concentrated at the left and right sides, no text, no logo
+
+
+##############################################################################
+GÖRSEL 2 – BARIŞ / ANTLAŞMA BELGESİ (YENİSİ, OSMANLI ÜSLUBUNDA)
+##############################################################################
+
+Oyunda nerede kullanılıyor: Barış duraklarında (1381 çeyiz ve satın alma, 1429 Germiyan mirası) açılan belge. Mühür altına basılır.
+Şu anki görsel: Latince yazılı, Avrupa armalı belge (tarihsel olarak uymuyor)
+Üretilecek dosya: assets/img/baris_belgesi.png
+Oran / boyut: 5:4 yatay (en az 1280×1024)
+Arka plan: Düz beyaz arka plan (oyun temizler)
+
+Dikkat edilecekler:
+  - Osmanlı ahitnamesi gibi: üstte altın tezhipli başlık alanı, onun içinde özgün altın tuğra süsü.
+  - Yazı satırları okunamayan, Arap harfini andıran soyut hat çizgileri olsun. Latin harfi, Latince, Avrupa arması, kartal, taç OLMASIN.
+  - Alt ortada boş bir altın halka ya da madalyon bırakın. Oyun mührü tam oraya basıyor.
+  - Gerçek bir padişah tuğrasını kopyalamayın, süs özgün olsun.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  latin letters, english text, readable text, european heraldry, eagle, crown, coat of arms, cross, watermark, signature, modern objects, photo, 3D render, blurry, cropped
+
+--- PROMPT 1 ---
+An Ottoman ahidname peace treaty document on cream paper, gold illuminated header panel with an original golden tughra-like ornament, lines of abstract flowing Arabic-style calligraphy that is not readable, an empty golden ring medallion at the bottom center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Ottoman imperial decree parchment with rich tezhip illumination in gold, lapis blue and red, rumi and hatayi floral border, illegible decorative script lines, a blank circular gold frame at the bottom center for a wax seal, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Aged Ottoman treaty scroll laid flat, slightly curled corners, golden floral corner ornaments, abstract calligraphy strokes in black and gold ink, a small empty gold wreath at the lower middle, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Ottoman marriage and dowry agreement document from the 14th century, cream paper with gold leaf border of tulips and carnations, unreadable script lines, an empty round gold medallion at the bottom, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Formal Ottoman document with an ornate arched header in gold and blue, soft paper texture, rows of abstract Arabic-style flourish lines, bottom center left empty inside a gold ring, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Illuminated Ottoman berat (charter) on parchment, gold sunburst ornament at the top, delicate floral margins, decorative script lines that cannot be read, a blank gold-rimmed circle for a seal at the lower center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Ottoman Turkish inheritance deed on old paper, red and gold rumi motif border, faded ink calligraphy-like lines, a plain golden oval frame at the bottom center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Elegant Ottoman peace charter on ivory paper, golden cloud-band (çintemani) border, abstract calligraphic lines, top center golden ornamental emblem, lower center empty gold medallion, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Seljuk-Ottoman style decree document, turquoise and gold geometric border, abstract flowing script, empty circular space framed in gold near the bottom edge, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Ottoman treaty parchment with torn soft edges, gold illuminated corners, warm sepia tones, calligraphy-like strokes without real letters, a small vacant gold ring at the bottom middle, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, on a plain pure white background, centered, full object visible, no cropping
+
+
+##############################################################################
+GÖRSEL 3 – ÜST ŞERİT (KURDELE)
+##############################################################################
+
+Oyunda nerede kullanılıyor: Yürüyüş başlarken ekranın üstünde çıkan "1337 – İznik ve İzmit'e sefer" yazısının zemini.
+Şu anki görsel: Düz kırmızı CSS şeridi
+Üretilecek dosya: assets/img/kurdele.png
+Oran / boyut: 4:1 yatay (en az 1536×384)
+Arka plan: Düz beyaz arka plan (oyun temizler)
+
+Dikkat edilecekler:
+  - Yazısız olsun, yazıyı oyun koyar. Ortası düz ve geniş olsun, uçları çatallı (kırlangıç kuyruğu) ya da kıvrık olsun.
+  - Tam karşıdan, düz bakış. Kurdele simetrik olsun.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, words, watermark, logo, perspective, tilted, curved heavily, cropped ends, background scenery
+
+--- PROMPT 1 ---
+A horizontal red silk banner ribbon with swallow-tail forked ends, thin gold embroidered border along the top and bottom edges, wide flat empty center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Ottoman style crimson ribbon banner with folded ends behind, small gold crescent ornaments at both tips, plain empty middle area, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Long deep red velvet ribbon with gold trim and gold tassels hanging at both ends, straight horizontal, blank center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Medieval scroll-style ribbon banner in dark red with rolled ends, golden rumi pattern trim, empty flat center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Red and gold heraldic banner ribbon, slight fabric folds at the ends only, the center part is straight and plain for text, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+A burgundy cloth banner with V-shaped notched ends, a thin gold tulip pattern border, empty center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Horizontal red military pennant ribbon with gold fringe at the bottom edge, ends folded back with shadows, blank middle, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Rich crimson ribbon with dark red folded tails, thin double gold line border, gentle sheen on silk, empty middle, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Ottoman campaign banner ribbon, red fabric with small gold çintemani dots near the ends, plain central area, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Simple elegant red ribbon banner with gold edges and forked tails, painted game UI style, flat and symmetrical, empty center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+
+##############################################################################
+GÖRSEL 4 – DOĞRU / YANLIŞ DAMGASI
+##############################################################################
+
+Oyunda nerede kullanılıyor: Fermanda cevaptan sonra beliren "DOĞRU!" (yeşil) ve "YANLIŞ" (kırmızı) damgaları.
+Şu anki görsel: Çerçeveli düz yazı
+Üretilecek dosyalar: assets/img/damga_yesil.png, assets/img/damga_kirmizi.png
+Oran / boyut: 3:2 yatay (en az 1200×800)
+Arka plan: Düz beyaz arka plan (oyun temizler)
+
+Dikkat edilecekler:
+  - Yazısız, içi boş bir mürekkep damgası çerçevesi olsun. Yazıyı oyun koyar.
+  - Aynı promptu iki kez üretin: bir kez yeşil (green ink), bir kez kırmızı (red ink). Prompttaki COLOR yerine green ya da red yazın.
+  - Mürekkep kenarları hafif dağınık, eski damga gibi olsun ama çerçeve net seçilsin.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, numbers, words, watermark, logo, paper background texture, photo, 3D, cropped
+
+--- PROMPT 1 ---
+An empty rectangular COLOR ink stamp frame with rounded corners and a double border line, grungy uneven ink edges, center completely empty, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Vintage COLOR ink seal imprint, oval shape with a thick outer ring and thin inner ring, distressed texture, blank inside, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Ottoman style COLOR stamp frame, rectangle with small decorative star ornaments in the four corners, worn ink texture, empty center, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+An empty COLOR approval stamp, rectangle with notched corners, double outline, slightly faded ink with speckles, nothing written inside, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+COLOR ink stamp border with tiny floral ornaments on the left and right sides, wide empty center for a word, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Hand-stamped COLOR ink frame on white, slightly rotated feel but kept straight, rough edges, double line rectangle, blank, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Old official COLOR stamp, rectangle with a thin inner dotted line, cracked ink texture, empty middle, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+COLOR ink cartouche stamp, elongated hexagon shape, double outline, distressed vintage texture, no text inside, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Simple bold COLOR ink stamp frame, thick border, uneven ink pressure, white empty center, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+COLOR wax-ink style stamp imprint, rectangle with small crescent ornaments at the left and right ends, worn edges, blank inside, rubber stamp ink imprint, hand-painted digital illustration, game UI asset, front view, flat, on a plain pure white background, centered, full object visible, no cropping
+
+
+##############################################################################
+GÖRSEL 5 – YIL VE PUAN PLAKALARI (ÇERÇEVE)
+##############################################################################
+
+Oyunda nerede kullanılıyor: Sol üstteki yıl / hükümdar kutusu ve sağ üstteki PUAN kutusu.
+Şu anki görsel: Parşömen dokulu, ince altın çizgili kutu
+Üretilecek dosya: assets/img/plaka.png
+Oran / boyut: 4:3 yatay (en az 1024×768)
+Arka plan: Düz beyaz arka plan (oyun temizler)
+
+Dikkat edilecekler:
+  - Yazısız olsun. İçi açık renk parşömen ya da düz krem olsun, üstüne oyun yazı koyacak.
+  - Süsler KÖŞELERDE toplansın, kenarlar düz ve her yerde aynı olsun. Oyun çerçeveyi farklı boyutlara esnetecek (köşeler sabit, kenarlar uzar).
+  - Çerçeve ince olsun (görselin en fazla %12'si). Kalın çerçeve küçük kutuda yazıya yer bırakmaz.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, numbers, watermark, logo, perspective, tilted, ornaments in the middle of the edges, thick heavy frame, cropped
+
+--- PROMPT 1 ---
+A rectangular game UI plaque with a thin polished gold frame, ornate filigree only in the four corners, straight plain edges, cream parchment inside, empty, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Ottoman style rectangular panel, gold frame with small rumi leaf ornaments at each corner, dark brown inner line, plain light parchment center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Thin gold and dark wood frame with tiny gold rivets in the corners, uniform straight sides, empty beige parchment center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Rectangular nameplate with a gold bevelled border and decorative corner brackets, aged paper interior, no text, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Elegant Ottoman UI frame, gold outer line, thin red inner line, small tulip ornaments in each corner, plain cream center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Bronze-gold rectangular frame with engraved corner rosettes, simple consistent edges, empty parchment panel, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Game HUD plaque, gold frame with corner pieces shaped like small crescents, plain straight edges, light parchment inside, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Rectangular gold frame with a subtle green enamel inner stripe, ornamental corners, blank warm parchment center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Ornate but thin gold border with filigree corners and a soft drop shadow, empty cream panel inside, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Simple strong gold frame with four corner jewels (small red gems), straight edges, empty aged-paper center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+
+##############################################################################
+GÖRSEL 6 – ZAMAN ÇİZELGESİ (ALT ÇUBUK VE DURAK MADALYONLARI)
+##############################################################################
+
+Oyunda nerede kullanılıyor: Ekranın altındaki 1299–1453 yıl çizelgesi: uzun çubuk ve her yılın küçük yuvarlak işareti.
+Şu anki görsel: Düz kahverengi çubuk ve CSS ile çizilen renkli noktalar
+Üretilecek dosyalar: assets/img/cizelge_cubuk.png, assets/img/durak_bos.png, assets/img/durak_gecildi.png, assets/img/durak_kaybedildi.png, assets/img/durak_simdiki.png
+Oran / boyut: Çubuk: 8:1 yatay (en az 2048×256). Madalyonlar: 1:1 kare (en az 512×512)
+Arka plan: Düz beyaz arka plan (oyun temizler)
+
+Dikkat edilecekler:
+  - Çubuk: Uçları süslü, ortası her yerde aynı olsun. Oyun ortasını ekran genişliğine esnetecek.
+  - Madalyonlar: Aynı madalyonun 4 rengi gerekir. Prompttaki COLOR yerine sırayla yazın:
+    durak_bos.png        → dark bronze, empty and unlit
+    durak_gecildi.png    → emerald green
+    durak_kaybedildi.png → crimson red
+    durak_simdiki.png    → bright shining gold with a soft glow
+  - Madalyonlarda yazı ve sayı olmasın (yılları oyun yazar). Küçük boyda (20–30 piksel) okunacakları için sade olsunlar.
+  - Promptlar 1–5 çubuk, 6–10 madalyon içindir.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, numbers, watermark, logo, perspective, tilted, cropped, busy details
+
+--- PROMPT 1 ---
+A long horizontal timeline bar made of dark polished wood with thin gold rails along the top and bottom, ornate gold caps at both ends, uniform plain middle section, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Very long horizontal gold and bronze rail, slim, with decorative finials shaped like small crescents at both ends, consistent straight middle, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Horizontal Ottoman ornamental strip, dark brown leather band with gold stitched edges, small gold tulip ornaments at the two ends only, plain repeating middle, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Slim horizontal wooden beam with brass bands near both ends and gold knob end caps, smooth uniform center, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Long horizontal parchment ribbon strip with gold edges, rolled ends, plain center, flat front view, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+A small round medallion token, COLOR enamel center, thin gold rim, simple and bold, readable at tiny size, no symbols, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Round gem-like button, COLOR polished stone inside a gold bezel, soft highlight on top, plain, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Small circular Ottoman medal, COLOR center with a tiny gold eight-pointed star, gold beaded rim, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Round game UI node marker, COLOR glossy center, dark outline, thin gold ring, flat front view, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Minimal round seal-like token, COLOR enamel with a subtle radial shine, gold edge, very clean shape, game UI asset, hand-painted digital illustration, rich historical strategy-game style, warm saturated colors, polished gold metal, soft painterly shading, front view, flat straight-on angle, symmetrical, on a plain pure white background, centered, full object visible, no cropping
