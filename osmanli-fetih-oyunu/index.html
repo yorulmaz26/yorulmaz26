@@ -64,14 +64,16 @@
           <button class="btn btn-shield" id="btnStart" type="button">Başla</button>
         </div>
         <div class="btn-row">
-          <button class="btn btn-seal btn-red" id="btnHowto" type="button">Nasıl Oynanır</button>
-          <button class="btn btn-seal btn-red" id="btnAbout" type="button">Hakkında</button>
-          <button class="btn btn-seal btn-red" id="btnSettings" type="button">Ayarlar</button>
-        </div>
-        <div class="btn-row">
+          <button class="btn btn-seal" id="btnPractice" type="button">Tekrar <span class="cnt" id="prBadge"></span></button>
+          <button class="btn btn-seal" id="btnEnc" type="button">Ansiklopedi</button>
           <button class="btn btn-seal" id="btnAssess" type="button">Ön / Son Test</button>
           <button class="btn btn-seal" id="btnScores" type="button">Şeref Defteri</button>
-          <button class="btn btn-seal" id="btnTeacher" type="button">Öğretmen</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-seal btn-red" id="btnHowto" type="button">Nasıl Oynanır</button>
+          <button class="btn btn-seal btn-red" id="btnSettings" type="button">Ayarlar</button>
+          <button class="btn btn-seal btn-red" id="btnTeacher" type="button">Öğretmen</button>
+          <button class="btn btn-seal btn-red" id="btnAbout" type="button">Hakkında</button>
         </div>
       </div>
       <p class="menu-foot">TÜBİTAK Projesi · Eğitim amaçlı tarih oyunu</p>
@@ -89,6 +91,7 @@
         <li>Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür.</li>
         <li>Yanlış cevapta aynı durak için yeni bir soru gelir. Bir durakta <b>3 hakkın</b> var; üçü de yanlış olursa sefer yarım kalır.</li>
         <li>Puan: ilk denemede <b>100</b>, ikincide <b>60</b>, üçüncüde <b>30</b>. Kolay modda ve şık ipucu kullanılınca puanın yarısı alınır.</li>
+        <li>Yanlış yaptığın sorular ana menüdeki <b>Tekrar</b> bölümünde birikir; oradan savaşsız hızlı tekrar yapabilirsin. <b>Ansiklopedi</b>'de kişileri, savaşları, beylikleri ve şehirleri okuyabilirsin.</li>
         <li>Oyun her duraktan sonra kendiliğinden kaydedilir. Tarayıcıyı kapatsan da ana menüdeki <b>Devam Et</b> ile kaldığın yerden sürdürürsün.</li>
         <li>Her oyunda sorular değişir. Oyun sonunda <b>Öğrendiklerin</b> ekranında yanlış yaptığın soruların doğru cevaplarını ve açıklamalarını görürsün.</li>
       </ol>
@@ -169,7 +172,10 @@
       <h2>Öğrendiklerin</h2>
       <p class="subtitle">Yanlış cevapladığın soruların doğru cevapları</p>
       <div class="scroll-box" id="reviewList"></div>
-      <button class="btn btn-shield" id="reviewBack" type="button">Geri</button>
+      <div class="btn-row">
+        <button class="btn btn-seal" id="reviewPractice" type="button">Bu Soruları Tekrar Et</button>
+        <button class="btn btn-seal btn-red" id="reviewBack" type="button">Geri</button>
+      </div>
     </div>
   </section>
 
@@ -220,6 +226,60 @@
         <div class="badge-strip" id="asBadges"></div>
         <button class="btn btn-shield" id="asDoneBack" type="button">Ana Menü</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Tekrar modu -->
+  <section id="practice" class="screen">
+    <div class="screen-card practice-card">
+      <div id="prIntro">
+        <h2>Tekrar</h2>
+        <p class="as-lead">Savaş ve harita olmadan soruları hızlıca tekrar et. Her sorudan sonra doğru cevabı ve açıklamasını görürsün; puan verilmez.</p>
+        <div class="pr-opt">
+          <div><b>Yanlışlarım</b><small>Oyunda yanlış yaptığın sorular. Doğru bildiğin soru listeden çıkar.</small></div>
+          <button class="btn btn-seal" id="prMine" type="button">Başla (<span id="prCount">0</span>)</button>
+        </div>
+        <p class="hint" id="prMineNote"></p>
+        <div class="pr-opt">
+          <div><b>Karışık tekrar</b><small>Seçtiğin dönemden rastgele 10 soru.</small><select id="prEra" aria-label="Dönem"></select></div>
+          <button class="btn btn-seal" id="prMixed" type="button">Başla</button>
+        </div>
+        <button class="btn btn-shield" id="prBack" type="button">Geri</button>
+      </div>
+      <div id="prRun" hidden>
+        <div class="as-top"><span id="prTitle"></span><span id="prNo"></span></div>
+        <div class="as-bar"><i id="prBar"></i></div>
+        <div class="pr-year" id="prYear"></div>
+        <p class="as-q" id="prQ"></p>
+        <div class="ferman-choices on as-choices" id="prChoices" role="group" aria-label="Şıklar"></div>
+        <div class="ferman-feedback" id="prFb"><div class="stamp" id="prStamp"></div><div class="fb-text" id="prFbText"></div></div>
+        <button class="btn btn-seal btn-go" id="prNext" type="button" hidden>Sonraki Soru</button>
+        <div><button class="as-quit" id="prQuit" type="button">Tekrarı bırak</button></div>
+      </div>
+      <div id="prDone" hidden>
+        <h2>Tekrar bitti</h2>
+        <div class="stats" id="prStats"></div>
+        <p class="as-lead" id="prMsg"></p>
+        <div class="btn-row">
+          <button class="btn btn-seal" id="prAgain" type="button">Yeniden Tekrar</button>
+          <button class="btn btn-seal btn-red" id="prDoneBack" type="button">Ana Menü</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ansiklopedi -->
+  <section id="enc" class="screen">
+    <div class="screen-card enc-card">
+      <h2>Ansiklopedi</h2>
+      <div class="enc-tools">
+        <input id="encSearch" type="search" placeholder="Ara: Orhan, Kosova, Bursa…" aria-label="Ansiklopedide ara" autocomplete="off" spellcheck="false">
+        <div class="seg enc-tabs" id="encTabs">
+          <button type="button" data-c="" class="on">Hepsi</button><button type="button" data-c="kisi">Kişiler</button><button type="button" data-c="savas">Savaşlar</button><button type="button" data-c="devlet">Devletler</button><button type="button" data-c="sehir">Şehirler</button>
+        </div>
+      </div>
+      <div class="scroll-box" id="encList"></div>
+      <button class="btn btn-shield" id="encBack" type="button">Geri</button>
     </div>
   </section>
 
@@ -348,7 +408,10 @@
   <script src="js/pawn.js"></script>
   <script src="js/battle.js"></script>
   <script src="js/ferman.js"></script>
+  <script src="data/ansiklopedi.js"></script>
   <script src="js/assess.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/encyclopedia.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

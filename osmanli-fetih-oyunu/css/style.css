@@ -298,7 +298,7 @@ body.hud-top #banner { top: 58px; }
 .screen.open { display: flex; animation: fadeIn .4s ease; }
 #gameover { background: radial-gradient(ellipse at center, rgba(20,10,0,.15) 30%, rgba(10,5,0,.6)), url("../assets/img/yenilgi_arka_plan.jpg") center / cover no-repeat, #1a1008; }
 /* Arka plan tabloları: assets/img/menu_arka_plan.jpg, zafer_arka_plan.jpg */
-#menu, #howto, #about, #settings, #assess, #scores, #teacher, #report { background: radial-gradient(ellipse at center, rgba(20,10,0,.05) 30%, rgba(10,5,0,.55)), url("../assets/img/menu_arka_plan.jpg") center / cover no-repeat, #2a1a0c; }
+#menu, #howto, #about, #settings, #assess, #scores, #teacher, #report, #practice, #enc { background: radial-gradient(ellipse at center, rgba(20,10,0,.05) 30%, rgba(10,5,0,.55)), url("../assets/img/menu_arka_plan.jpg") center / cover no-repeat, #2a1a0c; }
 #victory { background: radial-gradient(ellipse at center, rgba(20,10,0,.1) 30%, rgba(10,5,0,.6)), url("../assets/img/zafer_arka_plan.jpg") center / cover no-repeat, #2a1a0c; }
 @keyframes fadeIn { from { opacity: 0; } }
 .screen-card {
@@ -726,3 +726,51 @@ html { touch-action: manipulation; }
   .menu-card .btn-row .btn-seal { min-height: 52px; }
 }
 .ferman:has(.ferman-order.answered) .tugra, .ferman:has(.ferman-order.on) .tugra { display: none; }
+
+/* ---------- tekrar modu ---------- */
+.practice-card { width: min(820px, 94vw); display: flex; flex-direction: column; max-height: calc(100vh - var(--tl-h) - 40px); }
+.practice-card h2 { margin: 0 0 8px; font-size: clamp(30px, 5vh, 44px); color: #6b130f; }
+.pr-opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; padding: 10px 14px; margin: 8px 0;
+  border: 2px solid rgba(120,80,30,.4); border-radius: 8px; background: rgba(255,250,235,.45); }
+.pr-opt b { font-size: 21px; color: #5a1a0e; }
+.pr-opt small { display: block; font-size: 15px; color: var(--ink-soft); }
+.pr-opt select { margin-top: 6px; font-family: inherit; font-size: 16px; padding: 4px 8px; border-radius: 6px; border: 2px solid rgba(110,70,30,.55); background: rgba(255,252,240,.85); color: var(--ink); }
+.pr-opt .btn-seal { min-width: 150px; flex: 0 0 auto; }
+#prIntro > .btn { display: block; margin: 10px auto 0; }
+#prIntro .hint { margin: -2px 0 4px; font-size: 15px; color: var(--ink-soft); }
+.pr-year { font-size: 15px; color: #9e1b1b; font-weight: bold; letter-spacing: .06em; }
+#prRun .as-q { margin-top: 2px; }
+#prRun .ferman-feedback { margin-top: 10px; }
+#prNext { margin-top: 10px; }
+#prNext[hidden] { display: none; }
+#prChoices.answered .choice:not(.right):not(.wrong) { opacity: .5; }
+.btn .cnt:not(:empty) { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; margin-left: 4px; border-radius: 12px;
+  background: #9e1b1b; color: #fff4d4; font-size: 14px; border: 2px solid var(--gold); vertical-align: 2px; }
+.review-card .btn-row { flex: 0 0 auto; }
+
+/* ---------- ansiklopedi ---------- */
+.enc-card { width: min(980px, 96vw); display: flex; flex-direction: column; max-height: calc(100vh - var(--tl-h) - 40px); }
+.enc-card h2 { margin: 0 0 8px; font-size: clamp(30px, 5vh, 44px); color: #6b130f; }
+.enc-tools { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+#encSearch { flex: 1 1 240px; max-width: 340px; font-size: 18px; padding: 6px 12px; border-radius: 6px; border: 2px solid rgba(110,70,30,.55); background: rgba(255,252,240,.8); color: #1f1208; font-family: inherit; outline: none; }
+#encSearch:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(201,160,67,.55); }
+.enc-tabs button { font-size: 15px; padding: 6px 12px; min-height: 38px; }
+#encList { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; align-content: start; }
+#encList .review-empty { grid-column: 1 / -1; }
+.enc-item { padding: 10px 14px; border-radius: 8px; background: rgba(255,250,235,.55); border: 1px solid rgba(120,80,30,.35); border-left: 6px solid #7c1214; }
+.enc-item.cat-savas { border-left-color: #9e5b14; }
+.enc-item.cat-devlet { border-left-color: #1d6b3c; }
+.enc-item.cat-sehir { border-left-color: #2b5d8c; }
+.enc-item header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.enc-item header b { font-size: 20px; color: #5a1a0e; }
+.enc-years { font-size: 15px; color: var(--ink-soft); }
+.enc-cat { margin-left: auto; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.enc-item p { margin: 4px 0 6px; font-size: 16px; line-height: 1.45; }
+.enc-item footer { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--ink-soft); }
+.enc-item footer a { color: #6b130f; }
+.enc-card > .btn { display: block; margin: 4px auto 0; flex: 0 0 auto; }
+body.fs-2 .enc-item p, body.fs-3 .enc-item p { font-size: calc(16px * var(--fs)); }
+
+/* 4'lü menü satırları */
+.menu-card .btn-row .btn-seal { min-width: 150px; padding-left: 20px; padding-right: 20px; font-size: 16px; }
+.menu-card { max-width: min(760px, 96vw); }

@@ -164,12 +164,12 @@
   }
 
   /* ---------- ekranlar ---------- */
-  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review", "settings", "assess", "scores", "teacher", "report"];
-  var MENU_SCREENS = ["menu", "howto", "about", "settings", "assess", "scores", "teacher"];
+  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review", "settings", "assess", "scores", "teacher", "report", "practice", "enc"];
+  var MENU_SCREENS = ["menu", "howto", "about", "settings", "assess", "scores", "teacher", "practice", "enc"];
   function showScreen(id) {
     SCREENS.forEach(function (s) { $(s).classList.toggle("open", s === id); });
     document.body.classList.toggle("in-menu", MENU_SCREENS.indexOf(id) >= 0);
-    if (id === "menu") refreshContinue();
+    if (id === "menu") { refreshContinue(); var n = Practice.count(); $("prBadge").textContent = n ? n : ""; }
     if (window.Speech && id) Speech.stop();
     var first = id && $(id).querySelector("button");
     if (first) setTimeout(function () { first.focus(); }, 80);
@@ -380,6 +380,7 @@
       if (!skipped) game.answered++;
       if (attempt === 0 && game.st.first[s.year] == null) game.st.first[s.year] = ok && !skipped;
 
+      if (!skipped && qt === "text") { if (ok) Store.Mistakes.remove(s.year, q.q); else Store.Mistakes.add(s.year, q.q); }
       if (ok) {
         setState("CORRECT");
         var pts = skipped ? 0 : (POINTS[attempt] != null ? POINTS[attempt] : 10);
@@ -474,6 +475,7 @@
     }
     list.innerHTML = h;
     list.scrollTop = 0;
+    $("reviewPractice").style.display = Practice.count() ? "" : "none";
     showScreen("review");
   }
 
@@ -766,6 +768,9 @@
       b.onclick = function () { SFX.unlock(); setSetting(b.parentNode.getAttribute("data-set"), b.getAttribute("data-v")); SFX.play("click"); };
     });
     $("btnAssess").onclick = function () { SFX.play("click"); saveProfile(); Assess.open(); };
+    $("btnPractice").onclick = function () { SFX.play("click"); saveProfile(); Practice.open(); };
+    $("btnEnc").onclick = function () { SFX.play("click"); Encyclopedia.open(); };
+    $("reviewPractice").onclick = function () { SFX.play("click"); Practice.openMistakes(); };
     $("btnScores").onclick = function () { SFX.play("click"); saveProfile(); showScores(); };
     $("scoresBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
     $("btnTeacher").onclick = function () { SFX.play("click"); showTeacher(); };
@@ -857,6 +862,8 @@
     var prof = Store.Profile.get();
     $("plName").value = prof.name; $("plCls").value = prof.cls;
     Assess.init({ showScreen: showScreen, renderBadges: renderBadges });
+    Practice.init({ showScreen: showScreen, home: goMenu });
+    Encyclopedia.init({ showScreen: showScreen });
     applySettings();
     document.addEventListener("soundchange", applySettings);
     setDiff(game.diff);

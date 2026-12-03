@@ -14,6 +14,8 @@ Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her dur
 - **Öğretmen ekranı:** Bütün test ve oyun sonuçları, ön/son test ortalamaları. *CSV İndir* düğmesi Excel'de açılan bir dosya verir (Türkçe Excel için `;` ayraçlı, UTF-8).
 - **Rapor:** Oyun bitince (ya da sefer yarım kalınca) *Rapor* düğmesi; puan, dönemlere göre başarı, tekrar edilmesi gereken konular. *Yazdır / PDF* ile çıktı alınır.
 - **Kalıcı kayıt:** Oyun her duraktan önce kaydedilir; tarayıcı kapansa da ana menüdeki *Devam Et* ile sürer.
+- **Tekrar modu:** Oyunda yanlış yapılan yazılı/şıklı sorular öğrenci adına kaydedilir. Ana menüdeki *Tekrar* düğmesindeki sayı bunları gösterir. Savaş ve harita olmadan şıklı tekrar yapılır, doğru bilinen soru listeden çıkar. Ayrıca seçilen dönemden 10 soruluk karışık tekrar yapılabilir. "Öğrendiklerin" ekranındaki *Bu Soruları Tekrar Et* düğmesi de buraya götürür.
+- **Ansiklopedi:** Kişiler, savaşlar, devletler/beylikler ve şehirler için kısa bilgi kartları (`data/ansiklopedi.js`). Arama kutusu Türkçe harflere duyarsızdır; her kartta oyundaki durak yılı ve TDV kaynak bağlantısı vardır.
 - **Şeref defteri ve rozetler:** En yüksek 10 puan ve 10 rozet (Kuruluş Beyi, Rumeli Akıncısı, Fatih, Harita Ustası, Gelişim...).
 - **Fetret Devri (1406):** Artık bu durakta da 6 soru var (savaş animasyonu olmadan).
 - **Ayarlar:** Ses, müzik, soruları sesli okuma (tarayıcının Türkçe sesiyle; Windows'ta "Tolga"), yazı boyutu (3 kademe), renk körlüğüne uygun renkler (doğru mavi, yanlış turuncu; şıklarda ✔/✖ işareti), can sistemi.
@@ -61,8 +63,11 @@ osmanli-fetih-oyunu/
 │   ├── audio.js    Web Audio ile sentez sesler, müzik, sessize alma
 │   ├── store.js    kalıcı veriler: öğrenci, ayarlar, kayıtlı oyun, sonuçlar, rozetler, CSV
 │   ├── assess.js   ön test / son test
+│   ├── practice.js tekrar modu
+│   ├── encyclopedia.js ansiklopedi ekranı
 │   └── speech.js   soruları sesli okuma
 ├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG, ön/son test listesi (ASSESS)
+├── data/ansiklopedi.js  ansiklopedi maddeleri (ENCYCLOPEDIA)
 ├── araclar/        muzik_uret.py (müzikleri yeniden üretmek için)
 └── assets/
     ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)

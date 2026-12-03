@@ -144,8 +144,23 @@
     clear: function () { del("kf_badges"); }
   };
 
+  /* ---------- yanlış yapılan sorular (Tekrar modu için, öğrenci başına) ---------- */
+  var Mistakes = {
+    list: function (key) { return (get("kf_mistakes", {})[key || Profile.key()]) || []; },
+    add: function (year, q) {
+      var all = get("kf_mistakes", {}), k = Profile.key(), l = all[k] || [];
+      if (!l.some(function (m) { return m.year === year && m.q === q; })) l.push({ year: year, q: q, n: 0 });
+      all[k] = l.slice(-200); set("kf_mistakes", all);
+    },
+    remove: function (year, q) {
+      var all = get("kf_mistakes", {}), k = Profile.key(), l = all[k] || [];
+      all[k] = l.filter(function (m) { return !(m.year === year && m.q === q); }); set("kf_mistakes", all);
+    },
+    clear: function () { del("kf_mistakes"); }
+  };
+
   window.Store = {
     get: get, set: set, del: del, Profile: Profile, Settings: Settings, Save: Save, Results: Results,
-    Scores: Scores, Badges: Badges, toCSV: toCSV, download: download, fmtDate: fmtDate, TYPE_NAMES: TYPE_NAMES
+    Scores: Scores, Badges: Badges, Mistakes: Mistakes, toCSV: toCSV, download: download, fmtDate: fmtDate, TYPE_NAMES: TYPE_NAMES
   };
 })();
