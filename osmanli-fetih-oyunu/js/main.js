@@ -145,14 +145,6 @@
   }
 
   /* ---------- oyunu başlat ---------- */
-  function rebuildFlags(upToExclusive) {
-    MapView.clearFlags();
-    for (var i = 0; i < upToExclusive; i++) {
-      var s = STAGES[i];
-      if (s.lost) s.lost.forEach(function (y) { MapView.removeFlags([y]); });
-      if (s.type === "battle" || s.type === "peace") MapView.plantFlag(s.target, s.year);
-    }
-  }
 
   function startGame(fromStage, skipIntro) {
     var signal = newRun();
@@ -194,7 +186,7 @@
       if (!game.t0) game.t0 = Date.now();
       if (isGlobal()) game.lives = 3;
       await MapView.setMap(prev.map);
-      rebuildFlags(fromStage);
+      MapView.clearFlags(); // haritalar fethedilen yerlerin sancaklarını zaten gösteriyor
       Pawn.setPos(prev.target);
       setYear(prev.year); setRuler(prev.ruler);
       setScore(game.score, true);
@@ -215,6 +207,7 @@
 
     /* MARCH */
     setState("MARCH");
+    MapView.fadeFlags(); // önceki fethin sancağı kalkar; yeni harita kendi sancaklarını gösterir
     setTimeline(i, i + 1, 0);
     showBanner(s.year + " – " + (s.march || s.place));
     SFX.play("march");
@@ -241,7 +234,6 @@
 
     /* CONQUEST_TRANSITION */
     setState("CONQUEST_TRANSITION");
-    if (s.lost) MapView.removeFlags(s.lost);
     await MapView.reveal(s.map, s.target, CONFIG.transitionMs, signal);
     setRuler(s.ruler);
     setTimeline(i + 1, i + 1);
@@ -363,7 +355,7 @@
   async function victory(signal) {
     setState("VICTORY");
     var s = STAGES[STAGES.length - 1];
-    MapView.plantFlag(s.target, "victory", true);
+    MapView.plantFlag({ x: s.target.x + 45, y: s.target.y + 45 }, "victory", true);
     SFX.play("fanfare");
     for (var k = 0; k < 4; k++) {
       Battle.burst({ x: s.target.x + (Math.random() - .5) * 200, y: s.target.y + (Math.random() - .5) * 80 }, 50, Battle.GOLD, 7);

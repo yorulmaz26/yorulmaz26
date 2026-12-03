@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var W = 1536, H = 1024;
+  var RUMELI = { x: 36, y: 132 }; // harita dışındaki Balkan savaşlarının yapıldığı nokta (stages.js ile aynı)
   var stage, baseEl, nextEl, flagLayer, debugSvg, ringEl, cache = {};
   var scale = 1, offX = 0, offY = 0;
 
@@ -47,8 +48,6 @@
       g.fillStyle = "#5a2a10"; g.beginPath(); g.arc(p.x, p.y, 5, 0, 7); g.fill();
       g.font = "bold 17px Georgia, serif"; g.textAlign = "left"; g.fillText(p.n, p.x + 9, p.y - 7);
     });
-    g.save(); g.translate(25, 60); g.fillStyle = "#7a1d10"; g.font = "bold 16px Georgia, serif";
-    g.fillText("◀ Rumeli'ye", 6, 26); g.restore();
     return c.toDataURL("image/png");
   }
 
@@ -73,6 +72,9 @@
     baseEl = el("div", "map-layer", stage);
     nextEl = el("div", "map-layer map-next", stage);
     flagLayer = el("div", "flag-layer", stage);
+    var rumeli = el("div", "rumeli-sign", stage);
+    rumeli.innerHTML = "<span>Rumeli</span>";
+    rumeli.style.left = RUMELI.x + "px"; rumeli.style.top = RUMELI.y + "px";
     ringEl = el("div", "target-ring", stage);
     ringEl.innerHTML = "<span></span><span></span>";
     debugSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -165,6 +167,16 @@
     });
   }
   function clearFlags() { flagLayer.innerHTML = ""; flags = {}; }
+  /* Dikilen sancakları yavaşça kaldır (büyük zafer sancağı hariç) */
+  function fadeFlags() {
+    Object.keys(flags).forEach(function (k) {
+      var e = flags[k].el;
+      if (e.classList.contains("flag-big")) return;
+      delete flags[k];
+      e.classList.add("flag-fade");
+      setTimeout(function () { e.remove(); }, 700);
+    });
+  }
 
   /* Debug katmanı: bütün yollar ve hedefler */
   function drawDebug() {
@@ -214,7 +226,7 @@
 
   window.MapView = {
     W: W, H: H, init: init, layout: layout, load: load, setMap: setMap, reveal: reveal,
-    showRing: showRing, hideRing: hideRing, plantFlag: plantFlag, removeFlags: removeFlags, clearFlags: clearFlags,
+    showRing: showRing, hideRing: hideRing, plantFlag: plantFlag, removeFlags: removeFlags, clearFlags: clearFlags, fadeFlags: fadeFlags,
     drawDebug: drawDebug, markDebugClick: markDebugClick, toMap: toMap, toScreen: toScreen,
     getScale: function () { return scale; }
   };

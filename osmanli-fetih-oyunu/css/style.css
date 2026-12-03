@@ -86,7 +86,18 @@ body.in-menu #viewport { filter: blur(4px) brightness(.75) sepia(.2); }
 /* ---------- sancak ---------- */
 .flag { position: absolute; width: 0; height: 0; z-index: 4; }
 .flag img { position: absolute; left: -4px; top: -57px; width: 46px; height: 59px; transform-origin: 4px 57px; animation: plant .7s cubic-bezier(.2,1.6,.4,1) both; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.45)); }
-.flag-big img { width: 150px; height: 193px; left: -13px; top: -186px; transform-origin: 13px 186px; }
+.flag-big img { width: 96px; height: 123px; left: -8px; top: -118px; transform-origin: 8px 118px; }
+.flag-fade img { animation: fadeOut .7s ease forwards; }
+@keyframes fadeOut { to { opacity: 0; transform: translateY(-10px); } }
+
+/* Rumeli işareti (harita dışındaki Balkan savaşları) */
+.rumeli-sign { position: absolute; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.rumeli-sign span {
+  position: absolute; left: -30px; top: 8px; padding: 3px 12px 3px 22px; white-space: nowrap;
+  font: bold 17px/1.2 var(--serif); color: #fff1c9; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(0,0,0,.7);
+  background: linear-gradient(180deg, #b52b27, #7c1214); border: 2px solid var(--gold);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); box-shadow: 0 3px 6px rgba(0,0,0,.4);
+}
 .flag-fall img { animation: fall .9s ease-in forwards; }
 @keyframes plant { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
 @keyframes fall { to { transform: rotate(85deg); opacity: 0; } }

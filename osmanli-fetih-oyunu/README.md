@@ -6,16 +6,15 @@ Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her dur
 
 ## Nasıl açılır?
 
-1. `assets/maps/` klasörüne haritaları kopyalayın (aşağıya bakın).
-2. `index.html` dosyasına **çift tıklayın**. İnternet gerekmez.
+`index.html` dosyasına **çift tıklayın**. İnternet gerekmez. 19 harita `assets/maps/` klasöründe hazırdır.
 
 Derleme adımı, framework, npm, CDN ya da dış font yoktur. Bütün dosyalar sıradan `<script>` etiketleriyle yüklenir, bu yüzden `file://` üzerinden çalışır. Chromium ile denendi; güncel Chrome, Edge ve Firefox'ta çalışması beklenir.
 
 **Klavye:** `Enter` cevap gönderir ya da "Devam/Fethet" düğmesine basar, `Esc` ana menüye döner.
 
-## Haritalar nereye konur?
+## Haritalar
 
-Zip içindeki `1_Osmanli_Serisi` klasörünün **içeriğini** `assets/maps/` klasörüne kopyalayın:
+Oyun, `Osmanli_Haritalari_Bolum1` ve `Bolum2` zip'lerindeki `1_Osmanli_Serisi` haritalarını kullanır. Hepsi `assets/maps/` klasöründedir:
 
 ```
 assets/maps/osmanli_1299.png
@@ -24,7 +23,9 @@ assets/maps/osmanli_1326.png
 assets/maps/osmanli_1453.png
 ```
 
-Haritalar 1536×1024 piksel olmalıdır. Bir harita dosyası bulunamazsa oyun durmaz. Onun yerine parşömen renkli, durak noktalarını gösteren bir **yedek harita** çizer ve üzerine "Harita dosyası bulunamadı: …" yazar. Bu sayede hangi dosyanın eksik olduğu hemen görülür. (Eksik harita için tarayıcı konsolunda `ERR_FILE_NOT_FOUND` uyarısı da görünür. Haritalar yerine konunca bu uyarı kaybolur.)
+`Bolum3` zip'indeki eski denemeler (`2_Eski_Denemeler`) ve Balkan haritası (`3_Balkan_Denemesi`) oyunda kullanılmaz.
+
+Haritalar 1536×1024 piksel olmalıdır. Haritalar fethedilen şehirlerin sancaklarını zaten gösterdiği için oyunun diktiği sancak yalnızca fetih anında görünür. Bir sonraki sefer başlayınca kalkar ve yeni haritanın kendi sancakları kalır. Bir harita dosyası bulunamazsa oyun durmaz. Onun yerine parşömen renkli, durak noktalarını gösteren bir **yedek harita** çizer ve üzerine "Harita dosyası bulunamadı: …" yazar. Bu sayede hangi dosyanın eksik olduğu hemen görülür. (Eksik harita için tarayıcı konsolunda `ERR_FILE_NOT_FOUND` uyarısı da görünür. Haritalar yerine konunca bu uyarı kaybolur.)
 
 ## Klasör yapısı
 
@@ -42,7 +43,7 @@ osmanli-fetih-oyunu/
 │   └── audio.js    Web Audio ile sentez sesler, sessize alma
 ├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG
 └── assets/
-    ├── maps/       harita PNG'leri (siz kopyalayacaksınız)
+    ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)
     ├── img/        piyon, kadırga, kılıç, sancak, mühür, tuğra süsü (SVG, kodla çizildi)
     ├── sfx/        isteğe bağlı (boş kalabilir)
     └── fonts/      isteğe bağlı (boş kalabilir)
@@ -97,7 +98,8 @@ Ek geliştirici kısayolları:
 - `index.html?stage=1402` → oyuna doğrudan o yılın durağından başlar (`?stage=11` gibi sıra numarası da olur).
 - `index.html?test=1` → cevap kontrolünün birim testlerini ve veri kontrolünü bir tabloda gösterir.
 - Bir duraktan geçerken `path` içinde `{x, y, sea: true}` olan noktaya giden bölüm denizdir; piyon orada kadırgaya dönüşür.
-- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol üstündeki "Rumeli'ye" okunda (x≈25, y≈60) yapılır.
+- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol kenarındaki kırmızı **"Rumeli"** işaretinde (x=36, y=132) yapılır. Haritalarda bu ok olmadığı için işareti oyun kendisi çizer. Yerini değiştirmek isterseniz hem `data/stages.js` içindeki üç durağın `target` değerini hem de `js/map.js` içindeki `RUMELI` değerini güncelleyin.
+- Anadolu ile Rumeli arasındaki seferlerde piyon Gelibolu'dan (x=50, y=235) Karesi kıyısına (x=190, y=320) kadırgayla geçer.
 
 ## Ekran boyutları
 

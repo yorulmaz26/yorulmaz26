@@ -2,6 +2,7 @@
  * Kuruluştan Fethe – durak verileri
  * ---------------------------------
  * Bütün koordinatlar 1536×1024 harita uzayındadır.
+ * Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol kenarındaki "Rumeli" işaretinde ({x:36, y:132}) yapılır.
  * Koordinatları düzeltmek için oyunda "D" tuşuyla geliştirici modunu açın,
  * haritaya tıklayın; tıklanan nokta ekranda ve konsolda {x, y} olarak yazar.
  *
@@ -69,18 +70,18 @@ window.STAGES = [
     { q: "Rumeli'ye geçişe öncülük eden Orhan Bey'in oğlu kimdir?", a: "Süleyman Paşa", answers: ["suleyman", "suleyman pasa"] },
     { q: "1354'te depremle surları yıkılınca alınan şehir hangisidir?", a: "Gelibolu", answers: ["gelibolu"] } ] },
 
- { year: 1362, place: "Edirne", type: "battle", ruler: "I. Murad", target: {x: 100, y: 55},
+ { year: 1362, place: "Edirne", type: "battle", ruler: "I. Murad", target: {x: 110, y: 88},
    march: "Edirne'ye sefer",
-   path: [{x: 80, y: 150}], map: "assets/maps/osmanli_1362.png",
+   path: [{x: 90, y: 165}], map: "assets/maps/osmanli_1362.png",
    info: "Edirne Lala Şahin Paşa komutasında alındı (tarihi tartışmalı: 1361-1369) ve sonra başkent oldu.",
    questions: [
     { q: "Edirne'yi fetheden Osmanlı komutanı kimdir?", a: "Lala Şahin Paşa", answers: ["lala sahin", "lala sahin pasa"] },
     { q: "1362'de tahta çıkan Osmanlı hükümdarı kimdir?", a: "I. Murad (Hüdavendigâr)", answers: ["1 murad", "murad", "murat", "1 murat", "murad hudavendigar", "1 murad hudavendigar", "hudavendigar"] },
     { q: "Rumeli'deki toprakları yönetmek için kurulan ilk beylerbeyliğin adı nedir?", a: "Rumeli Beylerbeyliği", answers: ["rumeli", "rumeli beylerbeyligi"] } ] },
 
- { year: 1371, place: "Çirmen", type: "battle", ruler: "I. Murad", target: {x: 25, y: 60},
+ { year: 1371, place: "Çirmen", type: "battle", ruler: "I. Murad", target: {x: 36, y: 132},
    march: "Rumeli'ye sefer: Çirmen",
-   path: [{x: 70, y: 60}], map: "assets/maps/osmanli_1371.png",
+   path: [{x: 70, y: 110}], map: "assets/maps/osmanli_1371.png",
    info: "Meriç kıyısındaki Çirmen Savaşı'nda Sırp ordusu yenildi ve Balkanlar'ın yolu açıldı.",
    questions: [
     { q: "1371'de Sırp ordusunun yenildiği savaşın adı nedir?", a: "Çirmen (Sırpsındığı II) Savaşı", answers: ["cirmen"] },
@@ -89,16 +90,16 @@ window.STAGES = [
 
  { year: 1381, place: "Kütahya", type: "peace", ruler: "I. Murad", target: {x: 512, y: 470},
    march: "Kütahya'ya yolculuk",
-   path: [{x: 100, y: 150}, {x: 400, y: 330}], map: "assets/maps/osmanli_1381.png",
+   path: [{x: 80, y: 165}, {x: 50, y: 235}, {x: 190, y: 320, sea: true}, {x: 400, y: 340}], map: "assets/maps/osmanli_1381.png",
    info: "Germiyan topraklarının bir kısmı Yıldırım Bayezid'in Devlet Hatun ile evliliğinde çeyiz olarak, Hamid'in şehirleri ise satın alınarak Osmanlı'ya katıldı.",
    questions: [
     { q: "Germiyan topraklarının bir kısmı Osmanlı'ya hangi yolla geçti?", a: "Çeyiz (evlilik) yoluyla", answers: ["ceyiz", "evlilik", "ceyiz yoluyla", "evlilik yoluyla"] },
     { q: "Germiyanoğulları Beyliği'nin merkezi hangi şehirdi?", a: "Kütahya", answers: ["kutahya"] },
     { q: "Hamidoğulları'nın şehirleri Osmanlı'ya hangi yolla geçti?", a: "Satın alma yoluyla", answers: ["satin alma", "satin alinarak", "satin alma yoluyla", "para", "satis"] } ] },
 
- { year: 1389, place: "Kosova", type: "battle", ruler: "I. Murad → Yıldırım Bayezid", target: {x: 25, y: 60},
+ { year: 1389, place: "Kosova", type: "battle", ruler: "I. Murad → Yıldırım Bayezid", target: {x: 36, y: 132},
    march: "Rumeli'ye sefer: Kosova",
-   path: [{x: 300, y: 300}, {x: 80, y: 120}], map: "assets/maps/osmanli_1389.png",
+   path: [{x: 300, y: 330}, {x: 190, y: 320}, {x: 50, y: 235, sea: true}, {x: 80, y: 165}], map: "assets/maps/osmanli_1389.png",
    info: "I. Kosova Savaşı kazanıldı ama Sultan I. Murad savaş alanında şehit edildi. Yerine Yıldırım Bayezid geçti.",
    questions: [
     { q: "1389'da Balkan ittifakının yenildiği savaşın adı nedir?", a: "I. Kosova Savaşı", answers: ["kosova", "1 kosova"] },
@@ -107,7 +108,7 @@ window.STAGES = [
 
  { year: 1397, place: "Konya (Karaman)", type: "battle", ruler: "Yıldırım Bayezid", target: {x: 866, y: 538},
    march: "Karaman'a sefer",
-   path: [{x: 300, y: 300}, {x: 700, y: 480}], map: "assets/maps/osmanli_1397.png",
+   path: [{x: 80, y: 165}, {x: 50, y: 235}, {x: 190, y: 320, sea: true}, {x: 520, y: 470}, {x: 700, y: 520}], map: "assets/maps/osmanli_1397.png",
    info: "Yıldırım Bayezid batı Anadolu beyliklerini ve Karaman'ı topraklarına katarak Anadolu'da siyasi birliği büyük ölçüde sağladı.",
    questions: [
     { q: "1396'da Haçlı ordusunun Osmanlı'ya yenildiği savaşın adı nedir?", a: "Niğbolu Savaşı", answers: ["nigbolu"] },
@@ -142,14 +143,14 @@ window.STAGES = [
     { q: "Fetret Devri'nde Rumeli'yi yöneten şehzade kimdir?", a: "Süleyman Çelebi (Emir Süleyman)", answers: ["suleyman celebi", "suleyman", "emir suleyman"] },
     { q: "Mehmed Çelebi'nin İsa Çelebi'yi yendiği savaşın adı nedir?", a: "Ulubat Savaşı", answers: ["ulubat"] } ] },
 
- { year: 1406, place: "Fetret Devri", type: "interlude", ruler: "Süleyman ve Mehmed Çelebi", target: {x: 1060, y: 330},
+ { year: 1406, place: "Fetret Devri", type: "interlude", ruler: "Süleyman ve Mehmed Çelebi", target: {x: 1050, y: 375},
    march: "Fetret Devri: taht kavgası",
    path: [{x: 800, y: 380}], map: "assets/maps/osmanli_1406.png",
    info: "Süleyman Çelebi Bursa'yı ve Ankara'yı aldı. Mehmed Çelebi Amasya-Tokat'a çekilip güç topladı.", questions: [] },
 
- { year: 1413, place: "Çamurlu", type: "battle", ruler: "I. Mehmed (Çelebi)", target: {x: 25, y: 60},
+ { year: 1413, place: "Çamurlu", type: "battle", ruler: "I. Mehmed (Çelebi)", target: {x: 36, y: 132},
    march: "Rumeli'ye sefer: Çamurlu",
-   path: [{x: 700, y: 380}, {x: 300, y: 250}, {x: 80, y: 120}], map: "assets/maps/osmanli_1413.png",
+   path: [{x: 800, y: 400}, {x: 520, y: 320}, {x: 300, y: 330}, {x: 190, y: 320}, {x: 50, y: 235, sea: true}, {x: 80, y: 165}], map: "assets/maps/osmanli_1413.png",
    info: "Mehmed Çelebi Çamurlu'da Musa Çelebi'yi yendi. Fetret Devri bitti, devlet yeniden birleşti.",
    questions: [
     { q: "Fetret Devri'ni sona erdiren savaşın adı nedir?", a: "Çamurlu Savaşı", answers: ["camurlu"] },
@@ -158,7 +159,7 @@ window.STAGES = [
 
  { year: 1416, place: "Saruhan ve İzmir", type: "battle", ruler: "I. Mehmed (Çelebi)", target: {x: 292, y: 472},
    march: "Saruhan ve İzmir'e sefer",
-   path: [{x: 120, y: 200}, {x: 285, y: 378}], map: "assets/maps/osmanli_1416.png",
+   path: [{x: 80, y: 165}, {x: 50, y: 235}, {x: 190, y: 320, sea: true}, {x: 285, y: 378}], map: "assets/maps/osmanli_1416.png",
    info: "Saruhan ili ve İzmir alındı. 1416'da Şeyh Bedreddin ayaklanması bastırıldı.",
    questions: [
     { q: "1416'da ayaklanma çıkaran ve görüşleriyle tanınan din bilgini kimdir?", a: "Şeyh Bedreddin", answers: ["seyh bedreddin", "bedreddin", "simavna kadisioglu seyh bedreddin"] },
@@ -185,7 +186,7 @@ window.STAGES = [
 
  { year: 1453, place: "İstanbul", type: "battle", ruler: "II. Mehmed (Fatih)", target: {x: 450, y: 110},
    march: "İstanbul'a sefer",
-   path: [{x: 300, y: 300}, {x: 120, y: 120}, {x: 300, y: 70}], map: "assets/maps/osmanli_1453.png",
+   path: [{x: 300, y: 330}, {x: 190, y: 320}, {x: 50, y: 235, sea: true}, {x: 120, y: 150}, {x: 300, y: 120}], map: "assets/maps/osmanli_1453.png",
    info: "29 Mayıs 1453'te İstanbul fethedildi. Orta Çağ kapandı, Osmanlı'da Yükselme Dönemi başladı.",
    questions: [
     { q: "İstanbul'u fetheden Osmanlı padişahı kimdir?", a: "Fatih Sultan Mehmed (II. Mehmed)", answers: ["fatih", "fatih sultan mehmed", "2 mehmed", "fatih sultan mehmet", "2 mehmet", "fatih mehmed"] },

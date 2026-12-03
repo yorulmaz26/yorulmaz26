@@ -68,6 +68,8 @@
    */
   function play(type, p, ms, signal) {
     ms = ms || 1500;
+    // Harita kenarına yakın hedeflerde (Edirne, Rumeli) kılıçlar kesilmesin diye efekti içeri kaydır
+    p = { x: Math.max(95, Math.min(1536 - 95, p.x)), y: Math.max(190, Math.min(1024 - 40, p.y)) };
     fx.style.left = p.x + "px";
     fx.style.top = p.y + "px";
     fx.style.setProperty("--dur", ms + "ms");
