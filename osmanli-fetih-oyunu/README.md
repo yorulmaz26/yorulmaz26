@@ -44,8 +44,10 @@ osmanli-fetih-oyunu/
 ├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG
 └── assets/
     ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)
-    ├── img/        piyon, kadırga, kılıç, sancak, mühür, tuğra süsü (SVG, kodla çizildi)
-    │               buton_yesil/kirmizi.png, madalyon_yesil/kirmizi.png (buton görselleri, yazısız)
+    ├── img/        yapay zekâ ile üretilmiş görseller (arka planı temizlenmiş PNG):
+    │               piyon, kadirga, kilic, sancak, muhur, tugra (tuğra süsü), rulo (ferman çubuğu),
+    │               baris_belgesi, rumeli_isareti, buton_yesil/kirmizi, madalyon_yesil/kirmizi
+    │               parsomen.jpg (kâğıt dokusu), menu_arka_plan.jpg, zafer_arka_plan.jpg
     ├── sfx/        isteğe bağlı (boş kalabilir)
     └── fonts/      isteğe bağlı (boş kalabilir)
 ```
@@ -99,9 +101,15 @@ Ek geliştirici kısayolları:
 - `index.html?stage=1402` → oyuna doğrudan o yılın durağından başlar (`?stage=11` gibi sıra numarası da olur).
 - `index.html?test=1` → cevap kontrolünün birim testlerini ve veri kontrolünü bir tabloda gösterir.
 - Bir duraktan geçerken `path` içinde `{x, y, sea: true}` olan noktaya giden bölüm denizdir; piyon orada kadırgaya dönüşür.
-- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol kenarındaki kırmızı **"Rumeli"** işaretinde (x=36, y=132) yapılır. Haritalarda bu ok olmadığı için işareti oyun kendisi çizer. Yerini değiştirmek isterseniz hem `data/stages.js` içindeki üç durağın `target` değerini hem de `js/map.js` içindeki `RUMELI` değerini güncelleyin.
+- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol kenarındaki ahşap **"Rumeli"** tabelasında (x=36, y=132) yapılır. Haritalarda bu ok olmadığı için tabelayı oyun kendisi koyar (`assets/img/rumeli_isareti.png`). Yerini değiştirmek isterseniz hem `data/stages.js` içindeki üç durağın `target` değerini hem de `js/map.js` içindeki `RUMELI` değerini güncelleyin.
 - Anadolu ile Rumeli arasındaki seferlerde piyon Gelibolu'dan (x=50, y=235) Karesi kıyısına (x=190, y=320) kadırgayla geçer.
 
 ## Ekran boyutları
 
 Oyun alanı her zaman 1536×1024 koordinatlarında çizilir ve ekrana orantılı sığdırılır. Geniş ekranlarda (16:9) yıl ve puan göstergeleri yan boşluklara yerleşir. Dar ekranlarda (4:3 tablet) üstte ince bir şerit olur. 1280×720, 1366×768, 1920×1080 ve 1024×768 boyutlarında denendi.
+
+## Görselleri değiştirmek
+
+`assets/img/` içindeki bir görseli aynı adla yenisiyle değiştirmeniz yeterlidir. Kod değişmez. Yeni görsellerin arka planı gerçekten saydam olmalı (PNG, alfa kanallı). Yapay zekâ araçlarının çoğu "saydam" arka planı gri-beyaz dama deseni olarak boyar. Bu durumda arka planı bir arka plan silme aracıyla temizleyin. Görsel üretim komutları `gorsel-promptlari/` klasöründedir.
+
+Ferman rulosu (`rulo.png`) yatay bir ahşap çubuktur. Uçları sabit kalır, ortası fermanın genişliğine uzar.

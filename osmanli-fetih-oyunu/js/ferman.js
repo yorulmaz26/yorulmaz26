@@ -12,7 +12,7 @@
       '<div class="ferman" role="dialog" aria-modal="true" aria-labelledby="fermanTitle">' +
       ' <div class="roll roll-top"><i></i></div>' +
       ' <div class="ferman-body"><div class="ferman-inner">' +
-      '   <img class="tugra" src="assets/img/tugra.svg" alt="">' +
+      '   <img class="tugra" src="assets/img/tugra.png" alt="">' +
       '   <h2 class="ferman-title" id="fermanTitle"></h2>' +
       '   <div class="ferman-rule"></div>' +
       '   <div class="ferman-qno"></div>' +
@@ -26,7 +26,7 @@
       '   <div class="ferman-seals" aria-label="Kalan hak"></div>' +
       " </div></div>" +
       ' <div class="roll roll-bottom"><i></i></div>' +
-      ' <img class="ferman-wax" src="assets/img/muhur.svg" alt="">' +
+      ' <img class="ferman-wax" src="assets/img/muhur.png" alt="">' +
       "</div>";
     body = $(".ferman-body"); inner = $(".ferman-inner");
     titleEl = $(".ferman-title"); qnoEl = $(".ferman-qno"); textEl = $(".ferman-text");
@@ -95,7 +95,7 @@
   function setSeals(total, lost) {
     sealsEl.style.display = "";
     var h = '<span class="seals-label">Kalan hak:</span>';
-    for (var i = 0; i < total; i++) h += '<img class="seal' + (i >= total - lost ? " out" : "") + '" src="assets/img/muhur.svg" alt="">';
+    for (var i = 0; i < total; i++) h += '<img class="seal' + (i >= total - lost ? " out" : "") + '" src="assets/img/muhur.png" alt="">';
     sealsEl.innerHTML = h;
   }
   function loseSeal() {

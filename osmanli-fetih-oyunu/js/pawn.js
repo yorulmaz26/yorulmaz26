@@ -9,8 +9,8 @@
     root.innerHTML =
       '<div class="pawn-shadow"></div>' +
       '<div class="pawn-fig">' +
-      '<img class="pawn-land" src="assets/img/piyon.svg" alt="Komutan">' +
-      '<img class="pawn-sea" src="assets/img/kadirga.svg" alt="Kadırga">' +
+      '<img class="pawn-land" src="assets/img/piyon.png" alt="Komutan">' +
+      '<img class="pawn-sea" src="assets/img/kadirga.png" alt="Kadırga">' +
       "</div>";
     stage.appendChild(root);
     figure = root.querySelector(".pawn-fig");

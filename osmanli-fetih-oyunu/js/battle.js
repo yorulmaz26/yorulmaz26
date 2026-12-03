@@ -59,7 +59,7 @@
   }
 
   function swordHTML(extra) {
-    return '<div class="sword ' + (extra || "") + '"><img src="assets/img/kilic.svg" alt=""></div>';
+    return '<div class="sword ' + (extra || "") + '"><img src="assets/img/kilic.png" alt=""></div>';
   }
 
   /**
@@ -80,7 +80,7 @@
     if (type === "peace") {
       fx.innerHTML =
         '<div class="peace-ring"></div><div class="peace-ring r2"></div>' +
-        '<img class="peace-seal" src="assets/img/muhur.svg" alt="">' +
+        '<img class="peace-seal" src="assets/img/muhur.png" alt="">' +
         '<div class="peace-scroll"></div>';
       at(0.38, function () { SFX.play("seal"); burst(p, 26, GOLD, 5); shake("shake"); });
     } else if (type === "defeat") {

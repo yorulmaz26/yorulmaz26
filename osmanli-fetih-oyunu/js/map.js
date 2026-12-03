@@ -73,7 +73,7 @@
     nextEl = el("div", "map-layer map-next", stage);
     flagLayer = el("div", "flag-layer", stage);
     var rumeli = el("div", "rumeli-sign", stage);
-    rumeli.innerHTML = "<span>Rumeli</span>";
+    rumeli.innerHTML = '<img src="assets/img/rumeli_isareti.png" alt=""><span>Rumeli</span>';
     rumeli.style.left = RUMELI.x + "px"; rumeli.style.top = RUMELI.y + "px";
     ringEl = el("div", "target-ring", stage);
     ringEl.innerHTML = "<span></span><span></span>";
@@ -152,7 +152,7 @@
       if (flags[k].posKey === posKey) { flags[k].el.remove(); delete flags[k]; }
     });
     var f = el("div", "flag" + (big ? " flag-big" : ""), flagLayer);
-    f.innerHTML = '<img src="assets/img/sancak.svg" alt="">';
+    f.innerHTML = '<img src="assets/img/sancak.png" alt="">';
     f.style.left = p.x + "px"; f.style.top = p.y + "px";
     flags[key] = { el: f, posKey: posKey };
     return f;
