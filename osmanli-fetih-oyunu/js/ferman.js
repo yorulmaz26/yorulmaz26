@@ -2,7 +2,8 @@
 (function () {
   "use strict";
   var overlay, body, inner, titleEl, qnoEl, textEl, form, input, submitBtn, fbEl, stampEl, fbText, actions, sealsEl, choicesEl, hintBtn;
-  var pendingAsk = null, curChoices = null, hintUsed = false, lastWasChoice = false;
+  var pendingAsk = null, curChoices = null, hintUsed = false, lastWasChoice = false, curMode = "text", orderPicked = [];
+  var orderEl, mapBtn;
 
   function $(sel) { return overlay.querySelector(sel); }
 
@@ -17,12 +18,15 @@
       '   <div class="ferman-rule"></div>' +
       '   <div class="ferman-qno"></div>' +
       '   <p class="ferman-text"></p>' +
+      '   <button type="button" class="speak-btn" aria-label="Soruyu sesli oku" title="Sesli oku">🔊</button>' +
       '   <form class="ferman-form" autocomplete="off">' +
       '     <input type="text" class="ferman-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Cevabınızı buraya yazın…" aria-label="Cevap">' +
       '     <button type="submit" class="btn btn-seal">Cevapla</button>' +
       '     <button type="button" class="hint-btn">Şıkları göster <small>(yarım puan)</small></button>' +
       "   </form>" +
       '   <div class="ferman-choices" role="group" aria-label="Şıklar"></div>' +
+      '   <div class="ferman-order" role="group" aria-label="Sıralama"><div class="order-list"></div><button type="button" class="order-reset">Baştan sırala</button></div>' +
+      '   <div class="ferman-map"><button type="button" class="btn btn-seal map-btn">Haritada İşaretle</button></div>' +
       '   <div class="ferman-feedback"><div class="stamp"></div><div class="fb-text"></div></div>' +
       '   <div class="ferman-actions"></div>' +
       '   <div class="ferman-seals" aria-label="Kalan hak"></div>' +
@@ -36,6 +40,28 @@
     fbEl = $(".ferman-feedback"); stampEl = $(".stamp"); fbText = $(".fb-text");
     actions = $(".ferman-actions"); sealsEl = $(".ferman-seals");
     choicesEl = $(".ferman-choices"); hintBtn = $(".hint-btn");
+    orderEl = $(".ferman-order"); mapBtn = $(".map-btn");
+
+    $(".speak-btn").addEventListener("click", function () { if (window.Speech) Speech.say(speechText(), true); });
+    mapBtn.addEventListener("click", function () {
+      if (!pendingAsk) return;
+      var p = pendingAsk; pendingAsk = null; mapBtn.disabled = true; p.resolve("__MAP__");
+    });
+    orderEl.addEventListener("click", function (e) {
+      if (e.target.closest(".order-reset")) { if (pendingAsk) { orderPicked = []; drawOrder(); } return; }
+      var b = e.target.closest("button[data-i]");
+      if (!b || !pendingAsk) return;
+      var i = +b.getAttribute("data-i"), at = orderPicked.indexOf(i);
+      if (at >= 0) orderPicked.splice(at, 1); else orderPicked.push(i);
+      SFX.play("click");
+      drawOrder();
+      if (orderPicked.length === curChoices.length) {
+        var p = pendingAsk; pendingAsk = null;
+        orderEl.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        var picked = orderPicked.map(function (k) { return curChoices[k]; });
+        setTimeout(function () { p.resolve(picked); }, 350);
+      }
+    });
 
     hintBtn.addEventListener("click", function () {
       if (!curChoices || !pendingAsk) return;
@@ -90,6 +116,37 @@
     });
   }
 
+  /* ---------- sıralama sorusu ---------- */
+  function drawOrder() {
+    var h = "";
+    curChoices.forEach(function (c, i) {
+      var n = orderPicked.indexOf(i);
+      h += '<button type="button" class="order-item' + (n >= 0 ? " picked" : "") + '" data-i="' + i + '"><b>' + (n >= 0 ? n + 1 : "") + "</b><span></span></button>";
+    });
+    var list = orderEl.querySelector(".order-list");
+    list.innerHTML = h;
+    list.querySelectorAll(".order-item span").forEach(function (sp, i) { sp.textContent = curChoices[i]; });
+  }
+  /** Cevaptan sonra: her maddenin doğru sıradaki yerini göster */
+  function markOrder(want) {
+    orderEl.classList.add("answered");
+    orderEl.querySelectorAll(".order-item").forEach(function (b) {
+      var i = +b.getAttribute("data-i"), t = curChoices[i];
+      var ok = orderPicked.indexOf(i) === want.indexOf(t);
+      b.classList.add(ok ? "right" : "wrong");
+      var tag = document.createElement("em"); tag.textContent = "doğrusu " + (want.indexOf(t) + 1);
+      if (!ok) b.appendChild(tag);
+    });
+  }
+  /** Sesli okuma için soru + şıklar */
+  function speechText() {
+    var t = textEl.textContent;
+    if (curChoices && (choicesEl.classList.contains("on") || curMode === "order")) t += ". " + curChoices.map(function (c, i) { return (curMode === "order" ? "" : LETTERS[i] + ": ") + c; }).join(". ");
+    return t;
+  }
+  /** Haritada işaretleme sırasında fermanı geçici olarak gizle */
+  function peek(on) { overlay.classList.toggle("peek", !!on); }
+
   function isOpen() { return overlay.classList.contains("open"); }
 
   /** Rulo açılır gibi aç */
@@ -129,6 +186,9 @@
     fbEl.className = "ferman-feedback"; stampEl.textContent = ""; fbText.innerHTML = "";
     actions.innerHTML = ""; sealsEl.innerHTML = ""; sealsEl.style.display = "none";
     choicesEl.innerHTML = ""; choicesEl.classList.remove("on"); curChoices = null;
+    orderEl.classList.remove("on", "answered"); orderEl.querySelector(".order-list").innerHTML = ""; orderPicked = [];
+    overlay.querySelector(".ferman-map").classList.remove("on"); overlay.classList.remove("peek");
+    overlay.querySelector(".speak-btn").style.display = "none";
     overlay.querySelector(".ferman").classList.remove("wrong-shake");
   }
 
@@ -164,7 +224,13 @@
     actions.innerHTML = "";
     choicesEl.innerHTML = ""; choicesEl.classList.remove("on", "answered");
     curChoices = choices && choices.length > 1 ? choices : null;
-    hintUsed = false; lastWasChoice = false;
+    hintUsed = false; lastWasChoice = false; curMode = mode || "text";
+    orderEl.classList.remove("on", "answered"); orderPicked = [];
+    overlay.querySelector(".ferman-map").classList.remove("on"); mapBtn.disabled = false;
+    overlay.querySelector(".speak-btn").style.display = window.Speech && Speech.supported() ? "" : "none";
+    form.style.display = "none";
+    if (mode === "order" && curChoices) { orderEl.classList.add("on"); drawOrder(); return; }
+    if (mode === "map") { overlay.querySelector(".ferman-map").classList.add("on"); setTimeout(function () { mapBtn.focus(); }, 60); return; }
     hintBtn.style.display = curChoices ? "" : "none";
     if (curChoices && mode === "choice") showChoices();
     else form.style.display = "";
@@ -174,7 +240,7 @@
   function ask(signal) {
     return new Promise(function (resolve, reject) {
       pendingAsk = { resolve: resolve };
-      if (!choicesEl.classList.contains("on")) setTimeout(function () { input.focus(); }, 50);
+      if (curMode === "text" && !choicesEl.classList.contains("on")) setTimeout(function () { input.focus(); }, 50);
       if (signal) signal.addEventListener("abort", function () { pendingAsk = null; reject(signal.reason); }, { once: true });
     });
   }
@@ -214,7 +280,7 @@
   window.Ferman = {
     init: init, open: open, close: close, hideNow: hideNow, isOpen: isOpen, setText: setText,
     setSeals: setSeals, loseSeal: loseSeal, setQuestion: setQuestion, ask: ask, skip: skip, isAsking: isAsking,
-    showResult: showResult, action: action,
+    showResult: showResult, action: action, markOrder: markOrder, speechText: speechText, peek: peek,
     hintUsed: function () { return hintUsed; }, lastWasChoice: function () { return lastWasChoice; }
   };
 })();

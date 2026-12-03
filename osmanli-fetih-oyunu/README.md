@@ -5,9 +5,21 @@ Osmanlı Beyliği'nin kuruluşundan (1299) İstanbul'un fethine (1453) kadar ola
 Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her durakta bir savaş (ya da barış/mühür) animasyonu oynar, ardından bir **ferman** açılır ve soru sorar. Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür. Bir durakta 3 soru da yanlış cevaplanırsa sefer yarım kalır.
 
 - **İki zorluk:** *Kolay* modda soru 4 şıkla sorulur (`1`–`4` tuşları da çalışır), puanın yarısı alınır. *Zor* modda cevap yazılır; takılan oyuncu "Şıkları göster" ile şıklara geçebilir, o soruda puanın yarısını alır.
-- **Soru havuzu:** Her durakta 6 soru vardır; her oyunda bunlardan rastgele 3'ü, karışık sırayla sorulur. Toplam 102 soru.
+- **Soru havuzu:** Her durakta 6 soru vardır; her oyunda bunlardan rastgele 3'ü, karışık sırayla sorulur. Toplam 108 yazılı/şıklı soru, 13 harita ve 9 sıralama sorusu.
 - **Kaynaklar:** Her sorunun bilgisi TDV İslâm Ansiklopedisi'nin ilgili maddesinden kontrol edildi ve sorunun `src` alanına yazıldı. Bütün liste oyundaki **Hakkında** ekranındadır. Tarihi tartışmalı bilgiler soru yapılmadı. Yine de sorular sınıfta kullanılmadan önce bir tarih öğretmenine kontrol ettirilmelidir.
 - **Öğrendiklerin:** Oyun bitince (ya da sefer yarım kalınca) yanlış cevaplanan soruların doğru cevapları ve kısa açıklamaları listelenir.
+- **Soru türleri:** Yazılı/şıklı sorular, **haritada işaretleme** (oyuncu haritada doğru yere dokunur) ve **sıralama** (olayları eskiden yeniye dizme). Bir durakta en fazla bir harita ve bir sıralama sorusu gelir.
+- **Öğrenci adı ve sınıfı:** Ana menüde yazılır. Testler, rapor, şeref defteri ve rozetler bu ada göre tutulur.
+- **Ön test / son test:** Ana menüdeki *Ön / Son Test* düğmesi. İki testte de aynı 10 soru sorulur (`data/stages.js` sonundaki `ASSESS` listesi), test sırasında doğru cevap gösterilmez. Son testten sonra ön testle karşılaştırma görünür.
+- **Öğretmen ekranı:** Bütün test ve oyun sonuçları, ön/son test ortalamaları. *CSV İndir* düğmesi Excel'de açılan bir dosya verir (Türkçe Excel için `;` ayraçlı, UTF-8).
+- **Rapor:** Oyun bitince (ya da sefer yarım kalınca) *Rapor* düğmesi; puan, dönemlere göre başarı, tekrar edilmesi gereken konular. *Yazdır / PDF* ile çıktı alınır.
+- **Kalıcı kayıt:** Oyun her duraktan önce kaydedilir; tarayıcı kapansa da ana menüdeki *Devam Et* ile sürer.
+- **Şeref defteri ve rozetler:** En yüksek 10 puan ve 10 rozet (Kuruluş Beyi, Rumeli Akıncısı, Fatih, Harita Ustası, Gelişim...).
+- **Fetret Devri (1406):** Artık bu durakta da 6 soru var (savaş animasyonu olmadan).
+- **Ayarlar:** Ses, müzik, soruları sesli okuma (tarayıcının Türkçe sesiyle; Windows'ta "Tolga"), yazı boyutu (3 kademe), renk körlüğüne uygun renkler (doğru mavi, yanlış turuncu; şıklarda ✔/✖ işareti), can sistemi.
+- **Tablet ve telefon:** Dokunmatik ekranda düğmeler büyür; telefon dikey tutulunca "yatay çevir" uyarısı çıkar.
+
+**Veriler nerede durur?** Bütün sonuçlar yalnızca o bilgisayardaki o tarayıcıda (localStorage) tutulur, internete gönderilmez. Başka bilgisayardaki sonuçlar görünmez; her bilgisayardan ayrı CSV indirilip Excel'de birleştirilebilir. Tarayıcı geçmişi/site verileri silinirse sonuçlar da silinir; düzenli CSV indirmeniz önerilir.
 - **Müzik:** Ana menüde ney tarzı bir taksim, seferde mehter tarzı bir yürüyüş, zaferde kısa bir mehter nidası çalar. Hepsi bu proje için bilgisayarla bestelenip sentezlendi (bkz. `assets/sfx/BENIOKU.txt`).
 
 ## Nasıl açılır?
@@ -44,10 +56,14 @@ osmanli-fetih-oyunu/
 │   ├── map.js      harita katmanları, letterbox ölçekleme, dairesel geçiş, sancaklar
 │   ├── pawn.js     komutan piyonu ve yürüyüş (denizde kadırga)
 │   ├── battle.js   kılıç / mühür / yenilgi animasyonu, kıvılcımlar, ekran sarsıntısı
-│   ├── ferman.js   soru penceresi
+│   ├── ferman.js   soru penceresi (yazılı, şıklı, harita, sıralama)
 │   ├── answer.js   cevap normalleştirme ve karşılaştırma (+ birim testleri)
-│   └── audio.js    Web Audio ile sentez sesler, sessize alma
-├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG
+│   ├── audio.js    Web Audio ile sentez sesler, müzik, sessize alma
+│   ├── store.js    kalıcı veriler: öğrenci, ayarlar, kayıtlı oyun, sonuçlar, rozetler, CSV
+│   ├── assess.js   ön test / son test
+│   └── speech.js   soruları sesli okuma
+├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG, ön/son test listesi (ASSESS)
+├── araclar/        muzik_uret.py (müzikleri yeniden üretmek için)
 └── assets/
     ├── maps/       harita PNG'leri (osmanli_1299.png … osmanli_1453.png)
     ├── img/        yapay zekâ ile üretilmiş görseller (arka planı temizlenmiş PNG):
@@ -103,6 +119,21 @@ Zorluk menüden seçilir ve tarayıcıda hatırlanır. Adres çubuğuyla da veri
 - `a` alanı isteğe bağlıdır. Yoksa `answers` dizisinin ilk elemanı gösterilir.
 
 Bir durakta `questionsPerStage` sayısından fazla soru varsa her oyunda bunlardan rastgele seçilir. Havuzu büyüttükçe oyun tekrar oynandığında daha az tekrar eder.
+
+**Harita sorusu** eklemek için (`at`: doğru yerin harita koordinatı, `r`: kabul yarıçapı; koordinatı `D` geliştirici modunda haritaya tıklayarak bulun):
+
+```js
+{ type: "map", q: "Bursa haritada nerede?", a: "Bursa", at: {x: 522, y: 308}, r: 75, why: "…", src: "…" }
+```
+
+**Sıralama sorusu** (en az 3 olay, yılları farklı olmalı; oyun maddeleri karıştırır):
+
+```js
+{ type: "order", q: "Bu olayları eskiden yeniye doğru sırala.",
+  items: [{t: "Bursa'nın fethi", y: 1326}, {t: "Çirmen Savaşı", y: 1371}, {t: "I. Kosova Savaşı", y: 1389}], why: "…", src: "…" }
+```
+
+**Ön/son test soruları** `data/stages.js` sonundaki `ASSESS` listesindedir: `[yıl, "sorunun başlangıcı"]`. Soru o durağın havuzundan bulunur ve şıkları olmalıdır. `?test=1` paneli bulunamayan soruları bildirir.
 
 Yeni bir **durak** eklemek için `STAGES` dizisine aynı yapıda bir nesne ekleyin ve haritasını `assets/maps/` klasörüne koyun. İsteğe bağlı alanlar:
 - `march`: yürüyüşte üst şeritte görünen yazı (örn. `"Bursa'ya sefer"`)

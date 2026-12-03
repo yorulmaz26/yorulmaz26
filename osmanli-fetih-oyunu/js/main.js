@@ -12,8 +12,13 @@
     state: "MENU", ctrl: null, stage: 0, score: 0, lives: 3, correct: 0, answered: 0,
     t0: 0, year: START.year, debug: false, snap: null,
     diff: "kolay",   // "kolay": şıklı | "zor": yazılı
-    review: []       // yanlış cevaplanan sorular (oyun sonunda "Öğrendiklerin" ekranı)
+    review: [],      // yanlış cevaplanan sorular (oyun sonunda "Öğrendiklerin" ekranı)
+    st: null,        // rozet ve rapor için istatistikler (newStats)
+    last: null       // son oyunun özeti (rapor ekranı)
   };
+  function newStats() {
+    return { first: {}, mapAsked: 0, mapOk: 0, orderAsked: 0, orderOk: 0, hints: 0, reached: START.year, passed: START.year };
+  }
   try { if (localStorage.getItem("kf_diff") === "zor") game.diff = "zor"; } catch (e) { /* yok say */ }
 
   function $(id) { return document.getElementById(id); }
@@ -28,9 +33,26 @@
   function pickQuestions(s) {
     var pool = s.questions || [];
     var list = CONFIG.shuffleQuestions === false ? pool : shuffle(pool);
-    return list.slice(0, CONFIG.questionsPerStage);
+    var out = [], seen = {};
+    list.forEach(function (q) {
+      var t = q.type || "text";
+      if (out.length >= CONFIG.questionsPerStage) return;
+      if (t !== "text" && seen[t]) return; // bir durakta en fazla bir harita ve bir sıralama sorusu
+      seen[t] = true; out.push(q);
+    });
+    return out;
+  }
+  /** Sıralama sorusunun doğru sırası ve ekranda görünen cevabı */
+  function orderAnswer(q) {
+    return q.items.slice().sort(function (a, b) { return a.y - b.y; }).map(function (it) { return it.y + " " + it.t; }).join(" → ");
+  }
+  function dispAnswer(q) {
+    if (q.type === "order") return orderAnswer(q);
+    return q.a || q.answers[0];
   }
   function choicesFor(q) {
+    if (q.type === "map") return null;
+    if (q.type === "order") return shuffle(q.items.map(function (it) { return it.t; }));
     if (!q.choices || !q.choices.length) return null;
     return shuffle([q.a || q.answers[0]].concat(q.choices.slice(0, 3)));
   }
@@ -142,10 +164,13 @@
   }
 
   /* ---------- ekranlar ---------- */
-  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review"];
+  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review", "settings", "assess", "scores", "teacher", "report"];
+  var MENU_SCREENS = ["menu", "howto", "about", "settings", "assess", "scores", "teacher"];
   function showScreen(id) {
     SCREENS.forEach(function (s) { $(s).classList.toggle("open", s === id); });
-    document.body.classList.toggle("in-menu", id === "menu" || id === "howto" || id === "about");
+    document.body.classList.toggle("in-menu", MENU_SCREENS.indexOf(id) >= 0);
+    if (id === "menu") refreshContinue();
+    if (window.Speech && id) Speech.stop();
     var first = id && $(id).querySelector("button");
     if (first) setTimeout(function () { first.focus(); }, 80);
   }
@@ -181,7 +206,7 @@
     Pawn.show(true);
     if (game.debug) MapView.drawDebug();
     if (fromStage === 0) {
-      game.score = 0; game.correct = 0; game.answered = 0; game.t0 = Date.now(); game.review = [];
+      game.score = 0; game.correct = 0; game.answered = 0; game.t0 = Date.now(); game.review = []; game.st = newStats();
       game.lives = CONFIG.questionsPerStage; if (isGlobal()) game.lives = 3;
       setScore(0, true);
       MapView.clearFlags();
@@ -205,6 +230,7 @@
       // devam: son durağın başından
       var prev = STAGES[fromStage - 1];
       if (!game.t0) game.t0 = Date.now();
+      if (!game.st) game.st = newStats();
       if (isGlobal()) game.lives = 3;
       await MapView.setMap(prev.map);
       MapView.clearFlags(); // haritalar fethedilen yerlerin sancaklarını zaten gösteriyor
@@ -225,6 +251,8 @@
     var s = STAGES[i];
     game.stage = i;
     game.snap = { score: game.score, correct: game.correct, answered: game.answered, review: game.review.length };
+    saveGame(i);
+    if (game.st) game.st.reached = s.year;
 
     /* MARCH */
     setState("MARCH");
@@ -244,9 +272,11 @@
     MapView.hideRing();
 
     /* BATTLE + QUESTION */
-    if (s.type !== "interlude" && s.questions && s.questions.length) {
-      setState("BATTLE");
-      await Battle.play(s.type, s.target, CONFIG.battleMs, signal);
+    if (s.questions && s.questions.length) {
+      if (s.type !== "interlude") {
+        setState("BATTLE");
+        await Battle.play(s.type, s.target, CONFIG.battleMs, signal);
+      }
       var won = await askQuestions(s, i, signal);
       if (!won) return false;
     } else {
@@ -258,6 +288,7 @@
     await MapView.reveal(s.map, s.target, CONFIG.transitionMs, signal);
     setRuler(s.ruler);
     setTimeline(i + 1, i + 1);
+    game.st.passed = s.year;
     var last = i === STAGES.length - 1;
     if ((s.type === "battle" || s.type === "peace") && !last) {
       MapView.plantFlag(s.target, s.year);
@@ -271,6 +302,30 @@
     return true;
   }
 
+  /** Haritada işaretleme: ferman kenara çekilir, oyuncu haritaya dokunur. Dönen: {ok, p} */
+  function askMapClick(q, signal) {
+    return new Promise(function (resolve, reject) {
+      $("mapAskText").textContent = q.q;
+      document.body.classList.add("map-asking");
+      Ferman.peek(true);
+      var vp = $("viewport");
+      function done(p) {
+        cleanup();
+        var dx = p.x - q.at.x, dy = p.y - q.at.y, r = q.r || 80;
+        resolve({ ok: dx * dx + dy * dy <= r * r, p: p });
+      }
+      function onClick(e) { done(MapView.toMap(e.clientX, e.clientY)); }
+      function onKey(e) { if (game.debug && e.key.toLocaleLowerCase("tr") === "n") { e.preventDefault(); done({ x: q.at.x, y: q.at.y }); } }
+      function cleanup() {
+        vp.removeEventListener("click", onClick); document.removeEventListener("keydown", onKey);
+        document.body.classList.remove("map-asking");
+      }
+      vp.addEventListener("click", onClick);
+      document.addEventListener("keydown", onKey);
+      signal.addEventListener("abort", function () { cleanup(); Ferman.peek(false); reject(signal.reason); }, { once: true });
+    });
+  }
+
   async function askQuestions(s, i, signal) {
     var qs = pickQuestions(s);
     var total = qs.length;
@@ -282,19 +337,48 @@
         else break;
       }
       var q = qs[k % total];
+      var qt = q.type || "text";
       var attempt = wrongHere; // bu duraktaki kaçıncı deneme (0 tabanlı)
+      var disp = dispAnswer(q);
+      var choices = choicesFor(q);
       setState("QUESTION");
-      Ferman.setQuestion(q.q, Math.min(attempt + 1, total), total, choicesFor(q), game.diff === "kolay" ? "choice" : "text");
+      Ferman.setQuestion(q.q, Math.min(attempt + 1, total), total, choices,
+        qt === "map" ? "map" : qt === "order" ? "order" : game.diff === "kolay" ? "choice" : "text");
       if (isGlobal()) Ferman.setSeals(3, 3 - game.lives);
       else Ferman.setSeals(total, wrongHere);
+      if (window.Speech) Speech.say(Ferman.speechText());
 
       var ans = await Ferman.ask(signal);
       var skipped = ans === "__SKIP__";
-      var disp = q.a || q.answers[0];
-      var ok = skipped || (Ferman.lastWasChoice() ? ans === disp : Answer.check(ans, q.answers));
+      var ok, yourText = ans;
+      if (skipped) ok = true;
+      else if (qt === "map") {
+        // ans === "__MAP__": oyuncu "Haritada işaretle"ye bastı
+        var res = await askMapClick(q, signal);
+        ok = res.ok;
+        MapView.mark(res.p, ok ? "ok" : "bad");
+        MapView.mark(q.at, "answer", q.r || 80, q.a);
+        SFX.play("seal");
+        await wait(1500, signal);
+        Ferman.peek(false);
+        MapView.clearMarks();
+        yourText = ok ? q.a : "haritada başka bir yer";
+        game.st.mapAsked++; if (ok) game.st.mapOk++;
+      } else if (qt === "order") {
+        // ans: seçilen sıradaki madde metinleri
+        var want = q.items.slice().sort(function (x, y) { return x.y - y.y; }).map(function (it) { return it.t; });
+        ok = ans.join("|") === want.join("|");
+        yourText = ans.join(" → ");
+        Ferman.markOrder(want);
+        game.st.orderAsked++; if (ok) game.st.orderOk++;
+      } else {
+        ok = Ferman.lastWasChoice() ? ans === disp : Answer.check(ans, q.answers);
+      }
       var half = game.diff === "kolay" || Ferman.hintUsed();
+      if (Ferman.hintUsed()) game.st.hints++;
       var why = q.why || s.info;
       if (!skipped) game.answered++;
+      if (attempt === 0 && game.st.first[s.year] == null) game.st.first[s.year] = ok && !skipped;
 
       if (ok) {
         setState("CORRECT");
@@ -306,8 +390,9 @@
           "<div class='fb-answer'>Cevap: <b>" + esc(disp) + "</b></div>" +
           "<div class='fb-info'>" + esc(why) + "</div>" +
           "<div class='fb-points'>" + (skipped ? "(Atlandı – geliştirici modu)" : "+" + pts + " puan") + "</div>", disp);
+        if (window.Speech) Speech.say("Doğru! " + why);
         setScore(game.score + pts);
-        var label = s.type === "defeat" ? "Devam" : s.type === "peace" ? "Topraklara Kat" : (i === STAGES.length - 1 ? "Fethet!" : "Fethet");
+        var label = s.type === "defeat" ? "Devam" : s.type === "peace" ? "Topraklara Kat" : s.type === "interlude" ? "Devam" : (i === STAGES.length - 1 ? "Fethet!" : "Fethet");
         await Ferman.action(label, signal);
         await Ferman.close();
         return true;
@@ -319,11 +404,12 @@
       wrongHere++;
       if (isGlobal()) game.lives--;
       Ferman.loseSeal();
-      game.review.push({ year: s.year, place: s.place, q: q.q, a: disp, your: ans, why: why });
+      game.review.push({ year: s.year, place: s.place, q: q.q, a: disp, your: yourText, why: why });
       var out = isGlobal() ? game.lives <= 0 : wrongHere >= total;
-      Ferman.showResult(false, "<div class='your-answer'>Senin cevabın: " + esc(ans) + "</div><div class='fb-answer'>Doğru cevap: <b>" + esc(disp) + "</b></div>" +
+      Ferman.showResult(false, "<div class='your-answer'>Senin cevabın: " + esc(yourText) + "</div><div class='fb-answer'>Doğru cevap: <b>" + esc(disp) + "</b></div>" +
         "<div class='fb-info'>" + esc(why) + "</div>" +
         (out ? "<div class='fb-info'><b>Hakların tükendi.</b></div>" : ""), disp);
+      if (window.Speech) Speech.say("Yanlış. Doğru cevap: " + disp + ". " + why);
       if (out) {
         await Ferman.action("Devam", signal, 0, "red");
         await Ferman.close();
@@ -398,6 +484,8 @@
     $("goScore").textContent = game.score;
     $("goResume").style.display = "";
     $("goReview").textContent = reviewLabel();
+    var fin = finishGame(false);
+    renderBadges($("goBadges"), fin.fresh);
     showScreen("gameover");
     SFX.play("break");
   }
@@ -416,7 +504,197 @@
     $("vRatio").textContent = "%" + ratio + " (" + game.correct + "/" + game.answered + ")";
     $("vTime").textContent = fmtTime(Date.now() - game.t0);
     $("vReview").textContent = reviewLabel();
+    var fin = finishGame(true);
+    $("vRank").textContent = fin.rank ? "Şeref Defteri'nde " + fin.rank + ". sıradasın!" : "";
+    renderBadges($("vBadges"), fin.fresh);
+    Store.Save.clear();
     showScreen("victory");
+  }
+
+
+  /* ---------- kalıcı kayıt (tarayıcı kapanınca kaldığı yerden devam) ---------- */
+  function saveGame(i) {
+    if (i <= 0) return; // ilk durakta kaydedilecek ilerleme yok
+    Store.Save.save({
+      stage: i, score: game.score, correct: game.correct, answered: game.answered, review: game.review,
+      elapsed: Date.now() - game.t0, diff: game.diff, st: game.st, who: Store.Profile.key(), mode: CONFIG.mode
+    });
+  }
+  function refreshContinue() {
+    var sv = Store.Save.load(), b = $("btnContinue");
+    var ok = sv && sv.stage > 0 && sv.stage < STAGES.length && sv.who === Store.Profile.key();
+    b.hidden = !ok;
+    if (ok) $("contInfo").textContent = STAGES[sv.stage].year + " · " + STAGES[sv.stage].place;
+  }
+  function continueSaved() {
+    var sv = Store.Save.load();
+    if (!sv) return;
+    game.score = sv.score; game.correct = sv.correct; game.answered = sv.answered; game.review = sv.review || [];
+    game.st = sv.st || newStats(); game.t0 = Date.now() - (sv.elapsed || 0);
+    if (sv.diff) setDiff(sv.diff);
+    startGame(sv.stage, true);
+  }
+
+  /* ---------- oyun sonu: sonuç kaydı, şeref defteri, rozetler ---------- */
+  function stageYears(a, b) { return STAGES.filter(function (s) { return s.year >= a && s.year <= b && s.questions && s.questions.length; }).map(function (s) { return s.year; }); }
+  function allFirst(years) { return years.every(function (y) { return game.st.first[y] === true; }); }
+  function finishGame(done) {
+    var st = game.st || newStats(), secs = Math.round((Date.now() - game.t0) / 1000);
+    var wrongTopics = game.review.map(function (r) { return r.year + " " + r.q; });
+    Store.Results.add({ type: "oyun", diff: game.diff, score: game.score, correct: game.correct, total: game.answered,
+      reached: st.reached, secs: secs, done: done, wrong: wrongTopics, mode: CONFIG.mode });
+    var rank = Store.Scores.add({ name: Store.Profile.label(), score: game.score, diff: game.diff, secs: secs, done: done, reached: st.reached });
+    var ids = [];
+    if (allFirst(stageYears(1326, 1354))) ids.push("kurulus");
+    if (allFirst(stageYears(1354, 1389))) ids.push("rumeli");
+    if ((st.passed || 0) >= 1413) ids.push("fetret");
+    if (done) {
+      ids.push("fatih");
+      if (!game.review.length) ids.push("hatasiz");
+      if (game.diff === "zor") { ids.push("zor"); if (!st.hints) ids.push("ipucusuz"); }
+    }
+    if (st.mapAsked >= 3 && st.mapOk === st.mapAsked) ids.push("harita");
+    if (st.orderAsked >= 2 && st.orderOk === st.orderAsked) ids.push("kronoloji");
+    var fresh = Store.Badges.award(ids);
+    game.last = { done: done, secs: secs, rank: rank, fresh: fresh, date: new Date(), stats: st,
+      score: game.score, correct: game.correct, answered: game.answered, review: game.review.slice(), diff: game.diff };
+    return game.last;
+  }
+  function renderBadges(el, ids) {
+    if (!ids || !ids.length) { el.innerHTML = ""; el.style.display = "none"; return; }
+    el.style.display = "";
+    el.innerHTML = "<span class='bs-label'>Yeni rozet" + (ids.length > 1 ? "ler" : "") + ":</span>" + ids.map(function (id) {
+      var d = Store.Badges.def(id);
+      return d ? "<span class='badge on' title='" + esc(d.desc) + "'><i>" + d.icon + "</i>" + esc(d.name) + "</span>" : "";
+    }).join("");
+  }
+
+  /* ---------- rapor (öğretmen için yazdırılabilir) ---------- */
+  var reportBack = "victory";
+  function showReport(from) {
+    reportBack = from;
+    var L = game.last;
+    if (!L) return;
+    var p = Store.Profile.get();
+    var ratio = L.answered ? Math.round(L.correct / L.answered * 100) : 0;
+    var pre = Store.Results.lastOf("on"), post = Store.Results.lastOf("son");
+    var h = "<header class='rp-head'><img src='assets/img/tugra.png' alt=''><div><h2>Kuruluştan Fethe · Oyun Raporu</h2>" +
+      "<p>" + esc(Store.fmtDate(L.date.toISOString())) + "</p></div></header>";
+    h += "<table class='tbl rp-info'>" +
+      "<tr><th>Öğrenci</th><td>" + esc(p.name || "Misafir") + "</td><th>Sınıf</th><td>" + esc(p.cls || "—") + "</td></tr>" +
+      "<tr><th>Zorluk</th><td>" + (L.diff === "zor" ? "Zor (yazılı cevap)" : "Kolay (şıklı)") + "</td><th>Sonuç</th><td>" + (L.done ? "İstanbul fethedildi" : "Sefer yarım kaldı (" + L.stats.reached + ")") + "</td></tr>" +
+      "<tr><th>Puan</th><td>" + L.score + "</td><th>Doğru oranı</th><td>%" + ratio + " (" + L.correct + "/" + L.answered + ")</td></tr>" +
+      "<tr><th>Süre</th><td>" + fmtTime(L.secs * 1000) + "</td><th>Şık ipucu</th><td>" + (L.stats.hints || 0) + " kez</td></tr>" +
+      "<tr><th>Harita soruları</th><td>" + L.stats.mapOk + " / " + L.stats.mapAsked + "</td><th>Sıralama soruları</th><td>" + L.stats.orderOk + " / " + L.stats.orderAsked + "</td></tr>" +
+      (pre || post ? "<tr><th>Ön test</th><td>" + (pre ? pre.correct + " / " + pre.total : "—") + "</td><th>Son test</th><td>" + (post ? post.correct + " / " + post.total : "—") + "</td></tr>" : "") +
+      "</table>";
+    // dönemlere göre ilk denemede doğru
+    var periods = [["Kuruluş (1326–1354)", 1326, 1354], ["Rumeli'de ilerleme (1362–1389)", 1362, 1389], ["Yıldırım ve Ankara (1397–1402)", 1397, 1402],
+      ["Fetret ve toparlanma (1403–1416)", 1403, 1416], ["II. Murad ve fetih (1425–1453)", 1425, 1453]];
+    h += "<h3>Dönemlere göre ilk denemede doğru</h3><table class='tbl rp-periods'>";
+    periods.forEach(function (pr) {
+      var ys = stageYears(pr[1], pr[2]), seen = ys.filter(function (y) { return L.stats.first[y] != null; });
+      var okN = seen.filter(function (y) { return L.stats.first[y]; }).length;
+      var pct = seen.length ? Math.round(okN / seen.length * 100) : null;
+      h += "<tr><th>" + pr[0] + "</th><td>" + (seen.length ? okN + " / " + seen.length : "ulaşılmadı") + "</td><td class='rp-bar'>" +
+        (pct != null ? "<i style='width:" + pct + "%'></i>" : "") + "</td></tr>";
+    });
+    h += "</table>";
+    h += "<h3>Tekrar edilmesi gereken konular</h3>";
+    if (!L.review.length) h += "<p>Hiç yanlış cevap yok.</p>";
+    else {
+      h += "<ol class='rp-wrong'>";
+      L.review.forEach(function (r) {
+        h += "<li><b>" + r.year + " " + esc(r.place) + ":</b> " + esc(r.q) + " <span>Doğru cevap: <b>" + esc(r.a) + "</b></span></li>";
+      });
+      h += "</ol>";
+    }
+    var earned = Store.Badges.earned();
+    if (earned.length) h += "<h3>Rozetler</h3><p>" + earned.map(function (id) { var d = Store.Badges.def(id); return d ? d.icon + " " + esc(d.name) : ""; }).join(" · ") + "</p>";
+    h += "<p class='rp-sign'>Öğretmen imzası: ____________________</p>";
+    $("reportBody").innerHTML = h;
+    $("reportBody").scrollTop = 0;
+    showScreen("report");
+  }
+
+  /* ---------- şeref defteri ---------- */
+  function showScores() {
+    var list = Store.Scores.all(), h = "<tr><th>#</th><th>Öğrenci</th><th>Puan</th><th>Zorluk</th><th>Durak</th><th>Tarih</th></tr>";
+    if (!list.length) h += "<tr><td colspan='6' class='empty'>Henüz kayıt yok. İlk sen ol!</td></tr>";
+    list.forEach(function (r, i) {
+      h += "<tr" + (i < 3 ? " class='top" + (i + 1) + "'" : "") + "><td>" + (i + 1) + "</td><td>" + esc(r.name) + "</td><td><b>" + r.score + "</b></td><td>" +
+        (r.diff === "zor" ? "Zor" : "Kolay") + "</td><td>" + (r.done ? "1453 ★" : r.reached) + "</td><td>" + esc(Store.fmtDate(r.date).split(" ")[0]) + "</td></tr>";
+    });
+    $("scoreTable").innerHTML = h;
+    var have = Store.Badges.earned();
+    $("badgeWho").textContent = "· " + Store.Profile.label();
+    $("badgeGrid").innerHTML = Store.Badges.DEFS.map(function (d) {
+      var on = have.indexOf(d.id) >= 0;
+      return "<div class='badge-card" + (on ? " on" : "") + "'><i>" + d.icon + "</i><b>" + esc(d.name) + "</b><small>" + esc(d.desc) + "</small></div>";
+    }).join("");
+    showScreen("scores");
+  }
+
+  /* ---------- öğretmen ekranı ---------- */
+  function showTeacher() {
+    var list = Store.Results.all().slice().reverse();
+    var h = "<tr><th>Tarih</th><th>Öğrenci</th><th>Sınıf</th><th>Tür</th><th>Sonuç</th><th>Ayrıntı</th></tr>";
+    if (!list.length) h += "<tr><td colspan='6' class='empty'>Henüz kayıt yok.</td></tr>";
+    list.forEach(function (r) {
+      var res = r.type === "oyun" ? r.score + " puan · %" + (r.total ? Math.round(r.correct / r.total * 100) : 0) : r.correct + " / " + r.total;
+      var det = r.type === "oyun" ? (r.done ? "Bitirdi" : "Yarım: " + r.reached) + " · " + (r.diff === "zor" ? "Zor" : "Kolay") : "";
+      h += "<tr><td>" + esc(Store.fmtDate(r.date)) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.cls || "") + "</td><td>" +
+        (Store.TYPE_NAMES[r.type] || r.type) + "</td><td>" + res + "</td><td>" + det + "</td></tr>";
+    });
+    $("tTable").innerHTML = h;
+    // özet: öğrenci başına son ön/son test
+    var byStu = {};
+    Store.Results.all().forEach(function (r) {
+      if (r.type !== "on" && r.type !== "son") return;
+      var k = (r.name || "").toLocaleLowerCase("tr") + "|" + (r.cls || "").toLocaleLowerCase("tr");
+      byStu[k] = byStu[k] || {}; byStu[k][r.type] = r;
+    });
+    var pairs = Object.keys(byStu).map(function (k) { return byStu[k]; }).filter(function (x) { return x.on && x.son; });
+    var sum = "<b>" + list.length + "</b> kayıt";
+    if (pairs.length) {
+      var avg = function (t) { return pairs.reduce(function (a, x) { return a + x[t].correct / x[t].total * 100; }, 0) / pairs.length; };
+      var a1 = avg("on"), a2 = avg("son");
+      sum += " · Ön ve son testi olan <b>" + pairs.length + "</b> öğrenci: ön test ortalaması <b>%" + Math.round(a1) + "</b>, son test ortalaması <b>%" + Math.round(a2) +
+        "</b> (" + (a2 >= a1 ? "+" : "") + Math.round(a2 - a1) + " puan)";
+    }
+    $("tSummary").innerHTML = sum;
+    showScreen("teacher");
+  }
+
+  /* ---------- ayarlar ---------- */
+  function applySettings() {
+    var S = Store.Settings.all();
+    document.body.classList.remove("fs-2", "fs-3");
+    if (S.font > 1) document.body.classList.add("fs-" + S.font);
+    document.body.classList.toggle("cb", !!S.cb);
+    document.body.classList.toggle("rotate-ok", !!S.rotateOk);
+    CONFIG.music = !!S.music;
+    if (S.mode === "global" || S.mode === "perStage") CONFIG.mode = S.mode;
+    SFX.music(MUSIC_FOR[game.state] || "sefer", true);
+    var vals = { sound: SFX.isMuted() ? "0" : "1", music: S.music ? "1" : "0", tts: S.tts ? "1" : "0", font: String(S.font), cb: S.cb ? "1" : "0", mode: CONFIG.mode };
+    document.querySelectorAll(".seg").forEach(function (g) {
+      var v = vals[g.getAttribute("data-set")];
+      g.querySelectorAll("button").forEach(function (b) { var on = b.getAttribute("data-v") === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    });
+    var note = "";
+    if (!Speech.supported()) note = "Bu tarayıcı sesli okumayı desteklemiyor.";
+    else if (S.tts && !Speech.hasTurkish()) note = "Bu bilgisayarda Türkçe ses bulunamadı; okuma başka bir dilin sesiyle yapılabilir. Windows'ta Ayarlar → Saat ve dil → Konuşma bölümünden Türkçe ses eklenebilir.";
+    $("ttsNote").textContent = note;
+    $("ttsNote").style.display = note ? "" : "none";
+  }
+  function setSetting(key, v) {
+    if (key === "sound") { if ((v === "0") !== SFX.isMuted()) SFX.toggle(); }
+    else if (key === "font") Store.Settings.set("font", +v);
+    else if (key === "mode") { Store.Settings.set("mode", v); }
+    else Store.Settings.set(key, v === "1");
+    applySettings();
+    if (key === "tts" && v === "1") Speech.say("Sorular sesli okunacak.", true);
+    setTimeout(layout, 30);
   }
 
   /* ---------- geliştirici modu ---------- */
@@ -445,11 +723,19 @@
     var dataErr = [];
     STAGES.forEach(function (s) {
       (s.questions || []).forEach(function (q) {
+        if (q.type === "map") { if (!q.at || !q.a) dataErr.push(s.year + ": harita sorusunda at/a eksik → " + q.q); return; }
+        if (q.type === "order") {
+          var ys = (q.items || []).map(function (it) { return it.y; });
+          if (ys.length < 3 || ys.some(function (y, k) { return ys.indexOf(y) !== k; })) dataErr.push(s.year + ": sıralama sorusunda en az 3 farklı yıl olmalı → " + q.q);
+          return;
+        }
         q.answers.forEach(function (a) { if (!Answer.check(a, q.answers)) dataErr.push(s.year + ": " + a); });
         (q.choices || []).forEach(function (c) { if (Answer.check(c, q.answers)) dataErr.push(s.year + ": şık doğru cevapla eşleşiyor → " + c); });
         if (!q.choices || q.choices.length < 3) dataErr.push(s.year + ": şık eksik → " + q.q);
       });
     });
+    var as = Assess.resolve();
+    as.missing.forEach(function (m) { dataErr.push("ön/son test sorusu bulunamadı → " + m); });
     h += "</table><p>Veri kontrolü: " + (dataErr.length ? "<b class='bad'>Sorunlu: " + esc(dataErr.join(", ")) + "</b>" : "bütün cevaplar geçerli ✔") + "</p>";
     h += "<button class='btn btn-seal' id='testClose'>Kapat</button>";
     var p = $("testPanel");
@@ -460,7 +746,7 @@
 
   /* ---------- olaylar ---------- */
   function bind() {
-    $("btnStart").onclick = function () { SFX.unlock(); SFX.play("click"); startGame(0); };
+    $("btnStart").onclick = function () { SFX.unlock(); SFX.play("click"); saveProfile(); startGame(0); };
     $("btnHowto").onclick = function () { SFX.play("click"); showScreen("howto"); };
     $("btnHowtoBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
     $("btnAbout").onclick = function () { SFX.play("click"); showScreen("about"); };
@@ -469,6 +755,34 @@
       b.onclick = function () { SFX.play("click"); setDiff(b.getAttribute("data-diff")); };
     });
     $("goReview").onclick = function () { SFX.play("click"); showReview("gameover"); };
+    $("goReport").onclick = function () { SFX.play("click"); showReport("gameover"); };
+    $("vReport").onclick = function () { SFX.play("click"); showReport("victory"); };
+    $("reportBack").onclick = function () { SFX.play("click"); showScreen(reportBack); };
+    $("reportPrint").onclick = function () { window.print(); };
+    $("btnContinue").onclick = function () { SFX.unlock(); SFX.play("click"); continueSaved(); };
+    $("btnSettings").onclick = function () { SFX.play("click"); applySettings(); showScreen("settings"); };
+    $("settingsBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
+    document.querySelectorAll(".seg button").forEach(function (b) {
+      b.onclick = function () { SFX.unlock(); setSetting(b.parentNode.getAttribute("data-set"), b.getAttribute("data-v")); SFX.play("click"); };
+    });
+    $("btnAssess").onclick = function () { SFX.play("click"); saveProfile(); Assess.open(); };
+    $("btnScores").onclick = function () { SFX.play("click"); saveProfile(); showScores(); };
+    $("scoresBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
+    $("btnTeacher").onclick = function () { SFX.play("click"); showTeacher(); };
+    $("teacherBack").onclick = function () { SFX.play("click"); showScreen("menu"); };
+    $("tCsv").onclick = function () {
+      var d = new Date(), f = "kurulustan-fethe-sonuclar-" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() + ".csv";
+      Store.download(f, Store.toCSV());
+    };
+    $("tClear").onclick = function () {
+      if (!confirm("Bu bilgisayardaki bütün test ve oyun sonuçları, şeref defteri ve rozetler silinsin mi? Bu işlem geri alınamaz.")) return;
+      Store.Results.clear(); Store.Scores.clear(); Store.Badges.clear(); showTeacher();
+    };
+    $("rotateOk").onclick = function () { Store.Settings.set("rotateOk", true); applySettings(); };
+    ["plName", "plCls"].forEach(function (id) {
+      $(id).addEventListener("input", saveProfile);
+      $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("btnStart").click(); } });
+    });
     $("vReview").onclick = function () { SFX.play("click"); showReview("victory"); };
     $("reviewBack").onclick = function () { SFX.play("click"); showScreen(reviewBack); };
     document.querySelectorAll(".js-sound").forEach(function (b) {
@@ -500,6 +814,7 @@
         e.preventDefault();
         if (game.state === "MENU") { if (!$("menu").classList.contains("open")) showScreen("menu"); return; }
         if ($("review").classList.contains("open")) { showScreen(reviewBack); return; }
+        if ($("report").classList.contains("open")) { showScreen(reportBack); return; }
         goMenu();
         return;
       }
@@ -518,6 +833,11 @@
     window.addEventListener("resize", layout);
   }
 
+  function saveProfile() {
+    Store.Profile.set($("plName").value, $("plCls").value);
+    refreshContinue();
+  }
+
   function setDiff(d) {
     game.diff = d === "zor" ? "zor" : "kolay";
     try { localStorage.setItem("kf_diff", game.diff); } catch (e) { /* yok say */ }
@@ -534,6 +854,11 @@
     Ferman.init();
     buildTimeline();
     bind();
+    var prof = Store.Profile.get();
+    $("plName").value = prof.name; $("plCls").value = prof.cls;
+    Assess.init({ showScreen: showScreen, renderBadges: renderBadges });
+    applySettings();
+    document.addEventListener("soundchange", applySettings);
     setDiff(game.diff);
     updateSoundButtons();
     layout();
@@ -553,7 +878,7 @@
       STAGES.forEach(function (s, i) { if (s.year === n) idx = i; });
       if (idx < 0 && n >= 1 && n <= STAGES.length) idx = n - 1;
       if (idx >= 0) {
-        game.score = 0; game.correct = 0; game.answered = 0; game.t0 = Date.now();
+        game.score = 0; game.correct = 0; game.answered = 0; game.t0 = Date.now(); game.st = newStats();
         startGame(idx, true);
       }
     }

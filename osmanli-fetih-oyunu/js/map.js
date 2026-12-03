@@ -213,6 +213,18 @@
       '<line x1="' + p.x + '" y1="' + (p.y - 14) + '" x2="' + p.x + '" y2="' + (p.y + 14) + '" stroke="#000"/>';
   }
 
+  /* Harita sorusu işaretleri: "ok" / "bad" (oyuncunun dokunduğu yer), "answer" (doğru bölge, r yarıçaplı) */
+  var marks = [];
+  function mark(p, kind, r, label) {
+    var m = el("div", "map-mark mk-" + kind, stage);
+    m.style.left = p.x + "px"; m.style.top = p.y + "px";
+    if (r) { m.style.width = m.style.height = 2 * r + "px"; m.style.marginLeft = m.style.marginTop = -r + "px"; }
+    if (label) { var s = el("span", "", m); s.textContent = label; }
+    marks.push(m);
+    return m;
+  }
+  function clearMarks() { marks.forEach(function (m) { m.remove(); }); marks = []; }
+
   /* Ekran koordinatını 1536×1024 harita uzayına çevir */
   function toMap(clientX, clientY) {
     var r = stage.parentNode.parentNode.getBoundingClientRect();
@@ -227,7 +239,7 @@
   window.MapView = {
     W: W, H: H, init: init, layout: layout, load: load, setMap: setMap, reveal: reveal,
     showRing: showRing, hideRing: hideRing, plantFlag: plantFlag, removeFlags: removeFlags, clearFlags: clearFlags, fadeFlags: fadeFlags,
-    drawDebug: drawDebug, markDebugClick: markDebugClick, toMap: toMap, toScreen: toScreen,
+    drawDebug: drawDebug, markDebugClick: markDebugClick, mark: mark, clearMarks: clearMarks, toMap: toMap, toScreen: toScreen,
     getScale: function () { return scale; }
   };
 })();

@@ -49,17 +49,29 @@
       <img class="menu-tugra" src="assets/img/tugra.png" alt="">
       <h1>Kuruluştan Fethe</h1>
       <p class="subtitle">Osmanlı Beyliği'nden İstanbul'un Fethine · 1299 – 1453</p>
+      <div class="player">
+        <label><span>Adın</span><input id="plName" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Ad Soyad"></label>
+        <label class="pl-cls"><span>Sınıf</span><input id="plCls" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="7-A"></label>
+      </div>
       <div class="diff" role="group" aria-label="Zorluk">
         <span class="diff-label">Zorluk</span>
         <button class="diff-btn" data-diff="kolay" type="button"><b>Kolay</b><small>Şıklı sorular</small></button>
         <button class="diff-btn" data-diff="zor" type="button"><b>Zor</b><small>Cevabı yaz · 2 kat puan</small></button>
       </div>
       <div class="menu-btns">
-        <button class="btn btn-shield" id="btnStart" type="button">Başla</button>
+        <div class="start-row">
+          <button class="btn btn-shield" id="btnContinue" type="button" hidden>Devam Et <small id="contInfo"></small></button>
+          <button class="btn btn-shield" id="btnStart" type="button">Başla</button>
+        </div>
         <div class="btn-row">
           <button class="btn btn-seal btn-red" id="btnHowto" type="button">Nasıl Oynanır</button>
           <button class="btn btn-seal btn-red" id="btnAbout" type="button">Hakkında</button>
-          <button class="btn btn-seal btn-red js-sound" type="button"><span class="lbl">Ses Açık</span></button>
+          <button class="btn btn-seal btn-red" id="btnSettings" type="button">Ayarlar</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-seal" id="btnAssess" type="button">Ön / Son Test</button>
+          <button class="btn btn-seal" id="btnScores" type="button">Şeref Defteri</button>
+          <button class="btn btn-seal" id="btnTeacher" type="button">Öğretmen</button>
         </div>
       </div>
       <p class="menu-foot">TÜBİTAK Projesi · Eğitim amaçlı tarih oyunu</p>
@@ -73,9 +85,11 @@
         <li>Komutan piyonu haritada tarih sırasıyla bir sonraki hedefe yürür.</li>
         <li>Hedefe varınca savaş başlar ve bir <b>ferman</b> açılır.</li>
         <li><b>Kolay</b> modda soruyu 4 şıktan birini seçerek cevaplarsın (<kbd>1</kbd>–<kbd>4</kbd> tuşları da olur). <b>Zor</b> modda cevabı kutuya yazıp <b>Enter</b>'a basarsın; takılırsan <b>Şıkları göster</b>'e dokunabilirsin.</li>
+        <li>Bazı sorularda <b>Haritada İşaretle</b>'ye basıp haritada doğru yere dokunursun. <b>Sıralama</b> sorularında olayları eskiden yeniye doğru sırayla seçersin.</li>
         <li>Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür.</li>
         <li>Yanlış cevapta aynı durak için yeni bir soru gelir. Bir durakta <b>3 hakkın</b> var; üçü de yanlış olursa sefer yarım kalır.</li>
         <li>Puan: ilk denemede <b>100</b>, ikincide <b>60</b>, üçüncüde <b>30</b>. Kolay modda ve şık ipucu kullanılınca puanın yarısı alınır.</li>
+        <li>Oyun her duraktan sonra kendiliğinden kaydedilir. Tarayıcıyı kapatsan da ana menüdeki <b>Devam Et</b> ile kaldığın yerden sürdürürsün.</li>
         <li>Her oyunda sorular değişir. Oyun sonunda <b>Öğrendiklerin</b> ekranında yanlış yaptığın soruların doğru cevaplarını ve açıklamalarını görürsün.</li>
       </ol>
       <p class="hint">Büyük/küçük harf ve Türkçe karakterler önemli değildir. "Bey", "Gazi", "Paşa", "Savaşı" gibi ekleri yazmasan da olur. Uzun kelimelerde bir harf hatası kabul edilir.</p>
@@ -159,6 +173,107 @@
     </div>
   </section>
 
+  <!-- Ayarlar -->
+  <section id="settings" class="screen">
+    <div class="screen-card settings-card">
+      <h2>Ayarlar</h2>
+      <div class="scroll-box">
+        <div class="set-row"><span>Ses<small>Bütün sesler ve müzik</small></span><div class="seg" data-set="sound"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+        <div class="set-row"><span>Müzik</span><div class="seg" data-set="music"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+        <div class="set-row"><span>Soruları sesli oku</span><div class="seg" data-set="tts"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+        <p class="hint set-note" id="ttsNote"></p>
+        <div class="set-row"><span>Yazı boyutu</span><div class="seg" data-set="font"><button type="button" data-v="1">Normal</button><button type="button" data-v="2">Büyük</button><button type="button" data-v="3">Çok büyük</button></div></div>
+        <div class="set-row"><span>Renk körlüğüne uygun renkler<small>Doğru: mavi · Yanlış: turuncu</small></span><div class="seg" data-set="cb"><button type="button" data-v="1">Açık</button><button type="button" data-v="0">Kapalı</button></div></div>
+        <div class="set-row"><span>Can sistemi<small>Her durakta 3 hak ya da bütün oyunda 3 can</small></span><div class="seg" data-set="mode"><button type="button" data-v="perStage">Durak başına</button><button type="button" data-v="global">Bütün oyun</button></div></div>
+      </div>
+      <button class="btn btn-shield" id="settingsBack" type="button">Geri</button>
+    </div>
+  </section>
+
+  <!-- Ön test / son test -->
+  <section id="assess" class="screen">
+    <div class="screen-card assess-card">
+      <div id="asIntro">
+        <h2>Ön Test · Son Test</h2>
+        <p class="as-lead">Oyunun öğrenmeye etkisini ölçmek için oyundan <b>önce</b> ön testi, oyunu bitirdikten <b>sonra</b> son testi çöz. İki testte de aynı <span id="asCount">10</span> soru vardır; şıkların ve soruların sırası değişir. Test sırasında doğru cevaplar gösterilmez.</p>
+        <p class="as-who">Öğrenci: <b id="asWho"></b> <span class="hint" id="asNameHint">(Adını ana menüde yazmalısın.)</span></p>
+        <div class="as-last" id="asLast"></div>
+        <div class="menu-btns">
+          <div class="btn-row">
+            <button class="btn btn-seal" id="asPre" type="button">Ön Testi Başlat</button>
+            <button class="btn btn-seal" id="asPost" type="button">Son Testi Başlat</button>
+          </div>
+          <button class="btn btn-shield" id="asBack" type="button">Geri</button>
+        </div>
+      </div>
+      <div id="asRun" hidden>
+        <div class="as-top"><span id="asTitle"></span><span id="asNo"></span></div>
+        <div class="as-bar"><i id="asBar"></i></div>
+        <p class="as-q" id="asQ"></p>
+        <div class="ferman-choices on as-choices" id="asChoices" role="group" aria-label="Şıklar"></div>
+        <button class="as-quit" id="asQuit" type="button">Testi bırak</button>
+      </div>
+      <div id="asDone" hidden>
+        <h2 id="asDoneTitle"></h2>
+        <div class="stats" id="asStats"></div>
+        <p class="as-lead" id="asMsg"></p>
+        <div class="badge-strip" id="asBadges"></div>
+        <button class="btn btn-shield" id="asDoneBack" type="button">Ana Menü</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Şeref defteri ve rozetler -->
+  <section id="scores" class="screen">
+    <div class="screen-card scores-card">
+      <h2>Şeref Defteri</h2>
+      <div class="scroll-box">
+        <table class="tbl" id="scoreTable"></table>
+        <h3>Rozetlerin <small id="badgeWho"></small></h3>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+      <button class="btn btn-shield" id="scoresBack" type="button">Geri</button>
+    </div>
+  </section>
+
+  <!-- Öğretmen: bütün sonuçlar -->
+  <section id="teacher" class="screen">
+    <div class="screen-card teacher-card">
+      <h2>Öğretmen · Sonuçlar</h2>
+      <p class="hint">Bu bilgisayarda bu tarayıcıyla yapılan bütün testler ve oyunlar. Veriler internete gönderilmez.</p>
+      <div class="t-summary" id="tSummary"></div>
+      <div class="scroll-box"><table class="tbl" id="tTable"></table></div>
+      <div class="btn-row">
+        <button class="btn btn-seal" id="tCsv" type="button">CSV İndir (Excel)</button>
+        <button class="btn btn-seal btn-red" id="tClear" type="button">Kayıtları Sil</button>
+        <button class="btn btn-seal btn-red" id="teacherBack" type="button">Geri</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oyun raporu (yazdırılabilir) -->
+  <section id="report" class="screen">
+    <div class="screen-card report-card">
+      <div class="scroll-box" id="reportBody"></div>
+      <div class="btn-row no-print">
+        <button class="btn btn-seal" id="reportPrint" type="button">Yazdır / PDF</button>
+        <button class="btn btn-seal btn-red" id="reportBack" type="button">Geri</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Haritada işaretleme ipucu -->
+  <div id="mapAsk" aria-live="polite"><span id="mapAskText"></span><small>Haritada doğru yere dokun</small></div>
+
+  <!-- Dikey ekran uyarısı -->
+  <div id="rotate">
+    <div class="rotate-card">
+      <div class="rotate-ic">⟳</div>
+      <p>Oyunu daha rahat oynamak için cihazını <b>yatay</b> çevir.</p>
+      <button class="btn btn-seal" id="rotateOk" type="button">Yine de devam et</button>
+    </div>
+  </div>
+
   <!-- Ferman (soru penceresi) -->
   <div id="ferman" class="ferman-overlay"></div>
 
@@ -184,10 +299,12 @@
         <div><span>Ulaşılan durak</span><b id="goYear"></b></div>
         <div><span>Puan</span><b id="goScore"></b></div>
       </div>
+      <div class="badge-strip" id="goBadges"></div>
       <div class="menu-btns">
         <button class="btn btn-shield" id="goResume" type="button">Son Duraktan Devam Et</button>
         <div class="btn-row">
           <button class="btn btn-seal" id="goReview" type="button">Öğrendiklerin</button>
+          <button class="btn btn-seal" id="goReport" type="button">Rapor</button>
           <button class="btn btn-seal btn-red" id="goRetry" type="button">Tekrar Dene</button>
           <button class="btn btn-seal btn-red" id="goMenu" type="button">Ana Menü</button>
         </div>
@@ -205,10 +322,13 @@
         <div><span>Doğru cevap oranı</span><b id="vRatio"></b></div>
         <div><span>Süre</span><b id="vTime"></b></div>
       </div>
+      <p class="rank-line" id="vRank"></p>
+      <div class="badge-strip" id="vBadges"></div>
       <div class="menu-btns">
         <button class="btn btn-shield" id="vReplay" type="button">Yeniden Oyna</button>
         <div class="btn-row">
           <button class="btn btn-seal" id="vReview" type="button">Öğrendiklerin</button>
+          <button class="btn btn-seal" id="vReport" type="button">Rapor</button>
           <button class="btn btn-seal btn-red" id="vMenu" type="button">Ana Menü</button>
         </div>
       </div>
@@ -220,12 +340,15 @@
 
   <!-- ES module ve fetch kullanılmaz: file:// üzerinde çift tıklamayla çalışır -->
   <script src="data/stages.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/speech.js"></script>
   <script src="js/answer.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/map.js"></script>
   <script src="js/pawn.js"></script>
   <script src="js/battle.js"></script>
   <script src="js/ferman.js"></script>
+  <script src="js/assess.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
