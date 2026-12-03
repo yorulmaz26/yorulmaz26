@@ -1,0 +1,48 @@
+GÖRSEL 13 – ANA MENÜ ARKA PLANI (İSTEĞE BAĞLI)
+==============================================
+
+Oyunda nerede kullanılıyor: Şu an ana menünün arkasında bulanık 1299 haritası var. İsterseniz onun yerine sinematik bir arka plan kullanılabilir.
+Şu anki görsel: Bulanıklaştırılmış osmanli_1299.png
+Üretilecek dosya: assets/img/menu_arka_plan.jpg
+Oran / boyut: 16:9 yatay (en az 1920×1080)
+Arka plan: Şeffaf GEREKMEZ (JPG olabilir)
+
+Dikkat edilecekler:
+  - Ortada menü kartı duracağı için ORTA BÖLGE sade ve hafif karanlık olsun; ilgi çekici ayrıntılar kenarlarda olsun.
+  - Görselde yazı olmasın.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Wide cinematic landscape of early Ottoman lands at sunrise, rolling green hills of Söğüt, a small fortified town, Ottoman horsemen with green banners riding along a road on the left, distant Bithynian mountains, calm darker center for a menu panel, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text, 16:9
+
+--- PROMPT 2 ---
+Epic panorama from Bursa to the Sea of Marmara, 14th century, Ottoman army camp with tents and green banners on the right side, golden evening light, misty sea in the distance, soft darker middle area, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 3 ---
+Atmospheric illustration of Ottoman war council tent interior, maps and a scroll on a low table at the edges, warm lantern light, rich carpets, center softly blurred and dim for UI overlay, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 4 ---
+Wide view of the walls of Constantinople at dawn in 1453 seen from the Ottoman camp, cannons and banners on the left and right, golden sky, calm center area, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 5 ---
+Old explorer desk with an antique map of Anatolia, a brass compass, a curved sword and a wax seal arranged around the edges, warm candle light, empty darker parchment area in the center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 6 ---
+Ottoman galleys crossing the Dardanelles at sunset, red sails, green banners, coast of Gallipoli on the left, dramatic sky, softly darker center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 7 ---
+Panoramic illustration of the 150-year journey from Söğüt to Istanbul: left side a small frontier town, right side the domes and walls of Constantinople, a winding road with marching soldiers between them, soft vignette in the center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 8 ---
+Ottoman horse archers and infantry on a hill under a big green banner looking toward a distant castle, wind-blown grass, warm late afternoon light, center sky kept calm, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 9 ---
+Illuminated manuscript inspired background: gold floral tezhip borders on dark green, a painted miniature-style landscape fading into the corners, empty dark center for menu, no text
+
+--- PROMPT 10 ---
+Moody parchment-and-map collage background, fragments of painted maps of Anatolia and Thrace, a sword and a horsetail standard crossing at the bottom corners, soft dark vignette, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text

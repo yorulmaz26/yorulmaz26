@@ -1,0 +1,48 @@
+GÖRSEL 12 – BARIŞ / ANTLAŞMA BELGESİ
+====================================
+
+Oyunda nerede kullanılıyor: Barış duraklarında (1381 çeyiz, 1429 vasiyet) mühür basılmadan önce açılan küçük belge.
+Şu anki görsel: CSS ile çizilen küçük kâğıt
+Üretilecek dosya: assets/img/baris_belgesi.png
+Oran / boyut: 5:4 yatay (en az 1280×1024)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Belge biraz yukarıdan görünen, açık bir kâğıt olmalı. Ortası boş kalsın (mühür oraya basılacak).
+  - Okunabilir yazı OLMAMALI; satırlar varsa anlamsız süs çizgileri olsun.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+An open parchment treaty document viewed from slightly above, cream paper with curled corners, faint illegible ink lines suggesting writing, empty space in the lower center for a seal, gold border ornament, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Small unrolled Ottoman decree on parchment, gold illuminated top border, a few abstract ink lines (no readable text), blank area in the middle, warm light, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Marriage dowry agreement document, aged paper, decorative red and gold floral corner ornaments, empty center, slightly curled edges, top view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Parchment scroll partially rolled at top and bottom, open center area blank, soft shadows, light beige, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Historic treaty paper with a gold ribbon running under it, cream paper, faint decorative lines, clean blank center for a wax seal, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Illuminated testament (will) document, Ottoman style tezhip border in blue and gold, blank central panel, paper slightly aged, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Simple game prop: a sheet of old paper with a gold frame line and a few abstract scribble lines, empty middle, viewed from above, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Folded and reopened parchment letter, crease lines visible, faint abstract ink lines, blank lower half, warm cream tones, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Ornamental agreement scroll with two small wooden rollers at top and bottom, open parchment between them, empty center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Elegant Ottoman court document, ivory paper, thin gold and green border with tulip motifs, illegible decorative lines at the top, blank space below, top view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

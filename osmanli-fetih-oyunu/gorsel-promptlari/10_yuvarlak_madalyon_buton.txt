@@ -1,0 +1,48 @@
+GÖRSEL 10 – YUVARLAK MADALYON BUTON (SES, MENÜ, CEVAPLA)
+========================================================
+
+Oyunda nerede kullanılıyor: Sağ üstteki ses ve menü düğmeleri ile fermandaki 'Cevapla', 'Fethet', 'Devam' butonlarının zemini. İkon ve yazıyı oyun üstüne koyar.
+Şu anki görsel: CSS ile çizilen yuvarlak butonlar
+Üretilecek dosya: assets/img/madalyon_yesil.png ve assets/img/madalyon_kirmizi.png
+Oran / boyut: 1:1 kare (en az 1024×1024)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Ortası BOŞ olmalı (ikon/yazı oyun tarafından eklenecek). Hiçbir sembol çizilmesin.
+  - Aynı tasarımı yeşil ve kırmızı olarak iki kez üretin.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Empty round medallion button, emerald green glossy enamel center, gold ring border with fine engraved pattern, top-down front view, blank center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Blank circular game button, red wax-like glossy surface, thin gold rim, soft highlight at upper left, no symbol, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Round Ottoman-style UI coin button, green gemstone-like center, gold bezel with tiny beads around it, plain center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Circular brass and green enamel medallion, empty face, raised gold rim, subtle radial shading, clean for icon overlay, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Empty round seal-shaped button, deep crimson with darker edge, gold outer ring, smooth face, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Blank circular badge button, green with a ring of small gold rumi leaves around the edge, smooth plain center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Round polished jade button with a gold frame, empty center, soft reflection, game UI asset, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Circular empty UI button styled like an Ottoman tile medallion, green glaze center, gold and turquoise border, no motif in the middle, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Minimal round button, rich green gradient, thin gold outline, gentle drop shadow, completely empty face, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Round metal shield-boss button, gold rim with rivets, red enamel center, smooth and empty, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

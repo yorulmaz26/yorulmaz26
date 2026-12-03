@@ -1,0 +1,49 @@
+GÖRSEL PROMPTLARI – KURULUŞTAN FETHE
+====================================
+
+Bu klasörde oyundaki haritalar dışındaki bütün görseller için yapay zekâ promptları var.
+Her görsel ayrı bir dosyada, her dosyada 10 farklı prompt var.
+
+DOSYALAR
+  01_komutan_piyonu.txt          Haritada yürüyen komutan piyonu
+  02_kadirga.txt                 Denizden geçerken piyonun dönüştüğü gemi
+  03_kilic_pala.txt              Savaş animasyonundaki kılıç
+  04_sancak.txt                  Fethedilen şehre dikilen sancak, zafer sancağı
+  05_balmumu_muhur.txt           Kırmızı mühür (ferman köşesi, kalan hak, barış animasyonu)
+  06_tugra_susu.txt              Ferman ve menü başlığının üstündeki altın süs (özgün, gerçek tuğra değil)
+  07_parsomen_dokusu.txt         Ferman, kart ve göstergelerin kâğıt dokusu
+  08_ferman_ahsap_rulo.txt       Fermanın üst ve alt rulosu
+  09_kalkan_buton.txt            Menüdeki büyük kalkan biçimli butonlar (yeşil + kırmızı)
+  10_yuvarlak_madalyon_buton.txt Ses/menü düğmeleri ve fermandaki yuvarlak butonlar (yeşil + kırmızı)
+  11_rumeli_isareti.txt          Haritanın sol kenarındaki "Rumeli" tabelası
+  12_baris_belgesi.txt           Barış duraklarında açılan küçük belge
+  13_menu_arka_plani.txt         (İsteğe bağlı) Ana menü arka planı
+  14_zafer_arka_plani.txt        (İsteğe bağlı) 1453 zafer ekranının arka planı
+
+ORTAK STİL
+  Bütün görseller haritalarınızla aynı tarzda olmalı: elle boyanmış gibi, sıcak ve canlı renkli,
+  altın vurgulu, detaylı ama küçük boyutta da okunabilen net siluetler. Promptların çoğunda bu
+  tarif zaten yazılı. Aynı araçla ve mümkünse aynı "stil/seed" ayarıyla üretirseniz görseller
+  birbirine daha çok benzer.
+
+ÖNEMLİ KURALLAR
+  1. Şeffaf arka plan: 01–06 ve 08–12 numaralı görseller ŞEFFAF PNG olmalı. Aracınız şeffaf
+     arka plan veremiyorsa düz beyaz arka planla üretin, sonra bir arka plan silme aracıyla
+     temizleyin (ya da bana beyaz arka planlı hâlini gönderin, ben temizlerim).
+  2. Yazı yok: Görsellerde hiçbir yazı olmamalı. Butonlardaki, tabeladaki ve başlıktaki Türkçe
+     yazıları oyun kendisi yazıyor (yapay zekâ Türkçe harfleri genelde bozuk çizer).
+  3. Yön: Kılıç dik ve ucu yukarıda; piyon ve kadırga sağa bakıyor; sancağın direği solda;
+     Rumeli oku sola bakıyor. Oyunun animasyonları bu yönlere göre çalışıyor.
+  4. Telif: Gerçek bir padişah tuğrasını ya da başka bir oyunun görselini kopyalamayın.
+     06 numaralı süs tamamen özgün olmalı.
+
+HANGİ ARACI KULLANABİLİRİM?
+  ChatGPT (görsel üretimi), Gemini, Midjourney, Leonardo, Adobe Firefly ya da Stable Diffusion.
+  - Şeffaf PNG'yi en kolay ChatGPT ve Leonardo verir ("transparent background" yazın).
+  - Midjourney'de oranı promptun sonuna ekleyin, örneğin: --ar 4:5  (dosyalarda yazan oranı kullanın)
+  - Negatif prompt destekleyen araçlarda her dosyadaki "Negatif prompt" satırını kullanın.
+
+GÖRSELLER HAZIR OLUNCA
+  Dosyaları her txt dosyasında yazan adlarla (örneğin piyon.png, kilic.png) bana gönderin.
+  Ben bunları assets/img/ klasörüne koyup oyunu yeni görsellere geçiririm, boyut ve konumlarını
+  ayarlarım. Şu an kullanılan SVG görseller yedek olarak kalır.

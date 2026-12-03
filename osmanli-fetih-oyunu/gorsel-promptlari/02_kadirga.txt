@@ -1,0 +1,48 @@
+GÖRSEL 02 – KADIRGA (DENİZDE PİYON)
+===================================
+
+Oyunda nerede kullanılıyor: Piyon denizden geçerken (Gelibolu, Anadolu–Rumeli geçişleri) bu gemiye dönüşür. Oyunda yaklaşık 104×87 piksel görünür.
+Şu anki görsel: assets/img/kadirga.svg
+Üretilecek dosya: assets/img/kadirga.png
+Oran / boyut: 5:4 yatay (en az 1280×1024)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Gemi YANDAN görünmeli ve SAĞA doğru gitmeli (sola giderken oyun aynalar).
+  - Altında az bir su köpüğü olabilir ama arka planda deniz OLMAMALI.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+An Ottoman war galley (kadirga) seen from the side, sailing to the right, long dark wooden hull with gold trim, a row of oars, one large red lateen sail with a white crescent, small green pennant on the mast, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Small 15th-century Ottoman galley game piece, side view facing right, single mast with a triangular red sail, oars dipping into a little splash of white foam, wooden hull with carved stern, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Mediterranean Ottoman kadirga warship, side profile heading right, slim hull, 12 oars, red and white striped lateen sail, crescent flag at the stern, warm afternoon light on the wood, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Cute but historically grounded Ottoman galley for a strategy map, compact proportions, side view facing right, red lateen sail with gold crescent emblem, green flags, brown hull with gold band, oars out, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Ottoman galley carrying soldiers across the Dardanelles, side view facing right, soldiers in white turbans visible on deck, red sail, oars rowing, small wake behind, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Painted miniature ship model of an Ottoman kadirga, side view facing right, polished dark wood hull, ornate gold stern lantern, red lateen sail, long oars, tiny green pennant, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Ottoman fleet flagship galley icon, side profile to the right, two masts with red lateen sails bearing white crescents, rows of oars, gilded prow, clean readable silhouette, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Historical Ottoman galley with sail billowing in the wind, side view heading right, deep red sail, dark hull, white foam at the bow, oars in motion, painterly game asset, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Lightweight Ottoman fusta (small galley), side view facing right, single red lateen sail, green and gold hull stripes, oars, small crescent flag, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Ottoman galley game token, side view facing right, warm brown hull, crimson sail with a gold crescent and star, oars, a gentle splash of water under the hull only, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

@@ -1,0 +1,49 @@
+GÖRSEL 05 – KIRMIZI BALMUMU MÜHÜR
+=================================
+
+Oyunda nerede kullanılıyor: Fermanın köşesinde, kalan hak göstergesinde (3 mühür, ~38 piksel) ve barış animasyonunda (çeyiz, vasiyet) basılan mühür olarak kullanılır.
+Şu anki görsel: assets/img/muhur.svg
+Üretilecek dosya: assets/img/muhur.png
+Oran / boyut: 1:1 kare (en az 1024×1024)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Tam üstten (kuşbakışı) görünmeli, yuvarlak olmalı, görseli dolduracak şekilde ortalanmalı.
+  - Mührün içinde OKUNABİLİR YAZI olmasın; yalnızca süs (çiçek, yıldız, geometrik motif).
+  - Küçük boyutta da tanınmalı: sade ve güçlü bir şekil.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Top-down view of a red sealing-wax seal with irregular melted edges, an embossed eight-pointed star rosette in the center, inner ring border, glossy highlights, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Round crimson wax seal stamp seen from above, uneven drippy edge, embossed Ottoman-style tulip ornament in the middle, subtle shine, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Dark red wax seal, top view, thick blob shape with soft melted rim, embossed geometric Islamic star pattern (no letters), two concentric rings, glossy, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Ornate wax seal from an Ottoman imperial decree, deep red, viewed straight from above, embossed crescent and star in the center, decorative dotted ring, light reflections on the wax, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Simple bold wax seal icon, top-down, bright red with darker edges, embossed rosette flower, clean shape readable at 32 pixels, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Red sealing wax seal with a short piece of gold silk ribbon underneath, top-down view, embossed arabesque medallion without any writing, glossy wet look, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Antique burgundy wax seal, top view, cracked slightly at the edge, embossed eight-petal flower inside a circle, warm candle-light highlight, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Royal wax seal, scarlet red, perfectly circular core with organic melted outer edge, embossed stylized tulip and leaves, two thin rings, centered top-down, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Wax seal game UI element, rich red, top-down, embossed star-and-crescent medallion, soft drop shadow, high contrast so it is readable when small, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Melted red wax seal pressed with a brass stamp, top view, embossed geometric knot pattern, glossy highlight on upper left, slightly darker rim, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

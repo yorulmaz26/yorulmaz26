@@ -1,0 +1,48 @@
+GÖRSEL 11 – RUMELİ İŞARETİ (YÖN TABELASI)
+=========================================
+
+Oyunda nerede kullanılıyor: Haritanın sol kenarında, haritanın dışında kalan Balkan savaşlarının (Çirmen, Kosova, Çamurlu) yapıldığı yeri gösteren tabela. 'Rumeli' yazısını oyun üstüne yazar.
+Şu anki görsel: CSS ile çizilen kırmızı ok
+Üretilecek dosya: assets/img/rumeli_isareti.png
+Oran / boyut: 3:1 yatay (en az 1536×512)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Ok SOLA bakmalı (batıya, Balkanlar'a).
+  - ÜZERİNDE YAZI OLMAMALI; tabelanın ortası düz olsun.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Empty wooden direction signpost board shaped like an arrow pointing left, weathered brown planks, iron nails, blank flat surface for text, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Red cloth banner ribbon shaped like an arrow pointing to the left, gold edges, blank center, gently curved, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Blank left-pointing arrow sign, painted crimson wood with gold border trim, small gold crescent at the right end, empty center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Ottoman-style map cartouche shaped as a left arrow, parchment colored center, gold and red ornamental frame, blank, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Old wooden road sign arrow pointing left nailed to a short post, blank face, warm brown wood, rope wrapped around the post, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Left-pointing heraldic pennant, red silk with gold fringe, swallow-tail end on the right, blank middle area, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Map marker arrow pointing left, deep red enamel with gold outline and soft glow, clean shape, empty center for a label, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Carved stone milestone with a left-pointing arrow relief, blank flat panel, sandy stone, small grass tuft at base, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Leather banner tag shaped like an arrow pointing left, dark red leather, stitched gold border, blank, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Elegant left arrow ribbon banner in red and gold, folded ribbon ends, plain center surface for text, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

@@ -1,0 +1,49 @@
+GÖRSEL 04 – OSMANLI SANCAĞI
+===========================
+
+Oyunda nerede kullanılıyor: Fethedilen şehre dikilen küçük bayrak (yaklaşık 46×59 piksel) ve 1453 zaferindeki büyük sancak. Zafer ekranında da görünür.
+Şu anki görsel: assets/img/sancak.svg
+Üretilecek dosya: assets/img/sancak.png
+Oran / boyut: 4:5 dikey (en az 1024×1280)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Direk görselin SOL tarafında olmalı, bayrak sağa doğru dalgalanmalı. Direğin alt ucu görselin en altında olsun (oyun direğin dibini şehrin üstüne yerleştiriyor).
+  - Yeşil zemin üzerinde beyaz hilal (spesifikasyondaki gibi). Haritalardaki yeşil sancaklarla uyumlu olmalı.
+  - Bayrakta yazı olmasın.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+A small Ottoman banner on a wooden pole planted in the ground, pole on the left side, green flag waving to the right with a white crescent and star, gold spear finial on top of the pole, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Ottoman sancak flag, green silk with a white crescent, rippling in the wind to the right, attached to a dark wooden pole on the left with a golden ball finial, bottom of the pole visible, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Conquest flag game marker: green Ottoman banner with a white crescent, waving, mounted on a short wooden pole stuck into a small mound of earth, pole on the left, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Victory standard of the Ottoman army, green flag with white crescent and gold fringe, flowing to the right, tall wooden pole on the left topped with a gold crescent finial, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Simple readable flag icon: emerald-green Ottoman banner with a white crescent moon, wavy cloth folds, pole on the left with brass tip, small shadow at the base, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Silk Ottoman banner fluttering in a strong wind, green with a white crescent and small star, gold tassels, pole on the left side planted in the ground, warm sunlight on the cloth folds, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Triangular-tailed Ottoman war pennant, green with a white crescent, waving to the right from a wooden lance on the left, gold spearhead on top, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Ottoman banner planted on a castle rampart stone, green flag with white crescent, waving right, wooden pole on the left, the stone block small at the bottom, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Heroic green Ottoman flag with a white crescent, large cloth billowing to the right, pole on the left with golden finial, dramatic light, suitable as a victory emblem, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Hand-painted map marker flag, green with white crescent, gentle wave, thin wooden pole on the left, golden ball on top, consistent with a fantasy-style historical map, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

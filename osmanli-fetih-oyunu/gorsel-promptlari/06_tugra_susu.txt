@@ -1,0 +1,48 @@
+GÖRSEL 06 – TUĞRA BENZERİ ALTIN SÜS (ÖZGÜN)
+===========================================
+
+Oyunda nerede kullanılıyor: Fermanın üstünde ve ana menüde başlığın üstünde duran süs.
+Şu anki görsel: assets/img/tugra.svg
+Üretilecek dosya: assets/img/tugra.png
+Oran / boyut: 3:2 yatay (en az 1536×1024)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - ÖNEMLİ: Gerçek bir padişah tuğrasını KOPYALAMAMALI. Tuğra yapısından esinlenen ama okunabilir harf içermeyen özgün bir altın süs olmalı.
+  - Altın rengi, parşömen üzerinde iyi görünecek şekilde. Arka plan şeffaf olsun.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+An original decorative gold emblem inspired by the composition of an Ottoman tughra but containing no real letters or readable calligraphy: three tall vertical strokes with small flag-like tips, two large interlaced oval loops sweeping to the left, a long elegant flourish extending to the right, fine gold line work with small red and green accents, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping, hand-drawn illumination style
+
+--- PROMPT 2 ---
+Ornamental golden flourish for an Ottoman-style decree header, abstract calligraphic swirls and loops that do not form any letters, symmetrical balance, gilded with subtle shading, small floral illumination (tezhip) details, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Stylized imperial monogram ornament, purely decorative and invented, tall vertical gold strokes, overlapping elliptical loops, sweeping horizontal tail, delicate blue and red floral illumination inside the loops, no legible text, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Gilded tezhip ornament in the shape of an abstract tughra silhouette, made of flowing gold lines and tiny rumi motifs, no writing, elegant and balanced, slight metallic shine, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Original Ottoman-inspired gold header emblem for a game, interlaced looping lines forming a crown-like silhouette, three upright strokes in the center, small green star at the heart, no letters, clean vector-like painted gold, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Decorative illuminated cartouche ornament, gold ink on transparent background, sweeping loops and vertical shafts reminiscent of Ottoman court art, abstract and invented, with tiny red dots and floral tips, no readable script, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Elegant golden calligraphic flourish (illegible, decorative only), resembling the overall shape of a sultan's signature emblem, big double loop on the left, tall shafts in the middle, long tail to the right, fine hairline strokes, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Embossed gold-leaf ornament for an imperial edict, abstract interlaced loops, vertical spires with pennant-like tips, ornamental rumi leaves, warm metallic gradient, no letters or words, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Minimal and readable golden emblem for a game title screen, abstract Ottoman flourish with three vertical lines and two nested ovals, subtle glow, no text, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Richly illuminated gold ornament with blue and green floral filling, shape inspired by classical Ottoman tughra layout but entirely invented and abstract, no characters, crisp edges, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

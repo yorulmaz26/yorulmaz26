@@ -1,0 +1,48 @@
+GÖRSEL 14 – ZAFER (1453) ARKA PLANI (İSTEĞE BAĞLI)
+==================================================
+
+Oyunda nerede kullanılıyor: İstanbul'un fethinden sonra açılan zafer ekranının arkası. Şu an 1453 haritası kullanılıyor.
+Şu anki görsel: osmanli_1453.png haritası
+Üretilecek dosya: assets/img/zafer_arka_plan.jpg
+Oran / boyut: 16:9 yatay (en az 1920×1080)
+Arka plan: Şeffaf GEREKMEZ (JPG olabilir)
+
+Dikkat edilecekler:
+  - Ortada istatistik kartı duracak; orta bölge sade kalsın.
+  - Saygılı ve kutlama havasında olsun; şiddet ve kan olmasın. Yazı olmasın.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Triumphant scene of Istanbul on 29 May 1453 at sunrise, green Ottoman banners waving on the city walls, golden sky, seagulls, the Golden Horn glittering, calm center area, no gore, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 2 ---
+Wide view of Constantinople's skyline with domes and towers bathed in golden morning light, Ottoman flags on the ramparts, ships in the Bosphorus, celebratory mood, soft center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 3 ---
+Ottoman army entering the city gate in a peaceful victory procession, banners and horsetail standards raised, crowds watching, warm golden light, center kept simple, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 4 ---
+Rumeli Hisarı fortress on the Bosphorus at dawn with Ottoman galleys below and green banners flying, peaceful triumphant atmosphere, darker center for overlay, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 5 ---
+Golden hour panorama of the Bosphorus with Ottoman fleet and a giant green banner in the foreground left, distant city domes, glowing clouds, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 6 ---
+Symbolic victory illustration: a large green Ottoman banner with a white crescent planted on an ancient city wall, sunrise behind, fireworks-like sparkles of light in the sky, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 7 ---
+Ottoman cannons resting silently after the siege, smoke clearing, morning sun breaking over Constantinople, banners raised, hopeful mood, no gore, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 8 ---
+Illuminated-manuscript style celebration border in gold and green with a painted miniature of Istanbul in 1453 at the top, empty parchment center, no text
+
+--- PROMPT 9 ---
+Wide calm seascape of the Golden Horn with Ottoman ships carrying banners, the city on the horizon, warm pastel sunrise, gentle and festive, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text
+
+--- PROMPT 10 ---
+Epic heroic composition: silhouettes of Ottoman soldiers raising banners on a hill overlooking Constantinople at sunrise, rays of light, softened center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, no text

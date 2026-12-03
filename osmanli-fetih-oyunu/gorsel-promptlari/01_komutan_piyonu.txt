@@ -1,0 +1,49 @@
+GÖRSEL 01 – KOMUTAN PİYONU
+==========================
+
+Oyunda nerede kullanılıyor: Haritada şehirden şehre yürüyen oyuncu figürü. Oyunda yaklaşık 84×110 piksel görünür, bu yüzden siluet net ve sade olmalı.
+Şu anki görsel: assets/img/piyon.svg
+Üretilecek dosya: assets/img/piyon.png
+Oran / boyut: 4:5 dikey (en az 1024×1280)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Figür yuvarlak bir oyun taşı tabanının ÜSTÜNDE durmalı; taban görselin en altında ve tam ortada olsun.
+  - Önden ya da hafif 3/4 açıdan; piyon sağa doğru baksın (sola giderken oyun görseli aynalar).
+  - Renkler: yeşil, kırmızı ve altın. Haritadaki boyalı stile uymalı.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+A miniature board-game pawn of an early Ottoman commander (14th century), standing on a round gold-rimmed green base, red kaftan with gold trim, large white turban, holding a tall pole with a black horsetail standard (tug) topped by a gold crescent finial, facing slightly right, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Tabletop strategy game piece: an Ottoman bey on horseback on a round green and gold base, chestnut horse, rider in crimson kaftan and white turban, horsetail standard (tug) rising behind him, three-quarter view facing right, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Painted metal miniature of a 14th-century Ottoman gazi commander, proud stance, crimson robe with golden embroidery, white turban with red top, curved sabre at the waist, horsetail standard in his left hand, standing on a circular emerald-green base with a gold ring, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Game token of an Ottoman army leader, compact chunky proportions for readability, red and green clothing, gold belt, white turban, holding a tug standard with long dark horsehair tassels and a crescent on top, on a round gilded pedestal, front view, slight right turn, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Collectible chess-like figurine of an early Ottoman commander, carved and painted, green base with gold engraved rim, figure wearing chain mail under a red kaftan, white turban, small round shield on back, tug standard, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Mounted Ottoman commander miniature on a round green base, the horse in mid-stride facing right, rider raising a curved sword, red cloak flowing, horsetail standard attached behind the saddle, heroic but simple silhouette, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Hero unit icon for a historical strategy game: Ottoman bey standing on a round gold and green plinth, crimson kaftan, white turban, hand on sword hilt, tall tug standard with gold crescent, warm rim light, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Painted wooden board-game pawn shaped like an Ottoman commander, smooth stylized forms, red body, white turban head, gold details, small black horsetail standard beside him, round green base, clean toy-like but elegant, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Small heroic figure of an Ottoman commander for a map game, side three-quarter view facing right, flowing red kaftan, green sash, gold buttons, white turban, holding a staff with a horsetail standard and crescent finial, round base with gold trim, strong readable shape, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Ottoman frontier commander miniature, weathered and determined, red and gold kaftan, white turban, sword on the hip, carrying a horsetail standard, standing on a round green enamel base with gold rim, dramatic warm lighting from the upper left, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

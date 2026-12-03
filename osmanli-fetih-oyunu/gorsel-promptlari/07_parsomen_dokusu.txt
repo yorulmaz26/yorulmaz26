@@ -1,0 +1,49 @@
+GÖRSEL 07 – PARŞÖMEN DOKUSU (FERMAN, KARTLAR, HUD)
+==================================================
+
+Oyunda nerede kullanılıyor: Fermanın kâğıdı, bilgi kartı, menü kartı, yıl/puan göstergeleri. Üzerine metin yazılacağı için sade olmalı.
+Şu anki görsel: CSS ile üretilen doku (style.css içinde)
+Üretilecek dosya: assets/img/parsomen.jpg
+Oran / boyut: 1:1 kare (en az 1024×1024)
+Arka plan: Şeffaf GEREKMEZ (JPG olabilir)
+
+Dikkat edilecekler:
+  - Kenardan kenara DÖŞENEBİLİR (seamless/tileable) olmalı; kenarlarda yanık, leke ya da çerçeve OLMAMALI (yanık kenar efektini oyun kendisi ekliyor).
+  - Orta tonlu ve açık renkli olmalı ki üstündeki koyu yazı okunsun.
+  - Üzerinde hiçbir yazı, süs ya da desen olmamalı.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery, seamless edges broken, vignette, border
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Seamless tileable texture of aged parchment paper, warm light cream and beige tones, subtle fibers and faint mottled stains, even lighting, no edges, no burns, no text, flat top-down scan, high detail
+
+--- PROMPT 2 ---
+Seamless old vellum texture, soft golden-ivory color, very subtle grain and natural fibers, gentle uneven tone, evenly lit, tileable in all directions, no writing, no border
+
+--- PROMPT 3 ---
+Tileable texture of handmade Ottoman paper (aharlı kağıt), polished smooth surface with faint fibers, warm cream color with a slight sheen, subtle and calm, no text, no decoration
+
+--- PROMPT 4 ---
+Seamless parchment background texture, light tan with soft darker blotches, fine paper fiber detail, low contrast so text on top stays readable, top-down, uniform lighting
+
+--- PROMPT 5 ---
+Seamless aged paper texture, pale sand color, faint water marks and tiny specks, delicate grain, no vignette, no edges, tileable
+
+--- PROMPT 6 ---
+Tileable antique manuscript paper texture, warm honey-cream tone, soft cloudy variation, visible but subtle fiber strands, matte finish, no text
+
+--- PROMPT 7 ---
+Seamless texture of sun-faded parchment, light beige with slightly warmer patches, very fine noise grain, calm and clean, suitable as UI background, no borders
+
+--- PROMPT 8 ---
+Seamless old document paper texture, ivory with a hint of yellow, fine laid lines barely visible, subtle stains, flat even light, no writing
+
+--- PROMPT 9 ---
+Tileable parchment texture with soft painterly feel to match a hand-painted game, light cream, gentle brush-like tonal variation, no hard details, no text
+
+--- PROMPT 10 ---
+Seamless rough handmade paper texture, light warm beige, gentle fibrous structure, very soft shadows in the grain, evenly lit, no edges or frame

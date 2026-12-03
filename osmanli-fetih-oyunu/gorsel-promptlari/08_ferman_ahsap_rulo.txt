@@ -1,0 +1,49 @@
+GÖRSEL 08 – FERMAN AHŞAP RULOSU
+===============================
+
+Oyunda nerede kullanılıyor: Ferman penceresinin üstünde ve altında duran iki yatay rulo (kâğıdın sarıldığı çubuk).
+Şu anki görsel: CSS ile çizilen rulo (style.css içinde)
+Üretilecek dosya: assets/img/rulo.png
+Oran / boyut: Çok geniş yatay. Aracınız izin veriyorsa 16:1, yoksa 16:9 üretin, ben kırparım (hedef 2048×128).
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - Rulo YATAY ve DÜMDÜZ olmalı, görselin tamamını soldan sağa kaplamalı.
+  - İki ucunda süslü topuzlar (altın ya da koyu ahşap) olsun.
+  - Üstünde kâğıt OLMASIN, sadece rulo.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+A single horizontal wooden scroll rod, perfectly straight, spanning the full width of the image, polished dark walnut wood with warm highlights, ornate gold end caps on both ends, side view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Horizontal scroll roller for an Ottoman decree, rolled parchment edge wrapped around a wooden core, brass and gold finials at each end, straight side view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Long straight wooden rod with turned decorative knobs at both ends, rich brown lacquered wood, thin gold rings near the ends, side elevation, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Ornate scroll handle, horizontal, carved dark wood with gold filigree end caps shaped like small domes, glossy highlight along the top, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Rolled-up parchment cylinder seen from the side, horizontal, cream paper roll with a dark wooden core visible at both ends, gold caps, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Straight horizontal ebony scroll bar with mother-of-pearl inlay pattern and gold end finials, elegant, side view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Simple game UI element: horizontal wooden scroll rod, warm brown with soft cylindrical shading, rounded gold end caps, clean edges, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Imperial scroll rod, horizontal, red lacquered wood with gold bands and ornate gold acorn-shaped finials at both ends, side view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Weathered antique wooden scroll roller, horizontal, light oak wood grain, small bronze end knobs, slightly worn, side view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Pair-ready horizontal scroll bar with tulip-shaped gold finials on both ends, polished walnut body, subtle reflections, straight and centered, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

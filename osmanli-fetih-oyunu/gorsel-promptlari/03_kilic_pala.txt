@@ -1,0 +1,49 @@
+GÖRSEL 03 – OSMANLI KILICI (PALA)
+=================================
+
+Oyunda nerede kullanılıyor: Savaş animasyonunda iki kılıç çaprazlanıp çarpışır. 1402 Ankara'da aynı kılıç ortasından ikiye bölünerek 'kırılır'. Oyunda yaklaşık 52×208 piksel görünür.
+Şu anki görsel: assets/img/kilic.svg
+Üretilecek dosya: assets/img/kilic.png
+Oran / boyut: 1:4 dikey (en az 512×2048). Çoğu araç bunu vermez: 9:16 dikey üretin, ben kırparım.
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - ÇOK ÖNEMLİ: Kılıç DİK durmalı, UCU YUKARIDA, KABZASI AŞAĞIDA olmalı ve görselin tam ortasında olmalı. Animasyon kabzanın etrafında döndürüyor.
+  - Tek bir kılıç olsun, kını olmasın, el tutmasın.
+  - Gümüş namlu, altın balçak ve kabza başı (topuz).
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+A single Ottoman kilij sabre standing perfectly vertical, blade pointing straight up, hilt at the bottom, gently curved polished silver blade with a slight widening near the tip (yelman), gold cross-guard with round quillon ends, dark red leather grip wrapped with gold wire, gold pommel, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Vertical game asset of one curved Ottoman sword, tip at the top, handle at the bottom, mirror-polished steel blade with a fuller line, gilded crossguard, crimson grip, ornate gold pommel cap, centered, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Ottoman pala sword upright, point up, wide curved blade catching a bright highlight along the edge, engraved gold floral patterns near the guard, gold hilt, red grip, straight front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Single 15th-century Ottoman sabre displayed vertically with the blade up, silver blade with subtle damascus pattern, gold and ruby decorated guard, deep red grip, gold pommel, centered composition, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Clean icon of a curved Turkish kilij, vertical orientation, tip pointing to the top of the image, hilt at the bottom, silver blade, gold guard and pommel, crimson handle, strong readable outline, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Ornate Ottoman ceremonial sword standing upright, blade pointing up, gold inlay calligraphy-like ornament (illegible, decorative only) near the guard, polished silver blade with a gleam, gold guard, red grip, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Battle-worn Ottoman kilij, vertical with blade up, slightly scratched silver blade, sturdy gold crossguard, leather-wrapped dark red grip, brass pommel, centered, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+Ottoman sabre for a sword-clash animation, perfectly vertical, tip up and hilt down, elegant curve bending gently to the right, silver blade with bright specular edge, gold fittings, red grip, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Museum-quality illustration of an early Ottoman sword, upright, point at top, single-edged curved blade, gold guard with ball terminals, red velvet-wrapped grip with gold bands, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Golden-hilted Ottoman sabre, vertical game sprite, tip up, silver curved blade with a soft blue steel reflection, gold crossguard and pommel with small turquoise stones, crimson grip, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping

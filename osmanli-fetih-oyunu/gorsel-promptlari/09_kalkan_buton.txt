@@ -1,0 +1,49 @@
+GÖRSEL 09 – KALKAN BİÇİMLİ BUTON (MENÜ BUTONLARI)
+=================================================
+
+Oyunda nerede kullanılıyor: Ana menü ve oyun sonu ekranlarındaki 'Başla', 'Nasıl Oynanır', 'Tekrar Dene' gibi büyük butonların zemini. Yazıyı oyun üstüne yazar.
+Şu anki görsel: CSS ile çizilen buton
+Üretilecek dosya: assets/img/buton_yesil.png ve assets/img/buton_kirmizi.png
+Oran / boyut: 3:1 yatay (en az 1536×512)
+Arka plan: Şeffaf PNG
+
+Dikkat edilecekler:
+  - ÜZERİNDE YAZI OLMAMALI, ortası boş ve düz olmalı (yazı oraya gelecek).
+  - Aynı tasarımı iki renkte üretin: yeşil (ana buton) ve kırmızı (diğer butonlar). Prompttaki rengi değiştirmeniz yeterli.
+  - Alt kenarı hafif kalkan gibi yuvarlak/sivri olabilir.
+
+Negatif prompt (Stable Diffusion'da 'negative prompt', Midjourney'de --no ile):
+  text, letters, writing, watermark, signature, logo, frame, border, modern objects, photo, 3D render look, blurry, cropped, extra objects, multiple copies, background scenery
+
+Aşağıdaki 10 prompttan birini seçin ya da birkaçını deneyip en beğendiğinizi kullanın.
+Promptlar İngilizcedir; görsel yapay zekâ araçları İngilizce promptlarla daha iyi sonuç verir.
+
+--- PROMPT 1 ---
+Empty game menu button shaped like a wide ceremonial shield, emerald green enamel center, gold ornamental border with small rivets, slightly pointed rounded bottom edge, flat front view, blank center area for text, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 2 ---
+Blank wide UI button plate, Ottoman style, deep green lacquer with a thin gold frame and tiny tulip motifs in the corners, plain smooth center, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 3 ---
+Horizontal shield-shaped banner button, crimson red enamel, gold beveled edge, subtle shine on top, empty middle for a label, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 4 ---
+Game button base: green leather-covered plaque with gold metal border and gold corner ornaments, softly rounded, blank face, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 5 ---
+Ornate empty UI button, wide and short, green with a gold arabesque rim, center area plain and evenly lit for overlay text, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 6 ---
+Blank medieval Ottoman-style button plate, red with darker edges, gold double border line, small gold star studs at left and right ends, empty center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 7 ---
+Wide polished enamel button, emerald green gradient, gold rope-like border, slightly convex surface with soft highlight, no text, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 8 ---
+UI button shaped like a horizontal shield, green field, gold frame with engraved rumi ornament, bottom edge gently curved to a soft point, plain center, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 9 ---
+Empty fantasy-historical game button, deep red velvet texture inside a gold metal frame, rounded corners, clean and readable, no label, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
+
+--- PROMPT 10 ---
+Blank wide plaque button, green tile with Iznik-style thin blue and white border pattern and gold outer rim, flat center for text, front view, hand-painted digital illustration, richly detailed historical strategy-game art, warm saturated colors, gold highlights, soft painterly shading, crisp clean silhouette that reads well at small size, isolated on a transparent background (or a plain pure white background), centered, full object visible, no cropping
