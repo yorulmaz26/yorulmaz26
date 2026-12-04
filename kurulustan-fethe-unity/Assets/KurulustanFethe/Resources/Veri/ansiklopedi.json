@@ -1,0 +1,400 @@
+{
+ "entries": [
+  {
+   "id": "osman-bey",
+   "cat": "kisi",
+   "name": "Osman Bey (Osman Gazi)",
+   "years": "",
+   "stage": 1299,
+   "text": "Söğüt'e yerleşen Ertuğrul Gazi'nin oğludur. 1299'da merkezini Karacahisar'dan Bilecik'e taşıdı. 1302'de Bapheus'ta (Koyunhisar) Bizans kuvvetleriyle savaştı. Ölüm tarihi tartışmalıdır; oğlu Orhan 1324'te beyliğin başına geçti.",
+   "src": "https://islamansiklopedisi.org.tr/osman-i"
+  },
+  {
+   "id": "orhan-bey",
+   "cat": "kisi",
+   "name": "Orhan Bey (Orhan Gazi)",
+   "years": "?–1362",
+   "stage": 1326,
+   "text": "Osman Gazi'nin oğludur; doğum tarihi tartışmalıdır. 1326'da Bursa'yı teslim aldı, 1329'da Pelekanon'da Bizans ordusunu yendi. İznik'te ilk Osmanlı medresesini kurdu ve 1362'de Bursa'da öldü.",
+   "src": "https://islamansiklopedisi.org.tr/orhan"
+  },
+  {
+   "id": "suleyman-pasa",
+   "cat": "kisi",
+   "name": "Süleyman Paşa",
+   "years": "?–1357",
+   "stage": 1354,
+   "text": "Orhan Bey'in büyük oğludur ve 'Rumeli fâtihi' diye bilinir. Gelibolu yarımadasına geçip Rumeli'deki ilk fetihleri başlattı. Avlanırken attan düşerek öldü; genel olarak 1357 sonbaharında öldüğü kabul edilir.",
+   "src": "https://islamansiklopedisi.org.tr/suleyman-pasa"
+  },
+  {
+   "id": "murad-i",
+   "cat": "kisi",
+   "name": "I. Murad (Hüdavendigâr)",
+   "years": "1326–1389",
+   "stage": 1362,
+   "text": "Orhan Bey ile Nilüfer Hatun'un oğludur; Osmanlı tarihlerinde Gazi Hünkâr ve Hüdavendigâr diye anılır. 1362'de babasının ölümüyle tahta geçti, Edirne'de saray yaptırıp 1369'da oraya yerleşti. 1389'da Kosova'da şehit oldu.",
+   "src": "https://islamansiklopedisi.org.tr/murad-i"
+  },
+  {
+   "id": "lala-sahin-pasa",
+   "cat": "kisi",
+   "name": "Lala Şahin Paşa",
+   "years": "",
+   "stage": 1362,
+   "text": "Şehzade Murad'ın lalasıydı. Murad tahta geçince Rumeli'deki kuvvetlerin idaresi beylerbeyi sıfatıyla ona verildi. Zağra ve Filibe'yi aldı; Edirne'nin Lalapaşa ilçesi adını ondan alır.",
+   "src": "https://islamansiklopedisi.org.tr/lala-sahin-pasa"
+  },
+  {
+   "id": "yildirim-bayezid",
+   "cat": "kisi",
+   "name": "Yıldırım Bayezid (I. Bayezid)",
+   "years": "1354–1403",
+   "stage": 1397,
+   "text": "I. Murad'ın büyük oğludur. 1386'daki cesaretinden dolayı 'Yıldırım' lakabını aldı ve 1389'da Kosova'da tahta çıktı. 1396'da Niğbolu'da Haçlıları yendi, ama 1402'de Ankara'da Timur'a yenilip esir düştü; 1403'te Akşehir'de öldü.",
+   "src": "https://islamansiklopedisi.org.tr/bayezid-i"
+  },
+  {
+   "id": "timur",
+   "cat": "kisi",
+   "name": "Timur",
+   "years": "1336–1405",
+   "stage": 1402,
+   "text": "Keş yakınlarında doğdu, 1370'te Semerkant'ta tahta oturdu. 1400'de Sivas'ı aldı, 1402'de Ankara Savaşı'nda Yıldırım Bayezid'i yendi. 1405'te Otrar'da hastalanarak öldü ve Semerkant'taki türbesine gömüldü.",
+   "src": "https://islamansiklopedisi.org.tr/timur"
+  },
+  {
+   "id": "kadi-burhaneddin",
+   "cat": "kisi",
+   "name": "Kadı Burhaneddin",
+   "years": "1345–1398",
+   "stage": 1400,
+   "text": "Kayseri kadısının oğludur ve asıl adı Ahmed'dir. 1381'de kendini sultan ilan ederek Eretna ailesinin yerini aldı ve Sivas'ta hüküm sürdü. Hem devlet adamı hem şairdi; 1398'de Akkoyunlu Karayülük Osman tarafından öldürüldü.",
+   "src": "https://islamansiklopedisi.org.tr/kadi-burhaneddin"
+  },
+  {
+   "id": "suleyman-celebi",
+   "cat": "kisi",
+   "name": "Emir Süleyman Çelebi",
+   "years": "?–1411",
+   "stage": 1406,
+   "text": "Yıldırım Bayezid'in oğludur. Ankara yenilgisinden sonra Rumeli'ye geçti ve Edirne'den Rumeli'yi yönetti. Kardeşi Musa Çelebi Edirne'yi alınca Şubat 1411'de öldürüldü.",
+   "src": "https://islamansiklopedisi.org.tr/suleyman-celebi-emir"
+  },
+  {
+   "id": "isa-celebi",
+   "cat": "kisi",
+   "name": "İsa Çelebi",
+   "years": "",
+   "stage": 1403,
+   "text": "Yıldırım Bayezid'in oğludur. Ankara'dan sonra Bursa'yı alıp hükümdarlığını ilan etti. Anadolu'yu paylaşma teklifini reddedince Ulubat'ta kardeşi Mehmed Çelebi'ye yenildi ve İstanbul'a kaçtı. Ölümüyle ilgili farklı rivayetler vardır.",
+   "src": "https://islamansiklopedisi.org.tr/isa-celebi"
+  },
+  {
+   "id": "musa-celebi",
+   "cat": "kisi",
+   "name": "Musa Çelebi",
+   "years": "?–1413",
+   "stage": 1413,
+   "text": "Yıldırım Bayezid'in en küçük oğludur. Ankara Savaşı'nda babasıyla esir düştü. Eflak'tan aldığı yardımla Süleyman'a karşı savaştı ve 1411'de Edirne'yi aldı; 1413'te Çamurlu'da Mehmed Çelebi'ye yenilip öldürüldü.",
+   "src": "https://islamansiklopedisi.org.tr/musa-celebi"
+  },
+  {
+   "id": "mehmed-i",
+   "cat": "kisi",
+   "name": "I. Mehmed (Çelebi Mehmed)",
+   "years": "1386/87–1421",
+   "stage": 1413,
+   "text": "Yıldırım Bayezid'in dördüncü oğludur. Fetret Devri'nde Tokat, Amasya ve Bursa'ya hâkim oldu. Kardeşlerini yenerek devletin iki parçasını birleştirdi. Bursa'da cami, medrese, imaret ve türbe yaptırdı; 1421'de Edirne'de öldü.",
+   "src": "https://islamansiklopedisi.org.tr/mehmed-i"
+  },
+  {
+   "id": "seyh-bedreddin",
+   "cat": "kisi",
+   "name": "Şeyh Bedreddin",
+   "years": "",
+   "stage": 1416,
+   "text": "Edirne yakınlarındaki Simavna kasabasında doğdu, 'Simavna Kadısı Oğlu' diye tanındı. Musa Çelebi onu kazasker yaptı. Musa yenilince İznik'e sürüldü; oradan kaçtı, taraftarları ayaklandı. Sonunda yakalanıp Serez'de idam edildi.",
+   "src": "https://islamansiklopedisi.org.tr/bedreddin-simavi"
+  },
+  {
+   "id": "murad-ii",
+   "cat": "kisi",
+   "name": "II. Murad",
+   "years": "1404–1451",
+   "stage": 1425,
+   "text": "Çelebi Mehmed'in oğludur, Amasya'da doğdu. 1421'de Bursa'da tahta çıktı ve 1422'de İstanbul'u kuşattı. Selanik'i 1430'da aldı. 1444'te oğlu Mehmed'e tahtı bıraktı ama sonra yeniden tahta geçti; 1451'de öldü.",
+   "src": "https://islamansiklopedisi.org.tr/murad-ii"
+  },
+  {
+   "id": "duzmece-mustafa",
+   "cat": "kisi",
+   "name": "Düzmece Mustafa (Mustafa Çelebi)",
+   "years": "?–1422",
+   "stage": 1425,
+   "text": "Kendini Ankara'dan sonra kaybolan Şehzade Mustafa diye tanıttı. Bazı Osmanlı tarihleri onun gerçek şehzade olmadığını söyleyip 'Düzme' lakabını kullanır. Bizans'ın desteğiyle 1421'de Gelibolu'ya çıktı; 1422 kışında Edirne'de idam edildi.",
+   "src": "https://islamansiklopedisi.org.tr/mustafa-celebi-duzme"
+  },
+  {
+   "id": "yakub-bey-ii",
+   "cat": "kisi",
+   "name": "II. Yakub Bey (Germiyan)",
+   "years": "?–1429",
+   "stage": 1429,
+   "text": "1387'de babası Süleyman Şah'ın yerine Germiyan beyi oldu. Erkek çocuğu olmadığı için ülkesini Osmanlılara vasiyet etti; 1428'de Edirne'ye gidip bunu II. Murad'a bildirdi. Bir yıl sonra Kütahya'da öldü.",
+   "src": "https://islamansiklopedisi.org.tr/germiyanogullari"
+  },
+  {
+   "id": "fatih-sultan-mehmed",
+   "cat": "kisi",
+   "name": "II. Mehmed (Fatih Sultan Mehmed)",
+   "years": "1432–1481",
+   "stage": 1453,
+   "text": "II. Murad'ın oğludur, Edirne'de doğdu. 1451'de on dokuz yaşında ikinci kez tahta çıktı. 29 Mayıs 1453'te İstanbul'u fethetti; 1481'de Üsküdar ile Gebze arasındaki Hünkârçayırı'nda öldü.",
+   "src": "https://islamansiklopedisi.org.tr/mehmed-ii"
+  },
+  {
+   "id": "aksemseddin",
+   "cat": "kisi",
+   "name": "Akşemseddin",
+   "years": "1390–1459",
+   "stage": 1453,
+   "text": "Asıl adı Şemseddin Muhammed'dir, Şam'da doğdu. Hacı Bayram-ı Veli'nin öğrencisidir. Fetihten sonra Ayasofya'daki ilk cuma namazında hutbeyi okudu ve Ebû Eyyûb el-Ensârî'nin kabrini buldu.",
+   "src": "https://islamansiklopedisi.org.tr/aksemseddin"
+  },
+  {
+   "id": "pelekanon",
+   "cat": "savas",
+   "name": "Pelekanon (Maltepe) Savaşı",
+   "years": "1329",
+   "stage": 1337,
+   "text": "İznik'i kuşatan Osmanlılara karşı gönderilen Bizans ordusu 1329'da Pelekanon'da (Maltepe) yenildi. Bu zaferden sonra İznik'e yardım gelemedi ve şehir 1331'de Orhan Gazi'nin eline geçti.",
+   "src": "https://islamansiklopedisi.org.tr/bizans"
+  },
+  {
+   "id": "cirmen",
+   "cat": "savas",
+   "name": "Çirmen (Sırpsındığı) Savaşı",
+   "years": "1371",
+   "stage": 1371,
+   "text": "26 Eylül 1371'de Meriç kıyısında Sırp Kralı Vukaşin ve kardeşi Uglyeşa'nın ordusu yenildi. İki kardeş de savaşta öldü. Bu zafer Osmanlılara Makedonya'nın kapılarını açtı.",
+   "src": "https://islamansiklopedisi.org.tr/murad-i"
+  },
+  {
+   "id": "kosova-1389",
+   "cat": "savas",
+   "name": "I. Kosova Savaşı",
+   "years": "1389",
+   "stage": 1389,
+   "text": "1389'da Kosova'da Sırp hükümdarı Lazar'ın topladığı Sırp, Boşnak, Hırvat ve Arnavut ordusu yenildi. Sultan I. Murad savaş alanında saldırıya uğrayarak şehit oldu, yerine oğlu Bayezid geçti.",
+   "src": "https://islamansiklopedisi.org.tr/kosova-savaslari"
+  },
+  {
+   "id": "nigbolu",
+   "cat": "savas",
+   "name": "Niğbolu Savaşı",
+   "years": "1396",
+   "stage": 1397,
+   "text": "Macar Kralı Sigismund'un öncülüğünde toplanan Haçlı ordusu Niğbolu Kalesi'ni kuşattı. 25 Eylül 1396'da Yıldırım Bayezid'in ordusu kalabalık Haçlı güçlerini kısa sürede bozguna uğrattı.",
+   "src": "https://islamansiklopedisi.org.tr/nigbolu-savasi"
+  },
+  {
+   "id": "ankara-savasi",
+   "cat": "savas",
+   "name": "Ankara Savaşı",
+   "years": "1402",
+   "stage": 1402,
+   "text": "Büyük ihtimalle 28 Temmuz 1402'de Ankara yakınındaki Çubukova'da yapıldı. Timur, Osmanlı ordusundaki Kara Tatarları kendi tarafına çekti. Yanında az askerle savaşmaya devam eden Yıldırım Bayezid sonunda esir düştü.",
+   "src": "https://islamansiklopedisi.org.tr/ankara-savasi"
+  },
+  {
+   "id": "ulubat",
+   "cat": "savas",
+   "name": "Ulubat Savaşı",
+   "years": "",
+   "stage": 1403,
+   "text": "Fetret Devri'nde Mehmed Çelebi, Anadolu'yu paylaşmayı reddeden ağabeyi İsa Çelebi ile Ulubat'ta karşılaştı. Daha donanımlı ve deneyimli kumandanları olan Mehmed Çelebi kazandı; İsa Yalova'dan İstanbul'a kaçtı.",
+   "src": "https://islamansiklopedisi.org.tr/isa-celebi"
+  },
+  {
+   "id": "camurlu",
+   "cat": "savas",
+   "name": "Çamurlu Savaşı",
+   "years": "1413",
+   "stage": 1413,
+   "text": "Sofya'nın güneyindeki Çamurlu sahrasında Mehmed Çelebi ile Musa Çelebi karşılaştı. Musa'nın kuvvetleri dağıldı, kaçarken yakalanıp öldürüldü (5 Temmuz 1413). Böylece Fetret Devri sona erdi.",
+   "src": "https://islamansiklopedisi.org.tr/fetret-devri"
+  },
+  {
+   "id": "istanbulun-fethi",
+   "cat": "savas",
+   "name": "İstanbul'un Fethi",
+   "years": "1453",
+   "stage": 1453,
+   "text": "II. Mehmed 1453 baharında İstanbul'u kuşattı; büyük toplar kullanıldı, gemiler karadan Haliç'e indirildi. 29 Mayıs 1453'te Osmanlı askerleri Topkapı'dan şehre girdi. Son imparator XI. Konstantinos savaşta öldü ve Bizans sona erdi.",
+   "src": "https://islamansiklopedisi.org.tr/bizans"
+  },
+  {
+   "id": "bizans",
+   "cat": "devlet",
+   "name": "Bizans İmparatorluğu",
+   "years": "–1453",
+   "stage": 1453,
+   "text": "Doğu Roma İmparatorluğu olarak da bilinir; kuruluşu Büyük Konstantinos'a bağlanır ve başşehri İstanbul'du. Osmanlılar Bursa, İznik ve İzmit'i Bizans'tan aldı. 29 Mayıs 1453'te İstanbul'un fethiyle sona erdi.",
+   "src": "https://islamansiklopedisi.org.tr/bizans"
+  },
+  {
+   "id": "karesiogullari",
+   "cat": "devlet",
+   "name": "Karesioğulları",
+   "years": "",
+   "stage": 1345,
+   "text": "Adını kurucusu Karesi Bey'den alan beyliğin merkezi Balıkesir'di. Güçlü bir donanmaya sahipti. Demirhan ile Dursun arasındaki taht kavgasından yararlanan Orhan Bey beyliği topraklarına kattı; bunun tarihi tartışmalıdır.",
+   "src": "https://islamansiklopedisi.org.tr/karesiogullari"
+  },
+  {
+   "id": "germiyanogullari",
+   "cat": "devlet",
+   "name": "Germiyanoğulları",
+   "years": "",
+   "stage": 1381,
+   "text": "Merkezi Kütahya olan bir Türkmen beyliğidir. Süleyman Şah kızını Şehzade Bayezid ile evlendirince Kütahya ve çevresi çeyiz olarak Osmanlılara geçti. II. Yakub Bey'in vasiyetiyle beylik 1429'da savaşsız Osmanlı'ya katıldı.",
+   "src": "https://islamansiklopedisi.org.tr/germiyanogullari"
+  },
+  {
+   "id": "hamidogullari",
+   "cat": "devlet",
+   "name": "Hamidoğulları",
+   "years": "",
+   "stage": 1381,
+   "text": "Adını Hamîd Bey'den alır; Isparta ve Burdur yöresinde kuruldu. Hüseyin Bey, Akşehir, Beyşehir ve Seydişehir gibi şehirleri 80.000 altına I. Murad'a sattı. Yıldırım Bayezid 1390-1391'de yeniden Hamid-ili üzerine sefere çıktı.",
+   "src": "https://islamansiklopedisi.org.tr/hamidogullari"
+  },
+  {
+   "id": "karamanogullari",
+   "cat": "devlet",
+   "name": "Karamanoğulları",
+   "years": "",
+   "stage": 1397,
+   "text": "Ermenek-Mut yöresine yerleşen Karamanlıların kurduğu güçlü bir beyliktir. Yıldırım Bayezid 1397'de Konya'yı ve Karaman topraklarını aldı. Ankara Savaşı'ndan sonra Timur, Karaman ülkesini Alâeddin Bey'in oğullarına verdi. Beyliğin tamamen kontrol altına alınması 1474'te oldu.",
+   "src": "https://islamansiklopedisi.org.tr/karamanogullari"
+  },
+  {
+   "id": "aydinogullari",
+   "cat": "devlet",
+   "name": "Aydınoğulları",
+   "years": "",
+   "stage": 1425,
+   "text": "Kurucusu Mehmed Bey'dir; Birgi'ye yerleşti, Ayasuluk'ta donanma kurdu ve İzmir limanını aldı. Fetret Devri'nden sonra İzmiroğlu Cüneyd Bey'in II. Murad'ın kuvvetlerince yakalanmasıyla Aydın toprakları tamamen Osmanlı'ya geçti.",
+   "src": "https://islamansiklopedisi.org.tr/aydinogullari"
+  },
+  {
+   "id": "saruhanogullari",
+   "cat": "devlet",
+   "name": "Saruhanoğulları",
+   "years": "",
+   "stage": 1416,
+   "text": "Saruhan Bey tarafından Manisa merkezli olarak kuruldu; toprakları Gediz vadisini ve ovasını içine alıyordu. Saruhan ülkesi 1411'den sonra ve 1415'ten önce Çelebi Mehmed'in idaresine girdi.",
+   "src": "https://islamansiklopedisi.org.tr/saruhanogullari"
+  },
+  {
+   "id": "menteseogullari",
+   "cat": "devlet",
+   "name": "Menteşeoğulları",
+   "years": "",
+   "stage": 1425,
+   "text": "Kurucusu Menteşe Bey'dir. Beylik Muğla, Peçin, Milas ve Balat'tan Ege kıyılarına kadar uzanan bölgeye hâkimdi. II. Murad 1424'te Menteşe topraklarını ele geçirince beylik sona erdi.",
+   "src": "https://islamansiklopedisi.org.tr/menteseogullari"
+  },
+  {
+   "id": "tekeogullari",
+   "cat": "devlet",
+   "name": "Tekeoğulları",
+   "years": "",
+   "stage": 1425,
+   "text": "Antalya ve yöresinde Hamidoğulları'nın bir kolu olarak ortaya çıktı ve bölgenin adıyla Teke beyleri diye anıldı. Ocak 1423'te Antalya kuşatmasıyla başlayan olaylar sonunda bölge Osmanlı'ya geçti.",
+   "src": "https://islamansiklopedisi.org.tr/tekeogullari"
+  },
+  {
+   "id": "fetret-devri",
+   "cat": "devlet",
+   "name": "Fetret Devri",
+   "years": "1402–1413",
+   "stage": 1406,
+   "text": "Ankara yenilgisinden sonra Yıldırım Bayezid'in oğulları taht için birbirleriyle savaştı. Devlet parçalanma tehlikesi geçirdi. 1413'te Çamurlu'da Musa'yı yenen Mehmed Çelebi tek hükümdar olunca dönem sona erdi.",
+   "src": "https://islamansiklopedisi.org.tr/fetret-devri"
+  },
+  {
+   "id": "sogut",
+   "cat": "sehir",
+   "name": "Söğüt",
+   "years": "",
+   "stage": 1299,
+   "text": "Osman Bey'in babası Ertuğrul Gazi'ye uçta yurt olarak Söğüt, yaylak olarak Domaniç verildi. Ertuğrul'un merkezi Söğüt kasabasıydı ve Osman gençliğinde babasıyla burada oturuyordu.",
+   "src": "https://islamansiklopedisi.org.tr/osman-i"
+  },
+  {
+   "id": "bursa",
+   "cat": "sehir",
+   "name": "Bursa",
+   "years": "1326",
+   "stage": 1326,
+   "text": "Antik adı Prusa'dır. On yılı aşan bir ablukadan sonra 6 Nisan 1326'da Osmanlılara teslim oldu. Orhan Gazi Bursa'yı beyliğin merkezi yaptı ve 1327'de burada gümüş akçe bastırdı.",
+   "src": "https://islamansiklopedisi.org.tr/bursa"
+  },
+  {
+   "id": "iznik",
+   "cat": "sehir",
+   "name": "İznik",
+   "years": "1331",
+   "stage": 1337,
+   "text": "Antik adı Nikaia'dır ve tarihte konsilleriyle ünlüdür. Pelekanon zaferinden sonra 2 Mart 1331'de Orhan Bey'e teslim oldu. İlk Osmanlı medreselerinde Dâvûd-i Kayserî gibi âlimler ders verdi.",
+   "src": "https://islamansiklopedisi.org.tr/iznik"
+  },
+  {
+   "id": "izmit",
+   "cat": "sehir",
+   "name": "İzmit",
+   "years": "1337",
+   "stage": 1337,
+   "text": "Antik adı Nikomedia'dır. Pelekanon Savaşı şehrin kaderini belirledi. 1337'de Osmanlıların eline geçti ve idaresi Süleyman Paşa'ya bırakıldı.",
+   "src": "https://islamansiklopedisi.org.tr/izmit"
+  },
+  {
+   "id": "gelibolu",
+   "cat": "sehir",
+   "name": "Gelibolu",
+   "years": "1354",
+   "stage": 1354,
+   "text": "Çanakkale Boğazı'nın Rumeli yakasındadır. 2 Mart 1354'teki şiddetli deprem surlarını yıkınca Osmanlılar şehri aldı. Rumeli'ye geçişin kapısı oldu; 1416'da önünde Venedik ile deniz savaşı yapıldı.",
+   "src": "https://islamansiklopedisi.org.tr/gelibolu"
+  },
+  {
+   "id": "edirne",
+   "cat": "sehir",
+   "name": "Edirne",
+   "years": "",
+   "stage": 1362,
+   "text": "Roma döneminde Hadrianopolis adını aldı. Şehzade Murad ile Lala Şahin tarafından alındı; fetih tarihi tartışmalıdır (çoğunlukla 1361 kabul edilir). Rumeli fetihlerinin üssü oldu.",
+   "src": "https://islamansiklopedisi.org.tr/edirne"
+  },
+  {
+   "id": "selanik",
+   "cat": "sehir",
+   "name": "Selanik",
+   "years": "1430",
+   "stage": 1429,
+   "text": "Bizans koruyamadığı Selanik'i 1423'te Venedik'e bıraktı. 29 Mart 1430'da bir ay süren kuşatmadan sonra II. Murad'ın önderliğindeki Osmanlı birlikleri surları aştı ve şehri aldı.",
+   "src": "https://islamansiklopedisi.org.tr/selanik"
+  },
+  {
+   "id": "rumeli-hisari",
+   "cat": "sehir",
+   "name": "Rumeli Hisarı (Boğazkesen)",
+   "years": "1452",
+   "stage": 1453,
+   "text": "İstanbul'un fethinden önce Boğaz'ı kontrol etmek için Fatih Sultan Mehmed yaptırdı; Boğazkesen Hisarı diye de anılır. 1452'de yapıldı; inşaatın dört beş ay sürdüğü kabul edilir. Bugün Hisarlar Müzesi'dir.",
+   "src": "https://islamansiklopedisi.org.tr/rumelihisari"
+  }
+ ]
+}
