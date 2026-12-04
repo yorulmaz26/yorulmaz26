@@ -86,16 +86,30 @@
     preloadAll();
   }
 
-  /* Oyun alanını ekrana orantılı sığdır (letterbox) */
-  function layout() {
+  /* Oyun alanını ekrana sığdır.
+   * Bilgisayarda: haritanın tamamı görünür (letterbox).
+   * Telefonda (cover açık): harita ekran genişliğini doldurur, dikeyde kırpılır ve kamera
+   * odak noktasını (komutan / hedef) takip eder. fitAll: harita sorularında tamamı gösterilir. */
+  var cover = false, fitAll = false, focusPt = { x: W / 2, y: H / 2 };
+  function clampOff(view, size, f) {
+    if (size <= view) return (view - size) / 2;
+    return Math.min(0, Math.max(view - size, view / 2 - f * scale));
+  }
+  function layout(smooth) {
     var vp = stage.parentNode.parentNode; // #viewport > #shake > #stage
     var r = vp.getBoundingClientRect();
-    scale = Math.min(r.width / W, r.height / H);
-    offX = (r.width - W * scale) / 2;
-    offY = (r.height - H * scale) / 2;
+    var contain = Math.min(r.width / W, r.height / H);
+    scale = cover && !fitAll ? Math.max(contain, Math.min(r.width / W, contain * 1.9)) : contain;
+    offX = clampOff(r.width, W * scale, focusPt.x);
+    offY = clampOff(r.height, H * scale, focusPt.y);
+    stage.style.transition = smooth === true ? "transform .7s cubic-bezier(.3,.7,.3,1)" : "";
     stage.style.transform = "translate(" + offX + "px," + offY + "px) scale(" + scale + ")";
     document.documentElement.style.setProperty("--map-scale", scale);
   }
+  function setCover(on) { if (cover !== !!on) { cover = !!on; layout(); } }
+  /** Kamerayı haritadaki bir noktaya çevir (yalnızca telefonda etkisi var) */
+  function focus(p, smooth) { focusPt = { x: p.x, y: p.y }; if (cover && !fitAll) layout(smooth); }
+  function setFitAll(on, smooth) { fitAll = !!on; if (cover) layout(smooth); }
 
   function setMap(src) {
     return load(src).then(function (url) {
@@ -240,6 +254,7 @@
     W: W, H: H, init: init, layout: layout, load: load, setMap: setMap, reveal: reveal,
     showRing: showRing, hideRing: hideRing, plantFlag: plantFlag, removeFlags: removeFlags, clearFlags: clearFlags, fadeFlags: fadeFlags,
     drawDebug: drawDebug, markDebugClick: markDebugClick, mark: mark, clearMarks: clearMarks, toMap: toMap, toScreen: toScreen,
-    getScale: function () { return scale; }
+    getScale: function () { return scale; }, setCover: setCover, focus: focus, setFitAll: setFitAll,
+    isCover: function () { return cover; }
   };
 })();

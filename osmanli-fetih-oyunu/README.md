@@ -45,6 +45,15 @@ Derleme adımı, framework, npm, CDN ya da internetten yüklenen font yoktur (EB
 
 Bütün sesler `js/audio.js` içinde sentezlenir; giriş animasyonu `js/intro.js` dosyasındadır.
 
+## Telefon düzeni
+
+Ekran yüksekliği 520 pikselden az olan yatay ekranlarda (telefonlar) oyun otomatik olarak kompakt düzene geçer; bilgisayar düzeni değişmez:
+
+- Harita ekran genişliğini doldurur ve kamera komutanı takip eder. Harita sorularında haritanın tamamı gösterilir.
+- Yıl, puan ve düğmeler haritanın köşelerinde küçük plakalar olarak durur; alttaki zaman çizelgesi incelir.
+- Fermanın rulo çubukları incelir, tuğra gizlenir; soru ve şıklar büyük ve okunur kalır.
+- Menü ve diğer ekranlar sıkılaşır, sığmayan içerik kaydırılır.
+
 ## Android uygulaması (APK)
 
 `android/` klasörü, oyunu tam ekran ve yatay açan küçük bir Android kabuğudur (Android 7.0 ve üstü). Oyun dosyaları derleme sırasında APK'nın içine kopyalanır; internet gerekmez. Tarayıcıda olmayan şeyleri kabuk sağlar:

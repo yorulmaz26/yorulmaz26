@@ -908,3 +908,122 @@ body.defeat-fade #viewport { filter: grayscale(.85) brightness(.45) blur(1px); t
 @media (prefers-reduced-motion: reduce) {
   .dust, .fx-arrow, .fx-smoke, .fx-fire, .fx-ball, .fx-war, .fx-conquer, .menu-embers { display: none !important; }
 }
+
+/* =====================================================================
+   TELEFON (yatay, ekran yüksekliği ≤ 520px). main.js body'ye "phone" sınıfı ekler.
+   Bilgisayar düzeni bu kurallardan etkilenmez.
+   ===================================================================== */
+body.phone { --tl-h: 38px; --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); }
+body.phone.in-menu { --tl-h: 0px; }
+body.phone.in-menu #timeline { display: none; }
+body.phone #stage { box-shadow: none; }
+
+/* zaman çizelgesi: ince şerit */
+body.phone #timeline { border-top-width: 2px; }
+body.phone .tl-inner { left: calc(34px + var(--sa-l)); right: calc(34px + var(--sa-r)); }
+body.phone .tl-inner::before { left: -32px; right: -32px; top: 3px; height: 18px; border-width: 0 28px; border-image-width: 0 28px; }
+body.phone .tl-track { top: 10px; height: 4px; }
+body.phone .tl-stop { top: 5px; }
+body.phone .tl-stop i { width: 14px; height: 14px; margin-top: 0; }
+body.phone .tl-stop.current i { width: 19px; height: 19px; margin-top: -3px; }
+body.phone .tl-stop span { font-size: 9.5px; margin-top: 1px; }
+body.phone .tl-stop.current span { font-size: 11px; margin-top: -1px; }
+
+/* göstergeler haritanın köşelerinde, küçük */
+body.phone #hudLeft { left: calc(6px + var(--sa-l)); top: 5px; }
+body.phone #hudLeft .hud-plate { display: flex; align-items: baseline; gap: 7px; padding: 0 3px; border-width: 8px; border-image-width: 8px; }
+body.phone .hud-year { font-size: 21px; }
+body.phone .hud-ruler { margin: 0; font-size: 12.5px; }
+body.phone #hudRight { right: calc(6px + var(--sa-r)); top: 5px; display: flex; align-items: center; gap: 6px; }
+body.phone .hud-score { padding: 0 3px; border-width: 8px; border-image-width: 8px; display: flex; gap: 6px; align-items: baseline; }
+body.phone .hud-score small { font-size: 10px; }
+body.phone .hud-score b { font-size: 19px; }
+body.phone .hud-btns { margin: 0; gap: 5px; }
+body.phone .icon-btn { width: 36px; height: 36px; padding: 9px; }
+body.phone #banner { top: 4px; max-width: 46vw; }
+body.phone #banner span { font-size: 14px; padding: 4px 6px 13px; border-width: 0 40px; border-image-width: 0 40px; }
+
+/* ferman: ince rulolar, büyük ve okunur yazı, ekranın neredeyse tamamı */
+body.phone .ferman-overlay { padding: 3px calc(4px + var(--sa-r)) 3px calc(4px + var(--sa-l)); }
+body.phone .ferman { width: min(100%, 860px); }
+body.phone .roll { height: 22px; margin: 0 -2px; border-width: 0 40px; border-image-width: 0 40px; }
+body.phone .ferman-body { margin: -6px 26px; }
+body.phone .ferman-body::before, body.phone .ferman-body::after { width: 10px; }
+body.phone .ferman-inner { padding: 8px 14px 12px; max-height: calc(100vh - var(--tl-h) - 46px); }
+body.phone .tugra { display: none; }
+body.phone .ferman-title { font-size: 16px; letter-spacing: .04em; }
+body.phone .ferman-rule { height: 8px; margin: 2px auto 2px; width: 44%; }
+body.phone .ferman-qno { font-size: 11px; }
+body.phone .ferman-text { font-size: 18px; line-height: 1.3; margin: 3px 0 8px; }
+body.phone .ferman-text p { margin: 0 0 6px; }
+body.phone .ferman-choices { gap: 6px 8px; max-width: none; }
+body.phone .choice { min-height: 42px; padding: 5px 10px; font-size: 16px; gap: 8px; }
+body.phone .choice b { flex-basis: 24px; height: 24px; font-size: 13px; }
+body.phone .ferman-input { min-height: 42px; font-size: 18px; padding: 4px 10px; flex-basis: 220px; }
+body.phone .ferman-form .btn-seal, body.phone .ferman-actions .btn-seal, body.phone .ferman-actions .btn-shield { min-width: 150px; min-height: 44px; font-size: 16px; padding: 2px 26px 5px; }
+body.phone .ferman-feedback { margin-top: 6px; padding: 6px 10px 6px; }
+body.phone .stamp { font-size: 19px; padding: 6px 18px 5px; }
+body.phone .fb-text { margin-top: 4px; font-size: 15px; line-height: 1.3; }
+body.phone .ferman-actions { margin-top: 6px; }
+body.phone .ferman-seals { margin-top: 4px; gap: 5px; }
+body.phone .seals-label { font-size: 12px; }
+body.phone .seal { width: 22px; height: 22px; }
+body.phone .ferman-wax { width: 44px; right: 40px; bottom: -6px; }
+body.phone .hint-btn { font-size: 14px; padding: 4px; }
+body.phone .order-list { gap: 4px; }
+body.phone .order-item { min-height: 36px; padding: 3px 10px; font-size: 15px; gap: 8px; }
+body.phone .order-item b { flex-basis: 24px; height: 24px; font-size: 13px; }
+body.phone .ferman-speak, body.phone .ferman .speak-btn { transform: scale(.75); transform-origin: top right; }
+body.phone #mapAsk { top: 4px; padding: 4px 14px; font-size: 15px; max-width: 70vw; }
+body.phone #mapAsk small { font-size: 11px; }
+body.phone .map-mark.mk-answer span { font-size: 34px; }
+
+/* bilgi kartı */
+body.phone .info-card { width: min(420px, 90vw); padding: 10px 18px 12px; }
+body.phone .ic-year { font-size: 34px; }
+body.phone .ic-event { font-size: 17px; margin: 2px 0 6px; }
+body.phone .ic-row { font-size: 14px; padding: 4px 2px; }
+body.phone .ic-info { font-size: 14px; margin: 2px 0 6px; }
+body.phone .ic-bar { margin: 4px 0 8px; }
+body.phone .info-card .btn-seal { min-height: 42px; min-width: 140px; font-size: 16px; padding: 2px 24px 5px; }
+
+/* ekranlar (menü, ayarlar, sonuçlar…): kaydırılabilir, sıkı */
+body.phone .screen { padding: 4px calc(6px + var(--sa-r)) 4px calc(6px + var(--sa-l)); }
+body.phone .screen-card { padding: 10px 16px 12px; max-height: 100%; max-width: 98vw; }
+body.phone .screen-card h2 { font-size: 22px; margin: 0 0 6px; }
+body.phone .menu-tugra { display: none; }
+body.phone .menu-card h1 { font-size: 30px; }
+body.phone .menu-card .subtitle { font-size: 13px; margin: 0 0 6px; }
+body.phone .player { margin-bottom: 4px; gap: 6px; }
+body.phone .player label { font-size: 12px; gap: 5px; }
+body.phone .player input { font-size: 16px; padding: 3px 8px; width: 170px; }
+body.phone .pl-cls input { width: 70px; }
+body.phone .diff { margin: 0 0 4px; gap: 6px; }
+body.phone .diff-label { font-size: 12px; }
+body.phone .diff-btn { padding: 2px 12px; }
+body.phone .diff-btn b { font-size: 15px; }
+body.phone .diff-btn small { font-size: 11px; }
+body.phone .btn-shield { min-width: 180px; min-height: 50px; font-size: 18px; padding: 2px 30px 6px; }
+body.phone .btn-seal { min-height: 42px; font-size: 15px; padding: 2px 22px 5px; min-width: 120px; }
+body.phone .menu-card .btn-row .btn-seal { min-height: 38px; min-width: 118px; font-size: 13.5px; padding: 1px 14px 4px; }
+body.phone .btn-row .btn-seal { min-width: 130px; font-size: 15px; }
+body.phone .menu-foot { margin-top: 4px; font-size: 11px; }
+body.phone .subtitle { font-size: 15px; margin: 4px 0 8px; }
+body.phone .subtitle.big { font-size: 20px; }
+/* telefon: ansiklopedi listesi kalan yüksekliği doldurur; oyun sonu kartları sıkı */
+body.phone .enc-card { height: calc(100vh - var(--tl-h) - 8px); max-height: none; }
+body.phone .enc-card h2 { font-size: 22px; margin: 0 0 4px; }
+body.phone .enc-tools { margin-bottom: 4px; gap: 6px; }
+body.phone .enc-tabs button { min-height: 30px; padding: 3px 9px; font-size: 13px; }
+body.phone #encList { flex: 1 1 0; min-height: 0; overflow-y: auto; gap: 6px; }
+body.phone .enc-item { padding: 6px 10px; font-size: 15px; }
+body.phone .victory-flag, body.phone .end-card > img { display: none; }
+body.phone .end-card h2 { font-size: 26px; margin: 0; }
+body.phone .end-card .subtitle.big { font-size: 17px; margin: 0 0 4px; }
+body.phone .stats { margin: 4px 0; gap: 8px; }
+body.phone .stats > div { padding: 4px 10px; min-width: 120px; }
+body.phone .stats b { font-size: 20px; }
+body.phone .stats span { font-size: 12px; }
+body.phone .rank-line { margin: 2px 0; font-size: 15px; }
+body.phone .badge-strip { margin: 2px 0; }
+body.phone .end-card .menu-btns { gap: 0; }

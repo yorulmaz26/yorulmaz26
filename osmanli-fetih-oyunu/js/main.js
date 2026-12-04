@@ -97,13 +97,17 @@
   /* ---------- yerleşim (letterbox + HUD konumu) ---------- */
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
+    // telefon (yatay, alçak ekran): kompakt arayüz, harita ekranı doldurur, göstergeler haritanın üstünde
+    var phone = vh <= 520 && vw > vh;
+    document.body.classList.toggle("phone", phone);
     var tlH = $("timeline").offsetHeight;
     var s = Math.min(vw / 1536, (vh - tlH) / 1024);
     var side = (vw - 1536 * s) / 2;
-    var topMode = side < 150;
+    var topMode = phone || side < 150;
     document.body.classList.toggle("hud-top", topMode);
     document.body.classList.toggle("hud-side", !topMode);
-    var topH = topMode ? 52 : 0;
+    MapView.setCover(phone);
+    var topH = topMode && !phone ? 52 : 0;
     $("viewport").style.top = topH + "px";
     $("viewport").style.bottom = tlH + "px";
     MapView.layout();
@@ -188,6 +192,7 @@
     document.body.classList.remove("defeat-fade");
     MapView.setMap(START.map);
     MapView.clearFlags();
+    MapView.setFitAll(false); MapView.focus(START.pos);
     Pawn.setPos(START.pos); Pawn.show(false);
     setYear(START.year); setRuler(START.ruler);
     setTimeline(-1, -1);
@@ -218,7 +223,7 @@
       setScore(0, true);
       MapView.clearFlags();
       await MapView.setMap(START.map);
-      Pawn.setPos(START.pos);
+      Pawn.setPos(START.pos); MapView.focus(START.pos);
       setYear(START.year); setRuler(START.ruler);
       setTimeline(0, 0);
     }
@@ -243,7 +248,7 @@
       if (isGlobal()) game.lives = 3;
       await MapView.setMap(prev.map);
       MapView.clearFlags(); // haritalar fethedilen yerlerin sancaklarını zaten gösteriyor
-      Pawn.setPos(prev.target);
+      Pawn.setPos(prev.target); MapView.focus(prev.target);
       setYear(prev.year); setRuler(prev.ruler);
       setScore(game.score, true);
       setTimeline(fromStage, fromStage);
@@ -270,9 +275,11 @@
     showBanner(s.year + " – " + (s.march || s.place));
     SFX.play("march");
     MapView.showRing(s.target);
-    await wait(CONFIG.bannerMs, signal);
+    MapView.focus(Pawn.getPos(), true);
+    await wait(Math.max(CONFIG.bannerMs, MapView.isCover() ? 700 : 0), signal);
     var fromYear = game.year;
     await Pawn.walk(s.path.concat([s.target]), CONFIG.marchSpeed, signal, function (t) {
+      MapView.focus(Pawn.getPos());
       setYear(Math.round(fromYear + (s.year - fromYear) * t));
       setTimeline(i, i + 1, t);
     });
@@ -315,6 +322,7 @@
   function askMapClick(q, signal) {
     return new Promise(function (resolve, reject) {
       $("mapAskText").textContent = q.q;
+      MapView.setFitAll(true, true); // telefonda haritanın tamamı görünsün
       document.body.classList.add("map-asking");
       Ferman.peek(true);
       var vp = $("viewport");
@@ -331,7 +339,7 @@
       }
       vp.addEventListener("click", onClick);
       document.addEventListener("keydown", onKey);
-      signal.addEventListener("abort", function () { cleanup(); Ferman.peek(false); reject(signal.reason); }, { once: true });
+      signal.addEventListener("abort", function () { cleanup(); Ferman.peek(false); MapView.setFitAll(false); reject(signal.reason); }, { once: true });
     });
   }
 
@@ -371,6 +379,7 @@
         await wait(1500, signal);
         Ferman.peek(false);
         MapView.clearMarks();
+        MapView.setFitAll(false, true);
         yourText = ok ? q.a : "haritada başka bir yer";
         game.st.mapAsked++; if (ok) game.st.mapOk++;
       } else if (qt === "order") {
@@ -515,6 +524,7 @@
   async function victory(signal) {
     setState("VICTORY");
     var s = STAGES[STAGES.length - 1];
+    MapView.focus(s.target, true);
     MapView.plantFlag({ x: s.target.x + 45, y: s.target.y + 45 }, "victory", true);
     SFX.play("fanfare");
     Battle.conquer(s.target, "İSTANBUL FETHEDİLDİ");
