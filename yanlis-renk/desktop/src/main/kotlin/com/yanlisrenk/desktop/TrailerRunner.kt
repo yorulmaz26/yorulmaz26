@@ -39,6 +39,7 @@ class TrailerGame(
     private val variant: String,
     private val fps: Int,
     private val captions: Map<String, String>,
+    private val cut: String = "classic",
 ) : com.badlogic.gdx.ApplicationListener {
     val game = YanlisRenkGame(platform)
     private lateinit var overlay: Stage
@@ -52,11 +53,12 @@ class TrailerGame(
     private var lastCaption: String? = null
     private var captionStart = 0f
     private var scrollPane: ScrollPane? = null
+    private var captionActor: Actor? = null
     private var scrollFrom = 0f
     private var scrollTo = 0f
 
     /** dur: saniye; caption: captions_<lang>.json anahtarı; setup: sahneyi kurar. */
-    private class Shot(val dur: Float, val caption: String?, val scroll: Float = 0f, val setup: () -> Unit)
+    private class Shot(val dur: Float, val caption: String?, val scroll: Float = 0f, val world: Int = 0, val setup: () -> Unit)
     private val shots = ArrayList<Shot>()
 
     private fun play(mode: Mode, level: Int, skip: Float): () -> Unit = {
@@ -83,25 +85,57 @@ class TrailerGame(
         s.addXp(900); s.pendingAchievementToasts.clear()
         overlay = Stage(ExtendViewport(720f, 1280f))
 
-        // 0–3 sn: kanca · 3–8: mekanik · 8–15: deneyim · 15–22: çeşitlilik · 22–27: başarı · 27–30: marka
-        shots += Shot(3.0f, "hook", setup = play(Mode.LEVEL, 63, 8.5f))
-        shots += Shot(2.5f, "tap", setup = play(Mode.LEVEL, 3, 4.0f))
-        shots += Shot(2.5f, "rule", setup = play(Mode.LEVEL, 7, 6.5f))
-        shots += Shot(3.5f, "twists", setup = play(Mode.LEVEL, 52, 11.0f))
-        shots += Shot(3.5f, "surprise", setup = play(Mode.LEVEL, 82, 6.0f))
-        shots += Shot(1.6f, "levels", scroll = -900f) { game.go({ SagaMapScreen(game, 30) }, remember = false) }
-        shots += Shot(1.2f, "worlds", setup = play(Mode.LEVEL, 278, 8.0f))
-        shots += Shot(1.2f, "worlds", setup = play(Mode.LEVEL, 428, 7.0f))
-        shots += Shot(1.4f, "characters", scroll = 700f) { game.go({ CharactersScreen(game) }, remember = false) }
-        shots += Shot(1.6f, "duel") {
-            game.go({ TwoPlayerScreen(game, 7L) }, remember = false)
-            (game.screen as TwoPlayerScreen).let { it.debugPlay(9f); it.autoPlay = true }
+        if (cut == "highlight") {
+            // Öne çıkanlar: 14 dünyadan en etkileyici bölümler, hızlı kurgu (her sahne gerçek oynanış)
+            fun lv(level: Int, skip: Float, dur: Float, cap: String?) =
+                Shot(dur, cap, world = com.yanlisrenk.logic.level.AreaCatalog.area(com.yanlisrenk.logic.level.AreaCatalog.areaOfLevel(level)).world, setup = play(Mode.LEVEL, level, skip))
+            shots += lv(64, 7.0f, 1.5f, "hook")        // yanıltıcı renk kelimeleri
+            shots += lv(489, 8.0f, 1.5f, "hook")       // Büyük Renk Evreni
+            shots += lv(4, 3.5f, 2.0f, "tap")          // = kapılar
+            shots += lv(9, 5.0f, 2.0f, "rule")         // ≠ kapılar
+            shots += lv(34, 6.0f, 1.25f, "levels")     // Şeker Diyarı – dönen kapılar
+            shots += lv(54, 9.0f, 1.25f, "levels")     // Bulut Krallığı – ayna
+            shots += lv(84, 6.0f, 1.25f, "levels")     // Buz Vadisi – hafıza zinciri
+            shots += lv(134, 7.0f, 1.25f, "levels")    // Kristal Mağarası – yanıp sönen
+            shots += lv(159, 8.0f, 1.25f, "surprise")  // Güneş Çölü – sis
+            shots += lv(194, 7.0f, 1.25f, "surprise")  // Oyuncak Şehri
+            shots += lv(209, 7.0f, 1.25f, "surprise")  // Su Altı – dalga hızı
+            shots += lv(239, 7.0f, 1.25f, "surprise")  // Gökkuşağı Adaları – renk pedleri
+            shots += lv(289, 8.0f, 1.0f, "twists")     // Balon Dünyası
+            shots += lv(409, 8.0f, 1.0f, "twists")     // Prizma Sarayı – ayna salonu
+            shots += lv(459, 8.0f, 1.0f, "twists")     // Renk Karnavalı – atlıkarınca
+            shots += lv(499, 9.0f, 1.0f, "twists")     // Büyük Renk Evreni
+            shots += Shot(1.3f, "characters", scroll = 700f) { game.go({ CharactersScreen(game) }, remember = false) }
+            shots += Shot(1.3f, "duel") {
+                game.go({ TwoPlayerScreen(game, 7L) }, remember = false)
+                (game.screen as TwoPlayerScreen).let { it.debugPlay(9f); it.autoPlay = true }
+            }
+            shots += Shot(2.0f, "stars") {
+                game.go({ GameScreen(game, Mode.LEVEL, 12) }, remember = false)
+                (game.screen as GameScreen).debugStart(200f)
+            }
+            shots += Shot(1.4f, "endless", setup = play(Mode.ENDLESS, 0, 32f))
+        } else {
+            // 0–3 sn: kanca · 3–8: mekanik · 8–15: deneyim · 15–22: çeşitlilik · 22–27: başarı · 27–30: marka
+            shots += Shot(3.0f, "hook", setup = play(Mode.LEVEL, 63, 8.5f))
+            shots += Shot(2.5f, "tap", setup = play(Mode.LEVEL, 3, 4.0f))
+            shots += Shot(2.5f, "rule", setup = play(Mode.LEVEL, 7, 6.5f))
+            shots += Shot(3.5f, "twists", setup = play(Mode.LEVEL, 52, 11.0f))
+            shots += Shot(3.5f, "surprise", setup = play(Mode.LEVEL, 82, 6.0f))
+            shots += Shot(1.6f, "levels", scroll = -900f) { game.go({ SagaMapScreen(game, 30) }, remember = false) }
+            shots += Shot(1.2f, "worlds", setup = play(Mode.LEVEL, 278, 8.0f))
+            shots += Shot(1.2f, "worlds", setup = play(Mode.LEVEL, 428, 7.0f))
+            shots += Shot(1.4f, "characters", scroll = 700f) { game.go({ CharactersScreen(game) }, remember = false) }
+            shots += Shot(1.6f, "duel") {
+                game.go({ TwoPlayerScreen(game, 7L) }, remember = false)
+                (game.screen as TwoPlayerScreen).let { it.debugPlay(9f); it.autoPlay = true }
+            }
+            shots += Shot(2.5f, "stars") {
+                game.go({ GameScreen(game, Mode.LEVEL, 12) }, remember = false)
+                (game.screen as GameScreen).debugStart(200f)
+            }
+            shots += Shot(2.5f, "endless", setup = play(Mode.ENDLESS, 0, 32f))
         }
-        shots += Shot(2.5f, "stars") {
-            game.go({ GameScreen(game, Mode.LEVEL, 12) }, remember = false)
-            (game.screen as GameScreen).debugStart(200f)
-        }
-        shots += Shot(2.5f, "endless", setup = play(Mode.ENDLESS, 0, 32f))
         shots += Shot(3.0f, null) { brandCard() }
 
         val (w, h) = Gdx.graphics.backBufferWidth to Gdx.graphics.backBufferHeight
@@ -133,6 +167,18 @@ class TrailerGame(
             }
         }
         setCaption(sh.caption)
+        if (cut == "highlight") {
+            // geçişte kısa beyaz parlama
+            val fl = Image(game.assets.drawable("white")); fl.setFillParent(true); fl.color.set(1f, 1f, 1f, 0.85f)
+            fl.addAction(Actions.sequence(Actions.fadeOut(0.18f), Actions.removeActor())); overlay.addActor(fl)
+            if (sh.world > 0) {
+                val w = com.yanlisrenk.logic.level.AreaCatalog.worlds[sh.world - 1]
+                val tag = Table(); tag.setFillParent(true); tag.bottom().padBottom(60f)
+                val chip = Table(); chip.background = game.ui.pill(Pal.hex(0x253858, 0.78f)); chip.pad(10f, 28f, 12f, 28f)
+                chip.add(game.ui.label(L.f("saga.dunya", w.id, w.name), Ui.Size.M, Pal.WHITE))
+                tag.add(chip); overlay.addActor(tag)
+            }
+        }
     }
 
     private fun Group.validateAll() { (this as? com.badlogic.gdx.scenes.scene2d.utils.Layout)?.validate(); children.forEach { (it as? Group)?.validateAll() } }
@@ -147,10 +193,11 @@ class TrailerGame(
 
     private fun setCaption(key: String?) {
         val text = key?.let { captions[it] }
-        if (text == lastCaption) return
+        if (text == lastCaption) { captionActor?.let { if (it.stage == null) overlay.addActor(it) }; return }
         closeSrt()
         lastCaption = text
         captionStart = now
+        captionActor = null
         if (text == null) return
         val ui = game.ui
         val t = Table(); t.setFillParent(true); t.top().padTop(185f)
@@ -160,7 +207,7 @@ class TrailerGame(
         card.isTransform = true; card.setOrigin(Align.center)
         card.color.a = 0f; card.setScale(0.85f)
         card.addAction(Actions.parallel(Actions.fadeIn(0.18f), Actions.scaleTo(1f, 1f, 0.25f, com.badlogic.gdx.math.Interpolation.swingOut)))
-        overlay.addActor(t)
+        overlay.addActor(t); captionActor = t
         t.layout(); card.setOrigin(Align.center)
     }
 
@@ -251,8 +298,9 @@ fun main(args: Array<String>) {
     val variant = opts["variant"] ?: "store"
     val fps = opts["fps"]?.toIntOrNull() ?: 30
     val (w, h) = (opts["size"] ?: "1080x1920").split('x').map { it.toInt() }
-    val capFile = File(opts["captions"] ?: "../../tools/trailer/captions_$lang.json")
+    val capFile = File(opts["captions"]?.takeIf { it.isNotBlank() } ?: "../../tools/trailer/captions_$lang.json")
     val captions = L.parse(capFile.readText())
+    val cut = opts["cut"] ?: "classic"
     val tmp = kotlin.io.path.createTempDirectory("yrtrailer").toFile()
     val platform = DesktopPlatform(tmp).also { it.allowNetwork = false; it.fakeAds = FakeAds(bannerPx = 0) }
     val cfg = Lwjgl3ApplicationConfiguration()
@@ -263,5 +311,5 @@ fun main(args: Array<String>) {
     cfg.setForegroundFPS(0)
     cfg.useVsync(false)
     cfg.disableAudio(true)
-    Lwjgl3Application(TrailerGame(platform, out, lang, variant, fps, captions), cfg)
+    Lwjgl3Application(TrailerGame(platform, out, lang, variant, fps, captions, cut), cfg)
 }

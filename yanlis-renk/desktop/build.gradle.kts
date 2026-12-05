@@ -39,5 +39,7 @@ tasks.register<JavaExec>("trailer") {
         "variant=" + ((project.findProperty("variant") as String?) ?: "store"),
         "size=" + ((project.findProperty("size") as String?) ?: "1080x1920"),
         "fps=" + ((project.findProperty("fps") as String?) ?: "30"),
+        "cut=" + ((project.findProperty("cut") as String?) ?: "classic"),
+        "captions=" + ((project.findProperty("captions") as String?) ?: ""),
     )
 }

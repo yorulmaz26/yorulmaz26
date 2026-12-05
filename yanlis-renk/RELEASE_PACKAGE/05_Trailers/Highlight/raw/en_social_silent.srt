@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:03,000
+Which color is right?
+
+2
+00:00:03,000 --> 00:00:05,000
+Tap to switch colors!
+
+3
+00:00:05,000 --> 00:00:07,000
+Same or different? Decide fast!
+
+4
+00:00:07,000 --> 00:00:12,066
+20 worlds · 500 levels
+
+5
+00:00:12,066 --> 00:00:17,133
+New rules in every world
+
+6
+00:00:17,133 --> 00:00:21,133
+Mirrors, fog, memory gates…
+
+7
+00:00:21,133 --> 00:00:22,433
+30 cute characters
+
+8
+00:00:22,433 --> 00:00:23,733
+Challenge a friend!
+
+9
+00:00:23,733 --> 00:00:25,733
+Collect all the stars!
+
+10
+00:00:25,733 --> 00:00:27,133
+Beat your best in Endless Mode!
+
