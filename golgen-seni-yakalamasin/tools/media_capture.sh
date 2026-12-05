@@ -51,7 +51,30 @@ cek() {
   echo "TAMAM $ad ($(ls "$OUT/raw/$ad" | grep -c -E 'jpg|png') kare, ${t}s)"
 }
 
-if [ "$MODE" = "telefon" ]; then
+if [ "$MODE" = "vitrin" ]; then
+  # Tanıtım vitrini: tüm kademelerden ve özelliklerden kısa sahneler (TR ve EN)
+  ekran 1080x1920 420
+  for L in tr en; do
+    cek "ad=v_${L}_s01;dil=$L;gorev=83;tohum=11;asama=2;atla=1.0;kare=170"
+    cek "ad=v_${L}_s02;dil=$L;gorev=0;tohum=3;atla=2.6;kare=240;parmak=1"
+    cek "ad=v_${L}_s03;dil=$L;gorev=12;tohum=2;atla=14;kare=90"
+    cek "ad=v_${L}_s04;dil=$L;gorev=22;tohum=4;atla=14;kare=90"
+    cek "ad=v_${L}_s05;dil=$L;gorev=37;tohum=5;atla=18;kare=90"
+    cek "ad=v_${L}_s06;dil=$L;gorev=72;tohum=7;atla=16;kare=90"
+    cek "ad=v_${L}_s07;dil=$L;gorev=87;tohum=4;atla=15;kare=90"
+    cek "ad=v_${L}_s08;dil=$L;gorev=47;tohum=6;atla=16;kare=90"
+    cek "ad=v_${L}_s09;dil=$L;gorev=117;tohum=3;atla=16;kare=90"
+    cek "ad=v_${L}_s10;dil=$L;gorev=237;tohum=8;atla=18;kare=90"
+    cek "ad=v_${L}_s11;dil=$L;gorev=377;tohum=9;atla=18;kare=90"
+    cek "ad=v_${L}_s12;dil=$L;gorev=497;tohum=11;asama=2;atla=1.0;kare=130"
+    cek "ad=v_${L}_s13;dil=$L;sonsuz=1;tohum=5;atla=70;kare=200"
+    cek "ad=v_${L}_s14;dil=$L;ekran=karakter;bekle=0.5;kare=110"
+    cek "ad=v_${L}_s15;dil=$L;ekran=gorevler;bekle=0.5;kare=110"
+    cek "ad=v_${L}_s16;dil=$L;ekran=gunluk_odul;bekle=0.6;kare=110"
+    cek "ad=v_${L}_s17;dil=$L;gorev=4;tohum=7;bitir=1;once=2.2;kare=300"
+    cek "ad=v_${L}_s18;dil=$L;ekran=menu;bekle=0.5;kare=200"
+  done
+elif [ "$MODE" = "telefon" ]; then
   ekran 1080x1920 420
   # ---- Mağaza ekran görüntüleri: 8 sahne x 6 dil (ilk 3'ü oynanış) ----
   for L in tr en de it fr es; do
