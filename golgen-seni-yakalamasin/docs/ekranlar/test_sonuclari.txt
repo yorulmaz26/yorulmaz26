@@ -8,14 +8,14 @@ GEÇTİ  | OYNA butonu → PlayScreen
 GEÇTİ  | Duraklatma menüsü açıldı
 GEÇTİ  | Duraklatmada oyun ilerlemiyor (6 sn)
 GEÇTİ  | Hareketsiz kalınca gölge yakalar / oyun sonu → GameOverScreen
-GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (1)
-GEÇTİ  | Kayıt: rekor kaydedildi (90)
+GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (2)
+GEÇTİ  | Kayıt: rekor kaydedildi (109)
 GEÇTİ  | Tekrar oyna → PlayScreen
 GEÇTİ  | Geri tuşu oyunu duraklatır
 GEÇTİ  | Hazır ekranında duraklat → devam: oyun dokunuş bekliyor (8 sn)
 GEÇTİ  | Duraklatma → Ana menü → MenuScreen
 GEÇTİ  | Karakter butonu → SkinsScreen
-GEÇTİ  | Karakter satın alındı ve seçildi (elmas 530 → 410)
+GEÇTİ  | Karakter satın alındı ve seçildi (elmas 531 → 411)
 GEÇTİ  | Geri tuşu → Ana menü → MenuScreen
 GEÇTİ  | Görevler butonu → MissionsScreen
 GEÇTİ  | Bölüm 1 başlatma (harita düğümü) → PlayScreen
