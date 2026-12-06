@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, errorMessage, probeLive, probeSnapshot, type DataSource } from "@/lib/api";
+import { ApiError, errorMessage, probeLive, resolveSnapshot, type DataSource } from "@/lib/api";
 import { getApiBase, getDataModeSetting, type DataModeSetting } from "@/lib/settings";
 import type { Meta } from "@/lib/types";
 
@@ -50,8 +50,8 @@ async function resolve(setting: DataModeSetting, base: string): Promise<{
   }
   if (setting === "snapshot") {
     try {
-      const meta = await probeSnapshot();
-      return { src: { mode: "snapshot", base: "" }, meta, error: null, liveFallbackReason: null };
+      const { meta, ref } = await resolveSnapshot();
+      return { src: { mode: "snapshot", base: "", snap: ref }, meta, error: null, liveFallbackReason: null };
     } catch (e) {
       return {
         src: { mode: "snapshot", base: "" },
@@ -70,8 +70,8 @@ async function resolve(setting: DataModeSetting, base: string): Promise<{
     liveErr = errorMessage(e);
   }
   try {
-    const meta = await probeSnapshot();
-    return { src: { mode: "snapshot", base: "" }, meta, error: null, liveFallbackReason: liveErr };
+    const { meta, ref } = await resolveSnapshot();
+    return { src: { mode: "snapshot", base: "", snap: ref }, meta, error: null, liveFallbackReason: liveErr };
   } catch (e) {
     const snapErr = e instanceof ApiError ? e.message : errorMessage(e);
     return {

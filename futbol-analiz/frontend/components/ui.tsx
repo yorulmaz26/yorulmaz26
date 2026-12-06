@@ -30,6 +30,7 @@ export function Card({
   className,
   id,
   bodyClassName,
+  testId,
 }: {
   title?: ReactNode;
   subtitle?: ReactNode;
@@ -38,11 +39,13 @@ export function Card({
   className?: string;
   id?: string;
   bodyClassName?: string;
+  testId?: string;
 }) {
   const hid = useId();
   return (
     <section
       id={id}
+      data-testid={testId}
       aria-labelledby={title ? hid : undefined}
       className={cx("min-w-0 rounded-xl border border-line bg-surface", className)}
     >
@@ -564,6 +567,27 @@ export function Legend({ items }: { items: { label: string; color: string; shape
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Erişilebilir ilerleme çubuğu; `value` null ise belirsiz (yalnızca hareketli şerit). */
+export function ProgressBar({ value, label, className }: { value: number | null; label: string; className?: string }) {
+  const v = value == null ? null : Math.max(0, Math.min(100, Math.round(value)));
+  return (
+    <div
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={v ?? undefined}
+      aria-valuetext={v == null ? "Sürüyor" : `%${v}`}
+      className={cx("h-1.5 w-full overflow-hidden rounded-full bg-surface-3", className)}
+    >
+      <div
+        className={cx("h-full rounded-full bg-accent transition-[width] duration-200", v == null && "skeleton")}
+        style={{ width: v == null ? "100%" : `${v}%` }}
+      />
+    </div>
   );
 }
 

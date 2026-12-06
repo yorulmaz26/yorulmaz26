@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { dateTime } from "@/lib/format";
+import { dateShort, dateTime } from "@/lib/format";
+import { progressPercent } from "@/lib/updates";
 import { useData } from "./DataProvider";
-import { cx } from "./ui";
+import { ProgressBar, cx } from "./ui";
+import { useUpdateState } from "./UpdateManager";
 
 const NAV = [
   { href: "/", label: "Maçlar", icon: "ball" },
@@ -75,8 +77,37 @@ function isActive(pathname: string, href: string): boolean {
   return p.startsWith(href);
 }
 
+const STRIP_PHASE: Record<string, string> = {
+  checking: "Veri güncellemesi denetleniyor…",
+  downloading: "Veriler indiriliyor…",
+  verifying: "Veriler doğrulanıyor…",
+  extracting: "Veri paketi açılıyor…",
+  saving: "Veriler kaydediliyor…",
+};
+
 function StatusStrip() {
   const { status, src, meta, error, liveFallbackReason, refresh } = useData();
+  const upd = useUpdateState();
+  if (status === "error" && upd.busy) {
+    // Hiç veri yok (ör. anlık görüntüsüz derlenmiş APK'nın ilk açılışı): indirme ilerlemesi gösterilir
+    const pct = progressPercent(upd);
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        data-testid="update-progress-strip"
+        className="border-b border-line bg-surface px-4 py-2 text-sm text-ink"
+      >
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span className="min-w-0 flex-1">
+            {STRIP_PHASE[upd.phase] ?? "Veriler hazırlanıyor…"}
+            {pct != null ? ` %${pct}` : ""}
+          </span>
+          <ProgressBar value={pct} label="Veri indirme ilerlemesi" className="max-w-xs basis-40" />
+        </div>
+      </div>
+    );
+  }
   if (status === "resolving") {
     return (
       <div className="border-b border-line bg-surface px-4 py-1.5 text-center text-xs text-ink-3" role="status" aria-live="polite">
@@ -109,6 +140,7 @@ function StatusStrip() {
     );
   }
   if (src?.mode === "snapshot") {
+    const downloaded = src.snap?.origin === "downloaded";
     return (
       <div
         role="note"
@@ -120,13 +152,23 @@ function StatusStrip() {
             <span aria-hidden className="mr-1.5 text-warn">
               ◷
             </span>
-            Anlık görüntü verisi — {dateTime(meta?.generated_at)} tarihli; güncel değildir
+            {downloaded ? (
+              <>Anlık görüntü verisi — {dateTime(meta?.generated_at)} tarihli (indirilen güncelleme)</>
+            ) : (
+              <>Anlık görüntü verisi — {dateTime(meta?.generated_at)} tarihli; güncel değildir</>
+            )}
           </strong>
+          {downloaded ? (
+            <span className="text-xs text-[#e9d9a8]">Son oynanmış maç: {dateShort(meta?.data_cutoff)}</span>
+          ) : null}
           {liveFallbackReason ? (
             <span className="text-xs text-[#e9d9a8]">Canlı sunucuya ulaşılamadığı için otomatik seçildi.</span>
           ) : null}
-          <Link href="/ayarlar/" className="ml-auto text-xs underline underline-offset-2 hover:text-white">
-            Veri modu
+          <Link
+            href={downloaded ? "/ayarlar/#guncellemeler" : "/ayarlar/"}
+            className="ml-auto text-xs underline underline-offset-2 hover:text-white"
+          >
+            {downloaded ? "Güncellemeler" : "Veri modu"}
           </Link>
         </div>
       </div>

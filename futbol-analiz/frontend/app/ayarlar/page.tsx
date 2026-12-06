@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useData } from "@/components/DataProvider";
 import { SourcesList } from "@/components/SourcesList";
+import { UpdatesCard } from "@/components/UpdatesCard";
 import { Badge, Card, Disclaimer, EmptyState, KeyValues, PageHeader, cx } from "@/components/ui";
 import { errorMessage, probeLive } from "@/lib/api";
 import { dateShort, dateTime } from "@/lib/format";
@@ -21,9 +22,9 @@ import {
 import type { Meta } from "@/lib/types";
 
 const MODE_HELP: Record<DataModeSetting, string> = {
-  auto: "Canlı sunucuya ulaşılabiliyorsa canlı veri, ulaşılamıyorsa uygulamayla gelen anlık görüntü kullanılır.",
-  live: "Her zaman aşağıdaki sunucunun API'si kullanılır. Sunucu yoksa sayfalar hata gösterir.",
-  snapshot: "Derleme anında gerçek veriyle üretilmiş, tarihi gösterilen anlık görüntü paketi kullanılır (sunucusuz inceleme).",
+  auto: "Canlı sunucuya ulaşılabiliyorsa canlı veri, ulaşılamıyorsa anlık görüntü (uygulamayla gelen ya da günlük güncellemeyle indirilen, hangisi yeniyse) kullanılır.",
+  live: "Her zaman aşağıdaki sunucunun API'si kullanılır. Sunucu yoksa sayfalar hata gösterir; veri güncellemesi denetlenmez.",
+  snapshot: "Gerçek veriyle üretilmiş, tarihi gösterilen anlık görüntü paketi kullanılır (sunucusuz inceleme): uygulamayla gelen ya da indirilen günlük güncelleme, hangisi yeniyse.",
 };
 
 type TestState = { kind: "idle" } | { kind: "running" } | { kind: "ok"; meta: Meta; url: string } | { kind: "error"; message: string; url: string };
@@ -76,7 +77,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Ayarlar" subtitle="Veri modu, canlı sunucu adresi ve uygulama bilgileri" />
+      <PageHeader title="Ayarlar" subtitle="Veri modu, canlı sunucu adresi, veri güncellemeleri ve uygulama bilgileri" />
 
       <Card title="Veri modu">
         <fieldset>
@@ -201,6 +202,19 @@ export default function SettingsPage() {
                 ),
             },
             { k: "Ayar", v: DATA_MODE_LABELS[data.setting] },
+            {
+              k: "Anlık görüntü",
+              v:
+                data.status === "ready" && active?.mode === "snapshot" ? (
+                  active.snap?.origin === "downloaded" ? (
+                    <span data-testid="active-snapshot-origin">İndirilen güncelleme</span>
+                  ) : (
+                    <span data-testid="active-snapshot-origin">Gömülü (uygulamayla gelen)</span>
+                  )
+                ) : (
+                  "—"
+                ),
+            },
             { k: "Sunucu", v: active?.mode === "live" ? active.base || "aynı köken" : "—" },
             { k: "Veri üretim zamanı", v: dateTime(meta?.generated_at) },
             { k: "Son oynanmış maç", v: dateShort(meta?.data_cutoff) },
@@ -212,6 +226,8 @@ export default function SettingsPage() {
           <p className="mt-3 text-xs text-ink-3">Canlı sunucu denemesi: {data.liveFallbackReason}</p>
         ) : null}
       </Card>
+
+      <UpdatesCard />
 
       <Card title="Uygulama">
         <KeyValues

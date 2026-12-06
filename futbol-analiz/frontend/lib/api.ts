@@ -1,8 +1,14 @@
 // Veri katmanı: canlı API (docs/API.md §1–8) ya da statik anlık görüntü (§9).
 // Uygulama hiçbir koşulda yerleşik/örnek veri döndürmez: veri yoksa hata fırlatılır
 // ve arayüz bunu açık bir boş-durum / hata mesajı olarak gösterir.
+//
+// Anlık görüntünün iki kökeni olabilir: uygulamayla gelen (gömülü, /snapshot/) ya da günlük güncellemeyle
+// indirilip IndexedDB'ye kurulan paket (docs/GUNCELLEME.md). Hangisinin etkin olduğuna resolveSnapshot()
+// karar verir (üretim zamanı daha yeni olan); etkin köken DataSource.snap ile taşınır ve TÜM anlık görüntü
+// okumaları readSnapshot() üzerinden o kökenden yapılır (iki köken asla karıştırılmaz).
 
 import { SNAPSHOT_BASE } from "./settings";
+import { getActive as getActiveBundle, readFile as readBundleFile } from "./snapshotStore";
 import type {
   Analysis,
   AnalysisMode,
@@ -18,10 +24,22 @@ import type {
 
 export type ResolvedMode = "live" | "snapshot";
 
+/** Anlık görüntünün kökeni: uygulamayla gelen (gömülü) ya da indirilen güncelleme. */
+export type SnapshotOrigin = "embedded" | "downloaded";
+
+export interface SnapshotRef {
+  origin: SnapshotOrigin;
+  /** İndirilen paketin IndexedDB yuvası (gömülüde null). */
+  slot: string | null;
+  generatedAt: string | null;
+}
+
 export interface DataSource {
   mode: ResolvedMode;
   /** Canlı mod için sunucu kökü ("" = aynı köken). */
   base: string;
+  /** Anlık görüntü modunda etkin köken (yoksa gömülü kabul edilir). */
+  snap?: SnapshotRef | null;
 }
 
 export type ApiErrorKind = "network" | "timeout" | "http" | "parse" | "notfound";
@@ -140,8 +158,48 @@ function liveUrl(src: DataSource, path: string): string {
   return `${src.base}${path}`;
 }
 
+/** Gömülü anlık görüntü adresi; yol parçaları yalnızca istek için kodlanır. */
 function snapUrl(path: string): string {
-  return `${SNAPSHOT_BASE}/${path}`;
+  return `${SNAPSHOT_BASE}/${path.split("/").map(enc).join("/")}`;
+}
+
+/** İki ISO zaman damgasını karşılaştırır (a > b → pozitif). Ayrıştırılamazsa metin olarak. */
+export function compareIsoTimes(a: string | null | undefined, b: string | null | undefined): number {
+  if (!a && !b) return 0;
+  if (!a) return -1;
+  if (!b) return 1;
+  const ta = Date.parse(a);
+  const tb = Date.parse(b);
+  if (Number.isFinite(ta) && Number.isFinite(tb)) return ta === tb ? 0 : ta > tb ? 1 : -1;
+  return a === b ? 0 : a > b ? 1 : -1;
+}
+
+async function readDownloaded<T>(slot: string, path: string): Promise<T> {
+  const label = `indirilen paket: ${path}`;
+  let text: string | null;
+  try {
+    text = await readBundleFile(slot, path);
+  } catch (e) {
+    const msg = e instanceof Error && e.message ? e.message : "bilinmeyen hata";
+    throw new ApiError("network", `İndirilen veri okunamadı (${msg}).`, label);
+  }
+  if (text == null) throw new ApiError("notfound", "Anlık görüntü paketinde bu veri yok.", label, 404);
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new ApiError("parse", "İndirilen veri dosyası bozuk (JSON değil). Ayarlar'dan gömülü veriye dönebilirsiniz.", label);
+  }
+}
+
+/** Etkin anlık görüntü kökeninden bir dosya okur (göreli ham yol, ör. "teams/E0.json"). */
+async function readSnapshot<T>(src: DataSource, path: string): Promise<T> {
+  const ref = src.snap;
+  if (ref?.origin === "downloaded" && ref.slot) return readDownloaded<T>(ref.slot, path);
+  return fetchJson<T>(snapUrl(path), { snapshot: true });
+}
+
+function snapLabel(src: DataSource, path: string): string {
+  return src.snap?.origin === "downloaded" ? `indirilen paket: ${path}` : snapUrl(path);
 }
 
 function isMeta(x: unknown): x is Meta {
@@ -162,28 +220,90 @@ export async function probeLive(base: string, timeoutMs = 5000): Promise<Meta> {
   return m;
 }
 
-export async function probeSnapshot(timeoutMs = 8000): Promise<Meta> {
+/** Yalnızca uygulamayla gelen (gömülü) anlık görüntünün meta.json'u. */
+export async function probeEmbeddedSnapshot(timeoutMs = 8000): Promise<Meta> {
   const url = snapUrl("meta.json");
   const m = await fetchJson<unknown>(url, { timeoutMs, snapshot: true });
   if (!isMeta(m)) throw new ApiError("notfound", "Anlık görüntü paketi bulunamadı (meta.json yok).", url);
   return m;
 }
 
+let activeSnapshot: SnapshotRef | null = null;
+
+/** Son çözümlemede seçilen anlık görüntü kökeni (henüz çözülmediyse null). */
+export function getActiveSnapshotRef(): SnapshotRef | null {
+  return activeSnapshot;
+}
+
+/**
+ * Etkin anlık görüntüyü seçer: indirilen paket varsa ve gömülüden daha yeniyse (ya da gömülü yoksa) o,
+ * aksi halde gömülü. İkisi de yoksa gömülü yolun hatası aynen fırlatılır.
+ */
+export async function resolveSnapshot(timeoutMs = 8000): Promise<{ meta: Meta; ref: SnapshotRef }> {
+  let embedded: Meta | null = null;
+  let embeddedErr: unknown = null;
+  try {
+    embedded = await probeEmbeddedSnapshot(timeoutMs);
+  } catch (e) {
+    embeddedErr = e;
+  }
+  let active = null;
+  try {
+    active = await getActiveBundle();
+  } catch {
+    active = null; // IndexedDB yok ya da açılamadı → yalnızca gömülü
+  }
+  if (active && (!embedded || compareIsoTimes(active.generated_at, embedded.generated_at) > 0)) {
+    try {
+      const m = await readDownloaded<unknown>(active.slot, "meta.json");
+      if (isMeta(m)) {
+        activeSnapshot = { origin: "downloaded", slot: active.slot, generatedAt: m.generated_at ?? active.generated_at };
+        return { meta: m, ref: activeSnapshot };
+      }
+    } catch {
+      /* indirilen paket okunamadı → gömülüye düş */
+    }
+  }
+  if (embedded) {
+    activeSnapshot = { origin: "embedded", slot: null, generatedAt: embedded.generated_at ?? null };
+    return { meta: embedded, ref: activeSnapshot };
+  }
+  activeSnapshot = null;
+  throw embeddedErr;
+}
+
+/** Etkin anlık görüntünün meta.json'u (gömülü ya da indirilen; bkz. resolveSnapshot). */
+export async function probeSnapshot(timeoutMs = 8000): Promise<Meta> {
+  return (await resolveSnapshot(timeoutMs)).meta;
+}
+
 export async function getMeta(src: DataSource): Promise<Meta> {
-  return src.mode === "live" ? probeLive(src.base, 15000) : probeSnapshot();
+  if (src.mode === "live") return probeLive(src.base, 15000);
+  if (src.snap?.origin === "downloaded") {
+    const m = await readSnapshot<unknown>(src, "meta.json");
+    if (!isMeta(m)) throw new ApiError("parse", "İndirilen paketin meta.json dosyası beklenen biçimde değil.", snapLabel(src, "meta.json"));
+    return m;
+  }
+  return probeEmbeddedSnapshot();
 }
 
 // ---------------- Katalog ----------------
 
 export async function getLeagues(src: DataSource): Promise<League[]> {
-  const url = src.mode === "live" ? liveUrl(src, "/api/leagues") : snapUrl("leagues.json");
-  return ensureArray<League>(await fetchJson(url, { snapshot: src.mode === "snapshot" }), "Lig listesi", url);
+  if (src.mode === "live") {
+    const url = liveUrl(src, "/api/leagues");
+    return ensureArray<League>(await fetchJson(url), "Lig listesi", url);
+  }
+  return ensureArray<League>(await readSnapshot(src, "leagues.json"), "Lig listesi", snapLabel(src, "leagues.json"));
 }
 
 export async function getTeams(src: DataSource, league: string): Promise<Team[]> {
-  const url =
-    src.mode === "live" ? liveUrl(src, `/api/leagues/${enc(league)}/teams`) : snapUrl(`teams/${enc(league)}.json`);
-  return ensureArray<Team>(await fetchJson(url, { snapshot: src.mode === "snapshot" }), "Takım listesi", url);
+  if (src.mode === "live") {
+    const url = liveUrl(src, `/api/leagues/${enc(league)}/teams`);
+    return ensureArray<Team>(await fetchJson(url), "Takım listesi", url);
+  }
+  const path = `teams/${league}.json`;
+  return ensureArray<Team>(await readSnapshot(src, path), "Takım listesi", snapLabel(src, path));
 }
 
 function sortMatches(list: Match[], status: MatchStatusFilter): Match[] {
@@ -204,8 +324,8 @@ export async function getMatches(
     return ensureArray<Match>(await fetchJson(url), "Maç listesi", url);
   }
   // Anlık görüntü: gelecek + son oynanmış maçlar tek dosyada; süzme istemcide yapılır.
-  const url = snapUrl(`matches/${enc(q.league)}.json`);
-  const all = ensureArray<Match>(await fetchJson(url, { snapshot: true }), "Maç listesi", url);
+  const path = `matches/${q.league}.json`;
+  const all = ensureArray<Match>(await readSnapshot(src, path), "Maç listesi", snapLabel(src, path));
   const filtered = all.filter((m) => {
     const played = m.status === "played";
     if (q.status === "played" ? !played : played) return false;
@@ -223,9 +343,10 @@ export async function getAnalysis(src: DataSource, id: number, mode: AnalysisMod
     return fetchJson<Analysis>(url, { timeoutMs: 90000 });
   }
   const name = mode === "closing" ? `${id}-closing.json` : `${id}.json`;
-  const url = snapUrl(`analysis/${enc(name)}`);
+  const path = `analysis/${name}`;
+  const url = snapLabel(src, path);
   try {
-    return await fetchJson<Analysis>(url, { snapshot: true });
+    return await readSnapshot<Analysis>(src, path);
   } catch (e) {
     if (e instanceof ApiError && e.kind === "notfound") {
       throw new ApiError(
@@ -244,21 +365,18 @@ export async function getAnalysis(src: DataSource, id: number, mode: AnalysisMod
 // ---------------- Doğrulama, araştırma, veri kalitesi ----------------
 
 export async function getBacktest(src: DataSource): Promise<BacktestSummary> {
-  const url = src.mode === "live" ? liveUrl(src, "/api/backtest/summary") : snapUrl("backtest.json");
-  return fetchJson<BacktestSummary>(url, { snapshot: src.mode === "snapshot" });
+  if (src.mode === "live") return fetchJson<BacktestSummary>(liveUrl(src, "/api/backtest/summary"));
+  return readSnapshot<BacktestSummary>(src, "backtest.json");
 }
 
 export async function getResearch(src: DataSource, mode: AnalysisMode): Promise<ResearchSummary> {
-  const url =
-    src.mode === "live"
-      ? liveUrl(src, `/api/research/summary?mode=${mode}`)
-      : snapUrl(mode === "closing" ? "research-closing.json" : "research.json");
-  return fetchJson<ResearchSummary>(url, { snapshot: src.mode === "snapshot" });
+  if (src.mode === "live") return fetchJson<ResearchSummary>(liveUrl(src, `/api/research/summary?mode=${mode}`));
+  return readSnapshot<ResearchSummary>(src, mode === "closing" ? "research-closing.json" : "research.json");
 }
 
 export async function getDataQuality(src: DataSource): Promise<DataQualityReport> {
-  const url = src.mode === "live" ? liveUrl(src, "/api/data-quality") : snapUrl("data-quality.json");
-  return fetchJson<DataQualityReport>(url, { snapshot: src.mode === "snapshot" });
+  if (src.mode === "live") return fetchJson<DataQualityReport>(liveUrl(src, "/api/data-quality"));
+  return readSnapshot<DataQualityReport>(src, "data-quality.json");
 }
 
 export function errorMessage(e: unknown): string {

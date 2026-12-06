@@ -3,6 +3,9 @@
 //
 // - out/ küçük bir node http sunucusuyla servis edilir.
 // - /api/* ve /snapshot/* istekleri Playwright route interception ile tests/fixtures'tan karşılanır.
+// - Veri güncellemesi testleri: test içinde üretilen tar.gz paketi + manifest, ayrı portta (başka köken,
+//   CORS "*") çalışan ikinci bir sunucudan indirilir (raw.githubusercontent.com taklidi; update-server.mjs).
+//   Güncelleme senaryosu verilmeyen testlerde otomatik güncelleme kapatılır (dış ağa istek gitmesin).
 // - Masaüstü (1280x800) ve telefon (390x844) ekran görüntüleri test-results/ altına yazılır.
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -10,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fixtures, installApiRoutes, installSnapshotRoutes } from "./mock-api.mjs";
 import { startStaticServer } from "./static-server.mjs";
+import { buildBundle, makeManifest, startUpdateServer } from "./update-server.mjs";
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -62,6 +66,27 @@ async function newContext(browser, opts, scenario = {}) {
       } catch {}
     }, scenario.dataMode);
   }
+  // Güncelleme ayarları her sayfa yüklemesinden önce yazılır (yeniden yüklemede de aynı).
+  await context.addInitScript((cfg) => {
+    try {
+      const ls = window.localStorage;
+      if (cfg.url) ls.setItem("updateUrl", cfg.url);
+      else ls.removeItem("updateUrl");
+      if (cfg.auto === false) ls.setItem("updateAuto", "0");
+      else ls.removeItem("updateAuto");
+      if (cfg.lastCheckAgoH != null) {
+        ls.setItem(
+          "updateLastCheck",
+          JSON.stringify({
+            at: new Date(Date.now() - cfg.lastCheckAgoH * 3600 * 1000).toISOString(),
+            result: "current",
+            message: "Test: önceki denetim kaydı.",
+            manual: false,
+          }),
+        );
+      }
+    } catch {}
+  }, scenario.update ?? { auto: false });
   await installApiRoutes(context, F, scenario);
   await installSnapshotRoutes(context, F, scenario);
   const errors = [];
@@ -449,6 +474,291 @@ async function main() {
       await context.close();
     }
   });
+
+
+  // ---------- Veri güncellemesi (indirilen paket) ----------
+  const upd = await startUpdateServer();
+  const NEW_GEN = "2026-12-07T06:00:00Z";
+  const newMeta = { ...F.snapshotMeta, generated_at: NEW_GEN, data_cutoff: "2026-12-06", models_trained_at: "2026-12-07T05:40:00Z" };
+  const bundleFiles = {
+    "meta.json": newMeta,
+    // Görünür fark: T1'in adı değişti
+    "leagues.json": F.leagues.map((l) => (l.code === "T1" ? { ...l, name: "Test Ligi Güncel" } : l)),
+    "teams/T1.json": F.teamsT1,
+    "matches/T1.json": F.matches,
+    "backtest.json": F.backtest,
+    "research.json": F.research.early,
+    "research-closing.json": F.research.closing,
+    "data-quality.json": F.dataQuality,
+    "analysis/9001.json": F.analysis[9001],
+  };
+  // ustar `prefix` alanı, pax 'x' path=, pax 'g' ve dizin girdisi de okuyucuda sınanır
+  const bundle = buildBundle(bundleFiles, NEW_GEN, { styles: { "teams/T1.json": "prefix", "analysis/9001.json": "pax" } });
+  const okManifest = makeManifest(bundle, newMeta);
+  const bundleBody = { [bundle.path]: bundle.gz };
+  const scenario = (name, extra = {}) => upd.add(name, { manifest: okManifest, files: bundleBody, ...extra });
+  const APP_UPDATE = {
+    version: "9.9.9",
+    url: "https://ornek.invalid/indir/cift-model-futbol-9.9.9.apk",
+    page: "https://ornek.invalid/surumler/9.9.9",
+    sha256: null,
+    published_at: "2026-12-07T06:30:00Z",
+  };
+  const bundleHits = (name) => upd.hits(name).filter((h) => h === bundle.path).length;
+  const idbFileCount = (page) =>
+    page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const r = indexedDB.open("fa-guncelleme");
+          r.onsuccess = () => {
+            const db = r.result;
+            if (!db.objectStoreNames.contains("files")) return resolve(0);
+            const c = db.transaction("files").objectStore("files").count();
+            c.onsuccess = () => resolve(c.result);
+            c.onerror = () => resolve(-1);
+          };
+          r.onerror = () => resolve(-1);
+        }),
+    );
+
+  await test("güncelleme: 'Şimdi güncelle' → doğrulanmış paket kurulur, yeni veri görünür ve yeniden yüklemede kalır", async () => {
+    const manifestUrl = scenario("elle");
+    const { context, page, errors } = await newContext(browser, DESKTOP, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.waitFor({ timeout: T });
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      assert(upd.hits("elle").length === 0, "otomatik güncelleme kapalıyken istek gitmemeli");
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const notice = page.locator('[data-testid="update-notice"]');
+      await notice.waitFor({ timeout: T });
+      const nt = await notice.innerText();
+      assert(/Veriler güncellendi — son maç: 6 Ara 2026/.test(nt), `bildirim metni: ${nt}`);
+      await card.locator('[data-testid="update-result"]').waitFor({ timeout: T });
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      await page.locator('[data-testid="active-snapshot-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      const sb = await card.locator('[data-testid="update-server-bundle"]').innerText();
+      assert(/KB indirme/.test(sb), `paket boyutu gösterilmeli: ${sb}`);
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner) && /Son oynanmış maç: 6 Ara 2026/.test(banner), `şerit metni: ${banner}`);
+      await shot(page, "masaustu-11-guncelleme-ayarlar");
+      // Bildirim kapatılabilir
+      await notice.getByRole("button", { name: "Bildirimi kapat" }).click();
+      await notice.waitFor({ state: "detached", timeout: T });
+
+      // Yeni veri ana ekranda; pax adlı analiz dosyası da okunur
+      await page.getByRole("navigation", { name: "Ana menü" }).getByRole("link", { name: "Maçlar" }).click();
+      await page.getByRole("heading", { name: "Test Ligi Güncel" }).waitFor({ timeout: T });
+      await page.locator('a[href="/mac/?id=9001"]').click();
+      await page.locator('[data-testid="comparison-panel"]').waitFor({ timeout: T });
+
+      // Yeniden yükleme: veri IndexedDB'den gelir, paket yeniden indirilmez
+      await page.goto(`${url}/`);
+      await page.getByRole("heading", { name: "Test Ligi Güncel" }).waitFor({ timeout: T });
+      await page.reload();
+      await page.getByRole("heading", { name: "Test Ligi Güncel" }).waitFor({ timeout: T });
+      assert(bundleHits("elle") === 1, `paket bir kez indirilmeli (${bundleHits("elle")})`);
+      assert((await idbFileCount(page)) === bundle.files, "IndexedDB'de tam olarak paket dosyaları olmalı");
+      await page.goto(`${url}/ayarlar/`);
+      await page.locator('[data-testid="active-snapshot-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: SHA-256 uyuşmazlığı → hata gösterilir, veri değişmez", async () => {
+    const manifestUrl = upd.add("bozuk-ozet", {
+      manifest: { ...okManifest, bundle: { ...okManifest.bundle, sha256: "0".repeat(64) } },
+      files: bundleBody,
+    });
+    const { context, page, errors } = await newContext(browser, PHONE, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const err = card.locator('[data-testid="update-error"]');
+      await err.waitFor({ timeout: T });
+      const et = await err.innerText();
+      assert(/SHA-256/.test(et) && /kurulmadı/.test(et), `hata metni: ${et}`);
+      assert(bundleHits("bozuk-ozet") === 1, "paket indirilmiş olmalı");
+      assert((await page.locator('[data-testid="update-notice"]').count()) === 0, "başarı bildirimi olmamalı");
+      const lm = await card.locator('[data-testid="update-last-message"]').innerText();
+      assert(/SHA-256/.test(lm), `son denetim iletisi: ${lm}`);
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      assert((await idbFileCount(page)) === 0, "IndexedDB'de dosya kalmamalı");
+      await noHorizontalScroll(page, "güncelleme hatası");
+      await shot(page, "telefon-13-guncelleme-hatasi");
+      await page.goto(`${url}/`);
+      await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: 'Gömülü veriye dön' indirilen paketi siler ve gömülü veriyi geri getirir", async () => {
+    const manifestUrl = scenario("geri-don");
+    const { context, page, errors } = await newContext(browser, DESKTOP, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Gömülü veriye dön" }).click();
+      await card.locator('[data-testid="update-reset-result"]').waitFor({ timeout: T });
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      assert((await card.getByRole("button", { name: "Gömülü veriye dön" }).isDisabled()), "silinecek paket kalmamalı");
+      assert((await idbFileCount(page)) === 0, "IndexedDB boşalmalı");
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/güncel değildir/.test(banner) && !/indirilen/.test(banner), `şerit metni: ${banner}`);
+      await page.goto(`${url}/`);
+      await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: min_app_version uygulamadan yeni → uyumsuzluk bildirimi, hiçbir şey kurulmaz", async () => {
+    const manifestUrl = scenario("uyumsuz", { manifest: { ...okManifest, min_app_version: "99.0.0" } });
+    const { context, page, errors } = await newContext(browser, DESKTOP, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const inc = card.locator('[data-testid="update-incompatible"]');
+      await inc.waitFor({ timeout: T });
+      assert(/99\.0\.0/.test(await inc.innerText()), "gereken sürüm yazılmalı");
+      assert(upd.hits("uyumsuz").includes("manifest.json"), "manifest okunmalı");
+      assert(bundleHits("uyumsuz") === 0, "uyumsuz paket indirilmemeli");
+      assert((await page.locator('[data-testid="update-notice"]').count()) === 0, "başarı bildirimi olmamalı");
+      assert((await idbFileCount(page)) === 0, "IndexedDB boş kalmalı");
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme (otomatik): son denetim 20 saatten eskiyse açılışta sessizce kurulur", async () => {
+    const manifestUrl = scenario("otomatik");
+    const { context, page, errors } = await newContext(browser, PHONE, { apiDown: true, update: { url: manifestUrl, lastCheckAgoH: 21 } });
+    try {
+      await page.goto(`${url}/`);
+      await page.locator('[data-testid="update-notice"]').waitFor({ timeout: T });
+      await page.getByRole("heading", { name: "Test Ligi Güncel" }).waitFor({ timeout: T });
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner), `şerit metni: ${banner}`);
+      // Next.js'in boş rota duyurucusu (role=alert) dışında metin taşıyan uyarı olmamalı
+      const alerts = await page.getByRole("alert").filter({ hasText: /\S/ }).allInnerTexts();
+      assert(alerts.length === 0, `otomatik güncellemede uyarı (alert) olmamalı: ${JSON.stringify(alerts)}`);
+      const lc = await page.evaluate(() => JSON.parse(window.localStorage.getItem("updateLastCheck") ?? "null"));
+      assert(lc?.result === "updated" && lc?.manual === false, `son denetim kaydı: ${JSON.stringify(lc)}`);
+      assert(bundleHits("otomatik") === 1, "paket bir kez indirilmeli");
+      await noHorizontalScroll(page, "güncelleme bildirimi");
+      await shot(page, "telefon-14-otomatik-guncelleme", false);
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme (otomatik): son denetim yeniyse ya da canlı sunucu varsa denetlenmez", async () => {
+    const recentUrl = scenario("yeni-denetim");
+    {
+      const { context, page, errors } = await newContext(browser, DESKTOP, { apiDown: true, update: { url: recentUrl, lastCheckAgoH: 1 } });
+      try {
+        await page.goto(`${url}/`);
+        await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+        await page.waitForTimeout(1200);
+        assert(upd.hits("yeni-denetim").length === 0, "20 saat dolmadan denetlenmemeli");
+        assertNoErrors(errors, [/\/api\//]);
+      } finally {
+        await context.close();
+      }
+    }
+    const liveUrlM = scenario("canli");
+    {
+      const { context, page, errors } = await newContext(browser, DESKTOP, { update: { url: liveUrlM, lastCheckAgoH: 48 } });
+      try {
+        await page.goto(`${url}/`);
+        await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+        await page.waitForTimeout(1200);
+        assert(upd.hits("canli").length === 0, "canlı sunucu kullanılırken denetlenmemeli");
+        assertNoErrors(errors);
+      } finally {
+        await context.close();
+      }
+    }
+  });
+
+  await test("güncelleme: manifestte daha yeni APK → bağlantılı uygulama güncellemesi bildirimi", async () => {
+    // Veri yeni değil (gömülüyle aynı üretim zamanı): yalnızca APK bildirimi
+    const manifestUrl = scenario("apk", {
+      manifest: { ...okManifest, generated_at: F.snapshotMeta.generated_at, version: "20261201T093000Z", app: APP_UPDATE },
+    });
+    const { context, page, errors } = await newContext(browser, PHONE, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const app = card.locator('[data-testid="app-update"]');
+      await app.waitFor({ timeout: T });
+      assert(/9\.9\.9/.test(await app.innerText()), "yeni sürüm numarası yazılmalı");
+      const link = app.getByRole("link", { name: "APK'yı indir" });
+      assert((await link.getAttribute("href")) === APP_UPDATE.url, "APK bağlantısı manifestteki adres olmalı");
+      assert((await link.getAttribute("target")) === "_blank", "bağlantı yeni pencerede açılmalı");
+      assert((await app.getByRole("link", { name: "Sürüm sayfası" }).getAttribute("href")) === APP_UPDATE.page, "sürüm sayfası bağlantısı");
+      const res = await card.locator('[data-testid="update-result"]').innerText();
+      assert(/Veriler güncel/.test(res), `sonuç: ${res}`);
+      assert(bundleHits("apk") === 0, "veri yeni değilken paket indirilmemeli");
+      await noHorizontalScroll(page, "APK bildirimi");
+      await shot(page, "telefon-15-apk-bildirimi");
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: gömülü veri yokken ilk açılışta veri indirilir (ilerleme şeritte)", async () => {
+    const manifestUrl = scenario("ilk-acilis", { slowMs: 250 });
+    const { context, page, errors } = await newContext(browser, PHONE, {
+      apiDown: true,
+      snapshotMissing: true,
+      update: { url: manifestUrl },
+    });
+    try {
+      await page.goto(`${url}/`);
+      const strip = page.locator('[data-testid="update-progress-strip"]');
+      await strip.waitFor({ timeout: T });
+      await page.waitForFunction(
+        () => {
+          const el = document.querySelector('[data-testid="update-progress-strip"]');
+          return !!el && /Veriler indiriliyor… %\d+/.test(el.textContent ?? "") && !!el.querySelector('[role="progressbar"][aria-valuenow]');
+        },
+        null,
+        { timeout: T },
+      );
+      await noHorizontalScroll(page, "indirme şeridi");
+      await shot(page, "telefon-16-ilk-acilis-indirme", false);
+      await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner), `şerit metni: ${banner}`);
+      await page.locator('[data-testid="update-notice"]').waitFor({ timeout: T });
+      assert(bundleHits("ilk-acilis") === 1, "paket bir kez indirilmeli");
+      assertNoErrors(errors, [/\/api\//, /\/snapshot\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  upd.server.close();
 
   await browser.close();
   server.close();

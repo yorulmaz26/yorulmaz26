@@ -1,6 +1,6 @@
 [project]
 name = "futbol-analiz"
-version = "0.1.0"
+version = "0.2.0"
 description = "Çift Modelli Futbol Olasılık ve Örüntü Analiz Sistemi"
 requires-python = ">=3.11"
 dynamic = ["dependencies"]

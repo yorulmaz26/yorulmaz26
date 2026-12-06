@@ -74,7 +74,8 @@ def export(out_dir: Path, *, played_per_league: int = 30, modes: tuple[str, ...]
            leagues: list[str] | None = None, played_analyses: int = 10, force: bool = False,
            max_fail_ratio: float = 0.5) -> dict[str, Any]:
     """Anlık görüntü: gelecek maçların analizleri (`modes`; kapanış dosyası gelecek maçta Model A + gerekçe içerir)
-    + lig başına son `played_analyses` oynanmış maçın örneklem dışı analizleri (erken ve kapanış).
+    + lig başına, Model A örneklem dışı tahmini olan en son `played_analyses` oynanmış maçın analizleri (erken ve
+    kapanış). Yeni oynanmış maçların örneklem dışı tahmini haftalık tam hatta üretilir; o zamana dek atlanırlar.
 
     Çıktı önce aynı dizin düzeyinde geçici bir dizine yazılır; yalnızca başarıyla biterse eski anlık görüntünün
     yerine geçer (yarıda kalırsa eski anlık görüntü korunur). Beklenmeyen bir hata (programlama hatası) dışa
@@ -125,6 +126,11 @@ def _export_into(out_dir: Path, analysis, lgs: list[dict[str, Any]], *, played_p
     elo = analysis.current_elo()
     stats: dict[str, Any] = {"leagues": len(lgs), "analyses": 0, "failed": []}
     analysis_ids: set[int] = set()
+    # Oynanmış maç analizi yalnızca Model A örneklem dışı tahmini varsa üretilebilir (available_ids). Son N oynanmış
+    # maç alınsaydı, günlük hatta henüz tam hattan geçmemiş yeni maçların hepsi başarısız olurdu; bu yüzden sınırlı
+    # bir pencere (son max(200, 20·N) maç) taranır ve tahmini olan en yeni N maç seçilir.
+    oos_ids = analysis.available_ids() if played_analyses else set()
+    window = max(200, played_analyses * 20)
     for lg in lgs:
         up = catalog.matches(league=lg["code"], status="upcoming", limit=200)
         for m in up:
@@ -143,7 +149,8 @@ def _export_into(out_dir: Path, analysis, lgs: list[dict[str, Any]], *, played_p
                     analysis_ids.add(m["id"])
                 stats["analyses"] += 1
         if played_analyses:
-            for m in catalog.matches(league=lg["code"], status="played", limit=played_analyses):
+            recent = catalog.matches(league=lg["code"], status="played", limit=window)
+            for m in [x for x in recent if x["id"] in oos_ids][:played_analyses]:
                 for mode in ("early", "closing"):
                     try:
                         payload = analysis.analyze(m["id"], mode=mode)

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { DataProvider } from "@/components/DataProvider";
+import { UpdateManager } from "@/components/UpdateManager";
 
 export const metadata: Metadata = {
   title: {
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <DataProvider>
           <AppShell>{children}</AppShell>
+          <UpdateManager />
         </DataProvider>
       </body>
     </html>

@@ -74,6 +74,20 @@ export function pval(x: number | null | undefined): string {
   return num(x, 3);
 }
 
+/** Bayt: 6123456 → "5,8 MB" (1024 tabanlı) */
+export function bytes(x: number | null | undefined): string {
+  if (!isNum(x) || x < 0) return DASH;
+  if (x < 1024) return `${int(x)} B`;
+  const units = ["KB", "MB", "GB"];
+  let v = x / 1024;
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) {
+    v /= 1024;
+    i++;
+  }
+  return `${num(v, v < 10 ? 1 : 0)} ${units[i]}`;
+}
+
 function parseDateOnly(d: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
   if (!m) return null;

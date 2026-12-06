@@ -3,6 +3,10 @@
 Tam hat (gerçek veriyle):
     init-db → ingest → features → model-a-oos → odds-research → odds-oos → model-b-backtest → train-live
     (hepsi: run-all) ve isteğe bağlı export-snapshot (APK / sunucusuz mod).
+
+Günlük güncelleme (CI, docs/GUNCELLEME.md):
+    daily-update = init-db → (ilk kurulumda ingest | collect-odds) → features → [gerekirse model-a-oos →
+    odds-research → odds-oos → model-b-backtest] → train-live → export-snapshot → pack-bundle (manifest + paket).
 """
 from __future__ import annotations
 
@@ -12,7 +16,7 @@ import logging
 import sys
 import time
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, NoReturn
 
 log = logging.getLogger("futbol_analiz.cli")
 MODES = ("early", "closing")
@@ -218,6 +222,125 @@ def _export_snapshot(args: argparse.Namespace) -> None:
             "failed": len(st["failed"]), "failed_examples": st["failed"][:5]})
 
 
+# ---------------------------------------------------------------- günlük güncelleme / veri paketi
+# Bunlardan biri eksikse günlük hat örneklem dışı katmanları da yeniden üretir (tam hat).
+BACKTEST_ARTIFACTS = ("model_a_oos.parquet", "research_early.json", "research_closing.json", "odds_oos_early.parquet",
+                      "odds_oos_closing.parquet", "model_b_oos_early.parquet", "model_b_oos_closing.parquet",
+                      "backtest.json")
+
+
+def _bundle_fail(e: Exception) -> NoReturn:
+    print(f"Veri paketi yazılmadı: {e}", file=sys.stderr)
+    raise SystemExit(2) from None
+
+
+def _pack_bundle(args: argparse.Namespace) -> None:
+    from .bundle import BundleError, _pack, load_app_json
+
+    t = time.time()
+    try:
+        app = load_app_json(args.app_json) if args.app_json else None
+        manifest, rep = _pack(args.snapshot, args.out, keep=args.keep, min_app_version=args.min_app_version,
+                              pipeline=args.pipeline, app=app, force=args.force)
+    except BundleError as e:
+        _bundle_fail(e)
+    _print({"publish_dir": str(Path(args.out).resolve()), "version": manifest["version"],
+            "generated_at": manifest["generated_at"], "data_cutoff": manifest["data_cutoff"],
+            "pipeline": manifest["pipeline"], "bundle": manifest["bundle"], "app": manifest["app"],
+            "previous_version": rep["previous_version"], "unchanged": rep["unchanged"], "pruned": rep["pruned"],
+            "bundles": rep["bundles"], "seconds": round(time.time() - t, 1)})
+
+
+def _db_has_matches() -> bool:
+    """Veritabanında en az bir maç var mı (ucuz EXISTS sorgusu; boşsa günlük hat ilk kurulum indirmesi yapar)."""
+    from sqlalchemy import text
+
+    from .db.engine import get_engine
+
+    with get_engine().connect() as conn:
+        return bool(conn.execute(text("SELECT EXISTS (SELECT 1 FROM matches)")).scalar())
+
+
+def _cache_features(tune: bool) -> None:
+    from .features.builder import cache_features
+
+    info = cache_features(tune=tune)
+    print(f"Özellikler: {info.get('n_rows')} satır ({info.get('total_seconds', 0):.0f} sn"
+          + ("; Elo parametreleri ayarlandı)" if tune else ")"), flush=True)
+
+
+def _daily_update(args: argparse.Namespace) -> None:
+    """Günlük güncelleme hattı (CI). Her adım zamanlanır; herhangi bir hata sıfırdan farklı çıkış kodu verir
+    (geçersiz paket/yayın dizini: 2). Yayındaki veri yalnızca son adımda, paket hazır olunca değişir."""
+    from .bundle import BundleError, _guard_publish_dir, _pack, check_semver, load_app_json, read_manifest
+    from .config import get_settings
+
+    t0 = time.time()
+    snap, pub = Path(args.snapshot_out).resolve(), Path(args.publish_dir).resolve()
+    # Saatler süren hesaplamadan önce ucuz denetimler: yanlış dizin, bozuk --app-json, geçersiz sürüm
+    try:
+        if snap == pub or snap in pub.parents or pub in snap.parents:
+            raise BundleError("--snapshot-out ve --publish-dir ayrı dizinler olmalı (biri diğerinin içinde olamaz).")
+        if args.keep < 1:
+            raise BundleError("--keep en az 1 olmalı.")
+        check_semver(args.min_app_version)
+        app = load_app_json(args.app_json) if args.app_json else None
+        _guard_publish_dir(pub, False)
+        read_manifest(pub)
+    except BundleError as e:
+        _bundle_fail(e)
+
+    done: list[dict[str, Any]] = []
+
+    def run(name: str, fn: Callable[..., Any], *a: Any, **kw: Any) -> Any:
+        t = time.time()
+        print(f"==> {name}", flush=True)
+        try:
+            res = fn(*a, **kw)
+        except BaseException:
+            print(f"!! {name} başarısız ({time.time() - t:.0f} sn)", file=sys.stderr, flush=True)
+            raise
+        dt = time.time() - t
+        done.append({"step": name, "seconds": round(dt, 1)})
+        print(f"<== {name} ({dt:.0f} sn)", flush=True)
+        return res
+
+    ns = argparse.Namespace(leagues=None, first_year=None, no_extra=False, no_fixtures=False,
+                            max_age_min=args.max_age_min, modes=None, n_boot=args.n_boot, time_budget=None,
+                            out=str(snap), played=30, played_analyses=10, force=True)
+    run("init-db", _init_db, ns)
+    bootstrap = not _db_has_matches()
+    if bootstrap:  # boş veritabanı: tüm ligler, varsayılan ilk sezon, ek ligler ve fikstürler
+        run("ingest", _ingest, ns)
+    elif not args.skip_collect:
+        run("collect-odds", _collect_odds, ns)
+    art = get_settings().artifacts_dir
+    run("features", _cache_features, not (art / "elo_params.json").exists())
+    missing = [n for n in BACKTEST_ARTIFACTS if not (art / n).exists()]
+    # İlk kurulum indirmesinden sonra maç kimlikleri yenidir: eski örneklem dışı dosyalar kullanılamaz.
+    reasons = (["--full"] if args.full else []) + (["ilk kurulum (boş veritabanı)"] if bootstrap else []) \
+        + ([f"eksik dosya: {', '.join(missing)}"] if missing else [])
+    if reasons:
+        print(f"Tam hat çalışacak: {'; '.join(reasons)}", flush=True)
+        for name, fn in (("model-a-oos", _model_a_oos), ("odds-research", _odds_research), ("odds-oos", _odds_oos),
+                         ("model-b-backtest", _model_b_backtest)):
+            run(name, fn, ns)
+    run("train-live", _train_live, ns)
+    run("export-snapshot", _export_snapshot, ns)
+    try:
+        manifest, rep = run("pack-bundle", _pack, snap, pub, keep=args.keep, min_app_version=args.min_app_version,
+                            pipeline="full" if reasons else "daily", app=app)
+    except BundleError as e:
+        _bundle_fail(e)
+    _print({"pipeline": manifest["pipeline"], "full_reasons": reasons, "bootstrap": bootstrap,
+            "steps": done, "seconds": round(time.time() - t0, 1), "manifest_version": manifest["version"],
+            "generated_at": manifest["generated_at"], "data_cutoff": manifest["data_cutoff"],
+            "bundle_size": manifest["bundle"]["size"], "bundle_files": manifest["bundle"]["files"],
+            "bundle_sha256": manifest["bundle"]["sha256"], "snapshot_stats": manifest["snapshot_stats"],
+            "publish_dir": str(pub), "snapshot_out": str(snap), "previous_version": rep["previous_version"],
+            "pruned": rep["pruned"]})
+
+
 def _serve(args: argparse.Namespace) -> None:
     import uvicorn
 
@@ -327,9 +450,38 @@ def build_parser() -> argparse.ArgumentParser:
                     help="Önceki anlık görüntü olmayan dolu bir dizinin içeriğini de değiştir (proje kökü vb. asla)")
     sp.add_argument("--played", type=int, default=30, help="Lig başına listelenecek son oynanmış maç sayısı")
     sp.add_argument("--played-analyses", type=int, default=10,
-                    help="Lig başına analizi eklenecek son oynanmış maç sayısı (örneklem dışı tahminler)")
+                    help="Lig başına analizi eklenecek oynanmış maç sayısı: Model A örneklem dışı tahmini olan "
+                         "en son maçlar")
     sp.add_argument("--modes", help="Gelecek maçlar için modlar (varsayılan: early,closing; early zorunlu)")
     sp.add_argument("--leagues", help=LG)
+    sp = add("pack-bundle", _pack_bundle,
+             "Anlık görüntüyü günlük veri paketine dönüştür: bundles/fa-<DAMGA>.tar.gz + manifest.json + README.md "
+             "(uygulamanın kendini güncellemesi için)")
+    sp.add_argument("--snapshot", required=True, help="export-snapshot çıktı dizini")
+    sp.add_argument("--out", required=True, help="Yayın dizini (futbol-analiz-veri dalının içeriği)")
+    sp.add_argument("--keep", type=int, default=2, help="bundles/ altında tutulacak paket sayısı (geçerli dahil)")
+    sp.add_argument("--min-app-version", default="0.2.0", help="Bu paketi okuyabilen en eski uygulama sürümü (X.Y.Z)")
+    sp.add_argument("--pipeline", default="daily", choices=("daily", "full"),
+                    help="Paketi üreten hat: daily (günlük) ya da full (örneklem dışı katmanlar dahil tam hat)")
+    sp.add_argument("--app-json", help="manifest.app nesnesini (ya da null) içeren JSON dosyası: en yeni APK bilgisi")
+    sp.add_argument("--force", action="store_true",
+                    help="Bayatlık korumasını atla (yayındakinden eski veriyi bilerek yayımla) ve manifesti olmayan "
+                         "dolu dizine yaz")
+    sp = add("daily-update", _daily_update,
+             "Günlük güncelleme hattı: veri → özellikler → (gerekirse örneklem dışı katmanlar) → canlı modeller → "
+             "anlık görüntü → veri paketi")
+    sp.add_argument("--snapshot-out", required=True, help="Anlık görüntünün yazılacağı dizin")
+    sp.add_argument("--publish-dir", required=True, help="Yayın dizini (manifest.json, bundles/, README.md)")
+    sp.add_argument("--full", action="store_true",
+                    help="Örneklem dışı katmanları da yeniden hesapla (model-a-oos → odds-research → odds-oos → "
+                         "model-b-backtest); dosyalardan biri eksikse ya da veritabanı boşsa kendiliğinden yapılır")
+    sp.add_argument("--skip-collect", action="store_true",
+                    help="Oran/sonuç toplamayı atla (veritabanı boşsa ilk kurulum indirmesi yine yapılır)")
+    sp.add_argument("--max-age-min", type=int, default=30, help="İndirme önbelleği yaşı (dakika)")
+    sp.add_argument("--min-app-version", default="0.2.0", help="Bu paketi okuyabilen en eski uygulama sürümü (X.Y.Z)")
+    sp.add_argument("--app-json", help="manifest.app nesnesini (ya da null) içeren JSON dosyası")
+    sp.add_argument("--n-boot", type=int, default=1000, help="Blok bootstrap tekrar sayısı (tam hatta)")
+    sp.add_argument("--keep", type=int, default=2, help="bundles/ altında tutulacak paket sayısı (geçerli dahil)")
     sp = add("serve", _serve, "FastAPI sunucusunu başlat")
     sp.add_argument("--host", default="0.0.0.0", help="Dinlenecek adres")
     sp.add_argument("--port", type=int, default=8000, help="Port")

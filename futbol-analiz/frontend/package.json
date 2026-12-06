@@ -1,6 +1,6 @@
 {
   "name": "futbol-analiz-frontend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Çift Modelli Futbol Olasılık ve Örüntü Analiz Sistemi — web arayüzü (Next.js statik dışa aktarım)",
   "scripts": {
