@@ -1,0 +1,47 @@
+{
+  "_note": "Şema test verisi — gerçek değildir",
+  "_body": [
+    {
+      "code": "T1",
+      "name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "tier": 1,
+      "kind": "main",
+      "n_matches": 1200,
+      "first_season": "2019/20",
+      "last_season": "2026/27",
+      "has_stats": true,
+      "has_xg": true,
+      "has_closing_odds": true,
+      "n_upcoming": 4
+    },
+    {
+      "code": "E0",
+      "name": "Test Ligi İki",
+      "country": "İngiltere",
+      "tier": 1,
+      "kind": "main",
+      "n_matches": 900,
+      "first_season": "2020/21",
+      "last_season": "2026/27",
+      "has_stats": true,
+      "has_xg": false,
+      "has_closing_odds": true,
+      "n_upcoming": 0
+    },
+    {
+      "code": "XTR",
+      "name": "Test Ek Ligi",
+      "country": "Örnekistan",
+      "tier": 1,
+      "kind": "extra",
+      "n_matches": 300,
+      "first_season": "2022",
+      "last_season": "2026",
+      "has_stats": false,
+      "has_xg": false,
+      "has_closing_odds": false,
+      "n_upcoming": 0
+    }
+  ]
+}

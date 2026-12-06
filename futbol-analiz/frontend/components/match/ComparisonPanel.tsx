@@ -15,7 +15,7 @@ const OUT = [
 
 const MARKET_ROWS: { k: keyof Markets; label: string }[] = [
   { k: "over_2_5", label: "Üst 2.5 gol" },
-  { k: "btts_yes", label: "KG Var (karşılıklı gol)" },
+  { k: "btts_yes", label: "KG Var" },
   { k: "over_1_5", label: "Üst 1.5 gol" },
   { k: "over_3_5", label: "Üst 3.5 gol" },
 ];
@@ -100,7 +100,7 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="data-table" aria-label="1/X/2 olasılıkları: Model A, Model B ve fark">
               <thead>
                 <tr>
@@ -112,7 +112,8 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
                     Model B
                   </th>
                   <th scope="col" className="num">
-                    Fark (B−A)
+                    <span className="sm:hidden">B−A</span>
+                    <span className="hidden sm:inline">Fark (B−A)</span>
                   </th>
                 </tr>
               </thead>
@@ -136,7 +137,7 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-ink-3">Fark yüzde puan olarak verilir (▲ Model B daha yüksek, ▼ daha düşük).</p>
+          <p className="text-xs text-ink-3">B−A farkı yüzde puan olarak verilir (▲ Model B daha yüksek, ▼ daha düşük).</p>
 
           {cmp?.summary ? (
             <p className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm text-ink" data-testid="comparison-summary">
@@ -247,7 +248,7 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
 
       <div className="border-t border-line p-4">
         <h3 className="mb-2 text-sm font-semibold text-ink">Gol piyasaları</h3>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="data-table" aria-label="Alt/Üst ve KG olasılıkları: Model A, Model B ve fark">
             <thead>
               <tr>
@@ -259,7 +260,8 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
                   Model B
                 </th>
                 <th scope="col" className="num">
-                  Fark (B−A)
+                  <span className="sm:hidden">B−A</span>
+                  <span className="hidden sm:inline">Fark (B−A)</span>
                 </th>
               </tr>
             </thead>

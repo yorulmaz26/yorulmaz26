@@ -126,7 +126,7 @@ function BacktestView({ data }: { data: BacktestSummary }) {
         title={`Metrikler — ${modeLabel(mode)}, ${marketLabel(market)}`}
         subtitle={
           result
-            ? `Dönem: ${result.period ?? DASH} · ${int(result.n)} maç${seasonsText ? ` · test sezonları: ${seasonsText}` : ""}. Düşük Brier / Log Loss / RPS / ECE daha iyidir.`
+            ? `Dönem: ${result.period ?? DASH} · ${int(result.n)} maç${seasonsText ? ` · test sezonları: ${seasonsText}` : ""}. ↓ düşük olan, ↑ yüksek olan daha iyidir; ★ en iyi değer.`
             : undefined
         }
       >
@@ -142,6 +142,29 @@ function BacktestView({ data }: { data: BacktestSummary }) {
 
       {result?.comparisons?.length ? (
         <Card title="Karşılaştırmalar" subtitle="Eşleşik kayıp farkı (a − b); negatif fark a'nın daha iyi olduğunu gösterir. Lig × hafta blok bootstrap %95 GA.">
+          <ul className="space-y-2 sm:hidden" aria-label="Model karşılaştırmaları">
+            {result.comparisons.map((c, i) => {
+              const sig = c.ci && isNum(c.ci[0]) && isNum(c.ci[1]) && (c.ci[1] < 0 || c.ci[0] > 0);
+              return (
+                <li key={i} className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-ink">
+                      {modelName(c.a)} − {modelName(c.b)}
+                    </span>
+                    <span className="text-xs text-ink-3">{metricLabel(c.metric)}</span>
+                  </div>
+                  <div className="tabular mt-1 text-xs text-ink-2">
+                    Fark <strong className="text-ink">{signed(c.diff, 4)}</strong> · %95 GA{" "}
+                    {c.ci ? `${signed(c.ci[0], 4)} … ${signed(c.ci[1], 4)}` : DASH} · p {pval(c.p_value)}
+                  </div>
+                  <div className="mt-1.5">
+                    <Badge tone={sig ? "info" : "neutral"}>{c.verdict ?? DASH}</Badge>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden sm:block">
           <TableScroll label="Model karşılaştırmaları">
             <table className="data-table">
               <thead>
@@ -168,7 +191,7 @@ function BacktestView({ data }: { data: BacktestSummary }) {
                       <td className="whitespace-nowrap">
                         {modelName(c.a)} − {modelName(c.b)}
                       </td>
-                      <td>{metricLabel(c.metric)}</td>
+                      <td className="whitespace-nowrap">{metricLabel(c.metric)}</td>
                       <td className="num">{signed(c.diff, 4)}</td>
                       <td className="num">{c.ci ? `${signed(c.ci[0], 4)} … ${signed(c.ci[1], 4)}` : DASH}</td>
                       <td className="num">{pval(c.p_value)}</td>
@@ -181,6 +204,7 @@ function BacktestView({ data }: { data: BacktestSummary }) {
               </tbody>
             </table>
           </TableScroll>
+          </div>
         </Card>
       ) : null}
 
@@ -198,60 +222,76 @@ function BacktestView({ data }: { data: BacktestSummary }) {
 }
 
 function MetricsTable({ rows, market }: { rows: MetricRow[]; market: string }) {
-  const cols: { k: keyof MetricRow; label: string; lowerBetter: boolean; fmt: (v: number | null | undefined) => string }[] = [
+  const metrics: { k: keyof MetricRow; label: string; lowerBetter: boolean; fmt: (v: number | null | undefined) => string }[] = [
     { k: "brier", label: "Brier", lowerBetter: true, fmt: (v) => num(v, 4) },
     { k: "logloss", label: "Log Loss", lowerBetter: true, fmt: (v) => num(v, 4) },
-    ...(market === "1X2" ? [{ k: "rps" as keyof MetricRow, label: "RPS", lowerBetter: true, fmt: (v: number | null | undefined) => num(v, 4) }] : []),
+    ...(market === "1X2" || rows.some((r) => isNum(r.rps))
+      ? [{ k: "rps" as keyof MetricRow, label: "RPS", lowerBetter: true, fmt: (v: number | null | undefined) => num(v, 4) }]
+      : []),
     { k: "accuracy", label: "İsabet", lowerBetter: false, fmt: (v) => pct(v, 1) },
     { k: "ece", label: "ECE", lowerBetter: true, fmt: (v) => num(v, 4) },
   ];
-  const best: Record<string, number | null> = {};
-  for (const c of cols) {
-    const vals = rows.map((r) => r[c.k]).filter(isNum) as number[];
-    best[c.k as string] = vals.length > 1 ? (c.lowerBetter ? Math.min(...vals) : Math.max(...vals)) : null;
-  }
+  // Model sütunlar, metrik satırlar: telefonda da sığar
   return (
     <TableScroll label="Metrik tablosu">
       <table className="data-table">
         <thead>
           <tr>
-            <th scope="col">Model</th>
-            {cols.map((c) => (
-              <th key={c.k as string} scope="col" className="num">
-                {c.label}
+            <th scope="col">Metrik</th>
+            {rows.map((r) => (
+              <th key={r.model} scope="col" className="num">
+                <span className="inline-flex items-center gap-1.5">
+                  <Swatch color={MODEL_COLOR[r.model] ?? "#94a3b8"} />
+                  {r.model === "MARKET" ? (
+                    <>
+                      <span className="sm:hidden">Piyasa</span>
+                      <span className="hidden sm:inline">{r.label || modelName(r.model)}</span>
+                    </>
+                  ) : (
+                    r.label || modelName(r.model)
+                  )}
+                </span>
               </th>
             ))}
-            <th scope="col" className="num">
-              n
-            </th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
-            <tr key={r.model}>
-              <th scope="row" className="!bg-transparent whitespace-nowrap font-medium text-ink">
-                <span className="inline-flex items-center gap-1.5">
-                  <Swatch color={MODEL_COLOR[r.model] ?? "#94a3b8"} />
-                  {r.label || modelName(r.model)}
-                </span>
-              </th>
-              {cols.map((c) => {
-                const v = r[c.k] as number | null | undefined;
-                const isBest = isNum(v) && best[c.k as string] === v;
-                return (
-                  <td key={c.k as string} className={cx("num", isBest && "font-semibold text-ink")}>
-                    {c.fmt(v)}
-                    {isBest ? (
-                      <span className="ml-1 text-[0.65rem] text-up" title="En iyi">
-                        ★<span className="sr-only"> en iyi</span>
-                      </span>
-                    ) : null}
-                  </td>
-                );
-              })}
-              <td className="num">{int(r.n)}</td>
-            </tr>
-          ))}
+          {metrics.map((m) => {
+            const vals = rows.map((r) => r[m.k]).filter(isNum) as number[];
+            const best = vals.length > 1 ? (m.lowerBetter ? Math.min(...vals) : Math.max(...vals)) : null;
+            return (
+              <tr key={m.k as string}>
+                <th scope="row" className="whitespace-nowrap font-medium">
+                  {m.label}
+                  <span className="ml-1 text-[0.65rem] font-normal text-ink-3">{m.lowerBetter ? "↓" : "↑"}</span>
+                </th>
+                {rows.map((r) => {
+                  const v = r[m.k] as number | null | undefined;
+                  const isBest = isNum(v) && best === v;
+                  return (
+                    <td key={r.model} className={cx("num", isBest && "font-semibold text-ink")}>
+                      {m.fmt(v)}
+                      {isBest ? (
+                        <span className="ml-1 text-[0.65rem] text-up" title="En iyi">
+                          ★<span className="sr-only"> en iyi</span>
+                        </span>
+                      ) : null}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+          <tr>
+            <th scope="row" className="font-medium">
+              Maç (n)
+            </th>
+            {rows.map((r) => (
+              <td key={r.model} className="num">
+                {int(r.n)}
+              </td>
+            ))}
+          </tr>
         </tbody>
       </table>
     </TableScroll>

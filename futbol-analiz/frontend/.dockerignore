@@ -6,3 +6,5 @@ public/snapshot
 tests
 Dockerfile
 .dockerignore
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,42 @@
+{
+  "_note": "Şema test verisi — gerçek değildir",
+  "app": "Çift Modelli Futbol Analiz",
+  "version": "0.1.0",
+  "data_mode": "snapshot",
+  "generated_at": "2026-12-01T09:30:00Z",
+  "data_cutoff": "2026-12-04",
+  "models_trained_at": "2026-12-06T11:40:00Z",
+  "sources": [
+    {
+      "code": "test-kaynak",
+      "name": "Test Kaynağı A",
+      "url": "https://ornek.invalid/veri",
+      "status": "active",
+      "status_detail": "Test: etkin kaynak durumu metni.",
+      "attribution": "Test atıf metni (gerçek değildir).",
+      "license_note": "Test lisans notu (gerçek değildir).",
+      "last_checked_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "code": "test-askida",
+      "name": "Test Kaynağı B",
+      "url": null,
+      "status": "suspended",
+      "status_detail": "Test: askıdaki kaynak durumu metni.",
+      "attribution": "Test atıf metni B.",
+      "license_note": null,
+      "last_checked_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "code": "test-yapilandirilmadi",
+      "name": "Test Kaynağı C",
+      "url": null,
+      "status": "not_configured",
+      "status_detail": "Test: yapılandırılmamış kaynak.",
+      "attribution": null,
+      "license_note": null,
+      "last_checked_at": null
+    }
+  ],
+  "disclaimer": "Test sorumluluk reddi metni: olasılık tahmini; kesin sonuç değildir."
+}

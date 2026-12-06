@@ -70,6 +70,7 @@ body {
 
 /* Tablo kapsayıcısı: uzun tablolar sayfayı değil kendi kutusunu kaydırır */
 .table-scroll {
+  position: relative; /* içteki absolute (sr-only vb.) öğeler kabın dışına taşmasın */
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   max-width: 100%;
@@ -97,8 +98,30 @@ body {
   border-bottom: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
   vertical-align: top;
 }
-.data-table tbody tr:last-child td {
+.data-table tbody th {
+  white-space: normal;
+  font-size: inherit;
+  background: transparent;
+  color: var(--color-ink);
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
+}
+.data-table tbody tr:last-child td,
+.data-table tbody tr:last-child th {
   border-bottom: 0;
+}
+@media (max-width: 480px) {
+  .data-table th,
+  .data-table td {
+    padding: 0.45rem 0.5rem;
+  }
+  .data-table.compact {
+    font-size: 0.75rem;
+  }
+  .data-table.compact th,
+  .data-table.compact td {
+    padding: 0.4rem 0.35rem;
+  }
 }
 .data-table tbody tr:hover td {
   background: color-mix(in srgb, var(--color-surface-2) 70%, transparent);

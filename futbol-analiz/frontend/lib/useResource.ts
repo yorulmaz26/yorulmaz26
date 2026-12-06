@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useData } from "@/components/DataProvider";
-import type { DataSource } from "./api";
+import { ApiError, type DataSource } from "./api";
 
 // Basit bellek içi önbellek: aynı veri kaynağı + anahtar için tekrar istek atmaz.
 const cache = new Map<string, unknown>();
@@ -17,7 +17,7 @@ export interface Resource<T> {
 }
 
 export function useResource<T>(key: string | null, loader: (src: DataSource) => Promise<T>): Resource<T> {
-  const { src, status, epoch } = useData();
+  const { src, status, epoch, refresh } = useData();
   const ready = status === "ready" && !!src;
   const fullKey = ready && key ? `${epoch}|${src!.mode}|${src!.base}|${key}` : null;
   const [state, setState] = useState<{ key: string | null; data: T | null; error: unknown; loading: boolean }>(() => ({
@@ -55,11 +55,28 @@ export function useResource<T>(key: string | null, loader: (src: DataSource) => 
   }, [fullKey, src, nonce]);
 
   const reload = useCallback(() => {
+    if (status === "error") {
+      refresh();
+      return;
+    }
     if (fullKey) cache.delete(fullKey);
     setNonce((n) => n + 1);
-  }, [fullKey]);
+  }, [fullKey, status, refresh]);
 
   const current = state.key === fullKey;
+  if (status === "error" && key) {
+    return {
+      data: null,
+      error: new ApiError(
+        "network",
+        "Veri kaynağına bağlanılamadı; ayrıntı sayfanın üstündeki uyarıda. Ayarlar'dan sunucu adresini veya veri modunu kontrol edin.",
+        "",
+      ),
+      loading: false,
+      sourceReady: false,
+      reload,
+    };
+  }
   return {
     data: current ? state.data : null,
     error: current ? state.error : null,

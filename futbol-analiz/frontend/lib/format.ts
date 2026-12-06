@@ -25,6 +25,14 @@ export function pct(x: number | null | undefined, digits = 1): string {
   return nf({ style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(x);
 }
 
+/** İşaretli yüzde: 0.025 → "+%2,5", −0.004 → "−%0,4" */
+export function spct(x: number | null | undefined, digits = 1): string {
+  if (!isNum(x)) return DASH;
+  const s = pct(Math.abs(x), digits);
+  if (Math.abs(x) * 100 < Math.pow(10, -digits) / 2) return s;
+  return `${x > 0 ? "+" : MINUS}${s}`;
+}
+
 /** Ondalık sayı: 1.553 → "1,55" */
 export function num(x: number | null | undefined, digits = 2, minDigits?: number): string {
   if (!isNum(x)) return DASH;
@@ -239,7 +247,7 @@ export function anyValue(v: unknown, digits = 2): string {
   if (typeof v === "number") {
     if (!Number.isFinite(v)) return DASH;
     if (Number.isInteger(v)) return int(v);
-    return num(v, Math.abs(v) < 0.01 ? 4 : digits);
+    return num(v, Math.abs(v) < 0.01 ? 4 : digits, 0);
   }
   if (Array.isArray(v)) return v.map((x) => anyValue(x, digits)).join(" … ");
   if (typeof v === "object") return JSON.stringify(v);

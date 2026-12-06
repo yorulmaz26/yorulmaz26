@@ -116,10 +116,10 @@ function StatusStrip() {
         className="border-b border-warn/50 bg-[#2a2008] px-4 py-2 text-sm text-[#fde7a6]"
       >
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1">
-          <span aria-hidden className="text-warn">
-            ◷
-          </span>
           <strong className="font-semibold">
+            <span aria-hidden className="mr-1.5 text-warn">
+              ◷
+            </span>
             Anlık görüntü verisi — {dateTime(meta?.generated_at)} tarihli; güncel değildir
           </strong>
           {liveFallbackReason ? (

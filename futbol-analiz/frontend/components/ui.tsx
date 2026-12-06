@@ -222,7 +222,7 @@ export function DiffValue({
   const pts = value * 100;
   const tiny = Math.abs(pts) < Math.pow(10, -digits) / 2;
   const cls = tiny ? "text-ink-2" : value > 0 ? "text-up" : "text-down";
-  const arrow = tiny ? "＝" : value > 0 ? "▲" : "▼";
+  const arrow = tiny ? "≈" : value > 0 ? "▲" : "▼";
   return (
     <span className={cx("tabular inline-flex items-center gap-1 whitespace-nowrap font-medium", cls, className)}>
       <span aria-hidden className="text-[0.6rem]">

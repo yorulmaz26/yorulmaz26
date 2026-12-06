@@ -14,6 +14,7 @@ import {
   pct,
   phaseLabel,
   resultLabel,
+  spct,
   timeTR,
 } from "@/lib/format";
 import type { Analysis, BookmakerQuote, ModelB, Pattern, SimilarMatch } from "@/lib/types";
@@ -91,70 +92,78 @@ function SourcesCard({ B }: { B: ModelB }) {
   return (
     <Card title="Kaynaklar ve öğrenilmiş ağırlıklar" subtitle="Ağırlıklar elle verilmez; geçmiş verideki örneklem dışı tahminlerden öğrenilir ve sıfır çıkabilir">
       {sources.length ? (
-        <TableScroll label="Model B kaynakları">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Kaynak</th>
-                {OUT.map((o) => (
-                  <th key={o} scope="col" className="num">
-                    <span className="inline-flex items-center gap-1">
-                      <Swatch color={OUTCOME_COLOR[o]} />
-                      {SHORT[o]}
-                    </span>
-                  </th>
-                ))}
-                <th scope="col" className="min-w-[9rem]">
-                  Ağırlık
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+          <div>
+            <h3 className="mb-2 text-sm font-semibold text-ink">Birleştirici ağırlıkları</h3>
+            <ul className="space-y-2.5">
               {sources.map((s) => (
-                <tr key={s.key}>
-                  <th scope="row" className="!bg-transparent font-medium text-ink">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Swatch color={SOURCE_COLOR[s.key] ?? "#94a3b8"} />
-                      {s.label}
-                    </span>
-                    {isNum(s.n_active) ? (
-                      <div className="text-xs font-normal text-ink-3">{s.n_active} etkin örüntü</div>
-                    ) : null}
-                  </th>
-                  {OUT.map((o) => (
-                    <td key={o} className="num">
-                      {s.probs ? pct(s.probs[o]) : DASH}
-                    </td>
-                  ))}
-                  <td>
-                    <MeterBar
-                      value={isNum(s.weight) ? Math.abs(s.weight) : null}
-                      max={Math.max(maxW, 1)}
-                      color={SOURCE_COLOR[s.key] ?? "#94a3b8"}
-                      label={`${s.label} ağırlığı`}
-                      valueText={isNum(s.weight) ? pct(s.weight) : DASH}
-                    />
-                  </td>
-                </tr>
+                <li key={s.key}>
+                  <div className="mb-1 flex items-center gap-1.5 text-sm text-ink">
+                    <Swatch color={SOURCE_COLOR[s.key] ?? "#94a3b8"} />
+                    <span className="min-w-0 truncate">{s.label}</span>
+                    {isNum(s.n_active) ? <span className="text-xs text-ink-3">· {s.n_active} etkin örüntü</span> : null}
+                  </div>
+                  <MeterBar
+                    value={isNum(s.weight) ? Math.abs(s.weight) : null}
+                    max={Math.max(maxW, 1)}
+                    color={SOURCE_COLOR[s.key] ?? "#94a3b8"}
+                    label={`${s.label} ağırlığı`}
+                    valueText={isNum(s.weight) ? pct(s.weight) : DASH}
+                  />
+                </li>
               ))}
-              <tr>
-                <th scope="row" className="!bg-transparent font-semibold text-ink">
-                  Model B (birleşik)
-                </th>
-                {OUT.map((o) => (
-                  <td key={o} className="num font-semibold">
-                    {pct(B.probs?.[o])}
-                  </td>
-                ))}
-                <td />
-              </tr>
-            </tbody>
-          </table>
-        </TableScroll>
+            </ul>
+          </div>
+          <div className="min-w-0">
+            <h3 className="mb-2 text-sm font-semibold text-ink">Kaynakların 1/X/2 olasılıkları</h3>
+            <TableScroll label="Model B kaynaklarının olasılıkları">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Kaynak</th>
+                    {OUT.map((o) => (
+                      <th key={o} scope="col" className="num">
+                        <span className="inline-flex items-center gap-1">
+                          <Swatch color={OUTCOME_COLOR[o]} />
+                          {SHORT[o]}
+                        </span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sources.map((s) => (
+                    <tr key={s.key}>
+                      <th scope="row" className="font-medium">
+                        {s.label}
+                      </th>
+                      {OUT.map((o) => (
+                        <td key={o} className="num">
+                          {s.probs ? pct(s.probs[o]) : DASH}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                  <tr>
+                    <th scope="row" className="font-semibold">
+                      Model B (birleşik)
+                    </th>
+                    {OUT.map((o) => (
+                      <td key={o} className="num font-semibold">
+                        {pct(B.probs?.[o])}
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </TableScroll>
+            <p className="mt-1.5 text-xs text-ink-3">&ldquo;—&rdquo;: kaynak doğrudan olasılık vermez (örüntüler sapma terimi olarak girer).</p>
+          </div>
+        </div>
       ) : (
         <EmptyState title="Kaynak bilgisi yok" />
       )}
-      <div className="mt-3">
+      <div className="mt-4">
         <KeyValues
           items={[
             { k: "Birleştirici", v: B.combiner?.method ?? DASH },
@@ -591,55 +600,88 @@ function SimilarCard({ B }: { B: ModelB }) {
         <h3 className="mb-2 text-sm font-semibold text-ink">En yakın {list.length ? list.length : ""} maç</h3>
         {list.length ? (
           <>
+            <ul className="space-y-1.5 sm:hidden" aria-label="En yakın benzer maçlar">
+              {visible.map((x) => (
+                <li key={x.id} className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm">
+                  <div className="flex items-center justify-between gap-2 text-xs text-ink-3">
+                    <span>
+                      {dateShort(x.date)} · {x.league_code}
+                      {x.season ? ` ${x.season}` : ""}
+                    </span>
+                    <span className="tabular">mesafe {num(x.distance, 3)}</span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between gap-2">
+                    <span className="min-w-0 truncate text-ink">
+                      {x.home} – {x.away}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <span className="tabular font-semibold text-ink">{x.score ?? DASH}</span>
+                      <ResultBadge r={x.result} />
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-xs text-ink-2">
+                    Oranlar <OddsTriple o={x.odds} />
+                    {x.closing_odds ? (
+                      <>
+                        {" "}
+                        · kapanış <OddsTriple o={x.closing_odds} />
+                      </>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden sm:block">
             <TableScroll label="En yakın benzer maçlar">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Tarih</th>
-                    <th scope="col">Lig</th>
-                    <th scope="col">Ev sahibi</th>
-                    <th scope="col">Deplasman</th>
-                    <th scope="col" className="num">
-                      Oranlar (1·X·2)
-                    </th>
-                    <th scope="col" className="num">
-                      Kapanış
-                    </th>
-                    <th scope="col" className="num">
-                      Skor
-                    </th>
-                    <th scope="col">Sonuç</th>
-                    <th scope="col" className="num">
-                      Mesafe
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visible.map((x) => (
-                    <tr key={x.id}>
-                      <td className="whitespace-nowrap">{dateShort(x.date)}</td>
-                      <td className="whitespace-nowrap">
-                        {x.league_code}
-                        {x.season ? <span className="text-ink-3"> {x.season}</span> : null}
-                      </td>
-                      <td className="whitespace-nowrap">{x.home}</td>
-                      <td className="whitespace-nowrap">{x.away}</td>
-                      <td className="num">
-                        <OddsTriple o={x.odds} />
-                      </td>
-                      <td className="num">
-                        <OddsTriple o={x.closing_odds} />
-                      </td>
-                      <td className="num font-semibold">{x.score ?? DASH}</td>
-                      <td>
-                        <ResultBadge r={x.result} />
-                      </td>
-                      <td className="num">{num(x.distance, 3)}</td>
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tarih</th>
+                      <th scope="col">Lig</th>
+                      <th scope="col">Ev sahibi</th>
+                      <th scope="col">Deplasman</th>
+                      <th scope="col" className="num">
+                        Oranlar (1·X·2)
+                      </th>
+                      <th scope="col" className="num">
+                        Kapanış
+                      </th>
+                      <th scope="col" className="num">
+                        Skor
+                      </th>
+                      <th scope="col">Sonuç</th>
+                      <th scope="col" className="num">
+                        Mesafe
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </TableScroll>
+                  </thead>
+                  <tbody>
+                    {visible.map((x) => (
+                      <tr key={x.id}>
+                        <td className="whitespace-nowrap">{dateShort(x.date)}</td>
+                        <td className="whitespace-nowrap">
+                          {x.league_code}
+                          {x.season ? <span className="text-ink-3"> {x.season}</span> : null}
+                        </td>
+                        <td className="whitespace-nowrap">{x.home}</td>
+                        <td className="whitespace-nowrap">{x.away}</td>
+                        <td className="num">
+                          <OddsTriple o={x.odds} />
+                        </td>
+                        <td className="num">
+                          <OddsTriple o={x.closing_odds} />
+                        </td>
+                        <td className="num font-semibold">{x.score ?? DASH}</td>
+                        <td>
+                          <ResultBadge r={x.result} />
+                        </td>
+                        <td className="num">{num(x.distance, 3)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            </div>
             {list.length > 10 ? (
               <button
                 type="button"
@@ -700,31 +742,25 @@ function ClusterCard({ B }: { B: ModelB }) {
 export function PatternCard({ p, showApplies = true }: { p: Pattern; showApplies?: boolean }) {
   return (
     <li className="rounded-lg border border-line bg-surface-2 p-3">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <p className="min-w-0 flex-1 text-sm font-medium text-ink">{p.description}</p>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge tone="info">Sonuç: {resultLabel(p.outcome)}</Badge>
-          <PatternStatusBadge status={p.status} label={p.status_label} />
-          {showApplies && p.applies != null ? (
-            <Badge tone={p.applies ? "accent" : "neutral"}>
-              <span aria-hidden>{p.applies ? "●" : "○"}</span> {p.applies ? "Bu maça uyuyor" : "Bu maça uymuyor"}
-            </Badge>
-          ) : null}
-        </div>
+      <p className="text-sm font-medium text-ink">{p.description}</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+        <Badge tone="info">Sonuç: {resultLabel(p.outcome)}</Badge>
+        <PatternStatusBadge status={p.status} label={p.status_label} />
+        {showApplies && p.applies != null ? (
+          <Badge tone={p.applies ? "accent" : "neutral"}>
+            <span aria-hidden>{p.applies ? "●" : "○"}</span> {p.applies ? "Bu maça uyuyor" : "Bu maça uymuyor"}
+          </Badge>
+        ) : null}
       </div>
       <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1.5 text-xs sm:grid-cols-6">
         <PStat k="Keşif n" v={int(p.n_discovery)} />
         <PStat k="Gözlenen" v={pct(p.observed_rate)} />
         <PStat k="Beklenen" v={pct(p.expected_rate)} />
-        <PStat k="Etki" v={isNum(p.effect) ? `${p.effect >= 0 ? "+" : "−"}${pct(Math.abs(p.effect))}` : DASH} />
+        <PStat k="Etki" v={spct(p.effect)} />
         <PStat k="q (BH)" v={num(p.q_value, 3)} />
         <PStat
           k="Holdout"
-          v={
-            p.holdout
-              ? `n ${int(p.holdout.n)} · etki ${isNum(p.holdout.effect) ? pct(p.holdout.effect) : DASH} · p ${num(p.holdout.p_value, 3)}`
-              : DASH
-          }
+          v={p.holdout ? `n ${int(p.holdout.n)} · etki ${spct(p.holdout.effect)} · p ${num(p.holdout.p_value, 3)}` : DASH}
           wide
         />
       </dl>
@@ -734,7 +770,7 @@ export function PatternCard({ p, showApplies = true }: { p: Pattern; showApplies
 
 function PStat({ k, v, wide }: { k: string; v: string; wide?: boolean }) {
   return (
-    <div className={cx("min-w-0", wide && "col-span-3 sm:col-span-1")}>
+    <div className={cx("min-w-0", wide && "col-span-3 sm:col-span-6")}>
       <dt className="text-ink-3">{k}</dt>
       <dd className="tabular break-words text-ink">{v}</dd>
     </div>

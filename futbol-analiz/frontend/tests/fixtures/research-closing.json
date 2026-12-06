@@ -1,0 +1,914 @@
+{
+  "_note": "Şema test verisi — gerçek değildir",
+  "run_id": 2,
+  "created_at": "2026-12-06T07:00:00Z",
+  "mode": "closing",
+  "periods": {
+    "discovery": [
+      "2005-07-01",
+      "2021-06-30"
+    ],
+    "holdout": [
+      "2021-07-01",
+      "2024-06-30"
+    ]
+  },
+  "margin_methods": [
+    {
+      "method": "multiplicative",
+      "label": "Çarpımsal",
+      "logloss": 0.9841,
+      "n": 120000,
+      "chosen": false
+    },
+    {
+      "method": "shin",
+      "label": "Shin",
+      "logloss": 0.982,
+      "n": 120000,
+      "chosen": true
+    },
+    {
+      "method": "power",
+      "label": "Güç",
+      "logloss": 0.9823,
+      "n": 120000,
+      "chosen": false
+    }
+  ],
+  "analyses": [
+    {
+      "code": "B1",
+      "title": "Test analizi: oran aralıkları",
+      "question": "Test sorusu?",
+      "method": "Test yöntemi.",
+      "table": {
+        "columns": [
+          {
+            "key": "bin",
+            "label": "Aralık"
+          },
+          {
+            "key": "n",
+            "label": "Maç"
+          },
+          {
+            "key": "obs",
+            "label": "Gözlenen"
+          },
+          {
+            "key": "exp",
+            "label": "Beklenen"
+          }
+        ],
+        "rows": [
+          {
+            "bin": "0.1–0.2",
+            "n": 8000,
+            "obs": 0.15,
+            "exp": 0.154
+          },
+          {
+            "bin": "0.2–0.3",
+            "n": 7500,
+            "obs": 0.25,
+            "exp": 0.254
+          },
+          {
+            "bin": "0.3–0.4",
+            "n": 7000,
+            "obs": 0.35,
+            "exp": 0.354
+          },
+          {
+            "bin": "0.4–0.5",
+            "n": 6500,
+            "obs": 0.45,
+            "exp": 0.454
+          },
+          {
+            "bin": "0.5–0.6",
+            "n": 6000,
+            "obs": 0.55,
+            "exp": 0.554
+          },
+          {
+            "bin": "0.6–0.7",
+            "n": 5500,
+            "obs": 0.65,
+            "exp": 0.654
+          },
+          {
+            "bin": "0.7–0.8",
+            "n": 5000,
+            "obs": 0.75,
+            "exp": 0.754
+          },
+          {
+            "bin": "0.8–0.9",
+            "n": 4500,
+            "obs": 0.85,
+            "exp": 0.854
+          }
+        ]
+      },
+      "chart": {
+        "type": "calibration",
+        "series": [
+          {
+            "name": "Ev",
+            "points": [
+              {
+                "x": 0.15,
+                "y": 0.16,
+                "lo": 0.13,
+                "hi": 0.18
+              },
+              {
+                "x": 0.25,
+                "y": 0.26,
+                "lo": 0.23,
+                "hi": 0.28
+              },
+              {
+                "x": 0.35,
+                "y": 0.36,
+                "lo": 0.33,
+                "hi": 0.38
+              },
+              {
+                "x": 0.45,
+                "y": 0.46,
+                "lo": 0.43,
+                "hi": 0.48
+              },
+              {
+                "x": 0.55,
+                "y": 0.56,
+                "lo": 0.53,
+                "hi": 0.58
+              },
+              {
+                "x": 0.65,
+                "y": 0.66,
+                "lo": 0.63,
+                "hi": 0.68
+              },
+              {
+                "x": 0.75,
+                "y": 0.76,
+                "lo": 0.73,
+                "hi": 0.78
+              },
+              {
+                "x": 0.85,
+                "y": 0.86,
+                "lo": 0.83,
+                "hi": 0.88
+              }
+            ]
+          },
+          {
+            "name": "Deplasman",
+            "points": [
+              {
+                "x": 0.12,
+                "y": 0.11,
+                "lo": 0.09,
+                "hi": 0.13
+              },
+              {
+                "x": 0.22,
+                "y": 0.21,
+                "lo": 0.19,
+                "hi": 0.23
+              },
+              {
+                "x": 0.32,
+                "y": 0.31,
+                "lo": 0.29,
+                "hi": 0.33
+              },
+              {
+                "x": 0.42,
+                "y": 0.41,
+                "lo": 0.39,
+                "hi": 0.43
+              },
+              {
+                "x": 0.52,
+                "y": 0.51,
+                "lo": 0.49,
+                "hi": 0.53
+              },
+              {
+                "x": 0.62,
+                "y": 0.61,
+                "lo": 0.59,
+                "hi": 0.63
+              }
+            ]
+          }
+        ]
+      },
+      "tests": [
+        {
+          "name": "Test z",
+          "statistic": 1.2,
+          "p_value": 0.23,
+          "q_value": 0.6
+        }
+      ],
+      "finding": "Test bulgu cümlesi B1."
+    },
+    {
+      "code": "B3",
+      "title": "Test analizi: beraberlik konumu",
+      "question": "Test sorusu?",
+      "method": "Test yöntemi.",
+      "table": {
+        "columns": [
+          {
+            "key": "pos",
+            "label": "Konum"
+          },
+          {
+            "key": "n",
+            "label": "Maç"
+          },
+          {
+            "key": "draw",
+            "label": "Beraberlik"
+          }
+        ],
+        "rows": [
+          {
+            "pos": "Düşük",
+            "n": 5000,
+            "draw": 0.24
+          },
+          {
+            "pos": "Orta",
+            "n": 9000,
+            "draw": 0.27
+          },
+          {
+            "pos": "Yüksek",
+            "n": 4000,
+            "draw": 0.3
+          }
+        ]
+      },
+      "chart": {
+        "type": "bar",
+        "series": [
+          {
+            "name": "Gözlenen",
+            "points": [
+              {
+                "x": "Düşük",
+                "y": 0.24
+              },
+              {
+                "x": "Orta",
+                "y": 0.27
+              },
+              {
+                "x": "Yüksek",
+                "y": 0.3
+              }
+            ]
+          },
+          {
+            "name": "Beklenen",
+            "points": [
+              {
+                "x": "Düşük",
+                "y": 0.245
+              },
+              {
+                "x": "Orta",
+                "y": 0.268
+              },
+              {
+                "x": "Yüksek",
+                "y": 0.296
+              }
+            ]
+          }
+        ]
+      },
+      "tests": [
+        {
+          "name": "Test ki-kare",
+          "statistic": 3.1,
+          "p_value": 0.21,
+          "q_value": 0.5,
+          "df": 2
+        }
+      ],
+      "finding": "Test bulgu cümlesi B3."
+    },
+    {
+      "code": "B6",
+      "title": "Test analizi: şirketler arası fark",
+      "question": null,
+      "method": "Test yöntemi.",
+      "table": null,
+      "chart": null,
+      "tests": [],
+      "finding": "Test bulgu cümlesi B6."
+    }
+  ],
+  "multiple_testing": {
+    "n_tests": 4200,
+    "method": "Benjamini–Hochberg",
+    "alpha": 0.05,
+    "n_significant_discovery": 35,
+    "n_validated": 6,
+    "n_failed_validation": 29,
+    "expected_false_discoveries": 1.75
+  },
+  "patterns": [
+    {
+      "key": "test_move|outcome=H",
+      "description": "Test örüntüsü: ev oranı belirgin düştü",
+      "outcome": "H",
+      "n_discovery": 2400,
+      "observed_rate": 0.55,
+      "expected_rate": 0.52,
+      "effect": 0.03,
+      "q_value": 0.01,
+      "holdout": {
+        "n": 900,
+        "effect": 0.025,
+        "p_value": 0.03
+      },
+      "status": "dogrulandi",
+      "status_label": "Doğrulandı"
+    },
+    {
+      "key": "test_draw|outcome=D",
+      "description": "Test örüntüsü: beraberlik oranı yayılımın ortasında",
+      "outcome": "D",
+      "n_discovery": 1800,
+      "observed_rate": 0.29,
+      "expected_rate": 0.27,
+      "effect": 0.02,
+      "q_value": 0.04,
+      "holdout": {
+        "n": 700,
+        "effect": -0.004,
+        "p_value": 0.61
+      },
+      "status": "dogrulanamadi",
+      "status_label": "Doğrulanamadı"
+    },
+    {
+      "key": "test_small|outcome=A",
+      "description": "Test örüntüsü: küçük hücre",
+      "outcome": "A",
+      "n_discovery": 95,
+      "observed_rate": 0.41,
+      "expected_rate": 0.3,
+      "effect": 0.11,
+      "q_value": 0.2,
+      "holdout": null,
+      "status": "yetersiz_ornek",
+      "status_label": "Yetersiz örnek"
+    },
+    {
+      "key": "test_none|outcome=O25",
+      "description": "Test örüntüsü: Üst 2.5 için anlamsız hücre",
+      "outcome": "O25",
+      "n_discovery": 3100,
+      "observed_rate": 0.5,
+      "expected_rate": 0.5,
+      "effect": 0,
+      "q_value": 0.9,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_0|outcome=H",
+      "description": "Test ek örüntü 1",
+      "outcome": "H",
+      "n_discovery": 200,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_1|outcome=D",
+      "description": "Test ek örüntü 2",
+      "outcome": "D",
+      "n_discovery": 210,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_2|outcome=A",
+      "description": "Test ek örüntü 3",
+      "outcome": "A",
+      "n_discovery": 220,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_3|outcome=H",
+      "description": "Test ek örüntü 4",
+      "outcome": "H",
+      "n_discovery": 230,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_4|outcome=D",
+      "description": "Test ek örüntü 5",
+      "outcome": "D",
+      "n_discovery": 240,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_5|outcome=A",
+      "description": "Test ek örüntü 6",
+      "outcome": "A",
+      "n_discovery": 250,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_6|outcome=H",
+      "description": "Test ek örüntü 7",
+      "outcome": "H",
+      "n_discovery": 260,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_7|outcome=D",
+      "description": "Test ek örüntü 8",
+      "outcome": "D",
+      "n_discovery": 270,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_8|outcome=A",
+      "description": "Test ek örüntü 9",
+      "outcome": "A",
+      "n_discovery": 280,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_9|outcome=H",
+      "description": "Test ek örüntü 10",
+      "outcome": "H",
+      "n_discovery": 290,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_10|outcome=D",
+      "description": "Test ek örüntü 11",
+      "outcome": "D",
+      "n_discovery": 300,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_11|outcome=A",
+      "description": "Test ek örüntü 12",
+      "outcome": "A",
+      "n_discovery": 310,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_12|outcome=H",
+      "description": "Test ek örüntü 13",
+      "outcome": "H",
+      "n_discovery": 320,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_13|outcome=D",
+      "description": "Test ek örüntü 14",
+      "outcome": "D",
+      "n_discovery": 330,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_14|outcome=A",
+      "description": "Test ek örüntü 15",
+      "outcome": "A",
+      "n_discovery": 340,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_15|outcome=H",
+      "description": "Test ek örüntü 16",
+      "outcome": "H",
+      "n_discovery": 350,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_16|outcome=D",
+      "description": "Test ek örüntü 17",
+      "outcome": "D",
+      "n_discovery": 360,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_17|outcome=A",
+      "description": "Test ek örüntü 18",
+      "outcome": "A",
+      "n_discovery": 370,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_18|outcome=H",
+      "description": "Test ek örüntü 19",
+      "outcome": "H",
+      "n_discovery": 380,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_19|outcome=D",
+      "description": "Test ek örüntü 20",
+      "outcome": "D",
+      "n_discovery": 390,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_20|outcome=A",
+      "description": "Test ek örüntü 21",
+      "outcome": "A",
+      "n_discovery": 400,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_21|outcome=H",
+      "description": "Test ek örüntü 22",
+      "outcome": "H",
+      "n_discovery": 410,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_22|outcome=D",
+      "description": "Test ek örüntü 23",
+      "outcome": "D",
+      "n_discovery": 420,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_23|outcome=A",
+      "description": "Test ek örüntü 24",
+      "outcome": "A",
+      "n_discovery": 430,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_24|outcome=H",
+      "description": "Test ek örüntü 25",
+      "outcome": "H",
+      "n_discovery": 440,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_25|outcome=D",
+      "description": "Test ek örüntü 26",
+      "outcome": "D",
+      "n_discovery": 450,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_26|outcome=A",
+      "description": "Test ek örüntü 27",
+      "outcome": "A",
+      "n_discovery": 460,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_27|outcome=H",
+      "description": "Test ek örüntü 28",
+      "outcome": "H",
+      "n_discovery": 470,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_28|outcome=D",
+      "description": "Test ek örüntü 29",
+      "outcome": "D",
+      "n_discovery": 480,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_29|outcome=A",
+      "description": "Test ek örüntü 30",
+      "outcome": "A",
+      "n_discovery": 490,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_30|outcome=H",
+      "description": "Test ek örüntü 31",
+      "outcome": "H",
+      "n_discovery": 500,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_31|outcome=D",
+      "description": "Test ek örüntü 32",
+      "outcome": "D",
+      "n_discovery": 510,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_32|outcome=A",
+      "description": "Test ek örüntü 33",
+      "outcome": "A",
+      "n_discovery": 520,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_33|outcome=H",
+      "description": "Test ek örüntü 34",
+      "outcome": "H",
+      "n_discovery": 530,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_34|outcome=D",
+      "description": "Test ek örüntü 35",
+      "outcome": "D",
+      "n_discovery": 540,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_35|outcome=A",
+      "description": "Test ek örüntü 36",
+      "outcome": "A",
+      "n_discovery": 550,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_36|outcome=H",
+      "description": "Test ek örüntü 37",
+      "outcome": "H",
+      "n_discovery": 560,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_37|outcome=D",
+      "description": "Test ek örüntü 38",
+      "outcome": "D",
+      "n_discovery": 570,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_38|outcome=A",
+      "description": "Test ek örüntü 39",
+      "outcome": "A",
+      "n_discovery": 580,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    },
+    {
+      "key": "test_extra_39|outcome=H",
+      "description": "Test ek örüntü 40",
+      "outcome": "H",
+      "n_discovery": 590,
+      "observed_rate": 0.3,
+      "expected_rate": 0.29,
+      "effect": 0.01,
+      "q_value": 0.5,
+      "holdout": null,
+      "status": "anlamsiz",
+      "status_label": "Anlamsız"
+    }
+  ]
+}

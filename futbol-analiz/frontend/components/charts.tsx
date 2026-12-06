@@ -276,10 +276,14 @@ export function ScoreHeatmap({
   const flat = rows.flat().filter(isNum) as number[];
   const max = Math.max(1e-9, ...flat);
   return (
-    <div className="min-w-0">
-      <div className="mb-1 flex items-center justify-between gap-2 text-xs text-ink-3">
-        <span>Satır: {homeName} (ev) golü</span>
-        <span className="text-right">Sütun: {awayName} (dep.) golü</span>
+    <div className="min-w-0 max-w-[30rem]">
+      <div className="mb-1.5 space-y-0.5 text-xs text-ink-3">
+        <div>
+          <span aria-hidden>↓ </span>Satır: ev sahibi golü <span className="text-ink-2">({homeName})</span>
+        </div>
+        <div>
+          <span aria-hidden>→ </span>Sütun: deplasman golü <span className="text-ink-2">({awayName})</span>
+        </div>
       </div>
       <div
         role="table"
@@ -547,7 +551,7 @@ export function ReliabilityChart({
     dmax = Math.min(1, dmax + 0.05);
   }
   const size = Math.min(width, 560);
-  const m = { l: 46, r: 14, t: 12, b: 40 };
+  const m = { l: 52, r: 14, t: 12, b: 40 };
   const iw = size - m.l - m.r;
   const ih = Math.min(height, size) - m.t - m.b;
   const h = ih + m.t + m.b;
@@ -576,7 +580,7 @@ export function ReliabilityChart({
           {xLabel}
         </text>
         <text
-          transform={`translate(11 ${m.t + ih / 2}) rotate(-90)`}
+          transform={`translate(14 ${m.t + ih / 2}) rotate(-90)`}
           textAnchor="middle"
           fontSize={11}
           fill={CHART.ink2}

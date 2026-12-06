@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "node tests/e2e/static-server.mjs",
+    "preview": "node tests/e2e/static-server.mjs 3000",
     "typecheck": "tsc --noEmit",
     "test:e2e": "next build && node tests/e2e/run.mjs",
     "test:e2e:nobuild": "node tests/e2e/run.mjs"

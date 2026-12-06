@@ -1,0 +1,167 @@
+{
+  "_note": "Şema test verisi — gerçek değildir",
+  "_body": [
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "scheduled",
+      "score": null,
+      "has_odds": true,
+      "has_analysis": true,
+      "id": 9001,
+      "date": "2026-12-07",
+      "kickoff_utc": "2026-12-07T16:00:00Z",
+      "home": {
+        "id": 101,
+        "name": "Kuzey Test SK"
+      },
+      "away": {
+        "id": 102,
+        "name": "Güney Örnek FK"
+      }
+    },
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "scheduled",
+      "score": null,
+      "has_odds": false,
+      "has_analysis": true,
+      "id": 9002,
+      "date": "2026-12-07",
+      "kickoff_utc": "2026-12-07T18:30:00Z",
+      "home": {
+        "id": 103,
+        "name": "Doğu Deneme Spor"
+      },
+      "away": {
+        "id": 104,
+        "name": "Batı Şema Gücü"
+      }
+    },
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "scheduled",
+      "score": null,
+      "has_odds": true,
+      "has_analysis": false,
+      "id": 9003,
+      "date": "2026-12-08",
+      "kickoff_utc": null,
+      "home": {
+        "id": 105,
+        "name": "Merkez Sınama SK"
+      },
+      "away": {
+        "id": 106,
+        "name": "Ova Prova FK"
+      }
+    },
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "scheduled",
+      "score": null,
+      "has_odds": true,
+      "has_analysis": true,
+      "id": 9004,
+      "date": "2026-12-09",
+      "kickoff_utc": "2026-12-09T17:00:00Z",
+      "home": {
+        "id": 102,
+        "name": "Güney Örnek FK"
+      },
+      "away": {
+        "id": 103,
+        "name": "Doğu Deneme Spor"
+      }
+    },
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "played",
+      "score": {
+        "home": 2,
+        "away": 1,
+        "ht_home": 1,
+        "ht_away": 1
+      },
+      "has_odds": true,
+      "has_analysis": true,
+      "id": 8001,
+      "date": "2026-12-04",
+      "kickoff_utc": "2026-12-04T17:00:00Z",
+      "home": {
+        "id": 104,
+        "name": "Batı Şema Gücü"
+      },
+      "away": {
+        "id": 101,
+        "name": "Kuzey Test SK"
+      }
+    },
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "played",
+      "score": {
+        "home": 0,
+        "away": 0,
+        "ht_home": 0,
+        "ht_away": 0
+      },
+      "has_odds": true,
+      "has_analysis": true,
+      "id": 8002,
+      "date": "2026-11-30",
+      "kickoff_utc": "2026-11-30T13:00:00Z",
+      "home": {
+        "id": 106,
+        "name": "Ova Prova FK"
+      },
+      "away": {
+        "id": 102,
+        "name": "Güney Örnek FK"
+      }
+    },
+    {
+      "league_code": "T1",
+      "league_name": "Test Ligi Bir",
+      "country": "Türkiye",
+      "season": "2026/27",
+      "status": "played",
+      "score": {
+        "home": 1,
+        "away": 3,
+        "ht_home": 0,
+        "ht_away": 1
+      },
+      "has_odds": true,
+      "has_analysis": true,
+      "id": 8003,
+      "date": "2026-11-29",
+      "kickoff_utc": null,
+      "home": {
+        "id": 103,
+        "name": "Doğu Deneme Spor"
+      },
+      "away": {
+        "id": 105,
+        "name": "Merkez Sınama SK"
+      }
+    }
+  ]
+}

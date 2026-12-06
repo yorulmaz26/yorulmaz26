@@ -4,7 +4,7 @@ import { OUTCOME_COLOR } from "@/lib/colors";
 import { DASH, anyValue, dateShort, int, isNum, num, pct, signed, xgKindLabel } from "@/lib/format";
 import type { Analysis, StatWindow, TeamStats } from "@/lib/types";
 import { FormString, MeterBar, ProbBars } from "../charts";
-import { Badge, Card, EmptyState, KeyValues, LevelBadge, Note, Swatch, TableScroll } from "../ui";
+import { Badge, Card, EmptyState, KeyValues, LevelBadge, Swatch, TableScroll } from "../ui";
 import { MarketsCard, ScoresCard } from "./shared";
 
 const OUT = ["home", "draw", "away"] as const;
@@ -62,7 +62,7 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
                         {pct(c.probs?.[o])}
                       </td>
                     ))}
-                    <td className="text-xs text-ink-2">
+                    <td className="min-w-[13rem] text-xs text-ink-2">
                       {c.extra && Object.keys(c.extra).length
                         ? Object.entries(c.extra)
                             .map(([k, v]) => `${paramLabel(k)} = ${anyValue(v, 3)}`)
@@ -340,8 +340,37 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 function xgBadge(kind: string | null | undefined) {
   if (!kind) return <span className="text-ink-3">{DASH}</span>;
   const tone = kind === "gercek" ? "ok" : kind === "sut_tabanli" ? "warn" : "neutral";
-  return <Badge tone={tone}>{xgKindLabel(kind)}</Badge>;
+  const short = kind === "gercek" ? "gerçek" : kind === "sut_tabanli" ? "sxG" : kind === "yok" ? "yok" : kind;
+  return (
+    <Badge tone={tone} title={xgKindLabel(kind)}>
+      {short}
+      <span className="sr-only"> ({xgKindLabel(kind)})</span>
+    </Badge>
+  );
 }
+
+function shortWindowLabel(w: StatWindow): string {
+  const m = /^last(\d+)$/.exec(w.window);
+  if (m) return `Son ${m[1]}`;
+  if (w.window.startsWith("venue")) {
+    const n = /\d+/.exec(w.window)?.[0] ?? "";
+    return /deplasman/i.test(w.label) ? `Dış ${n}` : `İç ${n}`;
+  }
+  return w.label;
+}
+
+const WINDOW_ROWS: { label: string; render: (w: StatWindow) => React.ReactNode }[] = [
+  { label: "Maç", render: (w) => int(w.n) },
+  { label: "G-B-M", render: (w) => `${int(w.w)}-${int(w.d)}-${int(w.l)}` },
+  { label: "Puan", render: (w) => num(w.points_avg, 2) },
+  { label: "Atılan gol", render: (w) => num(w.gf_avg, 2) },
+  { label: "Yenen gol", render: (w) => num(w.ga_avg, 2) },
+  { label: "xG lehine", render: (w) => num(w.xg_for_avg, 2) },
+  { label: "xG aleyhine", render: (w) => num(w.xg_against_avg, 2) },
+  { label: "xG türü", render: (w) => xgBadge(w.xg_kind) },
+  { label: "Şut", render: (w) => num(w.shots_avg, 1) },
+  { label: "İsabetli şut", render: (w) => num(w.sot_avg, 1) },
+];
 
 function TeamStatsBlock({ side, stats, fallbackName }: { side: "home" | "away"; stats: TeamStats | null; fallbackName: string }) {
   const color = OUTCOME_COLOR[side];
@@ -389,71 +418,43 @@ function TeamStatsBlock({ side, stats, fallbackName }: { side: "home" | "away"; 
       {windows.length ? (
         <>
           <TableScroll label={`${stats.name} form pencereleri`}>
-            <table className="data-table">
+            <table className="data-table compact">
               <thead>
                 <tr>
-                  <th scope="col">Pencere</th>
-                  <th scope="col" className="num">
-                    n
-                  </th>
-                  <th scope="col" className="num">
-                    G-B-M
-                  </th>
-                  <th scope="col" className="num">
-                    Puan ort.
-                  </th>
-                  <th scope="col" className="num">
-                    Attığı
-                  </th>
-                  <th scope="col" className="num">
-                    Yediği
-                  </th>
-                  <th scope="col" className="num">
-                    xG lehine
-                  </th>
-                  <th scope="col" className="num">
-                    xG aleyhine
-                  </th>
-                  <th scope="col">xG türü</th>
-                  <th scope="col" className="num">
-                    Şut
-                  </th>
-                  <th scope="col" className="num">
-                    İsabetli
-                  </th>
+                  <th scope="col">Ölçü</th>
+                  {windows.map((w) => (
+                    <th key={w.window} scope="col" className="num !whitespace-normal align-bottom leading-tight" title={w.label}>
+                      <span className="sm:hidden" aria-hidden>
+                        {shortWindowLabel(w)}
+                      </span>
+                      <span className="max-sm:sr-only">{w.label}</span>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {windows.map((w) => (
-                  <tr key={w.window}>
-                    <th scope="row" className="!bg-transparent whitespace-nowrap font-medium text-ink">
-                      {w.label}
+                {WINDOW_ROWS.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row" className="whitespace-nowrap font-medium">
+                      {row.label}
                     </th>
-                    <td className="num">{int(w.n)}</td>
-                    <td className="num">
-                      {int(w.w)}-{int(w.d)}-{int(w.l)}
-                    </td>
-                    <td className="num">{num(w.points_avg, 2)}</td>
-                    <td className="num">{num(w.gf_avg, 2)}</td>
-                    <td className="num">{num(w.ga_avg, 2)}</td>
-                    <td className="num">{num(w.xg_for_avg, 2)}</td>
-                    <td className="num">{num(w.xg_against_avg, 2)}</td>
-                    <td>{xgBadge(w.xg_kind)}</td>
-                    <td className="num">{num(w.shots_avg, 1)}</td>
-                    <td className="num">{num(w.sot_avg, 1)}</td>
+                    {windows.map((w) => (
+                      <td key={w.window} className="num">
+                        {row.render(w)}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </TableScroll>
-          {kinds.has("sut_tabanli") ? (
-            <div className="mt-2">
-              <Note>
-                &ldquo;Şut tabanlı tahmin (sxG)&rdquo; gerçek xG değildir: yalnızca geçmiş maçlardan öğrenilen gol ~ şut +
-                isabetli şut regresyonudur.
-              </Note>
-            </div>
-          ) : null}
+          <p className="mt-2 text-xs text-ink-3">
+            Puan, gol, xG ve şut değerleri maç başı ortalamadır. xG türü: <strong className="font-medium text-ink-2">gerçek</strong> = gerçek xG;{" "}
+            <strong className="font-medium text-ink-2">sxG</strong> = şut tabanlı tahmin (sxG)
+            {kinds.has("sut_tabanli")
+              ? " — gerçek xG değildir: yalnızca geçmiş maçlardan öğrenilen gol ~ şut + isabetli şut regresyonudur."
+              : "."}
+          </p>
         </>
       ) : (
         <EmptyState title="Form penceresi yok" />

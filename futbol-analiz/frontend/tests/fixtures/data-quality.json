@@ -1,0 +1,114 @@
+{
+  "_note": "Şema test verisi — gerçek değildir",
+  "leagues": [
+    {
+      "code": "T1",
+      "name": "Test Ligi Bir",
+      "seasons": 8,
+      "matches": 1200,
+      "with_stats": 0.95,
+      "with_xg": 0.02,
+      "with_early_odds": 0.99,
+      "with_closing_odds": 0.33,
+      "bookmakers_avg": 8.4
+    },
+    {
+      "code": "E0",
+      "name": "Test Ligi İki",
+      "seasons": 7,
+      "matches": 900,
+      "with_stats": 0.99,
+      "with_xg": 0,
+      "with_early_odds": 0.98,
+      "with_closing_odds": 0.6,
+      "bookmakers_avg": 9.1
+    },
+    {
+      "code": "XTR",
+      "name": "Test Ek Ligi",
+      "seasons": 5,
+      "matches": 300,
+      "with_stats": 0,
+      "with_xg": 0,
+      "with_early_odds": 0,
+      "with_closing_odds": 1,
+      "bookmakers_avg": 0
+    }
+  ],
+  "variables": [
+    {
+      "key": "results",
+      "label": "Sonuçlar",
+      "status": "ok",
+      "source": "Test Kaynağı A",
+      "detail": "Test ayrıntı"
+    },
+    {
+      "key": "xg",
+      "label": "xG",
+      "status": "kismi",
+      "source": "Test Kaynağı A",
+      "detail": "Test ayrıntı"
+    },
+    {
+      "key": "injuries",
+      "label": "Sakatlık",
+      "status": "yok",
+      "source": "Test Kaynağı B",
+      "detail": "Test ayrıntı"
+    }
+  ],
+  "sources": [
+    {
+      "code": "test-kaynak",
+      "name": "Test Kaynağı A",
+      "url": "https://ornek.invalid/veri",
+      "status": "active",
+      "status_detail": "Test: etkin kaynak durumu metni.",
+      "attribution": "Test atıf metni (gerçek değildir).",
+      "license_note": "Test lisans notu (gerçek değildir).",
+      "last_checked_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "code": "test-askida",
+      "name": "Test Kaynağı B",
+      "url": null,
+      "status": "suspended",
+      "status_detail": "Test: askıdaki kaynak durumu metni.",
+      "attribution": "Test atıf metni B.",
+      "license_note": null,
+      "last_checked_at": "2026-12-06T10:00:00Z"
+    },
+    {
+      "code": "test-yapilandirilmadi",
+      "name": "Test Kaynağı C",
+      "url": null,
+      "status": "not_configured",
+      "status_detail": "Test: yapılandırılmamış kaynak.",
+      "attribution": null,
+      "license_note": null,
+      "last_checked_at": null
+    }
+  ],
+  "ingest_runs": [
+    {
+      "source": "test-kaynak",
+      "started_at": "2026-12-06T06:00:00Z",
+      "finished_at": "2026-12-06T06:10:00Z",
+      "status": "ok",
+      "stats": {
+        "files": 40,
+        "rows": 1200
+      }
+    },
+    {
+      "source": "test-askida",
+      "started_at": "2026-12-06T06:11:00Z",
+      "finished_at": "2026-12-06T06:11:02Z",
+      "status": "failed",
+      "stats": {
+        "error": "Test hata metni"
+      }
+    }
+  ]
+}
