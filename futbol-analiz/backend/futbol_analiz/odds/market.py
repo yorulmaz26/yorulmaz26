@@ -31,6 +31,9 @@ BOOKMAKER_NAMES = {
 }
 REF = ("AVG", "multiplicative")
 EPS = 1e-12
+# Geçerli bir 1X2 / AÜ fiyat satırı için kabul edilen marj aralığı (veri hatalarını ayıklar:
+# ör. yer değiştirmiş ya da ondalığı kaymış oranlar). MAX ve borsa fiyatlarında marj negatif olabilir.
+OVR_RANGE = (-0.10, 0.40)
 
 
 def bk_odds(odds_wide: pd.DataFrame, phase: str, bk: str) -> np.ndarray:
@@ -45,6 +48,32 @@ def ou_odds(odds_wide: pd.DataFrame, phase: str, bk: str) -> np.ndarray:
     if not all(c in odds_wide.columns for c in cols):
         return np.full((len(odds_wide), 2), np.nan)
     return odds_wide[cols].to_numpy(dtype=float)
+
+
+def valid_quote(odds: np.ndarray) -> np.ndarray:
+    """Satır geçerli mi: tüm oranlar > 1 ve marj OVR_RANGE içinde."""
+    ov = overround(odds)
+    with np.errstate(invalid="ignore"):
+        return np.isfinite(ov) & (ov >= OVR_RANGE[0]) & (ov <= OVR_RANGE[1])
+
+
+def bk_probs(odds_wide: pd.DataFrame, phase: str, bk: str, method: str) -> tuple[np.ndarray, np.ndarray]:
+    """Bir şirketin marjsız 1X2 olasılıkları ve marjı; geçersiz satırlar NaN."""
+    o = bk_odds(odds_wide, phase, bk)
+    ok = valid_quote(o)
+    p = devig(o, method)
+    ov = overround(o)
+    p[~ok] = np.nan
+    ov = np.where(ok, ov, np.nan)
+    return p, ov
+
+
+def bk_ou_probs(odds_wide: pd.DataFrame, phase: str, bk: str, method: str) -> np.ndarray:
+    """Bir şirketin marjsız Üst 2.5 olasılığı; geçersiz satırlar NaN."""
+    o = ou_odds(odds_wide, phase, bk)
+    ok = valid_quote(o)
+    p = devig(o, method)[:, 0]
+    return np.where(ok, p, np.nan)
 
 
 @dataclass
@@ -87,8 +116,7 @@ def _apply(odds_wide: pd.DataFrame, phase: str, method: str, order: list[str],
             if cache is not None and key in cache:
                 p, ov = cache[key]
             else:
-                o = bk_odds(odds_wide, phase, bk)
-                p, ov = devig(o, method), overround(o)
+                p, ov = bk_probs(odds_wide, phase, bk, method)
                 if cache is not None:
                     cache[key] = (p, ov)
             take = need & np.isfinite(p[:, 0])
@@ -101,7 +129,7 @@ def _apply(odds_wide: pd.DataFrame, phase: str, method: str, order: list[str],
             if cache is not None and key in cache:
                 po = cache[key]
             else:
-                po = devig(ou_odds(odds_wide, phase, bk), method)[:, 0]
+                po = bk_ou_probs(odds_wide, phase, bk, method)
                 if cache is not None:
                     cache[key] = po
             take = need_o & np.isfinite(po)
@@ -153,10 +181,8 @@ class MarketEvaluator:
         idx = np.arange(len(base))
         yi = np.where(np.isfinite(y), y, 0).astype(int)
         for bk in self.bookmakers:
-            o = bk_odds(base, phase, bk)
-            ov = overround(o)
             for m in self.methods:
-                p = devig(o, m)
+                p, ov = bk_probs(base, phase, bk, m)
                 self.cache[("x12", phase, bk, m)] = (p, ov)
                 ll = -np.log(np.clip(p[idx, yi], EPS, 1.0))
                 ll[~np.isfinite(y) | ~np.isfinite(p[:, 0])] = np.nan

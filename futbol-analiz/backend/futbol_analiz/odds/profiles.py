@@ -13,13 +13,20 @@ Sütunlar (her iki mod):
   p_H, p_D, p_A            analiz anı marjsız 1X2 (early: erken, closing: kapanış konsensüsü)
   mkt_bk, mkt_method, overround, p_O25, p_O25_bk, n_bk
   o_H, o_D, o_A            konsensüs için kullanılan şirketin ham oranları (analiz anı)
+  avg_H, avg_D, avg_A      analiz anı piyasa ortalaması (AVG) ham oranları (yoksa NaN)
   fav_prob, fav_home, log_ha_ratio, draw_pos, margin, margin_src,
   disp_H, disp_D, disp_A, disp_mean, maxavg_H, maxavg_D, maxavg_A, maxavg_mean,
-  ps_b365_H, ps_b365_D, ps_b365_A, elo_home, elo_away, elo_diff, tier, lg_goals, lg_home_adv, lg_draw, lg_n
+  ps_b365_H, ps_b365_D, ps_b365_A, elo_home, elo_away, elo_diff, elo_exp, mkt_exp, elo_gap,
+  tier, lg_goals, lg_home_adv, lg_draw, lg_n
+  (elo_exp = Elo beklenen skoru (ev avantajı dahil), mkt_exp = p_H + ½p_D, elo_gap = elo_exp − mkt_exp)
 closing modunda ek:
-  pe_H, pe_D, pe_A (erken), pc_H, pc_D, pc_A (kapanış), mv_H, mv_D, mv_A (= pc − pe), mv_abs (½Σ|mv|),
-  sharp_H, sharp_D, sharp_A (+1: oran ani düştü / olasılık ani arttı, −1: ani yükseldi, 0: değil),
-  sharp_any (hareket büyüklüğü geçmiş dağılımın üst %5'inde)
+  pe_H, pe_D, pe_A (erken konsensüs), pc_H, pc_D, pc_A (kapanış konsensüs),
+  me_H, me_D, me_A / mc_H, mc_D, mc_A: hareket için AYNI şirketin erken / kapanış marjsız olasılıkları
+  (mv_bk), mv_H, mv_D, mv_A (= mc − me), mv_abs (½Σ|mv|),
+  sharp_H, sharp_D, sharp_A (+1: olasılık ani arttı / oran ani düştü, −1: ani azaldı, 0: değil),
+  sharp_any (hareket büyüklüğü geçmiş dağılımın üst %5'inde).
+  Kapanış aşamasında bulunmayan yayılım / en yüksek-ortalama / Pinnacle–Bet365 ölçüleri erken aşamadan
+  alınır (erken oranlar kapanış anında da bilinir); kaynak `blk_src` sütunundadır.
 """
 from __future__ import annotations
 
@@ -30,19 +37,20 @@ import pandas as pd
 
 from .common import fold_of, fold_start
 from .margin import devig, overround
-from .market import MarketConfig, MarketEvaluator, bk_odds, market_probs_pit
+from .market import MarketConfig, MarketEvaluator, bk_odds, bk_probs, market_probs_pit, valid_quote
 
 ID_COLS = ["match_id", "match_date", "season", "league_code", "league_tier", "league_kind", "status"]
 OUTCOME_COLS = ["y", "fthg", "ftag"]
 
 # kNN özellikleri: zorunlu + isteğe bağlı gruplar (eksikse o grup olmadan aranır)
 KNN_FEATURES = {
-    "early": {"required": ["p_H", "p_D", "p_A", "margin", "disp_mean", "elo_diff", "lg_goals", "lg_home_adv",
-                           "tier"],
-              "optional": [["p_O25"]]},
-    "closing": {"required": ["p_H", "p_D", "p_A", "margin", "elo_diff", "lg_goals", "lg_home_adv", "tier"],
-                "optional": [["disp_mean"], ["p_O25"], ["mv_H", "mv_D", "mv_A"]]},
+    "early": {"required": ["p_H", "p_D", "p_A", "margin", "elo_diff", "tier"],
+              "optional": [["lg_goals", "lg_home_adv"], ["disp_mean"], ["p_O25"]]},
+    "closing": {"required": ["p_H", "p_D", "p_A", "margin", "elo_diff", "tier"],
+                "optional": [["lg_goals", "lg_home_adv"], ["disp_mean"], ["p_O25"], ["mv_H", "mv_D", "mv_A"]]},
 }
+PROB_FEATURES = ("p_H", "p_D", "p_A")
+MOVE_FEATURES = ("mv_H", "mv_D", "mv_A")
 CLUSTER_FEATURES = ["p_H", "p_D", "p_A", "p_O25"]
 
 FEATURE_LABELS = {
@@ -57,7 +65,10 @@ FEATURE_LABELS = {
     "ps_b365_H": "Pinnacle − Bet365 farkı (ev olasılığı)", "ps_b365_D": "Pinnacle − Bet365 farkı (beraberlik)",
     "ps_b365_A": "Pinnacle − Bet365 farkı (deplasman)", "p_O25": "Üst 2.5 olasılığı (marjsız)",
     "elo_diff": "Elo farkı (ev − deplasman)", "tier": "Lig seviyesi", "lg_goals": "Lig gol ortalaması (geçmiş)",
-    "lg_home_adv": "Lig ev avantajı (geçmiş, gol farkı)", "pe_H": "Erken ev olasılığı", "pe_D": "Erken beraberlik olasılığı",
+    "lg_home_adv": "Lig ev avantajı (geçmiş, gol farkı)", "lg_draw": "Lig beraberlik oranı (geçmiş)",
+    "elo_exp": "Elo beklenen skoru (ev)", "mkt_exp": "Piyasa beklenen skoru (ev)",
+    "elo_gap": "Elo − piyasa beklenen skor farkı", "n_bk": "Şirket sayısı",
+    "pe_H": "Erken ev olasılığı", "pe_D": "Erken beraberlik olasılığı",
     "pe_A": "Erken deplasman olasılığı", "pc_H": "Kapanış ev olasılığı", "pc_D": "Kapanış beraberlik olasılığı",
     "pc_A": "Kapanış deplasman olasılığı", "mv_H": "Erken→kapanış hareketi (ev olasılığı)",
     "mv_D": "Erken→kapanış hareketi (beraberlik)", "mv_A": "Erken→kapanış hareketi (deplasman)",
@@ -132,17 +143,55 @@ def _phase_block(ow: pd.DataFrame, phase: str) -> dict[str, np.ndarray]:
         mx = np.where(np.isfinite(mx), mx, bkmax)
         with np.errstate(invalid="ignore", divide="ignore"):
             res[f"maxavg_{s}"] = mx / avg
-    res["disp_mean"] = np.nanmean(np.c_[res["disp_H"], res["disp_D"], res["disp_A"]], axis=1) \
-        if n else np.array([])
+    dd = np.c_[res["disp_H"], res["disp_D"], res["disp_A"]]
+    cnt = np.isfinite(dd).sum(axis=1)
+    res["disp_mean"] = np.where(cnt > 0, np.nansum(dd, axis=1) / np.maximum(cnt, 1), np.nan)
     with np.errstate(invalid="ignore"):
         res["maxavg_mean"] = np.mean(np.c_[res["maxavg_H"], res["maxavg_D"], res["maxavg_A"]], axis=1)
-    ps = devig(bk_odds(ow, phase, "PS"), "multiplicative")
-    b3 = devig(bk_odds(ow, phase, "B365"), "multiplicative")
+    ps, _ = bk_probs(ow, phase, "PS", "multiplicative")
+    b3, _ = bk_probs(ow, phase, "B365", "multiplicative")
     for i, s in enumerate(("H", "D", "A")):
         res[f"ps_b365_{s}"] = ps[:, i] - b3[:, i]
-    res["avg_overround"] = overround(bk_odds(ow, phase, "AVG"))
+    avg_o = bk_odds(ow, phase, "AVG")
+    res["avg_overround"] = np.where(valid_quote(avg_o), overround(avg_o), np.nan)
     res["n_bk"] = nbk
     return res
+
+
+BLOCK_GROUPS = {
+    "disp": ["disp_H", "disp_D", "disp_A", "disp_mean"],
+    "maxavg": ["maxavg_H", "maxavg_D", "maxavg_A", "maxavg_mean"],
+    "ps_b365": ["ps_b365_H", "ps_b365_D", "ps_b365_A"],
+}
+MOVE_ORDER = ("PS", "AVG", "B365", "MAX", "BFE")
+
+
+def _movement(ow: pd.DataFrame, pref_bk: np.ndarray, method: np.ndarray) -> dict[str, np.ndarray]:
+    """Erken→kapanış hareketi AYNI şirketin iki aşamadaki marjsız olasılıklarıyla hesaplanır.
+    Şirket önceliği: satırın kapanış konsensüs şirketi, sonra MOVE_ORDER. Yöntem satırın kapanış yöntemi."""
+    n = len(ow)
+    me = np.full((n, 3), np.nan)
+    mc = np.full((n, 3), np.nan)
+    used = np.full(n, None, dtype=object)
+    methods = [m for m in pd.unique(method) if isinstance(m, str)]
+    cand: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+    for m in methods:
+        for bk in MOVE_ORDER:
+            e, _ = bk_probs(ow, "early", bk, m)
+            c, _ = bk_probs(ow, "closing", bk, m)
+            cand[(bk, m)] = (e, c, np.isfinite(e[:, 0]) & np.isfinite(c[:, 0]))
+    for pass_ in (0, 1):
+        for m in methods:
+            for bk in MOVE_ORDER:
+                e, c, ok = cand[(bk, m)]
+                sel = ok & (method == m) & pd.isna(used)
+                if pass_ == 0:
+                    sel &= (pref_bk == bk)
+                if sel.any():
+                    me[sel] = e[sel]
+                    mc[sel] = c[sel]
+                    used[sel] = bk
+    return {"me": me, "mc": mc, "mv_bk": used}
 
 
 def build_profiles(matches: pd.DataFrame, odds_wide: pd.DataFrame, elo_df: pd.DataFrame | None,
@@ -153,7 +202,7 @@ def build_profiles(matches: pd.DataFrame, odds_wide: pd.DataFrame, elo_df: pd.Da
     if mode not in ("early", "closing"):
         raise ValueError("mode early|closing olmalı")
     market_configs = dict(market_configs or {})
-    evaluators = dict(evaluators or {})
+    evaluators = evaluators if evaluators is not None else {}
     info = ProfileInfo(mode=mode)
     # early modunda kapanış sütunları baştan atılır (sızıntıyı imkânsız kılar)
     if mode == "early":
@@ -208,6 +257,9 @@ def build_profiles(matches: pd.DataFrame, odds_wide: pd.DataFrame, elo_df: pd.Da
 
     o = _used_odds(ow_al, phase, df["mkt_bk"].to_numpy())
     df["o_H"], df["o_D"], df["o_A"] = o[:, 0], o[:, 1], o[:, 2]
+    avg = bk_odds(ow_al, phase, "AVG")
+    avg[~valid_quote(avg)] = np.nan
+    df["avg_H"], df["avg_D"], df["avg_A"] = avg[:, 0], avg[:, 1], avg[:, 2]
     df["fav_prob"] = np.maximum(df["p_H"], df["p_A"])
     df["fav_home"] = (df["p_H"] >= df["p_A"]).astype(float)
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -217,28 +269,55 @@ def build_profiles(matches: pd.DataFrame, odds_wide: pd.DataFrame, elo_df: pd.Da
         omax = np.maximum(lo[:, 0], lo[:, 2])
         df["draw_pos"] = np.clip((lo[:, 1] - omin) / np.maximum(omax - omin, 0.05), -2.0, 10.0)
     blk = _phase_block(ow_al, phase)
-    df["margin"] = np.where(np.isfinite(blk["avg_overround"]), blk["avg_overround"], df["overround"])
-    df["margin_src"] = np.where(np.isfinite(blk["avg_overround"]), "AVG", df["mkt_bk"])
+    if mode == "closing":
+        blk_e = _phase_block(ow_al, "early")
+        src = np.full(len(df), "closing", dtype=object)
+        for grp, cols in BLOCK_GROUPS.items():
+            key = cols[-1] if grp != "ps_b365" else cols[0]
+            use_e = ~np.isfinite(blk[key]) & np.isfinite(blk_e[key])
+            for c in cols:
+                blk[c] = np.where(use_e, blk_e[c], blk[c])
+            if grp == "disp":
+                src = np.where(use_e, "early", src)
+        df["blk_src"] = src
+        avg_ov = np.where(np.isfinite(blk["avg_overround"]), blk["avg_overround"], blk_e["avg_overround"])
+        avg_src = np.where(np.isfinite(blk["avg_overround"]), "AVG", np.where(np.isfinite(blk_e["avg_overround"]),
+                                                                              "AVG_early", None))
+    else:
+        df["blk_src"] = "early"
+        avg_ov = blk["avg_overround"]
+        avg_src = np.where(np.isfinite(avg_ov), "AVG", None)
+    df["margin"] = np.where(np.isfinite(avg_ov), avg_ov, df["overround"])
+    df["margin_src"] = np.where(pd.notna(avg_src), avg_src, df["mkt_bk"])
     for k, v in blk.items():
         if k in ("avg_overround", "n_bk"):
             continue
         df[k] = v
 
     if elo_df is not None and len(elo_df):
-        e = elo_df[["match_id", "elo_home", "elo_away", "elo_diff"]]
-        df = df.merge(e, on="match_id", how="left")
+        ecols = [c for c in ("elo_home", "elo_away", "elo_diff", "elo_p_home") if c in elo_df.columns]
+        df = df.merge(elo_df[["match_id"] + ecols], on="match_id", how="left")
+        if "elo_p_home" not in df:
+            df["elo_p_home"] = np.nan
     else:
-        df["elo_home"] = np.nan
-        df["elo_away"] = np.nan
-        df["elo_diff"] = np.nan
+        for c in ("elo_home", "elo_away", "elo_diff", "elo_p_home"):
+            df[c] = np.nan
+    df = df.rename(columns={"elo_p_home": "elo_exp"})
+    df["mkt_exp"] = df["p_H"] + 0.5 * df["p_D"]
+    df["elo_gap"] = df["elo_exp"] - df["mkt_exp"]
     df["tier"] = df["league_tier"].astype(float)
     ls = league_history_stats(matches, df["fold"].unique(), lookback=lookback)
     info.league_stats = ls
     df = df.merge(ls, on=["fold", "league_code"], how="left")
 
     if mode == "closing":
-        for s in ("H", "D", "A"):
-            df[f"mv_{s}"] = df[f"pc_{s}"] - df[f"pe_{s}"]
+        ow_al2 = df[["match_id"]].merge(ow, on="match_id", how="left")
+        mv = _movement(ow_al2, df["pc_bk"].to_numpy(dtype=object), df["pc_method"].to_numpy(dtype=object))
+        for i, s in enumerate(("H", "D", "A")):
+            df[f"me_{s}"] = mv["me"][:, i]
+            df[f"mc_{s}"] = mv["mc"][:, i]
+            df[f"mv_{s}"] = mv["mc"][:, i] - mv["me"][:, i]
+        df["mv_bk"] = mv["mv_bk"]
         df["mv_abs"] = 0.5 * (df["mv_H"].abs() + df["mv_D"].abs() + df["mv_A"].abs())
         df = _sharp_flags(df, info)
     df = df.sort_values(["match_date", "match_id"]).reset_index(drop=True)

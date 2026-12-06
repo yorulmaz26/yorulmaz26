@@ -161,7 +161,8 @@ def tune_elo(matches: pd.DataFrame, *, fit_lo: str = "2006-07-01", fit_hi: str =
     sub = matches[pd.to_datetime(matches["match_date"]) < pd.Timestamp(ev_hi)].copy()
     if "y" not in sub.columns or sub["y"].isna().all():
         sub["y"] = np.where(sub["fthg"] > sub["ftag"], 0, np.where(sub["fthg"] == sub["ftag"], 1, 2))
-    grid = grid or {"k": [10, 15, 20, 25, 30, 40], "home_adv": [50, 75, 100], "season_regress": [0.0, 0.15, 0.3]}
+    grid = grid or {"k": [10, 12, 15, 18, 20, 25, 30, 40], "home_adv": [25, 50, 75, 100],
+                    "season_regress": [0.0, 0.15, 0.3]}
     rows = []
     best = (np.inf, None)
     for k, h, r in product(grid["k"], grid["home_adv"], grid["season_regress"]):

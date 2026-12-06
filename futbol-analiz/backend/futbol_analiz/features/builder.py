@@ -23,7 +23,8 @@ import pandas as pd
 
 from ..config import get_settings
 from ..leagues import ALL_LEAGUES
-from .common import History, day_number, fold_of, played_mask, select_match_columns, team_long
+from .common import (ALLOWED_MATCH_COLUMNS, History, day_number, fold_of, played_mask, select_match_columns,
+                     team_long)
 from .elo import EloParams, compute_elo, params_from_dict
 from .sxg import match_xg
 
@@ -37,7 +38,8 @@ HIST_COLUMNS = BASE_METRICS + EXTRA10_METRICS + ["win", "draw", "loss", "xreal",
 LEAGUE_INDEX = {code: i for i, code in enumerate(ALL_LEAGUES)}
 
 ID_COLUMNS = ["match_id", "match_date", "fold", "season", "league_code", "home_id", "away_id", "status"]
-INFO_COLUMNS = ["h_xreal_10", "a_xreal_10", "h_xany_10", "a_xany_10"]
+INFO_COLUMNS = ["h_xreal_10", "a_xreal_10", "h_xany_10", "a_xany_10", "h_n_total", "a_n_total"]
+N_HIST_CAP = 60  # modelde geçmiş maç sayısı bu değerde kırpılır (takvim zamanını kodlamasın diye)
 
 
 # --------------------------------------------------------------------------- yardımcılar
@@ -75,6 +77,8 @@ def league_fold_stats(df: pd.DataFrame, prev_folds: int = LEAGUE_PREV_FOLDS) -> 
     p["hw"] = (p["fthg"] > p["ftag"]).astype(float)
     p["dr"] = (p["fthg"] == p["ftag"]).astype(float)
     p["aw"] = (p["fthg"] < p["ftag"]).astype(float)
+    p["o25"] = ((p["fthg"] + p["ftag"]) > 2.5).astype(float)
+    p["bt"] = ((p["fthg"] > 0) & (p["ftag"] > 0)).astype(float)
     p["shots_sum"] = p["h_shots"] + p["a_shots"]
     p["shots_n"] = p["shots_sum"].notna().astype(float) * 2
     p["cor_sum"] = p["h_corners"] + p["a_corners"]
@@ -83,7 +87,7 @@ def league_fold_stats(df: pd.DataFrame, prev_folds: int = LEAGUE_PREV_FOLDS) -> 
     p["foul_n"] = p["foul_sum"].notna().astype(float) * 2
     agg = p.groupby(["league_code", "fold"]).agg(
         n=("match_id", "size"), hw=("hw", "sum"), dr=("dr", "sum"), aw=("aw", "sum"),
-        hg=("fthg", "sum"), ag=("ftag", "sum"), shots_sum=("shots_sum", "sum"), shots_n=("shots_n", "sum"),
+        o25=("o25", "sum"), bt=("bt", "sum"), hg=("fthg", "sum"), ag=("ftag", "sum"), shots_sum=("shots_sum", "sum"), shots_n=("shots_n", "sum"),
         cor_sum=("cor_sum", "sum"), cor_n=("cor_n", "sum"), foul_sum=("foul_sum", "sum"), foul_n=("foul_n", "sum"))
     all_folds = np.arange(int(fold_of(df["match_date"]).min()), int(fold_of(df["match_date"]).max()) + 1)
     rows = []
@@ -102,6 +106,7 @@ def league_fold_stats(df: pd.DataFrame, prev_folds: int = LEAGUE_PREV_FOLDS) -> 
         "lg_n_prev": r["n"].fillna(0.0),
         "lg_home_rate": r["hw"] / n, "lg_draw_rate": r["dr"] / n, "lg_away_rate": r["aw"] / n,
         "lg_hg": r["hg"] / n, "lg_ag": r["ag"] / n, "lg_goals": (r["hg"] + r["ag"]) / n,
+        "lg_over25_rate": r["o25"] / n, "lg_btts_rate": r["bt"] / n,
         "lg_shots": r["shots_sum"] / r["shots_n"].where(r["shots_n"] > 0),
         "lg_corners": r["cor_sum"] / r["cor_n"].where(r["cor_n"] > 0),
         "lg_fouls": r["foul_sum"] / r["foul_n"].where(r["foul_n"] > 0),
@@ -220,6 +225,7 @@ def build_features(matches: pd.DataFrame, elo_params: EloParams | dict | None = 
         starts[side] = (st, en)
         out[f"{side}_trend"] = out[f"{side}_pts_5"] - out[f"{side}_pts_20"]
         out[f"{side}_n_total"] = (en - st).astype(float)
+        out[f"{side}_n_hist"] = np.minimum(en - st, N_HIST_CAP).astype(float)
         prev_day = hist_all.day[np.maximum(en - 1, 0)]
         out[f"{side}_rest"] = np.where(en > st, days - prev_day, np.nan).astype(float)
         out[f"{side}_m14"] = hist_all.count_since(tq, days - 14, en).astype(float)
@@ -301,9 +307,16 @@ def build_features(matches: pd.DataFrame, elo_params: EloParams | dict | None = 
     return feats
 
 
+# Ham maç tablosu sütunları (sonuçlar ve maç İÇİ istatistikler) ve hedefler hiçbir zaman model girdisi olamaz.
+FORBIDDEN_COLUMNS = ({"fthg", "ftag", "ftr", "y", "hthg", "htag", "over25", "btts", "goals", "result"}
+                     | {c for c in ALLOWED_MATCH_COLUMNS if c.startswith(("h_", "a_"))})
+
+
 def model_feature_columns(features: pd.DataFrame) -> list[str]:
-    """Modelde kullanılabilecek sütunlar (kimlikler, bilgi amaçlı sayımlar hariç)."""
-    skip = set(ID_COLUMNS) | set(INFO_COLUMNS)
+    """Modelde kullanılabilecek sütunlar (kimlikler, bilgi amaçlı sayımlar, ham sonuç/istatistik sütunları hariç).
+
+    Tabloya sonradan sonuç sütunları eklenmiş olsa bile (ör. y, fthg) bunlar listeye girmez."""
+    skip = set(ID_COLUMNS) | set(INFO_COLUMNS) | FORBIDDEN_COLUMNS
     return [c for c in features.columns if c not in skip and pd.api.types.is_numeric_dtype(features[c])]
 
 

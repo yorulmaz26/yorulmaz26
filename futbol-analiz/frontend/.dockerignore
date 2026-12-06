@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+test-results
+public/snapshot
+tests
+Dockerfile
+.dockerignore

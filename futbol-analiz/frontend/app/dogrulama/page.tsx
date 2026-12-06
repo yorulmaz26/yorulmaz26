@@ -1,0 +1,555 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ReliabilityChart, StackedShareRows } from "@/components/charts";
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorState,
+  LoadingCards,
+  PageHeader,
+  Segmented,
+  Swatch,
+  TableScroll,
+  cx,
+} from "@/components/ui";
+import { getBacktest } from "@/lib/api";
+import { MODEL_COLOR, SOURCE_COLOR } from "@/lib/colors";
+import {
+  DASH,
+  dateTime,
+  int,
+  isNum,
+  marketLabel,
+  metricLabel,
+  modeLabel,
+  num,
+  pct,
+  pval,
+  signed,
+  sourceKeyLabel,
+} from "@/lib/format";
+import type { BacktestSummary, BreakdownRow, CalibrationCurve, MetricRow } from "@/lib/types";
+import { useResource } from "@/lib/useResource";
+
+const MARKETS = ["1X2", "OU25", "BTTS"] as const;
+const MODEL_NAME: Record<string, string> = { A: "Model A", B: "Model B", MARKET: "Piyasa referansı" };
+const OUTCOME_NAME: Record<string, string> = {
+  home: "Ev sahibi (1)",
+  draw: "Beraberlik (X)",
+  away: "Deplasman (2)",
+  over: "Üst 2.5",
+  yes: "KG Var",
+};
+
+function modelName(k: string): string {
+  return MODEL_NAME[k] ?? k;
+}
+
+export default function BacktestPage() {
+  const res = useResource("backtest", getBacktest);
+  return (
+    <div>
+      <PageHeader
+        title="Geriye dönük test"
+        subtitle="Walk-forward (sezon bazında) değerlendirme: Model A, Model B ve yalnızca piyasa oranlarına dayalı referans aynı maçlarda karşılaştırılır."
+      />
+      {res.error ? <ErrorState error={res.error} title="Geriye dönük test sonuçları alınamadı" onRetry={res.reload} /> : null}
+      {res.loading ? <LoadingCards count={4} height="h-40" /> : null}
+      {res.data ? <BacktestView data={res.data} /> : null}
+    </div>
+  );
+}
+
+function BacktestView({ data }: { data: BacktestSummary }) {
+  const results = data.results ?? [];
+  const modes = useMemo(() => {
+    const s = new Set<string>([...(data.config?.modes ?? []), ...results.map((r) => r.mode)]);
+    return [...s].filter(Boolean);
+  }, [data.config?.modes, results]);
+  const [mode, setMode] = useState<string>(() => (modes.includes("early") ? "early" : modes[0] ?? "early"));
+  const [market, setMarket] = useState<string>("1X2");
+
+  const result = results.find((r) => r.mode === mode && r.market === market) ?? null;
+  const marketsAvail = new Set(results.filter((r) => r.mode === mode).map((r) => r.market));
+
+  const testSeasons = data.config?.test_seasons;
+  const seasonsText = Array.isArray(testSeasons)
+    ? testSeasons.join(", ")
+    : testSeasons && typeof testSeasons === "object"
+      ? (testSeasons as Record<string, string[]>)[mode]?.join(", ")
+      : null;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-2">
+        {data.run_id != null ? <Badge>Çalıştırma #{data.run_id}</Badge> : null}
+        <Badge>Oluşturulma: {dateTime(data.created_at)}</Badge>
+        {data.status ? <Badge tone={data.status === "ok" ? "ok" : "warn"}>Durum: {data.status}</Badge> : null}
+        {data.config?.leagues?.length ? <Badge>{data.config.leagues.length} lig</Badge> : null}
+      </div>
+
+      {/* Filtreler: tek satır, aşağıdaki her şeyi kapsar */}
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-3">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-ink-2">Mod</span>
+          <Segmented
+            label="Analiz modu"
+            value={mode}
+            onChange={setMode}
+            options={(modes.length ? modes : ["early", "closing"]).map((m) => ({ value: m, label: modeLabel(m) }))}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-medium text-ink-2">Piyasa</span>
+          <Segmented
+            label="Piyasa"
+            value={market}
+            onChange={setMarket}
+            options={MARKETS.map((m) => ({ value: m, label: marketLabel(m), disabled: !marketsAvail.has(m) && results.length > 0 }))}
+          />
+        </div>
+      </div>
+
+      {data.conclusion?.length ? (
+        <Card title="Sonuçlar">
+          <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink">
+            {data.conclusion.map((c, i) => (
+              <li key={i}>{c}</li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
+
+      <Card
+        title={`Metrikler — ${modeLabel(mode)}, ${marketLabel(market)}`}
+        subtitle={
+          result
+            ? `Dönem: ${result.period ?? DASH} · ${int(result.n)} maç${seasonsText ? ` · test sezonları: ${seasonsText}` : ""}. Düşük Brier / Log Loss / RPS / ECE daha iyidir.`
+            : undefined
+        }
+      >
+        {result ? (
+          <>
+            <MetricsTable rows={result.models} market={market} />
+            {result.note ? <p className="mt-2 text-xs text-ink-3">{result.note}</p> : null}
+          </>
+        ) : (
+          <EmptyState title="Bu mod ve piyasa için sonuç yok" />
+        )}
+      </Card>
+
+      {result?.comparisons?.length ? (
+        <Card title="Karşılaştırmalar" subtitle="Eşleşik kayıp farkı (a − b); negatif fark a'nın daha iyi olduğunu gösterir. Lig × hafta blok bootstrap %95 GA.">
+          <TableScroll label="Model karşılaştırmaları">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Karşılaştırma</th>
+                  <th scope="col">Metrik</th>
+                  <th scope="col" className="num">
+                    Fark
+                  </th>
+                  <th scope="col" className="num">
+                    %95 GA
+                  </th>
+                  <th scope="col" className="num">
+                    p
+                  </th>
+                  <th scope="col">Karar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.comparisons.map((c, i) => {
+                  const sig = c.ci && isNum(c.ci[0]) && isNum(c.ci[1]) && (c.ci[1] < 0 || c.ci[0] > 0);
+                  return (
+                    <tr key={i}>
+                      <td className="whitespace-nowrap">
+                        {modelName(c.a)} − {modelName(c.b)}
+                      </td>
+                      <td>{metricLabel(c.metric)}</td>
+                      <td className="num">{signed(c.diff, 4)}</td>
+                      <td className="num">{c.ci ? `${signed(c.ci[0], 4)} … ${signed(c.ci[1], 4)}` : DASH}</td>
+                      <td className="num">{pval(c.p_value)}</td>
+                      <td>
+                        <Badge tone={sig ? "info" : "neutral"}>{c.verdict ?? DASH}</Badge>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </TableScroll>
+        </Card>
+      ) : null}
+
+      <CalibrationCard curves={(data.calibration ?? []).filter((c) => c.mode === mode && c.market === market)} />
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <BreakdownCard title="Lig dökümü (1X2)" rows={(data.by_league ?? []).filter((r) => r.mode === mode)} keyField="league_code" keyLabel="Lig" />
+        <BreakdownCard title="Sezon dökümü (1X2)" rows={(data.by_season ?? []).filter((r) => r.mode === mode)} keyField="season" keyLabel="Sezon" />
+      </div>
+
+      <AblationCard data={data} mode={mode} />
+      <WeightsCard data={data} mode={mode} />
+    </div>
+  );
+}
+
+function MetricsTable({ rows, market }: { rows: MetricRow[]; market: string }) {
+  const cols: { k: keyof MetricRow; label: string; lowerBetter: boolean; fmt: (v: number | null | undefined) => string }[] = [
+    { k: "brier", label: "Brier", lowerBetter: true, fmt: (v) => num(v, 4) },
+    { k: "logloss", label: "Log Loss", lowerBetter: true, fmt: (v) => num(v, 4) },
+    ...(market === "1X2" ? [{ k: "rps" as keyof MetricRow, label: "RPS", lowerBetter: true, fmt: (v: number | null | undefined) => num(v, 4) }] : []),
+    { k: "accuracy", label: "İsabet", lowerBetter: false, fmt: (v) => pct(v, 1) },
+    { k: "ece", label: "ECE", lowerBetter: true, fmt: (v) => num(v, 4) },
+  ];
+  const best: Record<string, number | null> = {};
+  for (const c of cols) {
+    const vals = rows.map((r) => r[c.k]).filter(isNum) as number[];
+    best[c.k as string] = vals.length > 1 ? (c.lowerBetter ? Math.min(...vals) : Math.max(...vals)) : null;
+  }
+  return (
+    <TableScroll label="Metrik tablosu">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            {cols.map((c) => (
+              <th key={c.k as string} scope="col" className="num">
+                {c.label}
+              </th>
+            ))}
+            <th scope="col" className="num">
+              n
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.model}>
+              <th scope="row" className="!bg-transparent whitespace-nowrap font-medium text-ink">
+                <span className="inline-flex items-center gap-1.5">
+                  <Swatch color={MODEL_COLOR[r.model] ?? "#94a3b8"} />
+                  {r.label || modelName(r.model)}
+                </span>
+              </th>
+              {cols.map((c) => {
+                const v = r[c.k] as number | null | undefined;
+                const isBest = isNum(v) && best[c.k as string] === v;
+                return (
+                  <td key={c.k as string} className={cx("num", isBest && "font-semibold text-ink")}>
+                    {c.fmt(v)}
+                    {isBest ? (
+                      <span className="ml-1 text-[0.65rem] text-up" title="En iyi">
+                        ★<span className="sr-only"> en iyi</span>
+                      </span>
+                    ) : null}
+                  </td>
+                );
+              })}
+              <td className="num">{int(r.n)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+  );
+}
+
+function CalibrationCard({ curves }: { curves: CalibrationCurve[] }) {
+  const outcomes = useMemo(() => [...new Set(curves.map((c) => c.outcome))], [curves]);
+  const models = useMemo(() => [...new Set(curves.map((c) => c.model))], [curves]);
+  const [outcomeSel, setOutcome] = useState<string | null>(null);
+  const [hidden, setHidden] = useState<Record<string, boolean>>({});
+  const outcome = outcomeSel && outcomes.includes(outcomeSel) ? outcomeSel : outcomes[0] ?? null;
+  const shown = curves.filter((c) => c.outcome === outcome && !hidden[c.model]);
+  const series = shown.map((c) => ({
+    key: c.model,
+    name: modelName(c.model),
+    color: MODEL_COLOR[c.model] ?? "#94a3b8",
+    points: (c.bins ?? [])
+      .filter((b) => isNum(b.mean_pred) && isNum(b.obs))
+      .map((b) => ({ x: b.mean_pred as number, y: b.obs, lo: b.ci?.[0] ?? null, hi: b.ci?.[1] ?? null, n: b.n })),
+  }));
+  return (
+    <Card
+      title="Kalibrasyon (güvenilirlik eğrisi)"
+      subtitle="Kova başına ortalama tahmin ile gözlenen sıklık; gölgeli bantlar Wilson %95 GA. Kesikli köşegen kusursuz kalibrasyondur."
+    >
+      {curves.length ? (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {outcomes.length > 1 ? (
+              <Segmented
+                size="sm"
+                label="Sonuç"
+                value={outcome ?? ""}
+                onChange={setOutcome}
+                options={outcomes.map((o) => ({ value: o, label: OUTCOME_NAME[o] ?? o }))}
+              />
+            ) : (
+              <Badge>{OUTCOME_NAME[outcome ?? ""] ?? outcome}</Badge>
+            )}
+            <fieldset className="flex flex-wrap items-center gap-3">
+              <legend className="sr-only">Gösterilecek modeller</legend>
+              {models.map((m) => (
+                <label key={m} className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-ink-2">
+                  <input
+                    type="checkbox"
+                    checked={!hidden[m]}
+                    onChange={(e) => setHidden((h) => ({ ...h, [m]: !e.target.checked }))}
+                    className="h-4 w-4"
+                    style={{ accentColor: MODEL_COLOR[m] ?? "#94a3b8" }}
+                  />
+                  <Swatch color={MODEL_COLOR[m] ?? "#94a3b8"} shape="line" />
+                  {modelName(m)}
+                </label>
+              ))}
+            </fieldset>
+          </div>
+          {series.length ? (
+            <ReliabilityChart
+              series={series}
+              ariaLabel={`Güvenilirlik eğrisi, ${OUTCOME_NAME[outcome ?? ""] ?? outcome}: ${series.map((s) => s.name).join(", ")}`}
+            />
+          ) : (
+            <EmptyState title="Gösterilecek model seçilmedi" />
+          )}
+          <details className="rounded-lg border border-line">
+            <summary className="cursor-pointer px-3 py-2 text-sm text-ink-2 hover:text-ink">Tablo olarak göster</summary>
+            <div className="space-y-3 p-2">
+              {shown.map((c) => (
+                <TableScroll key={c.model} label={`${modelName(c.model)} kalibrasyon kovaları`}>
+                  <table className="data-table">
+                    <caption className="px-2.5 py-1.5 text-left text-xs font-semibold text-ink">{modelName(c.model)}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Kova</th>
+                        <th scope="col" className="num">
+                          n
+                        </th>
+                        <th scope="col" className="num">
+                          Tahmin ort.
+                        </th>
+                        <th scope="col" className="num">
+                          Gözlenen
+                        </th>
+                        <th scope="col" className="num">
+                          %95 GA
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(c.bins ?? []).map((b, i) => (
+                        <tr key={i}>
+                          <td className="whitespace-nowrap">
+                            {pct(b.lo, 0)} – {pct(b.hi, 0)}
+                          </td>
+                          <td className="num">{int(b.n)}</td>
+                          <td className="num">{pct(b.mean_pred)}</td>
+                          <td className="num">{pct(b.obs)}</td>
+                          <td className="num">{b.ci ? `${pct(b.ci[0])} – ${pct(b.ci[1])}` : DASH}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </TableScroll>
+              ))}
+            </div>
+          </details>
+        </div>
+      ) : (
+        <EmptyState title="Kalibrasyon verisi yok" />
+      )}
+    </Card>
+  );
+}
+
+function BreakdownCard({
+  title,
+  rows,
+  keyField,
+  keyLabel,
+}: {
+  title: string;
+  rows: BreakdownRow[];
+  keyField: "league_code" | "season";
+  keyLabel: string;
+}) {
+  const metrics = ["logloss", "brier", "rps", "accuracy"].filter((m) =>
+    rows.some((r) => isNum(r.A?.[m as "logloss"]) || isNum(r.B?.[m as "logloss"])),
+  );
+  const [metric, setMetric] = useState("logloss");
+  const mk = (metrics.includes(metric) ? metric : metrics[0] ?? "logloss") as "logloss";
+  const fmt = (v: number | null | undefined) => (mk === ("accuracy" as string) ? pct(v, 1) : num(v, 4));
+  const lowerBetter = mk !== ("accuracy" as string);
+  return (
+    <Card
+      title={title}
+      actions={
+        metrics.length > 1 ? (
+          <Segmented
+            size="sm"
+            label={`${title} metriği`}
+            value={mk}
+            onChange={setMetric}
+            options={metrics.map((m) => ({ value: m, label: metricLabel(m) }))}
+          />
+        ) : null
+      }
+    >
+      {rows.length ? (
+        <TableScroll label={title} className="max-h-[28rem] overflow-y-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">{keyLabel}</th>
+                <th scope="col" className="num">
+                  n
+                </th>
+                {(["A", "B", "MARKET"] as const).map((m) => (
+                  <th key={m} scope="col" className="num">
+                    <span className="inline-flex items-center gap-1">
+                      <Swatch color={MODEL_COLOR[m]} />
+                      {m === "MARKET" ? "Piyasa" : m}
+                    </span>
+                  </th>
+                ))}
+                <th scope="col" className="num">
+                  B − A
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => {
+                const a = r.A?.[mk];
+                const b = r.B?.[mk];
+                const vals = [a, b, r.MARKET?.[mk]].filter(isNum) as number[];
+                const best = vals.length ? (lowerBetter ? Math.min(...vals) : Math.max(...vals)) : null;
+                const d = isNum(a) && isNum(b) ? b - a : null;
+                const good = d !== null && (lowerBetter ? d < 0 : d > 0);
+                return (
+                  <tr key={`${r[keyField]}-${i}`}>
+                    <th scope="row" className="!bg-transparent whitespace-nowrap font-medium text-ink">
+                      {r[keyField] ?? DASH}
+                    </th>
+                    <td className="num">{int(r.n)}</td>
+                    {(["A", "B", "MARKET"] as const).map((m) => {
+                      const v = r[m]?.[mk];
+                      return (
+                        <td key={m} className={cx("num", isNum(v) && v === best && "font-semibold text-ink")}>
+                          {fmt(v)}
+                        </td>
+                      );
+                    })}
+                    <td className={cx("num", d === null ? "" : good ? "text-up" : "text-down")}>
+                      {d === null ? DASH : (
+                        <>
+                          <span aria-hidden className="mr-0.5 text-[0.6rem]">
+                            {good ? "▲" : "▼"}
+                          </span>
+                          {mk === ("accuracy" as string) ? signed(d * 100, 1) : signed(d, 4)}
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </TableScroll>
+      ) : (
+        <EmptyState title="Döküm verisi yok" />
+      )}
+      {rows.length ? (
+        <p className="mt-2 text-xs text-ink-3">
+          Kalın değer satırdaki en iyisidir. B − A sütununda ▲ Model B&apos;nin daha iyi olduğunu gösterir.
+        </p>
+      ) : null}
+    </Card>
+  );
+}
+
+function AblationCard({ data, mode }: { data: BacktestSummary; mode: string }) {
+  const rows = (data.ablation ?? []).filter((r) => r.mode === mode);
+  return (
+    <Card
+      title="Ablasyon"
+      subtitle="Model B'den bir kaynak çıkarıldığında log-loss nasıl değişiyor? Pozitif fark: kaynak çıkarılınca model kötüleşiyor (kaynak katkı sağlıyor)."
+    >
+      {rows.length ? (
+        <TableScroll label="Ablasyon tablosu">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Varyant</th>
+                <th scope="col" className="num">
+                  n
+                </th>
+                <th scope="col" className="num">
+                  Log Loss
+                </th>
+                <th scope="col" className="num">
+                  B&apos;ye göre fark
+                </th>
+                <th scope="col" className="num">
+                  %95 GA
+                </th>
+                <th scope="col" className="num">
+                  p
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.variant}>
+                  <th scope="row" className="!bg-transparent font-medium text-ink">
+                    {r.label}
+                  </th>
+                  <td className="num">{int(r.n)}</td>
+                  <td className="num">{num(r.logloss, 4)}</td>
+                  <td className="num">{signed(r.diff_vs_B, 4)}</td>
+                  <td className="num">{r.ci ? `${signed(r.ci[0], 4)} … ${signed(r.ci[1], 4)}` : DASH}</td>
+                  <td className="num">{pval(r.p_value)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableScroll>
+      ) : (
+        <EmptyState title="Ablasyon verisi yok" />
+      )}
+    </Card>
+  );
+}
+
+function WeightsCard({ data, mode }: { data: BacktestSummary; mode: string }) {
+  const rows = (data.combiner_weights ?? []).filter((r) => r.mode === mode);
+  const keys = useMemo(() => {
+    const order = ["model_a", "market", "knn", "patterns"];
+    const s = new Set<string>();
+    rows.forEach((r) => Object.keys(r.weights ?? {}).forEach((k) => s.add(k)));
+    const rank = (k: string) => (order.includes(k) ? order.indexOf(k) : 99);
+    return [...s].sort((a, b) => rank(a) - rank(b));
+  }, [rows]);
+  const labels = Object.fromEntries(keys.map((k) => [k, sourceKeyLabel(k)]));
+  return (
+    <Card
+      title="Birleştirici ağırlıklarının sezonlara göre değişimi"
+      subtitle="Her test sezonu için birleştirici yalnızca önceki sezonların örneklem dışı tahminleriyle eğitildi; paylar mutlak katsayılardan hesaplanır."
+    >
+      {rows.length && keys.length ? (
+        <StackedShareRows
+          rows={rows.map((r) => ({ label: r.season, values: r.weights ?? {} }))}
+          keys={keys}
+          colors={SOURCE_COLOR}
+          labels={labels}
+        />
+      ) : (
+        <EmptyState title="Ağırlık geçmişi yok" />
+      )}
+    </Card>
+  );
+}

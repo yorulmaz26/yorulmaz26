@@ -3,8 +3,9 @@ ki-kare uyum, Cochran Q / heterojenlik ve bootstrap.
 
 Poisson-binom testi: n bağımsız Bernoulli denemesi, her birinin olasılığı p_i (maçın kendi marjsız
 olasılığı). Gözlenen başarı sayısı O, beklenen E = Σ p_i, varyans V = Σ p_i(1 − p_i).
-Normal yaklaşım: z = (O − E)/√V. Beklenen sayı küçükse (E < 10 veya n − E < 10) Monte Carlo
-simülasyonu ile kesin (yaklaşımsız) p değeri hesaplanır.
+Normal yaklaşım: z = (O − E)/√V. Beklenen sayı küçükse (E < 10 veya n − E < 10) yaklaşımsız p değeri
+hesaplanır: varsayılan `small_method="mc"` Monte Carlo simülasyonu; `"exact"` ise Poisson-binom dağılımının
+kesilmiş dinamik programlama ile kesin hesabı (MC gürültüsü ve 1/(n_sim+1) tabanı olmadan).
 """
 from __future__ import annotations
 
@@ -86,8 +87,64 @@ def poisson_binomial_mc(p: np.ndarray, observed: float, alternative: str = "two-
     return float((cnt + 1) / (n_sim + 1))
 
 
+def poisson_binomial_exact(p: np.ndarray, observed: float, alternative: str = "two-sided") -> float:
+    """Kesin Poisson-binom p değeri (kesilmiş DP). Beklenen küçükse hızlıdır; n − E küçükse tümleyen
+    (başarısızlık sayısı) üzerinden hesaplanır. İki yönlü: P(|X − E| >= |O − E|)."""
+    p = np.asarray(p, dtype=float)
+    n = len(p)
+    o = float(observed)
+    e = float(p.sum())
+    if n == 0:
+        return float("nan")
+    if n - e < e:  # tümleyen: başarısızlıklar
+        p = 1.0 - p
+        o = n - o
+        e = n - e
+        alternative = {"greater": "less", "less": "greater"}.get(alternative, alternative)
+    d = abs(o - e)
+    if alternative == "greater":
+        top = int(np.ceil(o - 1e-9))
+    elif alternative == "less":
+        top = int(np.floor(o + 1e-9))
+    else:
+        top = int(np.ceil(e + d - 1e-9))
+    sd = float(np.sqrt(max((p * (1 - p)).sum(), 1e-12)))
+    K = int(min(n, max(top + 1, e + 12 * sd + 30)))
+    pmf = np.zeros(K + 1)
+    pmf[0] = 1.0
+    for pi in p:
+        pmf[1:] = pmf[1:] * (1 - pi) + pmf[:-1] * pi
+        pmf[0] *= (1 - pi)
+    cdf = np.cumsum(pmf)
+
+    def cdf_at(x: int) -> float:
+        if x < 0:
+            return 0.0
+        if x >= K:
+            return 1.0
+        return float(min(cdf[x], 1.0))
+
+    if alternative == "greater":
+        pv = 1.0 - cdf_at(top - 1)
+    elif alternative == "less":
+        pv = cdf_at(top)
+    else:
+        lo = int(np.floor(e - d + 1e-9))
+        hi = int(np.ceil(e + d - 1e-9))
+        pv = cdf_at(lo) + (1.0 - cdf_at(hi - 1))
+        if d < 1e-9:
+            pv = 1.0
+    return float(min(max(pv, 0.0), 1.0))
+
+
+def _small_p(p: np.ndarray, o: float, alternative: str, small_method: str, n_sim: int, seed: int) -> float:
+    if small_method == "exact":
+        return poisson_binomial_exact(p, o, alternative)
+    return poisson_binomial_mc(p, o, alternative, n_sim=n_sim, seed=seed)
+
+
 def pb_test(p: np.ndarray, hits: np.ndarray, alternative: str = "two-sided", small_expected: float = 10.0,
-            n_sim: int = 20000, seed: int = 0) -> dict:
+            n_sim: int = 20000, seed: int = 0, small_method: str = "mc") -> dict:
     """Tek grup için Poisson-binom testi."""
     p = np.asarray(p, dtype=float)
     hits = np.asarray(hits, dtype=float)
@@ -102,20 +159,21 @@ def pb_test(p: np.ndarray, hits: np.ndarray, alternative: str = "two-sided", sma
                 "method": "yok"}
     z = (o - e) / np.sqrt(v)
     if e < small_expected or (n - e) < small_expected:
-        pv = poisson_binomial_mc(p, o, alternative, n_sim=n_sim, seed=seed)
-        method = "monte_carlo"
+        pv = _small_p(p, o, alternative, small_method, n_sim, seed)
+        method = "monte_carlo" if small_method == "mc" else "kesin"
     else:
         pv = float(_p_from_z(np.array([z]), alternative)[0])
         method = "normal"
     return {"n": n, "observed": o, "expected": e, "var": v, "z": float(z), "p_value": pv, "method": method}
 
 
-def pb_test_grouped(group: np.ndarray, p: np.ndarray, hits: np.ndarray, alternative: str = "two-sided",
+def pb_test_grouped(group: np.ndarray, p: np.ndarray, hits: np.ndarray, alternative="two-sided",
                     small_expected: float = 10.0, min_n: int = 1, n_sim: int = 20000,
-                    seed: int = 0) -> dict[str, np.ndarray]:
+                    seed: int = 0, small_method: str = "mc") -> dict[str, np.ndarray]:
     """Grup başına Poisson-binom testi (vektörleştirilmiş). group: 0..G-1 tamsayı (−1 = dışarıda).
 
-    Dönüş: n, observed, expected, var, z, p_value, mc (bool: Monte Carlo kullanıldı mı) dizileri (G,).
+    alternative: "two-sided" | "greater" | "less" ya da grup başına bu değerlerin dizisi (G,).
+    Dönüş: n, observed, expected, var, z, p_value, mc (bool: küçük-örnek yöntemi kullanıldı mı) dizileri (G,).
     """
     group = np.asarray(group)
     p = np.asarray(p, dtype=float)
@@ -129,7 +187,15 @@ def pb_test_grouped(group: np.ndarray, p: np.ndarray, hits: np.ndarray, alternat
     v = np.bincount(g, weights=p[ok] * (1 - p[ok]), minlength=G)
     with np.errstate(invalid="ignore", divide="ignore"):
         z = np.where(v > 0, (o - e) / np.sqrt(v), np.nan)
-    pv = _p_from_z(z, alternative)
+    if isinstance(alternative, str):
+        alt = np.full(G, alternative, dtype=object)
+    else:
+        alt = np.asarray(alternative, dtype=object)
+    pv = np.full(G, np.nan)
+    for a in ("two-sided", "greater", "less"):
+        sel = alt == a
+        if sel.any():
+            pv[sel] = _p_from_z(z[sel], a)
     mc = np.zeros(G, dtype=bool)
     small = (n >= min_n) & ((e < small_expected) | ((n - e) < small_expected)) & (v > 0)
     if small.any():
@@ -140,7 +206,7 @@ def pb_test_grouped(group: np.ndarray, p: np.ndarray, hits: np.ndarray, alternat
         ends = np.searchsorted(g[order], idx, side="right")
         for j, gi in enumerate(idx):
             rows = pos[order[starts[j]:ends[j]]]
-            pv[gi] = poisson_binomial_mc(p[rows], o[gi], alternative, n_sim=n_sim, seed=seed + int(gi))
+            pv[gi] = _small_p(p[rows], o[gi], str(alt[gi]), small_method, n_sim, seed + int(gi))
             mc[gi] = True
     return {"n": n, "observed": o, "expected": e, "var": v, "z": z, "p_value": pv, "mc": mc}
 
