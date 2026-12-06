@@ -1,0 +1,130 @@
+"""Örüntü keşfi: durum mantığı, sıfır hipotezi verisinde sahte pozitif kontrolü (SENTETİK veri)."""
+import numpy as np
+import pandas as pd
+
+from futbol_analiz.odds.patterns import (DimSpec, PatternRegistry, discover, null_check, null_outcomes,
+                                         pattern_features)
+
+
+def _synthetic(seed=0, n_per_year=6000, years=range(2010, 2016), plant=None):
+    """plant: {(lig, yıllar): ev etkisi} — o lig ve yıllarda gerçek ev olasılığı market olasılığından yüksek."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    mid = 1
+    for y in years:
+        n = n_per_year
+        d = pd.Timestamp(f"{y}-08-01") + pd.to_timedelta(rng.integers(0, 300, n), unit="D")
+        lg = rng.choice(["L1", "L2", "L3", "L4"], n)
+        tiny = rng.random(n) < 0.004
+        lg = np.where(tiny, "L5", lg)  # çok az maçlı lig → yetersiz örnek
+        pH = rng.uniform(0.2, 0.7, n)
+        pD = np.full(n, 0.26)
+        pA = 1 - pH - pD
+        pA = np.clip(pA, 0.04, None)
+        s = pH + pD + pA
+        pH, pD, pA = pH / s, pD / s, pA / s
+        true = np.c_[pH, pD, pA].copy()
+        if plant:
+            for (L, ys), eff in plant.items():
+                m = (lg == L) & np.isin(y, list(ys))
+                true[m, 0] += eff
+                true[m, 2] -= eff
+        u = rng.random(n)
+        res = (u[:, None] > np.cumsum(true, axis=1)[:, :2]).sum(axis=1)
+        po = rng.uniform(0.35, 0.65, n)
+        o25 = (rng.random(n) < po).astype(float)
+        for i in range(n):
+            rows.append((mid, d[i], lg[i], pH[i], pD[i], pA[i], po[i], res[i], o25[i]))
+            mid += 1
+    df = pd.DataFrame(rows, columns=["match_id", "match_date", "league_code", "p_H", "p_D", "p_A", "p_O25", "y", "o25"])
+    for i, s in enumerate("HDA"):
+        df[f"hit_{s}"] = (df["y"] == i).astype(float)
+    df["fav_prob"] = np.maximum(df["p_H"], df["p_A"])
+    df["fav_home"] = (df["p_H"] >= df["p_A"]).astype(float)
+    dt = pd.to_datetime(df["match_date"])
+    df["fold"] = np.where(dt.dt.month >= 7, dt.dt.year, dt.dt.year - 1)
+    return df.sort_values("match_date").reset_index(drop=True)
+
+
+DIMS = [DimSpec("league_code", "lig", "cat", cats=["L1", "L2", "L3", "L4", "L5"]),
+        DimSpec("fav_prob", "favori olasılığı", "num", edges=[0.45, 0.55, 0.62], decimals=2)]
+
+
+def test_status_logic_validated_failed_insufficient():
+    # L1: hem keşif hem holdout'ta gerçek etki → doğrulanmalı; L2: yalnızca keşifte → doğrulanamamalı
+    df = _synthetic(plant={("L1", tuple(range(2010, 2016))): 0.08, ("L2", (2010, 2011, 2012, 2013)): 0.08})
+    reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=DIMS, pairs=True)
+    t = reg.table
+    key = lambda L, o: t[(t["combo"] == (0,)) & (t["cell"] == (DIMS[0].cats.index(L),)) & (t["outcome"] == o)].iloc[0]
+    assert key("L1", "H")["status"] == "dogrulandi"
+    assert key("L2", "H")["status"] == "dogrulanamadi"
+    assert key("L5", "H")["status"] == "yetersiz_ornek"
+    assert key("L3", "H")["status"] in ("anlamsiz", "dogrulanamadi")
+    # doğrulama ölçütleri
+    v = key("L1", "H")
+    assert v["q_value"] < 0.05 and v["holdout_p"] < 0.05 and np.sign(v["holdout_effect"]) == np.sign(v["effect"])
+    assert abs(v["holdout_effect"]) >= 0.5 * abs(v["effect"])
+    # Bonferroni ve Holm raporlanır
+    s = reg.summary()
+    assert s["n_significant_bonferroni"] <= s["n_significant_discovery"]
+    assert s["n_tests"] == int((t["n"] >= 150).sum())
+    rec = reg.records(("dogrulandi",))
+    assert rec and rec[0]["status_label"] == "Doğrulandı" and "lig" in rec[0]["description"].lower()
+
+
+def test_status_requires_half_effect_in_holdout():
+    # holdout'ta etki keşfin %50'sinden küçük → doğrulanamadı (yön aynı olsa bile)
+    df = _synthetic(seed=5, n_per_year=12000,
+                    plant={("L1", (2010, 2011, 2012, 2013)): 0.10, ("L1", (2014, 2015)): 0.02})
+    reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=DIMS, pairs=False)
+    t = reg.table
+    r = t[(t["cell"] == (0,)) & (t["combo"] == (0,)) & (t["outcome"] == "H")].iloc[0]
+    assert r["q_value"] < 0.05
+    assert r["status"] == "dogrulanamadi"
+
+
+def test_null_data_gives_no_validated_patterns():
+    """Sahte pozitif kontrolü: sonuçlar maçların kendi olasılıklarından örneklendiğinde doğrulanan örüntü ~0."""
+    df = _synthetic(seed=3)
+    res = null_check(df, "early", "2014-07-01", "2016-07-01", kinds=("resample", "shuffle"), seed=11)
+    for r in res:
+        assert r["n_validated"] == 0
+        assert r["n_significant_discovery"] <= 2
+
+
+def test_null_outcomes_resample_keeps_calibration():
+    df = _synthetic(seed=4)
+    nd = null_outcomes(df, "resample", seed=1)
+    assert abs(nd["hit_H"].mean() - nd["p_H"].mean()) < 0.01
+    assert nd["hit_H"].notna().all()
+
+
+def test_pattern_features_sum_expected_deviation():
+    df = _synthetic(plant={("L1", tuple(range(2010, 2016))): 0.08})
+    reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=DIMS, pairs=True)
+    f = pattern_features(reg, df)
+    v = reg.validated()
+    assert len(v) >= 1
+    inL1 = (df["league_code"] == "L1").to_numpy()
+    assert (f.loc[inL1, "pat_H"] > 0).all()
+    assert (f.loc[inL1, "n_active_patterns"] >= 1).all()
+    # örüntü dışındaki maçların toplamı yalnızca o maçlara uyan örüntülerden gelir
+    assert set(f.columns) >= {"pat_H", "pat_D", "pat_A", "pat_O25", "n_active_patterns"}
+    assert pattern_features(None, df)["n_active_patterns"].sum() == 0
+
+
+def test_discovery_bins_use_only_discovery_data():
+    df = _synthetic(seed=7)
+    reg1 = discover(df, "early", "2013-07-01", "2015-07-01")
+    df2 = df.copy()
+    late = pd.to_datetime(df2["match_date"]) >= pd.Timestamp("2013-07-01")
+    df2.loc[late, "fav_prob"] = df2.loc[late, "fav_prob"] * 0.5  # keşif sonrası veri bozulur
+    reg2 = discover(df2, "early", "2013-07-01", "2015-07-01")
+    e1 = {d.key: d.edges for d in reg1.dims}
+    e2 = {d.key: d.edges for d in reg2.dims}
+    assert e1 == e2
+    t1 = reg1.table.set_index("key")
+    t2 = reg2.table.set_index("key")
+    common = t1.index.intersection(t2.index)
+    assert np.allclose(t1.loc[common, "p_value"].to_numpy(dtype=float), t2.loc[common, "p_value"].to_numpy(dtype=float),
+                       equal_nan=True)

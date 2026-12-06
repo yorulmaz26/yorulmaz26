@@ -67,6 +67,13 @@ def fmt_num(x: float | None, nd: int = 2) -> str:
     return s.replace(".", ",")
 
 
+def fmt_int(x: float | int | None) -> str:
+    """Türkçe binlik ayırıcı: 12345 -> '12.345'."""
+    if x is None or (isinstance(x, float) and not np.isfinite(x)):
+        return "—"
+    return f"{int(round(float(x))):,}".replace(",", ".")
+
+
 def fmt_pct(x: float | None, nd: int = 1) -> str:
     """0.453 -> '%45,3'."""
     if x is None or not np.isfinite(x):

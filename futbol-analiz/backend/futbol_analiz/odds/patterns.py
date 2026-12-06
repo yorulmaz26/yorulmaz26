@@ -557,8 +557,9 @@ def null_outcomes(profiles: pd.DataFrame, kind: str = "resample", seed: int = 0)
 
     * resample: her maçın sonucu kendi marjsız olasılıklarından yeniden örneklenir (H/D/A ve Üst 2.5).
       Bu veride gerçek örüntü YOKTUR; doğrulanan örüntü sayısı ~0 olmalıdır.
-    * shuffle: sonuçlar aynı katman, favori tarafı ve favori olasılığı onda birliği içinde maçlar arasında
-      karıştırılır (kalibrasyon düzeyi korunur, diğer ilişkiler bozulur).
+    * shuffle: 1X2 sonuçları aynı katman, favori tarafı ve favori olasılığı 0,05'lik kovası içinde; Üst 2.5
+      sonuçları ayrıca aynı katman ve Üst 2.5 olasılığı 0,05'lik kovası içinde maçlar arasında karıştırılır
+      (kalibrasyon düzeyi yaklaşık korunur, diğer ilişkiler bozulur).
     """
     rng = np.random.default_rng(seed)
     df = profiles.copy()
@@ -576,20 +577,30 @@ def null_outcomes(profiles: pd.DataFrame, kind: str = "resample", seed: int = 0)
         df["o25"] = np.where(played & np.isfinite(po), o, np.nan)
         return df
     if kind == "shuffle":
+        fold = df["fold"].to_numpy().astype(int)
+
+        def shuffle(idx: np.ndarray, strata: np.ndarray, cols: list[str]) -> None:
+            vals = {c: df[c].to_numpy(dtype=float).copy() for c in cols}
+            orig = {c: df[c].to_numpy(dtype=float) for c in cols}
+            for s_ in np.unique(strata):
+                members = idx[strata == s_]
+                perm = rng.permutation(members)
+                for c in cols:
+                    vals[c][members] = orig[c][perm]
+            for c in cols:
+                df[c] = vals[c]
+
         idx = np.flatnonzero(played)
         fp = df["fav_prob"].to_numpy(dtype=float)[idx]
-        dec = np.clip(np.floor(fp * 10), 0, 9).astype(int)
-        strata = (df["fold"].to_numpy()[idx].astype(int) * 100 + dec * 10
-                  + df["fav_home"].to_numpy(dtype=float)[idx].astype(int))
-        cols = [c for c in ("hit_H", "hit_D", "hit_A", "o25", "y", "btts", "fthg", "ftag") if c in df.columns]
-        vals = {c: df[c].to_numpy(dtype=float).copy() for c in cols}
-        for s_ in np.unique(strata):
-            members = idx[strata == s_]
-            perm = rng.permutation(members)
-            for c in cols:
-                vals[c][members] = df[c].to_numpy(dtype=float)[perm]
-        for c in cols:
-            df[c] = vals[c]
+        b20 = np.clip(np.floor(fp * 20), 0, 19).astype(int)
+        strata = fold[idx] * 1000 + b20 * 10 + df["fav_home"].to_numpy(dtype=float)[idx].astype(int)
+        shuffle(idx, strata, [c for c in ("hit_H", "hit_D", "hit_A", "y", "fthg", "ftag") if c in df.columns])
+        if "o25" in df and "p_O25" in df:
+            po = df["p_O25"].to_numpy(dtype=float)
+            okk = played & np.isfinite(po) & np.isfinite(df["o25"].to_numpy(dtype=float))
+            idx2 = np.flatnonzero(okk)
+            strata2 = fold[idx2] * 100 + np.clip(np.floor(po[idx2] * 20), 0, 19).astype(int)
+            shuffle(idx2, strata2, ["o25"])
         return df
     raise ValueError("kind: resample | shuffle")
 
@@ -600,7 +611,7 @@ def null_check(profiles: pd.DataFrame, mode: str, discovery_end: Any, holdout_en
     """Aynı taramayı sıfır hipotezi verisinde çalıştırır; anlamlı/doğrulanan sayılarını döndürür."""
     out = []
     labels = {"resample": "Sonuçlar maçların kendi marjsız olasılıklarından yeniden örneklendi",
-              "shuffle": "Sonuçlar aynı katman ve favori olasılığı onda birliği içinde karıştırıldı"}
+              "shuffle": "Sonuçlar aynı katman ve olasılık kovası (0,05) içinde maçlar arasında karıştırıldı"}
     for k in kinds:
         nd = null_outcomes(profiles, k, seed)
         reg = discover(nd, mode, discovery_end, holdout_end, min_n=min_n, q_alpha=q_alpha, pairs=pairs,

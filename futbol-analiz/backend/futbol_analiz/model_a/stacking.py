@@ -23,16 +23,77 @@ from sklearn.linear_model import LogisticRegression
 from ..evaluation import metrics as M
 from .calibration import apply_temperature, logit, temperature_if_needed
 
-C_GRID = (0.003, 0.03, 0.3, 3.0)
+C_GRID = (0.01, 0.1, 1.0)
 DEFAULT_C = 0.3
-CV_INNER_FOLDS = 3
+CV_INNER_FOLDS = 2
 MIN_TRAIN_ROWS = 300
 COMPONENT_LABELS = {"poisson": "Poisson", "dixon_coles": "Dixon-Coles", "lightgbm": "LightGBM"}
 X12 = ["H", "D", "A"]
 
 
-def _lr(C: float) -> LogisticRegression:
-    return LogisticRegression(C=C, max_iter=2000, tol=1e-7)
+class SoftmaxLR:
+    """L2 düzenlileştirilmiş çok sınıflı lojistik regresyon (sklearn ile aynı amaç: C·Σ kayıp + ½‖W‖²,
+    kesişim cezasız, simetrik parametreleme). Analitik gradyan + L-BFGS; büyük n'de sklearn'den hızlıdır."""
+
+    def __init__(self, C: float = 1.0, max_iter: int = 500, tol: float = 1e-8):
+        self.C = float(C)
+        self.max_iter = max_iter
+        self.tol = tol
+        self.coef_: np.ndarray | None = None
+        self.intercept_: np.ndarray | None = None
+        self.classes_ = np.array([0, 1, 2])
+
+    def _obj(self, theta: np.ndarray, X: np.ndarray, y: np.ndarray, k: int) -> tuple[float, np.ndarray]:
+        n, d = X.shape
+        W = theta[: k * d].reshape(k, d)
+        b = theta[k * d:]
+        Z = X @ W.T
+        Z += b
+        Z -= Z.max(axis=1, keepdims=True)
+        E = np.exp(Z)
+        S = E.sum(axis=1)
+        reg = 1.0 / (self.C * n)
+        f = -(float(Z[np.arange(n), y].sum()) - float(np.log(S).sum())) / n + 0.5 * reg * float((W * W).sum())
+        E /= S[:, None]
+        E[np.arange(n), y] -= 1.0
+        E /= n
+        gW = E.T @ X + reg * W
+        gb = E.sum(axis=0)
+        return f, np.concatenate([gW.ravel(), gb])
+
+    def fit(self, X: np.ndarray, y: np.ndarray, warm: "SoftmaxLR | None" = None) -> "SoftmaxLR":
+        from scipy.optimize import minimize
+
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y).astype(int)
+        k = 3
+        n, d = X.shape
+        Y = np.zeros((n, k))
+        Y[np.arange(n), y] = 1.0
+        if warm is not None and warm.coef_ is not None and warm.coef_.shape == (k, d):
+            theta0 = np.concatenate([warm.coef_.ravel(), warm.intercept_])
+        else:
+            pri = np.log(np.clip(Y.mean(axis=0), 1e-6, 1))
+            theta0 = np.concatenate([np.zeros(k * d), pri - pri.mean()])
+        r = minimize(self._obj, theta0, args=(X, y, k), jac=True, method="L-BFGS-B",
+                     options={"maxiter": self.max_iter, "gtol": self.tol, "ftol": 1e-12})
+        self.coef_ = r.x[: k * d].reshape(k, d)
+        b = r.x[k * d:]
+        self.intercept_ = b - b.mean()
+        self.n_iter_ = int(r.nit)
+        return self
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        Z = np.asarray(X, dtype=float) @ self.coef_.T + self.intercept_
+        Z -= Z.max(axis=1, keepdims=True)
+        E = np.exp(Z)
+        return E / E.sum(axis=1, keepdims=True)
+
+
+def _lr(C: float, binary: bool = False):
+    if binary:
+        return LogisticRegression(C=C, max_iter=2000, tol=1e-7)
+    return SoftmaxLR(C=C)
 
 
 def multi_design(probs: dict[str, np.ndarray], components: list[str]) -> np.ndarray:
@@ -52,13 +113,16 @@ def _ts_cv(X: np.ndarray, y: np.ndarray, folds: np.ndarray, grid, binary: bool,
         return DEFAULT_C, {"note": "İç CV için yeterli katman yok; varsayılan C kullanıldı.", "inner_folds": []}, None, None
     scores = {}
     preds = {}
-    for C in grid:
+    warm: dict[int, Any] = {}
+    for C in sorted(grid):
         ll, pp, yy = [], [], []
         for k in inner:
             tr, te = folds < k, folds == k
             if len(np.unique(y[tr])) < (2 if binary else 3):
                 continue
-            m = _lr(C).fit(X[tr], y[tr])
+            m = _lr(C, binary)
+            m = m.fit(X[tr], y[tr]) if binary else m.fit(X[tr], y[tr], warm=warm.get(k))
+            warm[k] = m
             p = m.predict_proba(X[te])
             p = p[:, 1] if binary else p
             pp.append(p)
@@ -154,7 +218,7 @@ class BinaryStacker:
         temp = {"applied": False, "note": "İç CV tahmini yok"}
         if p_in is not None:
             self.T, temp = temperature_if_needed(p_in, y_in)
-        self.model = _lr(self.C).fit(X, y)
+        self.model = _lr(self.C, binary=True).fit(X, y)
         self.n_train = int(len(y))
         self.train_folds = sorted(int(f) for f in np.unique(folds))
         self.info = {"cv": cv, "temperature": temp}

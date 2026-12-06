@@ -14,6 +14,7 @@ Sütunlar (her iki mod):
   mkt_bk, mkt_method, overround, p_O25, p_O25_bk, n_bk
   o_H, o_D, o_A            konsensüs için kullanılan şirketin ham oranları (analiz anı)
   avg_H, avg_D, avg_A      analiz anı piyasa ortalaması (AVG) ham oranları (yoksa NaN)
+  (closing) oe_H, oe_D, oe_A  erken konsensüs şirketinin ham erken oranları
   fav_prob, fav_home, log_ha_ratio, draw_pos, margin, margin_src,
   disp_H, disp_D, disp_A, disp_mean, maxavg_H, maxavg_D, maxavg_A, maxavg_mean,
   ps_b365_H, ps_b365_D, ps_b365_A, elo_home, elo_away, elo_diff, elo_exp, mkt_exp, elo_gap,
@@ -260,6 +261,9 @@ def build_profiles(matches: pd.DataFrame, odds_wide: pd.DataFrame, elo_df: pd.Da
     avg = bk_odds(ow_al, phase, "AVG")
     avg[~valid_quote(avg)] = np.nan
     df["avg_H"], df["avg_D"], df["avg_A"] = avg[:, 0], avg[:, 1], avg[:, 2]
+    if mode == "closing":  # erken konsensüs şirketinin ham erken oranları (gösterim için)
+        oe = _used_odds(ow_al, "early", df["pe_bk"].to_numpy(dtype=object))
+        df["oe_H"], df["oe_D"], df["oe_A"] = oe[:, 0], oe[:, 1], oe[:, 2]
     df["fav_prob"] = np.maximum(df["p_H"], df["p_A"])
     df["fav_home"] = (df["p_H"] >= df["p_A"]).astype(float)
     with np.errstate(invalid="ignore", divide="ignore"):

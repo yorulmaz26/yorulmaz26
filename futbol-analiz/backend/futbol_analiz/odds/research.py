@@ -14,7 +14,7 @@ import pandas as pd
 from scipy import stats as st
 
 from ..leagues import ALL_LEAGUES
-from .common import OUTCOME_SHORT, fmt_num, fmt_p, fmt_pct, fmt_pp
+from .common import OUTCOME_SHORT, fmt_int, fmt_num, fmt_p, fmt_pct, fmt_pp
 from .margin import METHOD_LABELS, METHODS, devig
 from .market import BOOKMAKER_NAMES, valid_quote
 from .stats import (bh, chi2_from_z, chi2_gof, cochran_q, mean_diff_test, pb_test_grouped, wilson_ci)
@@ -180,8 +180,8 @@ def b1_probability_bins(df: pd.DataFrame, width: float = 0.05, min_n: int = 50) 
                 f"({fmt_pp(top['diff'])}, n={top['n']}). ")
     else:
         txt += "Marjsız olasılıklar tüm aralıklarda gözlenen sıklıklarla istatistiksel olarak uyumlu. "
-    txt += (f"Olasılığı 0,20'nin altındaki sonuçlar ima edilenin {fmt_num(r_lo)} katı (n={n_lo:,}), "
-            f"0,60'ın üstündekiler {fmt_num(r_hi)} katı (n={n_hi:,}) gerçekleşti.").replace(",", ".", 0)
+    txt += (f"Olasılığı 0,20'nin altındaki sonuçlar ima edilenin {fmt_num(r_lo, 3)} katı (n={fmt_int(n_lo)}), "
+            f"0,60'ın üstündekiler {fmt_num(r_hi, 3)} katı (n={fmt_int(n_hi)}) gerçekleşti.")
     return _analysis("B1", title, question, method,
                      [_col("outcome_label", "Sonuç"), _col("bin", "Olasılık aralığı"), _col("n", "Maç"),
                       _col("mean_pred", "İma edilen"), _col("observed", "Gözlenen"), _col("ci_lo", "GA alt"),
@@ -251,9 +251,9 @@ def b2_repeated_triplets(df: pd.DataFrame, min_n: int = 150, show: int = 40) -> 
               "p_value": _f(c["p_value"])},
              {"name": "BH sonrası anlamlı üçlü×sonuç", "statistic": len(sig_cells), "n_tests": len(allp),
               "p_value": None}]
-    txt = (f"{int(ok.sum()):,} maçta {len(uniq):,} farklı yuvarlanmış oran üçlüsü bulundu; {len(rows)} tanesi en az "
-           f"{min_n} kez tekrarlandı ({len(allp)} test). BH sonrası anlamlı sapma sayısı: {len(sig_cells)}. "
-           ).replace(",", ".")
+    txt = (f"{fmt_int(ok.sum())} maçta {fmt_int(len(uniq))} farklı yuvarlanmış oran üçlüsü bulundu; {len(rows)} "
+           f"tanesi en az {min_n} kez tekrarlandı ({fmt_int(len(allp))} test). BH sonrası anlamlı sapma sayısı: "
+           f"{len(sig_cells)}. ")
     if sig_cells:
         r0, s0 = max(sig_cells, key=lambda t: abs(t[0][f"obs_{t[1]}"] - t[0][f"exp_{t[1]}"]))
         txt += (f"En büyük: {r0['triplet']} üçlüsünde {LABEL_TR[s0]} gözlenen {fmt_pct(r0[f'obs_{s0}'])}, "
@@ -323,10 +323,7 @@ def b3_odds_ratios(df: pd.DataFrame, min_n: int = 150) -> dict[str, Any]:
                 f"gözlenen {fmt_pct(t['draw_obs'])}, ima edilen {fmt_pct(t['draw_exp'])} (n={t['n']}). ")
     if len(gb) and gb.iloc[0]["n"] > 0:
         r0 = gb.iloc[0]
-        txt += (f"Dengeli maçlarda (|log H/A| < 0,2; n={int(r0['n']):,}) beraberlik gözlenen "
-                f"{fmt_pct(r0['observed'] / r0['n'])}, ima edilen {fmt_pct(r0['expected'] / r0['n'])} "
-                f"(p={fmt_p(r0['p_value'])}).").replace(",", ".", 1) if False else (
-                f"Dengeli maçlarda (|log H/A| < 0,2; n={int(r0['n'])}) beraberlik gözlenen "
+        txt += (f"Dengeli maçlarda (|log H/A| < 0,2; n={fmt_int(r0['n'])}) beraberlik gözlenen "
                 f"{fmt_pct(r0['observed'] / r0['n'])}, ima edilen {fmt_pct(r0['expected'] / r0['n'])} "
                 f"(p={fmt_p(r0['p_value'])}).")
     by_ha = []
@@ -405,9 +402,9 @@ def b4_movement(df: pd.DataFrame, mode: str, min_n: int = 100) -> dict[str, Any]
              {"name": "Kapanış olasılığına göre anlamlı kova (BH)", "statistic": int(np.sum(qc < 0.05)),
               "n_tests": len(rows)}]
     better = "daha isabetli" if t["diff"] < 0 else "daha isabetsiz"
-    txt = (f"Hareketi ölçülebilen {len(d):,} maçta kapanış olasılıkları erken olasılıklardan {better}: log-loss farkı "
-           f"{fmt_num(t['diff'], 4)} (GA %95: {fmt_num(t['ci'][0], 4)} … {fmt_num(t['ci'][1], 4)}, "
-           f"p={fmt_p(t['p_value'])}). ").replace(",", ".", 1)
+    txt = (f"Hareketi ölçülebilen {fmt_int(len(d))} maçta kapanış olasılıkları erken olasılıklardan {better}: "
+           f"log-loss farkı {fmt_num(t['diff'], 4)} (GA %95: {fmt_num(t['ci'][0], 4)} … {fmt_num(t['ci'][1], 4)}, "
+           f"p={fmt_p(t['p_value'])}). ")
     big = [r for r in rows if r["outcome"] == "H" and r["move_bin"] in (labels[-1], labels[-2])]
     if big:
         n = sum(r["n"] for r in big)
@@ -428,7 +425,7 @@ def b4_movement(df: pd.DataFrame, mode: str, min_n: int = 100) -> dict[str, Any]
                      [_col("outcome_label", "Sonuç"), _col("move_bin", "Olasılık değişimi"), _col("n", "Maç"),
                       _col("observed", "Gözlenen"), _col("early", "Erken ima"), _col("closing", "Kapanış ima"),
                       _col("q_early", "q (erkene göre)"), _col("q_closing", "q (kapanışa göre)")],
-                     rows, tests, txt.replace("hareketi ölçülebilen", "Hareketi ölçülebilen"), chart)
+                     rows, tests, txt, chart)
 
 
 # ============================================================================ B5
@@ -470,7 +467,7 @@ def b5_sharp_moves(df: pd.DataFrame, mode: str, min_n: int = 50) -> dict[str, An
         tests.append({"name": "Ani hareketli maçlarda log-loss farkı (kapanış − erken)", "statistic": _f(t["diff"]),
                       "ci": [_f(v) for v in t["ci"]], "p_value": _f(t["p_value"]), "n": t["n"]})
     sig = [r for r in rows if r["q_closing"] < 0.05]
-    txt = f"{int(m_any.sum())} maçta ani hareket (toplam hareket büyüklüğü uç %5) saptandı. "
+    txt = f"{fmt_int(m_any.sum())} maçta ani hareket (toplam hareket büyüklüğü uç %5) saptandı. "
     if tests:
         txt += (f"Bu maçlarda kapanış olasılıkları erken olasılıklara göre log-loss'u {fmt_num(tests[0]['statistic'], 4)} "
                 f"değiştirdi (p={fmt_p(tests[0]['p_value'])}). ")
@@ -588,8 +585,8 @@ def b6_bookmakers(df: pd.DataFrame, mode: str, bk1x2: pd.DataFrame | None, metho
     if common_rows:
         best = min(common_rows, key=lambda r: r["logloss"])
         worst = max(common_rows, key=lambda r: r["logloss"])
-        txt += (f"{common_rows[0]['n']:,} ortak maçta en düşük log-loss {best['name']} ({fmt_num(best['logloss'], 4)}), "
-                f"en yüksek {worst['name']} ({fmt_num(worst['logloss'], 4)}). ").replace(",", ".", 1)
+        txt += (f"{fmt_int(common_rows[0]['n'])} ortak maçta en düşük log-loss {best['name']} "
+                f"({fmt_num(best['logloss'], 4)}), en yüksek {worst['name']} ({fmt_num(worst['logloss'], 4)}). ")
     if own:
         b0 = own[0]
         sig_better = [r for r in own if r["diff_vs_avg"] < 0 and r["p_value"] < 0.05]

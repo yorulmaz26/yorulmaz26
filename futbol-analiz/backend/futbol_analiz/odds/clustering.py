@@ -169,7 +169,7 @@ def cluster_outcomes(cm: ClusterModel, df: pd.DataFrame, labels: np.ndarray | No
     lab = cm.predict(df) if labels is None else labels
     played = df["hit_H"].notna().to_numpy() if "hit_H" in df else np.zeros(len(df), dtype=bool)
     if before is not None:
-        played &= pd.to_datetime(df["match_date"]).to_numpy() < np.datetime64(pd.Timestamp(before))
+        played = played & (pd.to_datetime(df["match_date"]).to_numpy() < np.datetime64(pd.Timestamp(before)))
     out = []
     for c in range(cm.k):
         m = played & (lab == c)

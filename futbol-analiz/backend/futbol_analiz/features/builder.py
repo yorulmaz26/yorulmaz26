@@ -352,10 +352,13 @@ def cache_features(matches: pd.DataFrame | None = None, *, tune: bool = True, pa
     from .elo import tune_elo
     from .sxg import compare_designs
 
+    from threadpoolctl import threadpool_limits
+
     t0 = time.time()
     if matches is None:
         matches = load_matches()
     info: dict = {"n_matches": int(len(matches))}
+    limiter = threadpool_limits(limits=2)
     if tune:
         t = time.time()
         res = tune_elo(select_match_columns(matches))
@@ -369,6 +372,7 @@ def cache_features(matches: pd.DataFrame | None = None, *, tune: bool = True, pa
     feats.to_parquet(path, index=False)
     info.update({"path": str(path), "n_rows": int(len(feats)), "n_columns": int(feats.shape[1]),
                  "n_model_features": len(model_feature_columns(feats)), "total_seconds": time.time() - t0})
+    limiter.restore_original_limits()
     return info
 
 

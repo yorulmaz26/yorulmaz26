@@ -40,14 +40,14 @@ def bk_odds(odds_wide: pd.DataFrame, phase: str, bk: str) -> np.ndarray:
     cols = [f"{phase}_{bk}_{s}" for s in ("H", "D", "A")]
     if not all(c in odds_wide.columns for c in cols):
         return np.full((len(odds_wide), 3), np.nan)
-    return odds_wide[cols].to_numpy(dtype=float)
+    return np.array(odds_wide[cols].to_numpy(dtype=float), dtype=float, copy=True)
 
 
 def ou_odds(odds_wide: pd.DataFrame, phase: str, bk: str) -> np.ndarray:
     cols = [f"{phase}_{bk}_{s}" for s in ("O", "U")]
     if not all(c in odds_wide.columns for c in cols):
         return np.full((len(odds_wide), 2), np.nan)
-    return odds_wide[cols].to_numpy(dtype=float)
+    return np.array(odds_wide[cols].to_numpy(dtype=float), dtype=float, copy=True)
 
 
 def valid_quote(odds: np.ndarray) -> np.ndarray:

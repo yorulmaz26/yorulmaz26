@@ -161,20 +161,13 @@ def tune_elo(matches: pd.DataFrame, *, fit_lo: str = "2006-07-01", fit_hi: str =
     sub = matches[pd.to_datetime(matches["match_date"]) < pd.Timestamp(ev_hi)].copy()
     if "y" not in sub.columns or sub["y"].isna().all():
         sub["y"] = np.where(sub["fthg"] > sub["ftag"], 0, np.where(sub["fthg"] == sub["ftag"], 1, 2))
-    grid = grid or {"k": [10, 12, 15, 18, 20, 25, 30, 40], "home_adv": [25, 50, 75, 100],
-                    "season_regress": [0.0, 0.15, 0.3]}
+    grid = grid or {"k": [10, 12, 15, 18, 20, 25, 30, 40], "home_adv": [0, 25, 50, 75, 100],
+                    "season_regress": [0.0, 0.15, 0.3], "tier_gap": [60.0, 120.0, 180.0, 240.0]}
     rows = []
     best = (np.inf, None)
-    for k, h, r in product(grid["k"], grid["home_adv"], grid["season_regress"]):
-        p = EloParams(k=float(k), home_adv=float(h), season_regress=float(r))
-        ll = _elo_logloss(compute_elo(sub, p), sub, fit_lo, fit_hi, ev_hi)
-        rows.append({**asdict(p), "logloss": ll})
-        if ll < best[0]:
-            best = (ll, p)
-    # ikinci aşama: lig seviyesi farkı
-    p0 = best[1]
-    for gap in grid.get("tier_gap", [60.0, 120.0, 180.0, 240.0]):
-        p = EloParams(k=p0.k, home_adv=p0.home_adv, season_regress=p0.season_regress, tier_gap=float(gap))
+    # tam ızgara (tüm kombinasyonlar)
+    for k, h, r, gap in product(grid["k"], grid["home_adv"], grid["season_regress"], grid.get("tier_gap", [120.0])):
+        p = EloParams(k=float(k), home_adv=float(h), season_regress=float(r), tier_gap=float(gap))
         ll = _elo_logloss(compute_elo(sub, p), sub, fit_lo, fit_hi, ev_hi)
         rows.append({**asdict(p), "logloss": ll})
         if ll < best[0]:
