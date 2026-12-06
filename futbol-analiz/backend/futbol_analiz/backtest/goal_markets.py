@@ -2,8 +2,10 @@
 
 Maç ekranındaki Ü1.5/Ü3.5 ve "en olası skorlar" doğrudan bir modelden gelmez: Dixon-Coles skor matrisi, modelin
 nihai 1X2, Üst 2.5 ve KG olasılıklarına IPF ile uydurulur ve bu pazarlar uyarlanmış matristen okunur
-(model_a/score_matrix.py). Bu modül, arayüzde gösterilen matrislerin AYNISINI (aynı IPF ayarlarıyla) her
-oynanmış maç için yeniden kurar ve gerçek skorla karşılaştırır.
+(model_a/score_matrix.py). Bu modül, arayüzde gösterilen matrislerin AYNISINI (aynı IPF ayarlarıyla) Model B'nin
+değerlendirme kümesindeki her oynanmış maç için (A, B ve DC'nin hepsinin örneklem dışı tahmini olan maçlar: erken
+modda 2012/13+, kapanışta 2016/17+) yeniden kurar ve gerçek skorla karşılaştırır. Model A'nın 2009/10–2011/12 ve
+oran satırı olmayan maçları bu kümeye girmez.
 
 Değerlendirilen olasılık kaynakları (hepsi örneklem dışı; ilgili maç için geleceği görmez):
   DC    — ham Dixon-Coles matrisi (haftalık yeniden uydurma, yalnızca maçtan önceki maçlarla)
@@ -36,6 +38,7 @@ log = logging.getLogger(__name__)
 G = dc.MAX_GOALS + 1
 BASE_PRIOR_STRENGTH = 200.0   # TABAN: lig frekanslarının küresel frekansa doğru düzgünleştirme gücü (sabit)
 CHUNK = 4000
+CELL_TOP = 8                  # hücre bazında kalibrasyon: en sık gerçekleşen 8 skor
 MODEL_LABELS = {"A": "Model A", "B": "Model B", "DC": "Dixon-Coles (ham)", "TABAN": "Lig taban frekansı"}
 MARKET_LABELS = {"OU15": "Alt/Üst 1.5", "OU35": "Alt/Üst 3.5", "SCORE": "Kesin skor"}
 COMPARISONS = (("B", "A"), ("A", "DC"), ("A", "TABAN"))
@@ -88,19 +91,37 @@ def _over(m: np.ndarray, line: float) -> np.ndarray:
     return (m * (_TOT > line)).sum(axis=(1, 2))
 
 
-def _score_summary(m: np.ndarray, cell: np.ndarray) -> tuple[dict[str, float], np.ndarray, np.ndarray, np.ndarray]:
+def _score_summary(m: np.ndarray, cell: np.ndarray, blocks: np.ndarray, n_boot: int,
+                   with_cells: bool = False) -> tuple[dict[str, Any], np.ndarray, list[dict[str, Any]]]:
+    """Kesin skor metrikleri. En olası skorun olasılığı dar bir aralıkta (≈ 0,08–0,30) toplandığından kalibrasyon
+    eşit doluluklu (quantile) kovalarla ölçülür; eşit genişlikli kovalarda maçların ≈ %97'si tek kovaya düşer."""
     flat = m.reshape(len(m), -1)
     p_act = np.clip(flat[np.arange(len(m)), cell], 1e-15, 1.0)
     top = flat.argmax(axis=1)
     top_p = flat[np.arange(len(m)), top]
     top3 = np.argsort(-flat, axis=1)[:, :3]
     hit1 = top == cell
-    s = {"n": int(len(m)), "logloss": float(-np.log(p_act).mean()), "top1_accuracy": float(hit1.mean()),
-         "top3_hit": float((top3 == cell[:, None]).any(axis=1).mean()), "mean_p_actual": float(p_act.mean()),
-         "mean_top1_p": float(top_p.mean())}
-    bins = M.reliability(top_p, hit1, n_bins=10, min_count=1)
+    s: dict[str, Any] = {"n": int(len(m)), "logloss": float(-np.log(p_act).mean()),
+                         "top1_accuracy": float(hit1.mean()),
+                         "top3_hit": float((top3 == cell[:, None]).any(axis=1).mean()),
+                         "mean_p_actual": float(p_act.mean()), "mean_top1_p": float(top_p.mean())}
+    bins = M.reliability(top_p, hit1, n_bins=10, strategy="quantile", min_count=1)
     s["top1_ece"] = float(sum(b["n"] * abs(b["mean_pred"] - b["obs"]) for b in bins) / max(len(m), 1))
-    return s, -np.log(p_act), top_p, hit1
+    # aşırı güven: en olası skora verilen ortalama olasılık − tutma oranı (blok bootstrap GA)
+    g = M.paired_bootstrap(top_p, hit1.astype(float), blocks, n_boot=n_boot)
+    s["top1_gap"] = {"diff": g["diff"], "ci": g["ci"], "p_value": g["p_value"]}
+    cells: list[dict[str, Any]] = []
+    if with_cells:
+        freq = np.bincount(cell, minlength=G * G)
+        for c in np.argsort(-freq)[:CELL_TOP]:
+            pred = flat[:, c]
+            obs = (cell == c).astype(float)
+            b = M.paired_bootstrap(pred, obs, blocks, n_boot=n_boot)
+            i, j = divmod(int(c), G)
+            cells.append({"score": f"{i}-{j}", "mean_pred": float(pred.mean()), "obs": float(obs.mean()),
+                          "diff": b["diff"], "ci": b["ci"], "p_value": b["p_value"]})
+    cal = M.reliability(top_p, hit1, n_bins=10, strategy="quantile", min_count=30)
+    return s, -np.log(p_act), cal, cells
 
 
 def evaluate(ev: pd.DataFrame, history: pd.DataFrame, mode: str, mode_label: str, period_fn,
@@ -136,16 +157,20 @@ def evaluate(ev: pd.DataFrame, history: pd.DataFrame, mode: str, mode_label: str
         cal = {k: M.reliability(probs[k], y == 1, n_bins=10, min_count=30) for k in ("A", "B")}
         markets.append({"market": mk, "label": MARKET_LABELS[mk], "models": models, "base_rate": float(y.mean()),
                         "comparisons": _compare(ll, blocks, n_boot), "calibration": cal})
-    models, ll, cal = [], {}, {}
+    models, ll, cal, cells = [], {}, {}, {}
     for k in order:
-        s, l_, top_p, hit1 = _score_summary(mats[k], cell)
+        s, l_, c_bins, c_cells = _score_summary(mats[k], cell, blocks, n_boot, with_cells=k in ("A", "B"))
         models.append({"model": k, "label": MODEL_LABELS[k], **s})
         ll[k] = l_
         if k in ("A", "B"):
-            cal[k] = M.reliability(top_p, hit1, n_bins=10, min_count=30)
+            cal[k] = c_bins
+            cells[k] = c_cells
     markets.append({"market": "SCORE", "label": MARKET_LABELS["SCORE"], "models": models,
-                    "comparisons": _compare(ll, blocks, n_boot), "calibration": cal,
-                    "calibration_note": "En olası skorun olasılığı ile o skorun gerçekleşme sıklığı.",
+                    "comparisons": _compare(ll, blocks, n_boot), "calibration": cal, "cells": cells,
+                    "calibration_note": ("En olası skorun olasılığı ile o skorun gerçekleşme sıklığı; eşit doluluklu "
+                                         "(quantile) 10 kova, her kovada ≈ n/10 maç."),
+                    "cells_note": (f"En sık gerçekleşen {CELL_TOP} skor için modelin ortalama olasılığı ile gerçekleşme "
+                                   "sıklığı; fark = tahmin − gözlenen, %95 GA lig × hafta blok bootstrap."),
                     "n_clipped": n_clipped})
     return {"mode": mode, "mode_label": mode_label, "period": period_fn(d), "n": int(len(d)), "markets": markets,
             "note": ("Ü1.5/Ü3.5 ve skor olasılıkları modellerin 1X2, Üst 2.5 ve KG olasılıklarına IPF ile uydurulmuş "
@@ -181,7 +206,7 @@ def annotate(goal: list[dict[str, Any]]) -> None:
 
 
 def conclusions(goal: list[dict[str, Any]]) -> list[str]:
-    from .walk_forward import _p_txt, _sig_holm, _size, tr, trs
+    from .walk_forward import _p_txt, _sig, _sig_holm, _size, tr, trs
 
     out = []
     for g in goal:
@@ -202,6 +227,21 @@ def conclusions(goal: list[dict[str, Any]]) -> list[str]:
                 acc = {x["model"]: x["top1_accuracy"] for x in m["models"]}
                 extra = (f" En olası skorun tutma oranı: A %{tr(acc.get('A', float('nan')) * 100, 1)}, "
                          f"B %{tr(acc.get('B', float('nan')) * 100, 1)}, lig tabanı %{tr(acc.get('TABAN', float('nan')) * 100, 1)}.")
+                gaps = []
+                for x in m["models"]:
+                    gp = x.get("top1_gap")
+                    if x["model"] in ("A", "B") and gp:
+                        sg = _sig(gp["ci"])
+                        state = ("aşırı güvenli" if sg > 0 else ("temkinli" if sg < 0 else "anlamlı sapma yok"))
+                        gaps.append(f"{x['model']} {trs(gp['diff'])} (GA {trs(gp['ci'][0])} … {trs(gp['ci'][1])}; {state})")
+                if gaps:
+                    extra += " En olası skora verilen ortalama olasılık − tutma oranı: " + "; ".join(gaps) + "."
+                for k in ("A", "B"):
+                    dev = [c for c in (m.get("cells") or {}).get(k, []) if _sig(c["ci"])]
+                    dev.sort(key=lambda c: -abs(c["diff"]))
+                    if dev:
+                        extra += (f" {k} tekil skor sapmaları (tahmin − gözlenen, düzeltmesiz GA, betimleyici): "
+                                  + ", ".join(f"{c['score']} {trs(c['diff'])}" for c in dev[:4]) + ".")
             out.append(f"{g['mode_label']} — {m['label']} ({g['n']} maç): log-loss A {tr(ll.get('A'), 4)}, "
                        f"B {tr(ll.get('B'), 4)}, ham DC {tr(ll.get('DC'), 4)}, lig tabanı {tr(ll.get('TABAN'), 4)}. "
                        + "; ".join(parts) + "." + extra)

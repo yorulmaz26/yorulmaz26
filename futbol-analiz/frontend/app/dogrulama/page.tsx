@@ -682,7 +682,7 @@ function GoalMarketsCard({ entry }: { entry: GoalMarketsMode | null }) {
       title="Gol pazarları ve kesin skor"
       subtitle={
         entry
-          ? `Dönem: ${entry.period ?? DASH} · ${int(entry.n)} maç. Maç ekranındaki Ü1.5/Ü3.5 ve en olası skorlar, modelin 1X2, Üst 2.5 ve KG olasılıklarına IPF ile uydurulmuş Dixon-Coles matrisinden okunur; burada aynı hesap her oynanmış maç için örneklem dışı olarak sınanır.`
+          ? `Dönem: ${entry.period ?? DASH} · ${int(entry.n)} maç. Maç ekranındaki Ü1.5/Ü3.5 ve en olası skorlar, modelin 1X2, Üst 2.5 ve KG olasılıklarına IPF ile uydurulmuş Dixon-Coles matrisinden okunur; burada aynı hesap Model B'nin bu moddaki değerlendirme kümesinin her oynanmış maçı için örneklem dışı olarak sınanır.`
           : undefined
       }
     >
@@ -747,6 +747,7 @@ function GoalMarketsCard({ entry }: { entry: GoalMarketsMode | null }) {
           {isNum(gm.base_rate) ? (
             <p className="text-xs text-ink-3">Gerçekleşme oranı (Üst): {pct(gm.base_rate, 1)}</p>
           ) : null}
+          {isScore ? <ScoreCalibration gm={gm} /> : null}
           <ul className="space-y-2" aria-label="Gol pazarı karşılaştırmaları">
             {gm.comparisons.map((c, i) => {
               const sig = isSig(c);
@@ -783,5 +784,101 @@ function GoalMarketsCard({ entry }: { entry: GoalMarketsMode | null }) {
         </EmptyState>
       )}
     </Card>
+  );
+}
+
+function ptDiff(v: number | null | undefined): string {
+  return isNum(v) ? `${signed(v * 100, 2)} puan` : DASH;
+}
+
+/** Kesin skor: en olası skorun aşırı güveni ve en sık skorlar için tahmin − gözlenen. */
+function ScoreCalibration({ gm }: { gm: GoalMarket }) {
+  const gaps = gm.models.filter((r) => (r.model === "A" || r.model === "B") && r.top1_gap);
+  const cellsA = gm.cells?.A ?? [];
+  const cellsB = gm.cells?.B ?? [];
+  const scores = (cellsA.length ? cellsA : cellsB).map((c) => c.score);
+  const find = (arr: typeof cellsA, sc: string) => arr.find((c) => c.score === sc) ?? null;
+  return (
+    <div className="space-y-3" data-testid="score-calibration">
+      {gaps.length ? (
+        <div>
+          <h4 className="mb-1 text-sm font-semibold text-ink">En olası skor: ortalama olasılık − tutma oranı</h4>
+          <ul className="space-y-1 text-sm">
+            {gaps.map((r) => {
+              const g = r.top1_gap!;
+              const sig = isSig({ ci: g.ci });
+              const txt = sig ? (isNum(g.diff) && g.diff > 0 ? "aşırı güvenli" : "temkinli") : "anlamlı sapma yok";
+              return (
+                <li key={r.model} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <Swatch color={MODEL_COLOR[r.model] ?? "#94a3b8"} />
+                  <span className="font-medium text-ink">{modelName(r.model)}</span>
+                  <span className="tabular text-ink-2">
+                    {ptDiff(g.diff)} (%95 GA {g.ci ? `${ptDiff(g.ci[0])} … ${ptDiff(g.ci[1])}` : DASH})
+                  </span>
+                  <Badge tone={sig ? "warn" : "neutral"}>{txt}</Badge>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+      {scores.length ? (
+        <div>
+          <h4 className="mb-1 text-sm font-semibold text-ink">Tekil skor kalibrasyonu</h4>
+          <TableScroll label="Tekil skor kalibrasyonu">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Skor</th>
+                  <th scope="col" className="num">
+                    Gözlenen
+                  </th>
+                  <th scope="col" className="num">
+                    Model A
+                  </th>
+                  <th scope="col" className="num">
+                    Model B
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {scores.map((sc) => {
+                  const a = find(cellsA, sc);
+                  const b = find(cellsB, sc);
+                  const obs = a?.obs ?? b?.obs ?? null;
+                  const cellTd = (c: typeof a) => {
+                    const sig = c ? isSig({ ci: c.ci }) : false;
+                    return (
+                      <td className="num">
+                        {c ? pct(c.mean_pred, 1) : DASH}
+                        {c ? (
+                          <span className={cx("ml-1 text-[0.7rem]", sig ? "text-warn" : "text-ink-3")}>
+                            ({ptDiff(c.diff)}
+                            {sig ? "*" : ""})
+                          </span>
+                        ) : null}
+                      </td>
+                    );
+                  };
+                  return (
+                    <tr key={sc}>
+                      <th scope="row" className="font-medium">
+                        {sc}
+                      </th>
+                      <td className="num">{pct(obs, 1)}</td>
+                      {cellTd(a)}
+                      {cellTd(b)}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </TableScroll>
+          <p className="mt-1 text-xs text-ink-3">
+            {gm.cells_note ?? "Tahmin − gözlenen farkı."} * %95 GA sıfırı dışlıyor (çoklu test düzeltmesiz; betimleyici).
+          </p>
+        </div>
+      ) : null}
+    </div>
   );
 }

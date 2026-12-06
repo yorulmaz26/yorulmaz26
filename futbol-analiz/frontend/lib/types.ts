@@ -643,7 +643,17 @@ export interface GoalMetricRow {
   top3_hit?: number | null;
   mean_p_actual?: number | null;
   mean_top1_p?: number | null;
-  top1_ece?: number | null;
+  top1_ece?: number | null; // eşit doluluklu 10 kova
+  top1_gap?: { diff: number | null; ci: Interval | null; p_value: number | null } | null; // ort. olasılık − tutma
+}
+
+export interface GoalCell {
+  score: string;
+  mean_pred: number | null;
+  obs: number | null;
+  diff: number | null; // tahmin − gözlenen
+  ci: Interval | null;
+  p_value?: number | null;
 }
 
 export interface GoalComparison {
@@ -666,6 +676,8 @@ export interface GoalMarket {
   calibration_note?: string | null;
   base_rate?: number | null;
   n_clipped?: number | null;
+  cells?: Partial<Record<string, GoalCell[]>> | null; // yalnızca kesin skor (A, B)
+  cells_note?: string | null;
 }
 
 export interface GoalMarketsMode {

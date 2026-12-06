@@ -221,6 +221,9 @@ async function main() {
       assert((await page.locator('svg[aria-label="Alt/Üst 1.5 kalibrasyon eğrisi"]').count()) === 1, "gol pazarı kalibrasyon grafiği");
       await page.locator('[data-testid="goal-markets"]').getByRole("radio", { name: "Kesin skor" }).click();
       await see(page, "En olası skor tuttu");
+      await see(page, "Tekil skor kalibrasyonu");
+      await see(page, "Test hücre notu.");
+      await see(page, "aşırı güvenli");
       await see(page, "Lig taban frekansı");
       await shot(page, "masaustu-06-dogrulama");
       await page.getByRole("radio", { name: "Üst 2.5" }).click();

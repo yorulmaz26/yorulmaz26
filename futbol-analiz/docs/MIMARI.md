@@ -178,7 +178,10 @@ ağırlıkları birlikte yorumlanmalıdır. Model B'nin Model A'dan iyi olduğu 
 * **Ablasyon**: B − kNN, B − örüntüler, B − piyasa → oran analizinin katkısı sayısal olarak raporlanır.
 * Sonuç cümlesi otomatik ve koşullu üretilir (iyileşme / kötüleşme / ayırt edilemiyor; Holm p ile):
   "Model B, Model A'ya göre log-loss'u X düşürdü (%95 GA …; Holm p …); piyasaya göre …".
-* Üst/Alt 1.5–3.5 ve skor olasılıkları geriye dönük testte değerlendirilmez (yalnızca 1X2, Üst/Alt 2.5, KG).
+* Üst/Alt 1.5–3.5 ve kesin skor olasılıkları (IPF'li Dixon-Coles matrisi) `backtest/goal_markets.py` ile Model A,
+  Model B, ham Dixon-Coles ve lig taban frekansına karşı değerlendirilir (log-loss, Brier, kalibrasyon; skor için en
+  olası skorun tutma oranı, aşırı güven ve tekil skor kalibrasyonu). Piyasa referansı yoktur; ayrı bir Holm
+  ailesidir (DOGRULAMA.md §3). `goal-eval` komutu bunu birleştiriciyi yeniden eğitmeden yeniler.
 
 ## 7. Genişletilebilirlik
 

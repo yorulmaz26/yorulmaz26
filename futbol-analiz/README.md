@@ -135,8 +135,10 @@ karşılaştırması ve örüntüler arayüzdeki **Doğrulama** ve **Örüntüle
 * Alt/Üst 1.5–3.5 ve kesin skor olasılıkları (IPF'li Dixon-Coles matrisinden) da sınandı: Model B her üçünde
   Model A'dan, Model A ham Dixon-Coles'tan ve lig taban frekansından anlamlı biçimde iyidir (ör. kesin skor log-loss,
   erken: B 2,871, A 2,882, ham DC 2,893, lig tabanı 2,971). **En olası skor maçların yalnızca ≈ %13'ünde tutar**
-  (ilk üç skor ≈ %34) — skor olasılıkları kalibredir ama tek skor tahmini doğası gereği çoğunlukla tutmaz.
-  Piyasa referansı yoktur (kaynakta bu pazarların oranı yok).
+  (ilk üç skor ≈ %34) — tek skor tahmini doğası gereği çoğunlukla tutmaz. Model A'nın en olası skora verdiği
+  olasılık tutma oranıyla uyumlu; Model B kapanış modunda hafif aşırı güvenli (+0,28 puan, GA +0,09 … +0,47).
+  Tekil skorlarda küçük sistematik sapmalar var (0-0 ≈ 0,5 puan fazla; 1-0, 2-1, 2-2 0,2–0,5 puan az tahmin).
+  Piyasa referansı yoktur (kaynakta bu pazarların oranı yok). Ayrıntı: docs/DOGRULAMA.md §3.
 * Oran kullanmayan Model A, piyasanın 0,010–0,016 log-loss gerisindedir; sakatlık, kadro ve gerçek xG verisi
   olmadan bu beklenen bir sonuçtur (bkz. docs/VERI_KAYNAKLARI.md).
 

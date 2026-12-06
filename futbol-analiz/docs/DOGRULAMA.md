@@ -47,8 +47,10 @@
   Holm p 0,055) değiştirir. Otomatik sonuç cümleleri de bu kararlara göre koşullu üretilir.
 * **Gol pazarları ve kesin skor** (`backtest/goal_markets.py`, `backtest.json → goal_markets`): maç ekranındaki
   Üst/Alt 1.5, Üst/Alt 3.5 ve en olası skorlar, Dixon-Coles matrisinin modelin 1X2, Üst 2.5 ve KG olasılıklarına IPF
-  ile uydurulmasından okunur (Model B'nin matrisi = Model A'nın DC matrisi → Model B marjinalleri). Aynı hesap her
-  oynanmış maç için örneklem dışı olarak yeniden kurulur ve dört kaynak karşılaştırılır: Model A, Model B, ham
+  ile uydurulmasından okunur (Model B'nin matrisi = Model A'nın DC matrisi → Model B marjinalleri). Aynı hesap Model
+  B'nin değerlendirme kümesindeki her oynanmış maç için (A, B ve ham DC'nin örneklem dışı tahmini olan maçlar: erken
+  modda 2012/13+, kapanışta 2016/17+; Model A'nın 2009/10–2011/12 maçları ve oran satırı olmayan maçlar bu kümeye
+  girmez) yeniden kurulur ve dört kaynak karşılaştırılır: Model A, Model B, ham
   Dixon-Coles ve **lig taban frekansı** (ligin önceki sezonlarındaki skor sıklıkları; tüm liglerin önceki sezon
   sıklıklarına doğru sabit α = 200 düzgünleştirme — test verisine bakılarak ayarlanmadı). Kesin skor uzayı 0–10 gol;
   piyasa referansı yoktur (kaynakta bu pazarların oranı yok). Bu ailedeki 18 karşılaştırma (2 mod × 3 pazar × 3
@@ -63,8 +65,20 @@
   Tüm farklar Holm düzeltmesi sonrası anlamlı (p < 0,001): IPF uyarlaması ham DC'yi iyileştirir (kalibrasyon hatası
   ECE ham DC'de ≈ 0,016–0,020, A ve B'de ≤ 0,006), Model B her üç pazarda da Model A'dan iyidir (Ü1.5 −0,0012/−0,0013;
   Ü3.5 −0,0022/−0,0020; skor −0,011/−0,014). **En olası skor maçların yalnızca ≈ %13'ünde gerçekleşir** (lig tabanı
-  %12,2; ilk üç skor ≈ %34); en olası skora verilen olasılık ortalama ≈ %13 olduğundan bu olasılıklar kalibredir ama
-  tek bir skor tahmini doğası gereği çoğunlukla tutmaz. n: erken 110.667, kapanış 126.105 maç.
+  %12,2; ilk üç skor ≈ %34) — tek bir skor tahmini doğası gereği çoğunlukla tutmaz. n: erken 110.667, kapanış
+  126.105 maç.
+
+  Kesin skor kalibrasyonu ayrıca üç biçimde ölçülür (en olası skorun olasılığı ≈ 0,10–0,18 aralığında toplandığı
+  için eşit doluluklu 10 kova kullanılır; eşit genişlikli kovalarda maçların ≈ %97'si tek kovaya düşüyordu):
+  * **En olası skora verilen ortalama olasılık − tutma oranı** (lig × hafta blok bootstrap %95 GA): Model A erken
+    −0,05 puan (GA −0,26 … +0,15), kapanış −0,005 puan (GA −0,18 … +0,17) → anlamlı sapma yok. Model B erken +0,14
+    puan (GA −0,06 … +0,34) → anlamlı değil; **kapanış +0,28 puan (GA +0,09 … +0,47) → hafif aşırı güvenli**; en üst
+    kovada (en olası skora ≈ %18 verdiği maçlar) tahmin %17,9, gözlenen %16,1.
+  * **Tekil skorlar** (en sık 8 skor; tahmin − gözlenen, düzeltmesiz GA, betimleyici): her iki modelde ve modda
+    0-0 ≈ +0,4–0,5 puan fazla, 1-0 ≈ −0,4–0,5, 2-2 ≈ −0,2–0,3 ve 2-1 ≈ −0,1–0,4 puan az tahmin ediliyor; kapanışta
+    2-0 ≈ +0,3–0,4 puan fazla. Sapmalar küçüktür (tek skor olasılıkları %5–12 düzeyinde) ama sistematiktir; Dixon-Coles
+    ρ düzeltmesinin 0-0'ı biraz fazla, 1-0'ı biraz az ağırlıklandırdığına işaret eder.
+  * Eşit doluluklu kovalarla en olası skor ECE: A 0,0029 / 0,0023, B 0,0038 / 0,0060 (erken / kapanış).
 * **Ek ligler**: geçmişlerinde erken oran olmadığından erken modda geriye dönük test edilmezler; gelecek
   maçlarında (fikstür dosyasındaki erken oranla) Model B hesaplanır ama yanıt `validation.evaluated = false`
   taşır ve arayüz "doğrulanmadı" uyarısı gösterir.

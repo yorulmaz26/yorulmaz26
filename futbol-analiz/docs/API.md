@@ -301,11 +301,17 @@ tahmini yok) ya da beklenmeyen sunucu hatası — hepsinde Türkçe `detail` met
                          "verdict": "Model B daha iyi"}, {"a": "A", "b": "DC", ...}, {"a": "A", "b": "TABAN", ...}],
         "calibration": {"A": [{"lo": .., "hi": .., "n": .., "mean_pred": .., "obs": .., "ci": [..]}], "B": [...]}},
        {"market": "OU35", ...},
-       {"market": "SCORE", "label": "Kesin skor", "n_clipped": 12,
-        "models": [{"model": "A", "logloss": 2.882, "top1_accuracy": 0.130, "top3_hit": 0.337, "mean_p_actual": 0.073,
-                    "mean_top1_p": 0.130, "top1_ece": 0.0006}, ...],
-        "comparisons": [...], "calibration": {"A": [...], "B": [...]},   // en olası skorun olasılığı vs gerçekleşme
-        "calibration_note": "En olası skorun olasılığı ile o skorun gerçekleşme sıklığı."}],
+       {"market": "SCORE", "label": "Kesin skor", "n_clipped": 1,   // 10'dan fazla gollü, sınıra kırpılan maç sayısı
+        "models": [{"model": "A", "label": "Model A", "n": 110667, "logloss": 2.882, "top1_accuracy": 0.130,
+                    "top3_hit": 0.337, "mean_p_actual": 0.073, "mean_top1_p": 0.1296,
+                    "top1_ece": 0.0029,                                   // eşit doluluklu 10 kova
+                    "top1_gap": {"diff": -0.00054, "ci": [-0.0026, 0.0015], "p_value": 0.6}},  // ort. olasılık − tutma
+                   ...],
+        "comparisons": [...],
+        "calibration": {"A": [...], "B": [...]},   // en olası skorun olasılığı vs gerçekleşme; eşit doluluklu kovalar
+        "cells": {"A": [{"score": "1-1", "mean_pred": 0.1208, "obs": 0.1227, "diff": -0.0019, "ci": [-0.004, 0.0],
+                         "p_value": ..}, ...], "B": [...]},   // en sık 8 skor; diff = tahmin − gözlenen (blok bootstrap GA)
+        "calibration_note": "...", "cells_note": "..."}],
      "note": "Ü1.5/Ü3.5 ve skor olasılıkları ... IPF ... Piyasa referansı yok ..."}],
   "conclusion": ["ANA SONUÇ — Erken analiz: ...", "Erken analiz — 1X2 (...): ... (%95 GA: ...; Holm p <0,001; anlamlı; belirgin etki). ...",
                  "Erken analiz — Kesin skor (110667 maç): log-loss A 2,8820, B 2,8711, ..."]

@@ -4028,7 +4028,15 @@
        "top3_hit": 0.34,
        "mean_p_actual": 0.073,
        "mean_top1_p": 0.13,
-       "top1_ece": 0.001
+       "top1_ece": 0.001,
+       "top1_gap": {
+        "diff": -0.0005,
+        "ci": [
+         -0.0026,
+         0.0015
+        ],
+        "p_value": 0.003
+       }
       },
       {
        "model": "B",
@@ -4039,7 +4047,15 @@
        "top3_hit": 0.34,
        "mean_p_actual": 0.073,
        "mean_top1_p": 0.13,
-       "top1_ece": 0.001
+       "top1_ece": 0.001,
+       "top1_gap": {
+        "diff": 0.0028,
+        "ci": [
+         0.0009,
+         0.0047
+        ],
+        "p_value": 0.003
+       }
       },
       {
        "model": "DC",
@@ -4107,7 +4123,80 @@
      ],
      "calibration": {},
      "calibration_note": "Test kalibrasyon notu.",
-     "n_clipped": 0
+     "n_clipped": 0,
+     "cells": {
+      "A": [
+       {
+        "score": "1-1",
+        "mean_pred": 0.121,
+        "obs": 0.1227,
+        "diff": -0.0017,
+        "ci": [
+         -0.004,
+         0.0006
+        ],
+        "p_value": 0.2
+       },
+       {
+        "score": "1-0",
+        "mean_pred": 0.097,
+        "obs": 0.1017,
+        "diff": -0.0047,
+        "ci": [
+         -0.0066,
+         -0.003
+        ],
+        "p_value": 0.001
+       },
+       {
+        "score": "0-0",
+        "mean_pred": 0.08,
+        "obs": 0.0754,
+        "diff": 0.0046,
+        "ci": [
+         0.003,
+         0.0064
+        ],
+        "p_value": 0.001
+       }
+      ],
+      "B": [
+       {
+        "score": "1-1",
+        "mean_pred": 0.121,
+        "obs": 0.1227,
+        "diff": -0.0017,
+        "ci": [
+         -0.004,
+         0.0006
+        ],
+        "p_value": 0.2
+       },
+       {
+        "score": "1-0",
+        "mean_pred": 0.097,
+        "obs": 0.1017,
+        "diff": -0.0046,
+        "ci": [
+         -0.0066,
+         -0.003
+        ],
+        "p_value": 0.001
+       },
+       {
+        "score": "0-0",
+        "mean_pred": 0.08,
+        "obs": 0.0754,
+        "diff": 0.0046,
+        "ci": [
+         0.003,
+         0.0064
+        ],
+        "p_value": 0.001
+       }
+      ]
+     },
+     "cells_note": "Test hücre notu."
     }
    ],
    "note": "Test gol pazarı notu."

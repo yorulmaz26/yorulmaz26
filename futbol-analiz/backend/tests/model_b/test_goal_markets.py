@@ -80,6 +80,17 @@ def test_evaluate_structure_and_holm():
     assert 0 < a["top1_accuracy"] < 1 and a["top3_hit"] >= a["top1_accuracy"]
     # A = DC burada (ρ = 0, marjinaller DC'den): IPF matrisi DC ile aynı olmalı
     assert abs(a["logloss"] - next(x for x in score["models"] if x["model"] == "DC")["logloss"]) < 1e-6
+    # aşırı güven ölçüsü ve hücre bazında kalibrasyon (A, B)
+    assert set(a["top1_gap"]) == {"diff", "ci", "p_value"}
+    assert abs(a["top1_gap"]["diff"] - (a["mean_top1_p"] - a["top1_accuracy"])) < 1e-9
+    for k in ("A", "B"):
+        cells = score["cells"][k]
+        assert 0 < len(cells) <= gm.CELL_TOP
+        freqs = [c["obs"] for c in cells]
+        assert freqs == sorted(freqs, reverse=True)  # en sık skorlar
+        assert all(abs(c["diff"] - (c["mean_pred"] - c["obs"])) < 1e-9 for c in cells)
+    # quantile kovaları: tek kovaya yığılma yok
+    assert len(score["calibration"]["A"]) >= 5
     gm.annotate([res])
     assert all("p_holm" in c and c["verdict"] for m in res["markets"] for c in m["comparisons"])
     txt = gm.conclusions([res])
