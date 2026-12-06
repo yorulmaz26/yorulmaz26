@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Çift Model Futbol</string>
+    <string name="title_activity_main">Çift Model Futbol</string>
+    <string name="package_name">com.ciftmodel.futbol</string>
+    <string name="custom_url_scheme">com.ciftmodel.futbol</string>
+</resources>

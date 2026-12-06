@@ -1,0 +1,25 @@
+{
+  "name": "cift-model-futbol-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Çift Model Futbol — Next.js statik çıktısını Capacitor ile Android APK'ya paketler.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "apk": "bash ./build-apk.sh",
+    "apk:skip-web": "bash ./build-apk.sh --skip-web",
+    "sync": "cap sync android",
+    "icons": "python3 scripts/generate_assets.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.3.8",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.3.8",
+    "@capacitor/splash-screen": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.8"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

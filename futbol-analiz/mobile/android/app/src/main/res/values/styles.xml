@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Uygulama yalnızca koyu temada çalışır (WebView'de prefers-color-scheme: dark). -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/fa_background</item>
+        <item name="colorPrimaryDark">@color/fa_background</item>
+        <item name="colorAccent">@color/fa_accent</item>
+        <item name="android:windowBackground">@color/fa_background</item>
+    </style>
+
+    <!-- BridgeActivity açılıştan sonra bu temaya geçer. Android 15+ kenardan kenara çizimde
+         sistem çubuklarının arkası windowBackground rengini alır (Capacitor SystemBars, style=DARK). -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="colorPrimary">@color/fa_background</item>
+        <item name="colorPrimaryDark">@color/fa_background</item>
+        <item name="colorAccent">@color/fa_accent</item>
+        <item name="android:windowBackground">@color/fa_background</item>
+        <item name="android:statusBarColor">@color/fa_background</item>
+        <item name="android:navigationBarColor">@color/fa_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Açılış ekranı: Android 12+ sistem açılış ekranı (koyu zemin + uygulama ikonu);
+         Android 11 ve öncesinde drawable/splash.png. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/fa_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:statusBarColor">@color/fa_background</item>
+        <item name="android:navigationBarColor">@color/fa_background</item>
+    </style>
+</resources>

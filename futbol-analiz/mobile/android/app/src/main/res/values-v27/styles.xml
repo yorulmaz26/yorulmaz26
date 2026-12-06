@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 27+: gezinme çubuğu simgeleri açık renkte kalsın (koyu zemin). -->
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="colorPrimary">@color/fa_background</item>
+        <item name="colorPrimaryDark">@color/fa_background</item>
+        <item name="colorAccent">@color/fa_accent</item>
+        <item name="android:windowBackground">@color/fa_background</item>
+        <item name="android:statusBarColor">@color/fa_background</item>
+        <item name="android:navigationBarColor">@color/fa_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

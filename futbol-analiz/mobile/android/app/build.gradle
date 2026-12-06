@@ -1,0 +1,71 @@
+import groovy.json.JsonSlurper
+
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+
+// Sürüm tek kaynaktan gelir: mobile/package.json "version" (ör. "0.1.0").
+// versionCode = major*10000 + minor*100 + patch; -PfaVersionCode=<n> ile ezilebilir (ör. CI çalıştırma numarası).
+def packageJson = new JsonSlurper().parse(file('../../package.json'))
+def appVersionName = packageJson.version as String
+def semverMatch = (appVersionName =~ /^(\d+)\.(\d+)\.(\d+)/)
+if (!semverMatch.find()) {
+    throw new GradleException("mobile/package.json içindeki sürüm (\"${appVersionName}\") MAJOR.MINOR.PATCH biçiminde olmalı.")
+}
+def derivedVersionCode = semverMatch.group(1).toInteger() * 10000 + semverMatch.group(2).toInteger() * 100 + semverMatch.group(3).toInteger()
+def appVersionCode = project.hasProperty('faVersionCode') ? project.property('faVersionCode').toString().toInteger() : Math.max(derivedVersionCode, 1)
+
+// Yayın imzası yalnızca ortam değişkenleriyle verilir; anahtar dosyası ve şifreler depoya girmez.
+//   FA_KEYSTORE_PATH, FA_KEYSTORE_PASSWORD, FA_KEY_ALIAS, (isteğe bağlı) FA_KEY_PASSWORD
+def releaseKeystorePath = System.getenv('FA_KEYSTORE_PATH')
+def hasReleaseKeystore = releaseKeystorePath != null && !releaseKeystorePath.trim().isEmpty()
+
+android {
+    namespace = "com.ciftmodel.futbol"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.ciftmodel.futbol"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersionCode
+        versionName appVersionName
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(releaseKeystorePath)
+                storePassword System.getenv('FA_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('FA_KEY_ALIAS')
+                keyPassword System.getenv('FA_KEY_PASSWORD') ?: System.getenv('FA_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+}
+
+apply from: 'capacitor.build.gradle'

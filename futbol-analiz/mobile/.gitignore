@@ -1,0 +1,21 @@
+# Node
+node_modules/
+
+# Derleme çıktıları ve kopyalanan web içeriği (build-apk.sh üretir)
+dist/
+www/
+.tmp-web/
+
+# Android derleme çıktıları ve makineye özgü dosyalar
+android/app/build/
+android/build/
+android/.gradle/
+android/.idea/
+android/capacitor-cordova-android-plugins/build/
+local.properties
+*.iml
+
+# İmza anahtarları — ASLA depoya eklenmez
+*.keystore
+*.jks
+keystore.properties

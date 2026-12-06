@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kullanıcı kendi yerel ağındaki sunucuya (ör. http://192.168.1.20:8000) bağlanabilsin diye
+  düz HTTP (cleartext) trafiğine izin verilir. HTTPS bağlantıları sistem sertifikalarıyla doğrulanır.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
