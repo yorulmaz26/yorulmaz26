@@ -176,3 +176,18 @@ istek ile sınırlı olduğu için gol olma ihtimali yüzde 90 ve üstü ise ist
 - **Sunucu açık olmalı:** yoklama `serve` çalışırken arka planda yapılır (`AKILLI_TAHMIN_WINDOW_RADAR=0` kapatır)
   veya `python -m akilli_tahmin window-radar --db gercek.sqlite3` ile ön planda. Sunucu kapalıyken kaçan
   pencereler "kaçırıldı" olarak işaretlenir.
+
+## 9. Bilgisayarsız telefon uygulaması (kullanıcı talebi, 2026-12-06)
+
+Talep: "Sadece telefonda çalışanı yap bilgisayara bağlantı olmadan".
+
+- Modeller (MODEL A/B, kalibrasyon, eşik ayarı, geriye dönük test) Python'dadır ve telefona taşınmadı;
+  her gün bulutta (zamanlanmış görev) yeniden kurulup hesaplanır ve sonuçlar `veri/bulten/bulten.json`
+  olarak GitHub'a konur (`akilli_tahmin/bulletin.py`). Telefon yalnızca bu sonuçları gösterir.
+- Canlı Son 15 Dakika Radarı telefonda, kullanıcının API-Football anahtarıyla çalışır (MODEL A; formüller
+  Python ile aynıdır, test edildi). Telefonda radar geçmişi merkezi olarak toplanmadığı için MODEL B ve nadir
+  olay kalibrasyonu yoktur → v6.3 kuralı gereği bildirim verilmez; olasılıklar bilgi amaçlı gösterilir.
+- Uygulama yalnızca uygulama açıkken canlı kontrol yapar (arka plan servisi yoktur).
+- 2026-12-06'da fark edildi: 22 Kasım'da kurulan günlük görevin oturumlarının depoya yazma izni yoktu (git
+  403); veri yansısı iki hafta güncellenmedi. Görev, depoya erişimi olan ayrı bir oturuma taşındı.
+

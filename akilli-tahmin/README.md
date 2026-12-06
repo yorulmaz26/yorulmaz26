@@ -138,24 +138,26 @@ export API_FOOTBALL_KEY=...            # kendi bilgisayarınızda (anahtar hiçb
 
 Ayrıntılar: `docs/VARSAYIMLAR.md` §8, API: `docs/API.md` ("Son 15 Dakika Radarı").
 
-## Android uygulaması (`android/`)
+## Android uygulaması (`android/`) — bilgisayarsız
 
-Tahminleri bilgisayardaki program hesaplar; Android uygulaması aynı Wi-Fi ağındaki bu programa bağlanır ve
-web arayüzünü telefonda açar (radar bildirimleri telefonun bildirimlerine düşer).
+Uygulama telefonda tek başına çalışır; bilgisayar gerekmez.
 
-1. Bilgisayarda **baslat** dosyasına çift tıklayın (program ev ağına açık başlar: `serve --lan`). Windows
-   güvenlik duvarı sorarsa "Erişime izin ver" deyin. Siyah pencerede **bilgisayar adresi** ve 6 haneli
-   **eşleştirme kodu** yazar (Ayarlar → Telefon bağlantısı bölümünde de görünür).
-2. APK dosyasını telefona yükleyin (bilinmeyen kaynaklardan yüklemeye izin verin; Play Protect uyarısında
-   "Yine de yükle").
-3. Uygulama bilgisayarı ağda kendisi bulur (bulamazsa adresi yazın); kodu girip "Bağlan"a basın.
+- **Maçlar:** tahminler her sabah 06:43'te (TSİ) bulutta otomatik görevle hesaplanır (`real-data` + `bulten`) ve
+  `veri/bulten/bulten.json` olarak GitHub'a konur; uygulama bu dosyayı indirir (son bülten çevrimdışı da görünür).
+  Kartlarda 1/X/2, 2,5 Üst, KG Var, ilk yarıda gol, son 15 dakika gol olasılıkları; "Tüm olasılıklar"da MODEL A /
+  MODEL B ve kalibrasyon durumu. Sistem güvenilir seçim bulamadıysa bunu açıkça söyler.
+- **Canlı Radar:** kullanıcının API-Football anahtarıyla, uygulama açıkken bölüm başlarında (31' ve 76') canlı
+  veri istenir; MODEL A pencere olasılığı telefonda hesaplanır (`assets/radar.js`, Python ile aynı formüller).
+  Günlük 100 istek sınırı ve 5 yedek korunur; olasılığı eşiğe çıkamayacak bölümler için istek gönderilmez.
+  Bildirim yoktur: v6.3 kuralına göre bildirim için MODEL B ve kalibrasyon gerekir, telefonda MODEL B yoktur.
+- **Güvenlik:** uygulama yalnızca `raw.githubusercontent.com` ve `v3.football.api-sports.io` adreslerine bağlanır.
+  API anahtarı yalnızca telefonda saklanır ve yalnızca API-Football'a gönderilir.
 
-Güvenlik: bilgisayarın kendisi dışındaki cihazlar kod olmadan hiçbir sayfa veya veri göremez; kod
-"Kodu yenile" ile değiştirilebilir (eşleşmiş telefonların yeniden kod girmesi gerekir). Yanlış kod denemeleri
-sınırlıdır. Bildirimler uygulama açıkken veya arka planda kısa süre içinde gelir; bilgisayar kapalıyken
-uygulama çalışmaz.
+Kurulum: APK'yı telefona yükleyin (bilinmeyen kaynaklara izin; Play Protect uyarısında "Yine de yükle"). Sürüm
+1.0'ı (bilgisayara bağlanan) yüklediyseniz önce onu kaldırın.
 
 Derleme: Android SDK 35, JDK 17+, Gradle 8.9+: `cd android && gradle assembleRelease`. İmza anahtarı
-`android/keystore.properties` ile verilir (depoya eklenmez); farklı anahtarla imzalanmış yeni sürüm yüklemeden
-önce eski uygulama kaldırılmalıdır.
+`android/keystore.properties` ile verilir (depoya eklenmez).
 
+Bilgisayardan kullanım (isteğe bağlı) aynen sürer: `baslat.bat` ve `serve --lan` ile telefon tarayıcısından
+eşleştirme koduyla bağlanılabilir (`api/pairing.py`).

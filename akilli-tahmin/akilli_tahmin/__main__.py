@@ -202,6 +202,16 @@ def cmd_setup(a) -> None:
                                          allow_partial=False))
 
 
+def cmd_bulletin(a) -> None:
+    """Telefon bülteni (veri/bulten/bulten.json): son maç öncesi çalıştırmanın sonuçları."""
+    from .bulletin import DEFAULT_OUT, write
+
+    conn = connect(a.db)
+    data = write(conn, a.out or DEFAULT_OUT)
+    print(f"Bülten yazıldı: {a.out or DEFAULT_OUT} · {len(data['fixtures'])} maç · "
+          f"seçimler {sum(m['selected'] for m in data['modes'].values())}")
+
+
 def cmd_serve(a) -> None:
     import uvicorn
 
@@ -295,6 +305,8 @@ def main(argv: list[str] | None = None) -> None:
     sp.add_argument("--allow-new", action="store_true", help="Geriye dönük testi yapılmamış lig eklemeye izin ver")
     sp = add("kurulum", cmd_setup, "Tek komutla kur veya güncelle (gerçek veri)")
     sp.add_argument("--leagues", default="T1,E0,SP1,I1,D1,F1", help="İlk kurulumda ligler. " + leagues_help)
+    sp = add("bulten", cmd_bulletin, "Telefon uygulaması için bülten JSON dosyasını yaz")
+    sp.add_argument("--out", default=None, help="Çıktı dosyası (varsayılan: veri/bulten/bulten.json)")
     sp = add("serve", cmd_serve, "API ve arayüzü başlat")
     sp.add_argument("--host", default="127.0.0.1")
     sp.add_argument("--port", type=int, default=8000)

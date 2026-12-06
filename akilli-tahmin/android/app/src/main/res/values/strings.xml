@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Akıllı Tahmin</string>
-    <string name="channel_radar">Gol radarı</string>
-    <string name="channel_radar_desc">Son 15 dakika gol radarı bildirimleri</string>
 </resources>
