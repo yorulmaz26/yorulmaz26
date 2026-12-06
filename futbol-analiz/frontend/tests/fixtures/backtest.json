@@ -75,7 +75,8 @@
             -0.009
           ],
           "p_value": 0.0001,
-          "verdict": "Model B daha iyi"
+          "verdict": "Model B daha iyi",
+          "p_holm": 0.00030000000000000003
         },
         {
           "a": "B",
@@ -87,7 +88,8 @@
             0.002
           ],
           "p_value": 0.4,
-          "verdict": "Anlamlı fark yok"
+          "verdict": "Anlamlı fark yok",
+          "p_holm": 1.0
         },
         {
           "a": "A",
@@ -99,7 +101,8 @@
             0.014
           ],
           "p_value": 0.4,
-          "verdict": "Anlamlı fark yok"
+          "verdict": "Anlamlı fark yok",
+          "p_holm": 1.0
         }
       ]
     },
@@ -148,7 +151,8 @@
             -0.003
           ],
           "p_value": 0.0001,
-          "verdict": "Model B daha iyi"
+          "verdict": "Model B daha iyi",
+          "p_holm": 0.00030000000000000003
         }
       ]
     },
@@ -188,7 +192,8 @@
             0.002
           ],
           "p_value": 0.4,
-          "verdict": "Anlamlı fark yok"
+          "verdict": "Anlamlı fark yok",
+          "p_holm": 1.0
         }
       ],
       "note": "Test notu: KG için piyasa referansı yok."
@@ -242,7 +247,8 @@
             -0.009
           ],
           "p_value": 0.0001,
-          "verdict": "Model B daha iyi"
+          "verdict": "Model B daha iyi",
+          "p_holm": 0.00030000000000000003
         },
         {
           "a": "B",
@@ -254,7 +260,8 @@
             0.002
           ],
           "p_value": 0.4,
-          "verdict": "Anlamlı fark yok"
+          "verdict": "Anlamlı fark yok",
+          "p_holm": 1.0
         },
         {
           "a": "A",
@@ -266,7 +273,8 @@
             0.014
           ],
           "p_value": 0.4,
-          "verdict": "Anlamlı fark yok"
+          "verdict": "Anlamlı fark yok",
+          "p_holm": 1.0
         }
       ]
     },
@@ -315,7 +323,8 @@
             -0.003
           ],
           "p_value": 0.0001,
-          "verdict": "Model B daha iyi"
+          "verdict": "Model B daha iyi",
+          "p_holm": 0.00030000000000000003
         }
       ]
     },
@@ -355,7 +364,8 @@
             0.002
           ],
           "p_value": 0.4,
-          "verdict": "Anlamlı fark yok"
+          "verdict": "Anlamlı fark yok",
+          "p_holm": 1.0
         }
       ],
       "note": "Test notu: KG için piyasa referansı yok."
@@ -3605,7 +3615,8 @@
         -0.0002,
         0.0012
       ],
-      "p_value": 0.17
+      "p_value": 0.17,
+      "p_holm": 0.34
     },
     {
       "mode": "early",
@@ -3618,7 +3629,8 @@
         -0.0003,
         0.0005
       ],
-      "p_value": 0.62
+      "p_value": 0.62,
+      "p_holm": 1.0
     },
     {
       "mode": "early",
@@ -3631,7 +3643,8 @@
         0.011,
         0.015
       ],
-      "p_value": 0.0001
+      "p_value": 0.0001,
+      "p_holm": 0.0002
     },
     {
       "mode": "closing",
@@ -3644,7 +3657,8 @@
         -0.0002,
         0.0012
       ],
-      "p_value": 0.17
+      "p_value": 0.17,
+      "p_holm": 0.34
     },
     {
       "mode": "closing",
@@ -3657,7 +3671,8 @@
         -0.0003,
         0.0005
       ],
-      "p_value": 0.62
+      "p_value": 0.62,
+      "p_holm": 1.0
     },
     {
       "mode": "closing",
@@ -3670,7 +3685,8 @@
         0.011,
         0.015
       ],
-      "p_value": 0.0001
+      "p_value": 0.0001,
+      "p_holm": 0.0002
     }
   ],
   "combiner_weights": [
@@ -3683,7 +3699,8 @@
         "market": 0.56,
         "knn": 0.07,
         "patterns": 0.04
-      }
+      },
+      "pattern_gamma": 0.01
     },
     {
       "mode": "early",
@@ -3694,7 +3711,8 @@
         "market": 0.57,
         "knn": 0.07,
         "patterns": 0.04
-      }
+      },
+      "pattern_gamma": 0.01
     },
     {
       "mode": "early",
@@ -3705,7 +3723,8 @@
         "market": 0.58,
         "knn": 0.07,
         "patterns": 0.04
-      }
+      },
+      "pattern_gamma": 0.01
     },
     {
       "mode": "closing",
@@ -3716,7 +3735,8 @@
         "market": 0.56,
         "knn": 0.07,
         "patterns": 0.04
-      }
+      },
+      "pattern_gamma": 0.01
     },
     {
       "mode": "closing",
@@ -3727,7 +3747,8 @@
         "market": 0.57,
         "knn": 0.07,
         "patterns": 0.04
-      }
+      },
+      "pattern_gamma": 0.01
     },
     {
       "mode": "closing",
@@ -3738,7 +3759,8 @@
         "market": 0.58,
         "knn": 0.07,
         "patterns": 0.04
-      }
+      },
+      "pattern_gamma": 0.01
     }
   ],
   "conclusion": [

@@ -327,7 +327,32 @@
     "n_significant_discovery": 35,
     "n_validated": 6,
     "n_failed_validation": 29,
-    "expected_false_discoveries": 1.75
+    "expected_false_discoveries": 1.75,
+    "n_significant_bonferroni": 2,
+    "n_candidates": 4210,
+    "n_significant_holm": 2,
+    "min_n": 150,
+    "n_insufficient": 10,
+    "by_outcome": {
+      "H": {
+        "tested": 100,
+        "significant": 4,
+        "validated": 1
+      },
+      "D": {
+        "tested": 100,
+        "significant": 2,
+        "validated": 0
+      }
+    },
+    "holdout_corrected": false,
+    "n_holdout_tested": 6,
+    "n_holdout_p05": 1,
+    "expected_chance_holdout": 0.3,
+    "n_holdout_bh": 0,
+    "min_holdout_q": 0.18,
+    "holdout_same_direction": 3,
+    "holdout_median_p": 0.41
   },
   "patterns": [
     {
@@ -345,7 +370,8 @@
         "p_value": 0.03
       },
       "status": "dogrulandi",
-      "status_label": "Doğrulandı"
+      "status_label": "Doğrulandı",
+      "holdout_corrected": false
     },
     {
       "key": "test_draw|outcome=D",
@@ -362,7 +388,8 @@
         "p_value": 0.61
       },
       "status": "dogrulanamadi",
-      "status_label": "Doğrulanamadı"
+      "status_label": "Doğrulanamadı",
+      "holdout_corrected": false
     },
     {
       "key": "test_small|outcome=A",
@@ -375,7 +402,8 @@
       "q_value": 0.2,
       "holdout": null,
       "status": "yetersiz_ornek",
-      "status_label": "Yetersiz örnek"
+      "status_label": "Yetersiz örnek",
+      "holdout_corrected": false
     },
     {
       "key": "test_none|outcome=O25",
@@ -388,7 +416,8 @@
       "q_value": 0.9,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_0|outcome=H",
@@ -401,7 +430,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_1|outcome=D",
@@ -414,7 +444,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_2|outcome=A",
@@ -427,7 +458,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_3|outcome=H",
@@ -440,7 +472,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_4|outcome=D",
@@ -453,7 +486,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_5|outcome=A",
@@ -466,7 +500,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_6|outcome=H",
@@ -479,7 +514,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_7|outcome=D",
@@ -492,7 +528,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_8|outcome=A",
@@ -505,7 +542,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_9|outcome=H",
@@ -518,7 +556,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_10|outcome=D",
@@ -531,7 +570,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_11|outcome=A",
@@ -544,7 +584,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_12|outcome=H",
@@ -557,7 +598,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_13|outcome=D",
@@ -570,7 +612,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_14|outcome=A",
@@ -583,7 +626,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_15|outcome=H",
@@ -596,7 +640,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_16|outcome=D",
@@ -609,7 +654,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_17|outcome=A",
@@ -622,7 +668,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_18|outcome=H",
@@ -635,7 +682,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_19|outcome=D",
@@ -648,7 +696,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_20|outcome=A",
@@ -661,7 +710,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_21|outcome=H",
@@ -674,7 +724,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_22|outcome=D",
@@ -687,7 +738,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_23|outcome=A",
@@ -700,7 +752,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_24|outcome=H",
@@ -713,7 +766,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_25|outcome=D",
@@ -726,7 +780,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_26|outcome=A",
@@ -739,7 +794,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_27|outcome=H",
@@ -752,7 +808,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_28|outcome=D",
@@ -765,7 +822,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_29|outcome=A",
@@ -778,7 +836,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_30|outcome=H",
@@ -791,7 +850,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_31|outcome=D",
@@ -804,7 +864,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_32|outcome=A",
@@ -817,7 +878,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_33|outcome=H",
@@ -830,7 +892,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_34|outcome=D",
@@ -843,7 +906,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_35|outcome=A",
@@ -856,7 +920,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_36|outcome=H",
@@ -869,7 +934,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_37|outcome=D",
@@ -882,7 +948,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_38|outcome=A",
@@ -895,7 +962,8 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     },
     {
       "key": "test_extra_39|outcome=H",
@@ -908,7 +976,59 @@
       "q_value": 0.5,
       "holdout": null,
       "status": "anlamsiz",
-      "status_label": "Anlamsız"
+      "status_label": "Anlamsız",
+      "holdout_corrected": false
     }
-  ]
+  ],
+  "null_check": [
+    {
+      "kind": "resample",
+      "label": "Test: sonuçlar kendi olasılıklarından yeniden örneklendi",
+      "is_strict_null": true,
+      "n_tests": 4200,
+      "n_significant_discovery": 0,
+      "n_significant_bonferroni": 0,
+      "n_validated": 0,
+      "n_significant_non_probability": 0,
+      "n_validated_non_probability": 0,
+      "validated_examples": []
+    },
+    {
+      "kind": "shuffle",
+      "label": "Test: sonuçlar benzer olasılıklı maçlar arasında karıştırıldı (kesin sıfır değil)",
+      "is_strict_null": false,
+      "n_tests": 4200,
+      "n_significant_discovery": 2,
+      "n_significant_bonferroni": 1,
+      "n_validated": 1,
+      "n_significant_non_probability": 0,
+      "n_validated_non_probability": 0,
+      "validated_examples": []
+    }
+  ],
+  "notes": [
+    "Test araştırma notu 1.",
+    "Test araştırma notu 2."
+  ],
+  "market_by_fold": [
+    {
+      "fold": 2020,
+      "season": "2020/21",
+      "bookmaker": "AVG",
+      "bookmaker_name": "Test piyasa ortalaması",
+      "method": "shin",
+      "method_label": "Shin",
+      "n_history": 5000,
+      "default": false
+    }
+  ],
+  "market_selection": {
+    "phase": "early",
+    "bookmaker": "AVG",
+    "bookmaker_name": "Test piyasa ortalaması",
+    "method": "shin",
+    "method_label": "Shin",
+    "criterion": "Test ölçütü",
+    "n": 5000
+  }
 }

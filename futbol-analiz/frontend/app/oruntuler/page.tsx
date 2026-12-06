@@ -72,19 +72,162 @@ function ResearchView({ data }: { data: ResearchSummary }) {
         subtitle={`Keşif penceresindeki tüm testlere ${mt?.method ?? "Benjamini–Hochberg"} FDR düzeltmesi uygulanır (α = ${num(mt?.alpha, 2)}); anlamlı bulunanlar sonraki dönemde bağımsız olarak sınanır.`}
       >
         {mt ? (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            <Stat label="Yapılan test" value={int(mt.n_tests)} />
-            <Stat label="BH sonrası anlamlı" value={int(mt.n_significant_discovery)} />
-            <Stat label="Doğrulanan" value={int(mt.n_validated)} hint="bağımsız dönemde" />
-            <Stat label="Doğrulanamayan" value={int(mt.n_failed_validation)} />
-            <Stat label="Beklenen yanlış keşif" value={num(mt.expected_false_discoveries, 2)} hint="anlamlılar × α" />
-          </div>
+          <>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              <Stat label="Yapılan test" value={int(mt.n_tests)} hint={isNum(mt.min_n) ? `n ≥ ${int(mt.min_n)} hücreler` : undefined} />
+              <Stat label="BH sonrası anlamlı" value={int(mt.n_significant_discovery)} />
+              <Stat label="Bonferroni / Holm sonrası" value={`${int(mt.n_significant_bonferroni)} / ${int(mt.n_significant_holm)}`} />
+              <Stat label="Beklenen yanlış keşif" value={num(mt.expected_false_discoveries, 2)} hint="anlamlılar × α" />
+              <Stat
+                label="Doğrulanan"
+                value={int(mt.n_validated)}
+                hint={mt.holdout_corrected === false ? "bağımsız dönemde, düzeltmesiz ölçüt" : "bağımsız dönemde"}
+              />
+              <Stat label="Doğrulanamayan" value={int(mt.n_failed_validation)} />
+              {isNum(mt.n_insufficient) ? <Stat label="Yetersiz örnek" value={int(mt.n_insufficient)} /> : null}
+            </div>
+            {mt.by_outcome && Object.keys(mt.by_outcome).length ? (
+              <TableScroll label="Sonuca göre test sayıları" className="mt-3">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Sonuç</th>
+                      <th scope="col" className="num">
+                        Test
+                      </th>
+                      <th scope="col" className="num">
+                        BH sonrası anlamlı
+                      </th>
+                      <th scope="col" className="num">
+                        Doğrulanan
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(mt.by_outcome).map(([o, r]) => (
+                      <tr key={o}>
+                        <th scope="row" className="!bg-transparent font-medium text-ink">
+                          {resultLabel(o)}
+                        </th>
+                        <td className="num">{int(r.tested)}</td>
+                        <td className="num">{int(r.significant)}</td>
+                        <td className="num">{int(r.validated)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            ) : null}
+          </>
         ) : (
           <EmptyState title="Çoklu test özeti yok" />
         )}
       </Card>
 
-      <Card title="Marj arındırma yöntemleri" subtitle="Geçmiş veride log-loss ile karşılaştırılır; en düşük log-loss'lu yöntem seçilir.">
+      {mt && isNum(mt.n_holdout_tested) && mt.n_holdout_tested > 0 ? (
+        <Card
+          title="Bağımsız doğrulama (holdout) ve şans beklentisi"
+          subtitle="Holdout aşaması da çoklu testtir: taşınan her aday ayrı bir testtir."
+        >
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="holdout-chance">
+            <Stat label="Holdout'a taşınan" value={int(mt.n_holdout_tested)} />
+            <Stat label="Düzeltmesiz p < 0,05" value={int(mt.n_holdout_p05)} />
+            <Stat label="Şans beklentisi" value={num(mt.expected_chance_holdout, 1)} hint="taşınan × 0,05" />
+            <Stat label="BH sonrası geçen" value={int(mt.n_holdout_bh)} hint={`en küçük q ${num(mt.min_holdout_q, 2)}`} />
+            <Stat
+              label="Aynı yönde etki"
+              value={int(mt.holdout_same_direction)}
+              hint={isNum(mt.holdout_same_direction) ? `%${num((100 * mt.holdout_same_direction) / mt.n_holdout_tested, 0)}` : undefined}
+            />
+            <Stat label="Holdout p medyanı" value={num(mt.holdout_median_p, 2)} />
+          </div>
+          {mt.holdout_corrected === false ? (
+            <p className="mt-3 rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-sm text-ink-2">
+              Bu dosyadaki &ldquo;Doğrulandı&rdquo; durumları holdout aşamasında çoklu test düzeltmesi yapılmadan verildi
+              (her aday için ayrı ayrı p &lt; 0,05). Holdout&apos;ta p &lt; 0,05 veren aday sayısı ({int(mt.n_holdout_p05)}) hiçbir
+              gerçek etki olmasa beklenecek sayıya ({num(mt.expected_chance_holdout, 1)}) yakındır ve BH düzeltmesiyle
+              holdout&apos;u geçen örüntü sayısı {int(mt.n_holdout_bh)}&apos;dır. Bu nedenle bu örüntüler şans düzeyinden ayırt
+              edilemez. Araştırma yeniden çalıştırıldığında holdout aşamasında BH düzeltmesi uygulanır.
+            </p>
+          ) : null}
+        </Card>
+      ) : null}
+
+      {data.null_check?.length ? (
+        <Card
+          title="Sıfır hipotezi denetimi"
+          subtitle="Aynı tarama, gerçek bir ilişki içermeyen (ya da yalnızca kalibrasyonu koruyan) yapay sonuçlarla tekrarlandı."
+        >
+          <TableScroll label="Sıfır hipotezi denetimi">
+            <table className="data-table" data-testid="null-check">
+              <thead>
+                <tr>
+                  <th scope="col">Veri</th>
+                  <th scope="col" className="num">
+                    BH sonrası anlamlı
+                  </th>
+                  <th scope="col" className="num">
+                    Bonferroni
+                  </th>
+                  <th scope="col" className="num">
+                    Doğrulanan
+                  </th>
+                  <th scope="col" className="num">
+                    Olasılık boyutu içermeyen: anlamlı / doğrulanan
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="!bg-transparent font-medium text-ink">
+                    Gerçek sonuçlar
+                  </th>
+                  <td className="num">{int(mt?.n_significant_discovery)}</td>
+                  <td className="num">{int(mt?.n_significant_bonferroni)}</td>
+                  <td className="num">{int(mt?.n_validated)}</td>
+                  <td className="num">{DASH}</td>
+                </tr>
+                {data.null_check.map((nc) => (
+                  <tr key={nc.kind}>
+                    <th scope="row" className="!bg-transparent align-top font-normal text-ink-2">
+                      <span className="font-medium text-ink">{nc.kind === "resample" ? "Yeniden örnekleme" : nc.kind === "shuffle" ? "Karıştırma" : nc.kind}</span>{" "}
+                      {nc.is_strict_null ? <Badge tone="ok">kesin sıfır</Badge> : <Badge tone="warn">kesin sıfır değil</Badge>}
+                      <span className="mt-0.5 block whitespace-normal text-xs text-ink-3">{nc.label}</span>
+                    </th>
+                    <td className="num align-top">{int(nc.n_significant_discovery)}</td>
+                    <td className="num align-top">{int(nc.n_significant_bonferroni)}</td>
+                    <td className="num align-top">{int(nc.n_validated)}</td>
+                    <td className="num align-top">
+                      {int(nc.n_significant_non_probability)} / {int(nc.n_validated_non_probability)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+          <p className="mt-2 text-xs text-ink-3">
+            Yeniden örnekleme kesin sıfırdır; keşifte hiçbir aday anlamlı çıkmadığında holdout aşaması bu denetimle hiç
+            sınanmamış olur. Karıştırma, olasılığa bağlı gerçek kalibrasyonu (favori–sürpriz yanlılığı) koruduğu için kesin
+            sıfır değildir: orada doğrulanan örüntüler, gerçek veride doğrulanan olasılık boyutlu örüntülerin bir kısmının
+            bilinen kalibrasyon etkisi olabileceğini gösterir.
+          </p>
+        </Card>
+      ) : null}
+
+      {data.notes?.length ? (
+        <Card title="Notlar">
+          <ul className="list-disc space-y-1 pl-5 text-sm text-ink-2">
+            {data.notes.map((n, i) => (
+              <li key={i}>{n}</li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
+
+      <Card
+        title="Marj arındırma yöntemleri"
+        subtitle="Geçmiş veride log-loss ile karşılaştırılır. Bu tablo tüm dönem için tek bir referans şirketle yapılan karşılaştırmadır; maç analizlerinde şirket ve yöntem her katman için yalnızca o katmandan önceki veriyle ayrıca seçilir (aşağıdaki katman tablosu)."
+      >
         {data.margin_methods?.length ? (
           <TableScroll label="Marj yöntemleri">
             <table className="data-table">
@@ -117,6 +260,47 @@ function ResearchView({ data }: { data: ResearchSummary }) {
         ) : (
           <EmptyState title="Yöntem karşılaştırması yok" />
         )}
+        {data.market_selection ? (
+          <p className="mt-2 text-xs text-ink-3">
+            Tüm dönem referansı: {data.market_selection.bookmaker_name ?? data.market_selection.bookmaker} ·{" "}
+            {data.market_selection.method_label ?? data.market_selection.method}
+            {data.market_selection.criterion ? ` (${data.market_selection.criterion})` : ""}.
+          </p>
+        ) : null}
+        {data.market_by_fold?.length ? (
+          <details className="mt-3 rounded-lg border border-line">
+            <summary className="cursor-pointer px-3 py-2 text-sm text-ink-2 hover:text-ink">
+              Katman (sezon) bazında seçilen şirket ve yöntem ({data.market_by_fold.length})
+            </summary>
+            <TableScroll label="Katman bazında piyasa seçimi" className="m-2 mt-0">
+              <table className="data-table" data-testid="market-by-fold">
+                <thead>
+                  <tr>
+                    <th scope="col">Sezon</th>
+                    <th scope="col">Şirket</th>
+                    <th scope="col">Yöntem</th>
+                    <th scope="col" className="num">
+                      Seçimde kullanılan geçmiş maç
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.market_by_fold.map((r) => (
+                    <tr key={r.fold}>
+                      <td>{r.season}</td>
+                      <td>
+                        {r.bookmaker_name ?? r.bookmaker}
+                        {r.default ? <span className="text-ink-3"> (varsayılan)</span> : null}
+                      </td>
+                      <td>{r.method_label ?? r.method}</td>
+                      <td className="num">{int(r.n_history)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </TableScroll>
+          </details>
+        ) : null}
       </Card>
 
       <section aria-labelledby="analizler" className="space-y-4">

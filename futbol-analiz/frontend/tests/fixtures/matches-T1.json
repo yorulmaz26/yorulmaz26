@@ -20,7 +20,8 @@
       "away": {
         "id": 102,
         "name": "Güney Örnek FK"
-      }
+      },
+      "result_pending": false
     },
     {
       "league_code": "T1",
@@ -41,7 +42,8 @@
       "away": {
         "id": 104,
         "name": "Batı Şema Gücü"
-      }
+      },
+      "result_pending": true
     },
     {
       "league_code": "T1",
@@ -62,7 +64,8 @@
       "away": {
         "id": 106,
         "name": "Ova Prova FK"
-      }
+      },
+      "result_pending": false
     },
     {
       "league_code": "T1",
@@ -83,7 +86,8 @@
       "away": {
         "id": 103,
         "name": "Doğu Deneme Spor"
-      }
+      },
+      "result_pending": false
     },
     {
       "league_code": "T1",
@@ -109,7 +113,8 @@
       "away": {
         "id": 101,
         "name": "Kuzey Test SK"
-      }
+      },
+      "result_pending": false
     },
     {
       "league_code": "T1",
@@ -135,7 +140,8 @@
       "away": {
         "id": 102,
         "name": "Güney Örnek FK"
-      }
+      },
+      "result_pending": false
     },
     {
       "league_code": "T1",
@@ -150,7 +156,7 @@
         "ht_away": 1
       },
       "has_odds": true,
-      "has_analysis": true,
+      "has_analysis": null,
       "id": 8003,
       "date": "2026-11-29",
       "kickoff_utc": null,
@@ -161,7 +167,8 @@
       "away": {
         "id": 105,
         "name": "Merkez Sınama SK"
-      }
+      },
+      "result_pending": false
     }
   ]
 }

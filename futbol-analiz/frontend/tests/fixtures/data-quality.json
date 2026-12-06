@@ -10,7 +10,10 @@
       "with_xg": 0.02,
       "with_early_odds": 0.99,
       "with_closing_odds": 0.33,
-      "bookmakers_avg": 8.4
+      "bookmakers_avg": 8.4,
+      "bookmakers_avg_phase": "early",
+      "bookmakers_avg_early": 8.4,
+      "bookmakers_avg_closing": 8.4
     },
     {
       "code": "E0",
@@ -21,7 +24,10 @@
       "with_xg": 0,
       "with_early_odds": 0.98,
       "with_closing_odds": 0.6,
-      "bookmakers_avg": 9.1
+      "bookmakers_avg": 9.1,
+      "bookmakers_avg_phase": "early",
+      "bookmakers_avg_early": 9.1,
+      "bookmakers_avg_closing": 9.1
     },
     {
       "code": "XTR",
@@ -32,7 +38,10 @@
       "with_xg": 0,
       "with_early_odds": 0,
       "with_closing_odds": 1,
-      "bookmakers_avg": 0
+      "bookmakers_avg": 0,
+      "bookmakers_avg_phase": "early",
+      "bookmakers_avg_early": 0,
+      "bookmakers_avg_closing": 0
     }
   ],
   "variables": [
@@ -85,6 +94,16 @@
       "url": null,
       "status": "not_configured",
       "status_detail": "Test: yapılandırılmamış kaynak.",
+      "attribution": null,
+      "license_note": null,
+      "last_checked_at": null
+    },
+    {
+      "code": "test-denetlenmedi",
+      "name": "Test denetlenmemiş kaynak",
+      "url": null,
+      "status": "unknown",
+      "status_detail": null,
       "attribution": null,
       "license_note": null,
       "last_checked_at": null

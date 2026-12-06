@@ -7,7 +7,7 @@ küme sonuç istatistikleri yalnızca maç tarihinden önceki maçlar, örüntü
 """
 from __future__ import annotations
 
-from functools import lru_cache
+import threading
 from typing import Any
 
 import joblib
@@ -18,7 +18,7 @@ from ..config import get_settings
 from .common import fmt_p, fmt_pct, fold_of, iso
 from .margin import METHOD_LABELS, METHODS, devig, overround
 from .market import BOOKMAKER_NAMES
-from .patterns import PatternRegistry, discover, pattern_record
+from .patterns import PatternRegistry, discover, holdout_summary, pattern_record
 from .profiles import FEATURE_LABELS
 from .similarity import (
     METRIC_LABELS,
@@ -58,6 +58,7 @@ class LiveOdds:
         self.profiles: pd.DataFrame = art["profiles"]
         self._by_id = pd.Series(np.arange(len(self.profiles)), index=self.profiles["match_id"].to_numpy())
         self._engine: KnnEngine | None = None
+        self._lock = threading.Lock()   # eşzamanlı isteklerde kNN motoru / örüntü kaydı bir kez kurulsun
         self.cfg = KnnConfig.from_dict(art["knn"]["config"])
 
     @classmethod
@@ -75,29 +76,50 @@ class LiveOdds:
     @property
     def engine(self) -> KnnEngine:
         if self._engine is None:
-            self._engine = KnnEngine(self.profiles, self.mode, self.cfg)
+            with self._lock:
+                if self._engine is None:
+                    self._engine = KnnEngine(self.profiles, self.mode, self.cfg)
         return self._engine
 
     def registry(self, fold: int) -> PatternRegistry:
-        regs = self.art.get("registries", {})
+        regs = self.art.setdefault("registries", {})
         if int(fold) not in regs:
-            from .common import fold_start
-            r = discover(self.profiles, self.mode, fold_start(fold - 2), fold_start(fold))
-            r.table = r.table[r.table["status"].isin(["dogrulandi", "dogrulanamadi"])].reset_index(drop=True)
-            regs[int(fold)] = r
+            with self._lock:
+                if int(fold) not in regs:
+                    from .common import fold_start
+                    r = discover(self.profiles, self.mode, fold_start(fold - 2), fold_start(fold))
+                    r.table = r.table[r.table["status"].isin(["dogrulandi", "dogrulanamadi"])].reset_index(drop=True)
+                    regs[int(fold)] = r
         return regs[int(fold)]
 
 
-@lru_cache(maxsize=2)
+# Mod başına tek uçuşlu yükleme: eşzamanlı soğuk istekler aynı (büyük) artefaktı iş parçacığı başına yeniden
+# yüklemesin (lru_cache eşzamanlı ıskalamalarda fonksiyonu her iş parçacığında ayrı çalıştırır).
+_LOADED: dict[str, LiveOdds] = {}
+_LOAD_LOCKS = {"early": threading.Lock(), "closing": threading.Lock()}
+
+
 def _load(mode: str) -> LiveOdds:
-    p = get_settings().artifacts_dir / f"odds_live_{mode}.joblib"
-    if not p.exists():
-        raise FileNotFoundError(str(p))
-    return LiveOdds(joblib.load(p))
+    hit = _LOADED.get(mode)
+    if hit is not None:
+        return hit
+    with _LOAD_LOCKS.setdefault(mode, threading.Lock()):
+        hit = _LOADED.get(mode)
+        if hit is not None:
+            return hit
+        p = get_settings().artifacts_dir / f"odds_live_{mode}.joblib"
+        if not p.exists():
+            raise FileNotFoundError(str(p))
+        lv = LiveOdds(joblib.load(p))
+        _LOADED[mode] = lv
+        return lv
 
 
 def clear_cache() -> None:
-    _load.cache_clear()
+    for m in list(_LOAD_LOCKS):
+        with _LOAD_LOCKS[m]:
+            _LOADED.pop(m, None)
+    _LOADED.clear()
 
 
 def _live(mode: str, live: LiveOdds | None) -> LiveOdds:
@@ -115,19 +137,51 @@ def _allowed_phases(mode: str) -> tuple[str, ...]:
     return ("early", "collected", "closing", "opening") if mode == "closing" else ("early", "collected", "opening")
 
 
-def unavailable_reason(match_id: int, mode: str, live: LiveOdds | None = None) -> str | None:
+def _filter_collected(x: pd.DataFrame, kickoff: Any = None) -> pd.DataFrame:
+    """Sistem toplayıcısının 'collected' anlık görüntülerinden yalnızca maç başlamadan ÖNCE alınanlar.
+    Başlama saati bilinmiyorsa maç gününün başı (UTC) sınır alınır; sınır hiç yoksa collected noktası gösterilmez."""
+    if not len(x) or "phase" not in x:
+        return x
+    col = x["phase"] == "collected"
+    if not col.any():
+        return x
+    lim = None
+    if kickoff is not None and not (isinstance(kickoff, float) and np.isnan(kickoff)):
+        try:
+            lim = pd.Timestamp(kickoff)
+            lim = lim.tz_localize("UTC") if lim.tzinfo is None else lim.tz_convert("UTC")
+        except (TypeError, ValueError):
+            lim = None
+    if lim is None:
+        return x[~col]
+    t = pd.to_datetime(x["captured_at"], utc=True)
+    return x[~col | (t < lim)]
+
+
+def unavailable_reason(match_id: int, mode: str, live: LiveOdds | None = None, *, played: bool | None = None,
+                       other_mode_available: bool | None = None) -> str | None:
+    """Oran profili yoksa nedeni. `played` oynanmış / gelecek maç ayrımı için; `other_mode_available` diğer
+    analiz modunda oran olup olmadığı (None: bilinmiyor → kapanışta erken mod önerilir)."""
     lv = _live(mode, live)
     if lv.row(match_id) is not None:
         return None
+    other = "erken" if mode == "closing" else "kapanış"
+    suggest = other_mode_available if other_mode_available is not None else (mode == "closing")
+    hint = f" {other.capitalize()} analiz modunu kullanın." if suggest else ""
     if mode == "closing":
-        return "Bu maç için kapanış oranı yok (gelecek maçlarda kapanış oranı yayımlanmaz); erken analiz modunu kullanın."
-    return "Bu maç için erken oran yok."
+        if played:
+            return "Bu oynanmış maçın kaynağında kapanış oranı yok (ya da kapanış oran profili oluşturulamadı)." + hint
+        return ("Bu maç için kapanış oranı yok: kapanış oranı maç başlarken oluşur, gelecek maçlarda henüz "
+                "yayımlanmamıştır." + hint)
+    if played:
+        return "Bu oynanmış maçın kaynağında erken oran yok (ya da erken oran profili oluşturulamadı)." + hint
+    return "Bu maç için erken oran yok." + hint
 
 
 # ----------------------------------------------------------------------------- market
 
 def build_market_block(match_id: int, mode: str = "early", live: LiveOdds | None = None,
-                       odds_long: pd.DataFrame | None = None) -> dict[str, Any] | None:
+                       odds_long: pd.DataFrame | None = None, kickoff: Any = None) -> dict[str, Any] | None:
     lv = _live(mode, live)
     r = lv.row(match_id)
     if r is None:
@@ -142,7 +196,7 @@ def build_market_block(match_id: int, mode: str = "early", live: LiveOdds | None
     bks = []
     ou = None
     if len(ol):
-        x = ol[(ol["market"] == "1X2") & ol["phase"].isin(_allowed_phases(mode))]
+        x = _filter_collected(ol[(ol["market"] == "1X2") & ol["phase"].isin(_allowed_phases(mode))], kickoff)
         for _, q in x.sort_values(["phase", "bk"]).iterrows():
             oo = np.array([q["o1"], q["ox"], q["o2"]], dtype=float)
             ok = np.all(np.isfinite(oo) & (oo > 1))
@@ -152,19 +206,24 @@ def build_market_block(match_id: int, mode: str = "early", live: LiveOdds | None
                         "odds": {"home": _f(oo[0]), "draw": _f(oo[1]), "away": _f(oo[2])},
                         "overround": _f(overround(oo)) if ok else None,
                         "fair": _probs(devig(oo, "multiplicative")) if ok else None})
-        ouq = ol[(ol["market"] == "OU") & (ol["line"] == 2.5) & (ol["phase"] == phase)]
-        if len(ouq):
-            pref = [r["mkt_bk"], "AVG", "PS", "B365", "MAX", "BFE"]
-            ouq = ouq.assign(_o=ouq["bk"].map({b: i for i, b in enumerate(pref)}).fillna(99)).sort_values("_o")
-            q = ouq.iloc[0]
-            oo = np.array([q["o1"], q["o2"]], dtype=float)
-            if np.all(np.isfinite(oo) & (oo > 1)):
-                pp = devig(oo, r["mkt_method"] if isinstance(r["mkt_method"], str) else "multiplicative")
-                ou = {"odds": {"over": _f(oo[0]), "under": _f(oo[1])}, "probs": {"over": _f(pp[0]), "under": _f(pp[1])},
-                      "bookmaker": q["bk"], "phase": phase}
-    if ou is None and np.isfinite(r.get("p_O25", np.nan)):
-        ou = {"odds": None, "probs": {"over": _f(r["p_O25"]), "under": _f(1 - r["p_O25"])},
-              "bookmaker": r.get("p_O25_bk"), "phase": phase}
+    # Üst/Alt 2.5: Model B'nin kullandığı (eğitimdekiyle aynı tanım) profil değeri p_O25 — katman yapılandırmasının
+    # şirket sırası izlenerek seçilir (odds/market._apply). Ham oranlar o şirketin aynı fazdaki satırından okunur.
+    p_o25 = r.get("p_O25", np.nan)
+    if p_o25 is not None and np.isfinite(p_o25):
+        bk_o = r.get("p_O25_bk")
+        pc = r.get("pc_O25", np.nan) if mode == "closing" else np.nan
+        ou_phase = "closing" if (mode == "closing" and pc is not None and np.isfinite(pc)) else "early"
+        raw = None
+        if len(ol) and isinstance(bk_o, str):
+            q = ol[(ol["market"] == "OU") & (ol["line"] == 2.5) & (ol["phase"] == ou_phase) & (ol["bk"] == bk_o)]
+            if len(q):
+                oo = np.array([q.iloc[0]["o1"], q.iloc[0]["o2"]], dtype=float)
+                if np.all(np.isfinite(oo) & (oo > 1)):
+                    raw = {"over": _f(oo[0]), "under": _f(oo[1])}
+        ou = {"odds": raw, "probs": {"over": _f(p_o25), "under": _f(1 - p_o25)}, "bookmaker": bk_o,
+              "bookmaker_name": BOOKMAKER_NAMES.get(bk_o, bk_o) if isinstance(bk_o, str) else None,
+              "method": r.get("mkt_method"), "phase": ou_phase,
+              "note": "Model B'nin Üst 2.5 piyasa girdisiyle aynı değer (şirket, katman yapılandırmasının sırasına göre)."}
     prof = []
     for k in PROFILE_KEYS[mode]:
         if k in r.index:
@@ -175,30 +234,39 @@ def build_market_block(match_id: int, mode: str = "early", live: LiveOdds | None
             "overround": _f(r["overround"]), "probs": _probs([r["p_H"], r["p_D"], r["p_A"]]),
             "odds": {"home": _f(o[0]), "draw": _f(o[1]), "away": _f(o[2])},
             "selection_note": "Şirket ve marj yöntemi, maçın katmanından önceki verilerde log-loss ile seçildi."}
+    n_agg = 0
+    if len(ol):
+        xx = ol[(ol["market"] == "1X2") & (ol["phase"] == phase)]
+        if "bk_kind" in xx:
+            n_agg = int(xx.loc[xx["bk_kind"] == "aggregate", "bk"].nunique())
     out = {"phase": phase, "consensus": cons, "methods": methods, "bookmakers": bks, "ou25": ou, "profile": prof,
-           "n_bookmakers": int(r["n_bk"]) if np.isfinite(r.get("n_bk", np.nan)) else 0}
+           "n_bookmakers": int(r["n_bk"]) if np.isfinite(r.get("n_bk", np.nan)) else 0,
+           "n_aggregate_sources": n_agg,
+           "early_consensus": None, "movement": None}
     if mode == "closing":
-        out["early_consensus"] = {"probs": _probs([r["pe_H"], r["pe_D"], r["pe_A"]]), "bookmaker": r.get("pe_bk"),
-                                  "method": r.get("pe_method")}
-        out["movement"] = {"bookmaker": r.get("mv_bk"), "probs_change": _probs([r.get("mv_H"), r.get("mv_D"),
-                                                                                r.get("mv_A")]),
-                           "magnitude": _f(r.get("mv_abs")), "sharp": None if not np.isfinite(r.get("sharp_any", np.nan))
-                           else bool(r["sharp_any"] == 1)}
+        pe = _probs([r.get("pe_H"), r.get("pe_D"), r.get("pe_A")])
+        if any(v is not None for v in pe.values()):
+            out["early_consensus"] = {"probs": pe, "bookmaker": r.get("pe_bk"), "method": r.get("pe_method")}
+        mv = _probs([r.get("mv_H"), r.get("mv_D"), r.get("mv_A")])
+        sharp = r.get("sharp_any", np.nan)
+        if any(v is not None for v in mv.values()):
+            out["movement"] = {"bookmaker": r.get("mv_bk"), "probs_change": mv, "magnitude": _f(r.get("mv_abs")),
+                               "sharp": None if sharp is None or not np.isfinite(sharp) else bool(sharp == 1)}
     return out
 
 
 # ----------------------------------------------------------------------------- oran geçmişi
 
 def build_odds_history(match_id: int, mode: str = "early", odds_long: pd.DataFrame | None = None,
-                       live: LiveOdds | None = None) -> dict[str, Any]:
+                       live: LiveOdds | None = None, kickoff: Any = None) -> dict[str, Any]:
     ol = _odds_long(match_id, odds_long)
     note = "Geçmiş maçlarda yalnızca erken ve kapanış noktaları vardır; gelecek maçlarda sistemin toplayıcısının " \
-           "zaman damgalı anlık görüntüleri eklenir."
+           "zaman damgalı anlık görüntüleri (yalnızca maç başlamadan önce alınanlar) eklenir."
     if mode == "early":
         note += " Erken analiz modunda kapanış oranları gösterilmez."
     series = []
     if len(ol):
-        x = ol[(ol["market"] == "1X2") & ol["phase"].isin(_allowed_phases(mode))].copy()
+        x = _filter_collected(ol[(ol["market"] == "1X2") & ol["phase"].isin(_allowed_phases(mode))], kickoff).copy()
         order = {"opening": 0, "early": 1, "collected": 2, "closing": 3}
         x["_o"] = x["phase"].map(order)
         x["_t"] = pd.to_datetime(x["captured_at"], utc=True)
@@ -365,18 +433,65 @@ def build_patterns_block(match_id: int, mode: str = "early", live: LiveOdds | No
     return items[:max_items]
 
 
-def build_model_b_odds(match_id: int, mode: str = "early", live: LiveOdds | None = None,
-                       odds_long: pd.DataFrame | None = None) -> dict[str, Any]:
-    """Tüm oran blokları tek sözlükte; maç profili yoksa `unavailable_reason` dolu döner."""
+def build_patterns_meta(match_id: int, mode: str = "early", live: LiveOdds | None = None,
+                        max_items: int = 20) -> dict[str, Any] | None:
+    """Örüntü listesinin kapsamı (kesilme) ve holdout aşamasının şans karşılaştırması."""
     lv = _live(mode, live)
-    reason = unavailable_reason(match_id, mode, lv)
+    r = lv.row(match_id)
+    if r is None:
+        return None
+    reg = lv.registry(int(fold_of(r["match_date"])[0]))
+    t = reg.table
+    if not len(t):
+        return {"n_listed_total": 0, "n_applies": 0, "n_shown": 0, "truncated": False, "max_items": max_items,
+                "discovery_period": list(reg.discovery), "holdout_period": list(reg.holdout)}
+    rows, M = reg.active_mask(pd.DataFrame([r]), t)
+    applies = M[0]
+    st = rows["status"].to_numpy()
+    listed = (st == "dogrulandi") | applies
+    n_listed = int(listed.sum())
+    return {"n_listed_total": n_listed, "n_applies": int(applies.sum()),
+            "n_applies_validated": int((applies & (st == "dogrulandi")).sum()),
+            "n_shown": min(n_listed, max_items), "truncated": n_listed > max_items, "max_items": max_items,
+            "discovery_period": list(reg.discovery), "holdout_period": list(reg.holdout),
+            "holdout": holdout_summary(t, reg.q_alpha)}
+
+
+def research_payload(data: dict[str, Any]) -> dict[str, Any]:
+    """`research_{mode}.json` + holdout aşamasının şans karşılaştırması (API.md §7 `multiple_testing`).
+    Eski (holdout'ta çoklu test düzeltmesi olmadan üretilmiş) dosyalarda özet, dosyadaki örüntü listesinden
+    (keşifte anlamlı çıkan tüm adaylar, holdout p ve etkileriyle) hesaplanır; dosya değiştirilmez."""
+    data = dict(data)
+    mt = dict(data.get("multiple_testing") or {})
+    pats = data.get("patterns") or []
+    if "n_holdout_tested" not in mt:
+        rows = [{"holdout_p": (p.get("holdout") or {}).get("p_value"),
+                 "holdout_effect": (p.get("holdout") or {}).get("effect"), "effect": p.get("effect")}
+                for p in pats]
+        t = pd.DataFrame(rows, columns=["holdout_p", "holdout_effect", "effect"])
+        hs = holdout_summary(t, float(mt.get("alpha") or 0.05))
+        hs["holdout_corrected"] = False
+        mt.update(hs)
+    data["multiple_testing"] = mt
+    data["patterns"] = [p if "holdout_corrected" in p else {**p, "holdout_corrected": False} for p in pats]
+    return data
+
+
+def build_model_b_odds(match_id: int, mode: str = "early", live: LiveOdds | None = None,
+                       odds_long: pd.DataFrame | None = None, *, kickoff: Any = None, played: bool | None = None,
+                       other_mode_available: bool | None = None) -> dict[str, Any]:
+    """Tüm oran blokları tek sözlükte; maç profili yoksa `unavailable_reason` dolu döner.
+    `kickoff`: maçın başlama zamanı (UTC) — toplayıcının başlama sonrası anlık görüntüleri gösterilmez."""
+    lv = _live(mode, live)
+    reason = unavailable_reason(match_id, mode, lv, played=played, other_mode_available=other_mode_available)
     if reason:
-        return {"market": None, "odds_history": build_odds_history(match_id, mode, odds_long, lv), "similar": None,
-                "cluster": None, "patterns": [], "unavailable_reason": reason}
+        return {"market": None, "odds_history": build_odds_history(match_id, mode, odds_long, lv, kickoff),
+                "similar": None, "cluster": None, "patterns": [], "patterns_meta": None, "unavailable_reason": reason}
     ol = _odds_long(match_id, odds_long)
-    return {"market": build_market_block(match_id, mode, lv, ol),
-            "odds_history": build_odds_history(match_id, mode, ol, lv),
+    return {"market": build_market_block(match_id, mode, lv, ol, kickoff),
+            "odds_history": build_odds_history(match_id, mode, ol, lv, kickoff),
             "similar": build_similar_block(match_id, mode, lv),
             "cluster": build_cluster_block(match_id, mode, lv),
             "patterns": build_patterns_block(match_id, mode, lv),
+            "patterns_meta": build_patterns_meta(match_id, mode, lv),
             "unavailable_reason": None}

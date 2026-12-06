@@ -100,10 +100,13 @@ export function ProbBars({
   probs,
   intervals,
   labels,
+  note,
 }: {
   probs: Probs3 | null | undefined;
   intervals?: Partial<Record<string, Interval>> | null;
   labels?: Record<string, string>;
+  /** Aralığın ne olduğunu anlatan not (ör. Model A interval_note); verilirse genel açıklamanın yerine geçer */
+  note?: string | null;
 }) {
   if (!probs) return <div className="text-sm text-ink-3">Olasılık yok</div>;
   const lab = labels ?? { home: "1 · Ev sahibi", draw: "X · Beraberlik", away: "2 · Deplasman" };
@@ -142,8 +145,12 @@ export function ProbBars({
           </div>
         );
       })}
-      {intervals && Object.keys(intervals).length ? (
-        <p className="text-xs text-ink-3">Beyaz bıyıklar belirsizlik aralığını gösterir.</p>
+      {intervals && OUTCOMES.some((o) => intervals[o]) ? (
+        <p className="text-xs text-ink-3">
+          {note
+            ? `Bıyıklar: ${note} Bu aralık yalnızca bu kaynağı yansıtır; toplam tahmin belirsizliği daha geniştir.`
+            : "Bıyıklar belirsizlik aralığını gösterir."}
+        </p>
       ) : null}
     </div>
   );

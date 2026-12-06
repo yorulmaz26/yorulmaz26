@@ -17,7 +17,7 @@ import {
   spct,
   timeTR,
 } from "@/lib/format";
-import type { Analysis, BookmakerQuote, ModelB, Pattern, SimilarMatch } from "@/lib/types";
+import type { Analysis, BookmakerQuote, ModelB, Pattern, PatternsMeta, SimilarMatch, SourceWeight } from "@/lib/types";
 import { CategoryLineChart, MeterBar, PairedDistBars, ProbBars, ProbStackBar } from "../charts";
 import { Badge, Card, EmptyState, KeyValues, Note, PatternStatusBadge, Segmented, Swatch, TableScroll, cx } from "../ui";
 import { MarketsCard, ScoresCard } from "./shared";
@@ -53,21 +53,50 @@ export function ModelBTab({ analysis }: { analysis: Analysis }) {
         doğrulanmış oran örüntülerini geçmişteki örneklem dışı tahminlerden öğrenilmiş ağırlıklarla birleştirir.
       </p>
 
+      {B.validation && B.validation.evaluated === false ? (
+        <section role="note" className="rounded-xl border border-warn/40 bg-warn/10 p-4" data-testid="model-b-validation-warning">
+          <h2 className="text-[0.95rem] font-semibold text-ink">Bu lig/mod için Model B geriye dönük doğrulanmadı</h2>
+          <p className="mt-1 text-sm text-ink-2">{B.validation.reason}</p>
+          <p className="mt-1 text-xs text-ink-3">
+            Aşağıdaki olasılıklar hesaplanabilir, ancak doğruluğu bu lig ve modda ölçülmedi; Model B&apos;nin Model A&apos;dan
+            iyi olduğu varsayılmamalıdır.
+          </p>
+        </section>
+      ) : null}
+
       <div className="grid gap-4 md:grid-cols-2">
         <Card title="1/X/2 olasılıkları" subtitle="Öğrenilmiş birleştirici çıktısı">
           <ProbBars probs={B.probs} />
+          <p className="mt-2 text-xs text-ink-3">
+            {B.uncertainty_note ?? "Model B için ayrı bir belirsizlik aralığı hesaplanmıyor."}
+          </p>
         </Card>
-        <MarketsCard markets={B.markets} expectedGoals={B.expected_goals} note="KG için piyasa oranı yoktur." />
+        <MarketsCard
+          markets={B.markets}
+          expectedGoals={B.expected_goals}
+          note={B.markets_note ?? "KG için piyasa oranı yoktur."}
+        />
       </div>
 
-      <ScoresCard matrix={B.score_matrix} scores={B.top_scores} homeName={homeName} awayName={awayName} />
+      <ScoresCard
+        matrix={B.score_matrix}
+        scores={B.top_scores}
+        homeName={homeName}
+        awayName={awayName}
+        note={
+          B.score_matrix_note ??
+          "Skor dağılımının biçimi Model A'nın Dixon-Coles matrisinden gelir; yalnızca 1X2, Üst 2.5 ve KG marjinalleri Model B'dir (IPF)."
+        }
+      />
+
+      <ValidationCard B={B} mode={analysis.analysis_mode} />
 
       <SourcesCard B={B} />
       <MarketCard B={B} />
       <OddsHistoryCard B={B} />
       <SimilarCard B={B} />
       <ClusterCard B={B} />
-      <PatternsCard patterns={B.patterns ?? []} />
+      <PatternsCard patterns={B.patterns ?? []} meta={B.patterns_meta ?? null} />
 
       <Card title="Açıklama">
         {B.explanation?.length ? (
@@ -86,9 +115,46 @@ export function ModelBTab({ analysis }: { analysis: Analysis }) {
 
 // ---------------- Kaynaklar ----------------
 
+function ValidationCard({ B, mode }: { B: ModelB; mode: string }) {
+  const v = B.validation;
+  if (!v) return null;
+  return (
+    <Card
+      title="Geriye dönük doğrulama bağlamı"
+      subtitle={`${mode === "closing" ? "Kapanış" : "Erken"} modu · ${v.period ?? DASH} · değerlendirme kümesi geneli (bu maça özgü değil)`}
+    >
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <Badge tone={v.evaluated ? "ok" : "warn"}>
+          {v.evaluated ? "Bu lig/mod testte değerlendirildi" : "Bu lig/mod testte yok"}
+        </Badge>
+      </div>
+      {v.reason ? <p className="text-sm text-ink-2">{v.reason}</p> : null}
+      {v.markets?.length ? (
+        <ul className="mt-2 space-y-1 text-sm text-ink-2">
+          {v.markets.map((x) => (
+            <li key={x.market}>
+              <span className="font-medium text-ink">{x.label}</span>
+              {isNum(x.n) ? <span className="text-xs text-ink-3"> (n={int(x.n)})</span> : null}: {x.text}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {v.ablation_note ? <p className="mt-2 text-xs text-ink-3">{v.ablation_note}</p> : null}
+      {v.scope_note ? <p className="mt-1 text-xs text-ink-3">{v.scope_note}</p> : null}
+    </Card>
+  );
+}
+
 function SourcesCard({ B }: { B: ModelB }) {
   const sources = B.sources ?? [];
   const maxW = Math.max(0.0001, ...sources.map((s) => (isNum(s.weight) ? Math.abs(s.weight) : 0)));
+  const sim = B.similar;
+  const knnShare =
+    sim && isNum(sim.effective_n) && isNum(sim.alpha) && sim.effective_n + sim.alpha > 0
+      ? sim.effective_n / (sim.effective_n + sim.alpha)
+      : null;
+  const fmtEffect = (e: SourceWeight["effect"]) =>
+    e ? OUT.map((o) => `${SHORT[o]} ${isNum(e[o]) ? spct(e[o]) : DASH}`).join(" · ") : null;
   return (
     <Card title="Kaynaklar ve öğrenilmiş ağırlıklar" subtitle="Ağırlıklar elle verilmez; geçmiş verideki örneklem dışı tahminlerden öğrenilir ve sıfır çıkabilir">
       {sources.length ? (
@@ -102,14 +168,34 @@ function SourcesCard({ B }: { B: ModelB }) {
                     <Swatch color={SOURCE_COLOR[s.key] ?? "#94a3b8"} />
                     <span className="min-w-0 truncate">{s.label}</span>
                     {isNum(s.n_active) ? <span className="text-xs text-ink-3">· {s.n_active} etkin örüntü</span> : null}
+                    {s.used === false ? <Badge className="ml-1">kullanılmadı</Badge> : null}
                   </div>
-                  <MeterBar
-                    value={isNum(s.weight) ? Math.abs(s.weight) : null}
-                    max={Math.max(maxW, 1)}
-                    color={SOURCE_COLOR[s.key] ?? "#94a3b8"}
-                    label={`${s.label} ağırlığı`}
-                    valueText={isNum(s.weight) ? pct(s.weight) : DASH}
-                  />
+                  {s.key === "patterns" && !isNum(s.weight) ? (
+                    <div className="rounded-md border border-line bg-surface-2 px-2 py-1.5 text-xs text-ink-2" data-testid="pattern-gamma">
+                      <div>
+                        Öğrenilmiş katsayı γ = <span className="tabular text-ink">{num(s.gamma, 4)}</span>
+                        {" · "}Model B olasılıklarına etkisi:{" "}
+                        <span className="tabular text-ink">
+                          {fmtEffect(s.effect) ?? (isNum(s.max_abs_effect) ? `en fazla ${spct(s.max_abs_effect)}` : DASH)}
+                        </span>
+                      </div>
+                      {s.note ? <p className="mt-1 text-ink-3">{s.note}</p> : null}
+                    </div>
+                  ) : (
+                    <MeterBar
+                      value={isNum(s.weight) ? Math.abs(s.weight) : null}
+                      max={Math.max(maxW, 1)}
+                      color={SOURCE_COLOR[s.key] ?? "#94a3b8"}
+                      label={`${s.label} ağırlığı`}
+                      valueText={isNum(s.weight) ? pct(s.weight) : DASH}
+                    />
+                  )}
+                  {s.key === "knn" && knnShare !== null ? (
+                    <p className="mt-0.5 text-[0.7rem] text-ink-3">
+                      Bu kaynağın olasılıkları piyasa olasılığına doğru düzgünleştirilir (α = {num(sim!.alpha, 0)}); benzer
+                      maçların kendi sonuç dağılımının payı ≈ {pct(knnShare, 1)}.
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -167,8 +253,11 @@ function SourcesCard({ B }: { B: ModelB }) {
         <KeyValues
           items={[
             { k: "Birleştirici", v: B.combiner?.method ?? DASH },
+            { k: "Alt model", v: B.combiner?.submodel ?? DASH },
+            { k: "Model türü", v: B.combiner?.basis ?? DASH },
             { k: "Eğitim dönemi", v: B.combiner?.trained_on ?? DASH },
             { k: "Eğitim örneği", v: int(B.combiner?.n_train) },
+            ...(B.combiner?.trained_at ? [{ k: "Eğitim zamanı", v: dateTime(B.combiner.trained_at) }] : []),
           ]}
         />
         {B.combiner?.note ? <p className="mt-2 text-xs text-ink-3">{B.combiner.note}</p> : null}
@@ -214,11 +303,87 @@ function MarketCard({ B }: { B: ModelB }) {
               </div>
               <KeyValues
                 items={[
-                  { k: "Kaynak", v: c.bookmaker ?? DASH },
+                  { k: "Kaynak", v: c.bookmaker_name ? `${c.bookmaker_name} (${c.bookmaker})` : (c.bookmaker ?? DASH) },
                   { k: "Yöntem", v: c.method_label ?? c.method ?? DASH },
                   { k: "Marj", v: pct(c.overround, 2) },
+                  ...(isNum(mk.n_bookmakers) || isNum(mk.n_aggregate_sources)
+                    ? [
+                        {
+                          k: "Oran kaynağı sayısı",
+                          v: `${int(mk.n_bookmakers)} şirket + ${int(mk.n_aggregate_sources)} toplu (ortalama/en yüksek)`,
+                        },
+                      ]
+                    : []),
                 ]}
               />
+              {c.selection_note ? <p className="text-xs text-ink-3">{c.selection_note}</p> : null}
+              {isNum(c.overround) && c.overround < 0 ? (
+                <p className="text-xs text-ink-3">
+                  Negatif marj: &ldquo;en yüksek oran&rdquo; serisi her sonuç için farklı şirketlerin en yüksek oranından
+                  derlenir; tek bir şirketin teklifi değildir.
+                </p>
+              ) : null}
+              {mk.movement && mk.early_consensus ? (
+                <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm" data-testid="odds-movement">
+                  <div className="mb-1 flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-ink">Erken → kapanış hareketi</span>
+                    {mk.movement.sharp != null ? (
+                      <Badge tone={mk.movement.sharp ? "warn" : "neutral"}>
+                        {mk.movement.sharp ? "Belirgin hareket" : "Belirgin hareket yok"}
+                      </Badge>
+                    ) : null}
+                  </div>
+                  <TableScroll label="Erken ve kapanış konsensüsü">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Aşama</th>
+                          {OUT.map((o) => (
+                            <th key={o} scope="col" className="num">
+                              {SHORT[o]}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row" className="!bg-transparent font-medium text-ink">
+                            Erken ({mk.early_consensus.bookmaker ?? DASH})
+                          </th>
+                          {OUT.map((o) => (
+                            <td key={o} className="num">
+                              {pct(mk.early_consensus?.probs?.[o])}
+                            </td>
+                          ))}
+                        </tr>
+                        <tr>
+                          <th scope="row" className="!bg-transparent font-medium text-ink">
+                            Kapanış ({c.bookmaker ?? DASH})
+                          </th>
+                          {OUT.map((o) => (
+                            <td key={o} className="num">
+                              {pct(c.probs?.[o])}
+                            </td>
+                          ))}
+                        </tr>
+                        <tr>
+                          <th scope="row" className="!bg-transparent font-medium text-ink">
+                            Değişim ({mk.movement.bookmaker ?? DASH})
+                          </th>
+                          {OUT.map((o) => (
+                            <td key={o} className="num">
+                              {spct(mk.movement?.probs_change?.[o])}
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </TableScroll>
+                  <p className="mt-1 text-xs text-ink-3">
+                    Değişim, aynı şirketin erken ve kapanış marjsız olasılıkları arasındaki farktır (yüzde puan).
+                  </p>
+                </div>
+              ) : null}
             </>
           ) : (
             <EmptyState title="Konsensüs yok" />
@@ -239,7 +404,14 @@ function MarketCard({ B }: { B: ModelB }) {
                   <div className="font-semibold text-ink">{odds(mk.ou25.odds?.under)}</div>
                   <div className="text-xs text-ink-2">marjsız {pct(mk.ou25.probs?.under)}</div>
                 </div>
-                {mk.ou25.bookmaker ? <p className="col-span-2 text-xs text-ink-3">Kaynak: {mk.ou25.bookmaker}</p> : null}
+                {mk.ou25.bookmaker ? (
+                  <p className="col-span-2 text-xs text-ink-3">
+                    Kaynak: {mk.ou25.bookmaker_name ? `${mk.ou25.bookmaker_name} (${mk.ou25.bookmaker})` : mk.ou25.bookmaker}
+                    {mk.ou25.phase ? ` · ${phaseLabel(mk.ou25.phase)}` : ""}
+                    {mk.ou25.method ? ` · yöntem ${mk.ou25.method}` : ""}
+                  </p>
+                ) : null}
+                {mk.ou25.note ? <p className="col-span-2 text-xs text-ink-3">{mk.ou25.note}</p> : null}
               </div>
             ) : (
               <p className="text-sm text-ink-3">Alt/Üst 2.5 oranı yok.</p>
@@ -549,7 +721,8 @@ function SimilarCard({ B }: { B: ModelB }) {
           />
           {s.smoothed ? (
             <p className="mt-2 text-xs text-ink-3">
-              Düzgünleştirilmiş dağılım (Dirichlet önseli): 1 {pct(s.smoothed.home)} · X {pct(s.smoothed.draw)} · 2{" "}
+              Model B&apos;ye giren, piyasa olasılığına doğru düzgünleştirilmiş dağılım (Dirichlet önseli
+              {isNum(s.alpha) ? `, α = ${num(s.alpha, 0)}` : ""}): 1 {pct(s.smoothed.home)} · X {pct(s.smoothed.draw)} · 2{" "}
               {pct(s.smoothed.away)}
             </p>
           ) : null}
@@ -575,8 +748,14 @@ function SimilarCard({ B }: { B: ModelB }) {
             ) : null}
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <MiniStat label="Üst 2.5 sıklığı" value={pct(s.over25_rate)} />
-            <MiniStat label="KG Var sıklığı" value={pct(s.btts_rate)} />
+            <MiniStat
+              label="Üst 2.5 sıklığı"
+              value={isNum(s.over25_smoothed) ? `${pct(s.over25_rate)} (düz. ${pct(s.over25_smoothed)})` : pct(s.over25_rate)}
+            />
+            <MiniStat
+              label="KG Var sıklığı"
+              value={isNum(s.btts_smoothed) ? `${pct(s.btts_rate)} (düz. ${pct(s.btts_smoothed)})` : pct(s.btts_rate)}
+            />
           </div>
           <div>
             <h3 className="mb-1.5 text-sm font-semibold text-ink">Benzer maçların skor dağılımı</h3>
@@ -717,14 +896,21 @@ function ClusterCard({ B }: { B: ModelB }) {
     <Card title="Oran profili kümesi" subtitle="Açıklayıcı bilgi: maçın oran profilinin düştüğü küme ve kümedeki sonuç sapması">
       {c ? (
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <KeyValues
-            items={[
-              { k: "Küme", v: `${c.label} (#${c.id})` },
-              { k: "Kümedeki maç", v: int(c.n) },
-            ]}
-          />
+          <div className="space-y-2">
+            <KeyValues
+              items={[
+                { k: "Küme", v: `${c.label} (#${c.id})` },
+                { k: "Kümedeki maç", v: int(c.n) },
+                { k: "Sapma testi", v: isNum(c.p_value) ? `χ² = ${num(c.chi2, 2)} · p = ${num(c.p_value, 4)}` : DASH },
+                ...(isNum(c.over25_rate)
+                  ? [{ k: "Üst 2.5 (gerçekleşen / ima edilen)", v: `${pct(c.over25_rate)} / ${pct(c.over25_implied)}` }]
+                  : []),
+              ]}
+            />
+          </div>
           <PairedDistBars
             a={c.outcome_dist}
+            aCi={c.outcome_ci}
             b={c.implied_dist}
             aLabel="Kümede gerçekleşen"
             bLabel="Oranların ima ettiği"
@@ -733,6 +919,12 @@ function ClusterCard({ B }: { B: ModelB }) {
       ) : (
         <EmptyState title="Küme bilgisi yok" />
       )}
+      {c ? (
+        <p className="mt-3 text-xs text-ink-3">
+          {c.note ? `${c.note} ` : ""}Kümeler açıklayıcıdır, Model B&apos;ye girmez ve kesin sonuç göstermez; büyük kümelerde
+          küçük sapmalar da anlamlı (küçük p) çıkabilir.
+        </p>
+      ) : null}
     </Card>
   );
 }
@@ -743,9 +935,19 @@ export function PatternCard({ p, showApplies = true }: { p: Pattern; showApplies
   return (
     <li className="rounded-lg border border-line bg-surface-2 p-3">
       <p className="text-sm font-medium text-ink">{p.description}</p>
+      {p.summary ? <p className="mt-0.5 text-xs text-ink-2">{p.summary}</p> : null}
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-        <Badge tone="info">Sonuç: {resultLabel(p.outcome)}</Badge>
-        <PatternStatusBadge status={p.status} label={p.status_label} />
+        <Badge tone="info">Sonuç: {p.outcome_label ?? resultLabel(p.outcome)}</Badge>
+        <PatternStatusBadge
+          status={p.status}
+          label={p.status === "dogrulandi" && p.holdout_corrected === false ? null : p.status_label}
+          holdoutCorrected={p.holdout_corrected}
+        />
+        {p.used_in_model_b ? (
+          <Badge tone="accent" title="Bu maçta Model B'nin örüntü teriminde kullanıldı (etkisi γ katsayısıyla ölçeklenir)">
+            Model B&apos;ye girdi
+          </Badge>
+        ) : null}
         {showApplies && p.applies != null ? (
           <Badge tone={p.applies ? "accent" : "neutral"}>
             <span aria-hidden>{p.applies ? "●" : "○"}</span> {p.applies ? "Bu maça uyuyor" : "Bu maça uymuyor"}
@@ -760,7 +962,13 @@ export function PatternCard({ p, showApplies = true }: { p: Pattern; showApplies
         <PStat k="q (BH)" v={num(p.q_value, 3)} />
         <PStat
           k="Holdout"
-          v={p.holdout ? `n ${int(p.holdout.n)} · etki ${spct(p.holdout.effect)} · p ${num(p.holdout.p_value, 3)}` : DASH}
+          v={
+            p.holdout
+              ? `n ${int(p.holdout.n)} · etki ${spct(p.holdout.effect)} · p ${num(p.holdout.p_value, 3)}${
+                  isNum(p.holdout.q_value) ? ` · q (BH) ${num(p.holdout.q_value, 3)}` : " · holdout'ta çoklu test düzeltmesi yok"
+                }`
+              : DASH
+          }
           wide
         />
       </dl>
@@ -777,14 +985,17 @@ function PStat({ k, v, wide }: { k: string; v: string; wide?: boolean }) {
   );
 }
 
-function PatternsCard({ patterns }: { patterns: Pattern[] }) {
+function PatternsCard({ patterns, meta }: { patterns: Pattern[]; meta: PatternsMeta | null }) {
   const [onlyApplies, setOnlyApplies] = useState(false);
   const list = onlyApplies ? patterns.filter((p) => p.applies) : patterns;
-  const nApplies = patterns.filter((p) => p.applies).length;
+  const nAppliesShown = patterns.filter((p) => p.applies).length;
+  const nApplies = isNum(meta?.n_applies) ? (meta!.n_applies as number) : nAppliesShown;
+  const hs = meta?.holdout;
+  const anyUncorrectedValidated = patterns.some((p) => p.status === "dogrulandi" && p.holdout_corrected === false);
   return (
     <Card
       title="Bulunan ilişkiler (oran örüntüleri)"
-      subtitle="Çoklu test düzeltmesi (Benjamini–Hochberg) ve sonraki dönemde bağımsız doğrulama. Yalnızca &ldquo;Doğrulandı&rdquo; olanlar Model B'ye girer."
+      subtitle="Çoklu test düzeltmesi (Benjamini–Hochberg) ve sonraki dönemde bağımsız doğrulama. Yalnızca “Doğrulandı” olanlar Model B'ye girer; etkisi öğrenilmiş γ katsayısıyla ölçeklenir ve sıfır çıkabilir."
       actions={
         patterns.length ? (
           <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-ink-2">
@@ -794,11 +1005,17 @@ function PatternsCard({ patterns }: { patterns: Pattern[] }) {
               onChange={(e) => setOnlyApplies(e.target.checked)}
               className="h-4 w-4 accent-[#9887ef]"
             />
-            Yalnızca bu maça uyanlar ({nApplies})
+            Yalnızca bu maça uyanlar ({nApplies === nAppliesShown ? nApplies : `${nAppliesShown} / ${nApplies}`})
           </label>
         ) : null
       }
     >
+      {meta?.truncated ? (
+        <p className="mb-2 text-xs text-ink-3" data-testid="patterns-truncated">
+          Bu maç için listelenecek {int(meta.n_listed_total)} örüntünün ilk {int(meta.n_shown ?? meta.max_items)} tanesi
+          gösteriliyor (bu maça uyan: {int(meta.n_applies)}, bunlardan doğrulanmış: {int(meta.n_applies_validated)}).
+        </p>
+      ) : null}
       {list.length ? (
         <ul className="space-y-2">
           {list.map((p) => (
@@ -812,6 +1029,14 @@ function PatternsCard({ patterns }: { patterns: Pattern[] }) {
             : "Bu maç için raporlanan oran örüntüsü bulunmuyor."}
         </EmptyState>
       )}
+      {hs && hs.holdout_corrected === false && isNum(hs.n_holdout_tested) && hs.n_holdout_tested > 0 ? (
+        <p className="mt-3 rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-xs text-ink-2" data-testid="holdout-chance-note">
+          Bu katmandaki örüntü tablosu, holdout aşamasında çoklu test düzeltmesi yapılmadan üretildi: holdout&apos;a taşınan{" "}
+          {int(hs.n_holdout_tested)} adayın {int(hs.n_holdout_p05)} tanesi p &lt; 0,05 verdi; hiçbir gerçek etki olmasaydı
+          beklenen sayı ≈ {num(hs.expected_chance_holdout, 1)}. BH düzeltmesiyle holdout&apos;u geçen: {int(hs.n_holdout_bh)}.
+          {anyUncorrectedValidated ? " Bu nedenle “Doğrulandı (düzeltmesiz holdout)” rozetli örüntüler şans düzeyinden ayırt edilemez." : ""}
+        </p>
+      ) : null}
       <p className="mt-3 text-xs text-ink-3">
         Örüntüler kesin sonuç vermez; geçmişte gözlenen istatistiksel ilişkilerdir ve gelecekte tekrar etmeyebilir. n &lt; 150
         olan hücreler en fazla &ldquo;Yetersiz örnek&rdquo; olabilir.

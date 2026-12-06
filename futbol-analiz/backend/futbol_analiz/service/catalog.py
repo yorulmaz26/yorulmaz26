@@ -143,8 +143,15 @@ def teams(league_code: str, engine=None, elo: dict[int, float] | None = None) ->
              "n_upcoming": int(r["n_upcoming"])} for r in rows]
 
 
-def _match_obj(r, analysis_ids: set[int] | None) -> dict[str, Any]:
+def _match_obj(r, analysis_ids: set[int] | None, now: datetime | None = None) -> dict[str, Any]:
+    """`analysis_ids`: analizi üretilebilen maç kimlikleri; verilmezse `has_analysis` null (bilinmiyor) döner."""
     played = r["status"] == "played"
+    now = now or datetime.now(timezone.utc)
+    ko = r["kickoff_utc"]
+    if isinstance(ko, datetime) and ko.tzinfo is None:
+        ko = ko.replace(tzinfo=timezone.utc)
+    md = r["match_date"]
+    started = (ko <= now) if isinstance(ko, datetime) else (isinstance(md, date) and md < now.date())
     return {
         "id": int(r["id"]), "league_code": r["league_code"], "league_name": r["league_name"],
         "country": r["country"], "season": r["season"], "date": _iso(r["match_date"]),
@@ -154,7 +161,9 @@ def _match_obj(r, analysis_ids: set[int] | None) -> dict[str, Any]:
         "score": ({"home": r["fthg"], "away": r["ftag"], "ht_home": r["hthg"], "ht_away": r["htag"]}
                   if played else None),
         "has_odds": bool(r["has_odds"]),
-        "has_analysis": True if analysis_ids is None else int(r["id"]) in analysis_ids,
+        "has_analysis": None if analysis_ids is None else int(r["id"]) in analysis_ids,
+        # Başlama saati geçmiş ama sonucu henüz kaynağa işlenmemiş maç
+        "result_pending": bool(not played and started),
     }
 
 
@@ -201,6 +210,24 @@ def match_by_id(match_id: int, engine=None) -> dict[str, Any] | None:
     return _match_obj(r, None) if r else None
 
 
+def match_odds_summary(match_id: int, engine=None) -> dict[str, dict[str, int]]:
+    """Maçın 1X2 oranları, faz başına: bireysel şirket sayısı (`n_bk`) ve toplu kaynak sayısı (`n_agg`: AVG/MAX)."""
+    engine = engine or get_engine()
+    q = text("""
+        SELECT q.phase,
+               count(DISTINCT q.bookmaker_id) FILTER (WHERE b.kind <> 'aggregate') AS n_bk,
+               count(DISTINCT q.bookmaker_id) FILTER (WHERE b.kind = 'aggregate') AS n_agg
+        FROM odds_quotes q JOIN bookmakers b ON b.id = q.bookmaker_id
+        WHERE q.match_id = :id AND q.market = '1X2'
+        GROUP BY q.phase
+    """)
+    out = {ph: {"n_bk": 0, "n_agg": 0} for ph in ("early", "closing", "collected")}
+    with engine.connect() as conn:
+        for ph, nb, na in conn.execute(q, {"id": int(match_id)}):
+            out[str(ph)] = {"n_bk": int(nb or 0), "n_agg": int(na or 0)}
+    return out
+
+
 def data_quality(engine=None) -> dict[str, Any]:
     engine = engine or get_engine()
 
@@ -219,7 +246,9 @@ def data_quality(engine=None) -> dict[str, Any]:
                    count(DISTINCT q.match_id) FILTER (WHERE q.phase='early') AS early_m,
                    count(DISTINCT q.match_id) FILTER (WHERE q.phase='closing') AS closing_m,
                    count(*) FILTER (WHERE q.phase='early' AND b.kind <> 'aggregate')::float
-                     / NULLIF(count(DISTINCT q.match_id) FILTER (WHERE q.phase='early'), 0) AS bk_avg
+                     / NULLIF(count(DISTINCT q.match_id) FILTER (WHERE q.phase='early'), 0) AS bk_avg,
+                   count(*) FILTER (WHERE q.phase='closing' AND b.kind <> 'aggregate')::float
+                     / NULLIF(count(DISTINCT q.match_id) FILTER (WHERE q.phase='closing'), 0) AS bk_avg_closing
             FROM odds_quotes q JOIN matches m ON m.id = q.match_id JOIN leagues l ON l.id = m.league_id
             JOIN bookmakers b ON b.id = q.bookmaker_id
             WHERE q.market = '1X2' AND m.status = 'played'
@@ -232,6 +261,9 @@ def data_quality(engine=None) -> dict[str, Any]:
                 "SELECT source_code, started_at, finished_at, status, stats FROM ingest_runs "
                 "ORDER BY id DESC LIMIT 10")).mappings().all()
             counts = {k: conn.execute(text(f"SELECT count(*) FROM {k}")).scalar() for k in ("injuries", "lineups", "weather")}
+        from ..features.availability import source_reason
+
+        srcs = {x["code"]: x for x in sources(engine)}
         order = {c: i for i, c in enumerate(ALL_LEAGUES)}
         lg = []
         for code, b in base.items():
@@ -241,7 +273,11 @@ def data_quality(engine=None) -> dict[str, Any]:
                        "with_stats": round(float(b["with_stats"] or 0), 4), "with_xg": round(float(b["with_xg"] or 0), 4),
                        "with_early_odds": round((o.get("early_m") or 0) / n, 4),
                        "with_closing_odds": round((o.get("closing_m") or 0) / n, 4),
-                       "bookmakers_avg": round(float(o.get("bk_avg") or 0), 2)})
+                       # erken oranı olmayan liglerde (ek ligler) ortalama kapanış oranlarından
+                       "bookmakers_avg": round(float(o.get("bk_avg") or o.get("bk_avg_closing") or 0), 2),
+                       "bookmakers_avg_phase": "early" if o.get("bk_avg") else ("closing" if o.get("bk_avg_closing") else None),
+                       "bookmakers_avg_early": round(float(o.get("bk_avg") or 0), 2),
+                       "bookmakers_avg_closing": round(float(o.get("bk_avg_closing") or 0), 2)})
         lg.sort(key=lambda x: order.get(x["code"], 999))
         variables = [
             {"key": "results", "label": "Sonuçlar ve skorlar", "status": "ok", "source": "football-data.co.uk",
@@ -256,17 +292,18 @@ def data_quality(engine=None) -> dict[str, Any]:
              "detail": "Geçmişte yalnızca erken ve kapanış; gelecek maçlarda toplayıcı çalıştıkça birikir"},
             {"key": "injuries", "label": "Sakatlık ve cezalı oyuncular",
              "status": "ok" if counts["injuries"] else "yok", "source": "API-Football",
-             "detail": f"{counts['injuries']} kayıt" if counts["injuries"] else "Kaynak erişilemedi (API-Football hesabı askıda)"},
+             "detail": f"{counts['injuries']} kayıt" if counts["injuries"] else source_reason("api-football", srcs)},
             {"key": "lineups", "label": "İlk 11 ve oyuncu performansı",
              "status": "ok" if counts["lineups"] else "yok", "source": "API-Football",
-             "detail": f"{counts['lineups']} kayıt" if counts["lineups"] else "Kaynak erişilemedi (API-Football hesabı askıda)"},
+             "detail": f"{counts['lineups']} kayıt" if counts["lineups"] else source_reason("api-football", srcs)},
             {"key": "weather", "label": "Hava durumu ve saha koşulları",
              "status": "ok" if counts["weather"] else "yok", "source": "Open-Meteo",
-             "detail": f"{counts['weather']} kayıt" if counts["weather"] else "Kaynak yapılandırılmadı / ağ erişimi yok; stadyum koordinatları gerekli"},
+             "detail": (f"{counts['weather']} kayıt" if counts["weather"] else
+                        source_reason("open-meteo", srcs) + " Stadyum koordinatları dosyası gerekir.")},
             {"key": "tactics", "label": "Taktiksel eşleşme", "status": "kismi", "source": "Türetilmiş",
              "detail": "Gerçek taktik veri yok; şut/korner/faul profillerinden istatistiksel stil eşleşmesi"},
         ]
-        return {"leagues": lg, "variables": variables, "sources": sources(engine),
+        return {"leagues": lg, "variables": variables, "sources": list(srcs.values()),
                 "ingest_runs": [{"source": r["source_code"], "started_at": _iso(r["started_at"]),
                                  "finished_at": _iso(r["finished_at"]), "status": r["status"],
                                  "stats": r["stats"]} for r in runs]}

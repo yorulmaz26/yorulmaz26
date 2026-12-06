@@ -83,7 +83,10 @@ export interface Match {
   status: string; // scheduled | played | ...
   score: MatchScore | null;
   has_odds: boolean;
-  has_analysis: boolean;
+  // true: analiz üretilebilir; false: üretilemez (ör. örneklem dışı tahmini yok); null: bilinmiyor
+  has_analysis: boolean | null;
+  // Başlama saati geçmiş ama sonucu henüz yüklenmemiş maç
+  result_pending?: boolean | null;
 }
 
 export type MatchStatusFilter = "upcoming" | "played";
@@ -110,18 +113,32 @@ export interface ComponentResult {
   extra?: Record<string, number | string | null> | null;
 }
 
+export interface StackingWeight {
+  component: string;
+  label: string;
+  weight: number | null;
+  coef?: number | null;
+}
+
 export interface StackingInfo {
   method?: string | null;
   trained_on?: string | null;
   n_train?: number | null;
-  weights?: { component: string; label: string; weight: number | null }[] | null;
+  weights?: StackingWeight[] | null;
+  weights_note?: string | null;
+  over25_weights?: StackingWeight[] | null;
+  btts_weights?: StackingWeight[] | null;
+  C?: number | null;
+  temperature?: number | null;
+  mode?: string | null; // "canlı" | "örneklem dışı (walk-forward)"
 }
 
 export interface Uncertainty {
   level: string | null; // düşük | orta | yüksek
   entropy?: number | null;
   component_spread?: number | null;
-  intervals?: Partial<Record<Outcome, Interval>> | null;
+  intervals?: Partial<Record<Outcome | "over_2_5" | "btts_yes", Interval>> | null;
+  interval_note?: string | null;
   notes?: string[] | null;
 }
 
@@ -140,6 +157,7 @@ export interface StatWindow {
   xg_for_avg?: number | null;
   xg_against_avg?: number | null;
   xg_kind?: XgKind | null;
+  xg_n_real?: number | null;
   shots_avg?: number | null;
   sot_avg?: number | null;
 }
@@ -154,6 +172,9 @@ export interface TeamStats {
   windows?: StatWindow[] | null;
   form_string?: string | null;
   trend?: { points_5_vs_20?: number | null; label?: string | null } | null;
+  n_teams_in_league?: number | null;
+  n_matches_total?: number | null;
+  density_note?: string | null;
 }
 
 export interface H2H {
@@ -190,6 +211,7 @@ export interface ModelA {
   expected_goals?: { home: number | null; away: number | null } | null;
   top_scores?: ScoreProb[] | null;
   score_matrix?: (number | null)[][] | null;
+  score_matrix_note?: string | null;
   components?: ComponentResult[] | null;
   stacking?: StackingInfo | null;
   uncertainty?: Uncertainty | null;
@@ -204,15 +226,69 @@ export interface SourceWeight {
   key: string;
   label: string;
   probs: Probs3 | null;
+  // Havuz eşdeğeri pay (öğrenilmiş katsayılardan); örüntü kaynağında null — onun yerine gamma
   weight: number | null;
+  raw_weight?: number | null;
+  used?: boolean | null;
   n_active?: number | null;
+  // Yalnızca örüntü kaynağı: öğrenilmiş katsayı, beklenen sapma ve Model B olasılıklarına gerçek etkisi
+  gamma?: number | null;
+  deviation?: Partial<Probs3> | null;
+  effect?: Probs3 | null;
+  max_abs_effect?: number | null;
+  note?: string | null;
 }
 
 export interface CombinerInfo {
   method?: string | null;
+  submodel?: string | null; // tam | benzer maçlar olmadan | ...
   trained_on?: string | null;
   n_train?: number | null;
+  trained_at?: string | null;
+  basis?: string | null; // canlı | walk-forward
+  coverage?: string | null; // "dogrulanmamis": bu lig/mod geriye dönük testte yok
   note?: string | null;
+}
+
+export interface ValidationMarket {
+  market: string;
+  label: string;
+  period?: string | null;
+  n?: number | null;
+  text: string;
+}
+
+export interface ModelBValidation {
+  evaluated: boolean;
+  reason?: string | null;
+  league_kind?: string | null;
+  period?: string | null;
+  markets?: ValidationMarket[] | null;
+  ablation_note?: string | null;
+  scope_note?: string | null;
+}
+
+export interface HoldoutSummary {
+  holdout_corrected?: boolean | null;
+  n_holdout_tested?: number | null;
+  n_holdout_p05?: number | null;
+  expected_chance_holdout?: number | null;
+  n_holdout_bh?: number | null;
+  min_holdout_q?: number | null;
+  holdout_same_direction?: number | null;
+  holdout_median_p?: number | null;
+}
+
+export interface PatternsMeta {
+  n_listed_total?: number | null;
+  n_applies?: number | null;
+  n_applies_validated?: number | null;
+  n_shown?: number | null;
+  truncated?: boolean | null;
+  max_items?: number | null;
+  discovery_period?: [string, string] | null;
+  holdout_period?: [string, string] | null;
+  holdout?: HoldoutSummary | null;
 }
 
 export interface OddsTriple {
@@ -235,10 +311,13 @@ export interface MarketInfo {
   phase?: string | null;
   consensus?: {
     bookmaker?: string | null;
+    bookmaker_name?: string | null;
     method?: string | null;
     method_label?: string | null;
     overround?: number | null;
     probs?: Probs3 | null;
+    odds?: OddsTriple | null;
+    selection_note?: string | null;
   } | null;
   methods?: { method: string; label: string; probs: Probs3 | null }[] | null;
   bookmakers?: BookmakerQuote[] | null;
@@ -246,8 +325,23 @@ export interface MarketInfo {
     odds?: { over: number | null; under: number | null } | null;
     probs?: { over: number | null; under: number | null } | null;
     bookmaker?: string | null;
+    bookmaker_name?: string | null;
+    method?: string | null;
+    phase?: string | null;
+    note?: string | null;
   } | null;
   profile?: { key: string; label: string; value: number | string | boolean | null }[] | null;
+  // Tek tek şirket sayısı ve toplu kaynak (AVG/MAX) sayısı
+  n_bookmakers?: number | null;
+  n_aggregate_sources?: number | null;
+  // Yalnızca kapanış modunda ve veri varsa dolu; yoksa null
+  early_consensus?: { probs?: Probs3 | null; bookmaker?: string | null; method?: string | null } | null;
+  movement?: {
+    bookmaker?: string | null;
+    probs_change?: Probs3 | null;
+    magnitude?: number | null;
+    sharp?: boolean | null;
+  } | null;
 }
 
 export interface OddsPoint {
@@ -282,6 +376,8 @@ export interface SimilarMatch {
   score: string | null;
   result: "H" | "D" | "A" | string | null;
   distance: number | null;
+  fair?: Probs3 | null;
+  weight?: number | null;
 }
 
 export interface SimilarInfo {
@@ -289,20 +385,28 @@ export interface SimilarInfo {
   k?: number | null;
   metric?: string | null;
   metric_label?: string | null;
+  kernel?: string | null;
+  alpha?: number | null;
+  features?: string[] | null;
+  index_cutoff?: string | null;
   effective_n?: number | null;
   mean_distance?: number | null;
   outcome_dist?: Probs3 | null;
   outcome_ci?: Partial<Record<Outcome, Interval>> | null;
   implied_dist?: Probs3 | null;
   smoothed?: Probs3 | null;
+  smoothed_ci?: Partial<Record<Outcome, Interval>> | null;
   deviation_test?: {
     chi2?: number | null;
+    df?: number | null;
     p_value?: number | null;
     significant?: boolean | null;
     text?: string | null;
   } | null;
   over25_rate?: number | null;
+  over25_smoothed?: number | null;
   btts_rate?: number | null;
+  btts_smoothed?: number | null;
   score_dist?: { score: string; p: number }[] | null;
   matches?: SimilarMatch[] | null;
 }
@@ -312,7 +416,14 @@ export interface ClusterInfo {
   label: string;
   n?: number | null;
   outcome_dist?: Probs3 | null;
+  outcome_ci?: Partial<Record<Outcome, Interval>> | null;
   implied_dist?: Probs3 | null;
+  chi2?: number | null;
+  p_value?: number | null;
+  over25_rate?: number | null;
+  over25_implied?: number | null;
+  fit_end?: string | null;
+  note?: string | null;
 }
 
 export type PatternStatus = "dogrulandi" | "dogrulanamadi" | "yetersiz_ornek" | "anlamsiz" | string;
@@ -321,15 +432,31 @@ export interface Pattern {
   key: string;
   description: string;
   outcome: string; // H | D | A | O25 ...
+  outcome_label?: string | null;
+  summary?: string | null;
   n_discovery?: number | null;
   observed_rate?: number | null;
   expected_rate?: number | null;
   effect?: number | null;
+  p_value?: number | null;
   q_value?: number | null;
-  holdout?: { n?: number | null; effect?: number | null; p_value?: number | null } | null;
+  p_bonferroni?: number | null;
+  holdout?: {
+    n?: number | null;
+    effect?: number | null;
+    p_value?: number | null;
+    q_value?: number | null; // holdout aşamasında BH düzeltmeli q (eski dosyalarda yok)
+    observed_rate?: number | null;
+    expected_rate?: number | null;
+  } | null;
   status: PatternStatus;
   status_label?: string | null;
+  // false: durum, holdout'ta çoklu test düzeltmesi olmadan üretilmiş eski ölçütle belirlendi
+  holdout_corrected?: boolean | null;
   applies?: boolean | null;
+  used_in_model_b?: boolean | null;
+  discovery_period?: [string, string] | null;
+  holdout_period?: [string, string] | null;
 }
 
 export interface ModelB {
@@ -338,13 +465,19 @@ export interface ModelB {
   expected_goals?: { home: number | null; away: number | null } | null;
   top_scores?: ScoreProb[] | null;
   score_matrix?: (number | null)[][] | null;
+  score_matrix_note?: string | null;
+  ipf_residual?: number | null;
   sources?: SourceWeight[] | null;
   combiner?: CombinerInfo | null;
+  validation?: ModelBValidation | null;
   market?: MarketInfo | null;
   odds_history?: OddsHistory | null;
   similar?: SimilarInfo | null;
   cluster?: ClusterInfo | null;
   patterns?: Pattern[] | null;
+  patterns_meta?: PatternsMeta | null;
+  markets_note?: string | null;
+  uncertainty_note?: string | null;
   explanation?: string[] | null;
 }
 
@@ -367,6 +500,7 @@ export interface MatchDataQuality {
   score: number | null;
   level: string | null; // iyi | orta | zayıf
   items?: DataQualityItem[] | null;
+  score_note?: string | null;
 }
 
 export interface Analysis {
@@ -375,6 +509,8 @@ export interface Analysis {
   data_cutoff?: string | null;
   analysis_mode: AnalysisMode | string;
   mode_note?: string | null;
+  // live_model: gelecek maç, canlı modeller; walk_forward_oos: oynanmış maç, maçtan önce eğitilmiş modellerin çıktısı
+  analysis_basis?: "live_model" | "walk_forward_oos" | string | null;
   model_a: ModelA;
   model_b: ModelB | null;
   model_b_unavailable_reason?: string | null;
@@ -404,7 +540,9 @@ export interface ComparisonTest {
   diff: number | null;
   ci: Interval | null;
   p_value: number | null;
+  p_holm?: number | null; // aile içi Holm düzeltmeli p
   verdict: string | null;
+  verdict_uncorrected?: string | null; // Holm düzeltmesi kararı değiştirdiyse eski karar
 }
 
 export interface BacktestResult {
@@ -456,6 +594,9 @@ export interface AblationRow {
   diff_vs_B: number | null;
   ci?: Interval | null;
   p_value?: number | null;
+  p_holm?: number | null;
+  verdict?: string | null;
+  verdict_uncorrected?: string | null;
 }
 
 export interface CombinerWeightsRow {
@@ -464,6 +605,7 @@ export interface CombinerWeightsRow {
   fold?: number;
   n_train?: number | null;
   weights: Record<string, number | null>;
+  pattern_gamma?: number | null;
 }
 
 export interface BacktestSummary {
@@ -524,25 +666,72 @@ export interface ResearchAnalysis {
   chart?: ResearchChart | null;
   tests?: ResearchTest[] | null;
   finding?: string | null;
+  available?: boolean | null;
+}
+
+export interface NullCheck {
+  kind: string; // resample | shuffle
+  label: string;
+  is_strict_null: boolean;
+  n_tests?: number | null;
+  n_significant_discovery?: number | null;
+  n_significant_bonferroni?: number | null;
+  n_validated?: number | null;
+  n_significant_non_probability?: number | null;
+  n_validated_non_probability?: number | null;
+  validated_examples?: Partial<Pattern>[] | null;
+}
+
+export interface MarketFoldRow {
+  fold: number;
+  season: string;
+  bookmaker: string;
+  bookmaker_name?: string | null;
+  method: string;
+  method_label?: string | null;
+  n_history?: number | null;
+  default?: boolean | null;
 }
 
 export interface ResearchSummary {
   run_id?: number | null;
   created_at?: string | null;
   mode?: string | null;
-  periods?: { discovery?: [string, string] | null; holdout?: [string, string] | null } | null;
+  mode_label?: string | null;
+  periods?: {
+    discovery?: [string, string] | null;
+    holdout?: [string, string] | null;
+    analysis?: [string, string] | null;
+  } | null;
+  market_selection?: {
+    phase?: string | null;
+    bookmaker?: string | null;
+    bookmaker_name?: string | null;
+    method?: string | null;
+    method_label?: string | null;
+    criterion?: string | null;
+    n?: number | null;
+  } | null;
+  market_by_fold?: MarketFoldRow[] | null;
   margin_methods?: { method: string; label: string; logloss: number | null; n?: number | null; chosen?: boolean | null }[] | null;
   analyses?: ResearchAnalysis[] | null;
-  multiple_testing?: {
+  multiple_testing?: ({
+    n_candidates?: number | null;
     n_tests?: number | null;
     method?: string | null;
     alpha?: number | null;
+    min_n?: number | null;
+    n_insufficient?: number | null;
     n_significant_discovery?: number | null;
+    n_significant_bonferroni?: number | null;
+    n_significant_holm?: number | null;
     n_validated?: number | null;
     n_failed_validation?: number | null;
     expected_false_discoveries?: number | null;
-    bonferroni_significant?: number | null;
-  } | null;
+    by_outcome?: Record<string, { tested?: number | null; significant?: number | null; validated?: number | null }> | null;
+  } & HoldoutSummary) | null;
+  null_check?: NullCheck[] | null;
+  notes?: string[] | null;
   patterns?: Pattern[] | null;
 }
 
@@ -557,6 +746,9 @@ export interface LeagueCoverage {
   with_early_odds: number | null;
   with_closing_odds: number | null;
   bookmakers_avg: number | null;
+  bookmakers_avg_phase?: string | null; // early | closing: bookmakers_avg hangi aşamadan
+  bookmakers_avg_early?: number | null;
+  bookmakers_avg_closing?: number | null;
 }
 
 export interface VariableAvailability {

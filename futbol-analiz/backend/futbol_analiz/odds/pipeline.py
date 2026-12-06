@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import get_settings
+from ..fsutil import joblib_dump_atomic, to_parquet_atomic, write_text_atomic
 from .common import MODE_LABELS, clean, fold_of, fold_start, to_ts
 from .margin import METHOD_LABELS
 from .market import BOOKMAKER_NAMES
@@ -67,7 +68,7 @@ def _season(y: int) -> str:
 
 
 def write_json(path: Path, data: Any) -> None:
-    path.write_text(json.dumps(clean(data), ensure_ascii=False), encoding="utf-8")
+    write_text_atomic(path, json.dumps(clean(data), ensure_ascii=False))
 
 
 # ----------------------------------------------------------------------------- girdiler
@@ -385,7 +386,7 @@ def generate_odds_oos(dataset, elo_df: pd.DataFrame | None, mode: str, first_fol
             "columns": list(out.columns),
         }
         if write:
-            out.to_parquet(_art(f"odds_oos_{mode}.parquet"), index=False)
+            to_parquet_atomic(out, _art(f"odds_oos_{mode}.parquet"), index=False)
             write_json(_art(f"odds_oos_{mode}_meta.json"), meta)
         _say(f"{mode}: OOS değerlendirme {json.dumps(clean({k: v for k, v in ev.items() if k != 'by_fold'}), ensure_ascii=False)}")
     out.attrs["meta"] = meta
@@ -455,7 +456,7 @@ def fit_live(dataset, elo_df: pd.DataFrame | None, mode: str, as_of: Any | None 
                 "clusters_by_fold": {int(y): c.k for y, c in cms_by_fold.items()},
                 "patterns_validated_current": int((regs[Y].table["status"] == "dogrulandi").sum()) if Y in regs else 0}
         if write:
-            joblib.dump(art, _art(f"odds_live_{mode}.joblib"), compress=3)
+            joblib_dump_atomic(art, _art(f"odds_live_{mode}.joblib"), compress=3)
             write_json(_art(f"odds_live_{mode}_meta.json"), meta)
         try:
             from . import report

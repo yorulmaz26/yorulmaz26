@@ -48,6 +48,11 @@ class MatchNotFound(LookupError):
     pass
 
 
+MODE_TR = {"early": "erken", "closing": "kapanış"}
+EXTRA_EARLY_NOTE = ("Bu ligde geçmiş erken oran olmadığından Model B erken modda geriye dönük doğrulanmadı; "
+                    "birleştirici, örüntüler ve benzer maçlar ana lig verisinden öğrenildi.")
+
+
 def _f(x: Any, nd: int = 4) -> float | None:
     try:
         v = float(x)
@@ -83,6 +88,13 @@ class _Ctx:
     b_oos: dict[str, pd.DataFrame] = field(default_factory=dict)
     odds_oos: dict[str, pd.DataFrame] = field(default_factory=dict)
     fold_combiners: dict[tuple[str, int], dict] = field(default_factory=dict)
+    bt_loaded: bool = False                                     # backtest.json okundu mu
+    bt_pairs: set[tuple[str, str]] = field(default_factory=set)  # geriye dönük testte değerlendirilen (lig, mod)
+    bt_leagues: list[str] | None = None                         # backtest yalnızca bu liglerle çalıştırıldıysa
+    bt_first_fold: dict[str, int] = field(default_factory=dict)
+    bt_seasons: dict[str, list[str]] = field(default_factory=dict)
+    bt_markets: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # mod → piyasa bazında özet
+    bt_ablation: dict[str, str] = field(default_factory=dict)   # mod → benzer maç + örüntü katkısı metni
 
 
 _LOCK = threading.RLock()
@@ -102,52 +114,115 @@ def _stamp() -> tuple:
     return tuple(out)
 
 
+def _build_ctx() -> _Ctx:
+    from ..model_a import pipeline as ap
+
+    need = [_art("model_a_live.joblib"), _art("model_a_oos.parquet"), _art("features.parquet")]
+    missing = [p.name for p in need if not p.exists()]
+    if missing:
+        # features.parquet yoksa _load_inputs özellik üretimini (Elo ayarı dahil) HTTP isteği içinde başlatırdı
+        raise AnalysisUnavailable(
+            "Model dosyaları bulunamadı (" + ", ".join(missing) + "). Sunucuda önce `python -m futbol_analiz "
+            "run-all` (ya da features → model-a-oos → odds-oos → model-b-backtest → train-live) çalıştırılmalı.")
+    matches, feats = ap._load_inputs(False)
+    a_live = ap.load_live()
+    a_oos = pd.read_parquet(_art("model_a_oos.parquet"))
+    rp = _art("model_a_report.json")
+    a_report = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
+    from ..leagues import ALL_LEAGUES
+
+    kinds = {c: lg.kind for c, lg in ALL_LEAGUES.items()} if isinstance(ALL_LEAGUES, dict) else \
+        {lg.code: lg.kind for lg in ALL_LEAGUES}
+    ctx = _Ctx(matches=matches, features=feats, a_live=a_live, a_oos=a_oos, a_report=a_report,
+               league_kind=kinds)
+    for m in MODES:
+        p = _art(f"model_b_live_{m}.joblib")
+        if p.exists():
+            ctx.b_live[m] = joblib.load(p)
+        p = _art(f"model_b_oos_{m}.parquet")
+        if p.exists():
+            ctx.b_oos[m] = pd.read_parquet(p)
+        p = _art(f"odds_oos_{m}.parquet")
+        if p.exists():
+            ctx.odds_oos[m] = pd.read_parquet(p)
+    bt = _art("backtest.json")
+    if bt.exists():
+        _load_backtest(ctx, json.loads(bt.read_text(encoding="utf-8")))
+    return ctx
+
+
+def _load_backtest(ctx: _Ctx, bt: dict[str, Any]) -> None:
+    from ..backtest import walk_forward as wf
+
+    ctx.bt_loaded = True
+    for w in bt.get("combiner_weights", []):
+        ctx.fold_combiners[(w["mode"], int(w["fold"]))] = w
+    ctx.bt_pairs = {(r["league_code"], r["mode"]) for r in bt.get("by_league", [])}
+    cfg = bt.get("config") or {}
+    ctx.bt_leagues = cfg.get("leagues") or None
+    ctx.bt_first_fold = {k: int(v) for k, v in (cfg.get("first_eval_fold") or {}).items()}
+    ctx.bt_seasons = cfg.get("test_seasons") or {}
+    if not any("p_holm" in c for r in bt.get("results", []) for c in r.get("comparisons", [])):
+        wf.annotate_multiplicity(bt)
+    for r in bt.get("results", []):
+        cm = {(c["a"], c["b"]): c for c in r.get("comparisons", []) if c.get("metric") == "logloss"}
+        ba, bm = cm.get(("B", "A")), cm.get(("B", "MARKET"))
+        if not ba:
+            continue
+        s = wf._sig_holm(ba, ba.get("p_holm"))
+        txt = ("Model B, Model A'dan daha iyi" if s < 0 else ("Model A, Model B'den daha iyi" if s > 0 else
+               "Model B ile Model A arasında anlamlı fark yok")) + f" (log-loss farkı B − A {wf.trs(ba['diff'])}"
+        txt += (f"; {wf._size(ba['diff'])})" if s else ")")
+        if bm:
+            s2 = wf._sig_holm(bm, bm.get("p_holm"))
+            txt += ("; piyasa referansına göre " + ({-1: "daha iyi", 1: "daha kötü", 0: "anlamlı fark yok"}[s2])
+                    + f" (B − piyasa {wf.trs(bm['diff'])}" + (f"; {wf._size(bm['diff'])})" if s2 else ")"))
+        elif r["market"] == "BTTS":
+            txt += "; KG için piyasa oranı olmadığından piyasa referansı yok"
+        ctx.bt_markets.setdefault(r["mode"], []).append(
+            {"market": r["market"], "label": wf.MARKET_LABELS.get(r["market"], r["market"]), "period": r.get("period"),
+             "n": r.get("n"), "text": txt + "."})
+    for a in bt.get("ablation", []):
+        if a.get("variant") != "market_and_a":
+            continue
+        s = wf._sig_holm(a, a.get("p_holm"))
+        ctx.bt_ablation[a["mode"]] = (
+            f"Geriye dönük testte benzer maçlar ve örüntülerin 'Model A + piyasa' varyantına ek katkısı "
+            f"{wf.trs(a['diff_vs_B'])} log-loss ("
+            + ("anlamlı ama " + wf._size(a["diff_vs_B"]) if s > 0 else "istatistiksel olarak ayırt edilemiyor")
+            + ").")
+
+
 def _load_ctx() -> _Ctx:
-    """Model dosyalarını bir kez yükler; dosyalar yeniden yazılırsa (refresh / train-live) otomatik yeniler."""
+    """Model dosyalarını bir kez yükler; dosyalar yeniden yazılırsa (refresh / train-live) otomatik yeniler.
+
+    Yeni bağlam yerel değişkende kurulur; yükleme başarısız olursa (ör. dosya yazılırken) önceki bağlam
+    korunur ve kullanılmaya devam eder. Önceki bağlam yoksa hata AnalysisUnavailable (503) olarak döner."""
     global _CTX, _CTX_STAMP
     with _LOCK:
         st = _stamp()
         if _CTX is not None and st == _CTX_STAMP:
             return _CTX
-        if _CTX is not None:
-            log.info("Model dosyaları değişti; analiz bağlamı yeniden yükleniyor")
-            _CTX = None
-            _clear_dependent_caches()
-        from ..model_a import pipeline as ap
-
-        need = [_art("model_a_live.joblib"), _art("model_a_oos.parquet")]
-        missing = [p.name for p in need if not p.exists()]
-        if missing:
+        try:
+            ctx = _build_ctx()
+        except AnalysisUnavailable:
+            if _CTX is not None:
+                log.warning("Model dosyaları eksik; önceki analiz bağlamı kullanılmaya devam ediyor")
+                return _CTX
+            raise
+        except Exception as e:
+            if _CTX is not None:
+                log.warning("Model dosyaları yeniden yüklenemedi (%s: %s); önceki bağlam kullanılıyor",
+                            type(e).__name__, e)
+                return _CTX
             raise AnalysisUnavailable(
-                "Model dosyaları bulunamadı (" + ", ".join(missing) + "). Sunucuda önce `python -m futbol_analiz "
-                "run-all` (ya da features → model-a-oos → odds-oos → model-b-backtest → train-live) çalıştırılmalı.")
-        matches, feats = ap._load_inputs(False)
-        a_live = ap.load_live()
-        a_oos = pd.read_parquet(_art("model_a_oos.parquet"))
-        rp = _art("model_a_report.json")
-        a_report = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
-        from ..leagues import ALL_LEAGUES
-
-        kinds = {c: lg.kind for c, lg in ALL_LEAGUES.items()} if isinstance(ALL_LEAGUES, dict) else \
-            {lg.code: lg.kind for lg in ALL_LEAGUES}
-        ctx = _Ctx(matches=matches, features=feats, a_live=a_live, a_oos=a_oos, a_report=a_report,
-                   league_kind=kinds)
-        for m in MODES:
-            p = _art(f"model_b_live_{m}.joblib")
-            if p.exists():
-                ctx.b_live[m] = joblib.load(p)
-            p = _art(f"model_b_oos_{m}.parquet")
-            if p.exists():
-                ctx.b_oos[m] = pd.read_parquet(p)
-            p = _art(f"odds_oos_{m}.parquet")
-            if p.exists():
-                ctx.odds_oos[m] = pd.read_parquet(p)
-        bt = _art("backtest.json")
-        if bt.exists():
-            for w in json.loads(bt.read_text(encoding="utf-8")).get("combiner_weights", []):
-                ctx.fold_combiners[(w["mode"], int(w["fold"]))] = w
+                f"Model dosyaları yüklenemedi ({type(e).__name__}). Dosyalar o anda yeniden yazılıyor olabilir; "
+                "biraz sonra tekrar deneyin.") from e
+        if _CTX is not None:
+            log.info("Model dosyaları değişti; analiz bağlamı yenilendi")
         _CTX = ctx
         _CTX_STAMP = st
+        _clear_dependent_caches()
         return ctx
 
 
@@ -159,6 +234,7 @@ def _clear_dependent_caches() -> None:
     except Exception:  # pragma: no cover
         pass
     _current_elo_cache.clear()
+    _available_cache.clear()
     catalog.clear_cache()
 
 
@@ -184,27 +260,52 @@ def models_trained_at() -> str | None:
     return max(stamps).strftime("%Y-%m-%dT%H:%M:%SZ") if stamps else None
 
 
-_current_elo_cache: dict[str, dict[int, float]] = {}
+_current_elo_cache: dict[str, tuple[Any, dict[int, float]]] = {}
+_available_cache: dict[str, tuple[Any, set[int]]] = {}
 
 
 def current_elo() -> dict[int, float]:
-    """Takım başına son oynanmış maçtan sonraki Elo (takım listeleri için)."""
-    if "v" in _current_elo_cache:
-        return _current_elo_cache["v"]
+    """Takım başına son oynanmış maçtan sonraki Elo (takım listeleri için). Önbellek, model bağlamının dosya
+    damgasına bağlıdır: refresh / train-live sonrası bayat kalmaz."""
     from ..features.builder import load_elo_params
     from ..features.elo import current_ratings
 
     try:
         ctx = _load_ctx()
-        matches = ctx.matches
+        matches, key = ctx.matches, _CTX_STAMP
     except AnalysisUnavailable:
+        ctx, matches, key = None, None, "db"
+    hit = _current_elo_cache.get("v")
+    if hit is not None and hit[0] == key:
+        return hit[1]
+    if matches is None:
         from ..data.loader import load_matches
 
         matches = load_matches()
     cr = current_ratings(matches, load_elo_params())
     out = {int(t): round(float(e), 1) for t, e in zip(cr["team_id"], cr["elo"])}
-    _current_elo_cache["v"] = out
+    _current_elo_cache["v"] = (key, out)
     return out
+
+
+def available_ids() -> set[int]:
+    """Analizi üretilebilecek maçlar (canlı API listelerindeki `has_analysis` için): oynanmış maçlarda Model A'nın
+    örneklem dışı tahmini olanlar, gelecek maçlarda özellik satırı olanlar. Modeller yüklenemiyorsa boş küme."""
+    try:
+        ctx = _load_ctx()
+    except AnalysisUnavailable:
+        return set()
+    hit = _available_cache.get("v")
+    if hit is not None and hit[0] == _CTX_STAMP:
+        return hit[1]
+    a = ctx.a_oos
+    ok = np.isfinite(pd.to_numeric(a["pA_H"], errors="coerce").to_numpy(dtype=float))
+    ids = set(a.loc[ok, "match_id"].astype(int).tolist())
+    up = ctx.matches.loc[ctx.matches["status"] != "played", "match_id"].astype(int)
+    feat_ids = set(ctx.features["match_id"].astype(int).tolist())
+    ids |= {int(m) for m in up if int(m) in feat_ids}
+    _available_cache["v"] = (_CTX_STAMP, ids)
+    return ids
 
 
 # --------------------------------------------------------------------------- Model A
@@ -236,6 +337,15 @@ def _model_a_played(ctx: _Ctx, match_id: int) -> tuple[dict[str, Any], dict[str,
 
     row = ctx.a_oos[ctx.a_oos["match_id"] == match_id]
     if row.empty or not np.isfinite(row.iloc[0].get("pA_H", np.nan)):
+        last = pd.to_datetime(ctx.a_oos["match_date"]).max() if "match_date" in ctx.a_oos else None
+        mrow = ctx.matches[ctx.matches["match_id"] == match_id]
+        md = pd.to_datetime(mrow["match_date"].iloc[0]) if len(mrow) else None
+        if (last is not None and md is not None and pd.notna(last) and md > last) or (len(mrow) and
+                                                                                     mrow["status"].iloc[0] != "played"):
+            raise AnalysisUnavailable(
+                "Bu maç son model-a-oos çalıştırmasından sonra oynandı; örneklem dışı (walk-forward) tahmini bir "
+                "sonraki tam çalıştırmada (run-all ya da model-a-oos) üretilecek. Geçmişe dönük tahminler yalnızca "
+                "maçtan önce eğitilmiş modellerden gösterilir.")
         raise AnalysisUnavailable(
             "Bu oynanmış maç için Model A'nın örneklem dışı (walk-forward) tahmini yok: maç değerlendirme döneminin "
             "(2009/10 ve sonrası) dışında ya da modelin ilk katmanında. Geçmişe dönük tahminler yalnızca maçtan "
@@ -274,26 +384,77 @@ def _score_block(r_a: dict[str, Any], pB: np.ndarray, p_o25: float | None, p_btt
             "ipf_residual": _f(float(np.max(resid)) if np.ndim(resid) else resid, 8)}
 
 
+def _pattern_effect(pB: np.ndarray, gamma: float | None, pat: np.ndarray | None) -> np.ndarray | None:
+    """Örüntü teriminin bu maçtaki gerçek etkisi: pB − softmax(log pB − γ·pat).
+
+    1X2 birleştiricisinde log p ∝ b + Σ w·log p_s + γ·pat olduğundan örüntü terimi çıkarılmış olasılık tam
+    olarak softmax(log pB − γ·pat)'tir (canlı ve walk-forward yolunda aynı formül)."""
+    if gamma is None or pat is None or not np.isfinite(gamma) or not np.all(np.isfinite(pB)):
+        return None
+    z = np.log(np.clip(pB, 1e-12, 1.0)) - float(gamma) * np.nan_to_num(np.asarray(pat, dtype=float))
+    z = z - z.max()
+    p0 = np.exp(z) / np.exp(z).sum()
+    return pB - p0
+
+
 def _sources(src_probs: dict[str, np.ndarray | None], desc: dict[str, Any], n_active: int,
-             pat: np.ndarray | None) -> list[dict[str, Any]]:
+             pat: np.ndarray | None, effect: np.ndarray | None) -> list[dict[str, Any]]:
     shares = desc.get("shares") or {}
+    raw_w = desc.get("weights") or {}
     labels = {"model_a": "Model A (istatistik)", "market": "Piyasa (marjsız)", "knn": "Benzer tarihsel maçlar"}
     out = []
     for k in ("model_a", "market", "knn"):
         p = src_probs.get(k)
-        out.append({"key": k, "label": labels[k],
-                    "probs": _probs(p) if p is not None and np.all(np.isfinite(p)) else None,
-                    "weight": _f(shares.get(k), 4) if k in shares else (0.0 if p is not None else None),
-                    "raw_weight": _f((desc.get("weights") or {}).get(k), 4),
-                    "used": k in shares})
+        item = {"key": k, "label": labels[k],
+                "probs": _probs(p) if p is not None and np.all(np.isfinite(p)) else None,
+                "weight": _f(shares.get(k), 4) if k in shares else (0.0 if p is not None else None),
+                "used": k in shares}
+        if raw_w:  # ham katsayılar yalnızca canlı birleştiricide saklanır (walk-forward katmanlarında yalnızca paylar)
+            item["raw_weight"] = _f(raw_w.get(k), 4)
+        out.append(item)
     gamma = desc.get("pattern_gamma")
+    mx = float(np.max(np.abs(effect))) if effect is not None else None
+    if n_active and mx is not None:
+        eff_txt = (f"Bu maçta Model B olasılıklarına etkisi en fazla {100 * mx:.2f} puan".replace(".", ",")
+                   + (" (ihmal edilebilir)." if mx < 1e-3 else "."))
+    elif n_active:
+        eff_txt = "Bu maçta etkisi hesaplanamadı."
+    else:
+        eff_txt = "Bu maça uyan doğrulanmış örüntü olmadığından etkisi sıfır."
     out.append({"key": "patterns", "label": "Doğrulanmış oran örüntüleri", "probs": None,
                 "weight": None, "gamma": _f(gamma, 4), "n_active": int(n_active),
                 "deviation": _probs(pat) if pat is not None and n_active else None,
+                "effect": _probs(effect) if effect is not None and n_active else None,
+                "max_abs_effect": _f(mx, 6) if n_active else 0.0,
+                "used": bool(n_active and gamma is not None and gamma != 0),
                 "note": ("Örüntüler olasılık değil, marjsız piyasa olasılığına göre beklenen sapma olarak girer; "
-                         "katsayısı (γ) geçmiş örneklem dışı tahminlerden öğrenildi. Bu maça uyan doğrulanmış örüntü "
-                         f"sayısı: {n_active}.")})
+                         "katsayısı (γ) geçmiş örneklem dışı tahminlerden öğrenildi ve sıfır çıkabilir. Bu maça uyan "
+                         f"doğrulanmış örüntü sayısı: {n_active}. " + eff_txt)})
     return out
+
+
+def _validation(ctx: _Ctx, league_code: str, mode: str) -> dict[str, Any]:
+    """Model B'nin bu lig × mod için geriye dönük testte değerlendirilip değerlendirilmediği (backtest.json)."""
+    kind = ctx.league_kind.get(league_code, "main")
+    seasons = ctx.bt_seasons.get(mode) or []
+    period = f"{seasons[0]}–{seasons[-1]}" if seasons else None
+    if not ctx.bt_loaded:
+        ev, reason = False, "Geriye dönük test sonucu (backtest.json) yok; Model B bu kurulumda doğrulanmadı."
+    elif (league_code, mode) in ctx.bt_pairs:
+        ev = True
+        reason = (f"Bu lig {MODE_TR[mode]} modda geriye dönük testte değerlendirildi"
+                  + (f" ({period})." if period else "."))
+    elif ctx.bt_leagues and league_code not in ctx.bt_leagues:
+        ev, reason = False, "Bu lig geriye dönük teste dahil edilmedi (test yalnızca seçili liglerle çalıştırıldı)."
+    elif kind == "extra" and mode == "early":
+        ev, reason = False, EXTRA_EARLY_NOTE
+    else:
+        ev, reason = False, (f"Bu lig/mod için geriye dönük doğrulama yok (geriye dönük testte {league_code} için "
+                             f"{MODE_TR[mode]} mod sonucu bulunmuyor).")
+    return {"evaluated": bool(ev), "reason": reason, "league_kind": kind, "period": period,
+            "markets": ctx.bt_markets.get(mode, []), "ablation_note": ctx.bt_ablation.get(mode),
+            "scope_note": ("Piyasa bazındaki özet tüm değerlendirme kümesine (ana ligler ve kapanış modunda ek ligler) "
+                           "aittir; bu maça özgü bir doğrulama değildir. Ayrıntılar Doğrulama sayfasında.")}
 
 
 def _combiner_info(mode: str, desc_fold: dict[str, Any] | None, live_meta: dict[str, Any] | None,
@@ -313,12 +474,41 @@ def _combiner_info(mode: str, desc_fold: dict[str, Any] | None, live_meta: dict[
     return base
 
 
-def _model_b(ctx: _Ctx, match_id: int, mode: str, played: bool, r_a: dict[str, Any],
-             blk_a: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+def _other_mode_ok(ctx: _Ctx, match_id: int, mode: str, played: bool, odds_sum: dict[str, dict[str, int]]) -> bool:
+    other = "early" if mode == "closing" else "closing"
+    if played:
+        bo = ctx.b_oos.get(other)
+        if bo is None:
+            return False
+        row = bo[bo["match_id"] == match_id]
+        return bool(len(row)) and bool(np.isfinite(row.iloc[0]["pB_H"]))
+    if other == "closing":
+        return False  # gelecek maçta kapanış analizi yapılamaz
+    o = odds_sum.get("early") or {}
+    return (o.get("n_bk", 0) + o.get("n_agg", 0)) > 0
+
+
+def _played_b_reason(ctx: _Ctx, mode: str, league_code: str, fold: int | None) -> str:
+    first = ctx.bt_first_fold.get(mode, {"early": 2012, "closing": 2016}[mode])
+    lab = f"{first}/{(first + 1) % 100:02d}"
+    head = "Bu oynanmış maç için Model B'nin örneklem dışı tahmini yok: "
+    if fold is not None and fold < first:
+        return (head + f"{MODE_TR[mode]} modda değerlendirme {lab} sezonundan başlar (önceki katmanlar "
+                "birleştiricinin eğitimi için kullanılır).")
+    if ctx.bt_leagues and league_code not in ctx.bt_leagues:
+        return head + "bu lig geriye dönük teste dahil edilmedi (test yalnızca seçili liglerle çalıştırıldı)."
+    return head + "maçın gerekli kaynakları eksik (piyasa olasılığı ya da Model A tahmini hesaplanamadı)."
+
+
+def _model_b(ctx: _Ctx, match: dict[str, Any], mode: str, played: bool, r_a: dict[str, Any],
+             blk_a: dict[str, Any], odds_sum: dict[str, dict[str, int]]) -> tuple[dict[str, Any] | None, str | None]:
     from ..odds import report as orep
 
+    match_id = int(match["id"])
     try:
-        odds = orep.build_model_b_odds(match_id, mode)
+        odds = orep.build_model_b_odds(match_id, mode, kickoff=match.get("kickoff_utc") or match.get("date"),
+                                       played=played,
+                                       other_mode_available=_other_mode_ok(ctx, match_id, mode, played, odds_sum))
     except FileNotFoundError:
         return None, ("Oran motoru modeli bulunamadı (odds_live_" + mode + ".joblib). Sunucuda `train-live` "
                       "çalıştırılmalı.")
@@ -333,10 +523,9 @@ def _model_b(ctx: _Ctx, match_id: int, mode: str, played: bool, r_a: dict[str, A
         brow = bo[bo["match_id"] == match_id] if bo is not None else pd.DataFrame()
         orow = oo[oo["match_id"] == match_id] if oo is not None else pd.DataFrame()
         if brow.empty or orow.empty or not np.isfinite(brow.iloc[0]["pB_H"]):
-            first = {"early": "2012/13", "closing": "2016/17"}[mode]
-            return None, (f"Bu oynanmış maç için Model B'nin örneklem dışı tahmini yok: {'erken' if mode == 'early' else 'kapanış'} "
-                          f"modunda değerlendirme {first} sezonundan başlar (öncesi birleştiricinin eğitimi için "
-                          "kullanılır) ya da maçın gerekli oranları eksik.")
+            fold = r_a.get("fold")
+            return None, _played_b_reason(ctx, mode, match["league_code"],
+                                          int(fold) if fold is not None and np.isfinite(fold) else None)
         b, o = brow.iloc[0], orow.iloc[0]
         pB = np.array([b["pB_H"], b["pB_D"], b["pB_A"]], dtype=float)
         p_o25, p_btts = float(b["pB_over25"]), float(b["pB_btts"])
@@ -366,18 +555,7 @@ def _model_b(ctx: _Ctx, match_id: int, mode: str, played: bool, r_a: dict[str, A
         pf = pattern_features(lv.registry(int(fold_of(prow["match_date"])[0])), pd.DataFrame([prow]))
         pat = pf[["pat_H", "pat_D", "pat_A"]].to_numpy(dtype=float)[0]
         n_active = int(pf["n_active_patterns"].iloc[0])
-        ou = (odds["market"].get("ou25") or {}).get("probs") or {}
-        df = pd.DataFrame([{
-            **{f"pA_{c}": pA[i] for i, c in enumerate(X12)},
-            **{f"mkt_{c}": mkt[i] for i, c in enumerate(X12)},
-            **{f"knn_{c}": knn[i] for i, c in enumerate(X12)},
-            **{f"pat_{c}": pat[i] for i, c in enumerate(X12)},
-            "pat_O25": float(pf["pat_O25"].iloc[0]),
-            "pA_over25": r_a.get("pA_over25", np.nan), "pA_btts": r_a.get("pA_btts", np.nan),
-            "mkt_O25": ou.get("over", np.nan) if ou.get("over") is not None else np.nan,
-            "knn_O25": sim.get("over25_smoothed", np.nan) if sim.get("over25_smoothed") is not None else np.nan,
-            "knn_btts": sim.get("btts_smoothed", np.nan) if sim.get("btts_smoothed") is not None else np.nan,
-        }]).astype(float)
+        df = pd.DataFrame([live_combiner_inputs(prow, pA, r_a, mkt, knn, pf, sim)]).astype(float)
         res = comb.predict(df)
         pB = res["pB"][0]
         p_o25, p_btts = float(res["pB_over25"][0]), float(res["pB_btts"][0])
@@ -386,9 +564,12 @@ def _model_b(ctx: _Ctx, match_id: int, mode: str, played: bool, r_a: dict[str, A
         sub = "full" if np.all(np.isfinite(knn)) else "no_knn"
         desc = comb.describe()["x12"].get(sub, {})
         comb_info = _combiner_info(mode, None, bl.get("meta"), False, sub)
+    effect = _pattern_effect(pB, desc.get("pattern_gamma"), pat) if n_active else None
     sc = _score_block(r_a, pB, p_o25 if np.isfinite(p_o25) else None, p_btts if np.isfinite(p_btts) else None)
-    if not np.isfinite(p_btts):
-        sc["markets"]["btts_yes"] = sc["markets"].get("btts_yes")
+    validation = _validation(ctx, match["league_code"], mode)
+    if not validation["evaluated"]:
+        comb_info["note"] = validation["reason"] + " " + comb_info["note"]
+        comb_info["coverage"] = "dogrulanmamis"
     blk = {
         "probs": _probs(pB),
         "markets": sc["markets"],
@@ -398,18 +579,74 @@ def _model_b(ctx: _Ctx, match_id: int, mode: str, played: bool, r_a: dict[str, A
         "score_matrix_note": sc.get("score_matrix_note"),
         "ipf_residual": sc.get("ipf_residual"),
         "sources": _sources({"model_a": pA, "market": mkt, "knn": knn if np.all(np.isfinite(knn)) else None},
-                            desc, n_active, pat),
+                            desc, n_active, pat, effect),
         "combiner": comb_info,
+        "validation": validation,
         "market": odds["market"],
         "odds_history": odds["odds_history"],
         "similar": odds["similar"],
         "cluster": odds["cluster"],
         "patterns": odds["patterns"],
-        "markets_note": "KG (karşılıklı gol) için kaynakta bahis oranı yok; Model B'nin KG olasılığı Model A ve "
-                        "benzer maçların KG sıklığından öğrenilmiş birleştirmedir.",
+        "patterns_meta": odds.get("patterns_meta"),
+        "markets_note": ("KG (karşılıklı gol) için kaynakta bahis oranı yok; Model B'nin KG olasılığı Model A ve "
+                         "benzer maçların KG sıklığından öğrenilmiş birleştirmedir. Üst 1.5 / Üst 3.5, Model A'nın "
+                         "skor matrisinin Model B marjinallerine uyarlanmış hâlinden okunur; bu iki piyasa ve skor "
+                         "olasılıkları geriye dönük testte ayrıca ölçülmedi."),
+        "uncertainty_note": ("Model B için ayrı bir belirsizlik aralığı hesaplanmıyor; Model A'nın aralıkları Model "
+                             "B'ye aktarılmaz. Benzer maçların güven aralıkları yalnızca o kaynağa aittir."),
     }
     blk["explanation"] = explanation_b(blk_a, blk)
     return blk, None
+
+
+def live_combiner_inputs(prow: Any, pA: np.ndarray, r_a: dict[str, Any], mkt: np.ndarray, knn: np.ndarray,
+                         pf: pd.DataFrame, sim: dict[str, Any]) -> dict[str, float]:
+    """Canlı birleştirici girdisi — örneklem dışı eğitimdeki (odds_oos) sütun tanımlarıyla aynı.
+
+    `mkt_O25` = oran profilinin `p_O25` değeri (katman yapılandırmasının şirket sırasıyla seçilir; OOS'taki
+    tanımın aynısı). Görüntülenen market.ou25 bloğu da aynı değeri gösterir."""
+    def num(v: Any) -> float:
+        try:
+            x = float(v)
+        except (TypeError, ValueError):
+            return np.nan
+        return x if np.isfinite(x) else np.nan
+
+    po = prow.get("p_O25") if hasattr(prow, "get") else None
+    return {
+        **{f"pA_{c}": pA[i] for i, c in enumerate(X12)},
+        **{f"mkt_{c}": mkt[i] for i, c in enumerate(X12)},
+        **{f"knn_{c}": knn[i] for i, c in enumerate(X12)},
+        **{f"pat_{c}": float(pf[f"pat_{c}"].iloc[0]) for c in X12},
+        "pat_O25": float(pf["pat_O25"].iloc[0]),
+        "pA_over25": num(r_a.get("pA_over25")), "pA_btts": num(r_a.get("pA_btts")),
+        "mkt_O25": num(po),
+        "knn_O25": num(sim.get("over25_smoothed")),
+        "knn_btts": num(sim.get("btts_smoothed")),
+    }
+
+
+def _mode_note(mode: str, played: bool, blk_b: dict[str, Any] | None) -> str:
+    """Analizde FİİLEN kullanılan oran bilgisini anlatan not (sabit mod metni değil)."""
+    if blk_b is None:
+        if mode == "closing" and not played:
+            note = ("Kapanış analizi gelecek maçlarda yapılamaz (kapanış oranı maç başlarken oluşur); Model A "
+                    "gösterilir, Model B için erken analiz modunu kullanın.")
+        else:
+            note = ("Bu analizde oran bilgisi hiçbir hesaba girmedi; yalnızca Model A (istatistik) gösterilir. "
+                    "Model B'nin neden hesaplanamadığı Model B sekmesinde yazılıdır.")
+    elif mode == "early":
+        note = MODE_NOTES["early"]
+    else:
+        mv = (blk_b.get("market") or {}).get("movement")
+        if not mv:
+            note = ("Kapanış analizi: kapanış oranları kullanıldı; bu maçın kaynağında erken oran olmadığı için "
+                    "erken→kapanış hareketi ölçülemedi ve hiçbir hesaba girmedi.")
+        else:
+            note = MODE_NOTES["closing"]
+    if played:
+        note += " Oynanmış maç: tahminler maçtan önce eğitilmiş modellerin örneklem dışı çıktılarıdır."
+    return note
 
 
 # --------------------------------------------------------------------------- ana giriş
@@ -426,7 +663,8 @@ def analyze(match_id: int, mode: str = "early") -> dict[str, Any]:
         blk_a, r_a = _model_a_played(ctx, match_id)
     else:
         blk_a, r_a = _model_a_live(ctx, match_id)
-    blk_b, reason = _model_b(ctx, match_id, mode, played, r_a, blk_a)
+    odds_sum = catalog.match_odds_summary(match_id)
+    blk_b, reason = _model_b(ctx, match, mode, played, r_a, blk_a, odds_sum)
 
     md = pd.Timestamp(match["date"]).date()
     if played:
@@ -435,12 +673,7 @@ def analyze(match_id: int, mode: str = "early") -> dict[str, Any]:
         mm = ctx.matches
         prev = mm[(mm["status"] == "played") & (pd.to_datetime(mm["match_date"]).dt.date < md)]["match_date"]
         cutoff = pd.Timestamp(prev.max()).date().isoformat() if len(prev) else None
-    note = MODE_NOTES[mode]
-    if mode == "closing" and not played:
-        note = ("Kapanış analizi gelecek maçlarda yapılamaz (kapanış oranı maç başlarken oluşur); Model A gösterilir, "
-                "Model B için erken analiz modunu kullanın.")
-    if played:
-        note += " Oynanmış maç: tahminler maçtan önce eğitilmiş modellerin örneklem dışı çıktılarıdır."
+    note = _mode_note(mode, played, blk_b)
 
     ts = (blk_a.get("team_stats") or {})
     th, ta = ts.get("home") or {}, ts.get("away") or {}
@@ -454,12 +687,13 @@ def analyze(match_id: int, mode: str = "early") -> dict[str, Any]:
 
     lg_kind = ctx.league_kind.get(match["league_code"], "main")
     has_stats = any((w.get("shots_avg") is not None) for w in (th.get("windows") or []))
-    mk = (blk_b or {}).get("market") or {}
     sim = (blk_b or {}).get("similar") or {}
     dq = data_quality(
         n_home=int(th.get("n_matches_total") or 0), n_away=int(ta.get("n_matches_total") or 0),
         xg_kind_home=_xg_kind(th), xg_kind_away=_xg_kind(ta), has_stats=has_stats,
-        n_bookmakers=int(mk.get("n_bookmakers") or 0), odds_phase=mk.get("phase"),
+        odds_summary=odds_sum, mode=mode, played=played,
+        model_b_available=blk_b is not None, model_b_reason=reason,
+        validation=(blk_b or {}).get("validation"),
         knn_eff_n=sim.get("effective_n"), unavailable=blk_a.get("unavailable") or [],
         is_extra_league=lg_kind == "extra")
     return _clean({

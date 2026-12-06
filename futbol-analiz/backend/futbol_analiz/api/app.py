@@ -61,8 +61,15 @@ def leagues() -> list[dict[str, Any]]:
 
 @app.get("/api/leagues/{code}/teams")
 def teams(code: str) -> list[dict[str, Any]]:
+    # Önce lig kodunu doğrula: bilinmeyen kod için model bağlamı (~1 GB) yüklenmesin
+    if code not in {lg["code"] for lg in catalog.leagues()}:
+        raise HTTPException(404, "Lig bulunamadı")
     svc = _analysis_service()
-    elo = svc.current_elo() if svc and hasattr(svc, "current_elo") else None
+    try:
+        elo = svc.current_elo() if svc and hasattr(svc, "current_elo") else None
+    except Exception:  # Elo yalnızca ek bilgi; hesaplanamazsa liste yine döner
+        log.exception("Takım Elo değerleri hesaplanamadı")
+        elo = None
     out = catalog.teams(code, elo=elo)
     if not out:
         raise HTTPException(404, "Lig bulunamadı veya maç yok")
@@ -73,7 +80,16 @@ def teams(code: str) -> list[dict[str, Any]]:
 def matches(league: str | None = None, team_id: int | None = None,
             status: str = Query("upcoming", pattern="^(upcoming|played)$"),
             limit: int = Query(50, ge=1, le=500)) -> list[dict[str, Any]]:
-    return catalog.matches(league=league, team_id=team_id, status=status, limit=limit)
+    svc = _analysis_service()
+    ids = None
+    if svc is not None and hasattr(svc, "available_ids"):
+        try:
+            # has_analysis: oynanmış maçta örneklem dışı tahmin, gelecek maçta özellik satırı varsa true
+            ids = svc.available_ids()
+        except Exception:
+            log.exception("Analiz kapsamı hesaplanamadı; has_analysis null döner")
+            ids = None
+    return catalog.matches(league=league, team_id=team_id, status=status, limit=limit, analysis_ids=ids)
 
 
 @app.get("/api/matches/{match_id}/analysis")
@@ -83,12 +99,16 @@ def analysis(match_id: int, mode: str = Query("early", pattern="^(early|closing)
         return JSONResponse(status_code=503, content={"detail": "Modeller henüz eğitilmedi (train-live komutunu çalıştırın)."})
     try:
         return svc.analyze(match_id, mode=mode)
-    except LookupError as e:
+    except svc.MatchNotFound as e:  # yalnızca gerçekten bulunamayan maç 404 olur (KeyError/IndexError değil)
         raise HTTPException(404, str(e)) from e
     except FileNotFoundError as e:
         return JSONResponse(status_code=503, content={"detail": f"Model dosyası yok: {e}"})
     except svc.AnalysisUnavailable as e:
         return JSONResponse(status_code=503, content={"detail": str(e)})
+    except Exception as e:  # beklenmeyen hata: gizlemeden kaydet, istemciye Türkçe açıklama ver
+        log.exception("Analiz üretilemedi (maç %s, mod %s)", match_id, mode)
+        return JSONResponse(status_code=503, content={
+            "detail": f"Analiz şu anda üretilemedi (sunucu hatası: {type(e).__name__}). Ayrıntı sunucu günlüğünde."})
 
 
 @app.get("/api/backtest/summary")
@@ -104,7 +124,9 @@ def research_summary(mode: str = Query("early", pattern="^(early|closing)$")):
     data = _artifact_json(f"research_{mode}.json")
     if data is None:
         return JSONResponse(status_code=503, content={"detail": "Oran araştırması henüz çalıştırılmadı."})
-    return data
+    from ..odds.report import research_payload
+
+    return research_payload(data)
 
 
 @app.get("/api/data-quality")

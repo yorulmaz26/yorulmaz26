@@ -22,6 +22,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from ..fsutil import joblib_dump_atomic, to_parquet_atomic, write_text_atomic
 from ..config import get_settings
 from ..evaluation import metrics as M
 from ..features.common import (
@@ -87,7 +88,7 @@ def _clean(o):
 
 
 def write_json(path: Path, data: Any) -> None:
-    path.write_text(json.dumps(_clean(data), ensure_ascii=False, indent=1), encoding="utf-8")
+    write_text_atomic(path, json.dumps(_clean(data), ensure_ascii=False, indent=1))
 
 
 @dataclass
@@ -702,11 +703,11 @@ def _generate_oos(matches, features, first_fold, last_fold, *, dc_hyper, lgb_par
               "n_oos": len(oos)}
     if write:
         p = out_path or (artifacts_dir() / "model_a_oos.parquet")
-        oos.to_parquet(p, index=False)
+        to_parquet_atomic(oos, p, index=False)
         wf_keep = ["match_id", "fold", "dc_lam_h", "dc_lam_a", "dc_rho", "pois_lam_h", "pois_lam_a",
                    "comp_dc_H", "comp_dc_D", "comp_dc_A", "comp_poisson_H", "comp_poisson_D", "comp_poisson_A",
                    "dc_over25", "dc_btts", "pois_over25", "pois_btts"]
-        base.loc[played, wf_keep].to_parquet(p.parent / "model_a_wf.parquet", index=False)
+        to_parquet_atomic(base.loc[played, wf_keep], p.parent / "model_a_wf.parquet", index=False)
         try:
             report["evaluation"] = evaluate_oos(oos)
         except Exception as e:  # pragma: no cover
@@ -912,7 +913,7 @@ def _fit_live(matches, features, as_of, *, oos, wf, dc_hyper, lgb_params, write,
                              "n_lgb_train": len(tr), "n_stack_train": len(o),
                              "lgb": bundle.info, "lgb_top_features": bundle.importance("1x2", 20)})
     if write:
-        joblib.dump(art, path or (adir / "model_a_live.joblib"), compress=3)
+        joblib_dump_atomic(art, path or (adir / "model_a_live.joblib"), compress=3)
     return art
 
 

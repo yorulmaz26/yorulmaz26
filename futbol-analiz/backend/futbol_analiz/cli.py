@@ -146,12 +146,12 @@ def _odds_oos(args: argparse.Namespace) -> None:
 
 
 def _model_b_backtest(args: argparse.Namespace) -> None:
+    from .config import get_settings
     from .db.engine import get_engine
     from .model_b.pipeline import run_backtest
 
-    from .config import get_settings
-
-    summary = run_backtest(n_boot=args.n_boot, leagues=_csv(args.leagues),
+    modes = _modes(args.modes) if getattr(args, "modes", None) else None
+    summary = run_backtest(n_boot=args.n_boot, leagues=_csv(getattr(args, "leagues", None)), modes=modes,
                            engine=get_engine(get_settings().database_url))
     _print({"conclusion": summary.get("conclusion"), "run_id": summary.get("run_id")})
 
@@ -161,10 +161,11 @@ def _train_live(args: argparse.Namespace) -> None:
     from .model_b.pipeline import fit_live as fit_b
     from .odds.pipeline import run_odds_live
 
+    modes = _modes(args.modes)
     out: dict[str, Any] = {"model_a": _short(run_model_a_live())}
-    for m in _modes(args.modes):
+    for m in modes:
         out[f"odds_{m}"] = _short(run_odds_live(mode=m))
-    out["model_b"] = _short(fit_b())
+    out["model_b"] = _short(fit_b(modes=modes))
     from .service import analysis
 
     analysis.reset_cache()
@@ -174,7 +175,11 @@ def _train_live(args: argparse.Namespace) -> None:
 def _analyze(args: argparse.Namespace) -> None:
     from .service import analysis
 
-    res = analysis.analyze(args.match_id, mode=args.mode)
+    try:
+        res = analysis.analyze(args.match_id, mode=args.mode)
+    except (analysis.MatchNotFound, analysis.AnalysisUnavailable) as e:
+        print(f"Analiz üretilemedi: {e}", file=sys.stderr)
+        raise SystemExit(2) from None
     if args.full:
         _print(res)
         return
@@ -191,11 +196,15 @@ def _analyze(args: argparse.Namespace) -> None:
 
 
 def _export_snapshot(args: argparse.Namespace) -> None:
-    from .service.snapshot import export
+    from .service.snapshot import SnapshotError, export
 
-    modes = tuple(_modes(args.modes)) if args.modes else ("early",)
-    st = export(Path(args.out), played_per_league=args.played, modes=modes, leagues=_csv(args.leagues),
-                played_analyses=args.played_analyses)
+    modes = tuple(_modes(args.modes)) if args.modes else ("early", "closing")
+    try:
+        st = export(Path(args.out), played_per_league=args.played, modes=modes, leagues=_csv(args.leagues),
+                    played_analyses=args.played_analyses, force=bool(getattr(args, "force", False)))
+    except SnapshotError as e:
+        print(f"Anlık görüntü yazılmadı: {e}", file=sys.stderr)
+        raise SystemExit(2) from None
     _print({"out": str(Path(args.out).resolve()), "leagues": st["leagues"], "analyses": st["analyses"],
             "failed": len(st["failed"]), "failed_examples": st["failed"][:5]})
 
@@ -225,44 +234,55 @@ def _run_all(args: argparse.Namespace) -> None:
         steps.append(("export-snapshot", _export_snapshot))
     ns = argparse.Namespace(leagues=args.leagues, first_year=args.first_year, no_extra=args.no_extra,
                             no_fixtures=False, modes=args.modes, n_boot=args.n_boot, out=args.snapshot,
-                            played=30, played_analyses=10, time_budget=None)
+                            played=30, played_analyses=10, time_budget=None, force=False)
+    # --leagues yalnızca veri toplama (ingest) ve anlık görüntüye uygulanır. Özellik, Model A, oran motoru ve
+    # canlı birleştirici veritabanındaki TÜM liglerle çalışır; geriye dönük test de aynı kapsamda kalmalı ki
+    # raporlanan sonuç canlı modeli temsil etsin.
+    ns_bt = argparse.Namespace(**{**vars(ns), "leagues": None})
     for name, fn in steps:
         t = time.time()
         print(f"==> {name}", flush=True)
-        fn(ns)
+        fn(ns_bt if name == "model-b-backtest" else ns)
         print(f"<== {name} ({time.time() - t:.0f} sn)", flush=True)
 
 
 # ---------------------------------------------------------------- ayrıştırıcı
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="futbol_analiz", description="Çift Modelli Futbol Analiz Sistemi")
-    p.add_argument("-v", "--verbose", action="store_true")
+    p.add_argument("-v", "--verbose", action="store_true", help="Ayrıntılı günlük (INFO düzeyi)")
     sub = p.add_subparsers(dest="cmd", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("-v", "--verbose", action="store_true", default=argparse.SUPPRESS,
+                        help="Ayrıntılı günlük (INFO düzeyi); alt komuttan önce ya da sonra yazılabilir")
 
     def add(name: str, fn: Callable, help: str) -> argparse.ArgumentParser:
-        sp = sub.add_parser(name, help=help, description=help)
+        sp = sub.add_parser(name, help=help, description=help, parents=[common])
         sp.set_defaults(fn=fn)
         return sp
 
+    LG = "Virgülle lig kodları (ör. E0,T1); verilmezse tüm ligler"
+    MD = "Virgülle analiz modları: early,closing (varsayılan: ikisi de)"
+
     add("init-db", _init_db, "Tabloları oluştur")
     sp = add("ingest", _ingest, "football-data.co.uk geçmiş + güncel sezon + fikstür verisini indir ve yükle")
-    sp.add_argument("--leagues", help="Virgülle lig kodları (ör. E0,T1)")
-    sp.add_argument("--first-year", type=int, default=None)
-    sp.add_argument("--no-extra", action="store_true")
-    sp.add_argument("--no-fixtures", action="store_true")
+    sp.add_argument("--leagues", help=LG)
+    sp.add_argument("--first-year", type=int, default=None, help="İlk sezonun başlangıç yılı (ör. 2005)")
+    sp.add_argument("--no-extra", action="store_true", help="Ek ligleri (yalnızca sonuç + kapanış oranı) atla")
+    sp.add_argument("--no-fixtures", action="store_true", help="Gelecek maç fikstür dosyalarını atla")
     sp = add("collect-odds", _collect_odds,
-             "Güncel sezon ve fikstür oranlarını topla (zaman damgalı anlık kayıtlar; cron ile düzenli çalıştırın)")
-    sp.add_argument("--leagues")
+             "Güncel sezon ve fikstür oranlarını topla (zaman damgalı anlık kayıtlar). Yalnızca oran yazar; "
+             "yeni fikstürlerin analizi için `refresh` gerekir")
+    sp.add_argument("--leagues", help=LG)
     sp.add_argument("--max-age-min", type=int, default=30, help="Önbellek yaşı (dakika)")
     sp = add("refresh", _refresh, "Gelecek maçlar için hızlı yenileme: oran topla → özellikler → canlı oran profilleri "
              "(cron ile ör. 3 saatte bir)")
-    sp.add_argument("--leagues")
-    sp.add_argument("--max-age-min", type=int, default=30)
-    sp.add_argument("--skip-collect", action="store_true")
+    sp.add_argument("--leagues", help=LG)
+    sp.add_argument("--max-age-min", type=int, default=30, help="İndirme önbelleği yaşı (dakika)")
+    sp.add_argument("--skip-collect", action="store_true", help="Oran toplamayı atla, yalnızca yeniden üret")
     sp = add("collect-api-football", _collect_api_football,
              "API-Football: sakatlık, kadro, oran (hesap etkinse)")
-    sp.add_argument("--days", type=int, default=3)
-    sp.add_argument("--leagues")
+    sp.add_argument("--days", type=int, default=3, help="Bugünden itibaren kaç günlük fikstür")
+    sp.add_argument("--leagues", help=LG)
     add("collect-weather", _collect_weather, "Open-Meteo hava durumu (FA_OPEN_METEO=1 ve stadyum dosyası gerekir)")
     sp = add("import-xg", _import_xg, "Lisanslı gerçek xG CSV içe aktar (league_code,date,home,away,home_xg,away_xg)")
     sp.add_argument("path")
@@ -273,35 +293,41 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("model-a-oos", _model_a_oos, "Model A walk-forward örneklem dışı tahminleri")
     sp.add_argument("--time-budget", type=float, default=None, help="Saniye; aşılırsa önbellekten devam eder")
     sp = add("odds-research", _odds_research, "Tarihsel Oran Araştırma Motoru: B1–B9 + örüntü keşfi/doğrulama")
-    sp.add_argument("--modes", help="early,closing")
+    sp.add_argument("--modes", help=MD)
     sp = add("odds-oos", _odds_oos, "Piyasa / benzer maç / örüntü kaynaklarının örneklem dışı tahminleri")
-    sp.add_argument("--modes")
+    sp.add_argument("--modes", help=MD)
     sp = add("model-b-backtest", _model_b_backtest, "Model A / Model B / piyasa referansı karşılaştırmalı geriye dönük test")
-    sp.add_argument("--n-boot", type=int, default=1000)
-    sp.add_argument("--leagues")
+    sp.add_argument("--n-boot", type=int, default=1000, help="Blok bootstrap tekrar sayısı")
+    sp.add_argument("--leagues", help="Yalnızca deney için: testi bu liglere daralt (canlı birleştirici yine tüm "
+                                      "liglerle eğitilir; varsayılan: tüm ligler)")
+    sp.add_argument("--modes", help=MD + "; verilmeyen modların önceki sonuçları korunur")
     sp = add("train-live", _train_live, "Canlı (güncel) Model A, oran motoru ve Model B birleştiricisini eğit")
-    sp.add_argument("--modes")
+    sp.add_argument("--modes", help=MD + ". Oran motoru ve Model B birleştiricisi yalnızca bu modlar için "
+                                         "yeniden eğitilir; Model A her zaman eğitilir")
     sp = add("analyze", _analyze, "Tek maç analizi (API yanıtının aynısı)")
-    sp.add_argument("match_id", type=int)
-    sp.add_argument("--mode", default="early", choices=MODES)
-    sp.add_argument("--full", action="store_true")
+    sp.add_argument("match_id", type=int, help="Maç kimliği (matches.id)")
+    sp.add_argument("--mode", default="early", choices=MODES, help="Analiz modu (varsayılan: early)")
+    sp.add_argument("--full", action="store_true", help="Tam JSON yanıtını yazdır")
     sp = add("export-snapshot", _export_snapshot, "Statik anlık görüntü (APK / sunucusuz mod) dışa aktar")
-    sp.add_argument("--out", required=True)
+    sp.add_argument("--out", required=True, help="Çıktı dizini (boş, yeni ya da önceki bir anlık görüntü olmalı)")
+    sp.add_argument("--force", action="store_true",
+                    help="Önceki anlık görüntü olmayan dolu bir dizinin içeriğini de değiştir (proje kökü vb. asla)")
     sp.add_argument("--played", type=int, default=30, help="Lig başına listelenecek son oynanmış maç sayısı")
     sp.add_argument("--played-analyses", type=int, default=10,
                     help="Lig başına analizi eklenecek son oynanmış maç sayısı (örneklem dışı tahminler)")
-    sp.add_argument("--modes", help="early[,closing]")
-    sp.add_argument("--leagues")
+    sp.add_argument("--modes", help="Gelecek maçlar için modlar (varsayılan: early,closing; early zorunlu)")
+    sp.add_argument("--leagues", help=LG)
     sp = add("serve", _serve, "FastAPI sunucusunu başlat")
-    sp.add_argument("--host", default="0.0.0.0")
-    sp.add_argument("--port", type=int, default=8000)
+    sp.add_argument("--host", default="0.0.0.0", help="Dinlenecek adres")
+    sp.add_argument("--port", type=int, default=8000, help="Port")
     sp = add("run-all", _run_all, "Tüm hat: veri → özellikler → Model A → oran motoru → Model B testi → canlı modeller")
-    sp.add_argument("--leagues")
-    sp.add_argument("--first-year", type=int, default=None)
-    sp.add_argument("--no-extra", action="store_true")
-    sp.add_argument("--skip-ingest", action="store_true")
-    sp.add_argument("--modes")
-    sp.add_argument("--n-boot", type=int, default=1000)
+    sp.add_argument("--leagues", help="Yalnızca veri toplama ve anlık görüntü için lig kodları; modeller ve geriye "
+                                      "dönük test veritabanındaki tüm liglerle çalışır")
+    sp.add_argument("--first-year", type=int, default=None, help="İlk sezonun başlangıç yılı (ör. 2005)")
+    sp.add_argument("--no-extra", action="store_true", help="Ek ligleri atla")
+    sp.add_argument("--skip-ingest", action="store_true", help="Veri toplama adımını atla")
+    sp.add_argument("--modes", help=MD)
+    sp.add_argument("--n-boot", type=int, default=1000, help="Blok bootstrap tekrar sayısı")
     sp.add_argument("--snapshot", help="Sonunda anlık görüntüyü bu dizine yaz")
     return p
 

@@ -231,8 +231,8 @@ export async function getAnalysis(src: DataSource, id: number, mode: AnalysisMod
       throw new ApiError(
         "notfound",
         mode === "closing"
-          ? "Anlık görüntü paketinde bu maçın kapanış analizi yok (kapanış oranı yayımlanmamış olabilir)."
-          : "Anlık görüntü paketinde bu maçın analizi yok. Anlık görüntü yalnızca dışa aktarım anındaki gelecek maçları içerir.",
+          ? "Anlık görüntü paketinde bu maçın kapanış analizi yok. Paket, dışa aktarım anındaki gelecek maçları ve her ligin son oynanmış maçlarının bir kısmını içerir."
+          : "Anlık görüntü paketinde bu maçın analizi yok. Anlık görüntü, dışa aktarım anındaki gelecek maçları ve her ligin son oynanmış maçlarının bir kısmını içerir; listede “Analiz” işareti olmayan maçlar pakete alınmamıştır.",
         url,
         404,
       );

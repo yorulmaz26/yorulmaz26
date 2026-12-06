@@ -42,8 +42,11 @@ backtest_runs, research_runs ──< odds_patterns
 
 `phase` değerleri:
 * `early` — football-data "kapanış öncesi" oran (hafta sonu maçları için Cuma, hafta içi için Salı toplanır). Gerçek açılış oranı **değildir**.
-* `closing` — kapanış oranı (2019/20'den itibaren ana ligler, ek liglerde tüm dönem).
+* `closing` — kapanış oranı: ana liglerde 2012/13–2018/19 yalnızca Pinnacle, 2019/20'den itibaren çok şirketli
+  (+ piyasa ortalaması/maksimumu); ek liglerde tüm dönem (piyasa ortalaması/maksimumu).
 * `collected` — sistemin `collect-odds` toplayıcısının zaman damgalı anlık görüntüsü (`captured_at` dolu). Değişmeyen ardışık görüntüler silinir.
+  Yalnızca başlama saatinden önce alınanlar yazılır; bu kural eklenmeden önce yazılmış başlama sonrası satırlar
+  (2026-12-06 itibarıyla 294 toplanmış satırın 181'i) veritabanında durur ama analizde ve oran grafiğinde gösterilmez.
 * `opening` — gerçek açılış oranı veren bir kaynak eklenirse kullanılmak üzere ayrıldı.
 
 Benzersizlik: `(match_id, bookmaker_id, market, line, snap_key)`; `snap_key = phase` ya da `collected@<UTC zaman>`.

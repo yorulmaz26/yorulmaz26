@@ -244,43 +244,102 @@ def _size(d: float) -> str:
 MARKET_LABELS = {"1X2": "1X2", "OU25": "Üst/Alt 2.5", "BTTS": "KG (karşılıklı gol)"}
 
 
+def _holm_map(items: list[tuple[Any, float | None]]) -> dict[Any, float]:
+    """Holm düzeltmeli p değerleri (aile = verilen karşılaştırmalar)."""
+    from ..odds.stats import holm
+
+    keys = [k for k, _ in items]
+    pv = np.array([np.nan if v is None else float(v) for _, v in items], dtype=float)
+    if not len(pv):
+        return {}
+    adj = holm(pv)
+    return {k: float(a) for k, a in zip(keys, adj)}
+
+
+def _sig_holm(c: dict[str, Any], p_adj: float | None, alpha: float = 0.05) -> int:
+    """GA sıfırı dışlıyor VE Holm düzeltmeli p < alpha ise işaret; aksi hâlde 0."""
+    s = _sig(c["ci"])
+    if p_adj is None or not np.isfinite(p_adj):
+        return s
+    return s if p_adj < alpha else 0
+
+
+def _p_txt(p: float | None) -> str:
+    if p is None or not np.isfinite(p):
+        return "—"
+    return ("<0,001" if p < 1e-3 else f"{p:.3f}".replace(".", ","))
+
+
+def _families(summary: dict[str, Any]) -> tuple[dict[Any, float], dict[Any, float]]:
+    """Çoklu karşılaştırma aileleri: (1) sonuç metinlerinde kullanılan tüm log-loss karşılaştırmaları,
+    (2) tüm ablasyon varyantları. Her ailede Holm düzeltmesi uygulanır."""
+    comp = []
+    for r in summary.get("results", []):
+        for c in r.get("comparisons", []):
+            if c["metric"] == "logloss":
+                comp.append(((r["mode"], r["market"], c["a"], c["b"]), c.get("p_value")))
+    abl = [((a["mode"], a["variant"]), a.get("p_value")) for a in summary.get("ablation", [])]
+    return _holm_map(comp), _holm_map(abl)
+
+
+def annotate_multiplicity(summary: dict[str, Any]) -> dict[str, Any]:
+    """Log-loss karşılaştırmalarına ve ablasyon satırlarına Holm düzeltmeli p (`p_holm`) ekler; GA sıfırı
+    dışlasa da düzeltilmiş p ≥ 0,05 olan karşılaştırmaların kararı "anlamlı fark yok" olarak güncellenir
+    (düzeltmesiz karar `verdict_uncorrected` alanında kalır)."""
+    hc, ha = _families(summary)
+    for r in summary.get("results", []):
+        for c in r.get("comparisons", []):
+            if c["metric"] != "logloss":
+                continue
+            pa = hc.get((r["mode"], r["market"], c["a"], c["b"]))
+            c["p_holm"] = pa
+            if _sig(c["ci"]) and pa is not None and np.isfinite(pa) and pa >= 0.05:
+                c.setdefault("verdict_uncorrected", c.get("verdict"))
+                c["verdict"] = "Anlamlı fark yok (Holm düzeltmesi sonrası)"
+    for a in summary.get("ablation", []):
+        a["p_holm"] = ha.get((a["mode"], a["variant"]))
+    return summary
+
+
 def conclusions(summary: dict[str, Any]) -> list[str]:
     """Sayısal sonuçların Türkçe özeti. Farklar = (ilk model − ikinci model) log-loss; negatif = ilk model daha iyi.
-    Anlamlılık lig × ISO hafta blok bootstrap %95 GA ile; birkaç önceden belirlenmiş karşılaştırma yapıldığı
-    için sınırdaki p değerleri temkinle okunmalıdır."""
+    Anlamlılık: lig × ISO hafta blok bootstrap %95 GA sıfırı dışlamalı VE Holm düzeltmeli p < 0,05 olmalı
+    (aile 1: tüm log-loss karşılaştırmaları; aile 2: tüm ablasyon varyantları)."""
     out = []
+    hc, ha = _families(summary)
     for r in summary["results"]:
         mode = MODE_LABELS[r["mode"]]
         mk = MARKET_LABELS.get(r["market"], r["market"])
         cm = {(c["a"], c["b"], c["metric"]): c for c in r["comparisons"]}
         ll = {m["model"]: m["logloss"] for m in r["models"]}
+        hk = lambda a, b: hc.get((r["mode"], r["market"], a, b))  # noqa: E731
         c = cm.get(("B", "A", "logloss"))
         if c:
-            s = _sig(c["ci"])
+            s = _sig_holm(c, hk("B", "A"))
             if r["market"] == "1X2":
                 yon = "düşürdü" if c["diff"] < 0 else "artırdı"
                 sig = "anlamlı" if s else "istatistiksel olarak anlamlı değil"
                 out.append(f"{mode} — {mk} ({r['period']}, {r['n']} maç): Model B, Model A'ya göre log-loss'u "
-                           f"{trs(abs(c['diff']))} {yon} (%95 GA: {trs(c['ci'][0])} … {trs(c['ci'][1])}; {sig}; "
-                           f"{_size(c['diff'])}). Log-loss: A {tr(ll.get('A'), 4)}, B {tr(ll.get('B'), 4)}"
-                           + (f", piyasa {tr(ll['MARKET'], 4)}" if 'MARKET' in ll else "") + ".")
+                           f"{trs(abs(c['diff']))} {yon} (%95 GA: {trs(c['ci'][0])} … {trs(c['ci'][1])}; Holm p "
+                           f"{_p_txt(hk('B', 'A'))}; {sig}; {_size(c['diff'])}). Log-loss: A {tr(ll.get('A'), 4)}, "
+                           f"B {tr(ll.get('B'), 4)}" + (f", piyasa {tr(ll['MARKET'], 4)}" if 'MARKET' in ll else "") + ".")
             else:
                 txt = ("Model B daha iyi" if s < 0 else ("Model A daha iyi" if s > 0 else "anlamlı fark yok"))
                 out.append(f"{mode} — {mk} ({r['n']} maç): B − A log-loss farkı {trs(c['diff'])} "
-                           f"(GA {trs(c['ci'][0])} … {trs(c['ci'][1])}): {txt}"
+                           f"(GA {trs(c['ci'][0])} … {trs(c['ci'][1])}; Holm p {_p_txt(hk('B', 'A'))}): {txt}"
                            + (f" ({_size(c['diff'])})." if s else "."))
         c = cm.get(("B", "MARKET", "logloss"))
         if c:
-            s = _sig(c["ci"])
+            s = _sig_holm(c, hk("B", "MARKET"))
             txt = {-1: "piyasa referansından anlamlı biçimde daha iyi", 1: "piyasa referansından anlamlı biçimde daha kötü",
                    0: "piyasa referansından anlamlı biçimde farklı değil"}[s]
             out.append(f"{mode} — {mk}: Model B {txt} (fark {trs(c['diff'])}, GA {trs(c['ci'][0])} … "
-                       f"{trs(c['ci'][1])}" + (f"; {_size(c['diff'])})." if s else ")."))
+                       f"{trs(c['ci'][1])}; Holm p {_p_txt(hk('B', 'MARKET'))}" + (f"; {_size(c['diff'])})." if s else ")."))
         c = cm.get(("A", "MARKET", "logloss"))
         if c and r["market"] == "1X2":
-            s = _sig(c["ci"])
+            s = _sig_holm(c, hk("A", "MARKET"))
             out.append(f"{mode} — {mk}: Model A − piyasa log-loss farkı {trs(c['diff'])} "
-                       f"(GA {trs(c['ci'][0])} … {trs(c['ci'][1])}); oran kullanmayan model "
+                       f"(GA {trs(c['ci'][0])} … {trs(c['ci'][1])}; Holm p {_p_txt(hk('A', 'MARKET'))}); oran kullanmayan model "
                        f"{'piyasadan daha zayıf' if s > 0 else ('piyasadan daha iyi' if s < 0 else 'piyasayla benzer')}.")
     for a in summary.get("ablation", []):
         labels = {"no_knn": "Benzer maç motorunun", "no_patterns": "Doğrulanmış örüntülerin",
@@ -291,20 +350,31 @@ def conclusions(summary: dict[str, Any]) -> list[str]:
             continue
         lo, hi = a["ci"]
         d = a["diff_vs_B"]
-        if lo > 0:
-            eff = f"katkısı anlamlı: çıkarılınca log-loss {trs(d)} kötüleşiyor ({_size(d)})"
-        elif hi < 0:
-            eff = f"çıkarılması log-loss'u {trs(-d)} iyileştiriyor (katkı olumsuz; {_size(d)})"
-        elif lo == hi == 0:
+        p_adj = ha.get((a["mode"], a["variant"]))
+        s = _sig_holm(a, p_adj)
+        if lo == hi == 0:
             eff = "katkısı yok (bu modda birleştiriciye giren doğrulanmış örüntü yok ya da ağırlığı sıfır)"
+        elif s > 0:
+            eff = f"katkısı anlamlı: çıkarılınca log-loss {trs(d)} kötüleşiyor ({_size(d)})"
+        elif s < 0:
+            eff = f"çıkarılması log-loss'u {trs(-d)} iyileştiriyor (katkı olumsuz; {_size(d)})"
+        elif _sig(a["ci"]):
+            eff = (f"katkısı ({trs(d)}) yalnızca düzeltmesiz GA'da sıfırdan ayrılıyor; çoklu karşılaştırma "
+                   "düzeltmesinden sonra anlamlı değil")
         else:
             eff = "katkısı istatistiksel olarak ayırt edilemiyor"
-        out.append(f"{MODE_LABELS[a['mode']]}: {labels[a['variant']]} {eff} (GA {trs(lo)} … {trs(hi)}).")
-    return _headline(summary) + out
+        out.append(f"{MODE_LABELS[a['mode']]}: {labels[a['variant']]} {eff} (GA {trs(lo)} … {trs(hi)}; "
+                   f"Holm p {_p_txt(p_adj)}).")
+    return _headline(summary, hc, ha) + out
 
 
-def _headline(summary: dict[str, Any]) -> list[str]:
-    """Ana soru: Model B'deki oran analizi tahmin kalitesini artırıyor mu? (1X2, log-loss)"""
+def _headline(summary: dict[str, Any], hc: dict[Any, float] | None = None,
+              ha: dict[Any, float] | None = None) -> list[str]:
+    """Ana soru: Model B'deki oran analizi tahmin kalitesini artırıyor mu? (1X2, log-loss)
+
+    Her ifade sonuçların işaretine ve (Holm düzeltmeli) anlamlılığına göre koşullu üretilir."""
+    if hc is None or ha is None:
+        hc, ha = _families(summary)
     out = []
     abl = {(a["mode"], a["variant"]): a for a in summary.get("ablation", [])}
     for r in summary["results"]:
@@ -315,17 +385,37 @@ def _headline(summary: dict[str, Any]) -> list[str]:
         ma = abl.get((r["mode"], "market_and_a"))
         if not (ba and bm):
             continue
-        share = (bm["diff"] / ba["diff"]) if ba["diff"] else float("nan")
-        txt = (f"ANA SONUÇ — {MODE_LABELS[r['mode']]}: Oran bilgisi Model A'ya göre log-loss'u {trs(-ba['diff'])} "
-               f"iyileştiriyor; bu iyileşmenin neredeyse tamamı marjsız piyasa olasılığından geliyor. Model B'nin "
-               f"piyasa referansına göre ek katkısı {trs(-bm['diff'])} "
-               f"({'anlamlı' if _sig(bm['ci']) else 'istatistiksel olarak anlamlı değil'}; toplam iyileşmenin yaklaşık "
-               f"%{tr(abs(share) * 100, 1)} kadarı)")
+        s_ba = _sig_holm(ba, hc.get((r["mode"], "1X2", "B", "A")))
+        s_bm = _sig_holm(bm, hc.get((r["mode"], "1X2", "B", "MARKET")))
+        txt = f"ANA SONUÇ — {MODE_LABELS[r['mode']]}: "
+        if s_ba < 0:
+            txt += f"Model B (oran bilgisiyle) Model A'ya göre log-loss'u {trs(-ba['diff'])} iyileştiriyor"
+            share_mkt = 1.0 - (bm["diff"] / ba["diff"]) if ba["diff"] else float("nan")
+            if np.isfinite(share_mkt) and share_mkt >= 0.9:
+                txt += ("; bu iyileşmenin neredeyse tamamı marjsız piyasa olasılığından geliyor (piyasa referansı "
+                        f"Model A'ya göre iyileşmenin yaklaşık %{tr(min(share_mkt, 1.0) * 100, 1)} kadarını tek başına sağlıyor)")
+            elif np.isfinite(share_mkt):
+                txt += (f"; piyasa referansı tek başına bu iyileşmenin yaklaşık %{tr(share_mkt * 100, 1)} kadarını "
+                        "sağlıyor")
+        elif s_ba > 0:
+            txt += f"Model B, Model A'dan log-loss'ta {trs(ba['diff'])} daha kötü"
+        else:
+            txt += f"Model B ile Model A arasındaki log-loss farkı ({trs(ba['diff'])}) istatistiksel olarak ayırt edilemiyor"
+        if s_bm < 0:
+            txt += f". Model B piyasa referansından {trs(-bm['diff'])} daha iyi (anlamlı; {_size(bm['diff'])})"
+        elif s_bm > 0:
+            txt += f". Model B piyasa referansından {trs(bm['diff'])} daha kötü (anlamlı; {_size(bm['diff'])})"
+        else:
+            txt += f". Model B ile piyasa referansı arasındaki fark ({trs(bm['diff'])}) istatistiksel olarak anlamlı değil"
         if ma:
+            s_ma = _sig_holm(ma, ha.get((r["mode"], "market_and_a")))
             txt += (f"; tarihsel benzer maçlar ve doğrulanmış örüntülerin 'A + piyasa' varyantına göre katkısı "
-                    f"{trs(ma['diff_vs_B'])}")
-        txt += (". Yani oran örüntüsü araştırması piyasanın zaten fiyatladığının ötesinde pratikte anlamlı bir "
-                "öngörü gücü göstermiyor." if abs(bm["diff"]) < 1e-3 else ".")
+                    f"{trs(ma['diff_vs_B'])} ({'anlamlı' if s_ma > 0 else ('olumsuz' if s_ma < 0 else 'istatistiksel olarak ayırt edilemiyor')})")
+        if abs(bm["diff"]) < 1e-3:
+            txt += (". Yani oran örüntüsü araştırması piyasanın zaten fiyatladığının ötesinde pratikte anlamlı bir "
+                    "öngörü gücü göstermiyor.")
+        else:
+            txt += "."
         out.append(txt)
     return out
 
@@ -353,5 +443,6 @@ def run(model_a_oos: pd.DataFrame, odds_oos: dict[str, pd.DataFrame], *, first_e
         cfg["test_seasons"][mode] = sorted({fold_label(int(f)) for f in ev["fold"].unique()})
         preds_out[mode] = preds.merge(df[["match_id", "fold"]], on="match_id")
     summary["config"] = cfg
+    annotate_multiplicity(summary)
     summary["conclusion"] = conclusions(summary)
     return summary, preds_out

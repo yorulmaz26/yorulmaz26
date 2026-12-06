@@ -160,6 +160,10 @@ async function main() {
       await see(page, "Olasılık tahminidir; kesin sonuç değildir. Bahis tavsiyesi değildir.");
       await see(page, "Test özet cümlesi");
       await see(page, "Test modu notu");
+      await see(page, "Canlı model");
+      await see(page, "Belirsizlik (Model A)");
+      assert((await page.locator('[data-testid="validation-context"]').count()) === 1, "doğrulama bağlamı gösterilmeli");
+      await see(page, "Test KG doğrulama metni.");
       assert((await page.getByRole("tab").count()) === 2, "tam olarak iki model sekmesi olmalı");
       await see(page, "MODEL A: İstatistiksel Analiz");
       await see(page, "MODEL B: İstatistik + Oran Örüntüsü");
@@ -168,6 +172,10 @@ async function main() {
       await see(page, "gerçek xG");
       await see(page, "şut tabanlı tahmin (sxG)");
       await see(page, "Dixon-Coles");
+      await see(page, "ev avantajı (log)");
+      assert((await text(page, "home_advantage_log").count()) === 0, "ham parametre adı görünmemeli");
+      await see(page, "%90 aralık");
+      await see(page, "Test aralık notu");
       await shot(page, "masaustu-03-mac-model-a");
 
       await page.getByRole("tab", { name: /MODEL B/ }).click();
@@ -177,6 +185,17 @@ async function main() {
       await see(page, "Tarihsel benzer maçlar");
       await see(page, "Bulunan ilişkiler");
       await see(page, "Test sapma metni");
+      await page.locator('[data-testid="pattern-gamma"]').waitFor({ timeout: T });
+      await see(page, "Test örüntü kaynağı notu");
+      await see(page, "Doğrulandı (düzeltmesiz holdout)");
+      await see(page, "Model B'ye girdi");
+      await page.locator('[data-testid="patterns-truncated"]').waitFor({ timeout: T });
+      await page.locator('[data-testid="holdout-chance-note"]').waitFor({ timeout: T });
+      await see(page, "Test seçim notu.");
+      await see(page, "Test küme notu.");
+      await see(page, "Test Model B skor matrisi notu");
+      await see(page, "Test: Model B için ayrı bir belirsizlik aralığı hesaplanmıyor.");
+      await see(page, "Geriye dönük doğrulama bağlamı");
       assert((await page.locator('svg[aria-label*="oran değişimi"]').count()) === 1, "oran grafiği çizilmeli");
       await page.selectOption("#oran-sirket", "B365");
       await see(page, "Test Şirketi 1");
@@ -194,6 +213,7 @@ async function main() {
       await see(page, "Geriye dönük test");
       await see(page, "Piyasa referansı");
       await see(page, "Test sonuç cümlesi 1.");
+      await see(page, "Holm p");
       assert((await page.locator('svg[aria-label^="Güvenilirlik eğrisi"]').count()) === 1, "kalibrasyon grafiği çizilmeli");
       await shot(page, "masaustu-06-dogrulama");
       await page.getByRole("radio", { name: "Üst 2.5" }).click();
@@ -205,6 +225,10 @@ async function main() {
       await page.getByRole("navigation", { name: "Ana menü" }).getByRole("link", { name: "Örüntüler" }).click();
       await see(page, "Çoklu test özeti");
       await see(page, "Test bulgu cümlesi B1.");
+      await page.locator('[data-testid="null-check"]').waitFor({ timeout: T });
+      await see(page, "kesin sıfır değil");
+      await page.locator('[data-testid="holdout-chance"]').waitFor({ timeout: T });
+      await see(page, "Test araştırma notu 2.");
       await page.selectOption("#oruntu-durum", "dogrulandi");
       await see(page, "1 örüntü gösteriliyor.");
       await shot(page, "masaustu-07-oruntuler");
@@ -216,6 +240,7 @@ async function main() {
       await see(page, "Lig kapsamı");
       await see(page, "Değişken erişilebilirliği");
       await see(page, "Test atıf metni (gerçek değildir).");
+      await see(page, "Denetlenmedi");
       await shot(page, "masaustu-08-veri");
 
       // Ayarlar
@@ -322,6 +347,40 @@ async function main() {
       await page.goto(`${url}/mac/?id=8001`);
       await see(page, "Gerçek skor: 2–1");
       await see(page, "maç öncesi bilgiyle üretildi");
+      await see(page, "Örneklem dışı (walk-forward)");
+      // Kapanış modu: erken → kapanış hareketi kutusu
+      await page.goto(`${url}/mac/?id=8001&mod=kapanis&sekme=b`);
+      await page.locator('[data-testid="odds-movement"]').waitFor({ timeout: T });
+      await see(page, "Erken → kapanış hareketi");
+      assertNoErrors(errors);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("doğrulanmamış lig/mod: Model B uyarısı karşılaştırma panelinde ve sekmede", async () => {
+    const { context, page, errors } = await newContext(browser, PHONE);
+    try {
+      await page.goto(`${url}/mac/?id=8002&sekme=b`);
+      await page.locator('[data-testid="model-b-unvalidated"]').waitFor({ timeout: T });
+      await page.locator('[data-testid="model-b-validation-warning"]').waitFor({ timeout: T });
+      await see(page, "Test: bu lig/mod geriye dönük testte yok.");
+      await noHorizontalScroll(page, "doğrulanmamış Model B");
+      assertNoErrors(errors);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("maç listesi: sonuç bekleyen maç rozeti ve analiz durumu bilinmeyen maç", async () => {
+    const { context, page, errors } = await newContext(browser, DESKTOP);
+    try {
+      await page.goto(`${url}/`);
+      await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+      await see(page, "Sonuç bekleniyor");
+      await page.getByRole("radio", { name: "Oynanmış maçlar" }).click();
+      // has_analysis = null → bilinmiyor; bağlantı yine de verilir
+      await page.locator('a[href="/mac/?id=8003"]').waitFor({ timeout: T });
       assertNoErrors(errors);
     } finally {
       await context.close();

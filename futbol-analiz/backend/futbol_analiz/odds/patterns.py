@@ -7,8 +7,11 @@ Aday örüntü = profil boyutlarının tekli ya da ikili bir hücresi × bir son
   (Poisson-binom; normal yaklaşım, beklenen küçükse kesin dağılım).
 * n < min_n (150) → 'yetersiz_ornek' (test edilmez, asla güçlü örüntü sayılmaz).
 * Keşif penceresindeki tüm testlerde Benjamini–Hochberg FDR (q < 0,05); Bonferroni ve Holm raporlanır.
-* Holdout (keşiften sonraki dönem): aynı yönde etki, tek yönlü p < 0,05 ve |etki| ≥ keşif etkisinin %50'si
-  → 'dogrulandi', aksi → 'dogrulanamadi'. BH'den geçmeyenler 'anlamsiz'.
+* Holdout (keşiften sonraki dönem): aynı yönde etki, holdout'a taşınan TÜM adaylar üzerinde Benjamini–Hochberg
+  düzeltmeli tek yönlü q < 0,05 ve |etki| ≥ keşif etkisinin %50'si → 'dogrulandi', aksi → 'dogrulanamadi'.
+  BH'den geçmeyenler 'anlamsiz'. (Holdout düzeltmesi 2026-12'de eklendi: düzeltmesiz p < 0,05 ölçütüyle
+  178 adaydan 10'u geçiyordu, şans beklentisi ≈ 8,9; bu tablonun `holdout_q` sütunu yoksa eski ölçütle
+  üretilmiştir — bkz. `holdout_corrected`.)
 * Walk-forward katmanı Y için: keşif = (Y−2)-07-01 öncesi, holdout = [(Y−2)-07-01, Y-07-01).
 """
 from __future__ import annotations
@@ -331,6 +334,7 @@ class PatternRegistry:
             "n_validated": int((t["status"] == "dogrulandi").sum()),
             "n_failed_validation": int((t["status"] == "dogrulanamadi").sum()),
             "expected_false_discoveries": float(self.q_alpha * n_sig),
+            **holdout_summary(t, self.q_alpha),
             "by_outcome": {o: {"tested": int((tested & (t["outcome"] == o)).sum()),
                                "significant": int((sig & (t["outcome"] == o)).sum()),
                                "validated": int(((t["status"] == "dogrulandi") & (t["outcome"] == o)).sum())}
@@ -371,6 +375,7 @@ def pattern_record(r: pd.Series) -> dict[str, Any]:
     hold = None
     if np.isfinite(r.get("n_holdout", np.nan)) and r.get("n_holdout", 0) > 0:
         hold = {"n": int(r["n_holdout"]), "effect": f(r["holdout_effect"]), "p_value": f(r["holdout_p"]),
+                "q_value": f(r.get("holdout_q", np.nan)),
                 "observed_rate": f(r["holdout_observed_rate"]), "expected_rate": f(r["holdout_expected_rate"])}
     return {
         "key": r["key"], "description": r["description"], "outcome": r["outcome"],
@@ -380,6 +385,38 @@ def pattern_record(r: pd.Series) -> dict[str, Any]:
         "z": f(r["z"]), "p_value": f(r["p_value"]), "q_value": f(r["q_value"]),
         "p_bonferroni": f(r["p_bonferroni"]), "holdout": hold, "expected_deviation": f(r.get("exp_dev")),
         "status": r["status"], "status_label": STATUS_LABELS[r["status"]],
+        # False: tablo eski (holdout'ta çoklu test düzeltmesi olmadan) ölçütle üretildi
+        "holdout_corrected": bool("holdout_q" in r.index),
+    }
+
+
+def holdout_summary(t: pd.DataFrame, q_alpha: float = 0.05) -> dict[str, Any]:
+    """Holdout aşamasının şans karşılaştırması: holdout'a taşınan aday sayısı, düzeltmesiz p < 0,05 olanlar,
+    tüm adaylarda etki olmasaydı beklenen sayı (n × 0,05), BH düzeltmesiyle geçenler, aynı yönde etki payı.
+    Eski (düzeltmesiz) tablolarda BH q burada hesaplanır."""
+    if "holdout_p" not in t.columns:
+        return {}
+    hp = pd.to_numeric(t["holdout_p"], errors="coerce").to_numpy(dtype=float)
+    m = np.isfinite(hp)
+    n = int(m.sum())
+    if "holdout_q" in t.columns:
+        hq = pd.to_numeric(t["holdout_q"], errors="coerce").to_numpy(dtype=float)
+    else:
+        hq = np.full(len(t), np.nan)
+        if n:
+            hq[m] = bh(hp[m])
+    eh = pd.to_numeric(t.get("holdout_effect"), errors="coerce").to_numpy(dtype=float) if "holdout_effect" in t else np.full(len(t), np.nan)
+    ed = pd.to_numeric(t["effect"], errors="coerce").to_numpy(dtype=float)
+    same = m & (np.sign(eh) == np.sign(ed))
+    return {
+        "holdout_corrected": bool("holdout_q" in t.columns),
+        "n_holdout_tested": n,
+        "n_holdout_p05": int((m & (hp < 0.05)).sum()),
+        "expected_chance_holdout": float(0.05 * n),
+        "n_holdout_bh": int((m & (hq < q_alpha)).sum()),
+        "min_holdout_q": float(np.nanmin(hq[m])) if n else None,
+        "holdout_same_direction": int(same.sum()),
+        "holdout_median_p": float(np.median(hp[m])) if n else None,
     }
 
 
@@ -447,7 +484,7 @@ def discover(profiles: pd.DataFrame, mode: str, discovery_end: Any, holdout_end:
     sig = tested & (t["q_value"].to_numpy() < q_alpha)
 
     # holdout: aynı kova sınırlarıyla
-    for c in ("n_holdout", "holdout_observed", "holdout_expected", "holdout_effect", "holdout_p",
+    for c in ("n_holdout", "holdout_observed", "holdout_expected", "holdout_effect", "holdout_p", "holdout_q",
               "holdout_observed_rate", "holdout_expected_rate"):
         t[c] = np.nan
     validated = np.zeros(len(t), dtype=bool)
@@ -468,6 +505,8 @@ def discover(profiles: pd.DataFrame, mode: str, discovery_end: Any, holdout_end:
             sub = hs.iloc[jj].reset_index(drop=True)
             alt = np.where(t["effect"].to_numpy()[ii] > 0, "greater", "less")
             hp, _, _ = _test_cells(sub, hold, HB, alt)
+            # holdout'ta da çoklu test: taşınan tüm adaylar bir aile (BH)
+            hq = bh(hp)
             n_h = sub["n"].to_numpy(dtype=float)
             eff_h = (sub["observed"].to_numpy() - sub["expected"].to_numpy()) / n_h
             t.loc[t.index[ii], "n_holdout"] = n_h
@@ -475,10 +514,11 @@ def discover(profiles: pd.DataFrame, mode: str, discovery_end: Any, holdout_end:
             t.loc[t.index[ii], "holdout_expected"] = sub["expected"].to_numpy()
             t.loc[t.index[ii], "holdout_effect"] = eff_h
             t.loc[t.index[ii], "holdout_p"] = hp
+            t.loc[t.index[ii], "holdout_q"] = hq
             t.loc[t.index[ii], "holdout_observed_rate"] = sub["observed"].to_numpy() / n_h
             t.loc[t.index[ii], "holdout_expected_rate"] = sub["expected"].to_numpy() / n_h
             eff_d = t["effect"].to_numpy()[ii]
-            ok = (np.sign(eff_h) == np.sign(eff_d)) & (hp < 0.05) & (np.abs(eff_h) >= 0.5 * np.abs(eff_d))
+            ok = (np.sign(eff_h) == np.sign(eff_d)) & (hq < q_alpha) & (np.abs(eff_h) >= 0.5 * np.abs(eff_d))
             validated[ii] = ok
     status = np.where(~tested, "yetersiz_ornek", np.where(~sig, "anlamsiz",
                                                          np.where(validated, "dogrulandi", "dogrulanamadi")))

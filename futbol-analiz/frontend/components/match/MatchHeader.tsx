@@ -46,6 +46,20 @@ export function MatchHeader({ analysis }: { analysis: Analysis }) {
       ) : null}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Badge tone="info">{modeLabel(analysis.analysis_mode)}</Badge>
+        {analysis.analysis_basis === "walk_forward_oos" ? (
+          <Badge title="Oynanmış maç: tahminler, bu maçtan önce eğitilmiş modellerin örneklem dışı çıktılarıdır">
+            Örneklem dışı (walk-forward)
+          </Badge>
+        ) : analysis.analysis_basis === "live_model" ? (
+          <Badge title="Gelecek maç: tüm geçmiş veriyle eğitilmiş güncel (canlı) modeller">
+            Canlı model
+          </Badge>
+        ) : null}
+        {m?.result_pending ? (
+          <Badge tone="warn" title="Başlama saati geçti; sonuç henüz veri kaynağına yüklenmedi">
+            Sonuç bekleniyor
+          </Badge>
+        ) : null}
         <Badge>Analiz: {dateTime(analysis.generated_at)}</Badge>
         <Badge>Veri kesimi: {dateShort(analysis.data_cutoff)}</Badge>
         {m?.has_odds === false ? <Badge tone="warn">Oran yok</Badge> : null}

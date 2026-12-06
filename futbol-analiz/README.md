@@ -7,7 +7,7 @@ testlerle ölçülen bir futbol olasılık sistemi.
 |---|---|---|
 | Girdi | Yalnızca futbol verisi (sonuç, şut, xG/sxG, Elo, form, dinlenme, H2H …). **Oran görmez.** | Model A + Tarihsel Bahis Oranları Araştırma Motoru (marjsız piyasa olasılıkları, benzer tarihsel maçlar, doğrulanmış oran örüntüleri) |
 | Yöntem | Poisson, Dixon-Coles, LightGBM → öğrenilen stacking → kalibrasyon → IPF uyumlu skor matrisi | Kaynakların öğrenilen logaritmik havuzlaması (ağırlıklar geçmiş örneklem dışı tahminlerden) |
-| Çıktı | 1/X/2, en olası skorlar, Alt/Üst 1.5–3.5, KG, belirsizlik | Aynı çıktılar + benzer maçlar, oran değişim grafiği, örüntüler ve istatistiksel testleri |
+| Çıktı | 1/X/2, en olası skorlar, Alt/Üst 1.5–3.5, KG; belirsizlik düzeyi ve %90 aralık (yalnızca Dixon-Coles parametre belirsizliği; toplam belirsizlik daha geniştir) | 1/X/2, Üst 2.5 ve KG öğrenilmiş birleştirmeden; skor matrisi ve Alt/Üst 1.5/3.5 Model A'nın skor matrisinin bu olasılıklara uyarlanmasıdır (IPF). Ayrı belirsizlik aralığı hesaplanmaz. Ek olarak benzer maçlar, oran değişim grafiği, örüntüler ve istatistiksel testleri, bu lig/mod için geriye dönük doğrulama bağlamı |
 
 > **Uyarı:** Sistem olasılık tahmini üretir; kesin sonuç iddia etmez ve bahis tavsiyesi değildir.
 > Oran örüntüleri geçmişte gözlenen istatistiksel ilişkilerdir, gelecekte tekrar etmeyebilir.
@@ -79,17 +79,23 @@ Docker ile: `docker compose up -d` ve ardından `docker compose run --rm api pyt
 | `collect-api-football`, `collect-weather`, `import-xg`, `import-venues` | Ek kaynak bağlayıcıları (bkz. docs/VERI_KAYNAKLARI.md) |
 | `serve` | FastAPI sunucusu |
 
-Önerilen işletim: `refresh` 3 saatte bir, `train-live` haftada bir, `run-all --skip-ingest` ayda bir
-(yeni oynanmış maçların örneklem dışı tahminleri ve geriye dönük test yalnızca tam yeniden çalıştırmada güncellenir).
-Çalışan API sunucusu model dosyaları değiştiğinde onları kendiliğinden yeniden yükler.
+Önerilen işletim: `refresh` 3 saatte bir, `train-live` haftada bir, `run-all --skip-ingest` ayda bir.
+`refresh` yalnızca gelecek maçları günceller: `refresh` ile sonucu yüklenen yeni oynanmış maçların örneklem dışı
+tahmini bir sonraki `model-a-oos`/`odds-oos` (ya da `run-all`) çalıştırmasına kadar yoktur; bu sürede API o maç
+için 503 ve "son model-a-oos çalıştırmasından sonra oynandı" gerekçesi döner, maç listesinde `has_analysis: false`
+görünür. Geriye dönük test de yalnızca tam yeniden çalıştırmada güncellenir. `run-all --leagues` yalnızca veri
+toplama ve anlık görüntüyü daraltır; modeller ve geriye dönük test veritabanındaki tüm liglerle çalışır.
+Çalışan API sunucusu model dosyaları değiştiğinde onları kendiliğinden yeniden yükler (dosyalar atomik yazılır;
+yeniden yükleme başarısız olursa önceki modellerle hizmet sürer).
 
 ## Gerçek veriyle ilk sonuçlar (6 Aralık 2026 itibarıyla)
 
 Veri: football-data.co.uk — 38 lig, 229.389 maç, 3,6 milyon oran satırı. Tüm değerler örneklem dışıdır
-(her tahmin yalnızca o maçın katmanından önceki veriyle eğitilmiş modellerden gelir). Ayrıntılar
-arayüzdeki **Doğrulama** ve **Örüntüler** sayfalarında; protokol `docs/DOGRULAMA.md`.
+(her tahmin yalnızca o maçın katmanından önceki veriyle eğitilmiş modellerden gelir). A / B / piyasa
+karşılaştırması ve örüntüler arayüzdeki **Doğrulama** ve **Örüntüler** sayfalarında; protokol `docs/DOGRULAMA.md`.
 
-**Model A (oransız), 2009/10–2026/27, 196.202 maç, 1X2:**
+**Model A (oransız), 2009/10–2026/27, 196.202 maç, 1X2** (kaynak: `backend/data/artifacts/model_a_report.json`
+`evaluation.overall`; bu bileşen tablosu arayüzde gösterilmez, Doğrulama sayfası yalnızca A/B/piyasa ortak kümesini verir):
 
 | | Log Loss | Brier | RPS | ECE |
 |---|---|---|---|---|
@@ -114,17 +120,28 @@ arayüzdeki **Doğrulama** ve **Örüntüler** sayfalarında; protokol `docs/DOG
   modda −0,000097 (istatistiksel olarak anlamlı ama pratikte ihmal edilebilir), kapanış modunda −0,000025 (anlamlı değil).
 * Tarihsel benzer maçlar ve oran örüntüleri, piyasanın zaten fiyatladığının ötesinde pratikte anlamlı bir öngörü
   gücü göstermedi. Erken modda 10.536 aday örüntü testinden 178'i BH-FDR sonrası anlamlı çıktı (beklenen yanlış
-  keşif ≈ 8,9), bunların yalnızca 10'u bağımsız holdout döneminde doğrulandı; kapanış modunda (19.154 test) hiçbiri
-  anlamlı çıkmadı. Sonuçların marjsız olasılıklardan yeniden örneklendiği sıfır denetiminde doğrulanan örüntü sayısı 0.
-* Üst/Alt 2.5'te Model B piyasanın çok az gerisinde (erken: +0,00015), KG'de Model A'dan çok az kötü (+0,00017);
-  ikisi de pratikte ihmal edilebilir büyüklüktedir ve raporlarda gizlenmez.
+  keşif ≈ 8,9). Bağımsız holdout döneminde bunların **10/178'i (%5,6) düzeltmesiz p < 0,05** verdi — hiçbir gerçek
+  etki olmasaydı beklenen ≈ **8,9**; holdout etkisi keşifle aynı yönde olan yalnızca 82/178 (%46), holdout p
+  medyanı 0,54; holdout'ta BH düzeltmesiyle geçen **0**. Yani mevcut dosyalarda "doğrulandı" etiketli 10 örüntü
+  şans düzeyinden ayırt edilemez (arayüz bunları "Doğrulandı (düzeltmesiz holdout)" uyarısıyla gösterir; kod artık
+  holdout'ta BH uygular; araştırma yeniden çalıştırıldığında aynı keşif sonuçlarıyla doğrulanan sayısı 0 olur). Kapanış modunda
+  (19.154 test) keşifte hiçbiri anlamlı çıkmadı. Sıfır denetimleri: sonuçların marjsız olasılıklardan yeniden
+  örneklendiği kesin sıfırda keşifte 0 anlamlı (bu yüzden holdout aşaması bu denetimle sınanmadı); olasılığa bağlı
+  kalibrasyonu koruyan karıştırma denetiminde 71 anlamlı ve 4 "doğrulanan" örüntü çıktı.
+* Üst/Alt 2.5'te Model B piyasanın çok az gerisinde (erken: +0,00015), KG'de erken modda Model A'dan çok az kötü
+  (+0,00017; Holm p 0,028), kapanış modunda fark Holm düzeltmesi sonrası anlamlı değil (+0,000088); hepsi pratikte
+  ihmal edilebilir büyüklüktedir ve raporlarda gizlenmez. Model B'nin Model A'dan her piyasada iyi olduğu varsayılmaz.
+* Alt/Üst 1.5–3.5 ve skor olasılıkları geriye dönük testte ölçülmedi (yalnızca 1X2, Alt/Üst 2.5, KG).
 * Oran kullanmayan Model A, piyasanın 0,010–0,016 log-loss gerisindedir; sakatlık, kadro ve gerçek xG verisi
   olmadan bu beklenen bir sonuçtur (bkz. docs/VERI_KAYNAKLARI.md).
 
 ## Bilinen sınırlamalar
 
-* Sakatlık / ceza / ilk 11, hava durumu ve geçmiş sezonlar için gerçek xG kaynakları erişilemedi; modeller bu
-  değişkenleri **içermez** ve her analizde "Kullanılamayan değişkenler" olarak listelenir.
+* Sakatlık / ceza / ilk 11, hava durumu ve geçmiş sezonlar için gerçek xG kaynakları bu kurulumda yapılandırılmadı
+  (veritabanında durum "denetlenmedi"); modeller bu değişkenleri **içermez** ve her analizde "Kullanılamayan
+  değişkenler" olarak listelenir. Gerçek xG yalnızca 2026/27 ana lig dosyalarında var (EC, SC1–SC3 hariç).
+* Hücum verimliliği yalnızca isabet oranıyla yaklaşık temsil edilir; Asya handikapı oranları toplanır ama
+  kullanılmaz.
 * football-data.co.uk gerçek açılış oranı ve oran zaman serisi yayınlamaz: "erken" oranlar maçtan 1–4 gün önce
   toplanan oranlardır; grafikte geçmiş maçlar için yalnızca erken ve kapanış noktaları vardır. Gelecek maçlar için
   sistemin kendi toplayıcısı (`collect-odds`/`refresh`) zaman damgalı noktalar ekler.

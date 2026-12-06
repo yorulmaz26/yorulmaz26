@@ -57,7 +57,8 @@ Oranlar maç öncesi farklı anlarda bilinir. Model B ve piyasa referansı iki m
 
 Gelecek maçlar için football-data yalnızca erken oran yayınlar; bu yüzden canlı analiz
 varsayılan olarak `early` modundadır. Sistem toplayıcısı zaman damgalı anlık görüntüleri
-(`phase='collected'`) kaydeder ve bunlar oran grafiğinde gösterilir.
+(`phase='collected'`) kaydeder ve bunlar oran grafiğinde gösterilir. Yalnızca başlama saatinden **önceki**
+anlık görüntüler yazılır ve gösterilir (başlama sonrası fikstür verisi bayattır).
 
 Model A her iki modda **aynıdır** (oran kullanmaz); yalnızca maç tarihinden önce oynanmış
 maçların sonuçları/istatistikleriyle beslenir.
@@ -72,7 +73,9 @@ maçların sonuçları/istatistikleriyle beslenir.
 * kNN indeksi: aylık kurulur; yalnızca ay başından önce oynanmış maçları içerir.
 * Örüntü kaydı: keşif ve doğrulama penceresi test döneminden önce biter.
 * `early` modunda hedef maçın kapanış oranı ve sonucu hiçbir hesapta kullanılmaz.
-* Testler: gelecekteki satırlar bozulduğunda geçmiş özelliklerin değişmediği doğrulanır (`tests/test_leakage.py`).
+* Testler: gelecekteki satırlar bozulduğunda geçmiş özelliklerin değişmediği doğrulanır (`tests/features/test_features_leakage.py`).
+* Elo parametreleri (k, ev avantajı, sezon gerilemesi, lig farkı) bir kez ve yalnızca 2008-07-01 öncesi maçlarla
+  ayarlanır (ilk Model A değerlendirme katmanından önce); katman başına yeniden ayarlanmaz.
 
 ## 4. MODEL A — Futbol istatistik modeli
 
@@ -86,6 +89,7 @@ maçların sonuçları/istatistikleriyle beslenir.
 | Tarihsel | Son 6 kafa kafaya (H2H) sonuç dağılımı ve gol ortalaması |
 | Stil eşleşmesi | Hücum şut hacmi × rakibin yediği şut hacmi, isabet oranı farkı, korner ve faul profilleri |
 | Kullanılamayan | Sakatlık, ilk 11, oyuncu performansı, hava, saha durumu → kaynak gelirse `available=True` olur |
+| Yaklaşık | **Hücum verimliliği** ayrı bir özellik değildir; yalnızca isabet oranı (isabetli şut / şut) ile yaklaşık temsil edilir (gol/şut ya da gol − xG gibi bir dönüşüm ölçüsü yok) |
 
 ### 4.2 Bileşenler (`model_a/`)
 1. **Poisson (Maher)** — zaman ağırlıklı bağımsız Poisson; takım hücum/savunma + ev avantajı (lig bazında).
@@ -109,6 +113,8 @@ kullanılacağı geçmiş veride log-loss ile seçilir ve raporlanır.
 **Oran profili** (`odds/profiles.py`): marjsız olasılıklar; ev/deplasman oran oranı, beraberlik oranının
 ev-deplasman yayılımına göre konumu; marj; şirketler arası yayılım (maks/ort, std); Pinnacle–Bet365 farkı;
 Üst 2.5 marjsız olasılığı; (kapanış modunda) erken→kapanış hareketi, ani hareket bayrağı.
+**Asya handikapı (AH)** oranları veritabanına toplanır (`odds_quotes`, market `AH`) ama şu an hiçbir oran profili,
+örüntü, kNN özelliği ya da Model B girdisinde kullanılmaz.
 
 **Araştırmalar B1–B9** (`odds/research.py`) — her biri tablo + istatistiksel test + Türkçe bulgu cümlesi üretir:
 
@@ -130,7 +136,10 @@ ev-deplasman yayılımına göre konumu; marj; şirketler arası yayılım (maks
   (Poisson-binom, normal yaklaşım; küçük beklenen değerlerde kesin simülasyon).
 * En az örnek: n ≥ 150 maç (daha azı "yetersiz örnek" olarak işaretlenir, asla güçlü örüntü sayılmaz).
 * Çoklu test: keşif penceresindeki **tüm** testlerde Benjamini–Hochberg FDR (q < 0,05); Bonferroni de raporlanır.
-* Bağımsız doğrulama: keşiften **sonraki** sezon(lar)da aynı yönde etki, tek yönlü p < 0,05 ve etki ≥ keşif etkisinin %50'si.
+* Bağımsız doğrulama: keşiften **sonraki** sezon(lar)da aynı yönde etki, etki ≥ keşif etkisinin %50'si ve holdout'a
+  taşınan adaylar arasında **BH düzeltmeli q < 0,05** (tek yönlü). Mevcut `research_*.json` dosyaları bu düzeltme
+  eklenmeden (holdout'ta düzeltmesiz p < 0,05) üretildi; erken modda 178 adayın 10'u p < 0,05 verdi (şans
+  beklentisi ≈ 8,9) ve BH ile hiçbiri geçmez — ayrıntı DOGRULAMA.md §4.
 * Durumlar: `dogrulandi`, `dogrulanamadi`, `yetersiz_ornek`, `anlamsiz`. Yalnızca `dogrulandi` örüntüler Model B'ye girer.
 
 **Benzer maç arama motoru** (`odds/similarity.py`, `odds/clustering.py`):
@@ -146,8 +155,10 @@ ev-deplasman yayılımına göre konumu; marj; şirketler arası yayılım (maks
 ### 5.2 Birleştirme (`model_b/combiner.py`)
 Öğrenilen **logaritmik havuzlama**: `log p_B,c ∝ b_c + w_A·log p_A,c + w_piyasa·log p_piyasa,c + w_kNN·log p_kNN,c + γ·pat_c`.
 `pat_c`, maça uyan doğrulanmış örüntülerin beklenen sapmalarının **ortalamasıdır** (iç içe hücreler — ör. "Serie B"
-ve "seviye 2 & Serie B" — aynı maçları kapsadığı için toplam yerine ortalama; gerçek veride toplam log-loss'u
-bozdu, ortalama bozmadı). Ağırlıklar (w ≥ 0), sınıf sabitleri `b` ve `γ`, **yalnızca test katmanından önceki
+ve "seviye 2 & Serie B" — aynı maçları kapsadığı için toplam yerine ortalama). Bu seçim erken moddaki 2010–2026
+katmanlarının örneklem dışı sonuçlarına bakılarak yapıldı (toplam log-loss'u bozdu, ortalama bozmadı); bu aralık
+Model B'nin değerlendirme katmanlarını kapsadığı için tasarım düzeyinde bir ileriye bakıştır, ancak ablasyonda
+örüntü teriminin etkisi ihmal edilebilir çıktı (DOGRULAMA.md §4). Ağırlıklar (w ≥ 0), sınıf sabitleri `b` ve `γ`, **yalnızca test katmanından önceki
 katmanların örneklem dışı tahminleriyle** log-loss + küçük L2 cezasıyla (λ = 10⁻³) en küçüklenerek öğrenilir;
 hiçbir ağırlık elle verilmez. kNN olasılığı olmayan maçlar için kNN'siz alt model ayrıca öğrenilir.
 Üst 2.5 için aynı yapı ikili (logit) havuzlamayla; KG için kaynakta oran olmadığından `p_A` + `p_kNN`.
@@ -162,9 +173,12 @@ ağırlıkları birlikte yorumlanmalıdır. Model B'nin Model A'dan iyi olduğu 
 * **Karşılaştırılan modeller**: Model A, Model B, Piyasa referansı (yalnızca marjsız oranlar) — aynı maçlarda.
 * **Metrikler**: Brier (çok sınıflı), Log Loss, RPS (sıralı olasılık skoru), isabet, ECE; Üst 2.5 ve KG için Brier/Log Loss.
 * **Kalibrasyon**: güvenilirlik eğrileri (kova başına tahmin ort., gözlenen sıklık, Wilson GA).
-* **Anlamlılık**: model farkları için maç haftası blok bootstrap %95 GA ve Diebold–Mariano tipi eşleşik test.
+* **Anlamlılık**: model farkları için lig × hafta blok bootstrap %95 GA ve Diebold–Mariano tipi eşleşik test;
+  log-loss karşılaştırmaları ve ablasyonlar ayrı aileler olarak Holm ile düzeltilir.
 * **Ablasyon**: B − kNN, B − örüntüler, B − piyasa → oran analizinin katkısı sayısal olarak raporlanır.
-* Sonuç cümlesi otomatik üretilir: "Model B, Model A'ya göre log-loss'u X (GA [a, b]) değiştirdi; piyasaya göre …".
+* Sonuç cümlesi otomatik ve koşullu üretilir (iyileşme / kötüleşme / ayırt edilemiyor; Holm p ile):
+  "Model B, Model A'ya göre log-loss'u X düşürdü (%95 GA …; Holm p …); piyasaya göre …".
+* Üst/Alt 1.5–3.5 ve skor olasılıkları geriye dönük testte değerlendirilmez (yalnızca 1X2, Üst/Alt 2.5, KG).
 
 ## 7. Genişletilebilirlik
 

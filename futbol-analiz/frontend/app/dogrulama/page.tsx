@@ -141,10 +141,13 @@ function BacktestView({ data }: { data: BacktestSummary }) {
       </Card>
 
       {result?.comparisons?.length ? (
-        <Card title="Karşılaştırmalar" subtitle="Eşleşik kayıp farkı (a − b); negatif fark a'nın daha iyi olduğunu gösterir. Lig × hafta blok bootstrap %95 GA.">
+        <Card
+          title="Karşılaştırmalar"
+          subtitle="Eşleşik kayıp farkı (a − b); negatif fark a'nın daha iyi olduğunu gösterir. Lig × hafta blok bootstrap %95 GA. Log-loss karşılaştırmaları tek bir test ailesi sayılır ve Holm ile düzeltilir; karar için GA'nın 0'ı dışlaması ve Holm p < 0,05 birlikte gerekir."
+        >
           <ul className="space-y-2 sm:hidden" aria-label="Model karşılaştırmaları">
             {result.comparisons.map((c, i) => {
-              const sig = c.ci && isNum(c.ci[0]) && isNum(c.ci[1]) && (c.ci[1] < 0 || c.ci[0] > 0);
+              const sig = isSig(c);
               return (
                 <li key={i} className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -156,9 +159,12 @@ function BacktestView({ data }: { data: BacktestSummary }) {
                   <div className="tabular mt-1 text-xs text-ink-2">
                     Fark <strong className="text-ink">{signed(c.diff, 4)}</strong> · %95 GA{" "}
                     {c.ci ? `${signed(c.ci[0], 4)} … ${signed(c.ci[1], 4)}` : DASH} · p {pval(c.p_value)}
+                    {isNum(c.p_holm) ? ` · Holm p ${pval(c.p_holm)}` : ""}
                   </div>
                   <div className="mt-1.5">
-                    <Badge tone={sig ? "info" : "neutral"}>{c.verdict ?? DASH}</Badge>
+                    <Badge tone={sig ? "info" : "neutral"} title={verdictTitle(c)}>
+                      {c.verdict ?? DASH}
+                    </Badge>
                   </div>
                 </li>
               );
@@ -180,12 +186,15 @@ function BacktestView({ data }: { data: BacktestSummary }) {
                   <th scope="col" className="num">
                     p
                   </th>
+                  <th scope="col" className="num">
+                    Holm p
+                  </th>
                   <th scope="col">Karar</th>
                 </tr>
               </thead>
               <tbody>
                 {result.comparisons.map((c, i) => {
-                  const sig = c.ci && isNum(c.ci[0]) && isNum(c.ci[1]) && (c.ci[1] < 0 || c.ci[0] > 0);
+                  const sig = isSig(c);
                   return (
                     <tr key={i}>
                       <td className="whitespace-nowrap">
@@ -195,8 +204,11 @@ function BacktestView({ data }: { data: BacktestSummary }) {
                       <td className="num">{signed(c.diff, 4)}</td>
                       <td className="num">{c.ci ? `${signed(c.ci[0], 4)} … ${signed(c.ci[1], 4)}` : DASH}</td>
                       <td className="num">{pval(c.p_value)}</td>
+                      <td className="num">{isNum(c.p_holm) ? pval(c.p_holm) : DASH}</td>
                       <td>
-                        <Badge tone={sig ? "info" : "neutral"}>{c.verdict ?? DASH}</Badge>
+                        <Badge tone={sig ? "info" : "neutral"} title={verdictTitle(c)}>
+                          {c.verdict ?? DASH}
+                        </Badge>
                       </td>
                     </tr>
                   );
@@ -517,7 +529,7 @@ function AblationCard({ data, mode }: { data: BacktestSummary; mode: string }) {
   return (
     <Card
       title="Ablasyon"
-      subtitle="Model B'den bir kaynak çıkarıldığında log-loss nasıl değişiyor? Pozitif fark: kaynak çıkarılınca model kötüleşiyor (kaynak katkı sağlıyor)."
+      subtitle="Model B'den bir kaynak çıkarıldığında log-loss nasıl değişiyor? Pozitif fark: kaynak çıkarılınca model kötüleşiyor (kaynak katkı sağlıyor). Ablasyonlar ayrı bir test ailesi olarak Holm ile düzeltilir."
     >
       {rows.length ? (
         <TableScroll label="Ablasyon tablosu">
@@ -540,6 +552,9 @@ function AblationCard({ data, mode }: { data: BacktestSummary; mode: string }) {
                 <th scope="col" className="num">
                   p
                 </th>
+                <th scope="col" className="num">
+                  Holm p
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -553,6 +568,7 @@ function AblationCard({ data, mode }: { data: BacktestSummary; mode: string }) {
                   <td className="num">{signed(r.diff_vs_B, 4)}</td>
                   <td className="num">{r.ci ? `${signed(r.ci[0], 4)} … ${signed(r.ci[1], 4)}` : DASH}</td>
                   <td className="num">{pval(r.p_value)}</td>
+                  <td className="num">{isNum(r.p_holm) ? pval(r.p_holm) : DASH}</td>
                 </tr>
               ))}
             </tbody>
@@ -590,6 +606,26 @@ function WeightsCard({ data, mode }: { data: BacktestSummary; mode: string }) {
       ) : (
         <EmptyState title="Ağırlık geçmişi yok" />
       )}
+      {rows.some((r) => isNum(r.pattern_gamma)) ? (
+        <p className="mt-3 text-xs text-ink-3" data-testid="pattern-gamma-by-season">
+          Örüntü terimi olasılık değil sapma olarak girdiği için paylara katılmaz; öğrenilen katsayısı (γ):{" "}
+          {rows
+            .filter((r) => isNum(r.pattern_gamma))
+            .map((r) => `${r.season} ${num(r.pattern_gamma, 4)}`)
+            .join(" · ")}
+          .
+        </p>
+      ) : null}
     </Card>
   );
+}
+
+/** Karar anlamlılığı: GA 0'ı dışlamalı ve (varsa) Holm düzeltmeli p < 0,05 olmalı. */
+function isSig(c: { ci?: [number | null, number | null] | null; p_holm?: number | null }): boolean {
+  const ciSig = !!c.ci && isNum(c.ci[0]) && isNum(c.ci[1]) && (c.ci[1] < 0 || c.ci[0] > 0);
+  return ciSig && (!isNum(c.p_holm) || c.p_holm < 0.05);
+}
+
+function verdictTitle(c: { verdict_uncorrected?: string | null }): string | undefined {
+  return c.verdict_uncorrected ? `Holm düzeltmesi öncesi karar: ${c.verdict_uncorrected}` : undefined;
 }

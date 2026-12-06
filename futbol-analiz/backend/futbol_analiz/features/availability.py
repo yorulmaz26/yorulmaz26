@@ -15,17 +15,37 @@ import pandas as pd
 
 ITEMS = [
     {"key": "injuries", "label": "Sakatlık / cezalı oyuncular", "table": "injuries", "source": "api-football",
-     "reason": ("Kaynak erişilemedi: API-Football v3 hesabı askıda (API \"Your account is suspended\" "
-                "döndürüyor); bu maç için sakatlık/ceza kaydı yok.")},
+     "what": "sakatlık/ceza kaydı"},
     {"key": "lineups", "label": "İlk 11 ve oyuncu performansı", "table": "lineups", "source": "api-football",
-     "reason": ("Kaynak erişilemedi: API-Football v3 hesabı askıda; bu maç için ilk 11, diziliş ve oyuncu "
-                "puanı kaydı yok.")},
+     "what": "ilk 11, diziliş ve oyuncu puanı kaydı"},
     {"key": "weather", "label": "Hava durumu / saha koşulu", "table": "weather", "source": "open-meteo",
-     "reason": ("Open-Meteo adresi geliştirme ortamının ağ politikasınca engelli ve stadyum koordinatları "
-                "dosyası (data/venues.csv) yok; bu maç için hava/saha kaydı yok. Saha zemini için kaynak yok.")},
+     "what": "hava/saha kaydı", "suffix": " Saha zemini için kaynak yok."},
 ]
-XG_REASON_OLD = ("Gerçek xG football-data'da yalnızca 2026/27 sezonu dosyalarında var; bu maçın form "
-                 "pencerelerinde şut tabanlı tahmin (sxG, gerçek xG değildir) kullanıldı.")
+SOURCE_NAMES = {"api-football": "API-Football", "open-meteo": "Open-Meteo", "xg-csv": "Lisanslı xG dosyası"}
+UNAVAILABLE_STATUSES = ("unavailable", "not_configured", "failed", "suspended", "blocked")
+
+
+def source_reason(code: str, sources: dict[str, dict[str, Any]] | None) -> str:
+    """Kaynağın veritabanındaki (data_sources) kayıtlı durumuna göre açıklama — sabit metin değil.
+    Kaynak hiç denetlenmediyse bunu söyler; bir erişim sorunu yalnızca bir toplayıcı onu kaydettiyse yazılır."""
+    name = SOURCE_NAMES.get(code, code)
+    rec = (sources or {}).get(code) or {}
+    status, detail, checked = rec.get("status"), rec.get("status_detail"), rec.get("last_checked_at")
+    when = ""
+    if checked:
+        when = f" (son denetim: {str(checked)[:10]})"
+    if status in UNAVAILABLE_STATUSES:
+        return f"{name}: kaynak erişilemedi — {detail or status}{when}."
+    if status == "active":
+        return f"{name}: kaynak etkin{when}."
+    return (f"{name}: kaynak bu kurulumda denetlenmedi ya da yapılandırılmadı (ilgili toplayıcı hiç "
+            "çalıştırılmadı / anahtar tanımlı değil).")
+
+XG_REASON_OLD = ("Gerçek xG football-data'da yalnızca 2026/27 sezonu dosyalarında var (EC, SC1, SC2, SC3 "
+                 "hariç; bu liglerin dosyalarında xG sütunu yok); bu maçın form pencerelerinde şut tabanlı tahmin "
+                 "(sxG, gerçek xG değildir) kullanıldı.")
+# football-data 2026/27 dosyalarında şut istatistiği olan ama xG sütunu olmayan ligler (veritabanında doğrulandı).
+NO_XG_LEAGUES = frozenset({"EC", "SC1", "SC2", "SC3"})
 XG_REASON_NOSTATS = ("Bu ligde şut istatistiği yok (football-data ek ligleri yalnızca sonuç içerir); "
                      "xG/sxG hesaplanamadı.")
 
@@ -40,14 +60,14 @@ def _engine(engine):
     return get_engine()
 
 
-def _counts(engine, match_ids: list[int]) -> tuple[dict[str, set[int]], dict[str, str], str | None]:
-    """Her tablo için satırı olan maç kümeleri + kaynak durum açıklamaları."""
+def _counts(engine, match_ids: list[int]) -> tuple[dict[str, set[int]], dict[str, dict[str, Any]], str | None]:
+    """Her tablo için satırı olan maç kümeleri + kaynakların kayıtlı durumları (data_sources)."""
     from sqlalchemy import select
 
     from ..db import schema as s
 
     present: dict[str, set[int]] = {it["key"]: set() for it in ITEMS}
-    details: dict[str, str] = {}
+    details: dict[str, dict[str, Any]] = {}
     try:
         eng = _engine(engine)
         with eng.connect() as conn:
@@ -57,10 +77,10 @@ def _counts(engine, match_ids: list[int]) -> tuple[dict[str, set[int]], dict[str
                     part = match_ids[i:i + 5000]
                     q = select(tbl.c.match_id).where(tbl.c.match_id.in_(part)).distinct()
                     present[it["key"]].update(int(r[0]) for r in conn.execute(q) if r[0] is not None)
-            q = select(s.data_sources.c.code, s.data_sources.c.status, s.data_sources.c.status_detail)
-            for code, status, detail in conn.execute(q):
-                if status in ("unavailable", "not_configured", "failed") and detail:
-                    details[code] = str(detail)
+            q = select(s.data_sources.c.code, s.data_sources.c.status, s.data_sources.c.status_detail,
+                       s.data_sources.c.last_checked_at)
+            for code, status, detail, checked in conn.execute(q):
+                details[code] = {"status": status, "status_detail": detail, "last_checked_at": checked}
         return present, details, None
     except Exception as e:  # veritabanı yoksa: hiçbir kayıt yok kabul edilir
         return present, details, f"Veritabanına erişilemedi ({type(e).__name__})."
@@ -74,7 +94,8 @@ def _xg_item(match_row: Any) -> dict[str, Any] | None:
         return {"key": "xg", "label": "xG (gol beklentisi)", "reason": XG_REASON_NOSTATS}
     hx = get("h_xg")
     season = str(get("season") or "")
-    if (hx is None or (isinstance(hx, float) and np.isnan(hx))) and not season.startswith("2026"):
+    no_xg_source = not season.startswith("2026") or get("league_code") in NO_XG_LEAGUES
+    if (hx is None or (isinstance(hx, float) and np.isnan(hx))) and no_xg_source:
         return {"key": "xg", "label": "Gerçek xG", "reason": XG_REASON_OLD}
     return None
 
@@ -89,9 +110,7 @@ def availability_batch(match_rows: pd.DataFrame, engine=None, include_xg: bool =
         for it in ITEMS:
             if mid in present[it["key"]]:
                 continue
-            reason = it["reason"]
-            if it["source"] in details:
-                reason += f" Kaynak durumu: {details[it['source']]}"
+            reason = f"{source_reason(it['source'], details)} Bu maç için {it['what']} yok.{it.get('suffix', '')}"
             if err:
                 reason += f" ({err})"
             items.append({"key": it["key"], "label": it["label"], "reason": reason})

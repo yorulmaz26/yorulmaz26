@@ -46,6 +46,31 @@ export function fixtures() {
   // Oynanmış maç: analiz maç öncesi bilgiyle; skor yalnızca karşılaştırma için
   const played = clone(analysis);
   played.match = byId(8001);
+  played.analysis_basis = "walk_forward_oos";
+
+  // Oynanmış maç, kapanış modu: erken → kapanış hareketi dolu
+  const playedClosing = clone(played);
+  playedClosing.analysis_mode = "closing";
+  playedClosing.model_b.market.phase = "closing";
+  playedClosing.model_b.market.early_consensus = { probs: { home: 0.48, draw: 0.27, away: 0.25 }, bookmaker: "AVG", method: "shin" };
+  playedClosing.model_b.market.movement = {
+    bookmaker: "AVG",
+    probs_change: { home: -0.02, draw: 0.01, away: 0.01 },
+    magnitude: 0.02,
+    sharp: false,
+  };
+
+  // Geriye dönük doğrulanmamış lig/mod: uyarı gösterilmeli
+  const unvalidated = clone(analysis);
+  unvalidated.match = byId(8002);
+  unvalidated.analysis_basis = "walk_forward_oos";
+  unvalidated.model_b.validation = {
+    ...unvalidated.model_b.validation,
+    evaluated: false,
+    reason: "Test: bu lig/mod geriye dönük testte yok.",
+    league_kind: "extra",
+  };
+  unvalidated.model_b.combiner.coverage = "dogrulanmamis";
 
   return {
     meta: load("meta.json"),
@@ -53,7 +78,8 @@ export function fixtures() {
     leagues: load("leagues.json"),
     teamsT1: load("teams-T1.json"),
     matches,
-    analysis: { 9001: analysis, 9002: noB, 9004: sparse, 8001: played },
+    analysis: { 9001: analysis, 9002: noB, 9004: sparse, 8001: played, 8002: unvalidated },
+    analysisClosing: { 8001: playedClosing },
     backtest: load("backtest.json"),
     research: { early: load("research.json"), closing: load("research-closing.json") },
     dataQuality: load("data-quality.json"),
@@ -106,6 +132,8 @@ export async function installApiRoutes(context, F, scenario = {}) {
     if (m) {
       const mode = url.searchParams.get("mode") ?? "early";
       if (mode === "closing") {
+        const c = F.analysisClosing[m[1]];
+        if (c) return json(route, 200, c);
         return json(route, 503, { detail: "Test 503 ayrıntısı: kapanış oranı henüz yayımlanmadı." });
       }
       const a = F.analysis[m[1]];

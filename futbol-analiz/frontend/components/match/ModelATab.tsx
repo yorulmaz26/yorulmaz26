@@ -26,12 +26,23 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card title="1/X/2 olasılıkları" subtitle="Stacking + kalibrasyon sonrası nihai olasılıklar">
-          <ProbBars probs={A.probs} intervals={A.uncertainty?.intervals ?? null} />
+          <ProbBars probs={A.probs} intervals={A.uncertainty?.intervals ?? null} note={A.uncertainty?.interval_note} />
         </Card>
-        <MarketsCard markets={A.markets} expectedGoals={A.expected_goals} />
+        <MarketsCard
+          markets={A.markets}
+          expectedGoals={A.expected_goals}
+          intervals={A.uncertainty?.intervals ?? null}
+          intervalNote={A.uncertainty?.interval_note}
+        />
       </div>
 
-      <ScoresCard matrix={A.score_matrix} scores={A.top_scores} homeName={homeName} awayName={awayName} />
+      <ScoresCard
+        matrix={A.score_matrix}
+        scores={A.top_scores}
+        homeName={homeName}
+        awayName={awayName}
+        note={A.score_matrix_note}
+      />
 
       <Card title="Bileşenler ve stacking" subtitle="Poisson, Dixon-Coles ve LightGBM tahminleri; ağırlıklar örneklem dışı tahminlerden öğrenildi">
         {A.components?.length ? (
@@ -65,7 +76,7 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
                     <td className="min-w-[13rem] text-xs text-ink-2">
                       {c.extra && Object.keys(c.extra).length
                         ? Object.entries(c.extra)
-                            .map(([k, v]) => `${paramLabel(k)} = ${anyValue(v, 3)}`)
+                            .map(([k, v]) => `${paramLabel(k)} = ${PCT_PARAMS.has(k) && isNum(v) ? pct(v) : anyValue(v, 3)}`)
                             .join(" · ")
                         : DASH}
                     </td>
@@ -108,10 +119,12 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
           <KeyValues
             items={[
               { k: "Yöntem", v: A.stacking?.method ?? DASH },
+              { k: "Model türü", v: A.stacking?.mode ?? DASH },
               { k: "Eğitim verisi", v: A.stacking?.trained_on ?? DASH },
               { k: "Eğitim örneği", v: int(A.stacking?.n_train) },
             ]}
           />
+          {A.stacking?.weights_note ? <p className="text-xs text-ink-3 md:col-span-2">{A.stacking.weights_note}</p> : null}
         </div>
       </Card>
 
@@ -136,19 +149,23 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
                           Tahmin
                         </th>
                         <th scope="col" className="num">
-                          Aralık
+                          %90 aralık
                         </th>
                       </tr>
                     </thead>
                     <tbody>
-                      {OUT.map((o) => {
-                        const iv = A.uncertainty?.intervals?.[o];
+                      {[
+                        ...OUT.map((o) => ({ key: o, label: SHORT[o], p: A.probs?.[o] })),
+                        { key: "over_2_5" as const, label: "Üst 2.5", p: A.markets?.over_2_5 },
+                        { key: "btts_yes" as const, label: "KG Var", p: A.markets?.btts_yes },
+                      ].map((r) => {
+                        const iv = A.uncertainty?.intervals?.[r.key];
                         return (
-                          <tr key={o}>
+                          <tr key={r.key}>
                             <th scope="row" className="!bg-transparent font-medium text-ink">
-                              {SHORT[o]}
+                              {r.label}
                             </th>
-                            <td className="num">{pct(A.probs?.[o])}</td>
+                            <td className="num">{pct(r.p)}</td>
                             <td className="num">{iv ? `${pct(iv[0])} – ${pct(iv[1])}` : DASH}</td>
                           </tr>
                         );
@@ -156,6 +173,12 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
                     </tbody>
                   </table>
                 </TableScroll>
+              ) : null}
+              {A.uncertainty.interval_note ? (
+                <p className="text-xs text-ink-3">
+                  {A.uncertainty.interval_note} Aralık yalnızca bu kaynağı yansıtır; toplam tahmin belirsizliği daha
+                  geniştir.
+                </p>
               ) : null}
             </div>
             <div>
@@ -317,6 +340,8 @@ export function ModelATab({ analysis }: { analysis: Analysis }) {
   );
 }
 
+const PCT_PARAMS = new Set(["over_2_5", "btts_yes"]);
+
 function paramLabel(k: string): string {
   const map: Record<string, string> = {
     rho: "ρ",
@@ -324,6 +349,9 @@ function paramLabel(k: string): string {
     lambda_away: "λ dep",
     xi: "ξ",
     home_adv: "ev avantajı",
+    home_advantage_log: "ev avantajı (log)",
+    over_2_5: "Üst 2.5",
+    btts_yes: "KG Var",
   };
   return map[k] ?? k;
 }

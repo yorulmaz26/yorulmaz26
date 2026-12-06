@@ -2,8 +2,9 @@
 # İlk kurulum:
 #   docker compose up -d db api web
 #   docker compose run --rm api python -m futbol_analiz run-all      # veri indir + eğit + test + canlı modeller
-# Periyodik oran toplama (ör. cron ile 3 saatte bir):
-#   docker compose run --rm api python -m futbol_analiz collect-odds
+# Periyodik yenileme (ör. cron ile 3 saatte bir): oran toplama + özellikler + canlı oran profilleri.
+# Yalnızca `collect-odds` yeni fikstürler için özellik satırı üretmez (analiz 503 döner); `refresh` kullanın.
+#   docker compose run --rm api python -m futbol_analiz refresh
 services:
   db:
     image: postgres:16

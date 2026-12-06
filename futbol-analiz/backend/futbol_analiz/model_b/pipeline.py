@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import get_settings
+from ..fsutil import joblib_dump_atomic, to_parquet_atomic, write_text_atomic
 from ..backtest import walk_forward as wf
 from ..model_b.combiner import ModelBCombiner, available
 
@@ -55,13 +56,15 @@ def _clean(o):
 
 
 def write_json(path: Path, data: Any) -> None:
-    path.write_text(json.dumps(_clean(data), ensure_ascii=False, default=_json_default), encoding="utf-8")
+    write_text_atomic(path, json.dumps(_clean(data), ensure_ascii=False, default=_json_default))
 
 
-def load_oos() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
+def load_oos(modes: list[str] | tuple[str, ...] | None = None) -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
+    """`modes` verilirse yalnızca o modların OOS dosyaları yüklenir (ör. `run-all --modes early` diğer modun
+    eski dosyasıyla yeniden eğitim yapmasın)."""
     a = pd.read_parquet(_art("model_a_oos.parquet"))
     odds = {}
-    for m in MODES:
+    for m in (modes or MODES):
         p = _art(f"odds_oos_{m}.parquet")
         if p.exists():
             odds[m] = pd.read_parquet(p)
@@ -70,8 +73,12 @@ def load_oos() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
     return a, odds
 
 
-def run_backtest(*, n_boot: int = 1000, leagues: list[str] | None = None, engine=None) -> dict[str, Any]:
-    a, odds = load_oos()
+def run_backtest(*, n_boot: int = 1000, leagues: list[str] | None = None, engine=None,
+                 modes: list[str] | tuple[str, ...] | None = None) -> dict[str, Any]:
+    """`leagues` geriye dönük testi o liglere daraltır (yalnızca bilinçli deneyler için: canlı birleştirici her
+    zaman tüm liglerle eğitilir, analiz servisi kapsam dışı liglerde bunu ayrıca belirtir). `modes` verilirse
+    yalnızca o modlar yeniden hesaplanır; diğer modların önceki sonuçları backtest.json'da korunur."""
+    a, odds = load_oos(modes)
     first = {m: FIRST_EVAL_FOLD[m] for m in odds}
     # Katman kapsamına göre ilk değerlendirme katmanını veriye uyarla (en az 2 eğitim katmanı)
     for m, df in odds.items():
@@ -79,8 +86,20 @@ def run_backtest(*, n_boot: int = 1000, leagues: list[str] | None = None, engine
         if len(folds) >= 3:
             first[m] = max(first[m], folds[2])
     summary, preds = wf.run(a, odds, first_eval_fold=first, leagues=leagues, n_boot=n_boot)
+    prev_p = _art("backtest.json")
+    if modes and prev_p.exists():  # yeniden hesaplanmayan modların sonuçlarını koru
+        prev = json.loads(prev_p.read_text(encoding="utf-8"))
+        keep = [m for m in prev.get("config", {}).get("modes", []) if m not in odds]
+        for k in ("results", "calibration", "by_league", "by_season", "ablation", "combiner_weights"):
+            summary[k] = [r for r in prev.get(k, []) if r.get("mode") in keep] + summary[k]
+        for k in ("first_eval_fold", "test_seasons"):
+            summary["config"][k] = {**{m: v for m, v in (prev.get("config", {}).get(k) or {}).items() if m in keep},
+                                    **summary["config"][k]}
+        summary["config"]["modes"] = keep + list(odds)
+        wf.annotate_multiplicity(summary)
+        summary["conclusion"] = wf.conclusions(summary)
     for m, p in preds.items():
-        p.to_parquet(_art(f"model_b_oos_{m}.parquet"), index=False)
+        to_parquet_atomic(p, _art(f"model_b_oos_{m}.parquet"), index=False)
     if engine is not None:
         from ..db import schema as s
         with engine.begin() as conn:
@@ -93,9 +112,10 @@ def run_backtest(*, n_boot: int = 1000, leagues: list[str] | None = None, engine
     return summary
 
 
-def fit_live(*, train_window_folds: int | None = None) -> dict[str, Any]:
-    """Tüm OOS geçmişiyle (en güncel katmanlar dahil) canlı birleştiricileri eğitir."""
-    a, odds = load_oos()
+def fit_live(*, train_window_folds: int | None = None,
+             modes: list[str] | tuple[str, ...] | None = None) -> dict[str, Any]:
+    """Tüm OOS geçmişiyle (en güncel katmanlar dahil, tüm ligler) canlı birleştiricileri eğitir."""
+    a, odds = load_oos(modes)
     out = {}
     for m, o in odds.items():
         df = wf.merge_sources(a, o)
@@ -106,6 +126,16 @@ def fit_live(*, train_window_folds: int | None = None) -> dict[str, Any]:
         meta = {"mode": m, "trained_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "n_train": int(len(df)), "folds": [wf.fold_label(int(df["fold"].min())), wf.fold_label(int(df["fold"].max()))],
                 "describe": comb.describe()}
-        joblib.dump({"combiner": comb, "meta": meta}, _art(f"model_b_live_{m}.joblib"))
+        joblib_dump_atomic({"combiner": comb, "meta": meta}, _art(f"model_b_live_{m}.joblib"))
         out[m] = meta
     return out
+
+
+def refresh_conclusions() -> list[str]:
+    """backtest.json'daki Türkçe sonuç metinlerini mevcut sayısal sonuçlardan yeniden üretir (yeniden eğitim yok)."""
+    p = _art("backtest.json")
+    summary = json.loads(p.read_text(encoding="utf-8"))
+    wf.annotate_multiplicity(summary)
+    summary["conclusion"] = wf.conclusions(summary)
+    write_json(p, summary)
+    return summary["conclusion"]

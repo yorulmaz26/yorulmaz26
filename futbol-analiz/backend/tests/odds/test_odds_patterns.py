@@ -158,3 +158,52 @@ def test_redundant_tier_league_pairs_not_tested():
     combos = set(reg.table["combo"])
     assert (0, 2) not in combos and (2, 0) not in combos
     assert (0, 1) in combos and (1, 2) in combos and (2,) in combos
+
+
+def test_holdout_stage_uses_multiple_testing_correction():
+    """Holdout aşaması da çoklu test: keşifte gerçek etki olup holdout'ta etkisi olmayan (küresel sıfır) çok sayıda
+    aday taşındığında, BH düzeltmesiyle doğrulanan ~0 olmalı; düzeltmesiz p < 0,05 sayısı şans düzeyinde kalır."""
+    plant = {(L, (2010, 2011, 2012, 2013)): 0.08 for L in ("L1", "L2", "L3", "L4")}
+    df = _synthetic(seed=7, n_per_year=8000, plant=plant)
+    reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=DIMS, pairs=True)
+    t = reg.table
+    carried = t[t["holdout_p"].notna()]
+    assert len(carried) >= 8
+    assert "holdout_q" in t.columns and carried["holdout_q"].notna().all()
+    assert (carried["holdout_q"] >= carried["holdout_p"] - 1e-12).all()
+    assert int((t["status"] == "dogrulandi").sum()) == 0
+    s = reg.summary()
+    assert s["holdout_corrected"] is True
+    assert s["n_holdout_tested"] == len(carried)
+    assert abs(s["expected_chance_holdout"] - 0.05 * len(carried)) < 1e-9
+    assert s["n_holdout_bh"] == 0
+    rec = reg.records(("dogrulanamadi",), limit=1)
+    assert rec and rec[0]["holdout"]["q_value"] is not None and rec[0]["holdout_corrected"] is True
+
+
+def test_validated_patterns_pass_corrected_holdout():
+    df = _synthetic(plant={("L1", tuple(range(2010, 2016))): 0.08})
+    reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=DIMS, pairs=True)
+    v = reg.validated()
+    assert len(v) >= 1 and (v["holdout_q"] < 0.05).all()
+
+
+def test_research_payload_adds_holdout_chance_summary_for_old_files():
+    """Eski (holdout düzeltmesiz) araştırma dosyası: holdout şans karşılaştırması örüntü listesinden hesaplanır
+    ve örüntüler `holdout_corrected: false` ile işaretlenir (SENTETİK kayıtlar)."""
+    from futbol_analiz.odds.report import research_payload
+
+    pats = [{"key": f"k{i}", "effect": -0.02, "status": "dogrulanamadi",
+             "holdout": {"n": 500, "effect": (-0.01 if i % 2 else 0.01), "p_value": p}}
+            for i, p in enumerate([0.01, 0.04, 0.2, 0.5, 0.7, 0.9, 0.3, 0.6])]
+    old = {"multiple_testing": {"alpha": 0.05, "n_tests": 100}, "patterns": pats}
+    d = research_payload(old)
+    mt = d["multiple_testing"]
+    assert mt["holdout_corrected"] is False and mt["n_tests"] == 100
+    assert mt["n_holdout_tested"] == 8 and mt["n_holdout_p05"] == 2
+    assert abs(mt["expected_chance_holdout"] - 0.4) < 1e-12
+    assert mt["n_holdout_bh"] == 0 and mt["holdout_same_direction"] == 4
+    assert all(p["holdout_corrected"] is False for p in d["patterns"])
+    assert "n_holdout_tested" not in old["multiple_testing"]  # girdi değiştirilmez
+    new = {"multiple_testing": {"n_holdout_tested": 3, "holdout_corrected": True}, "patterns": []}
+    assert research_payload(new)["multiple_testing"] == new["multiple_testing"]

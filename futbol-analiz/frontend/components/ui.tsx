@@ -145,13 +145,36 @@ export function AvailabilityBadge({ status }: { status: string | null | undefine
   return <Badge>{status ?? "—"}</Badge>;
 }
 
-export function PatternStatusBadge({ status, label }: { status: string; label?: string | null }) {
+/** `holdoutCorrected === false`: durum, holdout aşamasında çoklu test düzeltmesi yapılmamış eski ölçütle verildi;
+ * bu durumda "Doğrulandı" yeşil rozetle değil, düzeltmesiz olduğu yazılarak gösterilir. */
+export function PatternStatusBadge({
+  status,
+  label,
+  holdoutCorrected,
+}: {
+  status: string;
+  label?: string | null;
+  holdoutCorrected?: boolean | null;
+}) {
   const map: Record<string, { tone: Tone; icon: string; text: string }> = {
     dogrulandi: { tone: "ok", icon: "✓", text: "Doğrulandı" },
     dogrulanamadi: { tone: "bad", icon: "✕", text: "Doğrulanamadı" },
     yetersiz_ornek: { tone: "warn", icon: "n", text: "Yetersiz örnek" },
     anlamsiz: { tone: "neutral", icon: "–", text: "Anlamsız" },
   };
+  if (status === "dogrulandi" && holdoutCorrected === false) {
+    return (
+      <Badge
+        tone="warn"
+        title="Holdout aşamasında çoklu test düzeltmesi yapılmadan verilmiş durum; düzeltmeyle (BH) bu örüntü doğrulanmış sayılmaz"
+      >
+        <span aria-hidden className="font-bold">
+          !
+        </span>
+        Doğrulandı (düzeltmesiz holdout)
+      </Badge>
+    );
+  }
   const m = map[status] ?? { tone: "neutral" as Tone, icon: "?", text: label ?? status };
   return (
     <Badge tone={m.tone}>
@@ -183,7 +206,17 @@ export function SourceStatusBadge({ status }: { status: string }) {
         <span aria-hidden>◐</span> {s === "not_configured" ? "Yapılandırılmadı" : s === "partial" ? "Kısmi" : "Pasif"}
       </Badge>
     );
-  return <Badge>{status}</Badge>;
+  if (s === "unknown")
+    return (
+      <Badge tone="neutral" title="Bu kurulumda kaynağın durumu hiç denetlenmedi">
+        <span aria-hidden>?</span> Denetlenmedi
+      </Badge>
+    );
+  return (
+    <Badge tone="neutral" title={`Kayıtlı durum: ${status}`}>
+      <span aria-hidden>?</span> Bilinmiyor
+    </Badge>
+  );
 }
 
 export function LevelBadge({ kind, level }: { kind: "uncertainty" | "quality" | "agreement"; level: string | null | undefined }) {

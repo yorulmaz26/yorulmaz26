@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import get_settings
+from ..fsutil import to_parquet_atomic, write_text_atomic
 from ..leagues import ALL_LEAGUES
 from .common import (
     ALLOWED_MATCH_COLUMNS,
@@ -371,13 +372,13 @@ def cache_features(matches: pd.DataFrame | None = None, *, tune: bool = True, pa
         t = time.time()
         res = tune_elo(select_match_columns(matches))
         res["sxg_design_comparison"] = compare_designs(select_match_columns(matches))
-        elo_params_path().write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+        write_text_atomic(elo_params_path(), json.dumps(res, ensure_ascii=False, indent=1, default=str))
         info["elo_tuning"] = {"params": res["params"], "logloss": res["logloss"], "seconds": time.time() - t}
     t = time.time()
     feats = build_features(matches)
     info["build_seconds"] = time.time() - t
     path = path or features_path()
-    feats.to_parquet(path, index=False)
+    to_parquet_atomic(feats, path, index=False)  # API çalışırken yarım dosya okunmasın
     info.update({"path": str(path), "n_rows": len(feats), "n_columns": int(feats.shape[1]),
                  "n_model_features": len(model_feature_columns(feats)), "total_seconds": time.time() - t0})
     limiter.restore_original_limits()

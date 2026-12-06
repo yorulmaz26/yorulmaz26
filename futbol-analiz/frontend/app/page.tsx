@@ -450,16 +450,27 @@ function MatchRow({ m }: { m: Match }) {
         <Badge tone={m.has_odds ? "info" : "neutral"} title={m.has_odds ? "Oran verisi var" : "Oran verisi yok"}>
           <span aria-hidden>{m.has_odds ? "✓" : "✕"}</span> Oran
         </Badge>
-        <Badge tone={m.has_analysis ? "ok" : "neutral"} title={m.has_analysis ? "Analiz var" : "Analiz yok"}>
-          <span aria-hidden>{m.has_analysis ? "✓" : "✕"}</span> Analiz
-        </Badge>
+        {m.has_analysis == null ? (
+          <Badge tone="neutral" title="Analiz durumu bilinmiyor; açıldığında üretilmeye çalışılır">
+            <span aria-hidden>?</span> Analiz
+          </Badge>
+        ) : (
+          <Badge tone={m.has_analysis ? "ok" : "neutral"} title={m.has_analysis ? "Analiz var" : "Analiz yok"}>
+            <span aria-hidden>{m.has_analysis ? "✓" : "✕"}</span> Analiz
+          </Badge>
+        )}
+        {m.result_pending ? (
+          <Badge tone="warn" title="Başlama saati geçti; sonuç henüz veri kaynağına yüklenmedi">
+            Sonuç bekleniyor
+          </Badge>
+        ) : null}
       </div>
     </div>
   );
   const label = `${m.home?.name ?? ""} – ${m.away?.name ?? ""}, ${dateShort(m.date)}${m.kickoff_utc ? ` ${timeTR(m.kickoff_utc)}` : ""}${
     played && m.score ? `, skor ${m.score.home}-${m.score.away}` : ""
   }`;
-  if (!m.has_analysis) {
+  if (m.has_analysis === false) {
     return (
       <div className="rounded-lg border border-line/60 bg-bg/40 px-3 py-2 opacity-80" aria-label={`${label} (analiz yok)`}>
         {body}

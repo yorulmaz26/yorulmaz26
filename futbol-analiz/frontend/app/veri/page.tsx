@@ -156,7 +156,10 @@ function DataView({ data }: { data: DataQualityReport }) {
                     <PctCell v={l.with_xg} />
                     <PctCell v={l.with_early_odds} />
                     <PctCell v={l.with_closing_odds} />
-                    <td className="num">{num(l.bookmakers_avg, 1)}</td>
+                    <td className="num" title={l.bookmakers_avg_phase === "closing" ? "Erken oran yok; kapanış oranlarındaki ortalama" : undefined}>
+                      {num(l.bookmakers_avg, 1)}
+                      {l.bookmakers_avg_phase === "closing" ? <span className="text-ink-3"> (kapanış)</span> : null}
+                    </td>
                   </tr>
                 ))}
               </tbody>

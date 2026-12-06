@@ -19,7 +19,8 @@
     "away": {
       "id": 102,
       "name": "Güney Örnek FK"
-    }
+    },
+    "result_pending": false
   },
   "generated_at": "2026-12-06T12:00:00Z",
   "data_cutoff": "2026-12-04",
@@ -189,7 +190,10 @@
         "extra": {
           "rho": -0.08,
           "lambda_home": 1.5,
-          "lambda_away": 1.1
+          "lambda_away": 1.1,
+          "home_advantage_log": 0.19,
+          "over_2_5": 0.52,
+          "btts_yes": 0.51
         }
       },
       {
@@ -222,7 +226,9 @@
           "label": "Poisson",
           "weight": 0.2
         }
-      ]
+      ],
+      "mode": "canlı",
+      "weights_note": "Test ağırlık notu."
     },
     "uncertainty": {
       "level": "orta",
@@ -240,12 +246,21 @@
         "away": [
           0.21,
           0.31
+        ],
+        "over_2_5": [
+          0.48,
+          0.56
+        ],
+        "btts_yes": [
+          0.47,
+          0.55
         ]
       },
       "notes": [
         "Test belirsizlik notu 1.",
         "Test belirsizlik notu 2."
-      ]
+      ],
+      "interval_note": "Test aralık notu: yalnızca Dixon-Coles parametre belirsizliği."
     },
     "team_stats": {
       "home": {
@@ -481,7 +496,8 @@
         "label": "Hava durumu / saha koşulu",
         "reason": "Test nedeni: yapılandırılmadı."
       }
-    ]
+    ],
+    "score_matrix_note": "Test skor matrisi notu (satır = ev sahibi golü)."
   },
   "model_b": {
     "probs": {
@@ -635,7 +651,9 @@
           "draw": 0.2534,
           "away": 0.2747
         },
-        "weight": 0.31
+        "weight": 0.31,
+        "used": true,
+        "raw_weight": 0.31
       },
       {
         "key": "market",
@@ -645,7 +663,9 @@
           "draw": 0.2775,
           "away": 0.2621
         },
-        "weight": 0.58
+        "weight": 0.58,
+        "used": true,
+        "raw_weight": 0.58
       },
       {
         "key": "knn",
@@ -655,21 +675,38 @@
           "draw": 0.27,
           "away": 0.26
         },
-        "weight": 0.07
+        "weight": 0.07,
+        "used": true,
+        "raw_weight": 0.07
       },
       {
         "key": "patterns",
         "label": "Doğrulanmış oran örüntüleri",
         "probs": null,
-        "weight": 0.04,
-        "n_active": 1
+        "weight": null,
+        "n_active": 1,
+        "used": true,
+        "gamma": 0.0204,
+        "deviation": {
+          "home": 0.03
+        },
+        "effect": {
+          "home": 0.0006,
+          "draw": -0.0003,
+          "away": -0.0003
+        },
+        "max_abs_effect": 0.0006,
+        "note": "Test örüntü kaynağı notu: katsayı (γ) öğrenildi ve sıfır çıkabilir."
       }
     ],
     "combiner": {
       "method": "Test birleştirici",
       "trained_on": "Test dönemi",
       "n_train": 64000,
-      "note": "Test birleştirici notu."
+      "note": "Test birleştirici notu.",
+      "submodel": "tam",
+      "basis": "canlı",
+      "trained_at": "2026-12-06T10:00:00Z"
     },
     "market": {
       "phase": "early",
@@ -682,6 +719,13 @@
           "home": 0.4603,
           "draw": 0.2775,
           "away": 0.2621
+        },
+        "bookmaker_name": "Test piyasa ortalaması",
+        "selection_note": "Test seçim notu.",
+        "odds": {
+          "home": 2.08,
+          "draw": 3.45,
+          "away": 3.65
         }
       },
       "methods": [
@@ -809,7 +853,11 @@
           "over": 0.5065,
           "under": 0.4935
         },
-        "bookmaker": "AVG"
+        "bookmaker": "AVG",
+        "bookmaker_name": "Test piyasa ortalaması",
+        "method": "power",
+        "phase": "early",
+        "note": "Test Ü2.5 kaynak notu."
       },
       "profile": [
         {
@@ -827,7 +875,11 @@
           "label": "Şirketler arası yayılım",
           "value": 0.012
         }
-      ]
+      ],
+      "n_bookmakers": 2,
+      "n_aggregate_sources": 1,
+      "early_consensus": null,
+      "movement": null
     },
     "odds_history": {
       "note": "Test notu: geçmiş maçlarda yalnızca erken ve kapanış noktaları vardır.",
@@ -1418,7 +1470,25 @@
           "result": "D",
           "distance": 0.338
         }
-      ]
+      ],
+      "kernel": "uniform",
+      "alpha": 1600.0,
+      "over25_smoothed": 0.52,
+      "btts_smoothed": 0.5,
+      "smoothed_ci": {
+        "home": [
+          0.44,
+          0.5
+        ],
+        "draw": [
+          0.25,
+          0.3
+        ],
+        "away": [
+          0.24,
+          0.29
+        ]
+      }
     },
     "cluster": {
       "id": 4,
@@ -1433,7 +1503,26 @@
         "home": 0.45,
         "draw": 0.28,
         "away": 0.27
-      }
+      },
+      "outcome_ci": {
+        "home": [
+          0.45,
+          0.47
+        ],
+        "draw": [
+          0.27,
+          0.29
+        ],
+        "away": [
+          0.25,
+          0.27
+        ]
+      },
+      "chi2": 3.1,
+      "p_value": 0.21,
+      "over25_rate": 0.5,
+      "over25_implied": 0.51,
+      "note": "Test küme notu."
     },
     "patterns": [
       {
@@ -1452,7 +1541,10 @@
         },
         "status": "dogrulandi",
         "status_label": "Doğrulandı",
-        "applies": true
+        "applies": true,
+        "holdout_corrected": false,
+        "used_in_model_b": true,
+        "summary": "Test örüntü özeti 1."
       },
       {
         "key": "test_draw|outcome=D",
@@ -1470,7 +1562,10 @@
         },
         "status": "dogrulanamadi",
         "status_label": "Doğrulanamadı",
-        "applies": true
+        "applies": true,
+        "holdout_corrected": false,
+        "used_in_model_b": false,
+        "summary": "Test örüntü özeti 2."
       },
       {
         "key": "test_small|outcome=A",
@@ -1484,7 +1579,10 @@
         "holdout": null,
         "status": "yetersiz_ornek",
         "status_label": "Yetersiz örnek",
-        "applies": false
+        "applies": false,
+        "holdout_corrected": false,
+        "used_in_model_b": false,
+        "summary": "Test örüntü özeti 3."
       },
       {
         "key": "test_none|outcome=O25",
@@ -1498,13 +1596,69 @@
         "holdout": null,
         "status": "anlamsiz",
         "status_label": "Anlamsız",
-        "applies": false
+        "applies": false,
+        "holdout_corrected": false,
+        "used_in_model_b": false,
+        "summary": "Test örüntü özeti 4."
       }
     ],
     "explanation": [
       "Test açıklama maddesi 1.",
       "Test açıklama maddesi 2."
-    ]
+    ],
+    "score_matrix_note": "Test Model B skor matrisi notu (IPF).",
+    "ipf_residual": 0.0,
+    "markets_note": "Test piyasa notu: KG için oran yok; Üst 1.5/3.5 uyarlanmış matristen okunur.",
+    "uncertainty_note": "Test: Model B için ayrı bir belirsizlik aralığı hesaplanmıyor.",
+    "validation": {
+      "evaluated": true,
+      "reason": "Test doğrulama nedeni: bu lig testte değerlendirildi.",
+      "league_kind": "main",
+      "period": "Test dönemi",
+      "markets": [
+        {
+          "market": "1X2",
+          "label": "1X2",
+          "period": "Test dönemi",
+          "n": 1000,
+          "text": "Test 1X2 doğrulama metni."
+        },
+        {
+          "market": "OU25",
+          "label": "Üst/Alt 2.5",
+          "period": "Test dönemi",
+          "n": 1000,
+          "text": "Test Ü2.5 doğrulama metni."
+        },
+        {
+          "market": "BTTS",
+          "label": "KG (karşılıklı gol)",
+          "period": "Test dönemi",
+          "n": 1000,
+          "text": "Test KG doğrulama metni."
+        }
+      ],
+      "ablation_note": "Test ablasyon notu.",
+      "scope_note": "Test kapsam notu."
+    },
+    "patterns_meta": {
+      "n_listed_total": 24,
+      "n_applies": 3,
+      "n_applies_validated": 1,
+      "n_shown": 4,
+      "truncated": true,
+      "max_items": 4,
+      "holdout": {
+        "holdout_corrected": false,
+        "n_holdout_tested": 40,
+        "n_holdout_p05": 3,
+        "expected_chance_holdout": 2.0,
+        "n_holdout_bh": 0,
+        "min_holdout_q": 0.4,
+        "holdout_same_direction": 19,
+        "holdout_median_p": 0.5
+      }
+    }
   },
   "comparison": {
     "diff": {
@@ -1541,8 +1695,16 @@
         "label": "Sakatlık",
         "status": "yok",
         "detail": "Test ayrıntı"
+      },
+      {
+        "key": "xg",
+        "label": "Gerçek xG",
+        "status": "yok",
+        "detail": "Test yinelenen anahtar (eski yanıt biçimi)."
       }
-    ]
+    ],
+    "score_note": "Test puan notu."
   },
-  "disclaimer": "Test sorumluluk reddi metni."
+  "disclaimer": "Test sorumluluk reddi metni.",
+  "analysis_basis": "live_model"
 }

@@ -346,6 +346,16 @@ def parse_fixtures_csv(content: bytes, report: ParseReport) -> list[ParsedMatch]
 
 # --------------------------------------------------------------------------- veritabanına yazma
 
+def _before_kickoff(p: ParsedMatch, ts: datetime) -> bool:
+    """ts (UTC) maçın başlama saatinden önce mi? Saat bilinmiyorsa maç günü başlangıcı (UTC) sınır alınır."""
+    ko = p.kickoff_utc
+    if ko is not None:
+        ko = ko if ko.tzinfo is not None else ko.replace(tzinfo=timezone.utc)
+        return ts < ko
+    md = p.match_date if isinstance(p.match_date, date) else None
+    return md is None or ts.date() < md
+
+
 def write_matches(conn, parsed: list[ParsedMatch], *, collected_at: datetime | None = None) -> dict[str, int]:
     """Maçları, istatistikleri ve oranları upsert eder.
 
@@ -394,15 +404,19 @@ def write_matches(conn, parsed: list[ParsedMatch], *, collected_at: datetime | N
     upsert(conn, s.match_stats, stat_rows, ["match_id"])
 
     odds_rows = []
+    col_ts = collected_at.astimezone(timezone.utc).replace(microsecond=0) if collected_at is not None else None
     for p in uniq.values():
+        # Maç başladıktan sonra alınan 'collected' anlık görüntüsü yazılmaz (değeri fikstür dosyasındaki bayat
+        # erken oranın kopyasıdır; maç öncesi zaman serisi gibi gösterilmemeli).
+        take_collected = col_ts is not None and _before_kickoff(p, col_ts)
         for o in p.odds:
             base = {
                 "match_id": mid[p.source_key], "bookmaker_id": bk_ids[o["bk"]], "market": o["market"],
                 "line": o["line"], "o1": o["o1"], "ox": o["ox"], "o2": o["o2"], "source_code": SOURCE,
             }
             odds_rows.append({**base, "phase": o["phase"], "captured_at": None, "snap_key": o["phase"]})
-            if collected_at is not None and o["phase"] == "early":
-                ts = collected_at.astimezone(timezone.utc).replace(microsecond=0)
+            if take_collected and o["phase"] == "early":
+                ts = col_ts
                 odds_rows.append({**base, "phase": "collected", "captured_at": ts,
                                   "snap_key": "collected@" + ts.strftime("%Y-%m-%dT%H:%M:%SZ")})
     upsert(conn, s.odds_quotes, odds_rows, ["match_id", "bookmaker_id", "market", "line", "snap_key"],

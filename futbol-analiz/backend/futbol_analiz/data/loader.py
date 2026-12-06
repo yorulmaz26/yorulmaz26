@@ -58,7 +58,9 @@ def _cached(name: str, engine, builder, use_cache: bool) -> pd.DataFrame:
     df = builder()
     for old in p.parent.glob(f"{name}-*.parquet"):
         old.unlink(missing_ok=True)
-    df.to_parquet(p, index=False)
+    from ..fsutil import to_parquet_atomic
+
+    to_parquet_atomic(df, p, index=False)
     return df
 
 

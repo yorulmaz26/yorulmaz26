@@ -1,7 +1,7 @@
 "use client";
 
 import { DASH, isNum, num, pct } from "@/lib/format";
-import type { Markets, ScoreProb } from "@/lib/types";
+import type { Interval, Markets, ScoreProb } from "@/lib/types";
 import { MeterBar, ScoreHeatmap } from "../charts";
 import { Card, EmptyState } from "../ui";
 
@@ -17,15 +17,24 @@ export function MarketsCard({
   expectedGoals,
   title = "Gol piyasaları",
   note,
+  intervals,
+  intervalNote,
 }: {
   markets: Markets | null | undefined;
   expectedGoals?: { home: number | null; away: number | null } | null;
   title?: string;
-  note?: string;
+  note?: string | null;
+  /** Yalnızca modelin verdiği aralıklar (ör. Model A: over_2_5, btts_yes) */
+  intervals?: Partial<Record<string, Interval>> | null;
+  intervalNote?: string | null;
 }) {
   const rows = MK.filter((r) => isNum(markets?.[r.k]));
+  const hasIv = rows.some((r) => {
+    const iv = intervals?.[r.k];
+    return !!iv && isNum(iv[0]) && isNum(iv[1]);
+  });
   return (
-    <Card title={title} subtitle={note}>
+    <Card title={title} subtitle={note ?? undefined}>
       {rows.length ? (
         <ul className="space-y-2.5">
           {rows.map((r) => {
@@ -37,6 +46,10 @@ export function MarketsCard({
                   <MeterBar value={v} color="#338ced" label={r.label} />
                   <div className="mt-0.5 text-[0.7rem] text-ink-3">
                     {r.complement}: {pct(1 - v)}
+                    {(() => {
+                      const iv = intervals?.[r.k];
+                      return iv && isNum(iv[0]) && isNum(iv[1]) ? ` · %90 aralık ${pct(iv[0])} – ${pct(iv[1])}` : null;
+                    })()}
                   </div>
                 </div>
               </li>
@@ -46,6 +59,7 @@ export function MarketsCard({
       ) : (
         <EmptyState title="Gol piyasası olasılığı yok" />
       )}
+      {hasIv && intervalNote ? <p className="mt-2 text-xs text-ink-3">{intervalNote}</p> : null}
       {expectedGoals ? (
         <p className="mt-3 text-sm text-ink-2">
           Beklenen gol: <strong className="text-ink">{num(expectedGoals.home, 2)}</strong> (ev) –{" "}
@@ -78,11 +92,13 @@ export function ScoresCard({
   scores,
   homeName,
   awayName,
+  note,
 }: {
   matrix: (number | null)[][] | null | undefined;
   scores: ScoreProb[] | null | undefined;
   homeName: string;
   awayName: string;
+  note?: string | null;
 }) {
   return (
     <Card title="Skor olasılıkları" subtitle="Skor matrisi (0–6 gol) ve en olası 10 skor">
@@ -93,6 +109,11 @@ export function ScoresCard({
           <TopScoresList scores={scores} />
         </div>
       </div>
+      {note ? <p className="mt-3 text-xs text-ink-3">{note}</p> : null}
+      <p className="mt-1 text-xs text-ink-3">
+        Skor olasılıklarının ve Üst/Alt 1.5–3.5 olasılıklarının kalibrasyonu geriye dönük testte ölçülmedi; testte yalnızca
+        1X2, Üst/Alt 2.5 ve KG değerlendirildi.
+      </p>
     </Card>
   );
 }

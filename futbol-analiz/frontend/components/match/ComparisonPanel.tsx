@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { MODEL_COLOR, OUTCOME_COLOR } from "@/lib/colors";
 import { DASH, int, isNum, num, pct } from "@/lib/format";
@@ -151,6 +152,12 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
               <span className="text-ink-2">{analysis.model_b_unavailable_reason ?? "Neden bildirilmedi."}</span>
             </div>
           ) : null}
+          {B?.validation && B.validation.evaluated === false ? (
+            <div role="note" className="rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-sm text-ink" data-testid="model-b-unvalidated">
+              <strong className="font-semibold">Model B bu lig/mod için geriye dönük doğrulanmadı.</strong>{" "}
+              <span className="text-ink-2">{B.validation.reason}</span>
+            </div>
+          ) : null}
         </div>
 
         {/* Yan bilgiler */}
@@ -167,13 +174,16 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
               </div>
             </div>
             <div className="rounded-lg border border-line bg-surface-2 p-3">
-              <div className="text-xs text-ink-3">Belirsizlik</div>
+              <div className="text-xs text-ink-3">Belirsizlik (Model A)</div>
               <div className="mt-1.5">
                 <LevelBadge kind="uncertainty" level={A?.uncertainty?.level ?? null} />
               </div>
               <div className="mt-1 text-xs text-ink-3">
                 Entropi {num(A?.uncertainty?.entropy, 2)}
               </div>
+              {B ? (
+                <div className="mt-1 text-[0.7rem] leading-tight text-ink-3">Model B için ayrı belirsizlik aralığı hesaplanmıyor.</div>
+              ) : null}
             </div>
             <div className="col-span-2 rounded-lg border border-line bg-surface-2 p-3">
               <div className="text-xs text-ink-3">Model B&apos;nin bulduğu benzer tarihsel maçlar</div>
@@ -212,8 +222,8 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
               </button>
               {showDq ? (
                 <ul className="space-y-2 border-t border-line px-3 py-2">
-                  {dq.items.map((it) => (
-                    <li key={it.key} className="flex items-start justify-between gap-2 text-sm">
+                  {dq.items.map((it, i) => (
+                    <li key={`${it.key}-${i}`} className="flex items-start justify-between gap-2 text-sm">
                       <div className="min-w-0">
                         <div className="text-ink">{it.label}</div>
                         {it.detail ? <div className="break-words text-xs text-ink-3">{it.detail}</div> : null}
@@ -221,6 +231,7 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
                       <AvailabilityBadge status={it.status} />
                     </li>
                   ))}
+                  {dq.score_note ? <li className="text-xs text-ink-3">{dq.score_note}</li> : null}
                 </ul>
               ) : null}
             </div>
@@ -242,6 +253,12 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
                 {B ? <TopScores scores={B.top_scores} /> : <span className="text-sm text-ink-3">{DASH}</span>}
               </div>
             </div>
+            {B ? (
+              <p className="mt-2 text-[0.7rem] leading-tight text-ink-3">
+                Model B&apos;nin skor dağılımı Model A&apos;nın Dixon-Coles matrisinin Model B marjinallerine (1X2, Üst 2.5, KG)
+                uyarlanmasıdır; skor olasılıkları geriye dönük testte ölçülmedi.
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
@@ -286,9 +303,28 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
         ) : null}
         {B ? (
           <p className="mt-2 text-xs text-ink-3">
-            KG için tarihsel piyasa oranı yoktur; Model B&apos;nin KG olasılığı Model A ve benzer maçların gerçek KG sıklığından
-            hesaplanır.
+            {B.markets_note ??
+              "KG için tarihsel piyasa oranı yoktur; Model B'nin KG olasılığı Model A ve benzer maçların gerçek KG sıklığından hesaplanır."}
           </p>
+        ) : null}
+        {B?.validation?.markets?.length ? (
+          <div className="mt-3 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs text-ink-2" data-testid="validation-context">
+            <div className="mb-1 font-medium text-ink">
+              Geriye dönük test bağlamı ({B.validation.period ?? DASH}
+              {B.validation.evaluated ? "" : "; bu lig/mod testte yok"})
+            </div>
+            <ul className="space-y-0.5">
+              {B.validation.markets.map((v) => (
+                <li key={v.market}>
+                  <span className="font-medium text-ink">{v.label}:</span> {v.text}
+                </li>
+              ))}
+            </ul>
+            {B.validation.scope_note ? <p className="mt-1 text-ink-3">{B.validation.scope_note}</p> : null}
+            <Link href="/dogrulama/" className="mt-1 inline-block text-accent underline underline-offset-2">
+              Doğrulama sayfası
+            </Link>
+          </div>
         ) : null}
         <div className="mt-2 flex flex-wrap gap-2">
           {A?.expected_goals ? (
