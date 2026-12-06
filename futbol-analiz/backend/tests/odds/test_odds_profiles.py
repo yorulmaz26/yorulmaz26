@@ -5,7 +5,11 @@ import pytest
 
 from futbol_analiz.features.elo import compute_elo
 from futbol_analiz.odds.margin import devig
-from futbol_analiz.odds.market import MarketEvaluator, market_probs, select_market_config
+from futbol_analiz.odds.market import (
+    MarketEvaluator,
+    market_probs,
+    select_market_config,
+)
 from futbol_analiz.odds.profiles import build_profiles
 
 from .synth import make_dataset

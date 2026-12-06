@@ -5,7 +5,12 @@ import pytest
 
 from futbol_analiz.features.elo import compute_elo
 from futbol_analiz.odds.profiles import attach_outcomes, build_profiles
-from futbol_analiz.odds.similarity import KnnConfig, KnnEngine, knn_oos, select_knn_config
+from futbol_analiz.odds.similarity import (
+    KnnConfig,
+    KnnEngine,
+    knn_oos,
+    select_knn_config,
+)
 
 from .synth import make_dataset
 

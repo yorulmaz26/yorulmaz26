@@ -2,8 +2,13 @@
 import numpy as np
 import pandas as pd
 
-from futbol_analiz.odds.patterns import (DimSpec, PatternRegistry, discover, null_check, null_outcomes,
-                                         pattern_features)
+from futbol_analiz.odds.patterns import (
+    DimSpec,
+    discover,
+    null_check,
+    null_outcomes,
+    pattern_features,
+)
 
 
 def _synthetic(seed=0, n_per_year=6000, years=range(2010, 2016), plant=None):
@@ -90,6 +95,8 @@ def test_null_data_gives_no_validated_patterns():
     for r in res:
         assert r["n_validated"] == 0
         assert r["n_significant_discovery"] <= 2
+        assert r["n_validated_non_probability"] == 0
+    assert [r["is_strict_null"] for r in res] == [True, False]
 
 
 def test_null_outcomes_resample_keeps_calibration():
@@ -99,7 +106,7 @@ def test_null_outcomes_resample_keeps_calibration():
     assert nd["hit_H"].notna().all()
 
 
-def test_pattern_features_sum_expected_deviation():
+def test_pattern_features_expected_deviation():
     df = _synthetic(plant={("L1", tuple(range(2010, 2016))): 0.08})
     reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=DIMS, pairs=True)
     f = pattern_features(reg, df)
@@ -108,8 +115,19 @@ def test_pattern_features_sum_expected_deviation():
     inL1 = (df["league_code"] == "L1").to_numpy()
     assert (f.loc[inL1, "pat_H"] > 0).all()
     assert (f.loc[inL1, "n_active_patterns"] >= 1).all()
-    # örüntü dışındaki maçların toplamı yalnızca o maçlara uyan örüntülerden gelir
-    assert set(f.columns) >= {"pat_H", "pat_D", "pat_A", "pat_O25", "n_active_patterns"}
+    assert set(f.columns) >= {"pat_H", "pat_D", "pat_A", "pat_O25", "n_active_patterns", "pat_sum_H", "n_active_H"}
+    # pat_* = aktif örüntülerin beklenen sapma ORTALAMASI, pat_sum_* = TOPLAMI
+    rows, M = reg.active_mask(df, v)
+    sel = (rows["outcome"] == "H").to_numpy()
+    dev = rows["exp_dev"].to_numpy(dtype=float)[sel]
+    Ms = M[:, sel]
+    cnt = Ms.sum(axis=1)
+    tot = Ms.astype(float) @ dev
+    assert np.allclose(f["pat_sum_H"], tot)
+    assert np.allclose(f["pat_H"], np.where(cnt > 0, tot / np.maximum(cnt, 1), 0.0))
+    assert (f["n_active_H"] == cnt).all()
+    # ortalama, tek bir örüntünün sapmasını aşamaz (iç içe hücreler çift sayılmaz)
+    assert (f["pat_H"].abs() <= np.abs(dev).max() + 1e-12).all()
     assert pattern_features(None, df)["n_active_patterns"].sum() == 0
 
 
@@ -128,3 +146,15 @@ def test_discovery_bins_use_only_discovery_data():
     common = t1.index.intersection(t2.index)
     assert np.allclose(t1.loc[common, "p_value"].to_numpy(dtype=float), t2.loc[common, "p_value"].to_numpy(dtype=float),
                        equal_nan=True)
+
+
+def test_redundant_tier_league_pairs_not_tested():
+    """Lig seviyesi ligin fonksiyonudur: (seviye × lig) ikili hücreleri tekli lig hücresinin kopyası olacağından
+    test edilmez (SENTETİK)."""
+    df = _synthetic(seed=9)
+    df["tier"] = df["league_code"].map({"L1": 1, "L2": 1, "L3": 2, "L4": 2, "L5": 3}).astype(float)
+    dims = DIMS + [DimSpec("tier", "lig seviyesi", "cat", cats=[1, 2, 3])]
+    reg = discover(df, "early", "2014-07-01", "2016-07-01", dims=dims, pairs=True)
+    combos = set(reg.table["combo"])
+    assert (0, 2) not in combos and (2, 0) not in combos
+    assert (0, 1) in combos and (1, 2) in combos and (2,) in combos

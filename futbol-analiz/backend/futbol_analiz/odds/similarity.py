@@ -28,7 +28,7 @@ from scipy import stats as st
 from scipy.spatial import cKDTree
 
 from .common import fold_start, month_starts, to_ts
-from .profiles import KNN_FEATURES, MOVE_FEATURES, PROB_FEATURES
+from .profiles import KNN_FEATURES, PROB_FEATURES
 from .stats import dirichlet_ci, wilson_ci
 
 METRICS = ("euclid", "mahalanobis", "hellinger")

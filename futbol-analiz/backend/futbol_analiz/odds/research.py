@@ -17,7 +17,16 @@ from ..leagues import ALL_LEAGUES
 from .common import OUTCOME_SHORT, fmt_int, fmt_num, fmt_p, fmt_pct, fmt_pp
 from .margin import METHOD_LABELS, METHODS, devig
 from .market import BOOKMAKER_NAMES, valid_quote
-from .stats import (bh, chi2_from_z, chi2_gof, cochran_q, mean_diff_test, pb_test_grouped, wilson_ci)
+from .stats import (
+    bh,
+    chi2_from_z,
+    cochran_q,
+    mean_diff_test,
+    pb_multinomial_grouped,
+    pb_multinomial_test,
+    pb_test_grouped,
+    wilson_ci,
+)
 
 O3 = ("H", "D", "A")
 EPS = 1e-12
@@ -72,9 +81,12 @@ def _brier3(P: np.ndarray, y: np.ndarray) -> np.ndarray:
     return ((P - Y) ** 2).sum(axis=1)
 
 
-def _logit_fit(p: np.ndarray, h: np.ndarray, n_iter: int = 30) -> dict[str, float]:
+def _logit_fit(p: np.ndarray, h: np.ndarray, n_iter: int = 30, groups: np.ndarray | None = None) -> dict[str, float]:
     """hit ~ a + b·logit(p) lojistik regresyonu (Newton). b>1: favori–sürpriz yanlılığı (uzun oranlar
-    olduğundan yüksek ima ediliyor)."""
+    olduğundan yüksek ima ediliyor).
+
+    `groups` verilirse (ör. maç kimliği: bir maçın H/D/A satırları bağımsız DEĞİLDİR, tam olarak biri 1'dir)
+    standart hatalar küme-dayanıklı (sandviç) varyansla hesaplanır; aksi halde bağımsızlık varsayılır."""
     p = np.clip(np.asarray(p, dtype=float), 1e-6, 1 - 1e-6)
     h = np.asarray(h, dtype=float)
     ok = np.isfinite(p) & np.isfinite(h)
@@ -96,13 +108,26 @@ def _logit_fit(p: np.ndarray, h: np.ndarray, n_iter: int = 30) -> dict[str, floa
         beta = beta + step
         if np.abs(step).max() < 1e-8:
             break
+    se_naive = np.array([np.nan, np.nan])
     try:
-        cov = np.linalg.inv(H)
-        se = np.sqrt(np.diag(cov))
+        bread = np.linalg.inv(H)
+        se_naive = np.sqrt(np.diag(bread))
+        se = se_naive
+        if groups is not None:
+            gr = np.asarray(groups)[ok]
+            _, inv = np.unique(gr, return_inverse=True)
+            mu = 1 / (1 + np.exp(-(X @ beta)))
+            sc = X * (y - mu)[:, None]
+            Sg = np.zeros((int(inv.max()) + 1, 2))
+            np.add.at(Sg, inv, sc)
+            G = len(Sg)
+            cov = bread @ (Sg.T @ Sg) @ bread * (G / max(G - 1, 1))
+            se = np.sqrt(np.diag(cov))
     except np.linalg.LinAlgError:
         se = np.array([np.nan, np.nan])
     return {"intercept": float(beta[0]), "slope": float(beta[1]), "intercept_se": float(se[0]),
-            "slope_se": float(se[1]), "n": int(ok.sum())}
+            "slope_se": float(se[1]), "slope_se_naive": float(se_naive[1]), "n": int(ok.sum()),
+            "se_kind": "kume_dayanikli" if groups is not None else "bagimsiz"}
 
 
 def _pooled(df: pd.DataFrame, P: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
@@ -223,9 +248,13 @@ def b2_repeated_triplets(df: pd.DataFrame, min_n: int = 150, show: int = 40) -> 
         res = {}
         for s in O3:
             res[s] = _grouped(cc, sub[f"p_{s}"].to_numpy(dtype=float), sub[f"hit_{s}"].to_numpy(dtype=float))
+        # üçlü başına birleşik (H/D/A) test: bir maçın üç sonucu bağımsız olmadığından sd = 2
+        mn = pb_multinomial_grouped(cc, sub[["p_H", "p_D", "p_A"]].to_numpy(dtype=float),
+                                    sub[["hit_H", "hit_D", "hit_A"]].to_numpy(dtype=float))
         for j, gi in enumerate(freq):
             a, b, c = uniq[gi].split("|")
-            row = {"triplet": f"{fmt_num(float(a))} – {fmt_num(float(b))} – {fmt_num(float(c))}", "n": int(cnt[gi])}
+            row = {"triplet": f"{fmt_num(float(a))} – {fmt_num(float(b))} – {fmt_num(float(c))}", "n": int(cnt[gi]),
+                   "chi2": float(mn["chi2"][j]), "p_joint": float(mn["p_value"][j])}
             for s in O3:
                 g = res[s].iloc[j]
                 row[f"obs_{s}"] = g["observed"] / g["n"]
@@ -235,20 +264,21 @@ def b2_repeated_triplets(df: pd.DataFrame, min_n: int = 150, show: int = 40) -> 
                 allp.append(g["p_value"])
             rows.append(row)
     q = bh(allp)
-    zs = []
     for i, row in enumerate(rows):
         qs = q[3 * i: 3 * i + 3]
         row["q_min"] = float(np.nanmin(qs)) if np.isfinite(qs).any() else None
         for s, qq in zip(O3, qs):
             row[f"q_{s}"] = qq
-            zs.append(row[f"z_{s}"])
     rows.sort(key=lambda r: -r["n"])
     sig_cells = [(r, s) for r in rows for s in O3 if r[f"q_{s}"] is not None and r[f"q_{s}"] < 0.05]
     shown = rows[:show] + [r for r in rows[show:] if r["q_min"] is not None and r["q_min"] < 0.05]
     shown = [{k: _f(v) for k, v in r.items()} for r in shown]
-    c = chi2_from_z(zs)
-    tests = [{"name": "Üçlü sapmaları ki-kare (tüm sonuçlar)", "statistic": _f(c["statistic"]), "df": c["df"],
-              "p_value": _f(c["p_value"])},
+    chis = np.array([r["chi2"] for r in rows], dtype=float)
+    chis = chis[np.isfinite(chis)]
+    c = {"statistic": float(chis.sum()), "df": int(2 * len(chis)),
+         "p_value": float(st.chi2.sf(chis.sum(), 2 * len(chis))) if len(chis) else float("nan")}
+    tests = [{"name": "Üçlü sapmaları toplu ki-kare (üçlü başına H/D/A birleşik, sd = 2)",
+              "statistic": _f(c["statistic"]), "df": c["df"], "p_value": _f(c["p_value"])},
              {"name": "BH sonrası anlamlı üçlü×sonuç", "statistic": len(sig_cells), "n_tests": len(allp),
               "p_value": None}]
     txt = (f"{fmt_int(ok.sum())} maçta {fmt_int(len(uniq))} farklı yuvarlanmış oran üçlüsü bulundu; {len(rows)} "
@@ -257,9 +287,10 @@ def b2_repeated_triplets(df: pd.DataFrame, min_n: int = 150, show: int = 40) -> 
     if sig_cells:
         r0, s0 = max(sig_cells, key=lambda t: abs(t[0][f"obs_{t[1]}"] - t[0][f"exp_{t[1]}"]))
         txt += (f"En büyük: {r0['triplet']} üçlüsünde {LABEL_TR[s0]} gözlenen {fmt_pct(r0[f'obs_{s0}'])}, "
-                f"ima edilen {fmt_pct(r0[f'exp_{s0}'])} (n={r0['n']}). ")
+                f"ima edilen {fmt_pct(r0[f'exp_{s0}'])} (n={fmt_int(r0['n'])}). ")
     else:
-        txt += "Aynı oranlar, olasılıklarının ima ettiğinden farklı bir sonuç tekrarı göstermiyor. "
+        txt += ("Hiçbir tekrarlanan üçlüde sonuçlar, olasılıklarının ima ettiğinden anlamlı biçimde farklı tekrar "
+                "etmiyor (bu, küçük sapmaların olmadığını kanıtlamaz). ")
     txt += f"Tüm üçlülerde toplu sapma testi: ki-kare={fmt_num(c['statistic'], 1)}, sd={c['df']}, p={fmt_p(c['p_value'])}."
     cols = [_col("triplet", "Oran üçlüsü (1–X–2)"), _col("n", "Maç")]
     for s in O3:
@@ -401,8 +432,11 @@ def b4_movement(df: pd.DataFrame, mode: str, min_n: int = 100) -> dict[str, Any]
              {"name": "Erken olasılığa göre anlamlı kova (BH)", "statistic": int(np.sum(qe < 0.05)), "n_tests": len(rows)},
              {"name": "Kapanış olasılığına göre anlamlı kova (BH)", "statistic": int(np.sum(qc < 0.05)),
               "n_tests": len(rows)}]
-    better = "daha isabetli" if t["diff"] < 0 else "daha isabetsiz"
-    txt = (f"Hareketi ölçülebilen {fmt_int(len(d))} maçta kapanış olasılıkları erken olasılıklardan {better}: "
+    if t["p_value"] < 0.05:
+        better = "anlamlı biçimde daha isabetli" if t["diff"] < 0 else "anlamlı biçimde daha isabetsiz"
+    else:
+        better = "anlamlı bir isabet farkı göstermiyor"
+    txt = (f"Hareketi ölçülebilen {fmt_int(len(d))} maçta kapanış olasılıkları erken olasılıklara göre {better}: "
            f"log-loss farkı {fmt_num(t['diff'], 4)} (GA %95: {fmt_num(t['ci'][0], 4)} … {fmt_num(t['ci'][1], 4)}, "
            f"p={fmt_p(t['p_value'])}). ")
     big = [r for r in rows if r["outcome"] == "H" and r["move_bin"] in (labels[-1], labels[-2])]
@@ -411,7 +445,7 @@ def b4_movement(df: pd.DataFrame, mode: str, min_n: int = 100) -> dict[str, Any]
         ob = sum(r["observed"] * r["n"] for r in big) / n
         ea = sum(r["early"] * r["n"] for r in big) / n
         ca = sum(r["closing"] * r["n"] for r in big) / n
-        txt += (f"Ev olasılığı en az 4 puan artan {n} maçta ev galibiyeti {fmt_pct(ob)}; erken olasılık "
+        txt += (f"Ev olasılığı en az 4 puan artan {fmt_int(n)} maçta ev galibiyeti {fmt_pct(ob)}; erken olasılık "
                 f"{fmt_pct(ea)}, kapanış {fmt_pct(ca)}. ")
     txt += (f"Erken olasılığa göre {int(np.sum(qe < 0.05))}, kapanış olasılığına göre {int(np.sum(qc < 0.05))} kovada "
             f"anlamlı sapma var ({len(rows)} kova).")
@@ -479,7 +513,8 @@ def b5_sharp_moves(df: pd.DataFrame, mode: str, min_n: int = 50) -> dict[str, An
                 "vermiş görünüyor.")
     else:
         txt += ("Hiçbir ani hareket kategorisinde sonuçlar kapanış olasılığından anlamlı sapmıyor "
-                f"({len(rows)} kategori, BH): kapanış oranı ani hareketi tam fiyatlıyor görünüyor.")
+                f"({len(rows)} kategori, BH). Bu, kapanış oranının ani hareketi fiyatladığıyla uyumludur; küçük "
+                "sapmaların olmadığını kanıtlamaz.")
     rows = [{k: _f(v) for k, v in r.items()} for r in rows]
     return _analysis("B5", title, question, method,
                      [_col("category", "Kategori"), _col("n", "Maç"), _col("observed", "Gözlenen"),
@@ -500,8 +535,9 @@ def b6_bookmakers(df: pd.DataFrame, mode: str, bk1x2: pd.DataFrame | None, metho
     method_txt = (f"Her şirketin {('kapanış' if phase == 'closing' else 'erken')} 1X2 oranları {METHOD_LABELS[method]} "
                   "yöntemiyle marjdan arındırıldı. Log-loss ve Brier hem kendi maçlarında hem piyasa ortalamasıyla "
                   "(AVG) aynı maçlarda eşleşik farkla, ayrıca en geniş kapsamlı şirketlerin TÜMÜNÜN fiyat verdiği ortak "
-                  "maç kümesinde karşılaştırıldı. Yayılım (şirketlerin ima olasılıkları std.) beşte birliklerinde "
-                  "sonuç dağılımı ki-kare ile beklenenle karşılaştırıldı.")
+                  "maç kümesinde karşılaştırıldı; AVG'ye göre farklara BH-FDR. Yayılım (şirketlerin ima olasılıkları std.) "
+                  "beşte birliklerinde sonuç dağılımı, maçların kendi olasılıklarıyla Poisson-multinom ki-kare "
+                  "(sd = 2) testiyle karşılaştırıldı.")
     if bk1x2 is None or not len(bk1x2):
         return _unavailable("B6", title, question, method_txt, "Şirket bazında oran verisi yüklenemedi.")
     q = bk1x2[bk1x2["phase"] == phase]
@@ -569,9 +605,7 @@ def b6_bookmakers(df: pd.DataFrame, mode: str, bk1x2: pd.DataFrame | None, metho
         pv = []
         for i in range(5):
             m = b == i
-            obs = np.bincount(y[m], minlength=3)
-            exp = P[m].sum(axis=0)
-            c = chi2_gof(obs, exp)
+            c = pb_multinomial_test(P[m], df[["hit_H", "hit_D", "hit_A"]].to_numpy(dtype=float)[m])
             pv.append(c["p_value"])
             disp_pts.append({"x": f"Yayılım {i + 1}. beşte bir", "y": _f(float(ll[m].mean())), "n": int(m.sum()),
                              "chi2": _f(c["statistic"]), "p_value": _f(c["p_value"])})
@@ -581,6 +615,9 @@ def b6_bookmakers(df: pd.DataFrame, mode: str, bk1x2: pd.DataFrame | None, metho
         tests.append({"name": "Yayılım beşte birliklerinde kalibrasyon ki-kare (BH anlamlı sayısı)",
                       "statistic": int(np.sum(qd < 0.05)), "n_tests": 5})
     own = sorted([r for r in rows if r.get("n_common")], key=lambda r: r["diff_vs_avg"])
+    q_own = bh([r["p_value"] for r in own])
+    for r, qq in zip(own, q_own):
+        r["q_value"] = qq
     txt = ""
     if common_rows:
         best = min(common_rows, key=lambda r: r["logloss"])
@@ -589,8 +626,9 @@ def b6_bookmakers(df: pd.DataFrame, mode: str, bk1x2: pd.DataFrame | None, metho
                 f"({fmt_num(best['logloss'], 4)}), en yüksek {worst['name']} ({fmt_num(worst['logloss'], 4)}). ")
     if own:
         b0 = own[0]
-        sig_better = [r for r in own if r["diff_vs_avg"] < 0 and r["p_value"] < 0.05]
-        txt += (f"Piyasa ortalamasına göre eşleşik karşılaştırmada {len(sig_better)} şirket anlamlı biçimde daha isabetli; "
+        sig_better = [r for r in own if r["diff_vs_avg"] < 0 and r["q_value"] < 0.05]
+        txt += (f"Piyasa ortalamasına göre eşleşik karşılaştırmada {len(sig_better)}/{len(own)} şirket anlamlı biçimde "
+                f"daha isabetli (BH q<0,05); "
                 f"en iyisi {b0['name']} (fark {fmt_num(b0['diff_vs_avg'], 4)}, p={fmt_p(b0['p_value'])}). ")
     if disp_pts:
         txt += (f"Şirket yayılımı en düşük beşte birde piyasa log-loss'u {fmt_num(disp_pts[0]['y'], 4)}, en yüksekte "
@@ -601,7 +639,7 @@ def b6_bookmakers(df: pd.DataFrame, mode: str, bk1x2: pd.DataFrame | None, metho
     return _analysis("B6", title, question, method_txt,
                      [_col("group", "Karşılaştırma"), _col("name", "Şirket"), _col("n", "Maç"), _col("logloss", "Log-loss"),
                       _col("brier", "Brier"), _col("overround", "Ort. marj"), _col("diff_vs_avg", "AVG'ye göre fark"),
-                      _col("diff_vs_best", "En iyiye göre fark"), _col("p_value", "p")],
+                      _col("diff_vs_best", "En iyiye göre fark"), _col("p_value", "p"), _col("q_value", "q (BH)")],
                      allrows, tests, txt.strip() or "Karşılaştırma için yeterli şirket verisi yok.",
                      {"type": "bar", "series": [{"name": "Piyasa log-loss (yayılım beşte birlikleri)",
                                                   "points": disp_pts}]})
@@ -778,7 +816,8 @@ def b9_calibration(df: pd.DataFrame, chosen_method: str | None = None, min_leagu
                 "fiyatlanıyor? Bu, marj yöntemine ve lige göre değişiyor mu?")
     method = ("Konsensüs şirketinin ham oranları beş marj yöntemiyle arındırıldı. Tüm (maç, sonuç) çiftlerinde "
               "isabet ~ a + b·logit(p) lojistik regresyonu: b > 1 uzun oranların fazla, favorilerin eksik fiyatlandığını "
-              "(favori–sürpriz yanlılığı) gösterir. Ayrıca p<0,20 ve p>0,60 bölgelerinde gözlenen/ima oranı, ECE ve "
+              "(favori–sürpriz yanlılığı) gösterir. Bir maçın üç sonucu bağımsız olmadığından standart hatalar maç "
+              "bazında küme-dayanıklı (sandviç) varyansla hesaplandı. Ayrıca p<0,20 ve p>0,60 bölgelerinde gözlenen/ima oranı, ECE ve "
               "log-loss. Lig bazında (konsensüs yöntemi) eğimlerin heterojenliği Cochran Q ile test edildi.")
     o = df[["o_H", "o_D", "o_A"]].to_numpy(dtype=float)
     y = _y(df)
@@ -788,7 +827,7 @@ def b9_calibration(df: pd.DataFrame, chosen_method: str | None = None, min_leagu
         P = devig(o, m)
         ok = np.isfinite(P[:, 0])
         pp, hh = P[ok].ravel(), Hh[ok].ravel()
-        fit = _logit_fit(pp, hh)
+        fit = _logit_fit(pp, hh, groups=np.repeat(np.arange(int(ok.sum())), 3))
         rl, nl = _ratio(pp, hh, 0, 0.2)
         rh, nh = _ratio(pp, hh, 0.6, 1.01)
         rows.append({"group": "Yöntem", "name": METHOD_LABELS[m], "key": m, "n": int(ok.sum()),
@@ -803,7 +842,7 @@ def b9_calibration(df: pd.DataFrame, chosen_method: str | None = None, min_leagu
             continue
         pp = g[["p_H", "p_D", "p_A"]].to_numpy(dtype=float).ravel()
         hh = g[["hit_H", "hit_D", "hit_A"]].to_numpy(dtype=float).ravel()
-        fit = _logit_fit(pp, hh)
+        fit = _logit_fit(pp, hh, groups=np.repeat(np.arange(len(g)), 3))
         rl, _ = _ratio(pp, hh, 0, 0.2)
         rh, _ = _ratio(pp, hh, 0.6, 1.01)
         info = ALL_LEAGUES.get(str(lg))
@@ -815,15 +854,21 @@ def b9_calibration(df: pd.DataFrame, chosen_method: str | None = None, min_leagu
     cq = cochran_q([r["slope"] for r in lg_rows], [r["slope_se"] for r in lg_rows])
     tests.append({"name": "Cochran Q — lig eğimleri", "statistic": _f(cq["Q"]), "df": cq["df"],
                   "p_value": _f(cq["p_value"]), "I2": _f(cq["I2"]), "pooled": _f(cq["pooled"])})
-    pooled = _logit_fit(P.ravel(), Hh.ravel())
+    pooled = _logit_fit(P.ravel(), Hh.ravel(), groups=np.repeat(np.arange(len(P)), 3))
     zs = (pooled["slope"] - 1) / pooled["slope_se"] if pooled["slope_se"] else np.nan
     tests.append({"name": "Konsensüs eğimi = 1 testi (z)", "statistic": _f(zs),
                   "p_value": _f(2 * st.norm.sf(abs(zs))) if np.isfinite(zs) else None, "slope": _f(pooled["slope"])})
     best_ll = min(rows, key=lambda r: r["logloss"])
     mult = next(r for r in rows if r["key"] == "multiplicative")
     best_cal = min(rows, key=lambda r: abs(r["slope"] - 1))
-    yan = ("uzun oranlı sonuçlar ima edilenden seyrek, favoriler ima edilenden sık gerçekleşiyor (favori–sürpriz "
-           "yanlılığı)") if mult["slope"] > 1 else "belirgin bir favori–sürpriz yanlılığı görülmüyor"
+    z_mult = (mult["slope"] - 1) / mult["slope_se"] if mult["slope_se"] and np.isfinite(mult["slope_se"]) else np.nan
+    if np.isfinite(z_mult) and z_mult > 1.96:
+        yan = ("uzun oranlı sonuçlar ima edilenden seyrek, favoriler ima edilenden sık gerçekleşme eğiliminde "
+               "(favori–sürpriz yanlılığı; eğim 1'den anlamlı büyük)")
+    elif np.isfinite(z_mult) and z_mult < -1.96:
+        yan = "eğim 1'den anlamlı küçük: uzun oranlı sonuçlar ima edilenden sık gerçekleşme eğiliminde (ters yanlılık)"
+    else:
+        yan = "eğim 1'den anlamlı farklı değil; belirgin bir favori–sürpriz yanlılığı görülmüyor"
     txt = (f"Çarpımsal yöntemde eğim {fmt_num(mult['slope'], 3)} (SH {fmt_num(mult['slope_se'], 3)}); p<0,20 bölgesinde "
            f"gözlenen/ima oranı {fmt_num(mult['longshot_ratio'], 3)}, p>0,60 bölgesinde {fmt_num(mult['favorite_ratio'], 3)} "
            f"→ {yan}. Eğimi 1'e en yakın yöntem {best_cal['name']} ({fmt_num(best_cal['slope'], 3)}); en düşük "

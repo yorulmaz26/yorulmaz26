@@ -100,3 +100,43 @@ def test_chi2_gof_and_bootstrap():
     assert b["ci"][0] < 1.0 < b["ci"][1]
     d = S.mean_diff_test(v - 1.0)
     assert d["p_value"] > 0.001
+
+
+def test_pb_multinomial_matches_pearson_for_constant_probs_and_is_calibrated():
+    """Sabit olasılıklarda Poisson-multinom ki-kare = Pearson; değişken olasılıklarda sıfır altında p değerleri
+    düzgün dağılır (SENTETİK)."""
+    rng = np.random.default_rng(7)
+    p = np.array([0.45, 0.27, 0.28])
+    y = rng.choice(3, size=500, p=p)
+    Y = np.eye(3)[y]
+    P = np.tile(p, (500, 1))
+    r = S.pb_multinomial_test(P, Y)
+    obs = Y.sum(axis=0)
+    pearson = ((obs - 500 * p) ** 2 / (500 * p)).sum()
+    assert r["statistic"] == pytest.approx(pearson, rel=1e-9) and r["df"] == 2
+    # sıfır: maç başına farklı olasılıklar, sonuçlar bu olasılıklardan
+    n, G = 120_000, 400
+    Pv = rng.dirichlet([4, 3, 3], n)
+    yv = (rng.random(n)[:, None] > np.cumsum(Pv, axis=1)[:, :2]).sum(axis=1)
+    g = rng.integers(0, G, n)
+    res = S.pb_multinomial_grouped(g, Pv, np.eye(3)[yv])
+    frac = float(np.mean(res["p_value"] < 0.05))
+    assert 0.02 <= frac <= 0.09
+    # gerçek sapma eklenen gruplar yakalanır
+    Y2 = np.eye(3)[yv].copy()
+    bad = g < 5
+    flip = bad & (rng.random(n) < 0.40)
+    Y2[flip] = [1.0, 0.0, 0.0]
+    res2 = S.pb_multinomial_grouped(g, Pv, Y2)
+    assert (res2["p_value"][:5] < 1e-3).all()
+
+
+def test_bootstrap_mean_diff_groups_aligned_with_nan():
+    rng = np.random.default_rng(3)
+    a = rng.normal(0, 1, 1000)
+    b = a - 0.5
+    a[::7] = np.nan  # NaN satırlar atılınca bloklar kaymamalı
+    groups = np.repeat(np.arange(100), 10)
+    r = S.bootstrap_mean_diff(a, b, n_boot=200, groups=groups)
+    assert r["n"] == int(np.isfinite(a).sum())
+    assert r["diff"] == pytest.approx(0.5) and r["se"] == pytest.approx(0.0, abs=1e-12)

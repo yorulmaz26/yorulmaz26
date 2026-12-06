@@ -183,7 +183,7 @@ def team_snapshot(matches: pd.DataFrame, team_id: int, as_of_date, venue: str | 
             ls, tier = (r[0], r[1]), r[2]
     rating = elo if elo is not None else c.rating_as_of(int(team_id), as_of, tier)
     rank, n_teams = (c.elo_rank(int(team_id), as_of, ls[0], ls[1]) if ls else (None, 0))
-    n_league = int((rows["league_code"] == ls[0]).sum()) if ls else int(len(rows))
+    n_league = int((rows["league_code"] == ls[0]).sum()) if ls else len(rows)
     return {
         "id": int(team_id),
         "name": c.names.get(int(team_id)),
@@ -197,7 +197,7 @@ def team_snapshot(matches: pd.DataFrame, team_id: int, as_of_date, venue: str | 
         "windows": windows,
         "form_string": form,
         "trend": {"points_5_vs_20": _f(diff, 2), "label": trend_label(diff)},
-        "n_matches_total": int(len(rows)),
+        "n_matches_total": len(rows),
         "n_matches_in_league": n_league,
         "last_match_date": (pd.Timestamp(rows["match_date"].iloc[-1]).date().isoformat() if len(rows) else None),
     }

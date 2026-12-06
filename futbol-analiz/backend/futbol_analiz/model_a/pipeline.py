@@ -14,7 +14,7 @@ import json
 import logging
 import time
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -24,9 +24,16 @@ import pandas as pd
 
 from ..config import get_settings
 from ..evaluation import metrics as M
-from ..features.common import fold_label, fold_of, fold_start, played_mask, select_match_columns
+from ..features.common import (
+    fold_label,
+    fold_of,
+    fold_start,
+    played_mask,
+    select_match_columns,
+)
 from . import dixon_coles as dc
 from . import ml
+from . import poisson as pois
 from .score_matrix import expected_goals, ipf_adjust
 from .stacking import BinaryStacker, MultiStacker
 
@@ -45,7 +52,7 @@ UNC_SAMPLES_LIVE = 400
 UNC_Q = (0.05, 0.95)
 MIN_STACK_ROWS = 1000
 MIN_LGB_TRAIN = 1000
-VERSION = "model_a-1.0"
+VERSION = "model_a-1.1"  # 1.1: denetim düzeltmeleri (LightGBM özellik kümesi, DC ızgarası, taban)
 
 
 # --------------------------------------------------------------------------- yardımcılar
@@ -136,29 +143,40 @@ def prepare_base(matches: pd.DataFrame, features: pd.DataFrame) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- DC hiperparametre seçimi
 
+DC_XI_GRID = (0.0, 0.001, 0.0015, 0.002, 0.003, 0.004)
+DC_L2_GRID = (1.0, 3.0, 10.0, 30.0)
+DC_WINDOW_GRID = (730, 1095)
+
+
 def select_dc_hyper(matches: pd.DataFrame, *, folds: tuple[int, ...] = (2006, 2007),
-                    xi_grid: tuple[float, ...] = (0.0, 0.001, 0.0015, 0.002, 0.003, 0.004),
-                    l2_grid: tuple[float, ...] = (0.3, 1.0, 3.0), window_grid: tuple[int, ...] = (730, 1095),
+                    xi_grid: tuple[float, ...] = DC_XI_GRID, l2_grid: tuple[float, ...] = DC_L2_GRID,
+                    window_grid: tuple[int, ...] = DC_WINDOW_GRID,
                     n_jobs: int = 2, verbose: bool = False) -> DCHyper:
     """ξ, l2 ve pencereyi YALNIZCA `folds` katmanlarının (ilk OOS katmanından önce) DC 1X2 log-loss'uyla seçer.
 
-    Aşamalar: (1) ξ ızgarası (pencere 1095, l2 1); (2) en iyi ξ ile l2; (3) pencere. Değerlendirme kümesi tüm
-    yapılandırmaların tahmin ürettiği ortak maçlardır."""
+    Aşamalar: (1) ξ × l2 ortak ızgarası (pencere 1095); (2) en iyi (ξ, l2) ile pencere. Değerlendirme kümesi tüm
+    yapılandırmaların tahmin ürettiği ortak maçlardır. Seçilen l2 ızgaranın sınırındaysa bu `info`'da belirtilir.
+    (Denetim düzeltmesi: önceki aşamalı arama l2'yi ızgaranın üst sınırında (3,0) seçiyordu; l2 = 10 aynı
+    2006–2007 verisinde daha düşük log-loss verdi. Izgara genişletildi ve ξ ile l2 birlikte aranıyor.)"""
     t0 = time.time()
     df = select_match_columns(matches)
     lo, hi = fold_start(min(folds)), fold_start(max(folds) + 1)
     sub = df[df["match_date"] < hi]
     played = sub[played_mask(sub) & (sub["match_date"] >= lo)]
     if len(played) < 500:
-        return DCHyper(info={"note": "Seçim için yeterli veri yok; varsayılanlar kullanıldı.", "n_eval": int(len(played))})
+        return DCHyper(info={"note": "Seçim için yeterli veri yok; varsayılanlar kullanıldı.", "n_eval": len(played)})
     y = pd.Series(np.where(played["fthg"] > played["ftag"], 0, np.where(played["fthg"] == played["ftag"], 1, 2)),
                   index=played["match_id"].to_numpy())
+    o25 = pd.Series(((played["fthg"] + played["ftag"]) > 2.5).astype(int).to_numpy(),
+                    index=played["match_id"].to_numpy())
 
     def run(xi, l2, win):
         wf = dc.walk_forward(sub, xi=xi, window_days=win, l2=l2, start=lo, end=hi, compute_cov=False,
                              targets="played", n_jobs=n_jobs)
-        p = component_probs(wf["lam_h"], wf["lam_a"], wf["rho"])["p"]
-        return pd.DataFrame(p, index=wf["match_id"].to_numpy(), columns=X12)
+        cp = component_probs(wf["lam_h"], wf["lam_a"], wf["rho"])
+        out = pd.DataFrame(cp["p"], index=wf["match_id"].to_numpy(), columns=X12)
+        out["over25"] = cp["over25"]
+        return out
 
     results = []
     cache: dict[tuple, pd.DataFrame] = {}
@@ -170,40 +188,40 @@ def select_dc_hyper(matches: pd.DataFrame, *, folds: tuple[int, ...] = (2006, 20
             common = ids if common is None else common.intersection(ids)
         out = {}
         for k in keys:
-            p = cache[k].loc[common].to_numpy()
+            p = cache[k].loc[common, X12].to_numpy()
             yy = y.loc[common].to_numpy()
             out[k] = {"logloss": float(M.logloss_per(p, yy).mean()), "rps": float(M.rps_per(p, yy).mean()),
-                      "n": int(len(common))}
+                      "over25_logloss": float(M.binary_logloss_per(cache[k].loc[common, "over25"].to_numpy(),
+                                                                   o25.loc[common].to_numpy()).mean()),
+                      "n": len(common)}
         return out
 
     stage1 = []
     for xi in xi_grid:
-        k = (xi, 1.0, 1095)
-        cache[k] = run(*k)
-        stage1.append(k)
+        for l2 in l2_grid:
+            k = (xi, l2, 1095)
+            cache[k] = run(*k)
+            stage1.append(k)
     s1 = score(stage1)
     best = min(s1, key=lambda k: s1[k]["logloss"])
-    results += [{"stage": "xi", "xi": k[0], "l2": k[1], "window_days": k[2], **v} for k, v in s1.items()]
-    _log(f"DC ξ seçimi: {best[0]} (log-loss {s1[best]['logloss']:.5f})", verbose)
+    results += [{"stage": "xi_l2", "xi": k[0], "l2": k[1], "window_days": k[2], **v} for k, v in s1.items()]
+    _log(f"DC ξ/l2 seçimi: ξ={best[0]}, l2={best[1]} (log-loss {s1[best]['logloss']:.5f})", verbose)
     stage2 = []
-    for l2 in l2_grid:
-        k = (best[0], l2, 1095)
+    for w in window_grid:
+        k = (best[0], best[1], w)
         if k not in cache:
             cache[k] = run(*k)
         stage2.append(k)
     s2 = score(stage2)
     best = min(s2, key=lambda k: s2[k]["logloss"])
-    results += [{"stage": "l2", "xi": k[0], "l2": k[1], "window_days": k[2], **v} for k, v in s2.items()]
-    stage3 = []
-    for w in window_grid:
-        k = (best[0], best[1], w)
-        if k not in cache:
-            cache[k] = run(*k)
-        stage3.append(k)
-    s3 = score(stage3)
-    best = min(s3, key=lambda k: s3[k]["logloss"])
-    results += [{"stage": "window", "xi": k[0], "l2": k[1], "window_days": k[2], **v} for k, v in s3.items()]
+    results += [{"stage": "window", "xi": k[0], "l2": k[1], "window_days": k[2], **v} for k, v in s2.items()]
+    edge = []
+    if best[1] in (min(l2_grid), max(l2_grid)):
+        edge.append("l2")
+    if best[0] in (min(xi_grid), max(xi_grid)):
+        edge.append("xi")
     info = {"selected": {"xi": best[0], "l2": best[1], "window_days": best[2]}, "grid": results,
+            "criterion": "DC 1X2 log-loss (ortak maç kümesi)", "grid_edge": edge,
             "eval_window": [str(lo.date()), str(hi.date())], "eval_folds": list(folds),
             "note": ("Seçim yalnızca ilk OOS katmanından önceki katmanlarda yapıldı (sızıntı yok). Veri 2005/06'da "
                      "başladığı için 3 yıllık pencere bu dönemde tam sınanamaz; pencere farkları küçük çıkabilir."),
@@ -397,8 +415,10 @@ def run_component_walk_forward(base: pd.DataFrame, hyper: DCHyper, *, end=None, 
     out = base[["match_id"]].copy()
     for name, fit_rho in (("dc", True), ("pois", False)):
         t = time.time()
-        wf = dc.walk_forward(base, **hyper.kw(), fit_rho=fit_rho, end=end, refit_days=hyper.refit_days,
-                             min_train=hyper.min_train, compute_cov=fit_rho, targets="played", n_jobs=n_jobs)
+        kw = dict(**hyper.kw(), end=end, refit_days=hyper.refit_days, min_train=hyper.min_train, targets="played",
+                  n_jobs=n_jobs)
+        wf = (dc.walk_forward(base, fit_rho=True, compute_cov=True, **kw) if fit_rho
+              else pois.walk_forward_poisson(base, compute_cov=False, **kw))
         cols = {"lam_h": f"{name}_lam_h", "lam_a": f"{name}_lam_a", "rho": f"{name}_rho"}
         if fit_rho:
             cols.update({"var_lh": "dc_var_lh", "var_la": "dc_var_la", "cov_lhla": "dc_cov_lhla", "h_n": "dc_h_n",
@@ -497,7 +517,9 @@ def _generate_oos(matches, features, first_fold, last_fold, *, dc_hyper, lgb_par
     hyper_in = asdict(dc_hyper) if isinstance(dc_hyper, DCHyper) else dc_hyper
     cache = _Cache(cache_dir, _fingerprint(matches, features, {"first": first_fold, "last": last_fold,
                                                                "hyper": hyper_in, "lgb": lgb_params,
-                                                               "unc": unc_samples, "v": VERSION}))
+                                                               "unc": unc_samples, "v": VERSION,
+                                                               "dc_grid": [DC_XI_GRID, DC_L2_GRID, DC_WINDOW_GRID],
+                                                               "lgb_cols": ml.feature_columns(features)}))
     timings_prev = cache.get("timings.joblib") or {}
 
     # 1) DC hiperparametreleri (ilk OOS katmanından önceki veride)
@@ -673,11 +695,11 @@ def _generate_oos(matches, features, first_fold, last_fold, *, dc_hyper, lgb_par
     timings.update({k: v for k, v in timings_prev.items()})
     timings["this_call_total"] = time.time() - T0
 
-    report = {"version": VERSION, "created_at": datetime.now(timezone.utc).isoformat(),
+    report = {"version": VERSION, "created_at": datetime.now(UTC).isoformat(),
               "first_fold": first_fold, "last_fold": last_fold, "dc_hyper": asdict(dc_hyper),
               "lgb_params": {**ml.LGB_PARAMS, **(lgb_params or {})}, "lgb_feature_columns": lgb_cols,
               "lgb_folds": lgb_info, "stacking": stack_reports, "timings_seconds": timings,
-              "n_oos": int(len(oos))}
+              "n_oos": len(oos)}
     if write:
         p = out_path or (artifacts_dir() / "model_a_oos.parquet")
         oos.to_parquet(p, index=False)
@@ -698,23 +720,42 @@ def _generate_oos(matches, features, first_fold, last_fold, *, dc_hyper, lgb_par
 
 # --------------------------------------------------------------------------- değerlendirme
 
-def _baseline_1x2(df: pd.DataFrame) -> np.ndarray:
-    p = df[["lg_home_rate", "lg_draw_rate", "lg_away_rate"]].to_numpy(float)
-    glob = np.array([0.45, 0.27, 0.28])
+def _prior_pooled_rates(oos: pd.DataFrame) -> pd.DataFrame:
+    """Katman Y için, Y'den ÖNCEKİ tüm OOS katmanlarının (tüm ligler) sonuç sıklıkları: H, D, A, over25, btts.
+    Lig geçmişi olmayan maçlarda taban oranın yerine geçer (sabit/uydurma değer ya da aynı kümeden ortalama
+    kullanılmaz). İlk katmanda önceki veri yoksa NaN."""
+    o = oos[oos["y"].isin([0, 1, 2])]
+    g = o.groupby("fold").agg(n=("y", "size"), H=("y", lambda s: (s == 0).sum()), D=("y", lambda s: (s == 1).sum()),
+                              A=("y", lambda s: (s == 2).sum()), over25=("over25", "sum"), btts=("btts", "sum"))
+    folds = np.arange(int(oos["fold"].min()), int(oos["fold"].max()) + 1) if len(oos) else np.array([], int)
+    g = g.reindex(folds, fill_value=0.0)
+    cum = g.cumsum().shift(1)
+    n = cum["n"].where(cum["n"] > 0)
+    return pd.DataFrame({k: cum[k] / n for k in ("H", "D", "A", "over25", "btts")}, index=folds)
+
+
+def _baseline_1x2(df: pd.DataFrame, prior: pd.DataFrame | None = None) -> np.ndarray:
+    p = df[["lg_home_rate", "lg_draw_rate", "lg_away_rate"]].to_numpy(float, copy=True)
     bad = ~np.all(np.isfinite(p), axis=1)
-    if bad.any():
-        p[bad] = glob
+    if bad.any() and prior is not None:
+        p[bad] = prior.reindex(df.loc[bad, "fold"].to_numpy())[["H", "D", "A"]].to_numpy(float)
     return p / p.sum(axis=1, keepdims=True)
 
 
-def _bin_baseline(df: pd.DataFrame, col: str, default: float) -> np.ndarray:
-    v = df[col].to_numpy(float) if col in df else np.full(len(df), np.nan)
-    return np.where(np.isfinite(v), v, default)
+def _bin_baseline(df: pd.DataFrame, col: str, prior: pd.DataFrame | None, key: str) -> np.ndarray:
+    v = df[col].to_numpy(float, copy=True) if col in df else np.full(len(df), np.nan)
+    bad = ~np.isfinite(v)
+    if bad.any() and prior is not None:
+        v[bad] = prior.reindex(df.loc[bad, "fold"].to_numpy())[key].to_numpy(float)
+    return v
 
 
 def evaluate_oos(oos: pd.DataFrame) -> dict[str, Any]:
     """Katman başına ve toplam Log Loss / Brier / RPS / ECE: bileşenler, stacking sonrası Model A ve lig taban
-    oranı referansı — hepsi AYNI maç kümesinde (pA'nın mevcut olduğu satırlar)."""
+    oranı referansı — hepsi AYNI maç kümesinde (pA'nın mevcut olduğu satırlar).
+
+    Taban: önceki 3 katmanın lig oranları; lig geçmişi yoksa önceki tüm OOS katmanlarının havuzlanmış oranları."""
+    prior = _prior_pooled_rates(oos)
     d = oos[np.isfinite(oos["pA_H"].to_numpy(float))]
     full = _has(d, [f"{COMP_PREFIX[c]}_{k}" for c in COMPONENTS for k in X12])
     d = d[full]
@@ -724,7 +765,7 @@ def evaluate_oos(oos: pd.DataFrame) -> dict[str, Any]:
     def block(sub: pd.DataFrame) -> dict[str, Any]:
         y = sub["y"].to_numpy(int)
         r = {m: M.summary(sub[c].to_numpy(float), y) for m, c in models.items()}
-        r["baseline_league_rates"] = M.summary(_baseline_1x2(sub), y)
+        r["baseline_league_rates"] = M.summary(_baseline_1x2(sub, prior), y)
         out = {"1x2": r}
         for t, bcols in (("over25", {"dixon_coles": "dc_over25", "lightgbm": "lgb_over25", "poisson": "pois_over25",
                                        "model_a": "pA_over25"}),
@@ -735,22 +776,22 @@ def evaluate_oos(oos: pd.DataFrame) -> dict[str, Any]:
             yy = s2[t].to_numpy(int)
             rr = {m: M.binary_summary(s2[c].to_numpy(float), yy) for m, c in bcols.items()}
             rr["baseline_league_rates"] = M.binary_summary(
-                _bin_baseline(s2, f"lg_{'over25' if t == 'over25' else 'btts'}_rate", float(yy.mean())), yy)
+                _bin_baseline(s2, f"lg_{'over25' if t == 'over25' else 'btts'}_rate", prior, t), yy)
             out[t] = rr
         return out
 
-    res: dict[str, Any] = {"n": int(len(d)), "rows_note": "Bileşenlerin ve stacking'in hepsinin mevcut olduğu maçlar.",
+    res: dict[str, Any] = {"n": len(d), "rows_note": "Bileşenlerin ve stacking'in hepsinin mevcut olduğu maçlar.",
                            "overall": block(d) if len(d) else {}, "by_fold": {}, "by_league_kind": {}}
     for f, g in d.groupby("fold"):
-        res["by_fold"][fold_label(int(f))] = {"n": int(len(g)), **block(g)}
+        res["by_fold"][fold_label(int(f))] = {"n": len(g), **block(g)}
     for k, g in d.groupby("league_kind"):
-        res["by_league_kind"][str(k)] = {"n": int(len(g)), **block(g)}
+        res["by_league_kind"][str(k)] = {"n": len(g), **block(g)}
     # stacker'ın olmadığı ilk katmanda bileşenler
     first = oos[oos["fold"] == oos["fold"].min()]
     ff = first[_has(first, [f"{COMP_PREFIX[c]}_{k}" for c in COMPONENTS for k in X12])]
     if len(ff):
         y = ff["y"].to_numpy(int)
-        res["first_fold_components"] = {"fold": fold_label(int(oos["fold"].min())), "n": int(len(ff)),
+        res["first_fold_components"] = {"fold": fold_label(int(oos["fold"].min())), "n": len(ff),
                                         **{m: M.summary(ff[c].to_numpy(float), y) for m, c in models.items()
                                            if m != "model_a"}}
     if "unc_level" in d:
@@ -762,6 +803,19 @@ def evaluate_oos(oos: pd.DataFrame) -> dict[str, Any]:
             hit[k] = {"mean_width": float(np.mean(hi[ok] - lo[ok])) if ok.any() else None}
         res["interval_width"] = hit
     return res
+
+
+def refresh_evaluation(path: Path | None = None) -> dict[str, Any]:
+    """Var olan OOS dosyasından değerlendirmeyi yeniden hesaplar ve model_a_report.json'a yazar."""
+    p = path or (artifacts_dir() / "model_a_oos.parquet")
+    oos = pd.read_parquet(p)
+    ev = evaluate_oos(oos)
+    rp = p.parent / "model_a_report.json"
+    rep = json.loads(rp.read_text()) if rp.exists() else {}
+    rep.pop("evaluation_error", None)
+    rep["evaluation"] = ev
+    write_json(rp, rep)
+    return ev
 
 
 # --------------------------------------------------------------------------- canlı model
@@ -825,7 +879,7 @@ def _fit_live(matches, features, as_of, *, oos, wf, dc_hyper, lgb_params, write,
     for lg, g in base.groupby("league_code"):
         ext = upcoming.loc[upcoming["league_code"] == lg, ["home_id", "away_id"]].to_numpy().ravel()
         p1 = dc.fit_league_at(g, as_of, **dc_hyper.kw(), fit_rho=True, extra_teams=ext, min_train=dc_hyper.min_train)
-        p0 = dc.fit_league_at(g, as_of, **dc_hyper.kw(), fit_rho=False, extra_teams=ext, min_train=dc_hyper.min_train)
+        p0 = pois.fit_league_at_poisson(g, as_of, **dc_hyper.kw(), extra_teams=ext, min_train=dc_hyper.min_train)
         if p1 is not None:
             dc_params[lg] = p1
         if p0 is not None:
@@ -848,14 +902,14 @@ def _fit_live(matches, features, as_of, *, oos, wf, dc_hyper, lgb_params, write,
     t_st = time.time() - t
     from ..features.builder import load_elo_params
 
-    art = LiveArtifact(as_of=str(as_of.date()), created_at=datetime.now(timezone.utc).isoformat(), version=VERSION,
+    art = LiveArtifact(as_of=str(as_of.date()), created_at=datetime.now(UTC).isoformat(), version=VERSION,
                        dc_hyper=asdict(dc_hyper), dc_params=dc_params, pois_params=pois_params, lgb=bundle,
                        stackers=st, stack_report={k: v.report() for k, v in st.items()},
                        elo_params=asdict(load_elo_params()),
                        oos_folds=sorted(int(f) for f in o["fold"].unique()),
                        info={"seconds": {"dc_poisson": t_dc, "lightgbm": t_lgb, "stacking": t_st,
                                          "total": time.time() - T0},
-                             "n_lgb_train": int(len(tr)), "n_stack_train": int(len(o)),
+                             "n_lgb_train": len(tr), "n_stack_train": len(o),
                              "lgb": bundle.info, "lgb_top_features": bundle.importance("1x2", 20)})
     if write:
         joblib.dump(art, path or (adir / "model_a_live.joblib"), compress=3)
@@ -924,18 +978,23 @@ def predict_live_rows(art: LiveArtifact, matches: pd.DataFrame, features: pd.Dat
 def predict_live(art: LiveArtifact, matches: pd.DataFrame, features: pd.DataFrame, match_ids, *,
                  engine=None, with_context: bool = True) -> dict[int, dict[str, Any]]:
     """{match_id: API.md §5 model_a bloğu} (canlı model ile)."""
+    from ..features.availability import availability_batch
     from .report import build_model_a_block, stacking_block_from_report
 
     rows = predict_live_rows(art, matches, features, match_ids)
     stk = stacking_block_from_report(art.stack_report, art.oos_folds, live=True)
+    ids = [int(x) for x in rows["match_id"]]
+    mrows = matches[matches["match_id"].isin(ids)]
+    unav = availability_batch(mrows, engine) if len(mrows) else {}
     out = {}
-    feats = features.set_index("match_id")
+    feats = features[features["match_id"].isin(ids)].set_index("match_id")
     for r in rows.to_dict("records"):
         mid = int(r["match_id"])
         frow = feats.loc[mid].to_dict() if mid in feats.index else {}
         frow["match_id"] = mid
         out[mid] = build_model_a_block(r, matches=matches, feature_row=frow, stacking=stk,
-                                       as_of=r["match_date"], engine=engine, with_context=with_context)
+                                       as_of=r["match_date"], engine=engine, with_context=with_context,
+                                       unavailable=unav.get(mid))
     return out
 
 
@@ -968,7 +1027,7 @@ def run_model_a_oos(first_fold: int = FIRST_FOLD, last_fold: int = LAST_FOLD, ve
     except Partial as e:
         return {"status": "partial", "message": str(e)}
     ev = report.get("evaluation", {})
-    return {"status": "ok", "n_oos": int(len(oos)), "path": str(artifacts_dir() / "model_a_oos.parquet"),
+    return {"status": "ok", "n_oos": len(oos), "path": str(artifacts_dir() / "model_a_oos.parquet"),
             "dc_hyper": report["dc_hyper"], "timings_seconds": report["timings_seconds"],
             "overall": ev.get("overall", {})}
 

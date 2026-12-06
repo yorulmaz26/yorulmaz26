@@ -15,12 +15,18 @@ import numpy as np
 import pandas as pd
 
 from ..config import get_settings
-from .common import fold_of, fmt_num, fmt_p, fmt_pct, iso
+from .common import fmt_p, fmt_pct, fold_of, iso
 from .margin import METHOD_LABELS, METHODS, devig, overround
 from .market import BOOKMAKER_NAMES
 from .patterns import PatternRegistry, discover, pattern_record
 from .profiles import FEATURE_LABELS
-from .similarity import (METRIC_LABELS, KnnConfig, KnnEngine, dirichlet_interval, raw_interval)
+from .similarity import (
+    METRIC_LABELS,
+    KnnConfig,
+    KnnEngine,
+    dirichlet_interval,
+    raw_interval,
+)
 
 PROFILE_KEYS = {
     "early": ["fav_prob", "log_ha_ratio", "draw_pos", "margin", "disp_mean", "maxavg_mean", "ps_b365_H", "p_O25",
@@ -287,11 +293,26 @@ def build_similar_block(match_id: int, mode: str = "early", live: LiveOdds | Non
 
 # ----------------------------------------------------------------------------- küme
 
+def _cluster_model(lv: LiveOdds, r: pd.Series):
+    """Maçın analiz anında kurulabilecek küme modeli: canlı kesimden (as_of) önceki maçlar için maçın
+    katmanının başlangıcından önceki profillerle kurulan model; gelecek maçlar için as_of modeli."""
+    art = lv.art
+    if "clusters_by_fold" not in art:  # eski artefakt
+        return art.get("clusters")
+    md = pd.Timestamp(r["match_date"])
+    as_of = pd.Timestamp(art.get("as_of")) if art.get("as_of") else None
+    if as_of is not None and md >= as_of:
+        return art.get("clusters")
+    return art["clusters_by_fold"].get(int(fold_of(md)[0]))
+
+
 def build_cluster_block(match_id: int, mode: str = "early", live: LiveOdds | None = None) -> dict[str, Any] | None:
     lv = _live(mode, live)
     r = lv.row(match_id)
-    cm = lv.art.get("clusters")
-    if r is None or cm is None:
+    if r is None:
+        return None
+    cm = _cluster_model(lv, r)
+    if cm is None:
         return None
     from .clustering import cluster_outcomes
     one = pd.DataFrame([r])
@@ -309,7 +330,10 @@ def build_cluster_block(match_id: int, mode: str = "early", live: LiveOdds | Non
             "chi2": _f(st.get("chi2")), "p_value": _f(st.get("p_value")),
             "over25_rate": _f(st.get("over25_rate")), "over25_implied": _f(st.get("over25_implied")),
             "center": {k: _f(v) for k, v in center.items() if k in cm.features},
-            "note": "Küme sonuç istatistikleri yalnızca bu maçın tarihinden önce oynanmış maçlardan hesaplandı."}
+            "fit_end": cm.fit_end,
+            "note": (f"Küme merkezleri {cm.fit_end or 'mevcut'} öncesindeki oran profillerinden (sonuçlar "
+                     "kullanılmadan) öğrenildi; küme sonuç istatistikleri yalnızca bu maçın tarihinden önce oynanmış "
+                     "maçlardan hesaplandı. Kümeler açıklayıcıdır, kesin sonuç göstermez.")}
 
 
 # ----------------------------------------------------------------------------- örüntüler

@@ -4,7 +4,6 @@ import pytest
 
 from futbol_analiz.odds import margin as M
 
-
 ODDS3 = np.array([[2.10, 3.40, 3.60], [1.25, 6.0, 12.0], [3.1, 3.2, 2.4], [1.05, 13.0, 34.0]])
 ODDS2 = np.array([[1.90, 1.95], [1.50, 2.70], [1.08, 8.0]])
 

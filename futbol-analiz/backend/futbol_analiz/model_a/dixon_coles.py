@@ -266,8 +266,8 @@ class DCParams:
             Cx[:C.shape[0], :C.shape[0]] = C
             Cx[-2, -2] = prior   # bilinmeyen hücum
             Cx[-1, -1] = prior   # bilinmeyen savunma
-            ia = lambda k: np.where(k < n, 2 + k, C.shape[0])        # noqa: E731
-            idf = lambda k: np.where(k < n, 2 + n + k, C.shape[0] + 1)  # noqa: E731
+            ia = lambda k: np.where(k < n, 2 + k, C.shape[0])
+            idf = lambda k: np.where(k < n, 2 + n + k, C.shape[0] + 1)
             m = len(hi)
             zero, one = np.zeros(m, int), np.ones(m, int)
             u = np.stack([zero, one, ia(hk), idf(ak)], axis=1)
@@ -331,7 +331,7 @@ def fit_dc(home_ids, away_ids, hg, ag, days, fit_day: int, *, xi: float = DEFAUL
     nll = float(f_pen + d.const / d.W) if d.W > 0 else float("nan")
     cov = fisher_cov(mu, home, att, dfn, d, l2) if compute_cov else None
     return DCParams(teams=teams, att=att.copy(), dfn=dfn.copy(), mu=float(mu), home=float(home),
-                    rho=float(rho), team_n=team_n, n_train=int(len(x)), fit_day=int(fit_day), xi=float(xi),
+                    rho=float(rho), team_n=team_n, n_train=len(x), fit_day=int(fit_day), xi=float(xi),
                     l2=float(l2), fit_rho=bool(fit_rho), converged=bool(res.success), nll=nll, cov=cov)
 
 

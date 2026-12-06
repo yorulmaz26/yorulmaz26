@@ -16,7 +16,13 @@ from ..features.availability import availability
 from ..features.common import fold_label
 from ..features.snapshot import get_context, h2h, style_matchup, team_snapshot
 from . import dixon_coles as dc
-from .score_matrix import display_matrix, expected_goals, ipf_adjust, markets, top_scores
+from .score_matrix import (
+    display_matrix,
+    expected_goals,
+    ipf_adjust,
+    markets,
+    top_scores,
+)
 from .stacking import COMPONENT_LABELS
 
 X12 = ["H", "D", "A"]

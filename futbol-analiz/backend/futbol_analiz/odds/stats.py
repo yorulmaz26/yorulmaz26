@@ -295,6 +295,44 @@ def cochran_q(effects, ses) -> dict:
             "pooled_se": float(np.sqrt(1 / w.sum())), "k": k}
 
 
+def pb_multinomial_grouped(group: np.ndarray, P: np.ndarray, Y: np.ndarray) -> dict[str, np.ndarray]:
+    """Grup başına 3 sonuçlu (H/D/A) Poisson-multinom uyum testi.
+
+    Her maç i kendi olasılık vektörü p_i ile bağımsız tek denemedir. Grup içinde r = O − E (3 bileşen,
+    Σr = 0) ve kovaryans Σ = Σ_i [diag(p_i) − p_i p_iᵀ] (rank 2). İstatistik r₁₂ᵀ Σ₁₂⁻¹ r₁₂ ~ χ²(2)
+    (ilk iki bileşen yeterli; üçüncüsü doğrusal bağımlı). Olasılıklar maçtan maça değiştiğinden
+    sabit olasılıklı Pearson ki-karesinden (Σ(O−E)²/E) daha doğrudur. group < 0 dışarıda.
+    Dönüş: n, chi2, df (2), p_value (G,) dizileri.
+    """
+    group = np.asarray(group)
+    P = np.asarray(P, dtype=float)
+    Y = np.asarray(Y, dtype=float)
+    ok = (group >= 0) & np.all(np.isfinite(P), axis=1) & np.all(np.isfinite(Y), axis=1)
+    g = group[ok].astype(int)
+    G = int(group.max()) + 1 if len(group) and group.max() >= 0 else 0
+    p, y = P[ok], Y[ok]
+    n = np.bincount(g, minlength=G).astype(float)
+    r = np.column_stack([np.bincount(g, weights=y[:, j] - p[:, j], minlength=G) for j in range(2)])
+    v11 = np.bincount(g, weights=p[:, 0] * (1 - p[:, 0]), minlength=G)
+    v22 = np.bincount(g, weights=p[:, 1] * (1 - p[:, 1]), minlength=G)
+    v12 = np.bincount(g, weights=-p[:, 0] * p[:, 1], minlength=G)
+    det = v11 * v22 - v12 * v12
+    with np.errstate(invalid="ignore", divide="ignore"):
+        chi2 = np.where(det > 1e-12, (v22 * r[:, 0] ** 2 - 2 * v12 * r[:, 0] * r[:, 1] + v11 * r[:, 1] ** 2) / det,
+                        np.nan)
+    pv = np.where(np.isfinite(chi2), st.chi2.sf(chi2, 2), np.nan)
+    return {"n": n, "chi2": chi2, "df": np.full(G, 2), "p_value": pv}
+
+
+def pb_multinomial_test(P: np.ndarray, Y: np.ndarray) -> dict:
+    """Tek grup için `pb_multinomial_grouped`. Dönüş: statistic, df, p_value, n."""
+    P = np.asarray(P, dtype=float)
+    if not len(P):
+        return {"statistic": float("nan"), "df": 2, "p_value": float("nan"), "n": 0}
+    r = pb_multinomial_grouped(np.zeros(len(P), dtype=int), P, Y)
+    return {"statistic": float(r["chi2"][0]), "df": 2, "p_value": float(r["p_value"][0]), "n": int(r["n"][0])}
+
+
 def weighted_chi2_deviation(obs_w: np.ndarray, exp_w: np.ndarray, eff_n: float) -> dict:
     """Ağırlıklı sayılar için ki-kare: sayılar etkin örnek sayısına ölçeklenir, sd = k − 1."""
     o = np.asarray(obs_w, dtype=float)
@@ -339,7 +377,10 @@ def bootstrap_mean_diff(a: np.ndarray, b: np.ndarray, n_boot: int = 2000, seed: 
                         groups: np.ndarray | None = None) -> dict:
     """Eşleşik fark (a − b) ortalaması için bootstrap GA ve normal yaklaşımlı p değeri."""
     d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
-    d = d[np.isfinite(d)]
+    fin = np.isfinite(d)
+    d = d[fin]
+    if groups is not None:
+        groups = np.asarray(groups)[fin]  # bloklar farklarla hizalı kalmalı (NaN satırlar atılınca)
     if groups is None:
         rng = np.random.default_rng(seed)
         n = len(d)

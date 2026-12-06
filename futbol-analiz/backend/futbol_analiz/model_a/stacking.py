@@ -61,7 +61,7 @@ class SoftmaxLR:
         gb = E.sum(axis=0)
         return f, np.concatenate([gW.ravel(), gb])
 
-    def fit(self, X: np.ndarray, y: np.ndarray, warm: "SoftmaxLR | None" = None) -> "SoftmaxLR":
+    def fit(self, X: np.ndarray, y: np.ndarray, warm: SoftmaxLR | None = None) -> SoftmaxLR:
         from scipy.optimize import minimize
 
         X = np.asarray(X, dtype=float)
@@ -115,7 +115,7 @@ def _ts_cv(X: np.ndarray, y: np.ndarray, folds: np.ndarray, grid, binary: bool,
     preds = {}
     warm: dict[int, Any] = {}
     for C in sorted(grid):
-        ll, pp, yy = [], [], []
+        pp, yy = [], []
         for k in inner:
             tr, te = folds < k, folds == k
             if len(np.unique(y[tr])) < (2 if binary else 3):
@@ -150,7 +150,7 @@ class MultiStacker:
     n_train: int = 0
     train_folds: list[int] = field(default_factory=list)
 
-    def fit(self, probs: dict[str, np.ndarray], y: np.ndarray, folds: np.ndarray, grid=C_GRID) -> "MultiStacker":
+    def fit(self, probs: dict[str, np.ndarray], y: np.ndarray, folds: np.ndarray, grid=C_GRID) -> MultiStacker:
         X = multi_design(probs, self.components)
         y = np.asarray(y).astype(int)
         folds = np.asarray(folds).astype(int)
@@ -160,7 +160,7 @@ class MultiStacker:
         if p_in is not None:
             self.T, temp = temperature_if_needed(p_in, y_in)
         self.model = _lr(self.C).fit(X, y)
-        self.n_train = int(len(y))
+        self.n_train = len(y)
         self.train_folds = sorted(int(f) for f in np.unique(folds))
         self.info = {"cv": cv, "temperature": temp}
         return self
@@ -209,7 +209,7 @@ class BinaryStacker:
     n_train: int = 0
     train_folds: list[int] = field(default_factory=list)
 
-    def fit(self, probs: dict[str, np.ndarray], y: np.ndarray, folds: np.ndarray, grid=C_GRID) -> "BinaryStacker":
+    def fit(self, probs: dict[str, np.ndarray], y: np.ndarray, folds: np.ndarray, grid=C_GRID) -> BinaryStacker:
         X = binary_design(probs, self.components)
         y = np.asarray(y).astype(int)
         folds = np.asarray(folds).astype(int)
@@ -219,7 +219,7 @@ class BinaryStacker:
         if p_in is not None:
             self.T, temp = temperature_if_needed(p_in, y_in)
         self.model = _lr(self.C, binary=True).fit(X, y)
-        self.n_train = int(len(y))
+        self.n_train = len(y)
         self.train_folds = sorted(int(f) for f in np.unique(folds))
         self.info = {"cv": cv, "temperature": temp}
         return self

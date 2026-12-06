@@ -19,11 +19,20 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy import stats as st
 
 from ..leagues import ALL_LEAGUES
-from .common import OUTCOME_LABELS, OUTCOME_SHORT, fmt_num, fmt_pct, fmt_pp, fold_start, to_ts
+from .common import (
+    OUTCOME_LABELS,
+    OUTCOME_SHORT,
+    fmt_int,
+    fmt_num,
+    fmt_pct,
+    fmt_pp,
+    fold_start,
+    to_ts,
+)
 from .stats import bh, bonferroni, holm, poisson_binomial_exact
-from scipy import stats as st
 
 STATUS_LABELS = {
     "dogrulandi": "Doğrulandı",
@@ -58,6 +67,8 @@ CAT_DIMS["closing"] = CAT_DIMS["early"] + [("sharp_any", "ani hareket")]
 MOVE_EDGES = [-0.04, -0.015, 0.015, 0.04]
 MOVE_DIMS = {"early": [], "closing": [("mv_H", "Ev sahibi"), ("mv_D", "Beraberlik"), ("mv_A", "Deplasman")]}
 MOVE_BIN_TEXT = ["belirgin yükseldi", "hafif yükseldi", "sabit kaldı", "hafif düştü", "belirgin düştü"]
+# Doğrudan olasılık düzeyini tanımlayan boyutlar (karıştırma sıfırı bunlarla ilişkiyi korur)
+PROB_DIM_KEYS = {"fav_prob", "p_D", "log_ha_ratio", "draw_pos", "p_O25", "fav_home"}
 
 
 # ----------------------------------------------------------------------------- boyutlar
@@ -177,10 +188,18 @@ def build_dims(disc: pd.DataFrame, mode: str, n_quantiles: int = 5, min_rows: in
 
 # ----------------------------------------------------------------------------- hücre istatistikleri
 
-def _combos(n_dims: int, pairs: bool = True) -> list[tuple[int, ...]]:
+# Biri diğerinin fonksiyonu olan boyut çiftleri: ikili hücreleri tekli hücrenin kopyasıdır (ör. lig → lig
+# seviyesi). Bunlar test edilmez; aksi halde aynı örüntü iki kez "doğrulanmış" sayılır ve BH ailesi şişer.
+REDUNDANT_PAIRS = {frozenset({"tier", "league_code"})}
+
+
+def _combos(n_dims: int, pairs: bool = True, keys: list[str] | None = None) -> list[tuple[int, ...]]:
     out: list[tuple[int, ...]] = [(i,) for i in range(n_dims)]
     if pairs:
-        out += list(combinations(range(n_dims), 2))
+        for i, j in combinations(range(n_dims), 2):
+            if keys is not None and frozenset({keys[i], keys[j]}) in REDUNDANT_PAIRS:
+                continue
+            out.append((i, j))
     return out
 
 
@@ -214,7 +233,7 @@ def cell_stats(df: pd.DataFrame, dims: list[DimSpec], outcomes=PATTERN_OUTCOMES,
         p = pd.to_numeric(df[pc], errors="coerce").to_numpy(dtype=float)
         h = pd.to_numeric(df[hc], errors="coerce").to_numpy(dtype=float)
         ok = np.isfinite(p) & np.isfinite(h)
-        for combo in _combos(len(dims), pairs):
+        for combo in _combos(len(dims), pairs, [d.key for d in dims]):
             g, G = _cell_codes(B, nb, combo)
             m = ok & (g >= 0)
             if not m.any():
@@ -487,7 +506,7 @@ def _fill_text(t: pd.DataFrame, i: int, dims: list[DimSpec]) -> None:
     yon = "beklenenden sık" if eff > 0 else "beklenenden seyrek"
     summ = (f"{desc}: {OUTCOME_SHORT[r['outcome']].lower()} sonucu {yon} — gözlenen "
             f"{fmt_pct(r['observed_rate'])}, ima edilen {fmt_pct(r['expected_rate'])} ({fmt_pp(eff)}, "
-            f"n={int(r['n'])})")
+            f"n={fmt_int(r['n'])})")
     idx = t.index[i]
     t.at[idx, "description"] = desc
     t.at[idx, "summary_text"] = summ
@@ -507,10 +526,23 @@ def describe_rows(reg: PatternRegistry, rows: pd.DataFrame) -> pd.DataFrame:
 # ----------------------------------------------------------------------------- Model B girdisi
 
 def pattern_features(registry: PatternRegistry | None, profiles: pd.DataFrame) -> pd.DataFrame:
-    """Aktif doğrulanmış örüntülerin beklenen sapma toplamı: pat_H, pat_D, pat_A, pat_O25, n_active_patterns."""
+    """Maça uyan doğrulanmış örüntülerin beklenen sapması (sonuç başına).
+
+    * ``pat_{H,D,A,O25}``: o sonuç için aktif doğrulanmış örüntülerin beklenen sapmalarının ORTALAMASI.
+    * ``pat_sum_{H,D,A,O25}``: aynı sapmaların TOPLAMI (MIMARI §5.2'deki tanım; şeffaflık için).
+    * ``n_active_patterns``: aktif doğrulanmış örüntü sayısı; ``n_active_{o}`` sonuç başına.
+
+    Ortalama kullanılmasının nedeni: tekli hücre ile onun ikili alt hücreleri (ör. "Serie B" ve
+    "seviye 2 & Serie B") aynı maçları kapsar; toplam bu iç içe örüntüleri defalarca sayar. Gerçek veride
+    (erken mod, 2010–2026 katmanları) toplam piyasa olasılığına eklendiğinde log-loss'u belirgin bozdu,
+    ortalama bozmadı (bkz. odds_oos meta / rapor)."""
     out = pd.DataFrame({"match_id": profiles["match_id"].to_numpy()})
     for o in PATTERN_OUTCOMES:
         out[f"pat_{o}"] = 0.0
+    for o in PATTERN_OUTCOMES:
+        out[f"pat_sum_{o}"] = 0.0
+    for o in PATTERN_OUTCOMES:
+        out[f"n_active_{o}"] = 0
     out["n_active_patterns"] = 0
     if registry is None or not len(profiles):
         return out
@@ -522,7 +554,12 @@ def pattern_features(registry: PatternRegistry | None, profiles: pd.DataFrame) -
     for o in PATTERN_OUTCOMES:
         sel = (rows["outcome"] == o).to_numpy()
         if sel.any():
-            out[f"pat_{o}"] = M[:, sel].astype(float) @ dev[sel]
+            Ms = M[:, sel].astype(float)
+            tot = Ms @ dev[sel]
+            cnt = Ms.sum(axis=1)
+            out[f"pat_sum_{o}"] = tot
+            out[f"pat_{o}"] = np.where(cnt > 0, tot / np.maximum(cnt, 1.0), 0.0)
+            out[f"n_active_{o}"] = cnt.astype(int)
     out["n_active_patterns"] = M.sum(axis=1).astype(int)
     return out
 
@@ -552,14 +589,17 @@ def patterns_by_fold(profiles: pd.DataFrame, mode: str, folds: list[int], *, min
 
 # ----------------------------------------------------------------------------- sahte pozitif kontrolü
 
-def null_outcomes(profiles: pd.DataFrame, kind: str = "resample", seed: int = 0) -> pd.DataFrame:
+def null_outcomes(profiles: pd.DataFrame, kind: str = "resample", seed: int = 0,
+                  bin_width: float = 0.02) -> pd.DataFrame:
     """Sıfır hipotezi verisi.
 
     * resample: her maçın sonucu kendi marjsız olasılıklarından yeniden örneklenir (H/D/A ve Üst 2.5).
       Bu veride gerçek örüntü YOKTUR; doğrulanan örüntü sayısı ~0 olmalıdır.
-    * shuffle: 1X2 sonuçları aynı katman, favori tarafı ve favori olasılığı 0,05'lik kovası içinde; Üst 2.5
-      sonuçları ayrıca aynı katman ve Üst 2.5 olasılığı 0,05'lik kovası içinde maçlar arasında karıştırılır
-      (kalibrasyon düzeyi yaklaşık korunur, diğer ilişkiler bozulur).
+    * shuffle: 1X2 sonuçları aynı katman ve neredeyse aynı (p_H, p_A) — dolayısıyla p_D — kovası (genişlik
+      ``bin_width``, varsayılan 0,02) içindeki maçlar arasında; Üst 2.5 sonuçları ayrıca aynı katman ve Üst 2.5
+      olasılığı kovası içinde karıştırılır. Olasılık düzeyine bağlı gerçek kalibrasyon (ör. favori–sürpriz
+      yanlılığı) korunur, olasılık DIŞINDAKİ özelliklerle ilişki bozulur. Bu nedenle olasılık boyutlarıyla
+      tanımlı hücrelerde bulunan sapmalar yanlış pozitif değil, gerçek kalibrasyon etkisi olabilir.
     """
     rng = np.random.default_rng(seed)
     df = profiles.copy()
@@ -590,16 +630,19 @@ def null_outcomes(profiles: pd.DataFrame, kind: str = "resample", seed: int = 0)
             for c in cols:
                 df[c] = vals[c]
 
-        idx = np.flatnonzero(played)
-        fp = df["fav_prob"].to_numpy(dtype=float)[idx]
-        b20 = np.clip(np.floor(fp * 20), 0, 19).astype(int)
-        strata = fold[idx] * 1000 + b20 * 10 + df["fav_home"].to_numpy(dtype=float)[idx].astype(int)
+        nb = int(np.ceil(1.0 / bin_width))
+        ph = df["p_H"].to_numpy(dtype=float)
+        pa = df["p_A"].to_numpy(dtype=float)
+        idx = np.flatnonzero(played & np.isfinite(ph) & np.isfinite(pa))
+        bh = np.clip(np.floor(ph[idx] / bin_width), 0, nb - 1).astype(np.int64)
+        ba = np.clip(np.floor(pa[idx] / bin_width), 0, nb - 1).astype(np.int64)
+        strata = (fold[idx].astype(np.int64) * nb + bh) * nb + ba
         shuffle(idx, strata, [c for c in ("hit_H", "hit_D", "hit_A", "y", "fthg", "ftag") if c in df.columns])
         if "o25" in df and "p_O25" in df:
             po = df["p_O25"].to_numpy(dtype=float)
             okk = played & np.isfinite(po) & np.isfinite(df["o25"].to_numpy(dtype=float))
             idx2 = np.flatnonzero(okk)
-            strata2 = fold[idx2] * 100 + np.clip(np.floor(po[idx2] * 20), 0, 19).astype(int)
+            strata2 = fold[idx2].astype(np.int64) * nb + np.clip(np.floor(po[idx2] / bin_width), 0, nb - 1).astype(np.int64)
             shuffle(idx2, strata2, ["o25"])
         return df
     raise ValueError("kind: resample | shuffle")
@@ -611,15 +654,28 @@ def null_check(profiles: pd.DataFrame, mode: str, discovery_end: Any, holdout_en
     """Aynı taramayı sıfır hipotezi verisinde çalıştırır; anlamlı/doğrulanan sayılarını döndürür."""
     out = []
     labels = {"resample": "Sonuçlar maçların kendi marjsız olasılıklarından yeniden örneklendi",
-              "shuffle": "Sonuçlar aynı katman ve olasılık kovası (0,05) içinde maçlar arasında karıştırıldı"}
+              "shuffle": "Sonuçlar aynı katman ve neredeyse aynı olasılıklı (0,02'lik kova) maçlar arasında "
+                          "karıştırıldı; olasılığa bağlı gerçek kalibrasyon (favori–sürpriz yanlılığı) korunduğundan "
+                          "bu kesin bir sıfır DEĞİLDİR: olasılık boyutlu hücrelerdeki bulgular gerçek kalibrasyon "
+                          "etkisi olabilir; olasılık boyutu içermeyen hücrelerde ~0 beklenir"}
     for k in kinds:
         nd = null_outcomes(profiles, k, seed)
         reg = discover(nd, mode, discovery_end, holdout_end, min_n=min_n, q_alpha=q_alpha, pairs=pairs,
                        null_kind=k)
         s = reg.summary()
         top = reg.records(("dogrulandi",), limit=5)
-        out.append({"kind": k, "label": labels[k], "n_tests": s["n_tests"],
+        t = reg.table
+        if len(t):
+            nonprob = np.array([all(reg.dims[d].key not in PROB_DIM_KEYS for d in c) for c in t["combo"]], dtype=bool)
+            sig = t["status"].isin(["dogrulandi", "dogrulanamadi"]).to_numpy()
+            val = (t["status"] == "dogrulandi").to_numpy()
+        else:
+            nonprob = sig = val = np.zeros(0, dtype=bool)
+        out.append({"kind": k, "label": labels[k], "is_strict_null": k == "resample", "n_tests": s["n_tests"],
                     "n_significant_discovery": s["n_significant_discovery"],
                     "n_significant_bonferroni": s["n_significant_bonferroni"],
-                    "n_validated": s["n_validated"], "validated_examples": top})
+                    "n_validated": s["n_validated"],
+                    "n_significant_non_probability": int((sig & nonprob).sum()),
+                    "n_validated_non_probability": int((val & nonprob).sum()),
+                    "validated_examples": top})
     return out

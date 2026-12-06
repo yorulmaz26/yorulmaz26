@@ -18,7 +18,7 @@ import logging
 import sys
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -28,8 +28,8 @@ import pandas as pd
 
 from ..config import get_settings
 from .common import MODE_LABELS, clean, fold_of, fold_start, to_ts
-from .market import BOOKMAKER_NAMES, MarketConfig
 from .margin import METHOD_LABELS
+from .market import BOOKMAKER_NAMES
 
 log = logging.getLogger(__name__)
 
@@ -59,7 +59,7 @@ def _limits():
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _season(y: int) -> str:
@@ -233,7 +233,7 @@ def _write_db(summary: dict[str, Any], reg, mode: str, engine=None) -> int:
     t = reg.table[reg.table["status"].isin(["dogrulandi", "dogrulanamadi"])]
     d0 = summary["periods"]["discovery"][0]
     with engine.begin() as conn:
-        rid = conn.execute(s.research_runs.insert().values(created_at=datetime.now(timezone.utc), config=clean(cfg),
+        rid = conn.execute(s.research_runs.insert().values(created_at=datetime.now(UTC), config=clean(cfg),
                                                            summary=clean(compact))).inserted_primary_key[0]
         rows = []
         for _, r in t.iterrows():
@@ -306,6 +306,23 @@ def evaluate_oos(out: pd.DataFrame) -> dict[str, Any]:
     res["by_fold"] = per
     pa = d[d["n_active_patterns"] > 0]
     res["n_with_active_patterns"] = int(len(pa))
+    if len(pa):
+        # Tanısal (ayar YOK): piyasa olasılığına örüntü sapması doğrudan eklenip normalleştirilir.
+        yp = pa["y"].to_numpy(dtype=float).astype(int)
+        Mp = pa[["mkt_H", "mkt_D", "mkt_A"]].to_numpy(dtype=float)
+        llb = -np.log(np.clip(Mp[np.arange(len(yp)), yp], 1e-12, 1))
+        pat_eval: dict[str, Any] = {"n": int(len(pa)), "market_logloss": float(llb.mean()),
+                                    "note": "Aktif örüntülü maçlarda p = piyasa + sapma (ölçek 1, normalleştirilmiş); "
+                                            "Model B katsayısı ayrıca öğrenir."}
+        for name, pref in (("mean", "pat_"), ("sum", "pat_sum_")):
+            cols = [f"{pref}{c}" for c in ("H", "D", "A")]
+            if not all(c in pa for c in cols):
+                continue
+            Q = np.clip(Mp + pa[cols].to_numpy(dtype=float), 1e-4, None)
+            Q /= Q.sum(axis=1, keepdims=True)
+            llq = -np.log(np.clip(Q[np.arange(len(yp)), yp], 1e-12, 1))
+            pat_eval[name] = {"logloss": float(llq.mean()), "minus_market": mean_diff_test(llq - llb)}
+        res["patterns"] = pat_eval
     return res
 
 
@@ -344,8 +361,10 @@ def generate_odds_oos(dataset, elo_df: pd.DataFrame | None, mode: str, first_fol
         out["mode"] = mode
         out = out.merge(kn.drop(columns=["fold"]), on="match_id", how="left")
         out = out.merge(pf.drop(columns=["fold"]), on="match_id", how="left")
-        for c in ("pat_H", "pat_D", "pat_A", "pat_O25"):
-            out[c] = out[c].fillna(0.0)
+        for o in ("H", "D", "A", "O25"):
+            out[f"pat_{o}"] = out[f"pat_{o}"].fillna(0.0)
+            out[f"pat_sum_{o}"] = out[f"pat_sum_{o}"].fillna(0.0)
+            out[f"n_active_{o}"] = out[f"n_active_{o}"].fillna(0).astype(int)
         out["n_active_patterns"] = out["n_active_patterns"].fillna(0).astype(int)
         if mode == "closing":
             extra = base[["match_id", "pe_H", "pe_D", "pe_A", "mv_H", "mv_D", "mv_A", "mv_abs", "sharp_any"]]
@@ -386,7 +405,7 @@ def fit_live(dataset, elo_df: pd.DataFrame | None, mode: str, as_of: Any | None 
     with _limits():
         prep = prepared or prepare(dataset, elo_df, mode)
         prof = prep.profiles
-        as_of_ts = to_ts(as_of) if as_of is not None else pd.Timestamp(datetime.now(timezone.utc).date())
+        as_of_ts = to_ts(as_of) if as_of is not None else pd.Timestamp(datetime.now(UTC).date())
         Y = int(fold_of(as_of_ts)[0])
         meta_p = _art(f"odds_oos_{mode}_meta.json")
         knn_sel = None
@@ -408,6 +427,17 @@ def fit_live(dataset, elo_df: pd.DataFrame | None, mode: str, as_of: Any | None 
             r.table = r.table[keep].reset_index(drop=True)
             regs[int(y)] = r
         cm = fit_clusters(prof, mode, fit_end=as_of_ts)
+        # Geçmiş maçların küme bloğu için zaman içinde nokta modeller: katman y'deki maçlar y-07-01 öncesi
+        # profillerle (sonuç kullanılmadan) kurulan kümelere atanır.
+        cms_by_fold: dict[int, Any] = {}
+        pd_dates = pd.to_datetime(prof["match_date"])
+        for y in range(int(prof["fold"].min()) + 1, Y + 1):
+            if int((pd_dates < fold_start(y)).sum()) < 2000:
+                continue
+            try:
+                cms_by_fold[int(y)] = fit_clusters(prof, mode, fit_end=fold_start(y))
+            except Exception as e:  # pragma: no cover
+                _say(f"katman {y} kümeleme başarısız: {e}")
         art = {
             "mode": mode, "as_of": str(as_of_ts.date()), "created_at": _now(), "fold": Y,
             "profiles": prof,
@@ -417,10 +447,12 @@ def fit_live(dataset, elo_df: pd.DataFrame | None, mode: str, as_of: Any | None 
             "knn": {"config": cfg.to_dict(), "selection": knn_sel.get("selection")},
             "registries": regs,
             "clusters": cm,
+            "clusters_by_fold": cms_by_fold,
         }
         meta = {"mode": mode, "as_of": art["as_of"], "created_at": art["created_at"], "fold": Y,
                 "n_profiles": int(len(prof)), "n_upcoming": int((prof["status"] != "played").sum()),
                 "knn": cfg.to_dict(), "clusters_k": cm.k,
+                "clusters_by_fold": {int(y): c.k for y, c in cms_by_fold.items()},
                 "patterns_validated_current": int((regs[Y].table["status"] == "dogrulandi").sum()) if Y in regs else 0}
         if write:
             joblib.dump(art, _art(f"odds_live_{mode}.joblib"), compress=3)
@@ -449,9 +481,11 @@ def _arg(args, name, default=None):
     return getattr(args, name, default) if args is not None else default
 
 
-def run_research_cli(args: argparse.Namespace | None = None, *, modes=None, discovery_end=None, holdout_end=None,
-                     write_db: bool | None = None) -> dict[str, Any]:
-    """`research` komutu: her mod için research_{mode}.json (+ DB). Dönüş: mod -> özet sayılar."""
+def run_research_cli(args: argparse.Namespace | None = None, *, mode: str | None = None, modes=None,
+                     discovery_end=None, holdout_end=None, write_db: bool | None = None) -> dict[str, Any]:
+    """`research` komutu: her mod için research_{mode}.json (+ DB). Dönüş: mod -> özet sayılar.
+    cli.py `run_research_cli(mode=m)` biçiminde çağırır; `modes` birden fazla mod içindir."""
+    modes = [mode] if mode else modes
     ds, elo = load_inputs()
     try:
         from .market import load_bookmaker_1x2
@@ -469,9 +503,10 @@ def run_research_cli(args: argparse.Namespace | None = None, *, modes=None, disc
     return out
 
 
-def run_odds_oos(args: argparse.Namespace | None = None, *, modes=None, first_fold=None,
+def run_odds_oos(args: argparse.Namespace | None = None, *, mode: str | None = None, modes=None, first_fold=None,
                  last_fold=None) -> dict[str, Any]:
-    """`odds-oos` komutu: her mod için odds_oos_{mode}.parquet."""
+    """`odds-oos` komutu: her mod için odds_oos_{mode}.parquet (cli.py: `run_odds_oos(mode=m)`)."""
+    modes = [mode] if mode else modes
     ds, elo = load_inputs()
     out = {}
     for m in _modes(args, modes):
@@ -483,8 +518,10 @@ def run_odds_oos(args: argparse.Namespace | None = None, *, modes=None, first_fo
     return out
 
 
-def run_odds_live(args: argparse.Namespace | None = None, *, modes=None, as_of=None) -> dict[str, Any]:
-    """`odds-live` komutu: her mod için odds_live_{mode}.joblib."""
+def run_odds_live(args: argparse.Namespace | None = None, *, mode: str | None = None, modes=None,
+                  as_of=None) -> dict[str, Any]:
+    """`odds-live` komutu: her mod için odds_live_{mode}.joblib (cli.py: `run_odds_live(mode=m)`)."""
+    modes = [mode] if mode else modes
     ds, elo = load_inputs()
     out = {}
     for m in _modes(args, modes):

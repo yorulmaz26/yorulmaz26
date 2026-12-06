@@ -174,7 +174,7 @@ def tune_elo(matches: pd.DataFrame, *, fit_lo: str = "2006-07-01", fit_hi: str =
             best = (ll, p)
     return {"params": asdict(best[1]), "logloss": best[0], "grid": rows,
             "window": {"fit": [fit_lo, fit_hi], "eval": [fit_hi, ev_hi]},
-            "n_matches_used": int(len(sub))}
+            "n_matches_used": len(sub)}
 
 
 def params_from_dict(d: dict | None) -> EloParams:

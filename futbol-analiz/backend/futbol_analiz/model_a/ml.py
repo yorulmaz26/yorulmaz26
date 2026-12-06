@@ -39,9 +39,22 @@ MIN_ROUNDS = 10
 REFIT_SCALE_CAP = 1.25
 
 
+# Model A hattının ara çıktıları (bileşen olasılıkları, DC/Poisson meta sütunları, nihai olasılıklar, bayraklar).
+# Bunlar özellik tablosunun parçası değildir; LightGBM girdisine yalnızca DC_FEATURES (λ'lar) açıkça eklenir.
+# (Denetim düzeltmesi: önceden `played`, `dc_fit_day` (takvim zamanı), `comp_dc_*`, `comp_poisson_*` vb. OOS
+# eğitimine kendiliğinden giriyor, canlı modele girmiyordu → OOS ve canlı LightGBM farklı modellerdi.)
+PIPELINE_PREFIXES = ("comp_", "dc_", "pois_", "lgb_", "pA_", "unc_", "ipf_")
+PIPELINE_COLUMNS = {"played", "fold", "y", "over25", "btts"}
+
+
 def feature_columns(features: pd.DataFrame) -> list[str]:
-    cols = model_feature_columns(features)
-    return cols + [c for c in DC_FEATURES if c in features.columns and c not in cols]
+    """LightGBM girdileri: zaman içinde nokta özellikleri (`model_feature_columns`) + DC örneklem dışı λ'ları.
+
+    Girdi tablosunda hattın ara sütunları bulunsa bile sonuç aynıdır (OOS ve canlı model aynı özellik kümesi)."""
+    cols = [c for c in model_feature_columns(features)
+            if not c.startswith(PIPELINE_PREFIXES) and c not in PIPELINE_COLUMNS
+            and not pd.api.types.is_bool_dtype(features[c])]
+    return cols + [c for c in DC_FEATURES if c in features.columns]
 
 
 def targets_from(fthg: np.ndarray, ftag: np.ndarray) -> dict[str, np.ndarray]:
@@ -125,6 +138,6 @@ def fit_bundle(train: pd.DataFrame, feature_cols: list[str], val_mask: np.ndarra
             b = lgb.train(p, _dataset(X_all, y, bundle.feature_cols, p), n_rounds)
         bundle.boosters[t] = b
         bundle.rounds[t] = int(n_rounds)
-        bundle.info[t] = {"seconds": round(time.time() - t0, 2), "n_train": int(len(y)),
+        bundle.info[t] = {"seconds": round(time.time() - t0, 2), "n_train": len(y),
                           "n_val": int(val_mask.sum()), "best_iter": bundle.best_iter[t], "rounds": int(n_rounds)}
     return bundle

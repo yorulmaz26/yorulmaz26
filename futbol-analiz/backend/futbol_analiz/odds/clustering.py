@@ -16,7 +16,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.mixture import GaussianMixture
 
-from .stats import chi2_gof, wilson_ci
+from .stats import pb_multinomial_test, wilson_ci
 
 BASE_FEATURES = ["p_H", "p_D", "p_A", "p_O25"]
 CLUSTER_FEATURES = {"early": BASE_FEATURES, "closing": BASE_FEATURES + ["mv_abs"]}
@@ -181,7 +181,9 @@ def cluster_outcomes(cm: ClusterModel, df: pd.DataFrame, labels: np.ndarray | No
             exp = np.array([df["p_H"].to_numpy(dtype=float)[m].sum(), df["p_D"].to_numpy(dtype=float)[m].sum(),
                             df["p_A"].to_numpy(dtype=float)[m].sum()])
             lo, hi = wilson_ci(obs, np.full(3, n))
-            test = chi2_gof(obs, exp)
+            # maç bazında olasılıklarla Poisson-multinom ki-kare (sd = 2); sabit olasılıklı Pearson'dan doğru
+            test = pb_multinomial_test(df[["p_H", "p_D", "p_A"]].to_numpy(dtype=float)[m],
+                                       df[["hit_H", "hit_D", "hit_A"]].to_numpy(dtype=float)[m])
             row.update({
                 "outcome_dist": {"home": obs[0] / n, "draw": obs[1] / n, "away": obs[2] / n},
                 "outcome_ci": {"home": [lo[0], hi[0]], "draw": [lo[1], hi[1]], "away": [lo[2], hi[2]]},

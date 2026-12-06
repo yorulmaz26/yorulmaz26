@@ -117,9 +117,41 @@ def test_live_and_report_blocks(ds, elo, tmp_settings):
         assert all(pd.Timestamp(m["date"]) < cut for m in sim["matches"])
         assert abs(sum(sim["smoothed"].values()) - 1) < 1e-6
         assert blk["cluster"]["label"]
+        # küme merkezleri maçın analiz anından önceki profillerle kurulmuş olmalı (zaman içinde nokta)
+        assert pd.Timestamp(blk["cluster"]["fit_end"]) <= md
+        if mid == played_id:
+            fy = md.year if md.month >= 7 else md.year - 1
+            assert pd.Timestamp(blk["cluster"]["fit_end"]) <= pd.Timestamp(f"{fy}-07-01")
         assert isinstance(blk["patterns"], list)
     # kapanış modu canlı artefaktı yokken / planlanmış maç için kapanış analizi yok
     P.fit_live(ds, elo, "closing", as_of="2014-06-20")
     R.clear_cache()
     blk = R.build_model_b_odds(sched_id, "closing", None, odds_long_for(ds, sched_id))
     assert blk["market"] is None and blk["unavailable_reason"]
+
+
+def test_cli_wrappers_accept_mode_keyword(ds, elo, tmp_settings, monkeypatch):
+    """cli.py bu fonksiyonları `mode=m` ile çağırır (SENTETİK veri)."""
+    monkeypatch.setattr(P, "load_inputs", lambda engine=None: (ds, elo))
+    out = P.run_odds_live(mode="early", as_of="2014-06-20")
+    assert list(out) == ["early"] and out["early"]["n_profiles"] > 1000
+    out = P.run_odds_oos(mode="closing", first_fold=2013, last_fold=2013)
+    assert list(out) == ["closing"] and out["closing"]["rows"] > 0
+    assert P._modes(None, None) == ["early", "closing"]
+
+
+def test_logit_fit_cluster_robust_se():
+    """B9: bir maçın H/D/A satırları bağımsız değildir; küme-dayanıklı SH bağımsızlık varsayımından farklı
+    hesaplanır ve sıfır altında eğim ≈ 1 (SENTETİK)."""
+    from futbol_analiz.odds.research import _logit_fit
+    rng = np.random.default_rng(0)
+    n = 20000
+    P = rng.dirichlet([4, 3, 3], n)
+    y = (rng.random(n)[:, None] > np.cumsum(P, axis=1)[:, :2]).sum(axis=1)
+    H = np.eye(3)[y]
+    g = np.repeat(np.arange(n), 3)
+    naive = _logit_fit(P.ravel(), H.ravel())
+    rob = _logit_fit(P.ravel(), H.ravel(), groups=g)
+    assert rob["slope"] == pytest.approx(naive["slope"])
+    assert abs(rob["slope"] - 1) < 4 * rob["slope_se"]
+    assert rob["se_kind"] == "kume_dayanikli" and rob["slope_se"] != pytest.approx(naive["slope_se"], rel=0.05)

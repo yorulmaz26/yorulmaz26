@@ -23,8 +23,15 @@ import pandas as pd
 
 from ..config import get_settings
 from ..leagues import ALL_LEAGUES
-from .common import (ALLOWED_MATCH_COLUMNS, History, day_number, fold_of, played_mask, select_match_columns,
-                     team_long)
+from .common import (
+    ALLOWED_MATCH_COLUMNS,
+    History,
+    day_number,
+    fold_of,
+    played_mask,
+    select_match_columns,
+    team_long,
+)
 from .elo import EloParams, compute_elo, params_from_dict
 from .sxg import match_xg
 
@@ -317,7 +324,8 @@ def model_feature_columns(features: pd.DataFrame) -> list[str]:
 
     Tabloya sonradan sonuç sütunları eklenmiş olsa bile (ör. y, fthg) bunlar listeye girmez."""
     skip = set(ID_COLUMNS) | set(INFO_COLUMNS) | FORBIDDEN_COLUMNS
-    return [c for c in features.columns if c not in skip and pd.api.types.is_numeric_dtype(features[c])]
+    return [c for c in features.columns if c not in skip and pd.api.types.is_numeric_dtype(features[c])
+            and not pd.api.types.is_bool_dtype(features[c])]
 
 
 # --------------------------------------------------------------------------- önbellek
@@ -348,16 +356,16 @@ def features_path() -> Path:
 
 def cache_features(matches: pd.DataFrame | None = None, *, tune: bool = True, path: Path | None = None) -> dict:
     """Elo'yu (yalnızca 2008 öncesi veriyle) ayarlar, özellikleri üretir ve parquet'e yazar."""
+    from threadpoolctl import threadpool_limits
+
     from ..data.loader import load_matches
     from .elo import tune_elo
     from .sxg import compare_designs
 
-    from threadpoolctl import threadpool_limits
-
     t0 = time.time()
     if matches is None:
         matches = load_matches()
-    info: dict = {"n_matches": int(len(matches))}
+    info: dict = {"n_matches": len(matches)}
     limiter = threadpool_limits(limits=2)
     if tune:
         t = time.time()
@@ -370,7 +378,7 @@ def cache_features(matches: pd.DataFrame | None = None, *, tune: bool = True, pa
     info["build_seconds"] = time.time() - t
     path = path or features_path()
     feats.to_parquet(path, index=False)
-    info.update({"path": str(path), "n_rows": int(len(feats)), "n_columns": int(feats.shape[1]),
+    info.update({"path": str(path), "n_rows": len(feats), "n_columns": int(feats.shape[1]),
                  "n_model_features": len(model_feature_columns(feats)), "total_seconds": time.time() - t0})
     limiter.restore_original_limits()
     return info
@@ -386,5 +394,5 @@ def run_features() -> dict:
 
 
 # Sözlük biçimli yardımcılar (API.md §5) — snapshot modülünden yeniden dışa aktarılır.
-from .snapshot import h2h, style_matchup, team_snapshot  # noqa: E402,F401
-from .availability import availability  # noqa: E402,F401
+from .availability import availability  # noqa: F401
+from .snapshot import h2h, style_matchup, team_snapshot  # noqa: F401

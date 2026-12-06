@@ -14,7 +14,13 @@ from typing import Any
 
 import numpy as np
 
-from .dixon_coles import MAX_GOALS, btts_prob, outcome_probs, over_prob, score_matrix  # noqa: F401
+from .dixon_coles import (  # noqa: F401
+    MAX_GOALS,
+    btts_prob,
+    outcome_probs,
+    over_prob,
+    score_matrix,
+)
 
 IPF_MAX_ITER = 200
 IPF_TOL = 1e-9
@@ -48,25 +54,36 @@ def ipf_adjust(m: np.ndarray, p1x2: np.ndarray | None = None, p_over25: np.ndarr
     if p_btts is not None:
         t = np.broadcast_to(np.asarray(p_btts, dtype=float), (n,))
         groups.append(([mk["BY"], mk["BN"]], np.stack([t, 1.0 - t], axis=1)))
-    # NaN hedefli satırlarda o grup uygulanmaz
-    resid = np.zeros(n)
+    # NaN hedefli satırlarda o grup uygulanmaz. Yakınsama SATIR BAŞINA izlenir: yakınsayan satır dondurulur,
+    # böylece bir satırın sonucu aynı partideki diğer satırlardan bağımsızdır.
+    def residuals(Mx: np.ndarray, rows: np.ndarray) -> np.ndarray:
+        r_ = np.zeros(len(rows))
+        for regions, target in groups:
+            ok = np.all(np.isfinite(target[rows]), axis=1)
+            for r, region in enumerate(regions):
+                s = (Mx * region).sum(axis=(1, 2))
+                r_ = np.maximum(r_, np.where(ok, np.abs(s - target[rows, r]), 0.0))
+        return r_
+
+    resid = residuals(M, np.arange(n)) if groups else np.zeros(n)
+    active = np.flatnonzero(resid >= tol)
     for _ in range(max_iter):
-        for regions, target in groups:
-            ok = np.all(np.isfinite(target), axis=1)
-            tgt = np.clip(target, 1e-9, 1.0)
-            for r, region in enumerate(regions):
-                s = (M * region).sum(axis=(1, 2))
-                f = np.where(ok & (s > 0), tgt[:, r] / np.maximum(s, 1e-300), 1.0)
-                M = np.where(region[None], M * f[:, None, None], M)
-            M /= M.sum(axis=(1, 2), keepdims=True)
-        resid = np.zeros(n)
-        for regions, target in groups:
-            ok = np.all(np.isfinite(target), axis=1)
-            for r, region in enumerate(regions):
-                s = (M * region).sum(axis=(1, 2))
-                resid = np.maximum(resid, np.where(ok, np.abs(s - target[:, r]), 0.0))
-        if resid.max(initial=0.0) < tol:
+        if len(active) == 0:
             break
+        A = M[active]
+        for regions, target in groups:
+            tg_a = target[active]
+            ok = np.all(np.isfinite(tg_a), axis=1)
+            tgt = np.clip(tg_a, 1e-9, 1.0)
+            for r, region in enumerate(regions):
+                s = (A * region).sum(axis=(1, 2))
+                f = np.where(ok & (s > 0), tgt[:, r] / np.maximum(s, 1e-300), 1.0)
+                A = np.where(region[None], A * f[:, None, None], A)
+            A /= A.sum(axis=(1, 2), keepdims=True)
+        M[active] = A
+        ra = residuals(A, active)
+        resid[active] = ra
+        active = active[ra >= tol]
     return (M[0], resid[0]) if single else (M, resid)
 
 

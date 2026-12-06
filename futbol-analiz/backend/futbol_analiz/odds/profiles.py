@@ -37,8 +37,15 @@ import numpy as np
 import pandas as pd
 
 from .common import fold_of, fold_start
-from .margin import devig, overround
-from .market import MarketConfig, MarketEvaluator, bk_odds, bk_probs, market_probs_pit, valid_quote
+from .margin import overround
+from .market import (
+    MarketConfig,
+    MarketEvaluator,
+    bk_odds,
+    bk_probs,
+    market_probs_pit,
+    valid_quote,
+)
 
 ID_COLS = ["match_id", "match_date", "season", "league_code", "league_tier", "league_kind", "status"]
 OUTCOME_COLS = ["y", "fthg", "ftag"]

@@ -62,18 +62,23 @@ def played_mask(df: pd.DataFrame) -> np.ndarray:
 
 @dataclass
 class History:
-    """(grup, tarih) sıralı geçmiş ve kümülatif toplamlar."""
+    """(grup, tarih) sıralı geçmiş ve GRUP İÇİ kümülatif toplamlar.
+
+    Toplamlar her grup içinde ayrı biriktirilir (grup başında sıfırlanır). Böylece bir satırın pencere toplamı
+    yalnızca aynı gruptaki ÖNCEKİ satırlara bağlıdır; başka grupların ya da gelecekteki satırların değerleri
+    kayan nokta yuvarlaması düzeyinde bile sonucu etkilemez (sızıntı testleri birebir eşitlik ister).
+    """
 
     key: np.ndarray            # int64 sıralı anahtar
     group: np.ndarray          # grup indeksi (sıralı)
     day: np.ndarray            # gün numarası (sıralı)
-    csum: np.ndarray           # (n+1, m) NaN->0 değer toplamları
-    ccnt: np.ndarray           # (n+1, m) NaN olmayan sayıları
+    cinc: np.ndarray           # (n, m) grup içi kapsayıcı kümülatif toplam (NaN -> 0)
+    ccnt: np.ndarray           # (n, m) grup içi kapsayıcı NaN olmayan sayısı
     columns: list[str]
     values: np.ndarray         # (n, m) sıralı ham değerler
 
     @classmethod
-    def build(cls, group: np.ndarray, day: np.ndarray, values: np.ndarray, columns: list[str]) -> "History":
+    def build(cls, group: np.ndarray, day: np.ndarray, values: np.ndarray, columns: list[str]) -> History:
         group = np.asarray(group, dtype=np.int64)
         day = np.asarray(day, dtype=np.int64)
         values = np.asarray(values, dtype=float).reshape(len(group), -1)
@@ -81,9 +86,14 @@ class History:
         order = np.argsort(key, kind="mergesort")
         key, group, day, values = key[order], group[order], day[order], values[order]
         finite = ~np.isnan(values)
-        csum = np.vstack([np.zeros((1, values.shape[1])), np.cumsum(np.where(finite, values, 0.0), axis=0)])
-        ccnt = np.vstack([np.zeros((1, values.shape[1])), np.cumsum(finite, axis=0)])
-        return cls(key, group, day, csum, ccnt, list(columns), values)
+        if len(group):
+            g = pd.Series(group)
+            cinc = pd.DataFrame(np.where(finite, values, 0.0)).groupby(g.to_numpy(), sort=False).cumsum().to_numpy()
+            ccnt = pd.DataFrame(finite.astype(np.int64)).groupby(g.to_numpy(), sort=False).cumsum().to_numpy()
+        else:
+            cinc = np.zeros((0, values.shape[1]))
+            ccnt = np.zeros((0, values.shape[1]), dtype=np.int64)
+        return cls(key, group, day, cinc.astype(float), ccnt.astype(float), list(columns), values)
 
     def locate(self, group_q: np.ndarray, day_q: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Her sorgu için [grup başlangıcı, tarih < d olan son satır + 1) indeksleri."""
@@ -93,11 +103,17 @@ class History:
         end = np.searchsorted(self.key, group_q * DAY_KEY + day_q, side="left")
         return start, end
 
+    def _prefix(self, arr: np.ndarray, idx: np.ndarray, start: np.ndarray) -> np.ndarray:
+        """Grup başından idx'e kadar (idx hariç) toplam; idx == start ise 0."""
+        safe = np.maximum(idx - 1, 0)
+        v = arr[safe] if len(arr) else np.zeros((len(idx), self.values.shape[1]))
+        return np.where((idx > start)[:, None], v, 0.0)
+
     def window(self, start: np.ndarray, end: np.ndarray, n: int | None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Son n satırın (None = hepsi) toplamları, NaN olmayan sayıları ve satır sayısı."""
         lo = start if n is None else np.maximum(end - n, start)
-        s = self.csum[end] - self.csum[lo]
-        c = self.ccnt[end] - self.ccnt[lo]
+        s = self._prefix(self.cinc, end, start) - self._prefix(self.cinc, lo, start)
+        c = self._prefix(self.ccnt, end, start) - self._prefix(self.ccnt, lo, start)
         return s, c, (end - lo)
 
     def mean(self, start: np.ndarray, end: np.ndarray, n: int | None) -> tuple[np.ndarray, np.ndarray]:

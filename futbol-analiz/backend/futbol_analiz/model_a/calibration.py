@@ -42,9 +42,9 @@ def fit_temperature(p: np.ndarray, y: np.ndarray) -> float:
     p = np.asarray(p, dtype=float)
     y = np.asarray(y).astype(int)
     if p.ndim == 1:
-        f = lambda T: float(M.binary_logloss_per(apply_temperature(p, T), y).mean())  # noqa: E731
+        f = lambda T: float(M.binary_logloss_per(apply_temperature(p, T), y).mean())
     else:
-        f = lambda T: float(M.logloss_per(apply_temperature(p, T), y).mean())  # noqa: E731
+        f = lambda T: float(M.logloss_per(apply_temperature(p, T), y).mean())
     r = minimize_scalar(f, bounds=T_BOUNDS, method="bounded", options={"xatol": 1e-4})
     return float(r.x)
 
@@ -59,7 +59,7 @@ def temperature_if_needed(p: np.ndarray, y: np.ndarray, min_gain: float = 5e-4) 
     new = float(ll(apply_temperature(p, T), y).mean())
     used = (base - new) >= min_gain
     return (T if used else 1.0), {"T_fit": T, "logloss_before": base, "logloss_after": new,
-                                  "applied": bool(used), "n": int(len(y))}
+                                  "applied": bool(used), "n": len(y)}
 
 
 def calibration_table(p: np.ndarray, y: np.ndarray, labels=("home", "draw", "away"), n_bins: int = 10) -> list[dict]:
