@@ -22,10 +22,12 @@ def pp(x: float | None, nd: int = 1) -> str:
     return f"{s} puan"
 
 
-def comparison(a: dict[str, Any], b: dict[str, Any] | None) -> dict[str, Any]:
+def comparison(a: dict[str, Any], b: dict[str, Any] | None, reason: str | None = None) -> dict[str, Any]:
     if not b:
         return {"diff": None, "markets_diff": None, "max_abs_diff": None, "agreement": None,
-                "summary": "Model B bu maç için hesaplanamadı (oran verisi yok)."}
+                # Ayrıntılı neden analiz yükünde ayrıca `model_b_unavailable_reason` olarak verilir.
+                "summary": ("Model B bu maç için hesaplanamadı; yalnızca Model A gösteriliyor." if reason
+                            else "Model B bu maç için hesaplanamadı (oran verisi yok).")}
     diff = {k: float(b["probs"][k] - a["probs"][k]) for k in OUT}
     mk = {}
     for k in ("over_2_5", "btts_yes", "over_1_5", "over_3_5"):

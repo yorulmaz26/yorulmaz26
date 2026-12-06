@@ -81,7 +81,10 @@ def walk_forward_b(df: pd.DataFrame, *, first_eval_fold: int, last_fold: int | N
         preds.append(out)
         d = main.describe()
         weights.append({"fold": Y, "season": fold_label(Y), "n_train": int(len(train)),
-                        "weights": d["x12"]["full"]["shares"], "raw": d})
+                        "weights": d["x12"]["full"]["shares"],
+                        "pattern_gamma": d["x12"]["full"].get("pattern_gamma"),
+                        "over25_weights": (d["over25"].get("full") or {}).get("shares"),
+                        "btts_weights": (d["btts"] or {}).get("shares"), "raw": d})
     if not preds:
         return pd.DataFrame(columns=["match_id"]), weights
     return pd.concat(preds, ignore_index=True), weights
@@ -213,46 +216,117 @@ def evaluate_mode(df: pd.DataFrame, mode: str, n_boot: int = 1000) -> dict[str, 
             "ablation": ablation, "n_common": int(len(d))}
 
 
+def trs(x: float | None) -> str:
+    """Küçük farklar için yeterli basamakla biçimlendir (0,0001'in altı "0,0000" görünmesin)."""
+    if x is None or not np.isfinite(x):
+        return "—"
+    ax = abs(x)
+    if ax == 0:
+        return "0"
+    nd = 4 if ax >= 1e-3 else min(8, int(-np.floor(np.log10(ax))) + 1)
+    return f"{x:.{nd}f}".replace(".", ",")
+
+
+def _sig(ci) -> int:
+    """+1: aralık tamamen pozitif, −1: tamamen negatif, 0: sıfırı içeriyor."""
+    return 1 if ci[0] > 0 else (-1 if ci[1] < 0 else 0)
+
+
+def _size(d: float) -> str:
+    ad = abs(d)
+    if ad < 1e-3:
+        return "etki çok küçük; pratikte ihmal edilebilir"
+    if ad < 5e-3:
+        return "küçük ama ölçülebilir etki"
+    return "belirgin etki"
+
+
+MARKET_LABELS = {"1X2": "1X2", "OU25": "Üst/Alt 2.5", "BTTS": "KG (karşılıklı gol)"}
+
+
 def conclusions(summary: dict[str, Any]) -> list[str]:
+    """Sayısal sonuçların Türkçe özeti. Farklar = (ilk model − ikinci model) log-loss; negatif = ilk model daha iyi.
+    Anlamlılık lig × ISO hafta blok bootstrap %95 GA ile; birkaç önceden belirlenmiş karşılaştırma yapıldığı
+    için sınırdaki p değerleri temkinle okunmalıdır."""
     out = []
     for r in summary["results"]:
-        if r["market"] != "1X2":
-            continue
         mode = MODE_LABELS[r["mode"]]
+        mk = MARKET_LABELS.get(r["market"], r["market"])
         cm = {(c["a"], c["b"], c["metric"]): c for c in r["comparisons"]}
         ll = {m["model"]: m["logloss"] for m in r["models"]}
         c = cm.get(("B", "A", "logloss"))
         if c:
-            yon = "düşürdü" if c["diff"] < 0 else "artırdı"
-            sig = "anlamlı" if (c["ci"][1] < 0 or c["ci"][0] > 0) else "istatistiksel olarak anlamlı değil"
-            out.append(f"{mode} ({r['period']}, {r['n']} maç): Model B, Model A'ya göre log-loss'u "
-                       f"{tr(abs(c['diff']), 4)} {yon} (%95 GA: {tr(c['ci'][0], 4)} … {tr(c['ci'][1], 4)}; {sig}). "
-                       f"Log-loss: A {tr(ll['A'])}, B {tr(ll['B'])}, piyasa {tr(ll['MARKET'])}.")
+            s = _sig(c["ci"])
+            if r["market"] == "1X2":
+                yon = "düşürdü" if c["diff"] < 0 else "artırdı"
+                sig = "anlamlı" if s else "istatistiksel olarak anlamlı değil"
+                out.append(f"{mode} — {mk} ({r['period']}, {r['n']} maç): Model B, Model A'ya göre log-loss'u "
+                           f"{trs(abs(c['diff']))} {yon} (%95 GA: {trs(c['ci'][0])} … {trs(c['ci'][1])}; {sig}; "
+                           f"{_size(c['diff'])}). Log-loss: A {tr(ll.get('A'), 4)}, B {tr(ll.get('B'), 4)}"
+                           + (f", piyasa {tr(ll['MARKET'], 4)}" if 'MARKET' in ll else "") + ".")
+            else:
+                txt = ("Model B daha iyi" if s < 0 else ("Model A daha iyi" if s > 0 else "anlamlı fark yok"))
+                out.append(f"{mode} — {mk} ({r['n']} maç): B − A log-loss farkı {trs(c['diff'])} "
+                           f"(GA {trs(c['ci'][0])} … {trs(c['ci'][1])}): {txt}"
+                           + (f" ({_size(c['diff'])})." if s else "."))
         c = cm.get(("B", "MARKET", "logloss"))
         if c:
-            if c["ci"][1] < 0:
-                txt = "piyasa referansından anlamlı biçimde daha iyi"
-            elif c["ci"][0] > 0:
-                txt = "piyasa referansından anlamlı biçimde daha kötü"
-            else:
-                txt = "piyasa referansından anlamlı biçimde farklı değil"
-            out.append(f"{mode}: Model B {txt} (fark {tr(c['diff'], 4)}, GA {tr(c['ci'][0], 4)} … {tr(c['ci'][1], 4)}).")
+            s = _sig(c["ci"])
+            txt = {-1: "piyasa referansından anlamlı biçimde daha iyi", 1: "piyasa referansından anlamlı biçimde daha kötü",
+                   0: "piyasa referansından anlamlı biçimde farklı değil"}[s]
+            out.append(f"{mode} — {mk}: Model B {txt} (fark {trs(c['diff'])}, GA {trs(c['ci'][0])} … "
+                       f"{trs(c['ci'][1])}" + (f"; {_size(c['diff'])})." if s else ")."))
         c = cm.get(("A", "MARKET", "logloss"))
-        if c:
-            out.append(f"{mode}: Model A − piyasa log-loss farkı {tr(c['diff'], 4)} "
-                       f"(GA {tr(c['ci'][0], 4)} … {tr(c['ci'][1], 4)}); oran kullanmayan model "
-                       f"{'piyasadan daha zayıf' if c['ci'][0] > 0 else ('piyasadan daha iyi' if c['ci'][1] < 0 else 'piyasayla benzer')}.")
+        if c and r["market"] == "1X2":
+            s = _sig(c["ci"])
+            out.append(f"{mode} — {mk}: Model A − piyasa log-loss farkı {trs(c['diff'])} "
+                       f"(GA {trs(c['ci'][0])} … {trs(c['ci'][1])}); oran kullanmayan model "
+                       f"{'piyasadan daha zayıf' if s > 0 else ('piyasadan daha iyi' if s < 0 else 'piyasayla benzer')}.")
     for a in summary.get("ablation", []):
-        if a["variant"] in ("no_knn", "no_patterns"):
-            what = "Benzer maç motorunun" if a["variant"] == "no_knn" else "Doğrulanmış örüntülerin"
-            lo, hi = a["ci"]
-            if lo > 0:
-                eff = f"katkısı anlamlı (çıkarılınca log-loss {tr(a['diff_vs_B'], 4)} kötüleşiyor)"
-            elif hi < 0:
-                eff = f"çıkarılması log-loss'u {tr(-a['diff_vs_B'], 4)} iyileştiriyor (katkı olumsuz)"
-            else:
-                eff = "katkısı istatistiksel olarak ayırt edilemiyor"
-            out.append(f"{MODE_LABELS[a['mode']]}: {what} {eff} (GA {tr(lo, 4)} … {tr(hi, 4)}).")
+        labels = {"no_knn": "Benzer maç motorunun", "no_patterns": "Doğrulanmış örüntülerin",
+                  "no_market": "Doğrudan piyasa olasılığının (benzer maç olasılıkları piyasaya doğru "
+                               "düzgünleştirildiği için piyasa bilgisi bu varyantta dolaylı olarak kalır)",
+                  "market_and_a": "Benzer maçlar + örüntülerin (birlikte)"}
+        if a["variant"] not in labels:
+            continue
+        lo, hi = a["ci"]
+        d = a["diff_vs_B"]
+        if lo > 0:
+            eff = f"katkısı anlamlı: çıkarılınca log-loss {trs(d)} kötüleşiyor ({_size(d)})"
+        elif hi < 0:
+            eff = f"çıkarılması log-loss'u {trs(-d)} iyileştiriyor (katkı olumsuz; {_size(d)})"
+        elif lo == hi == 0:
+            eff = "katkısı yok (bu modda birleştiriciye giren doğrulanmış örüntü yok ya da ağırlığı sıfır)"
+        else:
+            eff = "katkısı istatistiksel olarak ayırt edilemiyor"
+        out.append(f"{MODE_LABELS[a['mode']]}: {labels[a['variant']]} {eff} (GA {trs(lo)} … {trs(hi)}).")
+    return _headline(summary) + out
+
+
+def _headline(summary: dict[str, Any]) -> list[str]:
+    """Ana soru: Model B'deki oran analizi tahmin kalitesini artırıyor mu? (1X2, log-loss)"""
+    out = []
+    abl = {(a["mode"], a["variant"]): a for a in summary.get("ablation", [])}
+    for r in summary["results"]:
+        if r["market"] != "1X2":
+            continue
+        cm = {(c["a"], c["b"], c["metric"]): c for c in r["comparisons"]}
+        ba, bm = cm.get(("B", "A", "logloss")), cm.get(("B", "MARKET", "logloss"))
+        ma = abl.get((r["mode"], "market_and_a"))
+        if not (ba and bm):
+            continue
+        share = (bm["diff"] / ba["diff"]) if ba["diff"] else float("nan")
+        txt = (f"ANA SONUÇ — {MODE_LABELS[r['mode']]}: Oran bilgisi Model A'ya göre log-loss'u {trs(-ba['diff'])} "
+               f"iyileştiriyor; bu iyileşmenin neredeyse tamamı marjsız piyasa olasılığından geliyor. Model B'nin "
+               f"piyasa referansına göre ek katkısı {trs(-bm['diff'])} "
+               f"({'anlamlı' if _sig(bm['ci']) else 'istatistiksel olarak anlamlı değil'}; toplam iyileşmenin yaklaşık "
+               f"%{tr(abs(share) * 100, 1)} kadarı)")
+        if ma:
+            txt += (f"; tarihsel benzer maçlar ve doğrulanmış örüntülerin 'A + piyasa' varyantına göre katkısı "
+                    f"{trs(ma['diff_vs_B'])}")
+        txt += (". Yani oran örüntüsü araştırması piyasanın zaten fiyatladığının ötesinde pratikte anlamlı bir "
+                "öngörü gücü göstermiyor." if abs(bm["diff"]) < 1e-3 else ".")
+        out.append(txt)
     return out
 
 

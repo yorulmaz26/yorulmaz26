@@ -65,6 +65,22 @@ def _collect_odds(args: argparse.Namespace) -> None:
                                    "stale_scheduled_removed", "duplicate_snapshots_removed", "missing")})
 
 
+def _refresh(args: argparse.Namespace) -> None:
+    """Gelecek maçlar için hızlı yenileme: oranları topla → özellikleri yeniden üret (Elo ayarı yeniden yapılmaz)
+    → oran motorunun canlı profillerini güncelle. Canlı Model A ve Model B birleştiricisi yeniden eğitilmez
+    (haftalık `train-live` önerilir). Çalışan API sunucusu değişen model dosyalarını kendiliğinden yeniden yükler."""
+    from .features.builder import cache_features
+    from .odds.pipeline import run_odds_live
+
+    t = time.time()
+    if not args.skip_collect:
+        _collect_odds(argparse.Namespace(leagues=args.leagues, max_age_min=args.max_age_min))
+    info = cache_features(tune=False)
+    print(f"Özellikler: {info.get('n_rows')} satır ({info.get('total_seconds', 0):.0f} sn)", flush=True)
+    _print(_short(run_odds_live(mode="early")))
+    print(f"Yenileme tamamlandı ({time.time() - t:.0f} sn).")
+
+
 def _collect_api_football(args: argparse.Namespace) -> None:
     from .ingest.api_football import collect
 
@@ -91,15 +107,27 @@ def _import_venues(args: argparse.Namespace) -> None:
 
 # ---------------------------------------------------------------- modeller
 def _features(args: argparse.Namespace) -> None:
+    import pandas as pd
+
     from .features.builder import run_features
 
-    _print(run_features())
+    res = run_features()
+    if isinstance(res, pd.DataFrame):
+        res = {"rows": len(res), "columns": res.shape[1],
+               "first_date": str(res["match_date"].min()), "last_date": str(res["match_date"].max())}
+    _print(res)
 
 
 def _model_a_oos(args: argparse.Namespace) -> None:
     from .model_a.pipeline import run_model_a_oos
 
-    _print(run_model_a_oos())
+    # Ara sonuçlar artifacts/model_a_cache altında önbelleğe alınır; süre bütçesi verilirse parça parça ilerler.
+    while True:
+        res = run_model_a_oos(time_budget=args.time_budget)
+        if res.get("status") != "partial" or not args.time_budget:
+            break
+        print("… kısmi ilerleme kaydedildi, devam ediliyor", flush=True)
+    _print(_short(res))
 
 
 def _odds_research(args: argparse.Namespace) -> None:
@@ -166,7 +194,8 @@ def _export_snapshot(args: argparse.Namespace) -> None:
     from .service.snapshot import export
 
     modes = tuple(_modes(args.modes)) if args.modes else ("early",)
-    st = export(Path(args.out), played_per_league=args.played, modes=modes, leagues=_csv(args.leagues))
+    st = export(Path(args.out), played_per_league=args.played, modes=modes, leagues=_csv(args.leagues),
+                played_analyses=args.played_analyses)
     _print({"out": str(Path(args.out).resolve()), "leagues": st["leagues"], "analyses": st["analyses"],
             "failed": len(st["failed"]), "failed_examples": st["failed"][:5]})
 
@@ -196,7 +225,7 @@ def _run_all(args: argparse.Namespace) -> None:
         steps.append(("export-snapshot", _export_snapshot))
     ns = argparse.Namespace(leagues=args.leagues, first_year=args.first_year, no_extra=args.no_extra,
                             no_fixtures=False, modes=args.modes, n_boot=args.n_boot, out=args.snapshot,
-                            played=30)
+                            played=30, played_analyses=10, time_budget=None)
     for name, fn in steps:
         t = time.time()
         print(f"==> {name}", flush=True)
@@ -225,6 +254,11 @@ def build_parser() -> argparse.ArgumentParser:
              "Güncel sezon ve fikstür oranlarını topla (zaman damgalı anlık kayıtlar; cron ile düzenli çalıştırın)")
     sp.add_argument("--leagues")
     sp.add_argument("--max-age-min", type=int, default=30, help="Önbellek yaşı (dakika)")
+    sp = add("refresh", _refresh, "Gelecek maçlar için hızlı yenileme: oran topla → özellikler → canlı oran profilleri "
+             "(cron ile ör. 3 saatte bir)")
+    sp.add_argument("--leagues")
+    sp.add_argument("--max-age-min", type=int, default=30)
+    sp.add_argument("--skip-collect", action="store_true")
     sp = add("collect-api-football", _collect_api_football,
              "API-Football: sakatlık, kadro, oran (hesap etkinse)")
     sp.add_argument("--days", type=int, default=3)
@@ -236,7 +270,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("path")
 
     add("features", _features, "Zaman içinde nokta özellik tablosunu üret")
-    add("model-a-oos", _model_a_oos, "Model A walk-forward örneklem dışı tahminleri")
+    sp = add("model-a-oos", _model_a_oos, "Model A walk-forward örneklem dışı tahminleri")
+    sp.add_argument("--time-budget", type=float, default=None, help="Saniye; aşılırsa önbellekten devam eder")
     sp = add("odds-research", _odds_research, "Tarihsel Oran Araştırma Motoru: B1–B9 + örüntü keşfi/doğrulama")
     sp.add_argument("--modes", help="early,closing")
     sp = add("odds-oos", _odds_oos, "Piyasa / benzer maç / örüntü kaynaklarının örneklem dışı tahminleri")
@@ -252,7 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--full", action="store_true")
     sp = add("export-snapshot", _export_snapshot, "Statik anlık görüntü (APK / sunucusuz mod) dışa aktar")
     sp.add_argument("--out", required=True)
-    sp.add_argument("--played", type=int, default=30, help="Lig başına son oynanmış maç sayısı")
+    sp.add_argument("--played", type=int, default=30, help="Lig başına listelenecek son oynanmış maç sayısı")
+    sp.add_argument("--played-analyses", type=int, default=10,
+                    help="Lig başına analizi eklenecek son oynanmış maç sayısı (örneklem dışı tahminler)")
     sp.add_argument("--modes", help="early[,closing]")
     sp.add_argument("--leagues")
     sp = add("serve", _serve, "FastAPI sunucusunu başlat")

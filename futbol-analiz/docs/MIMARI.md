@@ -53,7 +53,7 @@ Oranlar maç öncesi farklı anlarda bilinir. Model B ve piyasa referansı iki m
 | Mod | Analiz anı | Kullanılabilen oranlar | Tarihsel kapsam |
 |---|---|---|---|
 | `early` (Erken analiz) | Erken oranların toplandığı an (maçtan 1–4 gün önce) | yalnızca erken oranlar | 2005/06– (ana ligler) |
-| `closing` (Kapanış analizi) | Başlama düdüğünden hemen önce | erken + kapanış oranları ve hareket | 2019/20– (ana ligler), ek ligler 2012– |
+| `closing` (Kapanış analizi) | Başlama düdüğünden hemen önce | erken + kapanış oranları ve hareket | 2012/13– (ana liglerde 2012/13–2018/19 yalnızca Pinnacle kapanışı, 2019/20– çok şirketli kapanış); ek ligler 2012– |
 
 Gelecek maçlar için football-data yalnızca erken oran yayınlar; bu yüzden canlı analiz
 varsayılan olarak `early` modundadır. Sistem toplayıcısı zaman damgalı anlık görüntüleri
@@ -144,11 +144,15 @@ ev-deplasman yayılımına göre konumu; marj; şirketler arası yayılım (maks
 * Kümeleme: KMeans/GMM ile oran profili kümeleri (açıklayıcı; küme başına sonuç sapması).
 
 ### 5.2 Birleştirme (`model_b/combiner.py`)
-Girdiler (her maç için): `log p_A`, `log p_piyasa`, `log p_kNN`, doğrulanmış örüntülerin beklenen sapma
-toplamları. Çok sınıflı lojistik regresyon (L2, `C` zaman serisi çapraz doğrulamasıyla) **yalnızca test
-döneminden önceki örneklem dışı tahminlerle** eğitilir. Öğrenilen katsayılar ve her kaynağın ablasyon katkısı
-raporlanır. Üst 2.5 için aynı yapı ikili lojistikle; KG için piyasa olmadığından `p_A` + `p_kNN`.
-Model B'nin Model A'dan iyi olduğu varsayılmaz: sonuç geriye dönük testte ölçülür.
+Öğrenilen **logaritmik havuzlama**: `log p_B,c ∝ b_c + w_A·log p_A,c + w_piyasa·log p_piyasa,c + w_kNN·log p_kNN,c + γ·pat_c`.
+`pat_c`, maça uyan doğrulanmış örüntülerin beklenen sapmalarının **ortalamasıdır** (iç içe hücreler — ör. "Serie B"
+ve "seviye 2 & Serie B" — aynı maçları kapsadığı için toplam yerine ortalama; gerçek veride toplam log-loss'u
+bozdu, ortalama bozmadı). Ağırlıklar (w ≥ 0), sınıf sabitleri `b` ve `γ`, **yalnızca test katmanından önceki
+katmanların örneklem dışı tahminleriyle** log-loss + küçük L2 cezasıyla (λ = 10⁻³) en küçüklenerek öğrenilir;
+hiçbir ağırlık elle verilmez. kNN olasılığı olmayan maçlar için kNN'siz alt model ayrıca öğrenilir.
+Üst 2.5 için aynı yapı ikili (logit) havuzlamayla; KG için kaynakta oran olmadığından `p_A` + `p_kNN`.
+Not: kNN olasılıkları piyasa olasılığı merkezli Dirichlet önseliyle düzgünleştirildiğinden piyasa ve kNN
+ağırlıkları birlikte yorumlanmalıdır. Model B'nin Model A'dan iyi olduğu varsayılmaz: sonuç geriye dönük testte ölçülür.
 
 ## 6. Geriye dönük test (`backtest/`, `evaluation/`)
 
@@ -164,9 +168,16 @@ Model B'nin Model A'dan iyi olduğu varsayılmaz: sonuç geriye dönük testte �
 
 ## 7. Genişletilebilirlik
 
-* Yeni veri kaynağı: `ingest/base.py` içindeki `Source` arayüzü (`fetch()`, `normalize()`, `upsert()`), `data_sources` tablosuna kayıt.
-* Yeni model bileşeni: `model_a/base.py` `Component` arayüzü (`fit(train_df, cutoff)`, `predict(df) -> probs`); stacking otomatik dahil eder.
-* Yeni oran özelliği: `odds/profiles.py` içinde bir fonksiyon; kNN ve örüntü taraması özellik listesini yapılandırmadan okur.
+* **Yeni veri kaynağı**: `ingest/` altında bir modül — HTTP için `ingest/http.py` (`Http.fetch_cached`), yazmak için
+  `db/engine.py` `upsert()`; kaynak `db/engine.py` `SOURCES` listesine (lisans/atıf notuyla) eklenir ve durumu
+  `set_source_status()` ile `data_sources` tablosuna yazılır. Örnek: `ingest/api_football.py`, `ingest/xg_import.py`.
+* **Yeni Model A bileşeni**: `model_a/pipeline.py` içinde bileşenin örneklem dışı olasılıkları `comp_<ad>_{H,D,A}`
+  sütunu olarak üretilir ve `model_a/stacking.py` `MultiStacker` bileşen listesine eklenir; stacking ağırlığı
+  otomatik öğrenilir. Bileşen yalnızca `features/` çıktısını okur (oran tablolarına erişimi testle engellenir).
+* **Yeni oran özelliği**: `odds/profiles.py` `build_profiles` içine bir sütun + `FEATURE_LABELS` etiketi; örüntü
+  taraması için `odds/patterns.py` boyut listesine, kNN için `odds/similarity.py` özellik alt kümelerine eklenir.
+* **Yeni Model B kaynağı**: `odds_oos_{mode}.parquet` içinde `<önek>_{H,D,A}` sütunu + `model_b/combiner.py`
+  kaynak listesi; ağırlığı walk-forward birleştiricide öğrenilir ve ablasyonu otomatik raporlanır.
 
 ## 8. Dağıtım
 

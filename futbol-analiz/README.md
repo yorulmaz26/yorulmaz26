@@ -48,10 +48,10 @@ mobile/    Capacitor Android (APK)
 cd backend && pip install -r requirements.txt
 export FA_DATABASE_URL=postgresql+psycopg://postgres@localhost:5432/futbol
 
-# 2) Tüm hattı çalıştır: veri indir → özellikler → Model A OOS → oran araştırması → Model B testi → canlı modeller
-python -m futbol_analiz run-all
+# 2) Tüm hat: veri indir → özellikler → Model A OOS → oran araştırması → oran OOS → Model B testi → canlı modeller
+python -m futbol_analiz run-all            # 4 çekirdekte yaklaşık 1–1,5 saat (Model A OOS ~25 dk, oran motoru ~20 dk)
 
-# 3) API
+# 3) API (ya da: python -m futbol_analiz serve)
 uvicorn futbol_analiz.api.app:app --host 0.0.0.0 --port 8000
 
 # 4) Arayüz
@@ -60,5 +60,73 @@ cd ../frontend && npm ci && NEXT_PUBLIC_API_BASE=http://localhost:8000 npm run d
 
 Docker ile: `docker compose up -d` ve ardından `docker compose run --rm api python -m futbol_analiz run-all`.
 
-Gelecek maçların oranlarını zaman damgasıyla biriktirmek için toplayıcıyı düzenli çalıştırın
-(ör. cron: `0 */3 * * * … python -m futbol_analiz collect-odds`).
+### Komutlar (`python -m futbol_analiz <komut>`)
+
+| Komut | Ne yapar |
+|---|---|
+| `init-db` | Tabloları oluşturur |
+| `ingest` | football-data.co.uk geçmiş sezonlar + güncel sezon + fikstür dosyalarını indirir ve yükler |
+| `collect-odds` | Yalnızca güncel sezon ve fikstür oranlarını toplar (zaman damgalı `collected` anlık kayıtları) |
+| `refresh` | Hızlı yenileme: `collect-odds` → özellikler → canlı oran profilleri (gelecek maçlar için; cron ile 3 saatte bir) |
+| `features` | Zaman içinde nokta özellik tablosu (Elo ayarı yalnızca 2008 öncesi veriyle) |
+| `model-a-oos` | Model A walk-forward örneklem dışı tahminleri (`--time-budget` ile parça parça) |
+| `odds-research` | Tarihsel Oran Araştırma Motoru: B1–B9, marj yöntemleri, örüntü keşfi + BH-FDR + holdout doğrulaması |
+| `odds-oos` | Piyasa / benzer maç / örüntü kaynaklarının walk-forward örneklem dışı çıktıları |
+| `model-b-backtest` | Model A, Model B ve piyasa referansının karşılaştırmalı geriye dönük testi (`backtest.json`) |
+| `train-live` | Güncel verilerle canlı Model A, oran motoru ve Model B birleştiricisi |
+| `analyze <maç_id> [--mode early\|closing]` | Tek maç analizi (API yanıtının aynısı) |
+| `export-snapshot --out <dizin>` | APK / sunucusuz mod için statik anlık görüntü |
+| `collect-api-football`, `collect-weather`, `import-xg`, `import-venues` | Ek kaynak bağlayıcıları (bkz. docs/VERI_KAYNAKLARI.md) |
+| `serve` | FastAPI sunucusu |
+
+Önerilen işletim: `refresh` 3 saatte bir, `train-live` haftada bir, `run-all --skip-ingest` ayda bir
+(yeni oynanmış maçların örneklem dışı tahminleri ve geriye dönük test yalnızca tam yeniden çalıştırmada güncellenir).
+Çalışan API sunucusu model dosyaları değiştiğinde onları kendiliğinden yeniden yükler.
+
+## Gerçek veriyle ilk sonuçlar (6 Aralık 2026 itibarıyla)
+
+Veri: football-data.co.uk — 38 lig, 229.389 maç, 3,6 milyon oran satırı. Tüm değerler örneklem dışıdır
+(her tahmin yalnızca o maçın katmanından önceki veriyle eğitilmiş modellerden gelir). Ayrıntılar
+arayüzdeki **Doğrulama** ve **Örüntüler** sayfalarında; protokol `docs/DOGRULAMA.md`.
+
+**Model A (oransız), 2009/10–2026/27, 196.202 maç, 1X2:**
+
+| | Log Loss | Brier | RPS | ECE |
+|---|---|---|---|---|
+| Lig taban oranları | 1,0713 | 0,6478 | 0,2271 | 0,0041 |
+| Poisson | 1,0223 | 0,6129 | 0,2102 | 0,0115 |
+| Dixon-Coles | 1,0219 | 0,6128 | 0,2102 | 0,0069 |
+| LightGBM | 1,0170 | 0,6095 | 0,2087 | 0,0048 |
+| **Model A (stacking)** | **1,0166** | **0,6092** | **0,2086** | **0,0022** |
+
+**Model A / Model B / piyasa referansı, aynı maçlar, 1X2:**
+
+| Mod | Dönem, n | Model A | Model B | Piyasa (marjsız) |
+|---|---|---|---|---|
+| Erken analiz | 2012/13–2026/27, 110.667 | 1,0124 | 1,0022 | 1,0023 |
+| Kapanış analizi | 2016/17–2026/27, 126.105 | 1,0148 | 0,9986 | 0,9987 |
+
+(Log Loss; Brier, RPS, isabet ve kalibrasyon eğrileri `backtest.json` / Doğrulama sayfasında.)
+
+**Dürüst yorum:**
+* Model B, Model A'dan belirgin ve anlamlı biçimde iyidir (log-loss −0,010 / −0,016), fakat bu kazancın
+  neredeyse tamamı **marjsız piyasa olasılığından** gelir. Model B'nin piyasa referansına göre ek katkısı erken
+  modda −0,000097 (istatistiksel olarak anlamlı ama pratikte ihmal edilebilir), kapanış modunda −0,000025 (anlamlı değil).
+* Tarihsel benzer maçlar ve oran örüntüleri, piyasanın zaten fiyatladığının ötesinde pratikte anlamlı bir öngörü
+  gücü göstermedi. Erken modda 10.536 aday örüntü testinden 178'i BH-FDR sonrası anlamlı çıktı (beklenen yanlış
+  keşif ≈ 8,9), bunların yalnızca 10'u bağımsız holdout döneminde doğrulandı; kapanış modunda (19.154 test) hiçbiri
+  anlamlı çıkmadı. Sonuçların marjsız olasılıklardan yeniden örneklendiği sıfır denetiminde doğrulanan örüntü sayısı 0.
+* Üst/Alt 2.5'te Model B piyasanın çok az gerisinde (erken: +0,00015), KG'de Model A'dan çok az kötü (+0,00017);
+  ikisi de pratikte ihmal edilebilir büyüklüktedir ve raporlarda gizlenmez.
+* Oran kullanmayan Model A, piyasanın 0,010–0,016 log-loss gerisindedir; sakatlık, kadro ve gerçek xG verisi
+  olmadan bu beklenen bir sonuçtur (bkz. docs/VERI_KAYNAKLARI.md).
+
+## Bilinen sınırlamalar
+
+* Sakatlık / ceza / ilk 11, hava durumu ve geçmiş sezonlar için gerçek xG kaynakları erişilemedi; modeller bu
+  değişkenleri **içermez** ve her analizde "Kullanılamayan değişkenler" olarak listelenir.
+* football-data.co.uk gerçek açılış oranı ve oran zaman serisi yayınlamaz: "erken" oranlar maçtan 1–4 gün önce
+  toplanan oranlardır; grafikte geçmiş maçlar için yalnızca erken ve kapanış noktaları vardır. Gelecek maçlar için
+  sistemin kendi toplayıcısı (`collect-odds`/`refresh`) zaman damgalı noktalar ekler.
+* KG (karşılıklı gol) için kaynakta bahis oranı yoktur.
+* Kupa ve Avrupa maçları kaynakta olmadığından dinlenme/yoğunluk yalnızca lig maçlarından hesaplanır.

@@ -38,7 +38,9 @@ def _write(path: Path, data: Any) -> None:
 
 
 def export(out_dir: Path, *, played_per_league: int = 30, modes: tuple[str, ...] = ("early",),
-           leagues: list[str] | None = None) -> dict[str, Any]:
+           leagues: list[str] | None = None, played_analyses: int = 10) -> dict[str, Any]:
+    """Anlık görüntü: gelecek maçların analizleri (`modes`) + lig başına son `played_analyses` oynanmış maçın
+    örneklem dışı analizleri (erken ve kapanış) — böylece uygulamada tahmin ile gerçek sonuç karşılaştırılabilir."""
     from . import analysis  # modeller gerekir
 
     out_dir = Path(out_dir)
@@ -65,6 +67,20 @@ def export(out_dir: Path, *, played_per_league: int = 30, modes: tuple[str, ...]
                 _write(out_dir / "analysis" / name, payload)
                 analysis_ids.add(m["id"])
                 stats["analyses"] += 1
+        if played_analyses:
+            for m in catalog.matches(league=lg["code"], status="played", limit=played_analyses):
+                for mode in ("early", "closing"):
+                    try:
+                        payload = analysis.analyze(m["id"], mode=mode)
+                    except Exception as e:  # kapsam dışı oynanmış maç
+                        if mode == "early":
+                            stats["failed"].append({"id": m["id"], "error": str(e)[:200]})
+                        continue
+                    name = f"{m['id']}.json" if mode == "early" else f"{m['id']}-{mode}.json"
+                    _write(out_dir / "analysis" / name, payload)
+                    if mode == "early":
+                        analysis_ids.add(m["id"])
+                    stats["analyses"] += 1
     for lg in lgs:
         up = catalog.matches(league=lg["code"], status="upcoming", limit=200, analysis_ids=analysis_ids)
         played = catalog.matches(league=lg["code"], status="played", limit=played_per_league, analysis_ids=analysis_ids)

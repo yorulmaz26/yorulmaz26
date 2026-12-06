@@ -87,6 +87,8 @@ def analysis(match_id: int, mode: str = Query("early", pattern="^(early|closing)
         raise HTTPException(404, str(e)) from e
     except FileNotFoundError as e:
         return JSONResponse(status_code=503, content={"detail": f"Model dosyası yok: {e}"})
+    except svc.AnalysisUnavailable as e:
+        return JSONResponse(status_code=503, content={"detail": str(e)})
 
 
 @app.get("/api/backtest/summary")

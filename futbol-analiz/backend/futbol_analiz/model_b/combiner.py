@@ -1,7 +1,8 @@
 """Model B birleştiricisi: kaynak olasılıklarının ÖĞRENİLEN logaritmik havuzlaması.
 
 1X2 için:   log p_c ∝ b_c + Σ_s w_s · log p_s,c + γ · pat_c
-            s ∈ {model_a, market, knn}; pat_c = doğrulanmış örüntülerin beklenen sapma toplamı.
+            s ∈ {model_a, market, knn}; pat_c = maça uyan doğrulanmış örüntülerin beklenen sapmalarının
+            ORTALAMASI (iç içe hücreler aynı maçları kapsadığı için toplam yerine ortalama; bkz. odds/patterns.py).
 İkili piyasalar (Üst 2.5, KG): logit p = b + Σ_s w_s · logit p_s + γ · pat.
 
 * Ağırlıklar (w_s ≥ 0), sınıf sabitleri b ve γ, yalnızca eğitim satırlarında (test katmanından önceki
