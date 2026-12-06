@@ -1,0 +1,45 @@
+# Çift Modelli Futbol Analiz — PostgreSQL + FastAPI + Next.js
+# İlk kurulum:
+#   docker compose up -d db api web
+#   docker compose run --rm api python -m futbol_analiz run-all      # veri indir + eğit + test + canlı modeller
+# Periyodik oran toplama (ör. cron ile 3 saatte bir):
+#   docker compose run --rm api python -m futbol_analiz collect-odds
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: futbol
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-futbol}
+      POSTGRES_DB: futbol
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U futbol"]
+      interval: 5s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      FA_DATABASE_URL: postgresql+psycopg://futbol:${POSTGRES_PASSWORD:-futbol}@db:5432/futbol
+      FA_DATA_DIR: /data
+      FA_API_FOOTBALL_KEY: ${FA_API_FOOTBALL_KEY:-}
+      FA_CORS_ORIGINS: "*"
+    volumes:
+      - appdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE:-http://localhost:8000}
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+volumes:
+  pgdata:
+  appdata:

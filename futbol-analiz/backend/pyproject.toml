@@ -1,0 +1,23 @@
+[project]
+name = "futbol-analiz"
+version = "0.1.0"
+description = "Çift Modelli Futbol Olasılık ve Örüntü Analiz Sistemi"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["futbol_analiz*"]
+
+[project.scripts]
+futbol-analiz = "futbol_analiz.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: gerçek ağ erişimi gerektirir",
+  "db: PostgreSQL gerektirir",
+  "slow: uzun süren testler",
+]
