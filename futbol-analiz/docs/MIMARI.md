@@ -137,9 +137,9 @@ ev-deplasman yayılımına göre konumu; marj; şirketler arası yayılım (maks
 * En az örnek: n ≥ 150 maç (daha azı "yetersiz örnek" olarak işaretlenir, asla güçlü örüntü sayılmaz).
 * Çoklu test: keşif penceresindeki **tüm** testlerde Benjamini–Hochberg FDR (q < 0,05); Bonferroni de raporlanır.
 * Bağımsız doğrulama: keşiften **sonraki** sezon(lar)da aynı yönde etki, etki ≥ keşif etkisinin %50'si ve holdout'a
-  taşınan adaylar arasında **BH düzeltmeli q < 0,05** (tek yönlü). Mevcut `research_*.json` dosyaları bu düzeltme
-  eklenmeden (holdout'ta düzeltmesiz p < 0,05) üretildi; erken modda 178 adayın 10'u p < 0,05 verdi (şans
-  beklentisi ≈ 8,9) ve BH ile hiçbiri geçmez — ayrıntı DOGRULAMA.md §4.
+  taşınan adaylar arasında **BH düzeltmeli q < 0,05** (tek yönlü). Gerçek veride (6 Aralık 2026): erken modda
+  holdout'a taşınan 178 adayın 10'u düzeltmesiz p < 0,05 verdi (şans beklentisi ≈ 8,9) ve BH ile hiçbiri geçmedi;
+  kapanış modunda keşifte anlamlı aday yok → **doğrulanan örüntü sayısı 0** — ayrıntı DOGRULAMA.md §4.
 * Durumlar: `dogrulandi`, `dogrulanamadi`, `yetersiz_ornek`, `anlamsiz`. Yalnızca `dogrulandi` örüntüler Model B'ye girer.
 
 **Benzer maç arama motoru** (`odds/similarity.py`, `odds/clustering.py`):

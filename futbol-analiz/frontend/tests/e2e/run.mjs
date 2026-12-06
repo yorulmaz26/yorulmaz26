@@ -215,6 +215,13 @@ async function main() {
       await see(page, "Test sonuç cümlesi 1.");
       await see(page, "Holm p");
       assert((await page.locator('svg[aria-label^="Güvenilirlik eğrisi"]').count()) === 1, "kalibrasyon grafiği çizilmeli");
+      // Gol pazarları ve kesin skor (Ü1.5/Ü3.5, skor) kartı
+      await see(page, "Gol pazarları ve kesin skor");
+      await see(page, "Test gol pazarı notu.");
+      assert((await page.locator('svg[aria-label="Alt/Üst 1.5 kalibrasyon eğrisi"]').count()) === 1, "gol pazarı kalibrasyon grafiği");
+      await page.locator('[data-testid="goal-markets"]').getByRole("radio", { name: "Kesin skor" }).click();
+      await see(page, "En olası skor tuttu");
+      await see(page, "Lig taban frekansı");
       await shot(page, "masaustu-06-dogrulama");
       await page.getByRole("radio", { name: "Üst 2.5" }).click();
       await see(page, "Metrikler — Erken analiz, Üst 2.5");

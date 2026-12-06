@@ -130,7 +130,7 @@ tahmini yok) ya da beklenmeyen sunucu hatası — hepsinde Türkçe `detail` met
     "top_scores": [...], "score_matrix": [[...]],
     "score_matrix_note": "Model A'nın Dixon-Coles skor matrisi, Model B'nin 1X2, Üst 2.5 ve KG olasılıklarına IPF ile uyduruldu. ...",
     "ipf_residual": 0.0,
-    "markets_note": "KG (karşılıklı gol) için kaynakta bahis oranı yok; ... Üst 1.5 / Üst 3.5 ... uyarlanmış hâlinden okunur; bu iki piyasa ve skor olasılıkları geriye dönük testte ayrıca ölçülmedi.",
+    "markets_note": "KG (karşılıklı gol) için kaynakta bahis oranı yok; ... Üst 1.5 / Üst 3.5 ... uyarlanmış hâlinden okunur; bu iki piyasa ve skor olasılıkları geriye dönük testte Model A, ham Dixon-Coles ve lig taban frekansıyla karşılaştırılır (piyasa referansı yok ...).",
     "uncertainty_note": "Model B için ayrı bir belirsizlik aralığı hesaplanmıyor; Model A'nın aralıkları Model B'ye aktarılmaz. ...",
     "sources": [
       {"key": "model_a", "label": "Model A (istatistik)", "probs": {...}, "weight": 0.0154, "raw_weight": 0.016, "used": true},
@@ -208,17 +208,17 @@ tahmini yok) ya da beklenmeyen sunucu hatası — hepsinde Türkçe `detail` met
        "n_discovery": 29849, "observed_rate": 0.2037, "expected_rate": 0.2158, "effect": -0.0122,
        "z": -5.147, "p_value": 2.6e-07, "q_value": 0.0004, "p_bonferroni": 0.0028,
        "holdout": {"n": 4568, "effect": 0.0119, "p_value": 0.976,
-                   "q_value": null,          // holdout aşamasında BH düzeltmeli q; eski dosyalarda null
+                   "q_value": 0.99,          // holdout aşamasında BH düzeltmeli q (eski ölçütle üretilmiş dosyalarda null)
                    "observed_rate": 0.2229, "expected_rate": 0.211},
        "expected_deviation": null, "status": "dogrulanamadi", "status_label": "Doğrulanamadı",
-       "holdout_corrected": false,           // false: durum, holdout'ta çoklu test düzeltmesi olmadan verildi (eski ölçüt)
+       "holdout_corrected": true,            // false olsaydı: durum, holdout'ta çoklu test düzeltmesi olmadan verilmiş (eski ölçüt)
        "applies": true, "used_in_model_b": false,
        "discovery_period": ["2005-07-29", "2024-06-30"], "holdout_period": ["2024-07-01", "2026-06-30"]}
     ],
     "patterns_meta": {"n_listed_total": 22, "n_applies": 12, "n_applies_validated": 0, "n_shown": 20,
                       "truncated": true, "max_items": 20,
                       "discovery_period": [...], "holdout_period": [...],
-                      "holdout": {"holdout_corrected": false, "n_holdout_tested": 178, "n_holdout_p05": 10,
+                      "holdout": {"holdout_corrected": true, "n_holdout_tested": 178, "n_holdout_p05": 10,
                                   "expected_chance_holdout": 8.9, "n_holdout_bh": 0, "min_holdout_q": 0.52,
                                   "holdout_same_direction": 82, "holdout_median_p": 0.54}},
     "explanation": ["Birleştiricide ağırlığın büyük bölümü piyasa kaynaklı bilgiye gitti (...). Benzer maç olasılığında komşu maçların payı yalnızca ≈ %3, ...", "..."]
@@ -292,12 +292,31 @@ tahmini yok) ya da beklenmeyen sunucu hatası — hepsinde Türkçe `detail` met
                         "weights": {"model_a": 0.0118, "market": 0.4777, "knn": 0.5105},
                         "pattern_gamma": -0.00016,   // örüntü sapma teriminin katsayısı (paylara katılmaz)
                         "over25_weights": {...}, "btts_weights": {...}}],
-  "conclusion": ["ANA SONUÇ — Erken analiz: ...", "Erken analiz — 1X2 (...): ... (%95 GA: ...; Holm p <0,001; anlamlı; belirgin etki). ..."]
+  "goal_markets": [{"mode": "early", "mode_label": "Erken analiz", "period": "2012/13–2026/27", "n": 110667,
+     "markets": [
+       {"market": "OU15", "label": "Alt/Üst 1.5", "base_rate": 0.75,
+        "models": [{"model": "A", "label": "Model A", "n": 110667, "brier": 0.187, "logloss": 0.5595, "accuracy": .., "ece": 0.0044},
+                   {"model": "B", ...}, {"model": "DC", "label": "Dixon-Coles (ham)", ...}, {"model": "TABAN", "label": "Lig taban frekansı", ...}],
+        "comparisons": [{"a": "B", "b": "A", "metric": "logloss", "diff": -0.0012, "ci": [..], "p_value": .., "p_holm": ..,
+                         "verdict": "Model B daha iyi"}, {"a": "A", "b": "DC", ...}, {"a": "A", "b": "TABAN", ...}],
+        "calibration": {"A": [{"lo": .., "hi": .., "n": .., "mean_pred": .., "obs": .., "ci": [..]}], "B": [...]}},
+       {"market": "OU35", ...},
+       {"market": "SCORE", "label": "Kesin skor", "n_clipped": 12,
+        "models": [{"model": "A", "logloss": 2.882, "top1_accuracy": 0.130, "top3_hit": 0.337, "mean_p_actual": 0.073,
+                    "mean_top1_p": 0.130, "top1_ece": 0.0006}, ...],
+        "comparisons": [...], "calibration": {"A": [...], "B": [...]},   // en olası skorun olasılığı vs gerçekleşme
+        "calibration_note": "En olası skorun olasılığı ile o skorun gerçekleşme sıklığı."}],
+     "note": "Ü1.5/Ü3.5 ve skor olasılıkları ... IPF ... Piyasa referansı yok ..."}],
+  "conclusion": ["ANA SONUÇ — Erken analiz: ...", "Erken analiz — 1X2 (...): ... (%95 GA: ...; Holm p <0,001; anlamlı; belirgin etki). ...",
+                 "Erken analiz — Kesin skor (110667 maç): log-loss A 2,8820, B 2,8711, ..."]
 }
 ```
 Anlamlılık kararı: %95 GA 0'ı dışlamalı **ve** Holm düzeltmeli p < 0,05 olmalı. GA anlamlı ama Holm p ≥ 0,05 ise
 karar "Anlamlı fark yok (Holm düzeltmesi sonrası)" olur ve düzeltmesiz karar `verdict_uncorrected` alanında kalır.
-Üst/Alt 1.5–3.5 ve skor olasılıkları geriye dönük testte değerlendirilmez (yalnızca 1X2, OU25, BTTS).
+`goal_markets`: Üst/Alt 1.5–3.5 ve kesin skor olasılıklarının (IPF'li Dixon-Coles matrisi) değerlendirmesi; kaynaklar
+`A`, `B`, `DC` (ham Dixon-Coles), `TABAN` (ligin önceki sezonlarındaki skor frekansı). Bu pazarlarda piyasa referansı
+yoktur. Gol pazarı karşılaştırmaları ayrı bir Holm ailesidir. Eski bir `backtest.json`'da alan yoksa
+`python -m futbol_analiz goal-eval` birleştiriciyi yeniden eğitmeden ekler.
 
 ## 7. `GET /api/research/summary?mode=early|closing`
 ```json
@@ -322,10 +341,10 @@ karar "Anlamlı fark yok (Holm düzeltmesi sonrası)" olur ve düzeltmesiz karar
   "multiple_testing": {"n_candidates": 10775, "n_tests": 10536, "method": "Benjamini–Hochberg", "alpha": 0.05,
                        "min_n": 150, "n_insufficient": 239,
                        "n_significant_discovery": 178, "n_significant_bonferroni": 27, "n_significant_holm": 27,
-                       "n_validated": 10, "n_failed_validation": 168, "expected_false_discoveries": 8.9,
-                       "by_outcome": {"H": {"tested": 2634, "significant": 52, "validated": 2}, "...": {}},
+                       "n_validated": 0, "n_failed_validation": 178, "expected_false_discoveries": 8.9,
+                       "by_outcome": {"H": {"tested": 2634, "significant": 52, "validated": 0}, "...": {}},
                        // holdout aşamasının şans karşılaştırması (eski dosyalarda API örüntü listesinden hesaplar):
-                       "holdout_corrected": false, "n_holdout_tested": 178, "n_holdout_p05": 10,
+                       "holdout_corrected": true, "n_holdout_tested": 178, "n_holdout_p05": 10,
                        "expected_chance_holdout": 8.9, "n_holdout_bh": 0, "min_holdout_q": 0.52,
                        "holdout_same_direction": 82, "holdout_median_p": 0.54},
   "null_check": [
@@ -333,8 +352,8 @@ karar "Anlamlı fark yok (Holm düzeltmesi sonrası)" olur ve düzeltmesiz karar
      "n_significant_bonferroni": 0, "n_validated": 0, "n_significant_non_probability": 0,
      "n_validated_non_probability": 0, "validated_examples": []},
     {"kind": "shuffle", "label": "... kesin bir sıfır DEĞİLDİR ...", "is_strict_null": false, "n_tests": 10536,
-     "n_significant_discovery": 71, "n_significant_bonferroni": 26, "n_validated": 4,
-     "n_significant_non_probability": 3, "n_validated_non_probability": 1, "validated_examples": [...]}
+     "n_significant_discovery": 71, "n_significant_bonferroni": 26, "n_validated": 0,
+     "n_significant_non_probability": 3, "n_validated_non_probability": 0, "validated_examples": []}
   ],
   "clusters": {"method": "KMeans", "k": 3, "features": [...], "selection": [...], "centers": [...]},
   "knn": {"selection": {"config": {"metric": "mahalanobis", "k": 50, "alpha": 1600.0, ...}, ...}},
@@ -344,7 +363,8 @@ karar "Anlamlı fark yok (Holm düzeltmesi sonrası)" olur ve düzeltmesiz karar
 ```
 Örüntü durumları: keşif penceresinde BH-FDR (q < 0,05) → holdout'ta keşifle aynı yönde, etkinin en az yarısı kadar
 ve **holdout'a taşınan adaylar arasında BH düzeltmeli q < 0,05** ise `dogrulandi`. Mevcut `research_*.json` dosyaları
-bu ölçüt eklenmeden (holdout'ta düzeltmesiz p < 0,05 ile) üretildi; bu yüzden `holdout_corrected: false` döner ve
+bu ölçütle üretildi (`holdout_corrected: true`; gerçek veride doğrulanan örüntü sayısı 0). Bu ölçüt eklenmeden
+(holdout'ta düzeltmesiz p < 0,05 ile) üretilmiş eski bir dosya yüklenirse `holdout_corrected: false` döner ve
 yukarıdaki holdout şans karşılaştırması API tarafından örüntü listesinden hesaplanır (dosya değiştirilmez).
 
 ## 8. `GET /api/data-quality`

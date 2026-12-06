@@ -11,6 +11,8 @@ export const MODEL_COLOR: Record<string, string> = {
   A: "#00a888",
   B: "#9887ef",
   MARKET: "#e76624",
+  DC: "#338ced",
+  TABAN: "#8593a3",
 };
 
 export const SOURCE_COLOR: Record<string, string> = {

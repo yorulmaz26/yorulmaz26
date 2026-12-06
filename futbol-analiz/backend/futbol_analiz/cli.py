@@ -156,6 +156,15 @@ def _model_b_backtest(args: argparse.Namespace) -> None:
     _print({"conclusion": summary.get("conclusion"), "run_id": summary.get("run_id")})
 
 
+def _goal_eval(args: argparse.Namespace) -> None:
+    from .model_b.pipeline import run_goal_eval
+
+    res = run_goal_eval(n_boot=args.n_boot, modes=_modes(args.modes) if getattr(args, "modes", None) else None)
+    _print([{"mode": g["mode"], "n": g["n"], "period": g["period"],
+             "logloss": {m["market"]: {x["model"]: round(x["logloss"], 5) for x in m["models"]} for m in g["markets"]}}
+            for g in res])
+
+
 def _train_live(args: argparse.Namespace) -> None:
     from .model_a.pipeline import run_model_a_live
     from .model_b.pipeline import fit_live as fit_b
@@ -300,6 +309,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--n-boot", type=int, default=1000, help="Blok bootstrap tekrar sayısı")
     sp.add_argument("--leagues", help="Yalnızca deney için: testi bu liglere daralt (canlı birleştirici yine tüm "
                                       "liglerle eğitilir; varsayılan: tüm ligler)")
+    sp.add_argument("--modes", help=MD + "; verilmeyen modların önceki sonuçları korunur")
+    sp = add("goal-eval", _goal_eval, "Alt/Üst 1.5–3.5 ve kesin skor olasılıklarının örneklem dışı değerlendirmesi "
+                                      "(mevcut OOS dosyalarından; model-b-backtest bunu zaten içerir)")
+    sp.add_argument("--n-boot", type=int, default=1000, help="Blok bootstrap tekrar sayısı")
     sp.add_argument("--modes", help=MD + "; verilmeyen modların önceki sonuçları korunur")
     sp = add("train-live", _train_live, "Canlı (güncel) Model A, oran motoru ve Model B birleştiricisini eğit")
     sp.add_argument("--modes", help=MD + ". Oran motoru ve Model B birleştiricisi yalnızca bu modlar için "

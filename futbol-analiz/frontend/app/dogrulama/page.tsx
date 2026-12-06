@@ -30,11 +30,17 @@ import {
   signed,
   sourceKeyLabel,
 } from "@/lib/format";
-import type { BacktestSummary, BreakdownRow, CalibrationCurve, MetricRow } from "@/lib/types";
+import type { BacktestSummary, BreakdownRow, CalibrationCurve, GoalMarket, GoalMarketsMode, MetricRow } from "@/lib/types";
 import { useResource } from "@/lib/useResource";
 
 const MARKETS = ["1X2", "OU25", "BTTS"] as const;
-const MODEL_NAME: Record<string, string> = { A: "Model A", B: "Model B", MARKET: "Piyasa referansı" };
+const MODEL_NAME: Record<string, string> = {
+  A: "Model A",
+  B: "Model B",
+  MARKET: "Piyasa referansı",
+  DC: "Dixon-Coles (ham)",
+  TABAN: "Lig taban frekansı",
+};
 const OUTCOME_NAME: Record<string, string> = {
   home: "Ev sahibi (1)",
   draw: "Beraberlik (X)",
@@ -226,6 +232,8 @@ function BacktestView({ data }: { data: BacktestSummary }) {
         <BreakdownCard title="Lig dökümü (1X2)" rows={(data.by_league ?? []).filter((r) => r.mode === mode)} keyField="league_code" keyLabel="Lig" />
         <BreakdownCard title="Sezon dökümü (1X2)" rows={(data.by_season ?? []).filter((r) => r.mode === mode)} keyField="season" keyLabel="Sezon" />
       </div>
+
+      <GoalMarketsCard entry={(data.goal_markets ?? []).find((g) => g.mode === mode) ?? null} />
 
       <AblationCard data={data} mode={mode} />
       <WeightsCard data={data} mode={mode} />
@@ -628,4 +636,152 @@ function isSig(c: { ci?: [number | null, number | null] | null; p_holm?: number 
 
 function verdictTitle(c: { verdict_uncorrected?: string | null }): string | undefined {
   return c.verdict_uncorrected ? `Holm düzeltmesi öncesi karar: ${c.verdict_uncorrected}` : undefined;
+}
+
+
+// ---------------- Alt/Üst 1.5–3.5 ve kesin skor ----------------
+
+const GOAL_MARKETS = [
+  { value: "OU15", label: "Ü/A 1.5" },
+  { value: "OU35", label: "Ü/A 3.5" },
+  { value: "SCORE", label: "Kesin skor" },
+] as const;
+
+function GoalMarketsCard({ entry }: { entry: GoalMarketsMode | null }) {
+  const [sel, setSel] = useState<string>("OU15");
+  const gm: GoalMarket | null = entry?.markets.find((m) => m.market === sel) ?? entry?.markets[0] ?? null;
+  const isScore = gm?.market === "SCORE";
+  const metrics: { k: string; label: string; lowerBetter: boolean; fmt: (v: number | null | undefined) => string }[] = isScore
+    ? [
+        { k: "logloss", label: "Log Loss", lowerBetter: true, fmt: (v) => num(v, 4) },
+        { k: "top1_accuracy", label: "En olası skor tuttu", lowerBetter: false, fmt: (v) => pct(v, 1) },
+        { k: "top3_hit", label: "İlk 3 skorda", lowerBetter: false, fmt: (v) => pct(v, 1) },
+        { k: "mean_p_actual", label: "Gerçek skora verilen ort. olasılık", lowerBetter: false, fmt: (v) => pct(v, 2) },
+        { k: "top1_ece", label: "En olası skor ECE", lowerBetter: true, fmt: (v) => num(v, 4) },
+      ]
+    : [
+        { k: "brier", label: "Brier", lowerBetter: true, fmt: (v) => num(v, 4) },
+        { k: "logloss", label: "Log Loss", lowerBetter: true, fmt: (v) => num(v, 4) },
+        { k: "accuracy", label: "İsabet", lowerBetter: false, fmt: (v) => pct(v, 1) },
+        { k: "ece", label: "ECE", lowerBetter: true, fmt: (v) => num(v, 4) },
+      ];
+  const series = gm
+    ? (["A", "B"] as const)
+        .filter((k) => gm.calibration?.[k]?.length)
+        .map((k) => ({
+          key: k,
+          name: modelName(k),
+          color: MODEL_COLOR[k] ?? "#94a3b8",
+          points: (gm.calibration?.[k] ?? [])
+            .filter((b) => isNum(b.mean_pred) && isNum(b.obs))
+            .map((b) => ({ x: b.mean_pred as number, y: b.obs, lo: b.ci?.[0] ?? null, hi: b.ci?.[1] ?? null, n: b.n })),
+        }))
+    : [];
+  return (
+    <Card
+      title="Gol pazarları ve kesin skor"
+      subtitle={
+        entry
+          ? `Dönem: ${entry.period ?? DASH} · ${int(entry.n)} maç. Maç ekranındaki Ü1.5/Ü3.5 ve en olası skorlar, modelin 1X2, Üst 2.5 ve KG olasılıklarına IPF ile uydurulmuş Dixon-Coles matrisinden okunur; burada aynı hesap her oynanmış maç için örneklem dışı olarak sınanır.`
+          : undefined
+      }
+    >
+      {entry && gm ? (
+        <div className="space-y-3" data-testid="goal-markets">
+          <Segmented
+            label="Gol pazarı"
+            size="sm"
+            value={gm.market}
+            onChange={setSel}
+            options={GOAL_MARKETS.map((m) => ({
+              value: m.value,
+              label: m.label,
+              disabled: !entry.markets.some((x) => x.market === m.value),
+            }))}
+          />
+          <TableScroll label={`${gm.label} metrikleri`}>
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metrik</th>
+                  {gm.models.map((r) => (
+                    <th key={r.model} scope="col" className="num">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Swatch color={MODEL_COLOR[r.model] ?? "#94a3b8"} />
+                        {r.label || modelName(r.model)}
+                      </span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {metrics.map((m) => {
+                  const vals = gm.models.map((r) => (r as unknown as Record<string, unknown>)[m.k]).filter(isNum) as number[];
+                  const best = vals.length > 1 ? (m.lowerBetter ? Math.min(...vals) : Math.max(...vals)) : null;
+                  return (
+                    <tr key={m.k}>
+                      <th scope="row" className="font-medium">
+                        {m.label}
+                        <span className="ml-1 text-[0.65rem] font-normal text-ink-3">{m.lowerBetter ? "↓" : "↑"}</span>
+                      </th>
+                      {gm.models.map((r) => {
+                        const v = (r as unknown as Record<string, unknown>)[m.k] as number | null | undefined;
+                        const isBest = isNum(v) && best === v;
+                        return (
+                          <td key={r.model} className={cx("num", isBest && "font-semibold text-ink")}>
+                            {m.fmt(v)}
+                            {isBest ? (
+                              <span className="ml-1 text-[0.65rem] text-up" title="En iyi">
+                                ★<span className="sr-only"> en iyi</span>
+                              </span>
+                            ) : null}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </TableScroll>
+          {isNum(gm.base_rate) ? (
+            <p className="text-xs text-ink-3">Gerçekleşme oranı (Üst): {pct(gm.base_rate, 1)}</p>
+          ) : null}
+          <ul className="space-y-2" aria-label="Gol pazarı karşılaştırmaları">
+            {gm.comparisons.map((c, i) => {
+              const sig = isSig(c);
+              return (
+                <li key={i} className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-medium text-ink">
+                      {modelName(c.a)} − {modelName(c.b)}
+                    </span>
+                    <Badge tone={sig ? "info" : "neutral"}>{c.verdict ?? DASH}</Badge>
+                  </div>
+                  <div className="tabular mt-1 text-xs text-ink-2">
+                    Log-loss farkı <strong className="text-ink">{signed(c.diff, 4)}</strong> · %95 GA{" "}
+                    {c.ci ? `${signed(c.ci[0], 4)} … ${signed(c.ci[1], 4)}` : DASH}
+                    {isNum(c.p_holm) ? ` · Holm p ${pval(c.p_holm)}` : ""}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {series.length ? (
+            <div>
+              <p className="mb-1 text-xs text-ink-2">
+                {gm.calibration_note ?? "Kalibrasyon: kova başına ortalama tahmin ile gözlenen sıklık (Wilson %95 GA)."}
+              </p>
+              <ReliabilityChart series={series} ariaLabel={`${gm.label} kalibrasyon eğrisi`} height={260} />
+            </div>
+          ) : null}
+          {entry.note ? <p className="text-xs text-ink-3">{entry.note}</p> : null}
+        </div>
+      ) : (
+        <EmptyState title="Gol pazarı değerlendirmesi yok">
+          Bu geriye dönük test dosyası Ü1.5/Ü3.5 ve kesin skor değerlendirmesini içermiyor (python -m futbol_analiz goal-eval).
+        </EmptyState>
+      )}
+    </Card>
+  );
 }

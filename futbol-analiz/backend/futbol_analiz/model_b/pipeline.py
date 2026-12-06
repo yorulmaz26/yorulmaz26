@@ -90,8 +90,8 @@ def run_backtest(*, n_boot: int = 1000, leagues: list[str] | None = None, engine
     if modes and prev_p.exists():  # yeniden hesaplanmayan modların sonuçlarını koru
         prev = json.loads(prev_p.read_text(encoding="utf-8"))
         keep = [m for m in prev.get("config", {}).get("modes", []) if m not in odds]
-        for k in ("results", "calibration", "by_league", "by_season", "ablation", "combiner_weights"):
-            summary[k] = [r for r in prev.get(k, []) if r.get("mode") in keep] + summary[k]
+        for k in ("results", "calibration", "by_league", "by_season", "ablation", "combiner_weights", "goal_markets"):
+            summary[k] = [r for r in prev.get(k, []) if r.get("mode") in keep] + summary.get(k, [])
         for k in ("first_eval_fold", "test_seasons"):
             summary["config"][k] = {**{m: v for m, v in (prev.get("config", {}).get(k) or {}).items() if m in keep},
                                     **summary["config"][k]}
@@ -129,6 +129,34 @@ def fit_live(*, train_window_folds: int | None = None,
         joblib_dump_atomic({"combiner": comb, "meta": meta}, _art(f"model_b_live_{m}.joblib"))
         out[m] = meta
     return out
+
+
+def run_goal_eval(*, n_boot: int = 1000, modes: list[str] | tuple[str, ...] | None = None) -> list[dict[str, Any]]:
+    """Gol pazarları (Ü1.5/Ü3.5) ve kesin skor değerlendirmesini mevcut OOS dosyalarından yeniden hesaplar ve
+    backtest.json'a yazar (birleştirici yeniden eğitilmez; model-b-backtest bunu zaten içerir)."""
+    from ..backtest import goal_markets as gm
+
+    p = _art("backtest.json")
+    if not p.exists():
+        raise FileNotFoundError("backtest.json yok (önce model-b-backtest)")
+    summary = json.loads(p.read_text(encoding="utf-8"))
+    a = pd.read_parquet(_art("model_a_oos.parquet"))
+    done = []
+    for m in (modes or MODES):
+        bp = _art(f"model_b_oos_{m}.parquet")
+        if not bp.exists():
+            continue
+        b = pd.read_parquet(bp)
+        ev = a.merge(b.drop(columns=[c for c in b.columns if c in a.columns and c != "match_id"]), on="match_id")
+        g = gm.evaluate(ev, a, m, wf.MODE_LABELS[m], wf.period_of, n_boot=n_boot)
+        if g:
+            done.append(g)
+    keep = [g for g in summary.get("goal_markets", []) if g["mode"] not in {d["mode"] for d in done}]
+    summary["goal_markets"] = keep + done
+    wf.annotate_multiplicity(summary)
+    summary["conclusion"] = wf.conclusions(summary)
+    write_json(p, summary)
+    return summary["goal_markets"]
 
 
 def refresh_conclusions() -> list[str]:

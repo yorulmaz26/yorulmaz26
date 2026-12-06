@@ -111,8 +111,8 @@ export function ScoresCard({
       </div>
       {note ? <p className="mt-3 text-xs text-ink-3">{note}</p> : null}
       <p className="mt-1 text-xs text-ink-3">
-        Skor olasılıklarının ve Üst/Alt 1.5–3.5 olasılıklarının kalibrasyonu geriye dönük testte ölçülmedi; testte yalnızca
-        1X2, Üst/Alt 2.5 ve KG değerlendirildi.
+        Skor ve Üst/Alt 1.5–3.5 olasılıkları geriye dönük testte ham Dixon-Coles ve lig taban frekansıyla karşılaştırılır
+        (Doğrulama → “Gol pazarları ve kesin skor”); kaynakta bu pazarların oranı olmadığından piyasa referansı yoktur.
       </p>
     </Card>
   );

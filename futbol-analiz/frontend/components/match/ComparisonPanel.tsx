@@ -256,7 +256,7 @@ export function ComparisonPanel({ analysis }: { analysis: Analysis }) {
             {B ? (
               <p className="mt-2 text-[0.7rem] leading-tight text-ink-3">
                 Model B&apos;nin skor dağılımı Model A&apos;nın Dixon-Coles matrisinin Model B marjinallerine (1X2, Üst 2.5, KG)
-                uyarlanmasıdır; skor olasılıkları geriye dönük testte ölçülmedi.
+                uyarlanmasıdır. Skor olasılıklarının örneklem dışı doğruluğu Doğrulama sayfasında (“Gol pazarları ve kesin skor”).
               </p>
             ) : null}
           </div>

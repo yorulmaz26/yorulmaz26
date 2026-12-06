@@ -591,7 +591,8 @@ def _model_b(ctx: _Ctx, match: dict[str, Any], mode: str, played: bool, r_a: dic
         "markets_note": ("KG (karşılıklı gol) için kaynakta bahis oranı yok; Model B'nin KG olasılığı Model A ve "
                          "benzer maçların KG sıklığından öğrenilmiş birleştirmedir. Üst 1.5 / Üst 3.5, Model A'nın "
                          "skor matrisinin Model B marjinallerine uyarlanmış hâlinden okunur; bu iki piyasa ve skor "
-                         "olasılıkları geriye dönük testte ayrıca ölçülmedi."),
+                         "olasılıkları geriye dönük testte Model A, ham Dixon-Coles ve lig taban frekansıyla "
+                         "karşılaştırılır (piyasa referansı yok: kaynakta bu pazarların oranı bulunmuyor)."),
         "uncertainty_note": ("Model B için ayrı bir belirsizlik aralığı hesaplanmıyor; Model A'nın aralıkları Model "
                              "B'ye aktarılmaz. Benzer maçların güven aralıkları yalnızca o kaynağa aittir."),
     }

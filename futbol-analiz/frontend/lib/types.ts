@@ -624,7 +624,57 @@ export interface BacktestSummary {
   by_season?: BreakdownRow[] | null;
   ablation?: AblationRow[] | null;
   combiner_weights?: CombinerWeightsRow[] | null;
+  goal_markets?: GoalMarketsMode[] | null;
   conclusion?: string[] | null;
+}
+
+// Alt/Üst 1.5–3.5 ve kesin skor değerlendirmesi (IPF'li skor matrisleri; piyasa referansı yok)
+export type GoalModelKey = "A" | "B" | "DC" | "TABAN";
+
+export interface GoalMetricRow {
+  model: GoalModelKey | string;
+  label: string;
+  n?: number | null;
+  logloss?: number | null;
+  brier?: number | null; // yalnızca Ü1.5/Ü3.5
+  accuracy?: number | null; // yalnızca Ü1.5/Ü3.5
+  ece?: number | null; // yalnızca Ü1.5/Ü3.5
+  top1_accuracy?: number | null; // yalnızca kesin skor
+  top3_hit?: number | null;
+  mean_p_actual?: number | null;
+  mean_top1_p?: number | null;
+  top1_ece?: number | null;
+}
+
+export interface GoalComparison {
+  a: string;
+  b: string;
+  metric: string;
+  diff: number | null;
+  ci: Interval | null;
+  p_value: number | null;
+  p_holm?: number | null;
+  verdict?: string | null;
+}
+
+export interface GoalMarket {
+  market: "OU15" | "OU35" | "SCORE" | string;
+  label: string;
+  models: GoalMetricRow[];
+  comparisons: GoalComparison[];
+  calibration?: Partial<Record<string, CalibrationBin[]>> | null;
+  calibration_note?: string | null;
+  base_rate?: number | null;
+  n_clipped?: number | null;
+}
+
+export interface GoalMarketsMode {
+  mode: string;
+  mode_label?: string | null;
+  period?: string | null;
+  n?: number | null;
+  markets: GoalMarket[];
+  note?: string | null;
 }
 
 // ---------- §7 araştırma ----------

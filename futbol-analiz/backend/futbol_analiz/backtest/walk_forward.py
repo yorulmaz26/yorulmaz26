@@ -42,6 +42,10 @@ def fold_label(y: int) -> str:
     return f"{y}/{(y + 1) % 100:02d}"
 
 
+def period_of(df: pd.DataFrame) -> str:
+    return f"{fold_label(int(df['fold'].min()))}–{fold_label(int(df['fold'].max()))}" if len(df) else "—"
+
+
 def _blocks(df: pd.DataFrame) -> np.ndarray:
     iso = pd.to_datetime(df["match_date"]).dt.isocalendar()
     return (df["league_code"].astype(str) + ":" + iso["year"].astype(str) + "-" + iso["week"].astype(str)).to_numpy()
@@ -115,7 +119,7 @@ def evaluate_mode(df: pd.DataFrame, mode: str, n_boot: int = 1000) -> dict[str, 
     probs = {k: v[common] for k, v in probs_all.items()}
     y = d["y"].to_numpy(int)
     blocks = _blocks(d)
-    period = f"{fold_label(int(d['fold'].min()))}–{fold_label(int(d['fold'].max()))}" if len(d) else "—"
+    period = period_of(d)
     results, calibration = [], []
 
     # ---- 1X2
@@ -298,6 +302,9 @@ def annotate_multiplicity(summary: dict[str, Any]) -> dict[str, Any]:
                 c["verdict"] = "Anlamlı fark yok (Holm düzeltmesi sonrası)"
     for a in summary.get("ablation", []):
         a["p_holm"] = ha.get((a["mode"], a["variant"]))
+    from . import goal_markets as gm
+
+    gm.annotate(summary.get("goal_markets") or [])
     return summary
 
 
@@ -365,7 +372,9 @@ def conclusions(summary: dict[str, Any]) -> list[str]:
             eff = "katkısı istatistiksel olarak ayırt edilemiyor"
         out.append(f"{MODE_LABELS[a['mode']]}: {labels[a['variant']]} {eff} (GA {trs(lo)} … {trs(hi)}; "
                    f"Holm p {_p_txt(p_adj)}).")
-    return _headline(summary, hc, ha) + out
+    from . import goal_markets as gm
+
+    return _headline(summary, hc, ha) + out + gm.conclusions(summary.get("goal_markets") or [])
 
 
 def _headline(summary: dict[str, Any], hc: dict[Any, float] | None = None,
@@ -422,9 +431,11 @@ def _headline(summary: dict[str, Any], hc: dict[Any, float] | None = None,
 
 def run(model_a_oos: pd.DataFrame, odds_oos: dict[str, pd.DataFrame], *, first_eval_fold: dict[str, int],
         leagues: list[str] | None = None, n_boot: int = 1000) -> tuple[dict[str, Any], dict[str, pd.DataFrame]]:
+    from . import goal_markets as gm
+
     summary: dict[str, Any] = {"created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                "status": "ok", "results": [], "calibration": [], "by_league": [], "by_season": [],
-                               "ablation": [], "combiner_weights": []}
+                               "ablation": [], "combiner_weights": [], "goal_markets": []}
     preds_out: dict[str, pd.DataFrame] = {}
     cfg = {"modes": list(odds_oos), "first_eval_fold": first_eval_fold, "test_seasons": {}, "leagues": leagues}
     for mode, odds in odds_oos.items():
@@ -438,6 +449,9 @@ def run(model_a_oos: pd.DataFrame, odds_oos: dict[str, pd.DataFrame], *, first_e
         res = evaluate_mode(ev, mode, n_boot=n_boot)
         for k in ("results", "calibration", "by_league", "by_season", "ablation"):
             summary[k].extend(res[k])
+        goal = gm.evaluate(ev, model_a_oos, mode, MODE_LABELS[mode], period_of, n_boot=n_boot)
+        if goal:
+            summary["goal_markets"].append(goal)
         summary["combiner_weights"].extend([{"mode": mode, **{k: v for k, v in w.items() if k != "raw"}}
                                             for w in weights])
         cfg["test_seasons"][mode] = sorted({fold_label(int(f)) for f in ev["fold"].unique()})

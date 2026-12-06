@@ -5,7 +5,7 @@ testlerle ölçülen bir futbol olasılık sistemi.
 
 | | MODEL A — İstatistiksel Analiz | MODEL B — İstatistik + Oran Örüntüsü |
 |---|---|---|
-| Girdi | Yalnızca futbol verisi (sonuç, şut, xG/sxG, Elo, form, dinlenme, H2H …). **Oran görmez.** | Model A + Tarihsel Bahis Oranları Araştırma Motoru (marjsız piyasa olasılıkları, benzer tarihsel maçlar, doğrulanmış oran örüntüleri) |
+| Girdi | Yalnızca futbol verisi (sonuç, şut, xG/sxG, Elo, form, dinlenme, H2H …). **Oran görmez.** | Model A + Tarihsel Bahis Oranları Araştırma Motoru (marjsız piyasa olasılıkları, benzer tarihsel maçlar, yalnızca bağımsız holdout'ta çoklu test düzeltmesiyle doğrulanan oran örüntüleri — gerçek veride şu an 0) |
 | Yöntem | Poisson, Dixon-Coles, LightGBM → öğrenilen stacking → kalibrasyon → IPF uyumlu skor matrisi | Kaynakların öğrenilen logaritmik havuzlaması (ağırlıklar geçmiş örneklem dışı tahminlerden) |
 | Çıktı | 1/X/2, en olası skorlar, Alt/Üst 1.5–3.5, KG; belirsizlik düzeyi ve %90 aralık (yalnızca Dixon-Coles parametre belirsizliği; toplam belirsizlik daha geniştir) | 1/X/2, Üst 2.5 ve KG öğrenilmiş birleştirmeden; skor matrisi ve Alt/Üst 1.5/3.5 Model A'nın skor matrisinin bu olasılıklara uyarlanmasıdır (IPF). Ayrı belirsizlik aralığı hesaplanmaz. Ek olarak benzer maçlar, oran değişim grafiği, örüntüler ve istatistiksel testleri, bu lig/mod için geriye dönük doğrulama bağlamı |
 
@@ -120,18 +120,23 @@ karşılaştırması ve örüntüler arayüzdeki **Doğrulama** ve **Örüntüle
   modda −0,000097 (istatistiksel olarak anlamlı ama pratikte ihmal edilebilir), kapanış modunda −0,000025 (anlamlı değil).
 * Tarihsel benzer maçlar ve oran örüntüleri, piyasanın zaten fiyatladığının ötesinde pratikte anlamlı bir öngörü
   gücü göstermedi. Erken modda 10.536 aday örüntü testinden 178'i BH-FDR sonrası anlamlı çıktı (beklenen yanlış
-  keşif ≈ 8,9). Bağımsız holdout döneminde bunların **10/178'i (%5,6) düzeltmesiz p < 0,05** verdi — hiçbir gerçek
-  etki olmasaydı beklenen ≈ **8,9**; holdout etkisi keşifle aynı yönde olan yalnızca 82/178 (%46), holdout p
-  medyanı 0,54; holdout'ta BH düzeltmesiyle geçen **0**. Yani mevcut dosyalarda "doğrulandı" etiketli 10 örüntü
-  şans düzeyinden ayırt edilemez (arayüz bunları "Doğrulandı (düzeltmesiz holdout)" uyarısıyla gösterir; kod artık
-  holdout'ta BH uygular; araştırma yeniden çalıştırıldığında aynı keşif sonuçlarıyla doğrulanan sayısı 0 olur). Kapanış modunda
-  (19.154 test) keşifte hiçbiri anlamlı çıkmadı. Sıfır denetimleri: sonuçların marjsız olasılıklardan yeniden
-  örneklendiği kesin sıfırda keşifte 0 anlamlı (bu yüzden holdout aşaması bu denetimle sınanmadı); olasılığa bağlı
-  kalibrasyonu koruyan karıştırma denetiminde 71 anlamlı ve 4 "doğrulanan" örüntü çıktı.
+  keşif ≈ 8,9). Bağımsız holdout döneminde (2024/25–2025/26) bunların yalnızca **10/178'i düzeltmesiz p < 0,05**
+  verdi — hiçbir gerçek etki olmasaydı beklenen ≈ **8,9**; aynı yönde etki 82/178 (%46). Holdout'ta da BH
+  düzeltmesi uygulandığından **doğrulanan örüntü sayısı 0**'dır (kapanış modunda 19.154 testte keşifte bile anlamlı
+  aday yok). Katman bazında bakıldığında örüntüler 2014/15–2022/23 holdout dönemlerinde toplu olarak şanstan fazla
+  tekrarlanmıştı (ör. 100 adaydan 38'i, beklenen 5) fakat hiçbiri tek başına düzeltmeyi geçecek kadar güçlü değildi
+  ve son üç katmanda tekrar şans düzeyine indi; bu eski zayıf örüntüleri kullanmanın bile Model B'ye katkısı
+  6·10⁻⁷ log-loss idi (ayrıntı: docs/DOGRULAMA.md §4). Sıfır denetimleri: kesin sıfırda (sonuçlar marjsız
+  olasılıklardan yeniden örneklenir) keşifte 0 anlamlı; olasılığa bağlı kalibrasyonu koruyan karıştırma
+  denetiminde 71 anlamlı, 0 doğrulanan.
 * Üst/Alt 2.5'te Model B piyasanın çok az gerisinde (erken: +0,00015), KG'de erken modda Model A'dan çok az kötü
   (+0,00017; Holm p 0,028), kapanış modunda fark Holm düzeltmesi sonrası anlamlı değil (+0,000088); hepsi pratikte
   ihmal edilebilir büyüklüktedir ve raporlarda gizlenmez. Model B'nin Model A'dan her piyasada iyi olduğu varsayılmaz.
-* Alt/Üst 1.5–3.5 ve skor olasılıkları geriye dönük testte ölçülmedi (yalnızca 1X2, Alt/Üst 2.5, KG).
+* Alt/Üst 1.5–3.5 ve kesin skor olasılıkları (IPF'li Dixon-Coles matrisinden) da sınandı: Model B her üçünde
+  Model A'dan, Model A ham Dixon-Coles'tan ve lig taban frekansından anlamlı biçimde iyidir (ör. kesin skor log-loss,
+  erken: B 2,871, A 2,882, ham DC 2,893, lig tabanı 2,971). **En olası skor maçların yalnızca ≈ %13'ünde tutar**
+  (ilk üç skor ≈ %34) — skor olasılıkları kalibredir ama tek skor tahmini doğası gereği çoğunlukla tutmaz.
+  Piyasa referansı yoktur (kaynakta bu pazarların oranı yok).
 * Oran kullanmayan Model A, piyasanın 0,010–0,016 log-loss gerisindedir; sakatlık, kadro ve gerçek xG verisi
   olmadan bu beklenen bir sonuçtur (bkz. docs/VERI_KAYNAKLARI.md).
 
