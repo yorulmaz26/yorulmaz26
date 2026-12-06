@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akıllı Tahmin</title>
+<style>
+:root { --bg:#f3f6f2; --surface:#fff; --ink:#16201a; --muted:#5a675e; --line:#dce3da; --accent:#1d7444;
+  --accent-soft:#e3f1e8; --bad:#a3261b; --bad-bg:#fdecea; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0e1310; --surface:#161d19; --ink:#e6ede8; --muted:#9aa89f;
+  --line:#29332d; --accent:#52c483; --accent-soft:#183326; --bad:#ff9b8f; --bad-bg:#3a1714; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Roboto,sans-serif; }
+main { max-width:520px; margin:0 auto; padding:24px 16px 40px; display:grid; gap:18px; }
+h1 { margin:0; font-size:1.7rem; line-height:1.1; }
+.lead { margin:0; color:var(--muted); }
+section { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; display:grid; gap:12px; }
+h2 { margin:0; font-size:1.05rem; }
+ol { margin:0; padding-left:20px; color:var(--muted); display:grid; gap:4px; }
+label { font-weight:600; font-size:.9rem; }
+input { width:100%; font:inherit; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); }
+input:focus, button:focus { outline:3px solid var(--accent); outline-offset:1px; }
+#code { font-size:1.5rem; letter-spacing:.3em; text-align:center; font-variant-numeric:tabular-nums; }
+button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:13px 16px; min-height:48px; cursor:pointer; }
+.primary { background:var(--accent); color:#fff; }
+.secondary { background:var(--accent-soft); color:var(--accent); }
+button:disabled { opacity:.6; }
+.found { display:grid; gap:8px; }
+.found button { text-align:left; background:var(--bg); color:var(--ink); border:1px solid var(--line); }
+.found button.sel { border-color:var(--accent); background:var(--accent-soft); }
+.msg { margin:0; padding:10px 12px; border-radius:10px; background:var(--bad-bg); color:var(--bad); }
+.hint { margin:0; font-size:.88rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Akıllı Tahmin</h1>
+    <p class="lead">Telefonu bilgisayardaki programa bağlayın.</p>
+  </div>
+
+  <p id="msg" class="msg" hidden></p>
+
+  <section aria-labelledby="h-before">
+    <h2 id="h-before">Başlamadan önce</h2>
+    <ol>
+      <li>Bilgisayarda <b>baslat</b> dosyasına çift tıklayın; siyah pencere açık kalsın.</li>
+      <li>Telefon ve bilgisayar aynı Wi-Fi ağında olsun.</li>
+      <li>Pencerede yazan 6 haneli <b>eşleştirme kodunu</b> bulun.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-pc">
+    <h2 id="h-pc">1. Bilgisayar</h2>
+    <button id="find" class="secondary" type="button">Bilgisayarı ağda bul</button>
+    <p id="find-status" class="hint" role="status" aria-live="polite"></p>
+    <div id="found" class="found"></div>
+    <label for="host">Bilgisayar adresi</label>
+    <input id="host" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ör. 192.168.1.35">
+    <p class="hint">Adres, bilgisayardaki pencerede "Bilgisayar adresi" satırında yazar.</p>
+  </section>
+
+  <section aria-labelledby="h-code">
+    <h2 id="h-code">2. Eşleştirme kodu</h2>
+    <label for="code">6 haneli kod</label>
+    <input id="code" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="••••••">
+    <button id="connect" class="primary" type="button">Bağlan</button>
+    <p id="connect-status" class="hint" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var app = window.AkilliTahminApp || null;
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = $('msg');
+
+  function showMsg(text) {
+    msg.textContent = text || '';
+    msg.hidden = !text;
+  }
+
+  try {
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (h) showMsg(h);
+  } catch (e) { /* yok */ }
+  if (app && app.savedHost) {
+    var saved = app.savedHost();
+    if (saved) $('host').value = saved.replace(/:8000$/, '');
+  }
+
+  window.onDiscover = function (json) {
+    var list = [];
+    try { list = JSON.parse(json) || []; } catch (e) { list = []; }
+    $('find').disabled = false;
+    var box = $('found');
+    box.textContent = '';
+    if (!list.length) {
+      $('find-status').textContent = 'Bilgisayar bulunamadı. Program açık mı, aynı Wi-Fi’da mısınız? Adresi elle de yazabilirsiniz.';
+      return;
+    }
+    $('find-status').textContent = list.length === 1 ? 'Bilgisayar bulundu.' : 'Birden çok bilgisayar bulundu; birini seçin.';
+    list.forEach(function (host, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Akıllı Tahmin — ' + host.replace(/:8000$/, '');
+      b.addEventListener('click', function () {
+        $('host').value = host.replace(/:8000$/, '');
+        Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('sel'); });
+        b.classList.add('sel');
+        $('code').focus();
+      });
+      box.appendChild(b);
+      if (i === 0) b.click();
+    });
+  };
+
+  window.onConnectError = function (text) {
+    $('connect').disabled = false;
+    $('connect-status').textContent = '';
+    showMsg(text);
+  };
+
+  $('find').addEventListener('click', function () {
+    if (!app) { $('find-status').textContent = 'Bu sayfa uygulama içinde açılmalı.'; return; }
+    $('find').disabled = true;
+    $('found').textContent = '';
+    $('find-status').textContent = 'Ağ taranıyor, birkaç saniye sürer…';
+    app.discover();
+  });
+
+  $('code').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+  });
+
+  $('connect').addEventListener('click', function () {
+    showMsg('');
+    var host = $('host').value.trim();
+    var code = $('code').value.trim();
+    if (!host) { showMsg('Bilgisayar adresini yazın veya "Bilgisayarı ağda bul" düğmesine basın.'); return; }
+    if (!/^[0-9]{6}$/.test(code)) { showMsg('Eşleştirme kodu 6 rakam olmalı.'); return; }
+    if (!app) { showMsg('Bu sayfa uygulama içinde açılmalı.'); return; }
+    $('connect').disabled = true;
+    $('connect-status').textContent = 'Bağlanılıyor…';
+    app.connect(host, code);
+  });
+
+  if (app && !$('host').value) $('find').click();
+})();
+</script>
+</body>
+</html>

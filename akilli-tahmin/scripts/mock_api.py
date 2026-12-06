@@ -38,7 +38,8 @@ PERIODS = ("7d", "30d", "90d", "all")
 _lock = threading.Lock()
 _settings: dict[str, str] = {}          # user_id -> default_mode
 _notification_permission: dict[str, bool] = {}
-_window_cfg: dict = {}                   # Son 15 dakika radarı ayarları (bellekte)
+_window_cfg: dict = {}
+_pair: dict = {"code": "482913"}          # telefon eşleştirme kodu (sahte)                   # Son 15 dakika radarı ayarları (bellekte)
 _manual_history: list[dict] = []   # POST /manual-odds ile girilen oranlar (en yeni başta)
 
 
@@ -300,6 +301,10 @@ class Api:
                 return resp
             if path == "/radar/windows/alerts":
                 return {"items": []}
+            if path == "/pair/info":
+                with _lock:
+                    return {"local": True, "lan_enabled": True, "port": 8000, "addresses": ["192.168.1.35"],
+                            "code": _pair["code"]}
             if path == "/leagues":
                 return d["leagues"]
             if path == "/system/status":
@@ -337,6 +342,11 @@ class Api:
                     _window_cfg["enabled"] = b["enabled"]
                 cfg = dict(self.data["radar_windows"]["config"], **_window_cfg)
             return cfg
+        if method == "POST" and path == "/pair/reset":
+            with _lock:
+                _pair["code"] = f"{(int(_pair['code']) * 7 + 13) % 1000000:06d}"
+                return {"local": True, "lan_enabled": True, "port": 8000, "addresses": ["192.168.1.35"],
+                        "code": _pair["code"]}
         if method == "POST" and path == "/manual-odds":
             return self.manual_evaluate(body)
         raise ApiError(404, "Not Found")

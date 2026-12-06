@@ -137,3 +137,25 @@ export API_FOOTBALL_KEY=...            # kendi bilgisayarınızda (anahtar hiçb
 ```
 
 Ayrıntılar: `docs/VARSAYIMLAR.md` §8, API: `docs/API.md` ("Son 15 Dakika Radarı").
+
+## Android uygulaması (`android/`)
+
+Tahminleri bilgisayardaki program hesaplar; Android uygulaması aynı Wi-Fi ağındaki bu programa bağlanır ve
+web arayüzünü telefonda açar (radar bildirimleri telefonun bildirimlerine düşer).
+
+1. Bilgisayarda **baslat** dosyasına çift tıklayın (program ev ağına açık başlar: `serve --lan`). Windows
+   güvenlik duvarı sorarsa "Erişime izin ver" deyin. Siyah pencerede **bilgisayar adresi** ve 6 haneli
+   **eşleştirme kodu** yazar (Ayarlar → Telefon bağlantısı bölümünde de görünür).
+2. APK dosyasını telefona yükleyin (bilinmeyen kaynaklardan yüklemeye izin verin; Play Protect uyarısında
+   "Yine de yükle").
+3. Uygulama bilgisayarı ağda kendisi bulur (bulamazsa adresi yazın); kodu girip "Bağlan"a basın.
+
+Güvenlik: bilgisayarın kendisi dışındaki cihazlar kod olmadan hiçbir sayfa veya veri göremez; kod
+"Kodu yenile" ile değiştirilebilir (eşleşmiş telefonların yeniden kod girmesi gerekir). Yanlış kod denemeleri
+sınırlıdır. Bildirimler uygulama açıkken veya arka planda kısa süre içinde gelir; bilgisayar kapalıyken
+uygulama çalışmaz.
+
+Derleme: Android SDK 35, JDK 17+, Gradle 8.9+: `cd android && gradle assembleRelease`. İmza anahtarı
+`android/keystore.properties` ile verilir (depoya eklenmez); farklı anahtarla imzalanmış yeni sürüm yüklemeden
+önce eski uygulama kaldırılmalıdır.
+

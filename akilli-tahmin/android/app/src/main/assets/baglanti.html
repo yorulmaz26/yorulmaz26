@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akıllı Tahmin</title>
+<style>
+:root { --bg:#f3f6f2; --surface:#fff; --ink:#16201a; --muted:#5a675e; --line:#dce3da; --accent:#1d7444; --accent-soft:#e3f1e8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0e1310; --surface:#161d19; --ink:#e6ede8; --muted:#9aa89f;
+  --line:#29332d; --accent:#52c483; --accent-soft:#183326; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Roboto,sans-serif; }
+main { max-width:520px; margin:0 auto; padding:32px 16px; display:grid; gap:16px; }
+h1 { margin:0; font-size:1.4rem; }
+p { margin:0; color:var(--muted); }
+ul { margin:0; padding-left:20px; display:grid; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 16px 16px 34px; }
+button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:13px 16px; min-height:48px; }
+.primary { background:var(--accent); color:#fff; }
+.secondary { background:var(--accent-soft); color:var(--accent); }
+button:focus { outline:3px solid var(--accent); outline-offset:1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bilgisayara bağlanılamadı</h1>
+  <p id="host"></p>
+  <ul>
+    <li>Bilgisayar açık ve <b>baslat</b> penceresi çalışıyor mu?</li>
+    <li>Telefon ve bilgisayar aynı Wi-Fi ağında mı? (Mobil veride bağlanılamaz.)</li>
+    <li>Windows güvenlik duvarı sorduysa "Erişime izin ver" denmiş olmalı.</li>
+    <li>Bilgisayarın adresi değişmiş olabilir; "Ayarları değiştir" ile yeniden bulun.</li>
+  </ul>
+  <button class="primary" type="button" id="retry">Tekrar dene</button>
+  <button class="secondary" type="button" id="settings">Ayarları değiştir</button>
+</main>
+<script>
+(function () {
+  'use strict';
+  var app = window.AkilliTahminApp || null;
+  try {
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (h) document.getElementById('host').textContent = 'Denenen adres: ' + h;
+  } catch (e) { /* yok */ }
+  document.getElementById('retry').addEventListener('click', function () { if (app) app.retry(); });
+  document.getElementById('settings').addEventListener('click', function () { if (app) app.forget(); });
+})();
+</script>
+</body>
+</html>

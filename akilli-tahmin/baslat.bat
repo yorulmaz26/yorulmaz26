@@ -27,9 +27,11 @@ echo.
 echo  Akilli Tahmin calisiyor. Tarayici birkac saniye icinde acilacak:
 echo  http://127.0.0.1:8000
 echo  Bu pencere acik kaldigi surece program calisir. Kapatmak icin pencereyi kapatin.
+echo  Telefon uygulamasi icin adres ve eslestirme kodu asagida yazar.
+echo  Windows guvenlik duvari sorarsa "Erisime izin ver" deyin.
 echo.
 start "" /min cmd /c "ping -n 6 127.0.0.1 >nul & start http://127.0.0.1:8000"
-".venv\Scripts\python.exe" -m akilli_tahmin serve --db gercek.sqlite3
+".venv\Scripts\python.exe" -m akilli_tahmin serve --db gercek.sqlite3 --lan
 echo.
 echo  Program durdu. Hata yazisi varsa fotografini cekip gonderin.
 pause

@@ -623,3 +623,4 @@ th.sticky-col { white-space: normal; min-width: 112px; max-width: 170px; }
 .window-form .check-inline { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .window-form .check-inline input { width: 20px; height: 20px; }
 .window-form .btn { justify-self: start; min-height: 40px; }
+.pair-code { font-size: 1.4rem; letter-spacing: .12em; font-variant-numeric: tabular-nums; }

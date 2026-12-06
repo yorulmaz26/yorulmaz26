@@ -142,7 +142,7 @@ Uygun seçim yoksa mesajlar: Dengeli → "Güvenilir ve avantajlı seçim buluna
 | 58 | Canlı MODEL A / MODEL B kalan süre gol olasılıkları | Canlı | Tamamlandı (temel) |
 | 59 | Canlı Gol Radar karar kuralları (%90) | Canlı | Tamamlandı (temel) |
 | 60 | Alarm kaydı, mükerrer alarm engeli, bildirim izni ve radar başarı takibi | Canlı | Kısmen |
-| 61 | Bildirim teslim altyapısı | Canlı | Planlandı |
+| 61 | Bildirim teslim altyapısı | Canlı | Kısmen |
 | 62 | Test paketi ve sürekli entegrasyon | Operasyon | Kısmen |
 | 63 | İzleme, günlükleme ve operasyonel uyarılar | Operasyon | Planlandı |
 | 64 | Güvenlik, gizlilik ve yasal uyum | Operasyon | Planlandı |
@@ -159,10 +159,10 @@ Uygun seçim yoksa mesajlar: Dengeli → "Güvenilir ve avantajlı seçim buluna
 | 4. Seçim ve Kalite | 32–40 | 7 | 1 | 1 |
 | 5. Arayüz ve API | 41–48 | 3 | 3 | 2 |
 | 6. Başarı Merkezi ve Doğrulama | 49–55 | 5 | 2 | 0 |
-| 7. Canlı | 56–61 | 2 | 3 | 1 |
+| 7. Canlı | 56–61 | 2 | 4 | 0 |
 | 8. Operasyon | 62–65 | 0 | 1 | 3 |
 | 9. v6.3 Entegrasyonu | 66 | 0 | 1 | 0 |
-| **Toplam** | **66** | **40** | **16** | **10** |
+| **Toplam** | **66** | **40** | **17** | **9** |
 
 **v6.3 entegrasyonu içeren aşamalar:** 5 (veritabanı), 16, 20, 32, 33 (Tahmin Kalite Kapısı), 34 (Akıllı Seçim Motoru), 35, 36, 37, 38, 39, 41 (API), 42, 43 (arayüz), 48, 49, 50, 51 (Başarı Merkezi), 52, 53, 54, 59 (radar bağımsızlığı), 62 (testler) ve 66.
 
@@ -1325,9 +1325,14 @@ ulaştığında gönderilir. İddaa oranı değildir ve İddaa olarak gösterilm
 
 | Faz | Durum | Modül |
 |---|---|---|
-| Canlı | Planlandı | (yeni bildirim servisi) |
+| Canlı | Kısmen | `web/static`, `android/` |
 
 **Amaç:** Radar alarmlarını izin veren kullanıcılara güvenilir ve zamanında iletmek.
+
+**Durum (2026-12-06):** Tarayıcı bildirimi (sayfa açıkken) ve Android uygulaması (`android/`; WebView içindeki
+sayfa `AkilliTahminApp.notify` köprüsüyle telefonun bildirimlerini kullanır). Uygulama, ev ağındaki bilgisayara
+6 haneli eşleştirme koduyla bağlanır (`api/pairing.py`). Kalan: uygulama kapalıyken teslim (arka plan servisi
+veya push), teslim doğrulaması.
 
 **Çıktılar:**
 - Mobil push ve web push teslimi; teslim alındı bilgisi; yinelemeye karşı korumalı yeniden deneme.

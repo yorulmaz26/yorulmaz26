@@ -207,7 +207,19 @@ def cmd_serve(a) -> None:
 
     from .api.app import create_app
 
-    uvicorn.run(create_app(a.db), host=a.host, port=a.port)
+    host = "0.0.0.0" if a.lan else a.host
+    app = create_app(a.db, lan=a.lan)
+    if a.lan:
+        from .api.pairing import lan_addresses
+
+        addrs = lan_addresses()
+        print()
+        print("  TELEFON BAĞLANTISI (aynı Wi-Fi):")
+        print("  Bilgisayar adresi : " + (", ".join(f"{ip}:{a.port}" for ip in addrs) or "bulunamadı"))
+        print("  Eşleştirme kodu   : " + app.state.pair_code)
+        print("  Windows güvenlik duvarı sorarsa 'İzin ver' deyin (özel ağlar).")
+        print()
+    uvicorn.run(app, host=host, port=a.port)
 
 
 def cmd_window_radar(a) -> None:
@@ -286,6 +298,8 @@ def main(argv: list[str] | None = None) -> None:
     sp = add("serve", cmd_serve, "API ve arayüzü başlat")
     sp.add_argument("--host", default="127.0.0.1")
     sp.add_argument("--port", type=int, default=8000)
+    sp.add_argument("--lan", action="store_true",
+                    help="Ev ağına aç (Android uygulaması için); bilgisayar dışındaki cihazlar eşleştirme kodu ister")
     sp = add("window-radar", cmd_window_radar, "Son 15 dakika radarı (API-Football)")
     sp.add_argument("--plan", action="store_true", help="Yalnızca istek planını göster (istek göndermez)")
     sp.add_argument("--threshold", type=float, default=None, help="Eşik (0,30–0,99); varsayılan kayıtlı ayar (0,60)")

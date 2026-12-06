@@ -8,9 +8,12 @@ NOW = "2026-11-21T17:05:00Z"
 
 
 @pytest.fixture()
-def client(demo_copy_path):
+def client(demo_copy_path, monkeypatch):
+    from akilli_tahmin.api import manual_odds
     from akilli_tahmin.api.app import create_app
 
+    # Demo verisi 2026-11-21 tarihlidir; "yaklaşan maç" duvar saatine bağlı kalmasın.
+    monkeypatch.setattr(manual_odds, "_now", lambda: NOW)
     return TestClient(create_app(str(demo_copy_path), auto_refresh_demo=False))
 
 

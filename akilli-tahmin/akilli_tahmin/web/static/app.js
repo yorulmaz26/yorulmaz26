@@ -2126,7 +2126,43 @@
         h('td', null, fmtPct(a.model_a_probability)), h('td', null, fmtPct(a.model_b_probability))))))));
   }
 
-  /** Yeni pencere bildirimlerini tarayıcı bildirimi olarak gösterir (yalnızca izin varsa; yerel istek, API kotası harcamaz). */
+  /** Android uygulaması (WebView) yerel bildirim köprüsü sunar; tarayıcıda Notification API kullanılır. */
+  function appBridge() {
+    try {
+      const b = window.AkilliTahminApp;
+      return b && typeof b.notify === 'function' ? b : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function canNotify() {
+    if (appBridge()) return true;
+    try {
+      return 'Notification' in window && window.Notification.permission === 'granted';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showNotification(title, body, tag) {
+    const bridge = appBridge();
+    if (bridge) {
+      try {
+        bridge.notify(String(title), String(body), String(tag || ''));
+      } catch (e) {
+        /* köprü hatası sessiz geçilir */
+      }
+      return;
+    }
+    try {
+      new window.Notification(title, { body, tag });
+    } catch (e) {
+      /* bazı mobil tarayıcılar sayfa içinden bildirim kurucusunu desteklemez */
+    }
+  }
+
+  /** Yeni pencere bildirimlerini gösterir (yalnızca izin varsa; yerel istek, API kotası harcamaz). */
   let windowPollBusy = false;
   async function pollWindowAlerts() {
     if (windowPollBusy || store.get('radarNotifications', false) !== true) return;
@@ -2142,16 +2178,11 @@
       const maxId = Math.max(...items.map((a) => Number(a.id) || 0));
       store.set('windowAlertSeen', maxId);
       if (seen == null) return; // ilk açılışta eski bildirimler yeniden gösterilmez
-      if (!('Notification' in window) || window.Notification.permission !== 'granted') return;
+      if (!canNotify()) return;
       for (const a of items.slice(-3)) {
-        try {
-          new window.Notification('Gol radarı: ' + windowFixture(a), {
-            body: (a.target || 'Gol') + ' · ' + (isNum(a.minute) ? a.minute + '. dk · ' : '') + 'MODEL A ' + fmtPct(a.model_a_probability) + ', MODEL B ' + fmtPct(a.model_b_probability),
-            tag: 'window-' + a.id,
-          });
-        } catch (e) {
-          /* bazı mobil tarayıcılar sayfa içinden bildirim kurucusunu desteklemez */
-        }
+        showNotification('Gol radarı: ' + windowFixture(a),
+          (a.target || 'Gol') + ' · ' + (isNum(a.minute) ? a.minute + '. dk · ' : '') + 'MODEL A ' + fmtPct(a.model_a_probability) + ', MODEL B ' + fmtPct(a.model_b_probability),
+          'window-' + a.id);
       }
     } catch (e) {
       /* sessiz: bir sonraki yoklamada yeniden denenir */
@@ -2243,7 +2274,7 @@
     }
 
     function renderNotify() {
-      const supported = 'Notification' in window;
+      const supported = !!appBridge() || 'Notification' in window;
       const status = h('p', { class: 'form-status', role: 'status', 'aria-live': 'polite' });
       const btn = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': String(granted), 'aria-describedby': 'notify-desc' },
         h('span', { class: 'switch-track', 'aria-hidden': 'true' }), h('span', { class: 'switch-label' }, granted ? 'Radar bildirimleri açık' : 'Radar bildirimleri kapalı'));
@@ -2294,7 +2325,13 @@
       status.textContent = 'Kaydediliyor…';
       let value = want;
       let note = '';
-      if (want) {
+      if (want && appBridge()) {
+        try {
+          if (typeof appBridge().requestPermission === 'function') appBridge().requestPermission();
+        } catch (e) {
+          /* izin isteği gösterilemedi; Android ayarlarından açılabilir */
+        }
+      } else if (want) {
         if ('Notification' in window && typeof window.Notification.requestPermission === 'function') {
           const res = await requestBrowserPermission();
           browserResult = res;
@@ -2865,6 +2902,7 @@
   // ================================================================== SAYFA: Ayarlar
   function SettingsPage(root) {
     const formWrap = h('div');
+    const phoneWrap = h('div');
     root.append(h('section', { class: 'page' },
       h('div', { class: 'page-head' }, h('h1', null, 'Ayarlar')),
       h('section', { class: 'panel', 'aria-labelledby': 'settings-mode-title' },
@@ -2872,9 +2910,49 @@
         notice('neutral', 'i', 'Dengeli Seçimler sistemin varsayılan modudur',
           h('p', null, 'Bir değişiklik yapmazsanız Akıllı Tahminler sayfası her açılışta Dengeli Seçimler ile başlar. Burada başka bir mod seçerseniz sayfa o modla açılır; modlar arasında istediğiniz zaman geçiş yapabilirsiniz.'),
           h('p', { class: 'small' }, 'Mod seçimi MODEL A ve MODEL B olasılıklarını, geçmiş seçim kayıtlarını ve Canlı Gol Radar eşiklerini değiştirmez.')),
-        formWrap)));
+        formWrap),
+      h('section', { class: 'panel', 'aria-labelledby': 'settings-phone-title' },
+        h('h2', { class: 'section-title', id: 'settings-phone-title' }, 'Telefon bağlantısı (Android uygulaması)'),
+        phoneWrap)));
 
     loadInto(formWrap, () => Promise.all([api('/settings'), getModes().catch(() => null)]), ([settings]) => renderForm(settings), { loadingText: 'Ayarlar yükleniyor…' });
+    const reloadPhone = loadInto(phoneWrap, () => api('/pair/info'), (info) => renderPhone(info), { loadingText: 'Telefon bağlantısı yükleniyor…' });
+
+    function renderPhone(info) {
+      const d = info && typeof info === 'object' ? info : {};
+      if (!d.local) {
+        phoneWrap.append(h('p', { class: 'muted' }, 'Bu cihaz bilgisayara bağlı. Eşleştirme kodu yalnızca bilgisayardaki ekranda gösterilir.'));
+        return;
+      }
+      const addrs = Array.isArray(d.addresses) ? d.addresses : [];
+      const port = isNum(d.port) ? d.port : 8000;
+      const status = h('p', { class: 'form-status', role: 'status', 'aria-live': 'polite' });
+      const resetBtn = h('button', { type: 'button', class: 'btn' }, 'Kodu yenile');
+      resetBtn.addEventListener('click', async () => {
+        resetBtn.disabled = true;
+        status.className = 'form-status';
+        status.textContent = 'Yenileniyor…';
+        try {
+          await api('/pair/reset', { method: 'POST', body: {} });
+          reloadPhone();
+        } catch (e) {
+          status.className = 'form-status err';
+          status.textContent = 'Kod yenilenemedi: ' + ((e && e.message) || 'bilinmeyen hata');
+          resetBtn.disabled = false;
+        }
+      });
+      phoneWrap.append(
+        d.lan_enabled ? null : notice('warn', '!', 'Telefon bağlantısı kapalı',
+          h('p', null, 'Program telefona açık başlatılmadı. baslat.bat ile başlatın (veya serve komutuna --lan ekleyin).')),
+        h('ul', { class: 'cond-list' },
+          h('li', null, h('span', null, 'Bilgisayar adresi'), h('span', { class: 'cond-value' }, addrs.length ? addrs.map((ip) => ip + ':' + port).join(', ') : 'bulunamadı')),
+          h('li', null, h('span', null, 'Eşleştirme kodu'), h('strong', { class: 'cond-value pair-code' }, d.code || '—'))),
+        h('ol', { class: 'small muted', style: 'padding-left:18px;margin-top:8px' },
+          h('li', null, 'Telefon ve bilgisayar aynı Wi-Fi ağında olmalı.'),
+          h('li', null, 'Akıllı Tahmin uygulamasını açın; bilgisayarı kendisi bulur (bulamazsa adresi yazın).'),
+          h('li', null, 'Eşleştirme kodunu girin. Kodu yenilerseniz telefonları yeniden eşleştirmeniz gerekir.')),
+        h('div', { class: 'form-actions' }, resetBtn, status));
+    }
 
     function renderForm(settings) {
       const s = settings && typeof settings === 'object' ? settings : {};
