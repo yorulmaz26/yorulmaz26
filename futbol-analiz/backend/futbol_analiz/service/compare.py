@@ -115,7 +115,7 @@ def data_quality(*, n_home: int, n_away: int, xg_kind_home: str | None, xg_kind_
     kinds = {xg_kind_home, xg_kind_away}
     if kinds == {"gercek"}:
         score += 10
-        xs, xd = "ok", "Gerçek xG (2026/27 kaynak verisi)"
+        xs, xd = "ok", "Gerçek xG (kaynak verisi)"
     elif "yok" in kinds or None in kinds:
         xs, xd = "yok", "xG ve şut verisi yok"
     else:

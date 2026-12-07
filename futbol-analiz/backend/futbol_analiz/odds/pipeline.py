@@ -34,7 +34,9 @@ from .market import BOOKMAKER_NAMES
 
 log = logging.getLogger(__name__)
 
-OOS_FOLDS = {"early": (2010, 2026), "closing": (2014, 2026)}
+# Örneklem dışı çıktıların ilk katmanı (moda göre). Son katman sabit değildir: verilmezse en son oynanmış maçın
+# katmanıdır (`oos_fold_range`; sezon geçişinde kendiliğinden ilerler).
+OOS_FIRST_FOLD = {"early": 2010, "closing": 2014}
 KNN_VAL_FOLDS = 2          # kNN yapılandırması ilk test katmanından önceki 2 katmanda seçilir
 MAX_THREADS = 2
 
@@ -109,8 +111,22 @@ def prepare(dataset, elo_df: pd.DataFrame | None, mode: str) -> Prepared:
 
 
 def _current_fold(profiles: pd.DataFrame) -> int:
+    """En son OYNANMIŞ maçın katmanı (araştırma pencereleri ve OOS son katmanı buna göre kurulur)."""
     played = profiles[profiles["hit_H"].notna()]
     return int(fold_of(played["match_date"].max())[0])
+
+
+def oos_fold_range(profiles: pd.DataFrame, mode: str, first_fold: int | None = None,
+                   last_fold: int | None = None) -> tuple[int, int]:
+    """Örneklem dışı katman aralığı [ilk, son]. İlk: `OOS_FIRST_FOLD[mode]`; son: en son oynanmış maçın katmanı
+    (sezon geçişi: Y-07-01'den sonra yeni katmanın ilk maçı oynanınca tam hat onu da kapsar). Açıkça verilen
+    değerler olduğu gibi kullanılır."""
+    first = int(first_fold or OOS_FIRST_FOLD[mode])
+    if last_fold:
+        return first, int(last_fold)
+    if not profiles["hit_H"].notna().any():
+        return first, first
+    return first, _current_fold(profiles)
 
 
 # ----------------------------------------------------------------------------- araştırma
@@ -338,9 +354,7 @@ def generate_odds_oos(dataset, elo_df: pd.DataFrame | None, mode: str, first_fol
     with _limits():
         prep = prepared or prepare(dataset, elo_df, mode)
         prof = prep.profiles
-        f0, f1 = OOS_FOLDS[mode]
-        first_fold = int(first_fold or f0)
-        last_fold = int(last_fold or min(f1, int(prof["fold"].max())))
+        first_fold, last_fold = oos_fold_range(prof, mode, first_fold, last_fold)
         folds = list(range(first_fold, last_fold + 1))
         t = time.time()
         eng = KnnEngine(prof, mode)
@@ -421,7 +435,7 @@ def fit_live(dataset, elo_df: pd.DataFrame | None, mode: str, as_of: Any | None 
             knn_sel = {"selection": {k: v for k, v in s.items() if k != "table"}, "config": s["config"]}
         cfg = KnnConfig.from_dict(knn_sel["config"])
         regs = {}
-        f0 = OOS_FOLDS[mode][0]
+        f0 = OOS_FIRST_FOLD[mode]
         for y in range(min(f0, Y), Y + 1):
             r = discover(prof, mode, fold_start(y - 2), fold_start(y))
             keep = r.table["status"].isin(["dogrulandi", "dogrulanamadi"])

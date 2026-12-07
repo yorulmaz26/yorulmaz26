@@ -7,14 +7,18 @@ Tam hat (gerçek veriyle):
 Günlük güncelleme (CI, docs/GUNCELLEME.md):
     daily-update = init-db → (ilk kurulumda ingest | collect-odds) → features → [gerekirse model-a-oos →
     odds-research → odds-oos → model-b-backtest] → train-live → export-snapshot → pack-bundle (manifest + paket).
+    Tam hat başarıyla bitince artifacts/full_run.json kaydı yazılır; kayıt yoksa, eskiyse ya da model kodu
+    değiştiyse sonraki günlük güncelleme tam hattı kendiliğinden çalıştırır.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, NoReturn
 
@@ -230,6 +234,62 @@ BACKTEST_ARTIFACTS = ("model_a_oos.parquet", "model_a_wf.parquet", "research_ear
                       "model_b_oos_closing.parquet", "backtest.json")
 
 
+# Tam hat kaydı: yalnızca tam hat (model-a-oos → odds-research → odds-oos → model-b-backtest) BAŞARIYLA bitince
+# yazılır. daily-update kayıt yoksa, `--full-max-age-days`'ten eskiyse ya da örneklem dışı çıktıları üreten kod
+# (aşağıdaki paketler) değiştiyse tam hattı kendiliğinden çalıştırır.
+FULL_RUN_STAMP = "full_run.json"
+FULL_RUN_CODE_DIRS = ("features", "model_a", "model_b", "odds", "backtest")
+DEFAULT_FULL_MAX_AGE_DAYS = 6.5
+_STAMP_TIME_FMT = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def model_code_fingerprint(root: Path | None = None) -> str:
+    """sha256: futbol_analiz/{features,model_a,model_b,odds,backtest} altındaki .py dosyalarının göreli yolları
+    (sıralı) ve içerikleri. Yol ve içerik uzunluk önekiyle yazılır (sınırlar karışamaz)."""
+    root = root or Path(__file__).resolve().parent
+    files = sorted((p.relative_to(root).as_posix(), p) for d in FULL_RUN_CODE_DIRS for p in (root / d).rglob("*.py")
+                   if p.is_file())
+    h = hashlib.sha256()
+    for rel, p in files:
+        data = p.read_bytes()
+        name = rel.encode("utf-8")
+        h.update(len(name).to_bytes(8, "big") + name + len(data).to_bytes(8, "big") + data)
+    return h.hexdigest()
+
+
+def write_full_run_stamp(art: Path, now: datetime | None = None) -> dict[str, Any]:
+    """Tam hat kaydını atomik yazar (geçici dosya + os.replace) ve içeriğini döndürür."""
+    from . import __version__
+    from .fsutil import write_text_atomic
+
+    stamp = {"completed_at": (now or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime(_STAMP_TIME_FMT),
+             "code_fingerprint": model_code_fingerprint(), "version": __version__}
+    write_text_atomic(art / FULL_RUN_STAMP, json.dumps(stamp, ensure_ascii=False, indent=1) + "\n")
+    return stamp
+
+
+def full_run_reasons(art: Path, max_age_days: float, now: datetime | None = None) -> list[str]:
+    """Tam hat kaydına göre tam hat gerekçeleri (boş liste: kayıt güncel)."""
+    p = art / FULL_RUN_STAMP
+    if not p.exists():
+        return ["tam hat kaydı yok"]
+    try:
+        st = json.loads(p.read_text(encoding="utf-8"))
+        done = datetime.strptime(st["completed_at"], _STAMP_TIME_FMT).replace(tzinfo=timezone.utc)
+        code = st["code_fingerprint"]
+        if not isinstance(code, str):
+            raise TypeError(code)
+    except (OSError, ValueError, KeyError, TypeError):
+        return ["tam hat kaydı okunamadı"]
+    out = []
+    age = ((now or datetime.now(timezone.utc)) - done).total_seconds() / 86400
+    if age > max_age_days:
+        out.append(f"son tam hat {age:.1f} gün önce ({st['completed_at']}; sınır {max_age_days:g} gün)")
+    if code != model_code_fingerprint():
+        out.append("model kodu değişti")
+    return out
+
+
 def _bundle_fail(e: object) -> NoReturn:
     print(f"Veri paketi yazılmadı: {e}", file=sys.stderr)
     raise SystemExit(2) from None
@@ -300,6 +360,8 @@ def _daily_update(args: argparse.Namespace) -> None:
         if args.keep < 1:
             raise BundleError("--keep en az 1 olmalı.")
         check_semver(args.min_app_version)
+        if not args.full_max_age_days > 0:
+            raise BundleError("--full-max-age-days sıfırdan büyük olmalı.")
         app = load_app_json(args.app_json) if args.app_json else None
         _guard_publish_dir(pub, False)
         read_manifest(pub)
@@ -333,14 +395,21 @@ def _daily_update(args: argparse.Namespace) -> None:
     art = get_settings().artifacts_dir
     run("features", _cache_features, not (art / "elo_params.json").exists())
     missing = [n for n in BACKTEST_ARTIFACTS if not (art / n).exists()]
-    # İlk kurulum indirmesinden sonra maç kimlikleri yenidir: eski örneklem dışı dosyalar kullanılamaz.
+    # İlk kurulum indirmesinden sonra maç kimlikleri yenidir: eski örneklem dışı dosyalar kullanılamaz. Tam hat
+    # kaydı yoksa/eskiyse ya da örneklem dışı çıktıları üreten kod değiştiyse de tam hat çalışır (CI'daki Pazartesi
+    # kuralı kaçsa bile örneklem dışı katmanlar en çok ~bir hafta eski kalır; sezon geçişini de bu yeniden hesap alır).
     reasons = (["--full"] if args.full else []) + (["ilk kurulum (boş veritabanı)"] if bootstrap else []) \
-        + ([f"eksik dosya: {', '.join(missing)}"] if missing else [])
+        + ([f"eksik dosya: {', '.join(missing)}"] if missing else []) \
+        + full_run_reasons(art, args.full_max_age_days)
+    stamp = None
     if reasons:
         print(f"Tam hat çalışacak: {'; '.join(reasons)}", flush=True)
         for name, fn in (("model-a-oos", _model_a_oos), ("odds-research", _odds_research), ("odds-oos", _odds_oos),
                          ("model-b-backtest", _model_b_backtest)):
             run(name, fn, ns)
+        # Yalnızca dört adımın hepsi başarıyla bitince (bir adım hata verirse buraya gelinmez, eski kayıt kalır ve
+        # sonraki çalıştırma tam hattı yeniden dener).
+        stamp = write_full_run_stamp(art)
     run("train-live", _train_live, ns)
     run("export-snapshot", _export_snapshot, ns)
     try:
@@ -348,7 +417,13 @@ def _daily_update(args: argparse.Namespace) -> None:
                             pipeline="full" if reasons else "daily", app=app)
     except BundleError as e:
         fail(e)
+    if stamp is None and (art / FULL_RUN_STAMP).exists():
+        try:
+            stamp = json.loads((art / FULL_RUN_STAMP).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            stamp = None
     _print({"pipeline": manifest["pipeline"], "full_reasons": reasons, "bootstrap": bootstrap,
+            "full_run_completed_at": stamp.get("completed_at") if isinstance(stamp, dict) else None,
             "steps": done, "seconds": round(time.time() - t0, 1), "manifest_version": manifest["version"],
             "generated_at": manifest["generated_at"], "data_cutoff": manifest["data_cutoff"],
             "bundle_size": manifest["bundle"]["size"], "bundle_files": manifest["bundle"]["files"],
@@ -392,10 +467,17 @@ def _run_all(args: argparse.Namespace) -> None:
         print(f"==> {name}", flush=True)
         fn(ns_bt if name == "model-b-backtest" else ns)
         print(f"<== {name} ({time.time() - t:.0f} sn)", flush=True)
+        if name == "model-b-backtest" and set(_modes(args.modes)) == set(MODES):
+            # Tam hat (iki mod) başarıyla bitti: sonraki daily-update bunu yeniden hesaplamaz (GUNCELLEME.md §2)
+            from .config import get_settings
+
+            write_full_run_stamp(get_settings().artifacts_dir)
 
 
 # ---------------------------------------------------------------- ayrıştırıcı
 def build_parser() -> argparse.ArgumentParser:
+    from .bundle import DEFAULT_MIN_APP_VERSION
+
     p = argparse.ArgumentParser(prog="futbol_analiz", description="Çift Modelli Futbol Analiz Sistemi")
     p.add_argument("-v", "--verbose", action="store_true", help="Ayrıntılı günlük (INFO düzeyi)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -476,7 +558,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--snapshot", required=True, help="export-snapshot çıktı dizini")
     sp.add_argument("--out", required=True, help="Yayın dizini (futbol-analiz-veri dalının içeriği)")
     sp.add_argument("--keep", type=int, default=2, help="bundles/ altında tutulacak paket sayısı (geçerli dahil)")
-    sp.add_argument("--min-app-version", default="0.2.0", help="Bu paketi okuyabilen en eski uygulama sürümü (X.Y.Z)")
+    sp.add_argument("--min-app-version", default=DEFAULT_MIN_APP_VERSION,
+                    help="Bu paketi okuyabilen en eski uygulama sürümü (X.Y.Z)")
     sp.add_argument("--pipeline", default="daily", choices=("daily", "full"),
                     help="Paketi üreten hat: daily (günlük) ya da full (örneklem dışı katmanlar dahil tam hat)")
     sp.add_argument("--app-json", help="manifest.app nesnesini (ya da null) içeren JSON dosyası: en yeni APK bilgisi")
@@ -490,11 +573,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--publish-dir", required=True, help="Yayın dizini (manifest.json, bundles/, README.md)")
     sp.add_argument("--full", action="store_true",
                     help="Örneklem dışı katmanları da yeniden hesapla (model-a-oos → odds-research → odds-oos → "
-                         "model-b-backtest); dosyalardan biri eksikse ya da veritabanı boşsa kendiliğinden yapılır")
+                         "model-b-backtest); dosyalardan biri eksikse, veritabanı boşsa, tam hat kaydı "
+                         "(artifacts/full_run.json) yoksa ya da eskiyse veya model kodu değiştiyse kendiliğinden "
+                         "yapılır")
+    sp.add_argument("--full-max-age-days", type=float, default=DEFAULT_FULL_MAX_AGE_DAYS,
+                    help="Son başarılı tam hat bundan eskiyse (gün) tam hat kendiliğinden çalışır "
+                         f"(varsayılan {DEFAULT_FULL_MAX_AGE_DAYS:g})")
     sp.add_argument("--skip-collect", action="store_true",
                     help="Oran/sonuç toplamayı atla (veritabanı boşsa ilk kurulum indirmesi yine yapılır)")
     sp.add_argument("--max-age-min", type=int, default=30, help="İndirme önbelleği yaşı (dakika)")
-    sp.add_argument("--min-app-version", default="0.2.0", help="Bu paketi okuyabilen en eski uygulama sürümü (X.Y.Z)")
+    sp.add_argument("--min-app-version", default=DEFAULT_MIN_APP_VERSION,
+                    help="Bu paketi okuyabilen en eski uygulama sürümü (X.Y.Z)")
     sp.add_argument("--app-json", help="manifest.app nesnesini (ya da null) içeren JSON dosyası")
     sp.add_argument("--n-boot", type=int, default=1000, help="Blok bootstrap tekrar sayısı (tam hatta)")
     sp.add_argument("--keep", type=int, default=2, help="bundles/ altında tutulacak paket sayısı (geçerli dahil)")

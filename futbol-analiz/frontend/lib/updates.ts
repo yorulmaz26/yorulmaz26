@@ -236,7 +236,11 @@ export interface UpdateState {
   total: number | null;
   /** Kapatılabilir "Veriler güncellendi" bildirimi. */
   notice: store.ActiveBundle | null;
-  /** Her kurulumda / gömülüye dönüşte artar → veri kaynağı yeniden çözülür. */
+  /**
+   * Her kurulumda, gömülüye dönüşte ve denetimin indirilen paketi silmesinde artar → veri kaynağı yeniden çözülür.
+   * (Açılışta IndexedDB geç yanıt verdiği için kurulu paket seçilemediyse yeniden çözmeyi UpdateManager'ın
+   * uzlaştırması ister.)
+   */
   installSeq: number;
 }
 
@@ -771,6 +775,21 @@ async function downloadAndInstall(m: Manifest, manifestUrl: string): Promise<sto
   }
 }
 
+/**
+ * Denetim sırasında indirilen paketi siler (gömülü veri daha yeni ya da paket dosyaları bozuk). Bu sekmenin veri
+ * kaynağı da yeniden çözülür (installSeq): açılışta gömülü veri okunamadığı için indirilen paket seçilmiş olabilir;
+ * silinen yuvadan okumaya devam edilirse sayfalar "veri yok" gösterirdi. Diğer sekmelere de duyurulur.
+ */
+async function dropInstalled(rec: store.ActiveBundle): Promise<void> {
+  await store.clearAll();
+  set({
+    installed: null,
+    notice: state.notice?.slot === rec.slot ? null : state.notice,
+    installSeq: state.installSeq + 1,
+  });
+  announceChange();
+}
+
 async function runCheck(manual: boolean): Promise<CheckOutcome> {
   const url = getUpdateUrl();
   set({ busy: true, manual, phase: "checking", received: 0, total: null, url, urlIsCustom: getStoredUpdateUrl() !== null });
@@ -811,15 +830,13 @@ async function runCheck(manual: boolean): Promise<CheckOutcome> {
       let installed = await store.getActive();
       if (installed && embedded && compareIsoTimes(installed.generated_at, embedded) <= 0) {
         // Gömülü veri (ör. yeni APK) indirilen paketten yeni: eski paket hiç kullanılmaz → yer açmak için sil
-        await store.clearAll();
+        await dropInstalled(installed);
         installed = null;
-        announceChange();
       } else if (installed && (await store.readFile(installed.slot, "meta.json")) === null) {
         // Etkin kayıt var ama paketin dosyaları yok (bozulmuş depo): kurulu sayılmaz, silinip yeniden indirilir.
         // Aksi halde "Veriler güncel" denip uygulama verisiz kalabilirdi.
-        await store.clearAll();
+        await dropInstalled(installed);
         installed = null;
-        announceChange();
       }
       set({ installed });
       const newest = installed ? installed.generated_at : embedded;

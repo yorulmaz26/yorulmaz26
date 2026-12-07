@@ -1,5 +1,5 @@
 // Uçtan uca testler (düz Playwright kütüphanesiyle, @playwright/test gerekmez).
-// Çalıştırma: npm run test:e2e   (önce `next build` ile out/ üretir)
+// Çalıştırma: npm run test:e2e   (önce `next build` ile out/ üretir; yalnızca bazı testler: E2E_ONLY=<düzenli ifade>)
 //
 // - out/ küçük bir node http sunucusuyla servis edilir.
 // - /api/* ve /snapshot/* istekleri Playwright route interception ile tests/fixtures'tan karşılanır.
@@ -41,8 +41,11 @@ const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isM
 const T = 20000;
 
 // ---------------- küçük test çatısı ----------------
+// E2E_ONLY=<düzenli ifade> verilirse yalnızca adı eşleşen testler çalışır (ör. E2E_ONLY=IndexedDB).
+const ONLY = process.env.E2E_ONLY ? new RegExp(process.env.E2E_ONLY) : null;
 const results = [];
 async function test(name, fn) {
+  if (ONLY && !ONLY.test(name)) return;
   const t0 = Date.now();
   try {
     await fn();
@@ -87,6 +90,38 @@ async function newContext(browser, opts, scenario = {}) {
       }
     } catch {}
   }, scenario.update ?? { auto: false });
+  // Yavaş IndexedDB taklidi (ör. soğuk açılışta Android WebView): test localStorage'a "e2eIdbDelayMs" yazarsa
+  // bir sonraki sayfa yüklemesinde uygulamanın "fa-guncelleme" veritabanını İLK açışının başarı bildirimi o kadar
+  // geciktirilir. Değer bir kez kullanılıp silinir; diğer açılışlar (testlerin kendi okumaları dahil) etkilenmez.
+  await context.addInitScript(() => {
+    let ms = 0;
+    try {
+      ms = Number(window.localStorage.getItem("e2eIdbDelayMs") ?? 0) || 0;
+      if (ms) window.localStorage.removeItem("e2eIdbDelayMs");
+    } catch {}
+    if (!ms || typeof IDBFactory === "undefined") return;
+    const realOpen = IDBFactory.prototype.open;
+    let used = false;
+    IDBFactory.prototype.open = function (name, version) {
+      const r = version === undefined ? realOpen.call(this, name) : realOpen.call(this, name, version);
+      if (used || name !== "fa-guncelleme") return r;
+      used = true;
+      let handler = null;
+      Object.defineProperty(r, "onsuccess", {
+        configurable: true,
+        get: () => handler,
+        set: (fn) => {
+          handler = fn;
+        },
+      });
+      r.addEventListener("success", (ev) => {
+        setTimeout(() => {
+          if (typeof handler === "function") handler.call(r, ev);
+        }, ms);
+      });
+      return r;
+    };
+  });
   if (scenario.noSubtle) {
     // Güvensiz (düz http, ör. yerel ağ adresi) bağlam taklidi: Web Crypto yok → saf JavaScript SHA-256 yolu
     await context.addInitScript(() => {
@@ -857,6 +892,123 @@ async function main() {
       await page.locator('a[href="/mac/?id=9001"]').click();
       await page.locator('[data-testid="comparison-panel"]').waitFor({ timeout: T });
       assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  // ---------- Açılışta IndexedDB geç yanıt verirse (resolveSnapshot 5 sn bekler) ----------
+  /** Bir sonraki sayfa yüklemesinde uygulamanın IndexedDB'yi ilk açışını `ms` geciktir (newContext'teki betik). */
+  const delayNextIdbOpen = (page, ms) => page.evaluate((v) => window.localStorage.setItem("e2eIdbDelayMs", String(v)), ms);
+  /** Sayfaya işaret koyar; işaret duruyorsa sayfa arada yeniden yüklenmemiştir. */
+  const markDocument = (page) => page.evaluate(() => {
+    window.__e2eAyniBelge = true;
+  });
+  const sameDocument = (page) => page.evaluate(() => window.__e2eAyniBelge === true);
+  const manifestHits = (name) => upd.hits(name).filter((h) => h === "manifest.json").length;
+
+  await test("güncelleme: açılışta IndexedDB geç yanıt verirse (gömülü veri eski) yeniden yüklemeden indirilen pakete geçilir", async () => {
+    const manifestUrl = scenario("yavas-idb");
+    const { context, page, errors } = await newContext(browser, DESKTOP, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      // Sonraki açılışta IndexedDB 8 sn geç yanıt verir: resolveSnapshot 5 sn sonra gömülü (eski) veriye düşer
+      // (gömülü veri varken yinelemez). Otomatik güncelleme kapalı: denetim yok, geçişi uzlaştırma yapmalı.
+      await delayNextIdbOpen(page, 8000);
+      await page.goto(`${url}/`);
+      await markDocument(page);
+      await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
+      const before = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/güncel değildir/.test(before), `önce gömülü veri gösterilmeli: ${before}`);
+      await page.getByRole("heading", { name: "Test Ligi Güncel" }).waitFor({ timeout: T });
+      assert(await sameDocument(page), "geçiş sayfa yeniden yüklenmeden olmalı");
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner), `şerit metni: ${banner}`);
+      await page.locator('a[href="/mac/?id=9001"]').click();
+      await page.locator('[data-testid="comparison-panel"]').waitFor({ timeout: T });
+      assert(manifestHits("yavas-idb") === 1, `otomatik güncelleme kapalıyken yeni denetim yapılmamalı (${manifestHits("yavas-idb")})`);
+      assert(bundleHits("yavas-idb") === 1, `paket yeniden indirilmemeli (${bundleHits("yavas-idb")})`);
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: gömülü veri yokken IndexedDB geç yanıt verirse 'Veriler güncel' denetiminden sonra veri yeniden yüklemeden gelir", async () => {
+    const manifestUrl = scenario("yavas-idb-gomulusuz");
+    const { context, page, errors } = await newContext(browser, PHONE, {
+      apiDown: true,
+      snapshotMissing: true,
+      update: { url: manifestUrl },
+    });
+    try {
+      // CI APK'sı gibi: ilk açılışta veri indirilir
+      await page.goto(`${url}/`);
+      await page.locator('[data-testid="update-notice"]').waitFor({ timeout: T });
+      await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+      // Gömülü veri yokken resolveSnapshot IndexedDB'yi iki kez 5'er sn bekler; 13 sn gecikmede "veri yok"a düşer.
+      // IndexedDB yanıt verince otomatik denetim (hiç veri yok → hemen) sunucuda daha yeni paket bulamaz
+      // ("Veriler güncel"); kurulu paket yine de yeniden çözmeyle kullanılmalı.
+      await delayNextIdbOpen(page, 13000);
+      await page.reload();
+      await markDocument(page);
+      await see(page, "Veri kaynağı bulunamadı");
+      await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+      assert(await sameDocument(page), "veri sayfa yeniden yüklenmeden gelmeli");
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner), `şerit metni: ${banner}`);
+      await page.waitForFunction(
+        () => JSON.parse(window.localStorage.getItem("updateLastCheck") ?? "null")?.result === "current",
+        null,
+        { timeout: T },
+      );
+      assert(manifestHits("yavas-idb-gomulusuz") === 2, `ikinci açılışta bir denetim olmalı (${manifestHits("yavas-idb-gomulusuz")})`);
+      assert(bundleHits("yavas-idb-gomulusuz") === 1, `paket yeniden indirilmemeli (${bundleHits("yavas-idb-gomulusuz")})`);
+      assert((await page.locator('[data-testid="update-notice"]').count()) === 0, "yeni kurulum bildirimi olmamalı");
+      assertNoErrors(errors, [/\/api\//, /\/snapshot\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: denetim kullanılan indirilen paketi silerse (gömülü veri daha yeni) sayfa yeniden yüklemeden gömülüye geçer", async () => {
+    const manifestUrl = scenario("gomulu-yeni-acik");
+    const sc = { apiDown: true, update: { url: manifestUrl, auto: false } };
+    const { context, page, errors } = await newContext(browser, DESKTOP, sc);
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      // Açılışta gömülü anlık görüntü okunamadı (geçici hata) → indirilen paket seçilir
+      sc.snapshotMissing = true;
+      await page.reload();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      // Gömülü veri yeniden okunabilir ve (yeni APK gibi) indirilen paketten yeni: denetim paketi siler
+      sc.snapshotMissing = false;
+      sc.snapshotMeta = { ...F.snapshotMeta, generated_at: "2026-12-08T06:00:00Z", data_cutoff: "2026-12-07" };
+      await markDocument(page);
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const res = card.locator('[data-testid="update-result"]');
+      await res.waitFor({ timeout: T });
+      assert(/Veriler güncel/.test(await res.innerText()), `sonuç: ${await res.innerText()}`);
+      assert((await idbFileCount(page)) === 0, "kullanılmayan eski paket silinmeli");
+      // Silinen yuvadan okumaya devam edilmemeli: veri kaynağı yeniden çözülür → gömülü
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/güncel değildir/.test(banner) && !/indirilen/.test(banner), `şerit metni: ${banner}`);
+      await page.getByRole("navigation", { name: "Ana menü" }).getByRole("link", { name: "Maçlar" }).click();
+      await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
+      await page.locator('a[href="/mac/?id=9001"]').click();
+      await page.locator('[data-testid="comparison-panel"]').waitFor({ timeout: T });
+      assert(await sameDocument(page), "geçiş sayfa yeniden yüklenmeden olmalı");
+      assert(bundleHits("gomulu-yeni-acik") === 1, `paket yeniden indirilmemeli (${bundleHits("gomulu-yeni-acik")})`);
+      assertNoErrors(errors, [/\/api\//, /\/snapshot\//]);
     } finally {
       await context.close();
     }

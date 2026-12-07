@@ -9,7 +9,9 @@ Zaman içinde nokta: katman Y'deki bir maçın sxG'si, yalnızca Y-07-01'den ÖN
 katsayılarla hesaplanır. Böylece katman Y'deki bir hedef maçın form pencerelerinde kullanılan her sxG değeri
 hedef tarihten önceki veriyle üretilmiş katsayılara dayanır. İlk katmanda (önceki veri yok) sxG = NaN.
 
-Gerçek xG (h_xg/a_xg; football-data yalnızca 2026/27) varsa o maçta gerçek değer kullanılır.
+Gerçek xG (h_xg/a_xg; football-data yalnızca bazı lig/sezon dosyalarında verir — bu sürüm yazılırken yalnızca 2026/27
+dosyalarında vardı) varsa o maçta gerçek değer kullanılır; hangi maçta olduğu yalnızca veriden okunur (sezon sabit
+yazılmaz).
 `xg_kind`: 'gercek' | 'sut_tabanli' | 'yok' (şut istatistiği yoksa, ör. ek ligler).
 """
 from __future__ import annotations

@@ -12,7 +12,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from ..features.availability import availability
+from ..features.availability import availability, real_xg_seasons
 from ..features.common import fold_label
 from ..features.snapshot import get_context, h2h, style_matchup, team_snapshot
 from . import dixon_coles as dc
@@ -193,7 +193,8 @@ def build_model_a_block(r: dict, *, matches: pd.DataFrame, feature_row: dict | N
         h2h_out = h2h(matches, home_id, away_id, as_of, 6, ctx=ctx)
     if unavailable is None:
         mrow = matches.loc[matches["match_id"] == r["match_id"]]
-        unavailable = availability(mrow.iloc[0] if len(mrow) else {"match_id": int(r["match_id"])}, engine)
+        unavailable = availability(mrow.iloc[0] if len(mrow) else {"match_id": int(r["match_id"])}, engine,
+                                   xg_seasons=real_xg_seasons(matches))
     home_name = (team_stats["home"] or {}).get("name") if team_stats["home"] else r.get("home")
     away_name = (team_stats["away"] or {}).get("name") if team_stats["away"] else r.get("away")
 

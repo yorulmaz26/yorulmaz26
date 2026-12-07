@@ -312,7 +312,7 @@ def available_ids() -> set[int]:
 
 def _model_a_live(ctx: _Ctx, match_id: int) -> tuple[dict[str, Any], dict[str, Any]]:
     """Canlı Model A: (API bloğu, ham satır)."""
-    from ..features.availability import availability_batch
+    from ..features.availability import availability_batch, real_xg_seasons
     from ..model_a import pipeline as ap
     from ..model_a.report import build_model_a_block, stacking_block_from_report
 
@@ -325,7 +325,8 @@ def _model_a_live(ctx: _Ctx, match_id: int) -> tuple[dict[str, Any], dict[str, A
     r = rows.iloc[0].to_dict()
     stk = stacking_block_from_report(ctx.a_live.stack_report, ctx.a_live.oos_folds, live=True)
     mrow = ctx.matches[ctx.matches["match_id"] == match_id]
-    unav = availability_batch(mrow, None).get(match_id) if len(mrow) else None
+    unav = (availability_batch(mrow, None, xg_seasons=real_xg_seasons(ctx.matches)).get(match_id)
+            if len(mrow) else None)
     frow = ctx.features[ctx.features["match_id"] == match_id].iloc[0].to_dict()
     blk = build_model_a_block(r, matches=ctx.matches, feature_row=frow, stacking=stk, as_of=r["match_date"],
                               unavailable=unav)

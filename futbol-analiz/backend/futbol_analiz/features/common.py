@@ -60,6 +60,20 @@ def played_mask(df: pd.DataFrame) -> np.ndarray:
     return ((df["status"] == "played") & df["fthg"].notna() & df["ftag"].notna()).to_numpy()
 
 
+def last_played_fold(matches: pd.DataFrame) -> int | None:
+    """Girdideki en son OYNANMIŞ maçın katmanı (oynanmış maç yoksa None).
+
+    Walk-forward hatlarının son katmanı sabit bir yıl yerine buradan türetilir (sezon geçişi): Y-07-01'den sonra
+    yeni katmanın ilk maçı oynanınca sonraki tam hat o katmanı da kapsar. Yalnızca fikstürü olan (henüz oynanmamış)
+    bir katman son katman sayılmaz."""
+    if not len(matches):
+        return None
+    pm = played_mask(matches)
+    if not pm.any():
+        return None
+    return int(fold_of([pd.to_datetime(matches.loc[pm, "match_date"]).max()])[0])
+
+
 @dataclass
 class History:
     """(grup, tarih) sıralı geçmiş ve GRUP İÇİ kümülatif toplamlar.

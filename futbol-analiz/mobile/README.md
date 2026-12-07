@@ -164,8 +164,13 @@ Notlar:
 `FA_KEY_PASSWORD` gizli değişkenleri tanımlanırsa (bkz. `scripts/make-release-keystore.sh`) imzalı release APK
 üretilir; çalıştırma varsayılan daldaysa APK ve `.sha256` dosyası ayrıca **`futbol-analiz-v<sürüm>`** GitHub
 sürümü olarak yayımlanır ("en son sürüm" olarak işaretlenmez). Günlük veri iş akışı bu sürümü manifestte
-duyurur ve uygulama yeni sürümü bildirir. Gizli değişkenler yoksa APK her çalıştırmada farklı bir debug
-anahtarıyla imzalanır: önceki bir kurulumun üzerine yüklenemez, önce eski uygulamayı kaldırın.
+duyurur ve uygulama yeni sürümü bildirir. Yayımlanmış bir sürümün APK'sı **değiştirilmez**: aynı sürüm zaten APK
+ile yayımlanmışsa sürüm adımı bir bildirimle atlanır (derlemeler bayt bayt aynı olmadığından yeniden derlenen
+APK'nın SHA-256'sı farklıdır ve manifestteki özet yanlış olurdu); yeni bir APK yayımlamak için `version`'ı
+`mobile/package.json` ve `frontend/package.json` içinde birlikte artırın. Sürüm var ama APK'sı yoksa (ör. yarıda
+kalmış bir çalıştırma) dosyalar eklenir. Ayrıntılar: `docs/GUNCELLEME.md` §6. Gizli değişkenler yoksa APK her
+çalıştırmada farklı bir debug anahtarıyla imzalanır: önceki bir kurulumun üzerine yüklenemez, önce eski
+uygulamayı kaldırın.
 
 ## Dizin yapısı
 

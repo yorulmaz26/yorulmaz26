@@ -29,6 +29,7 @@ from ..features.common import (
     fold_label,
     fold_of,
     fold_start,
+    last_played_fold,
     played_mask,
     select_match_columns,
 )
@@ -41,7 +42,7 @@ from .stacking import BinaryStacker, MultiStacker
 log = logging.getLogger(__name__)
 
 FIRST_FOLD = 2008
-LAST_FOLD = 2026
+# Son OOS katmanı sabit değildir: verilmezse girdideki en son oynanmış maçın katmanıdır (`oos_fold_range`).
 COMPONENTS = ["poisson", "dixon_coles", "lightgbm"]
 COMP_PREFIX = {"poisson": "comp_poisson", "dixon_coles": "comp_dc", "lightgbm": "comp_lgb"}
 BIN_COMPONENTS = ["dixon_coles", "lightgbm"]
@@ -479,16 +480,39 @@ def _fingerprint(matches: pd.DataFrame, features: pd.DataFrame, extra: dict) -> 
     return h.hexdigest()
 
 
+def oos_fold_range(matches: pd.DataFrame, first_fold: int | None = None,
+                   last_fold: int | None = None) -> tuple[int, int]:
+    """OOS katman aralığı [ilk, son]. Son katman verilmezse girdideki en son OYNANMIŞ maçın katmanıdır
+    (sezon geçişi: Y-07-01'den sonra yeni katmanın ilk maçı oynanınca tam hat onu da kapsar); oynanmış maç yoksa
+    ilk katman. Açıkça verilen değerler olduğu gibi kullanılır."""
+    first = int(first_fold if first_fold is not None else FIRST_FOLD)
+    if last_fold is None:
+        lp = last_played_fold(matches)
+        last_fold = lp if lp is not None else first
+    return first, int(last_fold)
+
+
+def oos_cache_extra(first_fold: int, last_fold: int, *, dc_hyper: DCHyper | dict | None, lgb_params: dict | None,
+                    unc_samples: int, features: pd.DataFrame) -> dict[str, Any]:
+    """model_a_cache parmak izinin ayar bölümü. `last_fold` ÇÖZÜLMÜŞ son katmandır (varsayılan değil): aynı veriyle
+    son katman açıkça verilse de veriden türetilse de önbellek anahtarı aynı kalır."""
+    hyper_in = asdict(dc_hyper) if isinstance(dc_hyper, DCHyper) else dc_hyper
+    return {"first": int(first_fold), "last": int(last_fold), "hyper": hyper_in, "lgb": lgb_params,
+            "unc": unc_samples, "v": VERSION, "dc_grid": [DC_XI_GRID, DC_L2_GRID, DC_WINDOW_GRID],
+            "lgb_cols": ml.feature_columns(features)}
+
+
 class Partial(Exception):
     """Zaman bütçesi doldu; ara sonuçlar önbellekte, aynı çağrı tekrarlanınca kaldığı yerden devam eder."""
 
 
 def generate_oos(matches: pd.DataFrame, features: pd.DataFrame, first_fold: int = FIRST_FOLD,
-                 last_fold: int = LAST_FOLD, *, dc_hyper: DCHyper | dict | None = None,
+                 last_fold: int | None = None, *, dc_hyper: DCHyper | dict | None = None,
                  lgb_params: dict | None = None, n_jobs: int = 2, unc_samples: int = UNC_SAMPLES_OOS,
                  write: bool = True, out_path: Path | None = None, verbose: bool = True,
                  return_extras: bool = False, cache_dir: Path | None = None, time_budget: float | None = None):
     """Walk-forward OOS tahminleri. Dönüş: OOS DataFrame (yalnızca oynanmış maçlar, katman ∈ [first, last]).
+    last_fold verilmezse girdideki en son oynanmış maçın katmanıdır (`oos_fold_range`).
 
     write=True ise artifacts/model_a_oos.parquet, model_a_wf.parquet (tüm dönem bileşen λ'ları; canlı LightGBM
     eğitimi için) ve model_a_report.json yazılır. cache_dir verilirse ara adımlar önbelleğe alınır;
@@ -511,16 +535,17 @@ def _generate_oos(matches, features, first_fold, last_fold, *, dc_hyper, lgb_par
         if time_budget is not None and time.time() - T0 > time_budget:
             raise Partial(f"Zaman bütçesi doldu ({stage}); önbellekten devam edilecek.")
 
+    first_fold, last_fold = oos_fold_range(matches, first_fold, last_fold)
     base = prepare_base(matches, features)
     end = fold_start(last_fold + 1)
     base = base[base["match_date"] < end].reset_index(drop=True)
-    _log(f"Taban tablo: {len(base)} maç ({int(base['played'].sum())} oynanmış)", verbose)
-    hyper_in = asdict(dc_hyper) if isinstance(dc_hyper, DCHyper) else dc_hyper
-    cache = _Cache(cache_dir, _fingerprint(matches, features, {"first": first_fold, "last": last_fold,
-                                                               "hyper": hyper_in, "lgb": lgb_params,
-                                                               "unc": unc_samples, "v": VERSION,
-                                                               "dc_grid": [DC_XI_GRID, DC_L2_GRID, DC_WINDOW_GRID],
-                                                               "lgb_cols": ml.feature_columns(features)}))
+    _log(f"Taban tablo: {len(base)} maç ({int(base['played'].sum())} oynanmış); OOS katmanları "
+         f"{fold_label(first_fold)}–{fold_label(last_fold)}", verbose)
+    # Parmak izine ÇÖZÜLMÜŞ son katman girer: son katman açıkça verilse de veriden türetilse de aynı veri için anahtar
+    # aynıdır (eski sabit LAST_FOLD = 2026 ile kurulan önbellek, son oynanmış maç 2026 katmanındayken geçerli kalır).
+    cache = _Cache(cache_dir, _fingerprint(matches, features, oos_cache_extra(
+        first_fold, last_fold, dc_hyper=dc_hyper, lgb_params=lgb_params, unc_samples=unc_samples,
+        features=features)))
     timings_prev = cache.get("timings.joblib") or {}
 
     # 1) DC hiperparametreleri (ilk OOS katmanından önceki veride)
@@ -979,14 +1004,14 @@ def predict_live_rows(art: LiveArtifact, matches: pd.DataFrame, features: pd.Dat
 def predict_live(art: LiveArtifact, matches: pd.DataFrame, features: pd.DataFrame, match_ids, *,
                  engine=None, with_context: bool = True) -> dict[int, dict[str, Any]]:
     """{match_id: API.md §5 model_a bloğu} (canlı model ile)."""
-    from ..features.availability import availability_batch
+    from ..features.availability import availability_batch, real_xg_seasons
     from .report import build_model_a_block, stacking_block_from_report
 
     rows = predict_live_rows(art, matches, features, match_ids)
     stk = stacking_block_from_report(art.stack_report, art.oos_folds, live=True)
     ids = [int(x) for x in rows["match_id"]]
     mrows = matches[matches["match_id"].isin(ids)]
-    unav = availability_batch(mrows, engine) if len(mrows) else {}
+    unav = availability_batch(mrows, engine, xg_seasons=real_xg_seasons(matches)) if len(mrows) else {}
     out = {}
     feats = features[features["match_id"].isin(ids)].set_index("match_id")
     for r in rows.to_dict("records"):
@@ -1015,9 +1040,10 @@ def _load_inputs(verbose: bool = True):
     return matches, feats
 
 
-def run_model_a_oos(first_fold: int = FIRST_FOLD, last_fold: int = LAST_FOLD, verbose: bool = True,
+def run_model_a_oos(first_fold: int = FIRST_FOLD, last_fold: int | None = None, verbose: bool = True,
                     time_budget: float | None = None) -> dict:
     """CLI: OOS tahminlerini üret (artifacts/model_a_oos.parquet) ve değerlendirme özetini döndür.
+    Son katman verilmezse verideki en son oynanmış maçın katmanıdır (sezon geçişinde kendiliğinden ilerler).
 
     Ara adımlar artifacts/model_a_cache/ altında önbelleğe alınır; time_budget (sn) verilirse ve aşılırsa
     {"status": "partial"} döner — komut yeniden çalıştırıldığında kaldığı yerden devam eder."""

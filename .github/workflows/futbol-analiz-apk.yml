@@ -6,6 +6,7 @@ name: Futbol Analiz APK
 # sonra her gün kendiliğinden günceller (futbol-analiz/docs/GUNCELLEME.md). İsteğe bağlı canlı sunucu modu Ayarlar'dan seçilir.
 # Varsayılan dalda ve yayın anahtarı gizli değişkenleri tanımlıyken imzalı APK, "futbol-analiz-v<sürüm>"
 # GitHub sürümü olarak da yayımlanır (en son sürüm olarak işaretlenmez; diğer projelerin sürümleri etkilenmez).
+# Aynı sürüm zaten APK ile yayımlanmışsa dosyalar değiştirilmez (yeni APK için sürüm numarası artırılmalı).
 on:
   push:
     # Yalnızca dal itmeleri: etiket itmeleri (ör. diğer projelerin sürüm etiketleri) yol süzgecine bakılmadan
@@ -29,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
-      contents: write # futbol-analiz-v<sürüm> GitHub sürümünü oluşturma/güncelleme
+      contents: write # futbol-analiz-v<sürüm> GitHub sürümünü oluşturma (yayımlanmış APK'nın üzerine yazılmaz)
     defaults:
       run:
         working-directory: futbol-analiz/mobile
@@ -108,7 +109,7 @@ jobs:
 
       # Yalnızca varsayılan dalda ve yayın anahtarıyla imzalı APK için: aynı anahtarla imzalı sürümler birbirinin
       # üzerine kurulabilir. Günlük veri iş akışı en yeni futbol-analiz-v* sürümünü manifest.app olarak yayımlar;
-      # uygulama Ayarlar › Güncellemeler'de yeni sürümü bildirir.
+      # uygulama Ayarlar › Güncellemeler'de yeni sürümü bildirir. Yayımlanmış bir sürümün APK'sı değiştirilmez.
       - name: GitHub sürümü (futbol-analiz-v<sürüm>)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -165,16 +166,38 @@ jobs:
           Olasılık tahminidir, bahis tavsiyesi değildir. Veri kaynağı: football-data.co.uk.
           EOF
 
-          if out=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq .id 2>&1); then
-            echo "$tag sürümü var: dosyalar güncelleniyor."
-            gh release upload "$tag" "$apk" "$apk.sha256" --clobber
+          # Yayımlanmış bir sürümün dosyaları asla değiştirilmez (--clobber yok): derlemeler bayt bayt aynı olmadığından
+          # yeniden derlenen APK'nın SHA-256'sı farklıdır; veri iş akışı manifest.app.sha256'yı yayımlanmış APK'dan
+          # aldığı için üzerine yazmak, bir sonraki veri yayınına kadar uygulamada yanlış APK SHA-256'sı gösterirdi.
+          apk_name=$(basename "$apk")
+          assets="$RUNNER_TEMP/fa-release-assets.tsv"
+          gh_err="$RUNNER_TEMP/fa-release-gh.err"
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" \
+              --jq '.assets[] | [.name, .state, (.id | tostring)] | @tsv' > "$assets" 2> "$gh_err"; then
+            if awk -F '\t' '$2 == "uploaded" && $1 ~ /\.apk$/ { found = 1 } END { exit !found }' "$assets"; then
+              msg="$tag sürümü zaten yayımlanmış; APK dosyaları değiştirilmedi. Yeni APK için mobile/package.json ve frontend/package.json sürümünü artırın."
+              echo "::notice title=GitHub sürümü::$msg"
+              echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            # Sürüm var ama APK'sı yok (ör. yarıda kalmış önceki çalıştırma ya da APK elle silinmiş): dosyalar --clobber
+            # olmadan yüklenir. Aynı adla kalmış yarım yüklemeler ve APK'sız kalmış .sha256 hiçbir yayımlanmış APK'yı
+            # tanımlamaz; yükleme "zaten var" hatası vermesin diye önce silinir.
+            while IFS=$'\t' read -r name state id; do
+              if [ "$name" = "$apk_name" ] || [ "$name" = "$apk_name.sha256" ]; then
+                echo "APK'sız kalmış önceki yükleme siliniyor: $name (durum: $state)"
+                gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${id}"
+              fi
+            done < "$assets"
+            echo "$tag sürümü var ama APK'sı yok: APK ve .sha256 yükleniyor."
+            gh release upload "$tag" "$apk" "$apk.sha256"
             gh release edit "$tag" --notes-file "$notes" --latest=false
-          elif printf '%s' "$out" | grep -q 'HTTP 404'; then
+          elif grep -q 'HTTP 404' "$gh_err"; then
             echo "$tag sürümü oluşturuluyor."
             gh release create "$tag" "$apk" "$apk.sha256" --target "$GITHUB_SHA" --latest=false \
               --title "Çift Model Futbol $version" --notes-file "$notes"
           else
-            echo "::error title=GitHub sürümü::$tag sürümü denetlenemedi: $out"
+            echo "::error title=GitHub sürümü::$tag sürümü denetlenemedi: $(tr '\n' ' ' < "$gh_err")"
             exit 1
           fi
           echo "Yayımlandı: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${tag}"

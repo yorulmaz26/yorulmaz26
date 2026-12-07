@@ -33,8 +33,10 @@ Uygulama (Ayarlar › Güncellemeler)
    → IndexedDB'de yeni yuva → etkin paketi tek işlemde çevir → eski yuvayı sil
 ```
 
-Paket biçimi ve `manifest.json` alanları: [API.md §9](API.md). Paket, `export-snapshot` çıktısının (≈ 1.240 JSON
-dosyası) deterministik gzip'li tar arşividir; gerçek veriyle ≈ 9 MB (açılmış ≈ 42 MB).
+Paket biçimi ve `manifest.json` alanları: [API.md §9](API.md). Paket, `export-snapshot` çıktısının (≈ 1.000–1.250
+JSON dosyası) deterministik gzip'li tar arşividir; gerçek veriyle ≈ 7–9 MB (açılmış ≈ 35–42 MB). Boyut o gün
+analizi yazılan maç sayısıyla değişir: 7 Aralık 2026 çalıştırmasında 1.028 dosya, 946 maç analizi, 7,4 MB (açılmış
+35 MB); daha önceki bir çalıştırmada 1.240 dosya, 8,6 MB.
 
 ## 2. Her gün ne çalışır, haftada bir ne çalışır
 
@@ -46,9 +48,36 @@ dosyası) deterministik gzip'li tar arşividir; gerçek veriyle ≈ 9 MB (açıl
 | Canlı modeller (`train-live`) | her gün | her gün |
 | `export-snapshot` + `pack-bundle` | her gün | her gün |
 
-Tam hat şu durumlarda çalışır: **Pazartesi** (UTC) günü yapılan her çalıştırma, elle tetiklemede **"Tam yeniden
-hesaplama"**, durum önbelleği boşken (ilk kurulum) ya da gerekli geriye dönük test dosyalarından biri eksikken
-(`daily-update` bunu kendisi denetler). Hat türü `manifest.json` dosyasındaki `pipeline` alanında görünür.
+Tam hat aşağıdakilerden biri varsa çalışır. Hat türü `manifest.json` dosyasındaki `pipeline` alanında, gerekçeler
+çalıştırma özetinde (`daily-update` çıktısının sonundaki JSON: `full_reasons`) görünür:
+
+* **Pazartesi** (UTC) günü yapılan her çalıştırma ya da elle tetiklemede **"Tam yeniden hesaplama"**: iş akışı
+  `--full` verir (gerekçe `--full`).
+* Durum önbelleği boşken ilk kurulum (`ilk kurulum (boş veritabanı)`) ya da gerekli geriye dönük test
+  dosyalarından biri eksikken (`eksik dosya: …`).
+* **Tam hat kaydı** `backend/data/artifacts/full_run.json` yoksa (`tam hat kaydı yok`) ya da okunamıyorsa
+  (`tam hat kaydı okunamadı`).
+* Son başarılı tam hat `--full-max-age-days` günden (varsayılan **6,5**) eskiyse (`son tam hat N gün önce …`):
+  Pazartesi çalıştırması kaçsa ya da başarısız olsa bile örneklem dışı katmanlar en çok yaklaşık bir hafta eski
+  kalır. Yaş, kayıttaki bitiş zamanından ölçülür; Pazartesi biten tam hattan sonraki Pazar çalıştırmasında ≈ 6 gün
+  (tetiklemez), ertesi Pazartesi ≈ 7 gündür (zaten `--full`).
+* **Model kodu değiştiyse** (`model kodu değişti`): `futbol_analiz/{features,model_a,model_b,odds,backtest}`
+  altındaki `.py` dosyalarının (göreli yollar + içerik) SHA-256 parmak izi kayıttakinden farklıdır. Örneklem dışı
+  çıktıları üreten kodu değiştiren bir birleştirmeden sonraki ilk çalıştırma tam hattı kendiliğinden çalıştırır.
+
+Kayıt (`{"completed_at": "<UTC, Z>", "code_fingerprint": "<sha256>", "version": "<paket sürümü>"}`) yalnızca dört
+tam hat adımı da (`model-a-oos` → `odds-research` → `odds-oos` → `model-b-backtest`) başarıyla bitince atomik olarak
+(geçici dosya + yeniden adlandırma) yazılır. Bu adımlardan biri çökerse eski kayıt olduğu gibi kalır ve sonraki
+çalıştırma tam hattı yeniden dener; tam hattan sonraki bir adım (ör. `train-live`) çökerse katmanlar güncel olduğu
+için kayıt yazılmış olur, ama yayın değişmez. Bu son durum yerel kurulum içindir: CI'da durum önbelleği
+(`backend/data` + veritabanı dökümü) yalnızca `daily-update` başarıyla bitince kaydedilir; başarısız bir
+çalıştırmanın yeni katmanları ve kaydı saklanmaz, sonraki çalıştırma önceki başarılı durumdan başlar ve (oradaki
+kayıt yoksa ya da eskiyse) tam hattı yeniden çalıştırır. Yerelde `run-all` iki mod için tam hattı bitirince de kaydı yazar.
+
+> **Bu sürüme geçişten sonraki ilk çalıştırma tam hattır.** Mevcut kurulumlarda (CI durum önbelleği, yerel
+> `backend/data`) kayıt henüz yoktur; bu yüzden güncellemeden sonraki ilk `daily-update` tam hattı bir kez çalıştırır
+> (gerekçe `tam hat kaydı yok`, ≈ 1,5–2,5 saat), sonraki günler yeniden günlük hattır. Model kodunu değiştiren her
+> birleştirmeden sonra da bir kez aynısı olur.
 
 Sonuçları:
 * **Gelecek maçlar** her gün güncel oranlarla ve yeniden eğitilmiş canlı modellerle analiz edilir.
@@ -56,6 +85,19 @@ Sonuçları:
   demişti") ancak sonraki tam hatta üretilir. Anlık görüntüdeki oynanmış maç analizleri, örneklem dışı tahmini
   olan en yeni maçlardır.
 * **Doğrulama** ve **Örüntüler** sayfaları (geriye dönük test, oran araştırması) haftada bir güncellenir.
+* **Sezon geçişi** (her yıl 1 Temmuz): walk-forward katmanları tarihle tanımlıdır (katman Y = [Y-07-01,
+  (Y+1)-07-01)) ve son katman sabit bir yıl değildir: verideki en son **oynanmış** maçın katmanıdır (Model A
+  örneklem dışı tahminleri, oran motoru örneklem dışı çıktıları; oran araştırmasının keşif/holdout pencereleri de
+  buna göre kayar). 1 Temmuz ve sonrası tarihli ilk oynanmış maç veriye girince sonraki tam hat (en geç yaklaşık
+  bir hafta içinde) yeni katmanı da hesaplar; o andan itibaren Model B birleştiricisi yeni sezonun maçlarıyla
+  eğitilir ve canlı LightGBM eğitimi bu maçların Dixon-Coles bileşen değerlerini (`model_a_wf.parquet`) görür.
+  Takvim yılı sezonuyla oynayan ek ligler yazın da oynadığından yeni katman genellikle Temmuz başında yalnızca ek lig
+  maçlarıyla başlar; ana liglerin maçları Ağustos'tan itibaren eklenir. Yalnızca fikstürü olan (henüz maçı
+  oynanmamış) bir katman son katman sayılmaz.
+  `collect-odds` 1 Temmuz'dan itibaren yeni sezonun dosyalarını indirir; football-data henüz yayımlamadıysa dosya
+  "eksik" olarak geçilir, hat durmaz. Gerçek xG'nin hangi lig/sezonda olduğu da sabit yazılmaz, veriden okunur
+  (football-data gerçek xG'yi yalnızca bazı lig/sezon dosyalarında veriyor; bu belge yazılırken 2026/27 ana lig
+  dosyalarında vardı).
 
 Süre: günlük hat tam hattan çok daha kısadır (en uzun adımlar çalışmaz). Tam hat ve ilk kurulum (önbellek boş:
 tüm veri indirilir) ≈ 1,5–2,5 saat sürer; iş için üst sınır 330 dakikadır. Çalıştırma özeti (Actions › çalıştırma ›
@@ -85,7 +127,8 @@ GitHub › **Actions** › **"Futbol Analiz günlük veri"** › **Run workflow*
 
 * **Branch**: varsayılan dal (yalnızca varsayılan dalda yayımlanır; başka dal = deneme).
 * **Tam yeniden hesaplama**: örneklem dışı tahminleri, oran araştırmasını ve geriye dönük testi de yeniden üretir
-  (≈ 1,5–2,5 saat). İşaretlenmezse günlük hat çalışır (Pazartesi ise yine tam hat).
+  (≈ 1,5–2,5 saat). İşaretlenmezse günlük hat çalışır; Pazartesi ise ya da §2'deki kendiliğinden koşullardan biri
+  varsa (tam hat kaydı yok/eski, model kodu değişmiş, dosya eksik) yine tam hat.
 * **Yayımla**: kapatılırsa yalnızca deneme çıktısı (yapıt) üretilir.
 
 Her dalda aynı anda tek çalıştırma olur (`concurrency: futbol-analiz-veri-<dal>`); yenisi öncekinin bitmesini
@@ -106,7 +149,10 @@ python -m futbol_analiz pack-bundle --snapshot /tmp/fa-snapshot --out /tmp/fa-ya
 * **Kullanılan veri**: *Gömülü veri* (APK ile gelen), *İndirilen güncelleme* ya da *Canlı sunucu*; ayrıca verinin
   üretim zamanı, son oynanmış maç tarihi, indirilen paket, sunucudaki son paket ve son denetimin sonucu.
   Gömülü ve indirilen veriden hangisi daha yeniyse (`generated_at`) o kullanılır; indirilen paket etkinken tüm
-  dosyalar ondan okunur, gömülü dosyalarla karıştırılmaz.
+  dosyalar ondan okunur, gömülü dosyalarla karıştırılmaz. Açılışta cihaz deposu (IndexedDB) geç yanıt verirse
+  uygulama 5 sn sonra gömülü veriyi gösterir (gömülü veri yoksa depoyu bir kez daha bekler); depo yanıt verince
+  veri kaynağı kendiliğinden yeniden çözülür ve indirilen pakete yeniden yükleme gerekmeden geçilir. Denetim
+  indirilen paketi silerse (gömülü veri daha yeni ya da paket dosyaları bozuk) açık sayfa da hemen gömülüye döner.
 * **Verileri otomatik güncelle** (varsayılan açık): uygulama açıldığında ve yeniden öne geldiğinde, son denetimin
   üzerinden 20 saat geçtiyse sessizce denetler; daha yeni paket varsa indirir, doğrular ve kurar, ardından
   "Veriler güncellendi" bildirimini gösterir. Hiç veri yoksa (gömülü anlık görüntüsüz CI APK'sının ilk açılışı)
@@ -140,8 +186,16 @@ görünür; **APK'yı indir** doğrudan dosyayı, **Sürüm sayfası** GitHub s�
   denetiminde (otomatik denetim en çok 20 saatte bir; ya da **Şimdi güncelle**) bildirir. Hemen duyurmak için veri
   iş akışını elle tetikleyin.
 * Yeni sürüm için `mobile/package.json` ve `frontend/package.json` içindeki `version` birlikte artırılmalıdır
-  (iş akışı ikisi farklıysa sürüm yayımlamaz). Sürüm artırılmazsa aynı sürümün dosyaları üzerine yazılır ve
-  uygulama bildirim göstermez.
+  (iş akışı ikisi farklıysa sürüm yayımlamaz). **Yayımlanmış bir sürümün APK'sı değiştirilmez:** sürüm
+  artırılmadan yapılan derlemeler yalnızca Actions yapıtı olarak kalır; sürüm adımı "sürüm zaten yayımlanmış; yeni
+  APK için mobile/package.json ve frontend/package.json sürümünü artırın" bildirimiyle atlanır ve uygulama yeni
+  sürüm bildirimi göstermez. Nedeni: derlemeler bayt bayt aynı olmadığından yeniden derlenen APK'nın SHA-256'sı
+  farklıdır; üzerine yazılsaydı manifestteki `app.sha256` (veri iş akışı yayımlanmış APK'dan alır) bir sonraki
+  veri yayınına kadar yanlış olurdu. Sürüm var ama APK'sı yoksa (ör. yarıda kalmış bir çalıştırma) APK ve
+  `.sha256` eklenir; APK'sız kalmış eski `.sha256` ya da yarım yükleme önce silinir.
+* Yayımlanmış bir APK'yı yine de değiştirmek gerekirse (tercih edilen yol sürümü artırmaktır): GitHub'da sürümün
+  APK dosyasını silin, APK iş akışını yeniden çalıştırın, ardından manifestteki SHA-256 hemen düzelsin diye veri
+  iş akışını elle tetikleyin.
 * **Yayın anahtarı oluşturma** (bir kez, depo dışında):
   ```bash
   futbol-analiz/mobile/scripts/make-release-keystore.sh            # varsayılan: ~/anahtarlar/cift-model-futbol-release.jks
@@ -184,6 +238,21 @@ görünür; **APK'yı indir** doğrudan dosyayı, **Sürüm sayfası** GitHub s�
 * **Kaynağın güncellenme sıklığı**: football-data.co.uk dosyalarını sürekli değil, belirli aralıklarla günceller
   (erken oranlar hafta sonu maçları için Cuma, hafta içi maçları için Salı öğleden sonra; sonuçlar maçlardan sonra).
   Bu yüzden "son oynanmış maç" tarihi birkaç gün aynı kalabilir; yine de her gün yeni bir paket yayımlanır.
+* **Paket boyutu**: ≈ 7–9 MB (sıkıştırılmış), ≈ 1.000–1.250 dosya; o gün analizi yazılan maç sayısıyla değişir
+  (bkz. §1). Manifestteki `bundle.size`, `bundle.files` ve `bundle.uncompressed_size` gerçek değerleri verir;
+  çalıştırma özeti de boyutu yazar.
+* **Tam hat beklenmedik bir günde çalıştı**: özetteki `full_reasons` gerekçeyi söyler (§2): `tam hat kaydı yok`
+  (bu sürüme geçişten sonraki ilk çalıştırmada, durum önbelleği yeniden kurulduğunda), `model kodu değişti`
+  (örneklem dışı çıktıları üreten kodu değiştiren bir birleştirmeden sonra), `son tam hat N gün önce` (Pazartesi
+  çalıştırması kaçtıysa ya da başarısız olduysa). Kayıt bozulduysa `backend/data/artifacts/full_run.json`ı silmek
+  yeterlidir: sonraki çalıştırma tam hattı çalıştırıp kaydı yeniden yazar. Yerelde yaş sınırı
+  `daily-update --full-max-age-days <gün>` ile değiştirilebilir (0'dan büyük olmalı).
+* **Sezon geçişinden sonra Doğrulama yeni sezonu göstermiyor** (Temmuz–Ağustos): yeni sezonun katmanı, ilk maçı
+  oynanıp veriye girdikten sonraki ilk tam hatta eklenir (§2). Pazartesiyi beklemeden görmek için iş akışını
+  **"Tam yeniden hesaplama"** ile elle çalıştırın. O zamana kadar yeni sezonun oynanmış maçlarının "modeller bu
+  maçta ne demişti" analizi yoktur; gelecek maçlar her gün analiz edilir. Doğrulama'nın sezon dökümünde bir sezon,
+  o modda en az 100 değerlendirilen maç olunca satır olarak görünür (sezonun ilk haftalarında yeni katman genel
+  sonuçlara girer ama dökümde henüz satırı olmayabilir).
 * **Bağımlılıklar**: `requirements.txt` alt sınırlarla yazılıdır; CI her çalıştırmada en güncel uyumlu sürümleri
   kurar (sürümler günlükte yazılır). Yeni bir kütüphane sürümü hattı bozarsa `requirements.txt`'ye üst sınır ekleyin.
 * **Çalıştırma başarısız olduysa**:

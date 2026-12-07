@@ -241,7 +241,10 @@ export async function probeEmbeddedSnapshot(timeoutMs = 8000): Promise<Meta> {
 
 let activeSnapshot: SnapshotRef | null = null;
 
-/** IndexedDB yanıt vermezse (askıda kalan açılış) gömülü verinin kullanımı engellenmesin diye üst sınır. */
+/**
+ * IndexedDB yanıt vermezse (askıda kalan açılış) gömülü verinin kullanımı engellenmesin diye üst sınır
+ * (gömülü veri yoksa bir kez yinelenir; bkz. resolveSnapshot).
+ */
 const STORE_TIMEOUT_MS = 5000;
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
@@ -281,7 +284,18 @@ export async function resolveSnapshot(timeoutMs = 8000): Promise<{ meta: Meta; r
   try {
     active = await withTimeout(getActiveBundle(), STORE_TIMEOUT_MS);
   } catch {
-    active = null; // IndexedDB yok, açılamadı ya da yanıt vermedi → yalnızca gömülü
+    // IndexedDB yok, açılamadı ya da yanıt vermedi → yalnızca gömülü. Gömülü veri de yoksa (anlık görüntüsüz CI
+    // APK'sı) düşülecek başka kaynak olmadığından yavaş açılan IndexedDB'ye (ör. soğuk açılışta Android WebView)
+    // bir kez daha süre tanınır; gömülü veri varsa beklenmez. Her iki durumda da IndexedDB sonradan yanıt verirse
+    // UpdateManager'ın uzlaştırması veri kaynağını yeniden çözer (indirilen pakete geçilir).
+    active = null;
+    if (!embedded) {
+      try {
+        active = await withTimeout(getActiveBundle(), STORE_TIMEOUT_MS);
+      } catch {
+        active = null;
+      }
+    }
   }
   if (active && (!embedded || compareIsoTimes(active.generated_at, embedded.generated_at) > 0)) {
     try {

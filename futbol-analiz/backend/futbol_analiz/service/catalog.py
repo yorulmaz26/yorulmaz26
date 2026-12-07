@@ -228,6 +228,16 @@ def match_odds_summary(match_id: int, engine=None) -> dict[str, dict[str, int]]:
     return out
 
 
+def _xg_detail(xg_seasons: list[str]) -> str:
+    """Veri kalitesi sayfasının xG satırı: gerçek xG'li sezonlar veriden (lig bazında kapsama `with_xg`)."""
+    if not xg_seasons:
+        return "Veride gerçek xG yok; şut tabanlı tahmin (sxG) kullanılır"
+    where = (f"{xg_seasons[0]} sezonunda" if len(xg_seasons) == 1
+             else f"şu sezonlarda: {', '.join(xg_seasons)}")
+    return (f"Gerçek xG veride yalnızca {where} (lig bazında kapsama tabloda; football-data gerçek xG'yi yalnızca "
+            "bazı lig/sezon dosyalarında veriyor); gerçek xG'si olmayan maçlarda şut tabanlı tahmin (sxG) kullanılır")
+
+
 def data_quality(engine=None) -> dict[str, Any]:
     engine = engine or get_engine()
 
@@ -261,6 +271,10 @@ def data_quality(engine=None) -> dict[str, Any]:
                 "SELECT source_code, started_at, finished_at, status, stats FROM ingest_runs "
                 "ORDER BY id DESC LIMIT 10")).mappings().all()
             counts = {k: conn.execute(text(f"SELECT count(*) FROM {k}")).scalar() for k in ("injuries", "lineups", "weather")}
+            # Gerçek xG'li sezonlar sabit yazılmaz, veriden okunur (yeni sezonun dosyalarında xG varsa eklenir)
+            xg_seasons = sorted(str(r[0]) for r in conn.execute(text(
+                "SELECT DISTINCT m.season FROM matches m JOIN match_stats st ON st.match_id = m.id "
+                "WHERE m.status = 'played' AND st.h_xg IS NOT NULL")))
         from ..features.availability import source_reason
 
         srcs = {x["code"]: x for x in sources(engine)}
@@ -285,7 +299,7 @@ def data_quality(engine=None) -> dict[str, Any]:
             {"key": "stats", "label": "Şut, isabetli şut, korner, faul, kart", "status": "kismi",
              "source": "football-data.co.uk", "detail": "Ana liglerde; ek liglerde yok"},
             {"key": "xg", "label": "xG / xGA", "status": "kismi", "source": "football-data.co.uk",
-             "detail": "Gerçek xG yalnızca 2026/27 sezonunda; önceki sezonlarda şut tabanlı tahmin (sxG) kullanılır"},
+             "detail": _xg_detail(xg_seasons)},
             {"key": "odds", "label": "1X2, Alt/Üst 2.5, Asya handikapı oranları", "status": "ok",
              "source": "football-data.co.uk", "detail": "Erken (Cuma/Salı) ve kapanış; KG oranı yok"},
             {"key": "odds_timeseries", "label": "Oran zaman serisi", "status": "kismi", "source": "Sistem toplayıcısı",

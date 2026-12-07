@@ -3,17 +3,19 @@ tutucularla değiştirilir; paketleme gerçek `bundle.pack` ile, küçük SENTET
 
 Senaryolar: boş veritabanı → ilk kurulum indirmesi + tam hat; dosyalar tamam → günlük hat; --skip-collect;
 --full; eksik örneklem dışı dosya → tam hat; Elo parametresi yoksa ayar; adım hatası → sıfırdan farklı çıkış ve
-yayın değişmez; geçersiz seçenekler → hiçbir adım çalışmadan çıkış kodu 2.
+yayın değişmez; geçersiz seçenekler → hiçbir adım çalışmadan çıkış kodu 2; tam hat kaydı (artifacts/full_run.json)
+yok / eski / bozuk / model kodu değişmiş → tam hat; kayıt yalnızca tam hat başarıyla bitince yazılır.
 """
 from __future__ import annotations
 
 import json
 import shutil
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
-from futbol_analiz import cli
+from futbol_analiz import __version__, cli
 from futbol_analiz.config import Settings, get_settings, set_settings
 
 from .test_bundle import make_snapshot
@@ -64,9 +66,20 @@ def env(tmp_path, monkeypatch):
     set_settings(prev)
 
 
-def _complete_artifacts(art: Path) -> None:
+def _complete_artifacts(art: Path, stamp: bool = True) -> None:
+    """Tüm örneklem dışı dosyalar + Elo parametreleri; `stamp` ise güncel tam hat kaydı (bugün, bu kod)."""
     for n in cli.BACKTEST_ARTIFACTS + ("elo_params.json",):
         (art / n).write_text("{}")
+    if stamp:
+        cli.write_full_run_stamp(art)
+
+
+def _write_stamp(art: Path, *, days_ago: float = 0.0, code: str | None = None) -> bytes:
+    done = datetime.now(timezone.utc) - timedelta(days=days_ago)
+    st = {"completed_at": done.strftime("%Y-%m-%dT%H:%M:%SZ"), "code_fingerprint": code or cli.model_code_fingerprint(),
+          "version": __version__}
+    (art / cli.FULL_RUN_STAMP).write_text(json.dumps(st))
+    return (art / cli.FULL_RUN_STAMP).read_bytes()
 
 
 def _run(env, capsys, *extra: str) -> dict:
@@ -188,3 +201,167 @@ def test_protected_snapshot_out_fails_before_any_step(env, capsys):
         cli.main(["daily-update", "--snapshot-out", str(proj), "--publish-dir", str(env["pub"])])
     assert e.value.code == 2 and env["calls"] == []
     assert "Anlık görüntü yazılmadı" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------- tam hat kaydı (artifacts/full_run.json)
+
+def _stamp(env) -> dict:
+    return json.loads((env["art"] / cli.FULL_RUN_STAMP).read_text())
+
+
+def test_missing_stamp_runs_chain_once_and_writes_stamp(env, capsys):
+    # mevcut kurulum (dosyalar tam) ama kayıt yok: bu değişiklikten sonraki ilk çalıştırma tam hattı bir kez çalıştırır
+    _complete_artifacts(env["art"], stamp=False)
+    before = datetime.now(timezone.utc).replace(microsecond=0)
+    res = _run(env, capsys)
+    assert env["calls"] == ["init-db", "collect-odds", "features(tune=False)", *CHAIN, "train-live", "export-snapshot"]
+    assert res["pipeline"] == "full" and res["full_reasons"] == ["tam hat kaydı yok"]
+    st = _stamp(env)
+    assert set(st) == {"completed_at", "code_fingerprint", "version"}
+    assert st["code_fingerprint"] == cli.model_code_fingerprint() and len(st["code_fingerprint"]) == 64
+    assert st["version"] == __version__ and st["completed_at"].endswith("Z")
+    done = datetime.strptime(st["completed_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    assert before <= done <= datetime.now(timezone.utc)
+    assert res["full_run_completed_at"] == st["completed_at"]
+    assert not list(env["art"].glob(".*.tmp-*"))  # atomik yazım geçici dosya bırakmaz
+    # ertesi gün: kayıt güncel → günlük hat
+    env["calls"].clear()
+    res2 = _run(env, capsys)
+    assert env["calls"] == ["init-db", "collect-odds", "features(tune=False)", "train-live", "export-snapshot"]
+    assert res2["pipeline"] == "daily" and res2["full_reasons"] == []
+    assert res2["full_run_completed_at"] == st["completed_at"]
+
+
+def test_old_stamp_runs_chain(env, capsys):
+    _complete_artifacts(env["art"], stamp=False)
+    _write_stamp(env["art"], days_ago=7)
+    res = _run(env, capsys)
+    assert env["calls"] == ["init-db", "collect-odds", "features(tune=False)", *CHAIN, "train-live", "export-snapshot"]
+    assert len(res["full_reasons"]) == 1 and res["full_reasons"][0].startswith("son tam hat 7.0 gün önce")
+    assert "sınır 6.5 gün" in res["full_reasons"][0]
+    done = datetime.strptime(_stamp(env)["completed_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    assert datetime.now(timezone.utc) - done < timedelta(minutes=5)  # yeni kayıt yazıldı
+
+
+def test_stamp_age_limit_is_configurable(env, capsys):
+    _complete_artifacts(env["art"], stamp=False)
+    _write_stamp(env["art"], days_ago=6)  # varsayılan sınırın (6,5 gün) altında
+    assert _run(env, capsys)["pipeline"] == "daily"
+    env["calls"].clear()
+    res = _run(env, capsys, "--full-max-age-days", "2")
+    assert res["pipeline"] == "full" and res["full_reasons"][0].startswith("son tam hat 6.0 gün önce")
+    assert "sınır 2 gün" in res["full_reasons"][0]
+
+
+def test_code_change_runs_chain(env, capsys):
+    _complete_artifacts(env["art"], stamp=False)
+    _write_stamp(env["art"], code="0" * 64)
+    res = _run(env, capsys)
+    assert env["calls"] == ["init-db", "collect-odds", "features(tune=False)", *CHAIN, "train-live", "export-snapshot"]
+    assert res["full_reasons"] == ["model kodu değişti"]
+    assert _stamp(env)["code_fingerprint"] == cli.model_code_fingerprint()
+
+
+@pytest.mark.parametrize("content", ["{bozuk", "[]", json.dumps({"completed_at": "dün", "code_fingerprint": "x"}),
+                                     json.dumps({"completed_at": "2026-12-01T00:00:00Z"})])
+def test_unreadable_stamp_runs_chain(env, capsys, content):
+    _complete_artifacts(env["art"], stamp=False)
+    (env["art"] / cli.FULL_RUN_STAMP).write_text(content)
+    res = _run(env, capsys)
+    assert res["pipeline"] == "full" and res["full_reasons"] == ["tam hat kaydı okunamadı"]
+    assert _stamp(env)["code_fingerprint"] == cli.model_code_fingerprint()
+
+
+@pytest.mark.parametrize("failing", CHAIN)
+def test_stamp_written_only_after_chain_succeeds(env, capsys, failing):
+    # kayıt yok: tam hattın herhangi bir adımı çökerse kayıt yazılmaz (sonraki çalıştırma tam hattı yeniden dener)
+    _complete_artifacts(env["art"], stamp=False)
+    env["fail"] = failing
+    with pytest.raises(RuntimeError):
+        _run(env, capsys)
+    assert not (env["art"] / cli.FULL_RUN_STAMP).exists()
+    assert env["calls"][-1] == failing and "train-live" not in env["calls"]
+    # eski kayıt varken (yaş kuralı) çöken tam hat eski kaydı değiştirmez
+    env["calls"].clear()
+    old = _write_stamp(env["art"], days_ago=8)
+    with pytest.raises(RuntimeError):
+        _run(env, capsys)
+    assert (env["art"] / cli.FULL_RUN_STAMP).read_bytes() == old
+    # adım düzelince kayıt yazılır ve sonraki gün günlük hat çalışır
+    env["fail"], env["calls"][:] = None, []
+    assert _run(env, capsys)["pipeline"] == "full"
+    assert _stamp(env)["completed_at"] != json.loads(old)["completed_at"]
+    env["calls"].clear()
+    assert _run(env, capsys)["pipeline"] == "daily"
+
+
+def test_stamp_kept_when_later_step_fails(env, capsys):
+    # tam hat (örneklem dışı katmanlar) başarıyla bitti, sonraki adım çöktü: katmanlar günceldir, kayıt yazılmış olur;
+    # yayın değişmez, ertesi gün tam hat yeniden çalışmaz
+    _complete_artifacts(env["art"], stamp=False)
+    env["fail"] = "train-live"
+    with pytest.raises(RuntimeError):
+        _run(env, capsys)
+    assert env["calls"][-2:] == ["model-b-backtest", "train-live"]
+    assert _stamp(env)["code_fingerprint"] == cli.model_code_fingerprint()
+    assert not (env["pub"] / "manifest.json").exists()
+    env["fail"], env["calls"][:] = None, []
+    assert _run(env, capsys)["pipeline"] == "daily"
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "nan"])
+def test_invalid_full_max_age_fails_before_any_step(env, capsys, value):
+    with pytest.raises(SystemExit) as e:
+        cli.main(["daily-update", "--snapshot-out", str(env["snap"]), "--publish-dir", str(env["pub"]),
+                  "--full-max-age-days", value])
+    assert e.value.code == 2 and env["calls"] == []
+    assert "--full-max-age-days" in capsys.readouterr().err
+
+
+def test_model_code_fingerprint_covers_model_packages(tmp_path):
+    root = tmp_path / "paket"
+    for d in cli.FULL_RUN_CODE_DIRS:
+        (root / d).mkdir(parents=True)
+        (root / d / "a.py").write_text(f"# {d}\n")
+    (root / "odds" / "alt").mkdir()
+    (root / "odds" / "alt" / "b.py").write_text("x = 1\n")
+    (root / "service").mkdir()
+    (root / "service" / "s.py").write_text("y = 1\n")
+    fp = cli.model_code_fingerprint(root)
+    assert fp == cli.model_code_fingerprint(root) and len(fp) == 64
+    (root / "service" / "s.py").write_text("y = 2\n")  # kapsam dışı paket: değişmez
+    (root / "model_a" / "notlar.txt").write_text("z")   # .py olmayan dosya: değişmez
+    assert cli.model_code_fingerprint(root) == fp
+    (root / "odds" / "alt" / "b.py").write_text("x = 2\n")  # alt dizindeki .py: değişir
+    fp2 = cli.model_code_fingerprint(root)
+    assert fp2 != fp
+    (root / "backtest" / "a.py").rename(root / "backtest" / "c.py")  # yalnızca ad değişikliği de sayılır
+    assert cli.model_code_fingerprint(root) != fp2
+    # gerçek paket: tüm kapsamdaki dizinler var
+    real = Path(cli.__file__).resolve().parent
+    assert all((real / d).is_dir() for d in cli.FULL_RUN_CODE_DIRS)
+
+
+def test_run_all_writes_stamp_only_for_both_modes(env, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "_features", lambda args: env["calls"].append("features"))
+    cli.main(["run-all", "--skip-ingest", "--modes", "early"])
+    assert env["calls"] == ["init-db", "features", *CHAIN, "train-live"]
+    assert not (env["art"] / cli.FULL_RUN_STAMP).exists()  # tek mod: kapanış katmanları yeniden üretilmedi
+    env["calls"].clear()
+    env["fail"] = "model-b-backtest"
+    with pytest.raises(RuntimeError):
+        cli.main(["run-all", "--skip-ingest"])
+    assert not (env["art"] / cli.FULL_RUN_STAMP).exists()
+    env["fail"], env["calls"][:] = None, []
+    cli.main(["run-all", "--skip-ingest"])
+    assert _stamp(env)["code_fingerprint"] == cli.model_code_fingerprint()
+    assert cli.full_run_reasons(env["art"], cli.DEFAULT_FULL_MAX_AGE_DAYS) == []
+
+
+def test_min_app_version_default_single_source():
+    from futbol_analiz.bundle import DEFAULT_MIN_APP_VERSION
+
+    p = cli.build_parser()
+    for cmd in (["pack-bundle", "--snapshot", "a", "--out", "b"], ["daily-update", "--snapshot-out", "a",
+                                                                    "--publish-dir", "b"]):
+        assert p.parse_args(cmd).min_app_version == DEFAULT_MIN_APP_VERSION
