@@ -119,7 +119,8 @@ tahmini yok) ya da beklenmeyen sunucu hatası — hepsinde Türkçe `detail` met
       {"key": "injuries", "label": "Sakatlık / cezalı oyuncular",
        "reason": "API-Football: kaynak bu kurulumda denetlenmedi ya da yapılandırılmadı (...). Bu maç için sakatlık/ceza kaydı yok."},
       {"key": "lineups", ...}, {"key": "weather", ...}
-      // gerçek xG'si olmayan maçlarda ayrıca {"key": "xg", ...} (2026/27 öncesi; EC, SC1–SC3 ve ek ligler)
+      // gerçek xG'si olmayan maçlarda ayrıca {"key": "xg", ...}; hangi lig/sezonda gerçek xG olduğu veriden okunur
+      // (bugünkü veride yalnızca 2026/27 ana ligleri; EC, SC1–SC3 ve ek liglerde hiç yok)
     ]
   },
 
@@ -237,7 +238,7 @@ tahmini yok) ya da beklenmeyen sunucu hatası — hepsinde Türkçe `detail` met
     "items": [   // key alanı tekildir (aynı anahtar birleştirilir)
       {"key": "history", "label": "Takım geçmişi", "status": "ok", "detail": "Ev: 811 maç, Deplasman: 811 maç (...)"},
       {"key": "stats", "label": "Maç istatistikleri (şut vb.)", "status": "ok", "detail": "Mevcut"},
-      {"key": "xg", "label": "xG", "status": "ok", "detail": "Gerçek xG (2026/27 kaynak verisi)"},
+      {"key": "xg", "label": "xG", "status": "ok", "detail": "Gerçek xG (kaynak verisi)"},
       {"key": "odds", "label": "Oranlar", "status": "ok", "detail": "7 şirketten erken oran + 2 toplu kaynak (piyasa ortalaması/en yüksek)"},
       {"key": "model_b", "label": "Model B", "status": "ok", "detail": "Hesaplandı; bu lig erken modda geriye dönük testte değerlendirildi (...)"},
       {"key": "similar", "label": "Benzer tarihsel maçlar", "status": "ok", "detail": "Etkin örnek sayısı ≈ 50"},

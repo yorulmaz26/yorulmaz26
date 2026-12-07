@@ -150,9 +150,11 @@ python -m futbol_analiz pack-bundle --snapshot /tmp/fa-snapshot --out /tmp/fa-ya
   üretim zamanı, son oynanmış maç tarihi, indirilen paket, sunucudaki son paket ve son denetimin sonucu.
   Gömülü ve indirilen veriden hangisi daha yeniyse (`generated_at`) o kullanılır; indirilen paket etkinken tüm
   dosyalar ondan okunur, gömülü dosyalarla karıştırılmaz. Açılışta cihaz deposu (IndexedDB) geç yanıt verirse
-  uygulama 5 sn sonra gömülü veriyi gösterir (gömülü veri yoksa depoyu bir kez daha bekler); depo yanıt verince
-  veri kaynağı kendiliğinden yeniden çözülür ve indirilen pakete yeniden yükleme gerekmeden geçilir. Denetim
-  indirilen paketi silerse (gömülü veri daha yeni ya da paket dosyaları bozuk) açık sayfa da hemen gömülüye döner.
+  uygulama 5 sn sonra gömülü veriyi gösterir; gömülü veri yoksa depoyu 5 sn daha bekler, yine yanıt gelmezse "veri
+  yok" uyarısı görünür. Depo sonradan yanıt verince veri kaynağı kendiliğinden yeniden çözülür ve indirilen paket
+  (gömülüden yeniyse) yeniden yükleme gerekmeden kullanılır. Denetim indirilen paketi silerse (gömülü veri daha
+  yeni ya da paket dosyaları bozuk) açık sayfa da hemen gömülü veriye döner; sunucudaki paket gömülü veriden
+  yeniyse (ya da gömülü veri yoksa) aynı denetimde indirilip kurulur.
 * **Verileri otomatik güncelle** (varsayılan açık): uygulama açıldığında ve yeniden öne geldiğinde, son denetimin
   üzerinden 20 saat geçtiyse sessizce denetler; daha yeni paket varsa indirir, doğrular ve kurar, ardından
   "Veriler güncellendi" bildirimini gösterir. Hiç veri yoksa (gömülü anlık görüntüsüz CI APK'sının ilk açılışı)
@@ -170,7 +172,7 @@ Güvenlik ve sağlamlık: paket boyutu ve SHA-256'sı manifestle, `meta.json` (`
 `generated_at` manifestle aynı) ve `leagues.json` içerikle karşılaştırılır. Dosyalar yeni bir IndexedDB yuvasına
 yazılır ve etkin paket ancak hepsi yazıldıktan sonra çevrilir: başarısız bir güncelleme mevcut veriyi bozmaz,
 hata yalnızca bu kartta gösterilir. Manifestteki `min_app_version` yüklü sürümden yeniyse paket kurulmaz ve
-"Yeni veri paketi bu uygulama sürümüyle uyumsuz" uyarısı çıkar. Her güncelleme ≈ 9 MB indirir.
+"Yeni veri paketi bu uygulama sürümüyle uyumsuz" uyarısı çıkar. Her güncelleme ≈ 7–9 MB indirir.
 
 **Yeni APK bildirimi**: manifestteki `app.version` yüklü sürümden yeniyse kartta "Yeni uygulama sürümü yayımlandı"
 görünür; **APK'yı indir** doğrudan dosyayı, **Sürüm sayfası** GitHub sürümünü açar (APK'nın SHA-256'sı da yazılır).
@@ -187,9 +189,10 @@ görünür; **APK'yı indir** doğrudan dosyayı, **Sürüm sayfası** GitHub s�
   iş akışını elle tetikleyin.
 * Yeni sürüm için `mobile/package.json` ve `frontend/package.json` içindeki `version` birlikte artırılmalıdır
   (iş akışı ikisi farklıysa sürüm yayımlamaz). **Yayımlanmış bir sürümün APK'sı değiştirilmez:** sürüm
-  artırılmadan yapılan derlemeler yalnızca Actions yapıtı olarak kalır; sürüm adımı "sürüm zaten yayımlanmış; yeni
-  APK için mobile/package.json ve frontend/package.json sürümünü artırın" bildirimiyle atlanır ve uygulama yeni
-  sürüm bildirimi göstermez. Nedeni: derlemeler bayt bayt aynı olmadığından yeniden derlenen APK'nın SHA-256'sı
+  artırılmadan yapılan derlemeler yalnızca Actions yapıtı olarak kalır; sürüm adımı "futbol-analiz-v<sürüm> sürümü
+  zaten yayımlanmış; APK dosyaları değiştirilmedi. Yeni APK için mobile/package.json ve frontend/package.json
+  sürümünü artırın." bildirimiyle (çalıştırma özetine de yazılır) atlanır ve uygulama yeni sürüm bildirimi
+  göstermez. Nedeni: derlemeler bayt bayt aynı olmadığından yeniden derlenen APK'nın SHA-256'sı
   farklıdır; üzerine yazılsaydı manifestteki `app.sha256` (veri iş akışı yayımlanmış APK'dan alır) bir sonraki
   veri yayınına kadar yanlış olurdu. Sürüm var ama APK'sı yoksa (ör. yarıda kalmış bir çalıştırma) APK ve
   `.sha256` eklenir; APK'sız kalmış eski `.sha256` ya da yarım yükleme önce silinir.

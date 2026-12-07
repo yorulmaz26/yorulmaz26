@@ -975,6 +975,41 @@ async function main() {
     }
   });
 
+  await test("güncelleme: gömülü veri yokken IndexedDB 5–10 sn geç yanıt verirse 'veri yok' gösterilmeden indirilen paket kullanılır", async () => {
+    const manifestUrl = scenario("yavas-idb-yineleme");
+    const { context, page, errors } = await newContext(browser, DESKTOP, {
+      apiDown: true,
+      snapshotMissing: true,
+      update: { url: manifestUrl },
+    });
+    try {
+      await page.goto(`${url}/`);
+      await page.locator('[data-testid="update-notice"]').waitFor({ timeout: T });
+      await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+      // Sayfa boyunca "veri yok" uyarısının bir an bile görünüp görünmediği kaydedilir (yeniden yüklemede de).
+      await page.addInitScript(() => {
+        const id = setInterval(() => {
+          if ((document.body?.innerText ?? "").includes("Veri kaynağı bulunamadı")) window.__e2eVeriYokGoruldu = true;
+        }, 50);
+        window.addEventListener("pagehide", () => clearInterval(id));
+      });
+      // IndexedDB 7,5 sn geç yanıt verir: ilk 5 sn'lik bekleme dolar, gömülü veri olmadığından resolveSnapshot depoyu
+      // bir kez daha bekler ve indirilen paketi doğrudan seçer. Yineleme olmasaydı 5 sn'de "Veri kaynağı bulunamadı"
+      // görünür, ardından "hiç veri yok" denetimi yapılırdı.
+      await delayNextIdbOpen(page, 7500);
+      await page.reload();
+      await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner), `şerit metni: ${banner}`);
+      assert(!(await page.evaluate(() => window.__e2eVeriYokGoruldu === true)), "arada 'veri yok' uyarısı görünmemeli");
+      assert(manifestHits("yavas-idb-yineleme") === 1, `ikinci açılışta denetim olmamalı (${manifestHits("yavas-idb-yineleme")})`);
+      assert(bundleHits("yavas-idb-yineleme") === 1, `paket yeniden indirilmemeli (${bundleHits("yavas-idb-yineleme")})`);
+      assertNoErrors(errors, [/\/api\//, /\/snapshot\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
   await test("güncelleme: denetim kullanılan indirilen paketi silerse (gömülü veri daha yeni) sayfa yeniden yüklemeden gömülüye geçer", async () => {
     const manifestUrl = scenario("gomulu-yeni-acik");
     const sc = { apiDown: true, update: { url: manifestUrl, auto: false } };

@@ -159,7 +159,8 @@ karşılaştırması ve örüntüler arayüzdeki **Doğrulama** ve **Örüntüle
 
 * Sakatlık / ceza / ilk 11, hava durumu ve geçmiş sezonlar için gerçek xG kaynakları bu kurulumda yapılandırılmadı
   (veritabanında durum "denetlenmedi"); modeller bu değişkenleri **içermez** ve her analizde "Kullanılamayan
-  değişkenler" olarak listelenir. Gerçek xG yalnızca 2026/27 ana lig dosyalarında var (EC, SC1–SC3 hariç).
+  değişkenler" olarak listelenir. Gerçek xG'nin hangi lig/sezonlarda olduğu veriden okunur; bugünkü veride yalnızca 2026/27 ana lig dosyalarında var
+  (EC, SC1–SC3 hariç).
 * Hücum verimliliği yalnızca isabet oranıyla yaklaşık temsil edilir; Asya handikapı oranları toplanır ama
   kullanılmaz.
 * football-data.co.uk gerçek açılış oranı ve oran zaman serisi yayınlamaz: "erken" oranlar maçtan 1–4 gün önce

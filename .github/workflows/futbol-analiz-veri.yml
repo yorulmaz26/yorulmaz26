@@ -7,9 +7,11 @@ name: Futbol Analiz günlük veri
 #                                                                         ─► uygulama (Ayarlar › Güncellemeler)
 #
 # * Her gün (zamanlanmış) günlük hat: oranlar/sonuçlar toplanır, özellikler ve canlı modeller yeniden üretilir,
-#   anlık görüntü paketlenir. Pazartesi (UTC) ya da elle "Tam yeniden hesaplama" seçilirse tam hat da çalışır
-#   (model-a-oos → oran araştırması → oran OOS → geriye dönük test). Önbellek boşsa (ilk çalıştırma ya da 7 gün
-#   kullanılmayan önbellek silindiyse) her şey sıfırdan kurulur: ~1,5–2,5 saat.
+#   anlık görüntü paketlenir. Tam hat (model-a-oos → oran araştırması → oran OOS → geriye dönük test, ~1,5–2,5 saat)
+#   şu durumlarda da çalışır: Pazartesi (UTC); elle "Tam yeniden hesaplama"; önbellek boş (ilk çalıştırma ya da 7 gün
+#   kullanılmayan önbellek silindiyse → her şey sıfırdan kurulur); son başarılı tam hat kaydı
+#   (artifacts/full_run.json) yok ya da 6,5 günden eski; örneklem dışı çıktıları üreten model kodu değişmiş.
+#   Bu son üçünü daily-update kendisi denetler; nedenler çalıştırma özetinde "full_reasons" olarak yazılır.
 # * Durum (backend/data + pg_dump) actions/cache ile çalıştırmadan çalıştırmaya taşınır; yalnızca başarılı
 #   çalıştırma kaydeder, aynı daldaki eski durum önbellekleri silinir.
 # * Yayın yalnızca varsayılan dalda yapılır (futbol-analiz-veri dalı tek commit olarak zorla itilir). Başka bir
