@@ -129,6 +129,7 @@ def _export_into(out_dir: Path, analysis, lgs: list[dict[str, Any]], *, played_p
     # Oynanmış maç analizi yalnızca Model A örneklem dışı tahmini varsa üretilebilir (available_ids). Son N oynanmış
     # maç alınsaydı, günlük hatta henüz tam hattan geçmemiş yeni maçların hepsi başarısız olurdu; bu yüzden sınırlı
     # bir pencere (son max(200, 20·N) maç) taranır ve tahmini olan en yeni N maç seçilir.
+    played_analyses = max(0, int(played_analyses))  # negatif değer dilimde "sondan N hariç hepsi" olurdu
     oos_ids = analysis.available_ids() if played_analyses else set()
     window = max(200, played_analyses * 20)
     for lg in lgs:

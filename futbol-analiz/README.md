@@ -18,7 +18,8 @@ testlerle ölçülen bir futbol olasılık sistemi.
 * [docs/VERI_KAYNAKLARI.md](docs/VERI_KAYNAKLARI.md) — hangi değişken hangi kaynaktan, hangileri **yok**, lisans notları
 * [docs/VERITABANI.md](docs/VERITABANI.md) — PostgreSQL şeması
 * [docs/DOGRULAMA.md](docs/DOGRULAMA.md) — geriye dönük test protokolü, metrikler, çoklu test kontrolü
-* [docs/API.md](docs/API.md) — FastAPI sözleşmesi ve statik anlık görüntü biçimi
+* [docs/API.md](docs/API.md) — FastAPI sözleşmesi, statik anlık görüntü ve günlük veri paketi biçimi
+* [docs/GUNCELLEME.md](docs/GUNCELLEME.md) — günlük otomatik veri güncellemesi (GitHub Actions → uygulama)
 * [mobile/README.md](mobile/README.md) — Android APK
 
 ## Dizinler
@@ -76,6 +77,8 @@ Docker ile: `docker compose up -d` ve ardından `docker compose run --rm api pyt
 | `train-live` | Güncel verilerle canlı Model A, oran motoru ve Model B birleştiricisi |
 | `analyze <maç_id> [--mode early\|closing]` | Tek maç analizi (API yanıtının aynısı) |
 | `export-snapshot --out <dizin>` | APK / sunucusuz mod için statik anlık görüntü |
+| `pack-bundle --snapshot <dizin> --out <yayın dizini>` | Anlık görüntüyü uygulamanın indirdiği pakete çevirir (`manifest.json` + `bundles/`) |
+| `daily-update --snapshot-out <dizin> --publish-dir <dizin> [--full]` | Günlük hat (CI): veri toplama → özellikler → [tam hat] → canlı modeller → anlık görüntü → paket |
 | `collect-api-football`, `collect-weather`, `import-xg`, `import-venues` | Ek kaynak bağlayıcıları (bkz. docs/VERI_KAYNAKLARI.md) |
 | `serve` | FastAPI sunucusu |
 
@@ -87,6 +90,16 @@ görünür. Geriye dönük test de yalnızca tam yeniden çalıştırmada günce
 toplama ve anlık görüntüyü daraltır; modeller ve geriye dönük test veritabanındaki tüm liglerle çalışır.
 Çalışan API sunucusu model dosyaları değiştiğinde onları kendiliğinden yeniden yükler (dosyalar atomik yazılır;
 yeniden yükleme başarısız olursa önceki modellerle hizmet sürer).
+
+## Günlük otomatik güncelleme
+
+Uygulamanın verisi sunucu gerekmeden her gün güncellenir: GitHub Actions iş akışı
+(`.github/workflows/futbol-analiz-veri.yml`) her sabah football-data.co.uk'tan yeni sonuç ve oranları toplar,
+canlı modelleri yeniden eğitir (Pazartesi günleri örneklem dışı tahminleri ve geriye dönük testi de yeniden üretir),
+anlık görüntüyü paketler ve herkese açık `futbol-analiz-veri` dalında yayımlar. Uygulama paketi kendiliğinden
+indirir, SHA-256 ile doğrular ve kullanır; **Ayarlar › Güncellemeler**'den elle de güncellenebilir. Yayın anahtarı
+tanımlıysa yeni APK sürümleri GitHub sürümü olarak yayımlanır ve uygulamada bildirilir. Etkinleştirme, elle
+tetikleme, gizlilik ve sorun giderme: [docs/GUNCELLEME.md](docs/GUNCELLEME.md).
 
 ## Gerçek veriyle ilk sonuçlar (6 Aralık 2026 itibarıyla)
 

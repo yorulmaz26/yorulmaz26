@@ -98,7 +98,8 @@ export function buildBundle(files, generatedAt, { styles = {}, globalPax = true,
     sha256: crypto.createHash("sha256").update(gz).digest("hex"),
     size: gz.length,
     files: entries.length,
-    uncompressedSize: entries.reduce((a, e) => a + e.data.length, 0),
+    // arka uçla aynı anlam: gzip açıldıktan sonraki tar akışının bayt sayısı
+    uncompressedSize: tar.length,
     stamp,
     path: `bundles/fa-${stamp}.tar.gz`,
   };

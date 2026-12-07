@@ -406,3 +406,29 @@ snapshot/data-quality.json            (§8)
 Erken mod zorunludur. Çıktı önce geçici bir dizine yazılır; yalnızca başarıyla biterse eski anlık görüntünün yerine
 geçer. Proje/depo kökü, ev dizini ve önceki bir anlık görüntü olmayan dolu dizinler (`--force` verilmedikçe) hedef
 olarak reddedilir; analizlerin yarısından fazlası başarısız olursa anlık görüntü yazılmaz (çıkış kodu 2).
+
+**Günlük veri paketi** ([GUNCELLEME.md](GUNCELLEME.md)): `python -m futbol_analiz pack-bundle --snapshot <anlık görüntü>
+--out <yayın dizini>` (ya da tüm hattı çalıştıran `daily-update`) anlık görüntüyü uygulamanın indirdiği pakete çevirir.
+Yayın dizini = `futbol-analiz-veri` dalının içeriği:
+```
+manifest.json                      (biçim 1; aşağıda)
+bundles/fa-<DAMGA>.tar.gz          güncel paket + en çok bir önceki (DAMGA = generated_at, ör. 20261206T152959Z)
+README.md                          dalın açıklaması (otomatik üretilir)
+```
+Paket, yukarıdaki dosyaların (aynı göreli yollarla) gzip'li POSIX ustar tar arşividir: yalnızca düzenli dosyalar,
+yola göre sıralı, kip 0644, mtime = `generated_at`; aynı anlık görüntü → bayt bayt aynı paket. `meta.json`
+(`data_mode = "snapshot"`) ve boş olmayan `leagues.json` zorunludur.
+```json
+{"format": 1, "kind": "futbol-analiz-veri", "version": "20261206T152959Z",
+ "generated_at": "2026-12-06T15:29:59Z", "data_cutoff": "2026-12-04", "models_trained_at": "2026-12-06T15:27:20Z",
+ "snapshot_stats": {"leagues": 38, "analyses": 1158, "n_failed": 0}, "min_app_version": "0.2.0",
+ "bundle": {"path": "bundles/fa-20261206T152959Z.tar.gz", "size": 8647705, "sha256": "<64 onaltılık>",
+            "files": 1240, "uncompressed_size": 42240000},
+ "published_at": "2026-12-06T16:00:00Z", "pipeline": "daily",
+ "app": null}
+```
+`bundle.path` manifest adresine göredir. Daha yeni veri = daha büyük `generated_at`. `pipeline`: `daily` (günlük hat)
+ya da `full` (örneklem dışı tahminler ve geriye dönük test de yeniden üretildi). `app`: en yeni yayın anahtarlı APK
+(`{"version", "url", "page", "sha256", "published_at"}`) ya da `null`. `min_app_version` yüklü uygulamadan yeniyse
+uygulama paketi kurmaz. Yayındaki manifest daha yeni veri gösteriyorsa (`generated_at` ya da `data_cutoff` daha büyük)
+`pack-bundle` yazmayı reddeder (`--force` hariç, çıkış kodu 2).

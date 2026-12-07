@@ -106,3 +106,6 @@ def test_played_analyses_zero_exports_only_upcoming(tmp_path, fake):
     state["oos"] = {1000 - i for i in range(400)}
     _, stats = _export(tmp_path, svc, played_analyses=0)
     assert stats["analyses"] == 2 and {mid for mid, _ in state["calls"]} == {5001}
+    # Negatif değer 0 sayılır (dilimde "sondan N hariç hepsi" olup yüzlerce analiz üretmez)
+    _, stats = _export(tmp_path / "neg", svc, played_analyses=-5)
+    assert stats["analyses"] == 2 and {mid for mid, _ in state["calls"]} == {5001}

@@ -4,8 +4,10 @@ Next.js arayüzünün statik çıktısı (`frontend/out`) [Capacitor](https://ca
 uygulamasına paketlenir. Uygulama iki veri modunda çalışır (bkz. [docs/MIMARI.md §8](../docs/MIMARI.md)):
 
 1. **Canlı** — Ayarlar sayfasında girdiğiniz sunucudaki API'den (ör. `http://192.168.1.20:8000`) veri çeker.
-2. **Anlık görüntü** — derleme anında gerçek veriyle üretilmiş JSON paketi APK'ya gömülür; sunucu olmadan
-   incelenebilir. Paketin üretim tarihi arayüzde açıkça gösterilir ([docs/API.md §9](../docs/API.md)).
+2. **Anlık görüntü** — gerçek veriyle üretilmiş JSON paketi; sunucu olmadan incelenebilir. Paket APK'ya
+   gömülebilir ve uygulama onu **her gün kendiliğinden günceller**: GitHub Actions'ın yayımladığı günlük paketi
+   indirir, doğrular ve kullanır ([docs/GUNCELLEME.md](../docs/GUNCELLEME.md)). Paketin üretim tarihi arayüzde
+   açıkça gösterilir ([docs/API.md §9](../docs/API.md)).
 
 | | |
 |---|---|
@@ -48,7 +50,9 @@ Betik sırasıyla şunları yapar:
 6. APK'yı `dist/cift-model-futbol-<sürüm>-debug.apk` olarak kopyalar ve yanına `.sha256` yazar.
 
 Sürüm `mobile/package.json` içindeki `version` alanından gelir (`versionName`); `versionCode` =
-`major*10000 + minor*100 + patch` (ör. 0.1.0 → 100). Yeni bir sürüm yayımlarken `version`'ı artırın.
+`major*10000 + minor*100 + patch` (ör. 0.2.0 → 200). Yeni bir sürüm yayımlarken `version`'ı
+`frontend/package.json` ile **birlikte** artırın: uygulamanın gösterdiği ve yeni sürüm bildirimiyle karşılaştırdığı
+sürüm frontend'inkidir.
 
 Seçenekler:
 
@@ -84,8 +88,26 @@ cd ../mobile
 ```
 
 Betik `meta.json`'ın varlığını ve `data_mode = "snapshot"` olduğunu denetler, üretim tarihini yazdırır.
-Anlık görüntü yalnızca `mobile/www` kopyasına eklenir; `frontend/out` kirlenmez. Anlık görüntü
-derleme anının verisidir — güncel analiz için yeniden üretip APK'yı yeniden derleyin ya da canlı modu kullanın.
+Anlık görüntü yalnızca `mobile/www` kopyasına eklenir; `frontend/out` kirlenmez. Gömülü anlık görüntü derleme
+anının verisidir ve yalnızca başlangıç noktasıdır: otomatik güncelleme açıkken (varsayılan) uygulama daha yeni
+günlük paketi indirir ve onu kullanır. Gömülü anlık görüntü olmadan derlenen APK (ör. CI) veriyi ilk açılışta indirir.
+
+## Veri güncellemeleri
+
+Uygulamadaki **Ayarlar › Güncellemeler** kartı:
+
+* **Verileri otomatik güncelle** (varsayılan açık): açılışta ve uygulama yeniden öne geldiğinde, son denetimden
+  20 saat geçtiyse günlük paketi sessizce denetler, daha yeniyse indirir, boyut + SHA-256 ile doğrular ve kurar.
+* **Şimdi güncelle**: elle denetim (ilerleme: indiriliyor %, doğrulanıyor, açılıyor, kaydediliyor).
+* **Gömülü veriye dön**: indirilen paketi siler (gömülü anlık görüntüsü olmayan derlemede veri, sonraki güncellemeye
+  kadar gösterilemez).
+* **Gelişmiş: güncelleme adresi**: manifest adresi; varsayılan
+  `https://raw.githubusercontent.com/yorulmaz26/yorulmaz26/futbol-analiz-veri/manifest.json`. Derlemede
+  `NEXT_PUBLIC_UPDATE_URL` ortam değişkeniyle değiştirilebilir (CI bunu derlendiği deponun adresiyle verir).
+* Yeni bir APK sürümü yayımlandığında kartta **Yeni uygulama sürümü** bildirimi ve indirme bağlantısı görünür.
+
+Uygulama güncellemeleri için internet gerekir (her güncelleme ≈ 9 MB); indirilen veri cihazda (IndexedDB) saklanır
+ve çevrimdışı da kullanılır. Veri üretimi, yayın ve sorun giderme: [docs/GUNCELLEME.md](../docs/GUNCELLEME.md).
 
 ## Telefona yükleme
 
@@ -117,13 +139,16 @@ Notlar:
 * Android, bir uygulamanın güncellemesini **yalnızca aynı anahtarla imzalanmışsa** kabul eder. Debug anahtarı
   her makinede farklıdır (`~/.android/debug.keystore`; GitHub Actions'ta her çalıştırmada yenidir). Farklı bir
   makinede derlenmiş APK'yı yüklemeden önce eski uygulamayı kaldırmanız gerekir (yerel ayarlar silinir).
-* Kalıcı imza ve **Play Store** için bir yayın (release) anahtarı oluşturun ve depoya **koymayın**:
+* Kalıcı imza, uygulama içi güncelleme ve **Play Store** için bir yayın (release) anahtarı oluşturun ve depoya
+  **koymayın**. Yardımcı betik anahtarı depo dışında üretir (depo içine yazmayı reddeder) ve GitHub Actions için
+  gereken dört gizli değişkeni (`FA_KEYSTORE_BASE64`, `FA_KEYSTORE_PASSWORD`, `FA_KEY_ALIAS`, `FA_KEY_PASSWORD`)
+  yazdırır:
   ```bash
-  keytool -genkeypair -v -keystore ~/anahtarlar/cift-model-futbol.jks -alias fa \
-          -keyalg RSA -keysize 4096 -validity 10000
-  FA_KEYSTORE_PATH=~/anahtarlar/cift-model-futbol.jks FA_KEYSTORE_PASSWORD=… FA_KEY_ALIAS=fa \
+  ./scripts/make-release-keystore.sh      # → ~/anahtarlar/cift-model-futbol-release.jks (-o ile değiştirilebilir)
+  FA_KEYSTORE_PATH=~/anahtarlar/cift-model-futbol-release.jks FA_KEYSTORE_PASSWORD=… FA_KEY_ALIAS=fa \
           ./build-apk.sh          # → dist/cift-model-futbol-<sürüm>-release.apk
   ```
+  Elle de oluşturulabilir: `keytool -genkeypair -v -keystore <depo dışı yol>.jks -alias fa -keyalg RSA -keysize 4096 -validity 10000`.
   `FA_KEY_PASSWORD` verilmezse anahtar deposu şifresi kullanılır. Anahtarı ve şifreleri yedekleyin: kaybolursa
   aynı uygulamaya güncelleme yayımlanamaz. Play Store yükleme için genellikle AAB istenir
   (`cd android && ./gradlew bundleRelease`).
@@ -131,10 +156,16 @@ Notlar:
 ## Sürekli entegrasyon
 
 `.github/workflows/futbol-analiz-apk.yml`, `futbol-analiz/**` değişikliklerinde ve elle tetiklemede
-(workflow_dispatch) frontend'i derleyip canlı sunucu modunda bir APK üretir ve **Actions → çalıştırma →
-Artifacts** altında `cift-model-futbol-apk` olarak yükler. `FA_KEYSTORE_BASE64` (`base64 -w0 anahtar.jks`),
-`FA_KEYSTORE_PASSWORD`, `FA_KEY_ALIAS` ve isteğe bağlı `FA_KEY_PASSWORD` gizli değişkenleri tanımlanırsa
-imzalı release APK üretilir.
+(workflow_dispatch) frontend'i derleyip bir APK üretir ve **Actions → çalıştırma → Artifacts** altında
+`cift-model-futbol-apk` olarak yükler. Bu APK'ya anlık görüntü gömülmez: uygulama ilk açılışta verileri
+`futbol-analiz-veri` dalındaki manifestten (`NEXT_PUBLIC_UPDATE_URL`) indirir; canlı sunucu modu isteğe bağlıdır.
+
+`FA_KEYSTORE_BASE64` (`base64 -w0 anahtar.jks`), `FA_KEYSTORE_PASSWORD`, `FA_KEY_ALIAS` ve isteğe bağlı
+`FA_KEY_PASSWORD` gizli değişkenleri tanımlanırsa (bkz. `scripts/make-release-keystore.sh`) imzalı release APK
+üretilir; çalıştırma varsayılan daldaysa APK ve `.sha256` dosyası ayrıca **`futbol-analiz-v<sürüm>`** GitHub
+sürümü olarak yayımlanır ("en son sürüm" olarak işaretlenmez). Günlük veri iş akışı bu sürümü manifestte
+duyurur ve uygulama yeni sürümü bildirir. Gizli değişkenler yoksa APK her çalıştırmada farklı bir debug
+anahtarıyla imzalanır: önceki bir kurulumun üzerine yüklenemez, önce eski uygulamayı kaldırın.
 
 ## Dizin yapısı
 
@@ -144,6 +175,7 @@ mobile/
   capacitor.config.json    appId, webDir=www, cleartext, allowMixedContent, koyu tema
   package.json             sürüm (tek kaynak) ve Capacitor bağımlılıkları
   scripts/generate_assets.py  ikon ve açılış ekranı üreticisi (Pillow)
+  scripts/make-release-keystore.sh  yayın anahtarı + GitHub gizli değişkenleri (depo dışına yazar)
   android/                 Capacitor Android projesi (kaynak; derleme çıktıları git dışında)
   www/                     derleme sırasında kopyalanan web içeriği (git dışında)
   dist/                    üretilen APK'lar ve sha256 (git dışında)

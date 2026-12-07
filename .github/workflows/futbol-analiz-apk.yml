@@ -1,9 +1,16 @@
 name: Futbol Analiz APK
 
 # Çift Model Futbol — Next.js statik çıktısı + Capacitor → Android APK.
-# Anlık görüntü gömülmez: APK canlı sunucu modunda çalışır (adres uygulamanın Ayarlar sayfasından girilir).
+# CI APK'sına anlık görüntü gömülmez: uygulama ilk açılışta verileri güncelleme adresinden
+# (NEXT_PUBLIC_UPDATE_URL = futbol-analiz-veri dalındaki manifest.json, bkz. futbol-analiz-veri.yml) indirir ve
+# sonra her gün kendiliğinden günceller (futbol-analiz/docs/GUNCELLEME.md). İsteğe bağlı canlı sunucu modu Ayarlar'dan seçilir.
+# Varsayılan dalda ve yayın anahtarı gizli değişkenleri tanımlıyken imzalı APK, "futbol-analiz-v<sürüm>"
+# GitHub sürümü olarak da yayımlanır (en son sürüm olarak işaretlenmez; diğer projelerin sürümleri etkilenmez).
 on:
   push:
+    # Yalnızca dal itmeleri: etiket itmeleri (ör. diğer projelerin sürüm etiketleri) yol süzgecine bakılmadan
+    # iş akışını tetiklerdi.
+    branches: ["**"]
     paths:
       - "futbol-analiz/**"
       - ".github/workflows/futbol-analiz-apk.yml"
@@ -21,11 +28,17 @@ jobs:
     name: Android APK (Capacitor)
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write # futbol-analiz-v<sürüm> GitHub sürümünü oluşturma/güncelleme
     defaults:
       run:
         working-directory: futbol-analiz/mobile
     steps:
       - uses: actions/checkout@v4
+        with:
+          # İş, sürüm yayımlamak için contents: write yetkili belirteçle çalışır; belirteç .git/config'e yazılmasın
+          # (npm ci / Gradle sırasında çalışan üçüncü taraf betikler okuyamasın). Sürüm adımı gh'yi GH_TOKEN ile kullanır.
+          persist-credentials: false
 
       - name: JDK 21
         uses: actions/setup-java@v4
@@ -68,6 +81,8 @@ jobs:
 
       - name: Frontend derlemesi + APK (build-apk.sh)
         env:
+          # Gömülü anlık görüntü yok: veriler ilk açılışta bu manifestten indirilir (Ayarlar › Güncellemeler)
+          NEXT_PUBLIC_UPDATE_URL: https://raw.githubusercontent.com/${{ github.repository }}/futbol-analiz-veri/manifest.json
           FA_KEYSTORE_PASSWORD: ${{ secrets.FA_KEYSTORE_PASSWORD }}
           FA_KEY_ALIAS: ${{ secrets.FA_KEY_ALIAS }}
           FA_KEY_PASSWORD: ${{ secrets.FA_KEY_PASSWORD }}
@@ -90,6 +105,79 @@ jobs:
             futbol-analiz/mobile/dist/*.sha256
           if-no-files-found: error
           retention-days: 30
+
+      # Yalnızca varsayılan dalda ve yayın anahtarıyla imzalı APK için: aynı anahtarla imzalı sürümler birbirinin
+      # üzerine kurulabilir. Günlük veri iş akışı en yeni futbol-analiz-v* sürümünü manifest.app olarak yayımlar;
+      # uygulama Ayarlar › Güncellemeler'de yeni sürümü bildirir.
+      - name: GitHub sürümü (futbol-analiz-v<sürüm>)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          default_branch="${EVENT_DEFAULT_BRANCH:-}"
+          if [ -z "$default_branch" ]; then
+            default_branch=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .default_branch)
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/$default_branch" ]; then
+            echo "Varsayılan dal değil ($GITHUB_REF_NAME; varsayılan: $default_branch): GitHub sürümü yayımlanmaz."
+            exit 0
+          fi
+          # FA_KEYSTORE_PATH yalnızca yayın anahtarı gizli değişkeni varken ayarlanır (yukarıdaki adım)
+          if [ -z "${FA_KEYSTORE_PATH:-}" ]; then
+            echo "Yayın anahtarı yok (debug APK): GitHub sürümü yayımlanmaz."
+            exit 0
+          fi
+
+          version=$(node -p "require('./package.json').version")
+          web_version=$(node -p "require('../frontend/package.json').version")
+          if ! printf '%s' "$version" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "::error title=Sürüm::mobile/package.json sürümü X.Y.Z biçiminde değil: $version"
+            exit 1
+          fi
+          # Uygulama yeni sürüm bildirimini frontend sürümüyle (APP_VERSION) karşılaştırır: ikisi aynı olmalı
+          if [ "$version" != "$web_version" ]; then
+            echo "::error title=Sürüm uyuşmazlığı::mobile/package.json ($version) ile frontend/package.json ($web_version) sürümleri aynı olmalı; GitHub sürümü yayımlanmadı."
+            exit 1
+          fi
+          tag="futbol-analiz-v$version"
+          apk="dist/cift-model-futbol-$version-release.apk"
+          for f in "$apk" "$apk.sha256"; do
+            [ -f "$f" ] || { echo "::error title=APK::$f bulunamadı."; exit 1; }
+          done
+          sha=$(cut -d' ' -f1 "$apk.sha256")
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          notes="$RUNNER_TEMP/fa-release-notes.md"
+          cat > "$notes" <<EOF
+          Çift Model Futbol Android uygulaması **$version** (yayın anahtarıyla imzalı).
+
+          * APK: \`$(basename "$apk")\`
+          * SHA-256: \`$sha\`
+          * Kaynak commit: \`$GITHUB_SHA\` · derleme: $run_url
+
+          APK'ya anlık görüntü gömülü değildir: uygulama ilk açılışta verileri \`futbol-analiz-veri\` dalından indirir ve
+          sonra her gün kendiliğinden günceller (Ayarlar › Güncellemeler). Ayrıntılar: futbol-analiz/docs/GUNCELLEME.md.
+
+          Telefonda debug imzalı (ör. Actions yapıtından indirilen) bir sürüm yüklüyse bu APK onun üzerine kurulamaz:
+          önce eski uygulamayı kaldırın.
+
+          Olasılık tahminidir, bahis tavsiyesi değildir. Veri kaynağı: football-data.co.uk.
+          EOF
+
+          if out=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq .id 2>&1); then
+            echo "$tag sürümü var: dosyalar güncelleniyor."
+            gh release upload "$tag" "$apk" "$apk.sha256" --clobber
+            gh release edit "$tag" --notes-file "$notes" --latest=false
+          elif printf '%s' "$out" | grep -q 'HTTP 404'; then
+            echo "$tag sürümü oluşturuluyor."
+            gh release create "$tag" "$apk" "$apk.sha256" --target "$GITHUB_SHA" --latest=false \
+              --title "Çift Model Futbol $version" --notes-file "$notes"
+          else
+            echo "::error title=GitHub sürümü::$tag sürümü denetlenemedi: $out"
+            exit 1
+          fi
+          echo "Yayımlandı: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${tag}"
 
       - name: Anahtar dosyasını sil
         if: always()

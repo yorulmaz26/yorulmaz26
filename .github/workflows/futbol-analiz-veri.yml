@@ -1,0 +1,525 @@
+name: Futbol Analiz günlük veri
+
+# Çift Model Futbol — günlük veri güncellemesi (ayrıntılar: futbol-analiz/docs/GUNCELLEME.md).
+#
+#   football-data.co.uk ─► python -m futbol_analiz daily-update ─► futbol-analiz-veri dalı
+#                          (PostgreSQL 16 servisi + önbellekteki durum)   manifest.json + bundles/fa-<DAMGA>.tar.gz
+#                                                                         ─► uygulama (Ayarlar › Güncellemeler)
+#
+# * Her gün (zamanlanmış) günlük hat: oranlar/sonuçlar toplanır, özellikler ve canlı modeller yeniden üretilir,
+#   anlık görüntü paketlenir. Pazartesi (UTC) ya da elle "Tam yeniden hesaplama" seçilirse tam hat da çalışır
+#   (model-a-oos → oran araştırması → oran OOS → geriye dönük test). Önbellek boşsa (ilk çalıştırma ya da 7 gün
+#   kullanılmayan önbellek silindiyse) her şey sıfırdan kurulur: ~1,5–2,5 saat.
+# * Durum (backend/data + pg_dump) actions/cache ile çalıştırmadan çalıştırmaya taşınır; yalnızca başarılı
+#   çalıştırma kaydeder, aynı daldaki eski durum önbellekleri silinir.
+# * Yayın yalnızca varsayılan dalda yapılır (futbol-analiz-veri dalı tek commit olarak zorla itilir). Başka bir
+#   dalda (ör. bu dosyayı değiştiren bir itme) ya da "publish" kapalıyken deneme çalıştırmasıdır: çıktı yalnızca
+#   3 gün saklanan bir Actions yapıtı olarak yüklenir.
+# * CI'da API anahtarı yoktur: yalnızca football-data.co.uk kullanılır.
+on:
+  schedule:
+    - cron: "17 3 * * *" # her gün 03:17 UTC (06:17 TSİ)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Tam yeniden hesaplama (Model A OOS, oran araştırması, geriye dönük test; ~1,5–2,5 saat)"
+        type: boolean
+        default: false
+      publish:
+        description: "Yayımla (yalnızca varsayılan dalda; kapalıysa deneme çıktısı yapıt olarak yüklenir)"
+        type: boolean
+        default: true
+  push:
+    # Yalnızca dal itmeleri (etiket itmeleri yol süzgecine bakılmadan tetiklerdi) ve yalnızca bu dosya değişince:
+    # varsayılan dala ilk birleştirme hemen yayımlar, başka dallarda deneme çalıştırmasıdır.
+    branches: ["**"]
+    paths:
+      - ".github/workflows/futbol-analiz-veri.yml"
+
+concurrency:
+  group: futbol-analiz-veri
+  cancel-in-progress: false
+
+permissions:
+  contents: write # futbol-analiz-veri dalına itme, sürümleri okuma
+  actions: write # eski durum önbelleklerini silme
+
+env:
+  DATA_BRANCH: futbol-analiz-veri
+
+jobs:
+  veri:
+    name: Günlük veri (daily-update)
+    # ubuntu-24.04: PostgreSQL 16 istemcisi kurulu gelir (pg_dump/pg_restore sunucu ile aynı ana sürüm olmalı)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: bash
+    env:
+      FA_DATABASE_URL: postgresql+psycopg://postgres@localhost:5432/futbol
+      FA_DATA_DIR: ${{ github.workspace }}/futbol-analiz/backend/data
+      STATE_DIR: ${{ github.workspace }}/fa-state
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PYTHONUNBUFFERED: "1"
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: futbol
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d futbol"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+          --shm-size 1g
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Bağlam (varsayılan dal, yayın ve tam hat kararı)
+        id: ctx
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          INPUT_FULL: ${{ inputs.full }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          {
+            echo "SITE_DIR=$RUNNER_TEMP/fa-site"
+            echo "SNAPSHOT_DIR=$RUNNER_TEMP/fa-snapshot"
+            echo "APP_JSON=$RUNNER_TEMP/fa-app.json"
+            echo "UPDATE_LOG=$RUNNER_TEMP/fa-daily-update.log"
+          } >> "$GITHUB_ENV"
+
+          # Varsayılan dal sabit yazılmaz: olay yükünden (push, workflow_dispatch) ya da REST API'den okunur.
+          # Zamanlanmış çalıştırmalar her zaman varsayılan dalda çalışır (olay yükünde depo bilgisi yoktur).
+          default_branch="${EVENT_DEFAULT_BRANCH:-}"
+          if [ -z "$default_branch" ]; then
+            if ! default_branch=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .default_branch); then
+              if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+                default_branch="${GITHUB_REF#refs/heads/}"
+              else
+                echo "::error title=Varsayılan dal::Deponun varsayılan dalı okunamadı (GitHub API)."
+                exit 1
+              fi
+            fi
+          fi
+          on_default=false
+          if [ -n "$default_branch" ] && [ "$GITHUB_REF" = "refs/heads/$default_branch" ]; then on_default=true; fi
+
+          publish=false
+          if [ "$on_default" != true ]; then
+            publish_reason="deneme: varsayılan dal değil (${GITHUB_REF_NAME}; varsayılan: ${default_branch})"
+          elif [ "${INPUT_PUBLISH:-}" = false ]; then
+            publish_reason="deneme: elle tetiklemede 'publish' kapalı"
+          else
+            publish=true
+            publish_reason="varsayılan dal (${default_branch}) → ${DATA_BRANCH} dalına yayımlanacak"
+          fi
+
+          full=false
+          full_reason=""
+          if [ "${INPUT_FULL:-}" = true ]; then
+            full=true
+            full_reason="elle istendi (Tam yeniden hesaplama)"
+          fi
+          if [ "$(date -u +%u)" = 1 ]; then
+            full=true
+            full_reason="${full_reason:+$full_reason; }haftalık tam hesaplama (Pazartesi, UTC)"
+          fi
+
+          {
+            echo "default_branch=$default_branch"
+            echo "on_default=$on_default"
+            echo "publish=$publish"
+            echo "publish_reason=$publish_reason"
+            echo "full=$full"
+            echo "full_reason=$full_reason"
+          } >> "$GITHUB_OUTPUT"
+          echo "Olay: $GITHUB_EVENT_NAME · dal: $GITHUB_REF_NAME · varsayılan dal: $default_branch"
+          echo "Yayın: $publish ($publish_reason)"
+          echo "Tam hat (--full): $full${full_reason:+ ($full_reason)}"
+
+      - name: Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: futbol-analiz/backend/requirements.txt
+
+      - name: Backend bağımlılıkları
+        working-directory: futbol-analiz/backend
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -m pip freeze --disable-pip-version-check \
+            | grep -iE '^(numpy|scipy|pandas|pyarrow|scikit-learn|lightgbm|sqlalchemy|psycopg|psycopg-binary)==' || true
+          # Komut satırı arayüzü bu sürümde daily-update içeriyor mu (saatler sürmeden önce ucuz denetim)
+          python -m futbol_analiz daily-update --help > /dev/null
+
+      - name: PostgreSQL istemcisi (16)
+        run: |
+          set -euo pipefail
+          PG_BIN=/usr/lib/postgresql/16/bin
+          if [ ! -x "$PG_BIN/pg_dump" ] || [ ! -x "$PG_BIN/pg_restore" ] || [ ! -x "$PG_BIN/psql" ]; then
+            echo "PostgreSQL 16 istemcisi bulunamadı; postgresql-client-16 kuruluyor."
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends postgresql-client-16
+          fi
+          major_of() { sed -nE 's/^[a-z_]+ \(PostgreSQL\) ([0-9]+).*/\1/p' | head -n1; }
+          dump_major=$("$PG_BIN/pg_dump" --version | major_of)
+          restore_major=$("$PG_BIN/pg_restore" --version | major_of)
+          server_num=$("$PG_BIN/psql" -d futbol -tAc 'SHOW server_version_num')
+          server_major=$(( server_num / 10000 ))
+          "$PG_BIN/pg_dump" --version
+          echo "Sunucu: server_version_num=$server_num"
+          if [ "$dump_major" != 16 ] || [ "$restore_major" != 16 ] || [ "$server_major" != 16 ]; then
+            echo "::error title=PostgreSQL sürümü::İstemci (pg_dump $dump_major, pg_restore $restore_major) ve sunucu ($server_major) PostgreSQL 16 olmalı. Durum dökümü bu sürümle alınıp geri yükleniyor; runs-on (ubuntu-24.04) ve services.postgres.image (postgres:16) değerlerini denetleyin."
+            exit 1
+          fi
+          echo "PG_BIN=$PG_BIN" >> "$GITHUB_ENV"
+
+      - name: Durumu geri yükle (önbellek)
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            futbol-analiz/backend/data
+            fa-state
+          key: fa-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            fa-state-v1-
+
+      - name: Veritabanını geri yükle (pg_restore)
+        id: restore_db
+        env:
+          MATCHED_KEY: ${{ steps.restore.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          dump="$STATE_DIR/futbol.dump"
+          if [ -s "$dump" ]; then
+            echo "Önbellek: ${MATCHED_KEY:-?} · döküm $(du -h "$dump" | cut -f1)"
+            "$PG_BIN/pg_restore" --exit-on-error --no-owner --no-privileges --jobs 4 --dbname futbol "$dump"
+            echo "Geri yüklenen maç sayısı: $("$PG_BIN/psql" -d futbol -tAc 'SELECT count(*) FROM matches' || echo '?')"
+            echo "restored=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Önbellekte veritabanı dökümü yok: ilk kurulum (tüm veri indirilir ve tam hat çalışır; ~1,5–2,5 saat)."
+            echo "restored=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -d "$FA_DATA_DIR" ]; then du -sh "$FA_DATA_DIR"; fi
+
+      - name: Yayındaki veriyi al (futbol-analiz-veri dalı)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf "$SITE_DIR"
+          mkdir -p "$SITE_DIR"
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rc=0
+          git ls-remote --exit-code --heads "$remote" "refs/heads/$DATA_BRANCH" > /dev/null || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            git clone --quiet --depth 1 --single-branch --branch "$DATA_BRANCH" "$remote" "$SITE_DIR"
+            rm -rf "$SITE_DIR/.git"
+            if [ -f "$SITE_DIR/manifest.json" ]; then
+              echo "Yayındaki sürüm: $(jq -r '.version + " (veri kesimi: " + (.data_cutoff // "?") + ")"' "$SITE_DIR/manifest.json")"
+            fi
+            ls -la "$SITE_DIR" "$SITE_DIR/bundles" 2> /dev/null || true
+          elif [ "$rc" -eq 2 ]; then
+            echo "$DATA_BRANCH dalı henüz yok: ilk yayın boş dizinden başlayacak."
+          else
+            echo "::error title=Yayın dalı::$DATA_BRANCH dalı denetlenemedi (git ls-remote çıkış kodu $rc)."
+            exit 1
+          fi
+
+      - name: En yeni APK sürümü (manifest.app)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          out = os.environ["APP_JSON"]
+          site_manifest = os.path.join(os.environ["SITE_DIR"], "manifest.json")
+          tag_re = re.compile(r"futbol-analiz-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
+          hex_re = re.compile(r"[0-9a-f]{64}")
+
+
+          def gh(*args):
+              return subprocess.run(["gh", "api", *args], check=True, capture_output=True, text=True).stdout
+
+
+          def previous_app():
+              # GitHub API okunamazsa APK bildirimi bir gün kaybolmasın: yayındaki manifestin değeri korunur
+              try:
+                  with open(site_manifest, encoding="utf-8") as f:
+                      return json.load(f).get("app")
+              except FileNotFoundError:
+                  return None
+
+
+          try:
+              lines = gh("--paginate", f"repos/{repo}/releases?per_page=100", "--jq", ".[] | tojson")
+              best = None
+              for line in lines.splitlines():
+                  if not line.strip():
+                      continue
+                  r = json.loads(line)
+                  m = tag_re.fullmatch(r.get("tag_name") or "")
+                  if not m or r.get("draft") or r.get("prerelease"):
+                      continue
+                  apks = [a for a in r.get("assets") or []
+                          if (a.get("name") or "").endswith(".apk") and a.get("state", "uploaded") == "uploaded"]
+                  if not apks:
+                      continue
+                  ver = tuple(int(x) for x in m.groups())
+                  if best is None or ver > best[0]:
+                      best = (ver, r, apks)
+              app = None
+              if best is not None:
+                  ver, r, apks = best
+                  apk = next((a for a in apks if a["name"].endswith("-release.apk")), apks[0])
+                  sha = None
+                  digest = apk.get("digest") or ""
+                  if digest.startswith("sha256:") and hex_re.fullmatch(digest[7:]):
+                      sha = digest[7:]
+                  if sha is None:
+                      side = next((a for a in r.get("assets") or [] if a.get("name") == apk["name"] + ".sha256"), None)
+                      if side is not None:
+                          try:
+                              txt = gh("-H", "Accept: application/octet-stream", f"repos/{repo}/releases/assets/{side['id']}")
+                              tok = (txt.split() or [""])[0].lower()
+                              sha = tok if hex_re.fullmatch(tok) else None
+                          except subprocess.CalledProcessError:
+                              sha = None
+                  app = {"version": ".".join(str(x) for x in ver), "url": apk["browser_download_url"],
+                         "page": r.get("html_url"), "sha256": sha, "published_at": r.get("published_at")}
+          except (subprocess.CalledProcessError, ValueError, KeyError) as e:
+              detail = (getattr(e, "stderr", None) or str(e)).strip().splitlines()[-1:] or [""]
+              app = previous_app()
+              print(f"::warning title=APK sürüm bilgisi::GitHub sürümleri okunamadı ({detail[0][:200]}); "
+                    f"yayındaki manifestin app değeri kullanılıyor.")
+
+          with open(out, "w", encoding="utf-8") as f:
+              json.dump(app, f, ensure_ascii=False)
+          print("manifest.app =", json.dumps(app, ensure_ascii=False))
+          PY
+
+      - name: Günlük güncelleme (daily-update)
+        id: update
+        working-directory: futbol-analiz/backend
+        env:
+          FULL: ${{ steps.ctx.outputs.full }}
+        run: |
+          set -euo pipefail
+          args=(--snapshot-out "$SNAPSHOT_DIR" --publish-dir "$SITE_DIR" --app-json "$APP_JSON")
+          if [ "$FULL" = true ]; then args+=(--full); fi
+          echo "python -m futbol_analiz -v daily-update ${args[*]}"
+          # -v: INFO günlüğü (stderr) hata ayıklama için; stdout'taki adım satırları ve son özet JSON'u dosyaya da yazılır
+          python -m futbol_analiz -v daily-update "${args[@]}" | tee "$UPDATE_LOG"
+
+      - name: Yayımla (futbol-analiz-veri dalı)
+        id: publish
+        if: steps.ctx.outputs.publish == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$SITE_DIR"
+          version=$(jq -r .version manifest.json)
+          pipeline=$(jq -r .pipeline manifest.json)
+          rm -rf .git
+          git init -q -b "$DATA_BRANCH" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Futbol Analiz verisi $version ($pipeline)" \
+            -m "Çalıştırma: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} · kaynak commit ${GITHUB_SHA}"
+          git push --force --quiet "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/${DATA_BRANCH}"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          rm -rf .git
+          echo "Yayımlandı: $DATA_BRANCH ← $version ($pipeline)"
+
+      - name: Deneme çıktısını yükle (yayımlanmadı)
+        if: steps.ctx.outputs.publish != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: futbol-analiz-veri-deneme
+          path: ${{ runner.temp }}/fa-site
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true # yeniden çalıştırmada (Re-run) önceki denemenin aynı adlı yapıtı çakışmasın
+
+      # Durum kaydı yayından bağımsızdır: yayın başarısız olsa da başarılı hattın durumu saklanır (ve tersi).
+      - name: Veritabanı dökümü (pg_dump)
+        id: dump
+        if: ${{ !cancelled() && steps.update.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$STATE_DIR"
+          rm -f "$STATE_DIR/futbol.dump.tmp"
+          "$PG_BIN/pg_dump" --format=custom --no-owner --no-privileges --file "$STATE_DIR/futbol.dump.tmp" --dbname futbol
+          mv -f "$STATE_DIR/futbol.dump.tmp" "$STATE_DIR/futbol.dump"
+          du -sh "$STATE_DIR/futbol.dump" "$FA_DATA_DIR"
+          df -h "$GITHUB_WORKSPACE" | tail -n1
+
+      - name: Durumu kaydet (önbellek)
+        id: save
+        if: ${{ !cancelled() && steps.dump.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            futbol-analiz/backend/data
+            fa-state
+          key: fa-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Eski durum önbelleklerini sil
+        if: ${{ !cancelled() && steps.save.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP_KEY: fa-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          ref_q=$(jq -rn --arg r "$GITHUB_REF" '$r | @uri')
+          if ! list=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/caches?key=fa-state-v1-&ref=${ref_q}&per_page=100" \
+                        --jq '.actions_caches[] | "\(.id) \(.key)"'); then
+            echo "::warning title=Önbellek temizliği::Önbellek listesi okunamadı; eski önbellekler silinmedi."
+            exit 0
+          fi
+          # Yeni kaydedilen önbellek listede görünmüyorsa eskilere dokunulmaz (durum kaybolmasın)
+          if ! grep -qxF -- "$KEEP_KEY" < <(printf '%s\n' "$list" | cut -d' ' -f2-); then
+            echo "::warning title=Önbellek temizliği::Yeni önbellek ($KEEP_KEY) listede yok; eski önbellekler silinmedi."
+            exit 0
+          fi
+          deleted=0
+          while read -r id key; do
+            if [ -z "${id:-}" ] || [ "$key" = "$KEEP_KEY" ]; then continue; fi
+            if gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/caches/${id}" > /dev/null; then
+              echo "Silindi: $key"
+              deleted=$((deleted + 1))
+            else
+              echo "::warning title=Önbellek temizliği::$key silinemedi."
+            fi
+          done <<< "$list"
+          echo "Korunan: $KEEP_KEY · silinen: $deleted"
+
+      - name: Özet
+        if: always()
+        continue-on-error: true # özet yazılamazsa çalıştırmanın sonucu değişmesin
+        env:
+          JOB_STATUS: ${{ job.status }}
+          UPDATE_OUTCOME: ${{ steps.update.outcome }}
+          PUBLISH_DECISION: ${{ steps.ctx.outputs.publish }}
+          PUBLISH_REASON: ${{ steps.ctx.outputs.publish_reason }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          PUBLISH_COMMIT: ${{ steps.publish.outputs.commit }}
+          FULL_REASON: ${{ steps.ctx.outputs.full_reason }}
+          CACHE_KEY: ${{ steps.restore.outputs.cache-matched-key }}
+          SAVE_OUTCOME: ${{ steps.save.outcome }}
+          SAVE_KEY: fa-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          DB_RESTORED: ${{ steps.restore_db.outputs.restored }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import os
+          from pathlib import Path
+
+          env = os.environ
+          repo, server = env["GITHUB_REPOSITORY"], env.get("GITHUB_SERVER_URL", "https://github.com")
+          branch = env.get("DATA_BRANCH", "futbol-analiz-veri")
+          manifest_url = f"https://raw.githubusercontent.com/{repo}/{branch}/manifest.json"
+
+
+          def mb(n):
+              return f"{n / 1e6:.1f} MB".replace(".", ",") if isinstance(n, (int, float)) else "?"
+
+
+          def duration(s):
+              return f"{s:.0f} sn" if s < 60 else f"{s / 60:.1f} dk".replace(".", ",")
+
+
+          update_ok = env.get("UPDATE_OUTCOME") == "success"
+          published = env.get("PUBLISH_OUTCOME") == "success"
+          dry = env.get("PUBLISH_DECISION") != "true"
+          manifest = None
+          site = Path(env.get("SITE_DIR") or "/nonexistent") / "manifest.json"
+          if update_ok and site.is_file():
+              manifest = json.loads(site.read_text(encoding="utf-8"))
+          summary = None
+          log = Path(env.get("UPDATE_LOG") or "/nonexistent")
+          if update_ok and log.is_file():
+              text = log.read_text(encoding="utf-8", errors="replace")
+              i = 0 if text.startswith("{\n") else text.rfind("\n{\n") + 1
+              if i > 0 or text.startswith("{\n"):
+                  try:
+                      summary = json.loads(text[i:])
+                  except ValueError:
+                      summary = None
+
+          failed_later = env.get("JOB_STATUS") != "success"
+          if published:
+              result = f"Yayımlandı → `{branch}` dalı"
+          elif update_ok and dry:
+              result = (f"Yayımlanmadı — {env.get('PUBLISH_REASON') or 'deneme'}; çıktı: "
+                        "`futbol-analiz-veri-deneme` yapıtı (3 gün saklanır)")
+          elif update_ok:
+              result = "Veri üretildi ama yayımlanamadı: yayındaki veri değişmedi"
+          else:
+              result = "Başarısız: yayındaki veri değişmedi, uygulamalar önceki paketi kullanmaya devam eder"
+          if (published or (update_ok and dry)) and failed_later:
+              result += " (sonraki bir adım başarısız oldu; günlüğe bakın)"
+
+          print("## Futbol Analiz günlük veri\n")
+          print("| | |\n|---|---|")
+          print(f"| Sonuç | {result} |")
+          if manifest:
+              st = manifest.get("snapshot_stats") or {}
+              b = manifest.get("bundle") or {}
+              app = manifest.get("app")
+              pipeline = manifest.get("pipeline")
+              reasons = (summary or {}).get("full_reasons") or []
+              pipe_txt = "tam (`full`)" if pipeline == "full" else "günlük (`daily`)"
+              if reasons:
+                  pipe_txt += " — " + "; ".join(str(r) for r in reasons)
+              elif env.get("FULL_REASON"):
+                  pipe_txt += f" — {env['FULL_REASON']}"
+              print(f"| Sürüm | `{manifest.get('version')}` |")
+              print(f"| Üretim zamanı (UTC) | {manifest.get('generated_at')} |")
+              print(f"| Veri kesimi (son oynanmış maç) | {manifest.get('data_cutoff') or '—'} |")
+              print(f"| Modellerin eğitimi (UTC) | {manifest.get('models_trained_at') or '—'} |")
+              print(f"| Lig / analiz / başarısız | {st.get('leagues', '?')} / {st.get('analyses', '?')} / {st.get('n_failed', '?')} |")
+              print(f"| Paket | `{b.get('path')}` — {mb(b.get('size'))}, {b.get('files', '?')} dosya, açılmış {mb(b.get('uncompressed_size'))} |")
+              print(f"| Hat | {pipe_txt} |")
+              print(f"| En yeni APK (manifest.app) | {app['version'] + ' — ' + app['url'] if app else 'yok'} |")
+          print(f"| Durum önbelleği | {env.get('CACHE_KEY') or 'yok (ilk kurulum)'}; veritabanı geri yüklendi: {'evet' if env.get('DB_RESTORED') == 'true' else 'hayır'} |")
+          saved = env.get("SAVE_KEY") if env.get("SAVE_OUTCOME") == "success" else "hayır"
+          print(f"| Durum kaydı | {saved} |")
+          if published and env.get("PUBLISH_COMMIT"):
+              c = env["PUBLISH_COMMIT"]
+              print(f"| Yayın commit'i | [{c[:12]}]({server}/{repo}/commit/{c}) |")
+              print(f"| Manifest | {manifest_url} (raw önbelleği ~5 dk) |")
+          if summary and summary.get("steps"):
+              print("\n### Adımlar\n")
+              print("| Adım | Süre |\n|---|---|")
+              for s in summary["steps"]:
+                  print(f"| {s.get('step')} | {duration(float(s.get('seconds') or 0))} |")
+              print(f"| **Toplam** | **{duration(float(summary.get('seconds') or 0))}** |")
+          if not update_ok:
+              print("\nGünlükte `!! <adım> başarısız` satırını arayın. Sorun giderme: `futbol-analiz/docs/GUNCELLEME.md` §8.")
+          PY

@@ -446,6 +446,12 @@ def _pack(snapshot_dir: str | os.PathLike, out_dir: str | os.PathLike, *, keep: 
         raise BundleError(f"pipeline 'daily' ya da 'full' olmalı: {pipeline!r}")
     check_semver(min_app_version)
     app = validate_app(app)
+    # İç içe dizinler: paket anlık görüntünün içine yazılır (sonraki paketleme onu reddeder) ya da anlık görüntü
+    # yayın dalına karışır. --force ile bile kabul edilmez.
+    snap_r, out_r = Path(snapshot_dir).resolve(), out.resolve()
+    if snap_r == out_r or snap_r in out_r.parents or out_r in snap_r.parents:
+        raise BundleError(f"Anlık görüntü dizini ({snap_r}) ile yayın dizini ({out_r}) ayrı olmalı; biri diğerinin "
+                          "içinde olamaz.")
     _guard_publish_dir(out, force)
     scanned = _scan(Path(snapshot_dir))
     meta = scanned[0]

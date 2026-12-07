@@ -87,6 +87,14 @@ async function newContext(browser, opts, scenario = {}) {
       }
     } catch {}
   }, scenario.update ?? { auto: false });
+  if (scenario.noSubtle) {
+    // Güvensiz (düz http, ör. yerel ağ adresi) bağlam taklidi: Web Crypto yok → saf JavaScript SHA-256 yolu
+    await context.addInitScript(() => {
+      try {
+        Object.defineProperty(Crypto.prototype, "subtle", { get: () => undefined, configurable: true });
+      } catch {}
+    });
+  }
   await installApiRoutes(context, F, scenario);
   await installSnapshotRoutes(context, F, scenario);
   const errors = [];
@@ -585,12 +593,16 @@ async function main() {
       assert(/SHA-256/.test(et) && /kurulmadı/.test(et), `hata metni: ${et}`);
       assert(bundleHits("bozuk-ozet") === 1, "paket indirilmiş olmalı");
       assert((await page.locator('[data-testid="update-notice"]').count()) === 0, "başarı bildirimi olmamalı");
-      const lm = await card.locator('[data-testid="update-last-message"]').innerText();
-      assert(/SHA-256/.test(lm), `son denetim iletisi: ${lm}`);
       await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
       assert((await idbFileCount(page)) === 0, "IndexedDB'de dosya kalmamalı");
       await noHorizontalScroll(page, "güncelleme hatası");
       await shot(page, "telefon-13-guncelleme-hatasi");
+      // Son denetim sonucu kalıcıdır (yeniden yüklemede uyarı olarak değil, düz metin olarak)
+      await page.reload();
+      const lm = card.locator('[data-testid="update-last-message"]');
+      await lm.waitFor({ timeout: T });
+      assert(/SHA-256/.test(await lm.innerText()), "son denetim iletisi SHA-256 hatasını anlatmalı");
+      assert((await card.locator('[role="alert"]').count()) === 0, "kalıcı son denetim iletisi uyarı (alert) olmamalı");
       await page.goto(`${url}/`);
       await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
       assertNoErrors(errors, [/\/api\//]);
@@ -745,6 +757,7 @@ async function main() {
         null,
         { timeout: T },
       );
+      assert((await text(page, "Veri kaynağına bağlanılamadı").count()) === 0, "indirme sürerken hata yerine yükleniyor gösterilmeli");
       await noHorizontalScroll(page, "indirme şeridi");
       await shot(page, "telefon-16-ilk-acilis-indirme", false);
       await page.locator('[data-testid="match-link"]').first().waitFor({ timeout: T });
@@ -753,6 +766,97 @@ async function main() {
       await page.locator('[data-testid="update-notice"]').waitFor({ timeout: T });
       assert(bundleHits("ilk-acilis") === 1, "paket bir kez indirilmeli");
       assertNoErrors(errors, [/\/api\//, /\/snapshot\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: gömülü veri indirilenden yeniyse gömülü kullanılır, eski paket denetimde silinir", async () => {
+    const manifestUrl = scenario("gomulu-yeni");
+    const sc = { apiDown: true, update: { url: manifestUrl, auto: false } };
+    const { context, page, errors } = await newContext(browser, DESKTOP, sc);
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      assert((await idbFileCount(page)) === bundle.files, "paket kurulmalı");
+      // Uygulama güncellendi: yeni APK'daki gömülü veri indirilen paketten yeni
+      sc.snapshotMeta = { ...F.snapshotMeta, generated_at: "2026-12-08T06:00:00Z", data_cutoff: "2026-12-07" };
+      await page.reload();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await see(page, "kullanılmıyor (gömülü veri daha yeni ya da eşit)");
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/güncel değildir/.test(banner) && !/indirilen/.test(banner), `şerit metni: ${banner}`);
+      // Sunucudaki paket (12-07) gömülüden (12-08) eski: indirilmez, kullanılmayan eski paket silinir
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const res = card.locator('[data-testid="update-result"]');
+      await res.waitFor({ timeout: T });
+      assert(/Veriler güncel/.test(await res.innerText()), `sonuç: ${await res.innerText()}`);
+      assert(bundleHits("gomulu-yeni") === 1, `paket yeniden indirilmemeli (${bundleHits("gomulu-yeni")})`);
+      assert((await idbFileCount(page)) === 0, "kullanılmayan eski paket silinmeli");
+      assert(await card.getByRole("button", { name: "Gömülü veriye dön" }).isDisabled(), "silinecek paket kalmamalı");
+      await page.goto(`${url}/`);
+      await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: Web Crypto yokken (güvensiz http bağlamı) saf JavaScript SHA-256 ile doğrulanıp kurulur", async () => {
+    const manifestUrl = scenario("js-ozet");
+    const badUrl = upd.add("js-ozet-bozuk", {
+      manifest: { ...okManifest, bundle: { ...okManifest.bundle, sha256: "f".repeat(64) } },
+      files: bundleBody,
+    });
+    const { context, page, errors } = await newContext(browser, PHONE, { apiDown: true, noSubtle: true, update: { url: badUrl, auto: false } });
+    try {
+      await page.goto(`${url}/ayarlar/`);
+      assert((await page.evaluate(() => typeof globalThis.crypto?.subtle)) === "undefined", "crypto.subtle gizlenmeli");
+      const card = page.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      // Önce bozuk özet: yedek yol da uyuşmazlığı yakalamalı
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      const err = card.locator('[data-testid="update-error"]');
+      await err.waitFor({ timeout: T });
+      assert(/SHA-256/.test(await err.innerText()), `hata metni: ${await err.innerText()}`);
+      assert((await idbFileCount(page)) === 0, "bozuk özetli paket kurulmamalı");
+      // Sonra doğru özet (adres Ayarlar > Gelişmiş alanından değiştirilir): saf JS özeti Node'unkiyle aynı olmalı
+      await card.getByText("Gelişmiş: güncelleme adresi").click();
+      await card.getByLabel("Manifest adresi").fill(manifestUrl);
+      await card.getByRole("button", { name: "Adresi kaydet" }).click();
+      await see(page, "Güncelleme adresi kaydedildi");
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      assert((await idbFileCount(page)) === bundle.files, "paket kurulmalı");
+      assertNoErrors(errors, [/\/api\//]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  await test("güncelleme: bir sekmede kurulan paket açık diğer sekmede de kullanılır (yeniden yüklemeden)", async () => {
+    const manifestUrl = scenario("iki-sekme");
+    const { context, page, errors } = await newContext(browser, DESKTOP, { apiDown: true, update: { url: manifestUrl, auto: false } });
+    try {
+      await page.goto(`${url}/`);
+      await page.getByRole("heading", { name: "Test Ligi Bir" }).waitFor({ timeout: T });
+      const other = await context.newPage();
+      other.on("pageerror", (err) => errors.push({ type: "pageerror", text: String(err) }));
+      await other.goto(`${url}/ayarlar/`);
+      const card = other.locator('[data-testid="updates-card"]');
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "Gömülü veri" }).waitFor({ timeout: T });
+      await card.getByRole("button", { name: "Şimdi güncelle" }).click();
+      await card.locator('[data-testid="update-active-origin"]', { hasText: "İndirilen güncelleme" }).waitFor({ timeout: T });
+      // İlk sekme duyuruyu alıp veri kaynağını yeniden çözmeli
+      await page.getByRole("heading", { name: "Test Ligi Güncel" }).waitFor({ timeout: T });
+      const banner = await page.locator('[data-testid="snapshot-banner"]').innerText();
+      assert(/indirilen güncelleme/.test(banner), `şerit metni: ${banner}`);
+      await page.locator('a[href="/mac/?id=9001"]').click();
+      await page.locator('[data-testid="comparison-panel"]').waitFor({ timeout: T });
+      assertNoErrors(errors, [/\/api\//]);
     } finally {
       await context.close();
     }

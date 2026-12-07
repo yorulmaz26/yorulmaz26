@@ -191,8 +191,19 @@ async function readDownloaded<T>(slot: string, path: string): Promise<T> {
   }
 }
 
+/**
+ * Boş, "." ya da ".." yol parçası içeren yollar okunmaz (ör. "?lig=../meta" → "teams/../meta.json"):
+ * tarayıcı bu parçaları adreste çözerek başka bir anlık görüntü dosyasını getirirdi.
+ */
+function isUnsafeSnapshotPath(path: string): boolean {
+  return path.split("/").some((s) => s === "" || s === "." || s === "..");
+}
+
 /** Etkin anlık görüntü kökeninden bir dosya okur (göreli ham yol, ör. "teams/E0.json"). */
 async function readSnapshot<T>(src: DataSource, path: string): Promise<T> {
+  if (isUnsafeSnapshotPath(path)) {
+    throw new ApiError("notfound", "Anlık görüntü paketinde bu veri yok.", snapLabel(src, path), 404);
+  }
   const ref = src.snap;
   if (ref?.origin === "downloaded" && ref.slot) return readDownloaded<T>(ref.slot, path);
   return fetchJson<T>(snapUrl(path), { snapshot: true });
@@ -230,6 +241,25 @@ export async function probeEmbeddedSnapshot(timeoutMs = 8000): Promise<Meta> {
 
 let activeSnapshot: SnapshotRef | null = null;
 
+/** IndexedDB yanıt vermezse (askıda kalan açılış) gömülü verinin kullanımı engellenmesin diye üst sınır. */
+const STORE_TIMEOUT_MS = 5000;
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(`IndexedDB ${Math.round(ms / 1000)} sn içinde yanıt vermedi`)), ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
+}
+
 /** Son çözümlemede seçilen anlık görüntü kökeni (henüz çözülmediyse null). */
 export function getActiveSnapshotRef(): SnapshotRef | null {
   return activeSnapshot;
@@ -249,13 +279,13 @@ export async function resolveSnapshot(timeoutMs = 8000): Promise<{ meta: Meta; r
   }
   let active = null;
   try {
-    active = await getActiveBundle();
+    active = await withTimeout(getActiveBundle(), STORE_TIMEOUT_MS);
   } catch {
-    active = null; // IndexedDB yok ya da açılamadı → yalnızca gömülü
+    active = null; // IndexedDB yok, açılamadı ya da yanıt vermedi → yalnızca gömülü
   }
   if (active && (!embedded || compareIsoTimes(active.generated_at, embedded.generated_at) > 0)) {
     try {
-      const m = await readDownloaded<unknown>(active.slot, "meta.json");
+      const m = await withTimeout(readDownloaded<unknown>(active.slot, "meta.json"), STORE_TIMEOUT_MS);
       if (isMeta(m)) {
         activeSnapshot = { origin: "downloaded", slot: active.slot, generatedAt: m.generated_at ?? active.generated_at };
         return { meta: m, ref: activeSnapshot };

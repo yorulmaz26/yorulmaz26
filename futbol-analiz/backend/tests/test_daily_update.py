@@ -51,6 +51,8 @@ def env(tmp_path, monkeypatch):
         assert args.modes is None and args.leagues is None
         state["export_n"] += 1
         out = Path(args.out)
+        # Güvenlik: yer tutucu yalnızca test dizininde siler (ön denetim bozulsa bile proje ağacına dokunmaz)
+        assert tmp_path.resolve() in out.resolve().parents, out
         if out.exists():  # gerçek dışa aktarım da önceki anlık görüntünün yerine geçer
             shutil.rmtree(out)
         make_snapshot(out, generated_at=f"2026-12-{state['export_n']:02d}T06:00:00Z")
@@ -130,6 +132,15 @@ def test_missing_artifact_runs_chain_and_missing_elo_tunes(env, capsys):
     assert res["pipeline"] == "full" and "odds_oos_closing.parquet" in res["full_reasons"][0]
 
 
+def test_missing_model_a_wf_runs_chain(env, capsys):
+    # canlı Model A (train-live) model_a_wf.parquet olmadan eğitilemez; dosya model-a-oos ile yeniden üretilir
+    _complete_artifacts(env["art"])
+    (env["art"] / "model_a_wf.parquet").unlink()
+    res = _run(env, capsys)
+    assert env["calls"] == ["init-db", "collect-odds", "features(tune=False)", *CHAIN, "train-live", "export-snapshot"]
+    assert res["full_reasons"] == ["eksik dosya: model_a_wf.parquet"]
+
+
 def test_failing_step_exits_nonzero_and_keeps_publication(env, capsys):
     _complete_artifacts(env["art"])
     _run(env, capsys)
@@ -167,3 +178,13 @@ def test_foreign_publish_dir_fails_before_any_step(env, capsys):
         _run(env, capsys)
     assert e.value.code == 2 and env["calls"] == []
     assert (env["pub"] / "README.md").read_text() == "başka bir proje"
+    assert "daily-update --force kabul etmez" in capsys.readouterr().err  # olmayan seçeneği önermez
+
+
+def test_protected_snapshot_out_fails_before_any_step(env, capsys):
+    # export-snapshot force=True ile çalışır: proje kökü gibi korunan bir dizin saatler sonra değil, başta reddedilir
+    proj = Path(__file__).resolve().parents[2]
+    with pytest.raises(SystemExit) as e:
+        cli.main(["daily-update", "--snapshot-out", str(proj), "--publish-dir", str(env["pub"])])
+    assert e.value.code == 2 and env["calls"] == []
+    assert "Anlık görüntü yazılmadı" in capsys.readouterr().err

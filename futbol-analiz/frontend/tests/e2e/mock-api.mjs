@@ -148,13 +148,16 @@ export async function installApiRoutes(context, F, scenario = {}) {
   });
 }
 
-/** Statik anlık görüntü taklidi (docs/API.md §9). scenario.snapshotMissing=true ise hepsi 404. */
+/**
+ * Statik anlık görüntü taklidi (docs/API.md §9). scenario.snapshotMissing=true ise hepsi 404.
+ * scenario.snapshotMeta verilirse gömülü meta.json yerine o döner (istek anında okunur: test sırasında değiştirilebilir).
+ */
 export async function installSnapshotRoutes(context, F, scenario = {}) {
   await context.route(/\/snapshot\//, async (route) => {
     if (scenario.snapshotMissing) return route.fulfill({ status: 404, contentType: "text/html", body: "<!doctype html><title>404</title>" });
     const p = new URL(route.request().url()).pathname.replace(/^.*\/snapshot\//, "");
     const map = {
-      "meta.json": F.snapshotMeta,
+      "meta.json": scenario.snapshotMeta ?? F.snapshotMeta,
       "leagues.json": F.leagues,
       "teams/T1.json": F.teamsT1,
       "matches/T1.json": F.matches,

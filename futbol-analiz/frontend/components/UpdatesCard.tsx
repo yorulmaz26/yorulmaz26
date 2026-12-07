@@ -106,7 +106,13 @@ export function UpdatesCard() {
   else if (data.status === "error") activeBadge = <Badge tone="bad">Veri yok</Badge>;
   else if (data.src?.mode === "live") activeBadge = <Badge tone="ok">Canlı sunucu</Badge>;
   else if (downloadedActive) activeBadge = <Badge tone="ok">İndirilen güncelleme</Badge>;
-  else activeBadge = <Badge tone="neutral">Gömülü veri (uygulamayla gelen)</Badge>;
+  else
+    activeBadge = (
+      <>
+        <Badge tone="neutral">Gömülü veri</Badge>
+        <span className="ml-1.5 text-xs text-ink-3">uygulamayla gelen</span>
+      </>
+    );
 
   return (
     <Card
@@ -162,7 +168,7 @@ export function UpdatesCard() {
             },
           ]}
         />
-        {u.lastCheck ? (
+        {u.lastCheck && !(outcome && !u.busy) ? (
           <p data-testid="update-last-message" className={cx("break-words text-xs", RESULT_TONE[u.lastCheck.result])}>
             {u.lastCheck.message}
           </p>
@@ -252,7 +258,8 @@ export function UpdatesCard() {
         {u.installed ? (
           <p className="text-xs text-ink-3">
             “Gömülü veriye dön” indirilen paketi siler. Otomatik güncelleme açıksa bir sonraki denetimde daha yeni veri
-            yeniden indirilir. Bu derlemede gömülü veri yoksa dönüşten sonra veri gösterilemez.
+            yeniden indirilir. Bu derlemede gömülü veri yoksa, dönüşten sonra veri yeniden indirilene kadar gösterilemez
+            (otomatik güncelleme açıksa hemen yeniden indirilir).
           </p>
         ) : null}
 

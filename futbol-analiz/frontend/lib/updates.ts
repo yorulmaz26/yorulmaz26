@@ -90,11 +90,11 @@ function optString(v: unknown, what: string): string | null {
   return v;
 }
 
-function isHttpUrl(v: unknown): v is string {
+/** Yalnızca https adresleri (sözleşme: APK ve sürüm sayfası bağlantıları https; düz http ile APK önerilmez). */
+function isHttpsUrl(v: unknown): v is string {
   if (typeof v !== "string") return false;
   try {
-    const u = new URL(v);
-    return u.protocol === "https:" || u.protocol === "http:";
+    return new URL(v).protocol === "https:";
   } catch {
     return false;
   }
@@ -103,8 +103,8 @@ function isHttpUrl(v: unknown): v is string {
 function parseApp(v: unknown): AppRelease | null {
   // Bozuk bir APK bildirimi veri güncellemesini engellemez: yok sayılır.
   if (!isObj(v) || typeof v.version !== "string" || !SEMVER.test(v.version)) return null;
-  const url = isHttpUrl(v.url) ? v.url : null;
-  const page = isHttpUrl(v.page) ? v.page : null;
+  const url = isHttpsUrl(v.url) ? v.url : null;
+  const page = isHttpsUrl(v.page) ? v.page : null;
   if (!url && !page) return null;
   return {
     version: v.version,
@@ -356,6 +356,51 @@ function unsupportedReason(): string | null {
   return null;
 }
 
+// ---------------- Sekmeler arası bildirim ----------------
+// Bir sekme paket kurduğunda ya da gömülü veriye döndüğünde (eski yuva silinir) açık diğer sekmeler veri kaynağını
+// yeniden çözer; aksi halde silinmiş yuvadan okumaya çalışıp "veri yok" gösterirlerdi. (Android uygulamasında tek
+// WebView vardır; bu, tarayıcıda birden çok sekme açıkken gereklidir.)
+
+const CHANNEL_NAME = "fa-guncelleme";
+let channel: BroadcastChannel | null = null;
+
+function ensureChannel(): BroadcastChannel | null {
+  if (channel || typeof BroadcastChannel === "undefined") return channel;
+  try {
+    channel = new BroadcastChannel(CHANNEL_NAME);
+    channel.onmessage = () => {
+      void onRemoteChange();
+    };
+  } catch {
+    channel = null;
+  }
+  return channel;
+}
+
+/** Bu sekmede depo değişti → diğer sekmelere duyur (gönderen sekme kendi iletisini almaz). */
+function announceChange(): void {
+  try {
+    ensureChannel()?.postMessage({ type: "changed" });
+  } catch {
+    /* duyuru yapılamazsa diğer sekmeler bir sonraki açılışta yeni durumu görür */
+  }
+}
+
+async function onRemoteChange(): Promise<void> {
+  let installed: store.ActiveBundle | null = state.installed;
+  try {
+    installed = await store.getActive();
+  } catch {
+    /* okunamadıysa önceki değer kalır */
+  }
+  set({
+    installed,
+    lastCheck: loadLastCheck() ?? state.lastCheck,
+    manifest: loadManifestSummary() ?? state.manifest,
+    installSeq: state.installSeq + 1,
+  });
+}
+
 let initPromise: Promise<void> | null = null;
 
 /** Ayarları ve IndexedDB durumunu okur; yarıda kalmış kurulumların yuvalarını temizler. Bir kez çalışır. */
@@ -374,6 +419,7 @@ export function initUpdates(): Promise<void> {
     });
     let installed: store.ActiveBundle | null = null;
     if (!reason) {
+      ensureChannel();
       try {
         installed = await store.getActive();
         await withLock(() => store.cleanupOrphans(), () => 0);
@@ -464,6 +510,7 @@ export async function resetToEmbedded(): Promise<void> {
   );
   if (!ok) throw new UpdateError("Başka bir sekmede güncelleme sürüyor; biraz sonra yeniden deneyin.");
   set({ installed: null, notice: null, installSeq: state.installSeq + 1 });
+  announceChange();
 }
 
 // ---------------- Denetim ve kurulum ----------------
@@ -715,6 +762,7 @@ async function downloadAndInstall(m: Manifest, manifestUrl: string): Promise<sto
     };
     const prev = await store.activate(rec);
     set({ installed: rec, notice: rec, installSeq: state.installSeq + 1 });
+    announceChange();
     if (prev && prev !== slot) await store.deleteSlot(prev).catch(() => undefined);
     return rec;
   } catch (e) {
@@ -765,6 +813,13 @@ async function runCheck(manual: boolean): Promise<CheckOutcome> {
         // Gömülü veri (ör. yeni APK) indirilen paketten yeni: eski paket hiç kullanılmaz → yer açmak için sil
         await store.clearAll();
         installed = null;
+        announceChange();
+      } else if (installed && (await store.readFile(installed.slot, "meta.json")) === null) {
+        // Etkin kayıt var ama paketin dosyaları yok (bozulmuş depo): kurulu sayılmaz, silinip yeniden indirilir.
+        // Aksi halde "Veriler güncel" denip uygulama verisiz kalabilirdi.
+        await store.clearAll();
+        installed = null;
+        announceChange();
       }
       set({ installed });
       const newest = installed ? installed.generated_at : embedded;
@@ -783,11 +838,10 @@ async function runCheck(manual: boolean): Promise<CheckOutcome> {
     }
   } catch (e) {
     outcome = { result: "error", message: errorText(e) };
-  } finally {
-    set({ busy: false, phase: "idle", received: 0, total: null });
   }
+  // Son denetim kaydı, işlem "bitti" olarak yayımlanmadan önce yazılır (20 saat kuralı hemen görür).
   const lc: LastCheck = { at: new Date().toISOString(), result: outcome.result, message: outcome.message, manual };
   setJsonSetting(STORAGE_KEYS.updateLastCheck, lc);
-  set({ lastCheck: lc });
+  set({ lastCheck: lc, busy: false, phase: "idle", received: 0, total: null });
   return outcome;
 }

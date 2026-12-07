@@ -295,6 +295,14 @@ def test_publish_dir_guard(tmp_path):
     _dump(other / "manifest.json", {"kind": "baska-bir-sey"})
     with pytest.raises(B.BundleError):
         B.pack(snap, other, now=NOW)
+    # İç içe anlık görüntü ve yayın dizini --force ile bile reddedilir (paket anlık görüntüye karışmaz)
+    for s, o in ((snap, snap / "yayin"), (tmp_path / "ic" / "snap", tmp_path / "ic"), (snap, snap)):
+        if not s.exists():
+            make_snapshot(s)
+        with pytest.raises(B.BundleError, match="ayrı olmalı"):
+            B.pack(s, o, now=NOW, force=True)
+    assert not (snap / "yayin").exists() and not (tmp_path / "ic" / "manifest.json").exists()
+    assert not (snap / "manifest.json").exists() and not (snap / "bundles").exists()
     # Kod ağacı ve ev dizini --force ile bile kullanılamaz (koruma doğrudan denenir: gerçek dizine yazılmaz)
     proj = Path(__file__).resolve().parents[2]  # futbol-analiz proje kökü
     for d in (proj, proj / "backend", proj / "backend" / "futbol_analiz", proj.parent, Path.home(), Path("/")):

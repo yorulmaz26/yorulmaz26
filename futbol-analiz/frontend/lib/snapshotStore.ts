@@ -171,7 +171,7 @@ export async function activate(rec: ActiveBundle): Promise<string | null> {
   const tx = db.transaction(STATE, "readwrite");
   const st = tx.objectStore(STATE);
   const finished = done(tx);
-  const prev = await new Promise<unknown>((resolve, reject) => {
+  const read = new Promise<unknown>((resolve, reject) => {
     const g = st.get(ACTIVE_KEY);
     g.onerror = () => reject(g.error);
     g.onsuccess = () => {
@@ -180,7 +180,7 @@ export async function activate(rec: ActiveBundle): Promise<string | null> {
       resolve(g.result);
     };
   });
-  await finished;
+  const [prev] = await Promise.all([read, finished]);
   return isActiveBundle(prev) ? prev.slot : null;
 }
 
@@ -199,7 +199,7 @@ async function listSlots(db: IDBDatabase): Promise<{ slots: string[]; stray: IDB
   const finished = done(tx);
   const slots: string[] = [];
   const stray: IDBValidKey[] = [];
-  await new Promise<void>((resolve, reject) => {
+  const walk = new Promise<void>((resolve, reject) => {
     const r = tx.objectStore(FILES).openKeyCursor();
     r.onerror = () => reject(r.error);
     r.onsuccess = () => {
@@ -220,7 +220,7 @@ async function listSlots(db: IDBDatabase): Promise<{ slots: string[]; stray: IDB
       c.continue(`${slot}|\uffff`);
     };
   });
-  await finished;
+  await Promise.all([walk, finished]);
   return { slots, stray };
 }
 

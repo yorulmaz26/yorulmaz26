@@ -223,13 +223,14 @@ def _export_snapshot(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------- günlük güncelleme / veri paketi
-# Bunlardan biri eksikse günlük hat örneklem dışı katmanları da yeniden üretir (tam hat).
-BACKTEST_ARTIFACTS = ("model_a_oos.parquet", "research_early.json", "research_closing.json", "odds_oos_early.parquet",
-                      "odds_oos_closing.parquet", "model_b_oos_early.parquet", "model_b_oos_closing.parquet",
-                      "backtest.json")
+# Bunlardan biri eksikse günlük hat örneklem dışı katmanları da yeniden üretir (tam hat). model_a_wf.parquet
+# model-a-oos ile birlikte yazılır ve canlı Model A eğitimi (train-live) için zorunludur.
+BACKTEST_ARTIFACTS = ("model_a_oos.parquet", "model_a_wf.parquet", "research_early.json", "research_closing.json",
+                      "odds_oos_early.parquet", "odds_oos_closing.parquet", "model_b_oos_early.parquet",
+                      "model_b_oos_closing.parquet", "backtest.json")
 
 
-def _bundle_fail(e: Exception) -> NoReturn:
+def _bundle_fail(e: object) -> NoReturn:
     print(f"Veri paketi yazılmadı: {e}", file=sys.stderr)
     raise SystemExit(2) from None
 
@@ -274,10 +275,25 @@ def _daily_update(args: argparse.Namespace) -> None:
     (geçersiz paket/yayın dizini: 2). Yayındaki veri yalnızca son adımda, paket hazır olunca değişir."""
     from .bundle import BundleError, _guard_publish_dir, _pack, check_semver, load_app_json, read_manifest
     from .config import get_settings
+    from .service.snapshot import SnapshotError, _guard_out_dir
+
+    def fail(e: BundleError) -> NoReturn:
+        msg = str(e)
+        if "--force" in msg:  # bundle.py iletileri pack-bundle'a göredir; daily-update'te --force yok
+            msg += (" (daily-update --force kabul etmez: yayın dizinini düzeltin ya da gerekirse "
+                    "`pack-bundle --force` ile elle yayımlayın.)")
+        _bundle_fail(msg)
 
     t0 = time.time()
     snap, pub = Path(args.snapshot_out).resolve(), Path(args.publish_dir).resolve()
     # Saatler süren hesaplamadan önce ucuz denetimler: yanlış dizin, bozuk --app-json, geçersiz sürüm
+    try:
+        # export-snapshot adımı force=True ile çalışır; korunan dizinler (proje/depo kökü, ev dizini, kök, çalışma
+        # dizini) saatler sonra değil, şimdi reddedilsin.
+        _guard_out_dir(snap, True)
+    except SnapshotError as e:
+        print(f"Anlık görüntü yazılmadı: {e}", file=sys.stderr)
+        raise SystemExit(2) from None
     try:
         if snap == pub or snap in pub.parents or pub in snap.parents:
             raise BundleError("--snapshot-out ve --publish-dir ayrı dizinler olmalı (biri diğerinin içinde olamaz).")
@@ -288,7 +304,7 @@ def _daily_update(args: argparse.Namespace) -> None:
         _guard_publish_dir(pub, False)
         read_manifest(pub)
     except BundleError as e:
-        _bundle_fail(e)
+        fail(e)
 
     done: list[dict[str, Any]] = []
 
@@ -331,7 +347,7 @@ def _daily_update(args: argparse.Namespace) -> None:
         manifest, rep = run("pack-bundle", _pack, snap, pub, keep=args.keep, min_app_version=args.min_app_version,
                             pipeline="full" if reasons else "daily", app=app)
     except BundleError as e:
-        _bundle_fail(e)
+        fail(e)
     _print({"pipeline": manifest["pipeline"], "full_reasons": reasons, "bootstrap": bootstrap,
             "steps": done, "seconds": round(time.time() - t0, 1), "manifest_version": manifest["version"],
             "generated_at": manifest["generated_at"], "data_cutoff": manifest["data_cutoff"],
