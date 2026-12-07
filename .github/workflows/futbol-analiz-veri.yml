@@ -37,7 +37,9 @@ on:
       - ".github/workflows/futbol-analiz-veri.yml"
 
 concurrency:
-  group: futbol-analiz-veri
+  # Dal başına grup: başka daldaki deneme çalıştırması zamanlanmış (varsayılan dal) yayını bekletmez ya da
+  # kuyruktan düşürmez. Yalnızca varsayılan dal yayımladığı için yayınlar yine sırayla çalışır.
+  group: futbol-analiz-veri-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:

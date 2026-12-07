@@ -50,7 +50,9 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled true
+            // R8 küçültmesi kapalı (Capacitor şablonunun varsayılanı): uygulama kodu küçük, asıl içerik web
+            // dosyaları; küçültme eklenti sınıflarını yanlışlıkla atarsa yayın APK'sı cihazda açılışta çökebilirdi.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasReleaseKeystore) {
                 signingConfig signingConfigs.release

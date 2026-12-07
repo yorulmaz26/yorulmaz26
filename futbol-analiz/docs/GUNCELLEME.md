@@ -88,8 +88,9 @@ GitHub › **Actions** › **"Futbol Analiz günlük veri"** › **Run workflow*
   (≈ 1,5–2,5 saat). İşaretlenmezse günlük hat çalışır (Pazartesi ise yine tam hat).
 * **Yayımla**: kapatılırsa yalnızca deneme çıktısı (yapıt) üretilir.
 
-Aynı anda tek çalıştırma olur (`concurrency: futbol-analiz-veri`); yenisi öncekinin bitmesini bekler, bekleyen
-birden çok çalıştırmadan yalnızca en yenisi kalır.
+Her dalda aynı anda tek çalıştırma olur (`concurrency: futbol-analiz-veri-<dal>`); yenisi öncekinin bitmesini
+bekler, bekleyen birden çok çalıştırmadan yalnızca en yenisi kalır. Başka daldaki deneme çalıştırmaları varsayılan
+daldaki yayını bekletmez.
 
 Yerel deneme (veritabanı ve modeller hazırken):
 
