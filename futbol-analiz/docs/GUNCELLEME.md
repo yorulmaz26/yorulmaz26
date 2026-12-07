@@ -135,8 +135,9 @@ görünür; **APK'yı indir** doğrudan dosyayı, **Sürüm sayfası** GitHub s�
 * **Yayın anahtarı gizli değişkenleri tanımlıysa** ve çalıştırma varsayılan daldaysa APK ayrıca
   **`futbol-analiz-v<sürüm>`** GitHub sürümü olarak yayımlanır (APK + `.sha256`; depodaki diğer projelerin
   sürümlerini etkilememek için "en son sürüm" olarak işaretlenmez). Günlük veri iş akışı en yeni
-  `futbol-analiz-v*` sürümünü `manifest.app` olarak yayımlar; uygulama yeni sürümü en geç bir sonraki günlük
-  çalıştırmadan sonra bildirir (hemen istenirse veri iş akışını elle tetikleyin).
+  `futbol-analiz-v*` sürümünü `manifest.app` olarak yayımlar; uygulama yeni sürümü bu yayından sonraki ilk
+  denetiminde (otomatik denetim en çok 20 saatte bir; ya da **Şimdi güncelle**) bildirir. Hemen duyurmak için veri
+  iş akışını elle tetikleyin.
 * Yeni sürüm için `mobile/package.json` ve `frontend/package.json` içindeki `version` birlikte artırılmalıdır
   (iş akışı ikisi farklıysa sürüm yayımlamaz). Sürüm artırılmazsa aynı sürümün dosyaları üzerine yazılır ve
   uygulama bildirim göstermez.
