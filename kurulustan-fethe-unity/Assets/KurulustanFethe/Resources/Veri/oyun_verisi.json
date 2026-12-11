@@ -1531,7 +1531,7 @@
      "choices": [
       "Savcı Bey",
       "Süleyman Paşa",
-      "İsa Çelebi"
+      "Alâeddin Paşa"
      ],
      "why": "Devlet ileri gelenlerinin tavsiyesiyle Bayezid, iç savaş çıkmaması için kardeşi Yakub'u öldürttü; Yakub, babasıyla birlikte Bursa'ya defnedildi.",
      "src": "https://islamansiklopedisi.org.tr/bayezid-i",
@@ -1575,17 +1575,17 @@
    ]
   },
   {
-   "year": 1397,
-   "place": "Konya (Karaman)",
+   "year": 1390,
+   "place": "Batı Anadolu Beylikleri",
    "type": "battle",
    "siege": false,
    "ruler": "Yıldırım Bayezid",
    "target": {
-    "x": 866,
-    "y": 538,
+    "x": 292,
+    "y": 472,
     "sea": false
    },
-   "march": "Karaman'a sefer",
+   "march": "Batı Anadolu beyliklerine sefer",
    "path": [
     {
      "x": 80,
@@ -1603,6 +1603,229 @@
      "sea": true
     },
     {
+     "x": 285,
+     "y": 378,
+     "sea": false
+    }
+   ],
+   "map": "Haritalar/osmanli_1390",
+   "info": "Yıldırım Bayezid 1390'da Anadolu'ya geçti; Saruhan, Aydın, Menteşe, Germiyan ve Hamid beyliklerini Osmanlı topraklarına kattı ve Anadolu'da Bizans'ın elinde kalan son şehir Alaşehir'i aldı. Karamanoğulları ise henüz bağımsızdı.",
+   "lost": [],
+   "questions": [
+    {
+     "type": "text",
+     "q": "Yıldırım Bayezid'in 1390'da aldığı, Anadolu'da Bizans'ın elinde kalan son şehir hangisidir?",
+     "a": "Alaşehir (Philadelphia)",
+     "answers": [
+      "alasehir",
+      "philadelphia",
+      "filadelfiya"
+     ],
+     "choices": [
+      "İznik",
+      "İzmit",
+      "Bursa"
+     ],
+     "why": "Alaşehir (Philadelphia) Anadolu'da Bizans'a bağlı kalan son şehirdi; 1390'da Yıldırım Bayezid tarafından alındı.",
+     "src": "https://islamansiklopedisi.org.tr/bayezid-i",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": []
+    },
+    {
+     "type": "text",
+     "q": "Alaşehir 1390'da alınana kadar hangi devletin elindeydi?",
+     "a": "Bizans",
+     "answers": [
+      "bizans",
+      "dogu roma"
+     ],
+     "choices": [
+      "Venedik",
+      "Ceneviz",
+      "Karamanoğulları"
+     ],
+     "why": "Alaşehir, çevresi Türk beylikleriyle sarılı olduğu hâlde uzun süre Bizans'a bağlı kaldı.",
+     "src": "https://islamansiklopedisi.org.tr/alasehir",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": []
+    },
+    {
+     "type": "text",
+     "q": "1390'da Osmanlı topraklarına katılan Batı Anadolu beyliklerinden birinin adını yaz.",
+     "a": "Saruhanoğulları",
+     "answers": [
+      "saruhan",
+      "saruhanogullari",
+      "aydin",
+      "aydinogullari",
+      "mentese",
+      "menteseogullari",
+      "germiyan",
+      "germiyanogullari",
+      "hamid",
+      "hamidogullari"
+     ],
+     "choices": [
+      "Karamanoğulları",
+      "Dulkadiroğulları",
+      "Ramazanoğulları"
+     ],
+     "why": "Yıldırım Bayezid 1390'da Saruhan, Aydın, Menteşe, Germiyan ve Hamid beyliklerini Osmanlı topraklarına kattı; Karaman ise 1397'de alındı.",
+     "src": "https://islamansiklopedisi.org.tr/bayezid-i",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": []
+    },
+    {
+     "type": "text",
+     "q": "Bayezid'e savaşlardaki hızı yüzünden verilen lakap nedir?",
+     "a": "Yıldırım",
+     "answers": [
+      "yildirim"
+     ],
+     "choices": [
+      "Hüdavendigâr",
+      "Fatih",
+      "Çelebi"
+     ],
+     "why": "Bayezid, seferlerinde ordusunu çok hızlı hareket ettirdiği için 'Yıldırım' lakabıyla anıldı.",
+     "src": "https://islamansiklopedisi.org.tr/bayezid-i",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": []
+    },
+    {
+     "type": "text",
+     "q": "Menteşeoğulları Beyliği'nin merkezi hangi şehirdi?",
+     "a": "Milas (Beçin)",
+     "answers": [
+      "milas",
+      "becin",
+      "pecin"
+     ],
+     "choices": [
+      "Manisa",
+      "Kütahya",
+      "Isparta"
+     ],
+     "why": "Menteşeoğulları Muğla ve çevresinde kuruldu; merkezleri Milas ve yakınındaki Beçin Kalesi'ydi.",
+     "src": "https://islamansiklopedisi.org.tr/menteseogullari",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": []
+    },
+    {
+     "type": "text",
+     "q": "Toprakları Osmanlı'ya katılan Batı Anadolu beyleri, Ankara Savaşı'ndan önce hangi hükümdarın yanına sığındı?",
+     "a": "Timur",
+     "answers": [
+      "timur",
+      "aksak timur",
+      "emir timur"
+     ],
+     "choices": [
+      "Kadı Burhaneddin",
+      "Kara Yusuf",
+      "Sigismund"
+     ],
+     "why": "Ülkeleri ellerinden alınan beyler Timur'a sığındı ve onu Osmanlı'ya karşı kışkırttı; Ankara Savaşı'ndan sonra beylikleri Timur tarafından geri verildi.",
+     "src": "https://islamansiklopedisi.org.tr/ankara-savasi",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": []
+    },
+    {
+     "type": "map",
+     "q": "1390'da Osmanlı'ya katılan Aydınoğulları ülkesindeki Aydın şehri haritada nerede?",
+     "a": "Aydın",
+     "answers": [],
+     "choices": [],
+     "why": "Aydın, Büyük Menderes vadisinde, İzmir'in güneyindedir.",
+     "src": "https://islamansiklopedisi.org.tr/aydinogullari",
+     "at": {
+      "x": 290,
+      "y": 588,
+      "sea": false
+     },
+     "r": 75,
+     "items": []
+    },
+    {
+     "type": "order",
+     "q": "Bu olayları eskiden yeniye doğru sırala.",
+     "a": "",
+     "answers": [],
+     "choices": [],
+     "why": "I. Kosova 1389'da yapıldı; Alaşehir 1390'da alındı; Niğbolu 1396'da kazanıldı.",
+     "src": "https://islamansiklopedisi.org.tr/bayezid-i",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "sea": false
+     },
+     "r": 0,
+     "items": [
+      {
+       "t": "I. Kosova Savaşı",
+       "y": 1389
+      },
+      {
+       "t": "Alaşehir'in alınışı",
+       "y": 1390
+      },
+      {
+       "t": "Niğbolu Savaşı",
+       "y": 1396
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "year": 1397,
+   "place": "Konya (Karaman)",
+   "type": "battle",
+   "siege": false,
+   "ruler": "Yıldırım Bayezid",
+   "target": {
+    "x": 866,
+    "y": 538,
+    "sea": false
+   },
+   "march": "Karaman'a sefer",
+   "path": [
+    {
+     "x": 400,
+     "y": 470,
+     "sea": false
+    },
+    {
      "x": 520,
      "y": 470,
      "sea": false
@@ -1614,7 +1837,7 @@
     }
    ],
    "map": "Haritalar/osmanli_1397",
-   "info": "Yıldırım Bayezid 1396'da Niğbolu'da Haçlı ordusunu yendi; 1397'de Karamanoğlu Alâeddin Bey'i Konya yakınlarında yenerek Konya ve Karaman topraklarını aldı. Böylece Anadolu'da siyasi birlik büyük ölçüde sağlandı.",
+   "info": "Yıldırım Bayezid 1396'da Niğbolu'da Haçlı ordusunu yendi; 1397'de Karamanoğlu Alâeddin Bey'i Konya yakınlarında yenerek Konya ve Karaman topraklarını aldı. 1390'da katılan batı beylikleriyle birlikte Anadolu'da siyasi birlik büyük ölçüde sağlandı.",
    "lost": [],
    "questions": [
     {
@@ -1752,7 +1975,7 @@
      ],
      "choices": [
       "Çubuk Savaşı",
-      "Ulubat Savaşı",
+      "Sırpsındığı Savaşı",
       "Frenk Yazısı Savaşı"
      ],
      "why": "Konya yakınlarındaki Akçay'da yenilen Alâeddin Bey Konya Kalesi'ne kapandı; 1397 sonbaharında Konya ve Karaman toprakları Osmanlı'ya geçti.",
@@ -2018,8 +2241,9 @@
     }
    ],
    "map": "Haritalar/osmanli_1402",
-   "info": "28 Temmuz 1402'de Ankara yakınlarındaki Çubuk Ovası'nda Osmanlı ordusu Timur'a yenildi. Yıldırım Bayezid esir düştü, Anadolu beylikleri yeniden kuruldu.",
+   "info": "28 Temmuz 1402'de Ankara yakınlarındaki Çubuk Ovası'nda Osmanlı ordusu Timur'a yenildi. Yıldırım Bayezid esir düştü; Timur, Osmanlı'ya katılmış Anadolu beyliklerini yeniden kurdu. Şehzadeler arasındaki taht kavgasından sonra devletin birliğini 1413'te Çelebi Mehmed yeniden sağladı.",
    "lost": [
+    1390,
     1397,
     1400
    ],
@@ -2035,7 +2259,7 @@
      "choices": [
       "Kosova Savaşı",
       "Niğbolu Savaşı",
-      "Ulubat Savaşı"
+      "Varna Savaşı"
      ],
      "why": "Timur ile Bayezid 1402'de Ankara yakınındaki Çubuk Ovası'nda karşılaştı; savaşı Timur kazandı.",
      "src": "https://islamansiklopedisi.org.tr/bayezid-i",
@@ -2076,20 +2300,18 @@
     },
     {
      "type": "text",
-     "q": "Ankara Savaşı'ndan sonra şehzadelerin taht kavgasıyla geçen döneme ne ad verilir?",
-     "a": "Fetret Devri",
+     "q": "Osmanlı ordusu Ankara Savaşı'nda Timur'a hangi yıl yenildi?",
+     "a": "1402",
      "answers": [
-      "fetret",
-      "fetret devri",
-      "fetret donemi"
+      "1402"
      ],
      "choices": [
-      "Lale Devri",
-      "Kuruluş Devri",
-      "Duraklama Devri"
+      "1389",
+      "1396",
+      "1453"
      ],
-     "why": "Ankara Savaşı'ndan sonra Bayezid'in oğulları 1402-1413 arasında taht için birbirleriyle mücadele etti; bu döneme Fetret Devri denir.",
-     "src": "https://islamansiklopedisi.org.tr/mehmed-i",
+     "why": "Ankara Savaşı 28 Temmuz 1402'de yapıldı.",
+     "src": "https://islamansiklopedisi.org.tr/ankara-savasi",
      "at": {
       "x": 0,
       "y": 0,
@@ -2218,576 +2440,6 @@
    ]
   },
   {
-   "year": 1403,
-   "place": "Ulubat",
-   "type": "battle",
-   "siege": false,
-   "ruler": "Fetret: Mehmed Çelebi",
-   "target": {
-    "x": 470,
-    "y": 330,
-    "sea": false
-   },
-   "march": "Ulubat'a sefer",
-   "path": [
-    {
-     "x": 700,
-     "y": 380,
-     "sea": false
-    }
-   ],
-   "map": "Haritalar/osmanli_1403",
-   "info": "Fetret Devri'nde Mehmed Çelebi, kardeşi İsa Çelebi'yi 1403'te Ulubat'ta yenerek Bursa'yı aldı. Aynı yıl (8 Mart 1403) Yıldırım Bayezid esir olarak Akşehir'de öldü.",
-   "lost": [],
-   "questions": [
-    {
-     "type": "text",
-     "q": "Fetret Devri'nde Amasya-Tokat bölgesinde güçlenen şehzade kimdir?",
-     "a": "Mehmed Çelebi",
-     "answers": [
-      "mehmed celebi",
-      "mehmet celebi",
-      "celebi mehmed",
-      "celebi mehmet",
-      "mehmed",
-      "mehmet",
-      "1 mehmed",
-      "1 mehmet"
-     ],
-     "choices": [
-      "İsa Çelebi",
-      "Musa Çelebi",
-      "Süleyman Çelebi"
-     ],
-     "why": "Mehmed Çelebi 1402-1413 arasında Anadolu'da Tokat, Amasya ve Bursa'ya hâkim oldu.",
-     "src": "https://islamansiklopedisi.org.tr/mehmed-i",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Fetret Devri'nde Rumeli'yi yöneten şehzade kimdir?",
-     "a": "Süleyman Çelebi (Emir Süleyman)",
-     "answers": [
-      "suleyman celebi",
-      "suleyman",
-      "emir suleyman"
-     ],
-     "choices": [
-      "Mehmed Çelebi",
-      "İsa Çelebi",
-      "Mustafa Çelebi"
-     ],
-     "why": "Timur, Rumeli'deki topraklar üzerinde Süleyman Çelebi'nin hâkimiyetini gösteren bir yarlık verdi; Süleyman Edirne'den Rumeli'yi yönetti (1402-1411).",
-     "src": "https://islamansiklopedisi.org.tr/suleyman-celebi-emir",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Mehmed Çelebi'nin İsa Çelebi'yi yendiği savaşın adı nedir?",
-     "a": "Ulubat Savaşı",
-     "answers": [
-      "ulubat"
-     ],
-     "choices": [
-      "Çamurlu Savaşı",
-      "Ankara Savaşı",
-      "Yenişehir Savaşı"
-     ],
-     "why": "Anadolu'yu paylaşma teklifini reddeden İsa Çelebi, Ulubat'ta daha donanımlı ve deneyimli kumandanlara sahip Mehmed Çelebi ordusuna yenildi.",
-     "src": "https://islamansiklopedisi.org.tr/isa-celebi",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Ulubat Savaşı'nda Mehmed Çelebi'ye yenilen kardeşi kimdir?",
-     "a": "İsa Çelebi",
-     "answers": [
-      "isa celebi",
-      "isa"
-     ],
-     "choices": [
-      "Musa Çelebi",
-      "Süleyman Çelebi",
-      "Mustafa Çelebi"
-     ],
-     "why": "İsa Çelebi, saltanat merkezine hâkim olduğunu ve yaşça büyük olduğunu ileri sürerek paylaşma teklifini reddetti; Ulubat'ta yenilince Yalova'dan gemiyle İstanbul'a kaçtı.",
-     "src": "https://islamansiklopedisi.org.tr/isa-celebi",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Ulubat zaferinden sonra Mehmed Çelebi hangi Osmanlı şehrine girerek hükümdarlığını ilan etti?",
-     "a": "Bursa",
-     "answers": [
-      "bursa"
-     ],
-     "choices": [
-      "Edirne",
-      "Amasya",
-      "İznik"
-     ],
-     "why": "Ulubat'ta İsa'yı yenen Mehmed Çelebi Bursa'ya girdi ve burada hükümdarlığını ilan etti.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Ankara Savaşı'nda esir düşen Yıldırım Bayezid 1403'te hangi şehirde öldü?",
-     "a": "Akşehir",
-     "answers": [
-      "aksehir"
-     ],
-     "choices": [
-      "Bursa",
-      "Ankara",
-      "Konya"
-     ],
-     "why": "Timur'un esiri olan Yıldırım Bayezid Mart 1403'te Akşehir'de öldü.",
-     "src": "https://islamansiklopedisi.org.tr/bayezid-i",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "map",
-     "q": "Mehmed Çelebi'nin Ulubat zaferinden sonra girdiği Bursa haritada nerede?",
-     "a": "Bursa",
-     "answers": [],
-     "choices": [],
-     "why": "Bursa, Marmara Denizi'nin güneyinde, Uludağ'ın eteğindedir.",
-     "src": "https://islamansiklopedisi.org.tr/bursa",
-     "at": {
-      "x": 522,
-      "y": 308,
-      "sea": false
-     },
-     "r": 75,
-     "items": []
-    }
-   ]
-  },
-  {
-   "year": 1406,
-   "place": "Fetret Devri",
-   "type": "interlude",
-   "siege": false,
-   "ruler": "Süleyman ve Mehmed Çelebi",
-   "target": {
-    "x": 1050,
-    "y": 375,
-    "sea": false
-   },
-   "march": "Fetret Devri: taht kavgası",
-   "path": [
-    {
-     "x": 800,
-     "y": 380,
-     "sea": false
-    }
-   ],
-   "map": "Haritalar/osmanli_1406",
-   "info": "Fetret Devri'nde Yıldırım Bayezid'in oğulları taht için savaştı: Süleyman Çelebi Edirne'den Rumeli'yi, Mehmed Çelebi Amasya'dan Anadolu'yu yönetiyordu.",
-   "lost": [],
-   "questions": [
-    {
-     "type": "text",
-     "q": "Fetret Devri'nde Süleyman Çelebi hükümdarlığını hangi şehirde ilan etti?",
-     "a": "Edirne",
-     "answers": [
-      "edirne"
-     ],
-     "choices": [
-      "Bursa",
-      "Gelibolu",
-      "Filibe"
-     ],
-     "why": "Ankara yenilgisinden sonra Rumeli'ye geçen Süleyman Çelebi, Gelibolu'dan Edirne'ye gelerek hükümdarlığını ilan etti; Rumeli'yi Edirne'den yönetti.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Süleyman Çelebi 1403'te yaptığı antlaşmayla Selanik'i hangi devlete bıraktı?",
-     "a": "Bizans",
-     "answers": [
-      "bizans",
-      "bizans imparatorlugu",
-      "dogu roma"
-     ],
-     "choices": [
-      "Venedik",
-      "Sırbistan",
-      "Macaristan"
-     ],
-     "why": "Süleyman Çelebi Rumeli'de tutunabilmek için Bizans'la Gelibolu Antlaşması'nı yaptı; Selanik ve bazı kıyı toprakları Bizans'a bırakıldı, Bizans'ın vergisi de kaldırıldı.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Ankara Savaşı'ndan sonra Süleyman Çelebi'nin yanında bulunan veziriazam kimdir?",
-     "a": "Çandarlı Ali Paşa",
-     "answers": [
-      "candarli ali",
-      "ali",
-      "candarli"
-     ],
-     "choices": [
-      "Çandarlı İbrahim Paşa",
-      "Lala Şahin Paşa",
-      "Bayezid Paşa"
-     ],
-     "why": "Savaş kaybedilince Süleyman Çelebi, Veziriazam Çandarlı Ali Paşa ile birlikte önce Bursa'ya, sonra Rumeli'ye geçti.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Mehmed Çelebi, Süleyman Çelebi'yi Rumeli'ye dönmek zorunda bırakmak için hangi kardeşini Rumeli'ye gönderdi?",
-     "a": "Musa Çelebi",
-     "answers": [
-      "musa celebi",
-      "musa"
-     ],
-     "choices": [
-      "İsa Çelebi",
-      "Mustafa Çelebi",
-      "Kasım Çelebi"
-     ],
-     "why": "Süleyman Çelebi Anadolu'da güçlenince Mehmed Çelebi, kardeşi Musa'yı Rumeli'ye geçirdi; Musa'nın başarıları üzerine Süleyman Rumeli'ye dönmek zorunda kaldı.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Musa Çelebi Rumeli'ye geçerken önce hangi ülkeye gidip oradan destek aldı?",
-     "a": "Eflak",
-     "answers": [
-      "eflak",
-      "eflak voyvodaligi",
-      "valakya"
-     ],
-     "choices": [
-      "Sırbistan",
-      "Macaristan",
-      "Bosna"
-     ],
-     "why": "Musa Çelebi deniz yoluyla Eflak'a geçti; Voyvoda Mircea onu iyi karşıladı ve Eflak kuvvetlerinin yardımıyla Süleyman'a karşı savaştı.",
-     "src": "https://islamansiklopedisi.org.tr/musa-celebi",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Musa Çelebi Edirne'de hükümdar olunca kazaskerliğe hangi ünlü âlimi getirdi?",
-     "a": "Şeyh Bedreddin",
-     "answers": [
-      "seyh bedreddin",
-      "bedreddin",
-      "seyh bedrettin",
-      "bedrettin",
-      "simavna kadisioglu seyh bedreddin"
-     ],
-     "choices": [
-      "Molla Fenari",
-      "Akşemseddin",
-      "Hacı Bayram-ı Veli"
-     ],
-     "why": "Musa Çelebi, Kör Şah Melik'i vezir, Mihaloğlu Mehmed Bey'i beylerbeyi, Simavna Kadısı Oğlu Şeyh Bedreddin'i de kazasker yaptı.",
-     "src": "https://islamansiklopedisi.org.tr/musa-celebi",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    }
-   ]
-  },
-  {
-   "year": 1413,
-   "place": "Çamurlu",
-   "type": "battle",
-   "siege": false,
-   "ruler": "I. Mehmed (Çelebi)",
-   "target": {
-    "x": 36,
-    "y": 132,
-    "sea": false
-   },
-   "march": "Rumeli'ye sefer: Çamurlu",
-   "path": [
-    {
-     "x": 800,
-     "y": 400,
-     "sea": false
-    },
-    {
-     "x": 520,
-     "y": 320,
-     "sea": false
-    },
-    {
-     "x": 300,
-     "y": 330,
-     "sea": false
-    },
-    {
-     "x": 190,
-     "y": 320,
-     "sea": false
-    },
-    {
-     "x": 50,
-     "y": 235,
-     "sea": true
-    },
-    {
-     "x": 80,
-     "y": 165,
-     "sea": false
-    }
-   ],
-   "map": "Haritalar/osmanli_1413",
-   "info": "5 Temmuz 1413'te Mehmed Çelebi, Sofya yakınındaki Çamurlu'da kardeşi Musa Çelebi'yi yendi. Fetret Devri sona erdi, devlet yeniden birleşti.",
-   "lost": [],
-   "questions": [
-    {
-     "type": "text",
-     "q": "Fetret Devri'ni sona erdiren savaşın adı nedir?",
-     "a": "Çamurlu Savaşı",
-     "answers": [
-      "camurlu"
-     ],
-     "choices": [
-      "Ankara Savaşı",
-      "Ulubat Savaşı",
-      "Sırpsındığı Savaşı"
-     ],
-     "why": "1413'teki Çamurlu Savaşı'nda Mehmed Çelebi kardeşi Musa'yı yendi; 1402'de başlayan Fetret Devri bitti.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Çamurlu Savaşı'nda yenilen şehzade kimdir?",
-     "a": "Musa Çelebi",
-     "answers": [
-      "musa celebi",
-      "musa"
-     ],
-     "choices": [
-      "İsa Çelebi",
-      "Süleyman Çelebi",
-      "Mustafa Çelebi"
-     ],
-     "why": "Musa Çelebi Çamurlu'da yenildi, kaçarken yakalanıp öldürüldü; cesedi Bursa'da babasının türbesine gömüldü.",
-     "src": "https://islamansiklopedisi.org.tr/musa-celebi",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Çamurlu'da Musa Çelebi'yi yendikten sonra Edirne'de kendini Osmanlı Devleti'nin tek hükümdarı ilan eden şehzade kimdir?",
-     "a": "I. Mehmed (Çelebi Mehmed)",
-     "answers": [
-      "1 mehmed",
-      "celebi mehmed",
-      "mehmed celebi",
-      "mehmet celebi",
-      "1 mehmet",
-      "celebi mehmet"
-     ],
-     "choices": [
-      "I. Murad",
-      "Yıldırım Bayezid",
-      "II. Murad"
-     ],
-     "why": "Hayatta kalan son kardeşi Musa'nın da ortadan kalkmasından sonra Mehmed Çelebi Edirne'de kendini Osmanlı Devleti'nin tek hükümdarı ilan etti.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Fetret Devri hangi savaşın ardından başladı?",
-     "a": "Ankara Savaşı",
-     "answers": [
-      "ankara"
-     ],
-     "choices": [
-      "Kosova Savaşı",
-      "Niğbolu Savaşı",
-      "Çamurlu Savaşı"
-     ],
-     "why": "1402 Ankara Savaşı'nda Yıldırım Bayezid Timur'a yenilince oğulları arasında taht kavgası başladı (1402-1413).",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Musa Çelebi 1411'de Rumeli'de hangi şehri ele geçirip hükümdarlığını ilan etti?",
-     "a": "Edirne",
-     "answers": [
-      "edirne"
-     ],
-     "choices": [
-      "Bursa",
-      "Gelibolu",
-      "Selanik"
-     ],
-     "why": "Musa Çelebi 1411'de Edirne'yi alıp kendini hükümdar ilan etti; Mehmed Çelebi ise Anadolu'yu elinde tutuyordu.",
-     "src": "https://islamansiklopedisi.org.tr/fetret-devri",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "text",
-     "q": "Çelebi Mehmed'in Bursa'daki çinileriyle ünlü türbesinin adı nedir?",
-     "a": "Yeşil Türbe",
-     "answers": [
-      "yesil turbe",
-      "yesilturbe",
-      "yesil"
-     ],
-     "choices": [
-      "Muradiye Türbesi",
-      "Emir Sultan Türbesi",
-      "Gümüşlü Kümbet"
-     ],
-     "why": "Çelebi Mehmed Bursa'da cami, medrese, imaret ve türbe yaptırdı; şehrin Yeşil semti adını Yeşilcami ile Yeşiltürbe'den alır.",
-     "src": "https://islamansiklopedisi.org.tr/bursa",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": []
-    },
-    {
-     "type": "order",
-     "q": "Bu olayları eskiden yeniye doğru sırala.",
-     "a": "",
-     "answers": [],
-     "choices": [],
-     "why": "Kosova 1389'da, Ankara 1402'de, Çamurlu 1413'te yapıldı.",
-     "src": "https://islamansiklopedisi.org.tr/musa-celebi",
-     "at": {
-      "x": 0,
-      "y": 0,
-      "sea": false
-     },
-     "r": 0,
-     "items": [
-      {
-       "t": "I. Kosova Savaşı",
-       "y": 1389
-      },
-      {
-       "t": "Ankara Savaşı",
-       "y": 1402
-      },
-      {
-       "t": "Çamurlu Savaşı",
-       "y": 1413
-      }
-     ]
-    }
-   ]
-  },
-  {
    "year": 1416,
    "place": "Saruhan ve İzmir",
    "type": "battle",
@@ -2801,23 +2453,18 @@
    "march": "Saruhan ve İzmir'e sefer",
    "path": [
     {
-     "x": 80,
-     "y": 165,
+     "x": 800,
+     "y": 400,
      "sea": false
     },
     {
-     "x": 50,
-     "y": 235,
+     "x": 600,
+     "y": 400,
      "sea": false
     },
     {
-     "x": 190,
-     "y": 320,
-     "sea": true
-    },
-    {
-     "x": 285,
-     "y": 378,
+     "x": 420,
+     "y": 430,
      "sea": false
     }
    ],
@@ -3172,7 +2819,7 @@
      "a": "",
      "answers": [],
      "choices": [],
-     "why": "Ankara 1402'de, Çamurlu 1413'te yapıldı; II. Murad 1421'de tahta çıktı.",
+     "why": "Ankara Savaşı 1402'de yapıldı; Şeyh Bedreddin ayaklanması 1416'da bastırıldı; II. Murad 1421'de tahta çıktı.",
      "src": "https://islamansiklopedisi.org.tr/mehmed-i",
      "at": {
       "x": 0,
@@ -3186,8 +2833,8 @@
        "y": 1402
       },
       {
-       "t": "Çamurlu Savaşı",
-       "y": 1413
+       "t": "Şeyh Bedreddin ayaklanması",
+       "y": 1416
       },
       {
        "t": "II. Murad'ın tahta çıkışı",
@@ -3379,7 +3026,7 @@
      "a": "",
      "answers": [],
      "choices": [],
-     "why": "Çamurlu 1413'te yapıldı; II. Murad 1421'de tahta çıktı; Selanik 1430'da alındı.",
+     "why": "Ankara Savaşı 1402'de yapıldı; II. Murad 1421'de tahta çıktı; Selanik 1430'da alındı.",
      "src": "https://islamansiklopedisi.org.tr/selanik",
      "at": {
       "x": 0,
@@ -3389,8 +3036,8 @@
      "r": 0,
      "items": [
       {
-       "t": "Çamurlu Savaşı",
-       "y": 1413
+       "t": "Ankara Savaşı",
+       "y": 1402
       },
       {
        "t": "II. Murad'ın tahta çıkışı",
@@ -3645,48 +3292,6 @@
      ]
     }
    ]
-  }
- ],
- "assess": [
-  {
-   "year": 1326,
-   "prefix": "Bursa'yı 1326'da teslim alan"
-  },
-  {
-   "year": 1337,
-   "prefix": "İlk Osmanlı medresesi"
-  },
-  {
-   "year": 1354,
-   "prefix": "Rumeli'ye geçişe öncülük eden"
-  },
-  {
-   "year": 1371,
-   "prefix": "1371'de Meriç kıyısında"
-  },
-  {
-   "year": 1389,
-   "prefix": "Kosova Savaşı'nda şehit olan"
-  },
-  {
-   "year": 1397,
-   "prefix": "1396'da Haçlı ordusunun"
-  },
-  {
-   "year": 1402,
-   "prefix": "1402'de Osmanlı'nın Timur'a"
-  },
-  {
-   "year": 1413,
-   "prefix": "Fetret Devri'ni sona erdiren"
-  },
-  {
-   "year": 1429,
-   "prefix": "Osmanlı'ya vasiyet yoluyla"
-  },
-  {
-   "year": 1453,
-   "prefix": "İstanbul'un fethinden önce Boğaz'ı"
   }
  ]
 }

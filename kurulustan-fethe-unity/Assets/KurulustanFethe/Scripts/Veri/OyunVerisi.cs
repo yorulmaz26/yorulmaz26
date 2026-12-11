@@ -4,7 +4,7 @@
 //  Oyunun bütün "içeriği" (duraklar, sorular, ayarlar, ansiklopedi maddeleri, metinler)
 //  kod içine yazılmaz; Resources/Veri klasöründeki JSON dosyalarında durur:
 //
-//     Resources/Veri/oyun_verisi.json  -> CONFIG (ayarlar), START (başlangıç), STAGES (duraklar), ASSESS (ön/son test)
+//     Resources/Veri/oyun_verisi.json  -> CONFIG (ayarlar), START (başlangıç), STAGES (duraklar)
 //     Resources/Veri/ansiklopedi.json  -> ansiklopedi maddeleri
 //     Resources/Veri/metinler.json     -> "Nasıl Oynanır" ve "Hakkında" ekranlarının yazıları
 //
@@ -131,14 +131,6 @@ namespace KurulustanFethe
         public float volume = 0.25f;          // efekt seslerinin düzeyi (0–1)
     }
 
-    /// <summary>Ön/son testte sorulacak bir soru: durak yılı + soru metninin başı.</summary>
-    [Serializable]
-    public class TestSatiri
-    {
-        public int year;
-        public string prefix;
-    }
-
     /// <summary>oyun_verisi.json dosyasının tamamı.</summary>
     [Serializable]
     public class OyunVerisiDosyasi
@@ -146,7 +138,6 @@ namespace KurulustanFethe
         public Ayarlar config;
         public Baslangic start;
         public Durak[] stages;
-        public TestSatiri[] assess;
     }
 
     /// <summary>Bir ansiklopedi maddesi.</summary>
@@ -177,7 +168,6 @@ namespace KurulustanFethe
         public static Ayarlar Ayar;
         public static Baslangic Baslangic;
         public static Durak[] Duraklar;
-        public static TestSatiri[] TestListesi;
         public static AnsiklopediMaddesi[] Ansiklopedi;
         public static MetinlerDosyasi Metinler;
 
@@ -202,7 +192,6 @@ namespace KurulustanFethe
             Ayar = d.config ?? new Ayarlar();
             Baslangic = d.start;
             Duraklar = d.stages;
-            TestListesi = d.assess ?? new TestSatiri[0];
 
             var ans = Resources.Load<TextAsset>("Veri/ansiklopedi");
             Ansiklopedi = ans != null ? JsonUtility.FromJson<AnsiklopediDosyasi>(ans.text).entries : new AnsiklopediMaddesi[0];

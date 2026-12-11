@@ -73,38 +73,11 @@
    "src": "https://islamansiklopedisi.org.tr/kadi-burhaneddin"
   },
   {
-   "id": "suleyman-celebi",
-   "cat": "kisi",
-   "name": "Emir Süleyman Çelebi",
-   "years": "?–1411",
-   "stage": 1406,
-   "text": "Yıldırım Bayezid'in oğludur. Ankara yenilgisinden sonra Rumeli'ye geçti ve Edirne'den Rumeli'yi yönetti. Kardeşi Musa Çelebi Edirne'yi alınca Şubat 1411'de öldürüldü.",
-   "src": "https://islamansiklopedisi.org.tr/suleyman-celebi-emir"
-  },
-  {
-   "id": "isa-celebi",
-   "cat": "kisi",
-   "name": "İsa Çelebi",
-   "years": "",
-   "stage": 1403,
-   "text": "Yıldırım Bayezid'in oğludur. Ankara'dan sonra Bursa'yı alıp hükümdarlığını ilan etti. Anadolu'yu paylaşma teklifini reddedince Ulubat'ta kardeşi Mehmed Çelebi'ye yenildi ve İstanbul'a kaçtı. Ölümüyle ilgili farklı rivayetler vardır.",
-   "src": "https://islamansiklopedisi.org.tr/isa-celebi"
-  },
-  {
-   "id": "musa-celebi",
-   "cat": "kisi",
-   "name": "Musa Çelebi",
-   "years": "?–1413",
-   "stage": 1413,
-   "text": "Yıldırım Bayezid'in en küçük oğludur. Ankara Savaşı'nda babasıyla esir düştü. Eflak'tan aldığı yardımla Süleyman'a karşı savaştı ve 1411'de Edirne'yi aldı; 1413'te Çamurlu'da Mehmed Çelebi'ye yenilip öldürüldü.",
-   "src": "https://islamansiklopedisi.org.tr/musa-celebi"
-  },
-  {
    "id": "mehmed-i",
    "cat": "kisi",
    "name": "I. Mehmed (Çelebi Mehmed)",
    "years": "1386/87–1421",
-   "stage": 1413,
+   "stage": 1416,
    "text": "Yıldırım Bayezid'in dördüncü oğludur. Fetret Devri'nde Tokat, Amasya ve Bursa'ya hâkim oldu. Kardeşlerini yenerek devletin iki parçasını birleştirdi. Bursa'da cami, medrese, imaret ve türbe yaptırdı; 1421'de Edirne'de öldü.",
    "src": "https://islamansiklopedisi.org.tr/mehmed-i"
   },
@@ -208,24 +181,6 @@
    "src": "https://islamansiklopedisi.org.tr/ankara-savasi"
   },
   {
-   "id": "ulubat",
-   "cat": "savas",
-   "name": "Ulubat Savaşı",
-   "years": "",
-   "stage": 1403,
-   "text": "Fetret Devri'nde Mehmed Çelebi, Anadolu'yu paylaşmayı reddeden ağabeyi İsa Çelebi ile Ulubat'ta karşılaştı. Daha donanımlı ve deneyimli kumandanları olan Mehmed Çelebi kazandı; İsa Yalova'dan İstanbul'a kaçtı.",
-   "src": "https://islamansiklopedisi.org.tr/isa-celebi"
-  },
-  {
-   "id": "camurlu",
-   "cat": "savas",
-   "name": "Çamurlu Savaşı",
-   "years": "1413",
-   "stage": 1413,
-   "text": "Sofya'nın güneyindeki Çamurlu sahrasında Mehmed Çelebi ile Musa Çelebi karşılaştı. Musa'nın kuvvetleri dağıldı, kaçarken yakalanıp öldürüldü (5 Temmuz 1413). Böylece Fetret Devri sona erdi.",
-   "src": "https://islamansiklopedisi.org.tr/fetret-devri"
-  },
-  {
    "id": "istanbulun-fethi",
    "cat": "savas",
    "name": "İstanbul'un Fethi",
@@ -320,7 +275,7 @@
    "cat": "devlet",
    "name": "Fetret Devri",
    "years": "1402–1413",
-   "stage": 1406,
+   "stage": 1402,
    "text": "Ankara yenilgisinden sonra Yıldırım Bayezid'in oğulları taht için birbirleriyle savaştı. Devlet parçalanma tehlikesi geçirdi. 1413'te Çamurlu'da Musa'yı yenen Mehmed Çelebi tek hükümdar olunca dönem sona erdi.",
    "src": "https://islamansiklopedisi.org.tr/fetret-devri"
   },

@@ -5,8 +5,7 @@
 //                      Üstte arama kutusu ve kategori sekmeleri vardır. Arama Türkçe
 //                      harflere duyarsızdır ("kosovo" yazınca "Kosova" da bulunur).
 //  SerefDefteri      : en yüksek 10 puan + öğrencinin rozetleri.
-//  OgretmenEkrani    : bu cihazda çözülen bütün test ve oyun sonuçları, ön/son test
-//                      ortalaması, CSV (Excel) dosyasına aktarma ve kayıtları silme.
+//  OgretmenEkrani    : bu cihazda oynanan bütün oyunların sonuçları, ortalama puan, CSV dışa aktarma
 // =====================================================================================
 using System.Collections.Generic;
 using UnityEngine;
@@ -163,26 +162,16 @@ namespace KurulustanFethe
         public override void Ac()
         {
             Arayuz.Temizle(govde);
-            var hepsi = Depo.Sonuclar();
+            // Yalnızca oyun kayıtları (eski sürümün ön/son test kayıtları gösterilmez)
+            var hepsi = Depo.Sonuclar().FindAll(r => r.type == "oyun");
 
-            // --- Özet: hem ön hem son testi olan öğrencilerin ortalamaları ---
-            var ogrenci = new Dictionary<string, SonucKaydi[]>();
-            foreach (var r in hepsi)
+            // --- Özet: kayıt sayısı, ortalama puan, oyunu bitiren sayısı ---
+            string ozet = "<b>" + hepsi.Count + "</b> oyun kaydı";
+            if (hepsi.Count > 0)
             {
-                if (r.type != "on" && r.type != "son") continue;
-                string k = CevapKontrol.TurkceKucuk(r.name) + "|" + CevapKontrol.TurkceKucuk(r.cls);
-                if (!ogrenci.ContainsKey(k)) ogrenci[k] = new SonucKaydi[2];
-                ogrenci[k][r.type == "on" ? 0 : 1] = r; // en son kayıt öncekini ezer
-            }
-            float onT = 0, sonT = 0; int cift = 0;
-            foreach (var c in ogrenci.Values)
-                if (c[0] != null && c[1] != null && c[0].total > 0 && c[1].total > 0) { cift++; onT += c[0].correct * 100f / c[0].total; sonT += c[1].correct * 100f / c[1].total; }
-            string ozet = "<b>" + hepsi.Count + "</b> kayıt";
-            if (cift > 0)
-            {
-                float a1 = onT / cift, a2 = sonT / cift;
-                ozet += " · Ön ve son testi olan <b>" + cift + "</b> öğrenci: ön test ortalaması <b>%" + Mathf.RoundToInt(a1) + "</b>, son test ortalaması <b>%" +
-                        Mathf.RoundToInt(a2) + "</b> (" + (a2 >= a1 ? "+" : "") + Mathf.RoundToInt(a2 - a1) + " puan)";
+                float toplam = 0; int bitiren = 0;
+                foreach (var r in hepsi) { toplam += r.score; if (r.done) bitiren++; }
+                ozet += " · ortalama puan <b>" + Mathf.RoundToInt(toplam / hepsi.Count) + "</b> · İstanbul'u fetheden <b>" + bitiren + "</b>";
             }
             Paragraf(govde, ozet, 19, TextAnchor.MiddleLeft);
 
@@ -194,7 +183,7 @@ namespace KurulustanFethe
             for (int i = hepsi.Count - 1; i >= 0 && sinir-- > 0; i--)
             {
                 var r = hepsi[i];
-                string tur; Depo.TUR_ADLARI.TryGetValue(r.type, out tur);
+                string tur = "Oyun";
                 string sonuc = r.type == "oyun" ? r.score + " puan · %" + (r.total > 0 ? Mathf.RoundToInt(r.correct * 100f / r.total) : 0) : r.correct + " / " + r.total;
                 string ayrinti = r.type == "oyun" ? (r.done ? "Bitirdi" : "Yarım: " + r.reached) + " · " + (r.diff == "zor" ? "Zor" : "Kolay") : "";
                 TabloSatiri(govde, new[] { Depo.TarihYaz(r.date), Arayuz.Kacis(r.name), Arayuz.Kacis(r.cls), tur ?? r.type, sonuc, ayrinti }, o, false,

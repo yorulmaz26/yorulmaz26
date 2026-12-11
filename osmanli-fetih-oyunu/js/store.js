@@ -43,8 +43,9 @@
 
   /* ---------- kayıtlı oyun (tarayıcı kapanınca kaldığı yerden devam) ---------- */
   var Save = {
-    load: function () { var s = get("kf_save", null); return s && s.v === 1 ? s : null; },
-    save: function (o) { o.v = 1; o.when = Date.now(); set("kf_save", o); },
+    load: function () { var s = get("kf_save", null); return s && s.v === 2 ? s : null; },
+    // v=2: Fetret durakları çıkarıldı ve 1390 eklendi; eski kayıtların durak sırası uymadığı için yüklenmez
+    save: function (o) { o.v = 2; o.when = Date.now(); set("kf_save", o); },
     clear: function () { del("kf_save"); }
   };
 
@@ -61,19 +62,10 @@
       set("kf_results", list);
       return rec;
     },
-    clear: function () { del("kf_results"); },
-    /** Aynı öğrencinin en son ön testi */
-    lastOf: function (type, key) {
-      var list = Results.all(), k = key || Profile.key();
-      for (var i = list.length - 1; i >= 0; i--) {
-        var r = list[i];
-        if (r.type === type && ((r.name || "").toLocaleLowerCase("tr") + "|" + (r.cls || "").toLocaleLowerCase("tr")) === k) return r;
-      }
-      return null;
-    }
+    clear: function () { del("kf_results"); }
   };
 
-  var TYPE_NAMES = { on: "Ön test", son: "Son test", oyun: "Oyun" };
+  var TYPE_NAMES = { oyun: "Oyun" };
   function csvCell(v) {
     v = v == null ? "" : String(v);
     return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
@@ -86,7 +78,7 @@
   /** Excel'in Türkçe sürümü noktalı virgülü ayraç kabul eder; UTF-8 BOM Türkçe harfleri korur. */
   function toCSV() {
     var rows = [["Tarih", "Öğrenci", "Sınıf", "Tür", "Zorluk", "Puan", "Doğru", "Soru", "Başarı %", "Ulaşılan durak", "Süre (sn)", "Bitirdi", "Yanlış yapılan konular"]];
-    Results.all().forEach(function (r) {
+    Results.all().filter(function (r) { return r.type === "oyun"; }).forEach(function (r) {
       rows.push([fmtDate(r.date), r.name, r.cls, TYPE_NAMES[r.type] || r.type, r.diff || "", r.score != null ? r.score : "",
         r.correct, r.total, r.total ? Math.round(r.correct / r.total * 100) : "", r.reached || "", r.secs || "",
         r.type === "oyun" ? (r.done ? "evet" : "hayır") : "", (r.wrong || []).join(" | ")]);
@@ -126,14 +118,13 @@
   var BADGES = [
     { id: "kurulus", icon: "☾", name: "Kuruluş Beyi", desc: "1326–1354 duraklarını ilk denemede bildin" },
     { id: "rumeli", icon: "⚔", name: "Rumeli Akıncısı", desc: "1354–1389 duraklarını ilk denemede bildin" },
-    { id: "fetret", icon: "⚑", name: "Fetret'i Atlattın", desc: "1413 Çamurlu durağını geçtin" },
+    { id: "fetret", icon: "⚑", name: "Yeniden Toparlanma", desc: "Ankara yenilgisinden sonra 1416 durağını geçtin" },
     { id: "fatih", icon: "★", name: "Fatih", desc: "İstanbul'u fethettin" },
     { id: "hatasiz", icon: "✦", name: "Hatasız Sefer", desc: "Oyunu hiç yanlış yapmadan bitirdin" },
     { id: "zor", icon: "✒", name: "Kalem Ehli", desc: "Oyunu Zor modda bitirdin" },
     { id: "ipucusuz", icon: "✎", name: "Kendi Bilgisiyle", desc: "Zor modda hiç şık ipucu almadan bitirdin" },
     { id: "harita", icon: "⌖", name: "Harita Ustası", desc: "Bir oyunda en az 3 harita sorusunun hepsini bildin" },
-    { id: "kronoloji", icon: "⌛", name: "Kronoloji Ustası", desc: "Bir oyunda en az 2 sıralama sorusunun hepsini bildin" },
-    { id: "gelisim", icon: "▲", name: "Gelişim", desc: "Son testte ön testten daha yüksek puan aldın" }
+    { id: "kronoloji", icon: "⌛", name: "Kronoloji Ustası", desc: "Bir oyunda en az 2 sıralama sorusunun hepsini bildin" }
   ];
   var Badges = {
     DEFS: BADGES,

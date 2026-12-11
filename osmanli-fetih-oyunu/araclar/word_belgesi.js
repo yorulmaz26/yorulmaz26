@@ -5,9 +5,8 @@ const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType,TableOfConte
 const root=process.argv[2], out=process.argv[3];
 const c={window:{}};vm.createContext(c);
 ["data/stages.js","data/ansiklopedi.js"].forEach(f=>vm.runInContext(fs.readFileSync(path.join(root,f),"utf8"),c));
-const S=c.window.STAGES, E=c.window.ENCYCLOPEDIA, A=c.window.ASSESS||[];
+const S=c.window.STAGES, E=c.window.ENCYCLOPEDIA;
 const F="Calibri";
-const isAssess=(y,q)=>A.some(r=>r[0]===y&&q.q.indexOf(r[1])===0&&q.choices);
 const P=(runs,o={})=>new Paragraph({children:(Array.isArray(runs)?runs:[runs]).map(r=>typeof r==="string"?new TextRun(r):r),...o});
 const lab=(l,v,o={})=>P([new TextRun({text:l+": ",bold:true,color:"7A1F1F"}),new TextRun({text:v,...o})],{spacing:{after:40},indent:{left:360}});
 const link=(u)=>new Paragraph({indent:{left:360},spacing:{after:40},children:[new TextRun({text:"Kaynak: ",bold:true,color:"7A1F1F"}),new ExternalHyperlink({link:u,children:[new TextRun({text:u,style:"Hyperlink",size:18})]})]});
@@ -31,7 +30,7 @@ body.push(P(new TextRun({text:"2. Ansiklopedi Metinleri",bold:true}),{spacing:{b
 body.push(P(new PageBreak()));
 // Bölüm 1
 body.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun("1. Soru Havuzu")]}));
-body.push(P("Oyun her durakta bu havuzdan karışık sırayla soru seçer. “Kabul edilen yazımlar”, öğrencinin cevabı yazarak verdiği Zor modda doğru sayılan anahtar kelimelerdir (büyük/küçük harf ve Türkçe karakter farkı önemsenmez). “Yanlış şıklar”, Kolay modda doğru cevabın yanında gösterilen seçeneklerdir. ★ işaretli sorular Ön Test / Son Testte de sorulur.",{spacing:{after:200}}));
+body.push(P("Oyun her durakta bu havuzdan karışık sırayla soru seçer. “Kabul edilen yazımlar”, öğrencinin cevabı yazarak verdiği Zor modda doğru sayılan anahtar kelimelerdir (büyük/küçük harf ve Türkçe karakter farkı önemsenmez). “Yanlış şıklar”, Kolay modda doğru cevabın yanında gösterilen seçeneklerdir.",{spacing:{after:200}}));
 let n=0;
 S.forEach(s=>{
   const qs=s.questions||[]; if(!qs.length) return;
@@ -41,7 +40,7 @@ S.forEach(s=>{
   qs.forEach(q=>{
     n++;
     const tag=TYPE[q.type]?` [${TYPE[q.type]}]`:"";
-    body.push(P([new TextRun({text:`${n}. `,bold:true}),new TextRun({text:q.q,bold:true}),new TextRun({text:tag,color:"1F4E79",bold:true}),new TextRun({text:isAssess(s.year,q)?"  ★":"",color:"B8860B",bold:true})],{spacing:{before:120,after:60},keepNext:true}));
+    body.push(P([new TextRun({text:`${n}. `,bold:true}),new TextRun({text:q.q,bold:true}),new TextRun({text:tag,color:"1F4E79",bold:true})],{spacing:{before:120,after:60},keepNext:true}));
     if(q.type==="order"){
       body.push(lab("Doğru sıra",q.items.slice().sort((a,b)=>a.y-b.y).map((it,i)=>`${i+1}) ${it.t} (${it.y})`).join("   ")));
     } else if(q.type==="map"){

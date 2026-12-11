@@ -2,22 +2,22 @@
 
 Osmanlı Beyliği'nin kuruluşundan (1299) İstanbul'un fethine (1453) kadar olan dönemi anlatan, tarayıcıda çalışan eğitim oyunu (TÜBİTAK projesi).
 
-Komutan piyonu harita üzerinde tarih sırasıyla 18 durağı dolaşır. Her durakta bir savaş (ya da barış/mühür) animasyonu oynar, ardından bir **ferman** açılır ve soru sorar. Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür. Bir durakta 3 soru da yanlış cevaplanırsa sefer yarım kalır.
+Komutan piyonu harita üzerinde tarih sırasıyla 16 durağı dolaşır. Her durakta bir savaş (ya da barış/mühür) animasyonu oynar, ardından bir **ferman** açılır ve soru sorar. Doğru cevapta toprak fethedilir, harita o yılın haritasına dönüşür. Bir durakta 3 soru da yanlış cevaplanırsa sefer yarım kalır.
 
 - **İki zorluk:** *Kolay* modda soru 4 şıkla sorulur (`1`–`4` tuşları da çalışır), puanın yarısı alınır. *Zor* modda cevap yazılır; takılan oyuncu "Şıkları göster" ile şıklara geçebilir, o soruda puanın yarısını alır.
-- **Soru havuzu:** Her durakta 6 soru vardır; her oyunda bunlardan rastgele 3'ü, karışık sırayla sorulur. Toplam 108 yazılı/şıklı soru, 13 harita ve 9 sıralama sorusu.
+- **Soru havuzu:** Her durakta 6 soru vardır; her oyunda bunlardan rastgele 3'ü, karışık sırayla sorulur. Toplam 96 yazılı/şıklı soru, 13 harita ve 9 sıralama sorusu.
 - **Kaynaklar:** Her sorunun bilgisi TDV İslâm Ansiklopedisi'nin ilgili maddesinden kontrol edildi ve sorunun `src` alanına yazıldı. Bütün liste oyundaki **Hakkında** ekranındadır. Tarihi tartışmalı bilgiler soru yapılmadı. Yine de sorular sınıfta kullanılmadan önce bir tarih öğretmenine kontrol ettirilmelidir.
 - **Öğrendiklerin:** Oyun bitince (ya da sefer yarım kalınca) yanlış cevaplanan soruların doğru cevapları ve kısa açıklamaları listelenir.
 - **Soru türleri:** Yazılı/şıklı sorular, **haritada işaretleme** (oyuncu haritada doğru yere dokunur) ve **sıralama** (olayları eskiden yeniye dizme). Bir durakta en fazla bir harita ve bir sıralama sorusu gelir.
-- **Öğrenci adı ve sınıfı:** Ana menüde yazılır. Testler, rapor, şeref defteri ve rozetler bu ada göre tutulur.
-- **Ön test / son test:** Ana menüdeki *Ön / Son Test* düğmesi. İki testte de aynı 10 soru sorulur (`data/stages.js` sonundaki `ASSESS` listesi), test sırasında doğru cevap gösterilmez. Son testten sonra ön testle karşılaştırma görünür.
-- **Öğretmen ekranı:** Bütün test ve oyun sonuçları, ön/son test ortalamaları. *CSV İndir* düğmesi Excel'de açılan bir dosya verir (Türkçe Excel için `;` ayraçlı, UTF-8).
+- **Öğrenci adı ve sınıfı:** Ana menüde yazılır. Oyun sonuçları, rapor, şeref defteri ve rozetler bu ada göre tutulur.
+- **Öğretmen ekranı:** Bütün oyun sonuçları, ortalama puan ve İstanbul'u fetheden öğrenci sayısı. *CSV İndir* düğmesi Excel'de açılan bir dosya verir (Türkçe Excel için `;` ayraçlı, UTF-8).
 - **Rapor:** Oyun bitince (ya da sefer yarım kalınca) *Rapor* düğmesi; puan, dönemlere göre başarı, tekrar edilmesi gereken konular. *Yazdır / PDF* ile çıktı alınır.
 - **Kalıcı kayıt:** Oyun her duraktan önce kaydedilir; tarayıcı kapansa da ana menüdeki *Devam Et* ile sürer.
 - **Tekrar modu:** Oyunda yanlış yapılan yazılı/şıklı sorular öğrenci adına kaydedilir. Ana menüdeki *Tekrar* düğmesindeki sayı bunları gösterir. Savaş ve harita olmadan şıklı tekrar yapılır, doğru bilinen soru listeden çıkar. Ayrıca seçilen dönemden 10 soruluk karışık tekrar yapılabilir. "Öğrendiklerin" ekranındaki *Bu Soruları Tekrar Et* düğmesi de buraya götürür.
 - **Ansiklopedi:** Kişiler, savaşlar, devletler/beylikler ve şehirler için kısa bilgi kartları (`data/ansiklopedi.js`). Arama kutusu Türkçe harflere duyarsızdır; her kartta oyundaki durak yılı ve TDV kaynak bağlantısı vardır.
-- **Şeref defteri ve rozetler:** En yüksek 10 puan ve 10 rozet (Kuruluş Beyi, Rumeli Akıncısı, Fatih, Harita Ustası, Gelişim...).
-- **Fetret Devri (1406):** Artık bu durakta da 6 soru var (savaş animasyonu olmadan).
+- **Şeref defteri ve rozetler:** En yüksek 10 puan ve 9 rozet (Kuruluş Beyi, Rumeli Akıncısı, Yeniden Toparlanma, Fatih, Harita Ustası...).
+- **Fetret Devri:** Fetret dönemi (1402–1413) durakları ve soruları oyundan çıkarıldı. Ankara (1402) durağının bilgi kartı bu dönemi tek cümleyle anlatır; sefer 1416 Saruhan ile sürer.
+- **1390 Batı Anadolu Beylikleri:** Yıldırım Bayezid 1390'da Saruhan, Aydın, Menteşe, Germiyan ve Hamid beyliklerini Osmanlı'ya kattı. Bu durak eklendiği için harita artık beylikleri Konya'nın fethinden (1397) önce, kendi yılında Osmanlı'ya katılmış gösterir. `osmanli_1390.png`, 1397 haritasının Karaman bölgesine 1389 haritası yerleştirilerek üretildi.
 - **Ayarlar:** Ses, müzik, soruları sesli okuma (tarayıcının Türkçe sesiyle; Windows'ta "Tolga"), yazı boyutu (3 kademe), renk körlüğüne uygun renkler (doğru mavi, yanlış turuncu; şıklarda ✔/✖ işareti), can sistemi.
 - **Tablet ve telefon:** Dokunmatik ekranda düğmeler büyür; telefon dikey tutulunca "yatay çevir" uyarısı çıkar.
 
@@ -102,11 +102,10 @@ osmanli-fetih-oyunu/
 │   ├── answer.js   cevap normalleştirme ve karşılaştırma (+ birim testleri)
 │   ├── audio.js    Web Audio ile sentez sesler, müzik, sessize alma
 │   ├── store.js    kalıcı veriler: öğrenci, ayarlar, kayıtlı oyun, sonuçlar, rozetler, CSV
-│   ├── assess.js   ön test / son test
 │   ├── practice.js tekrar modu
 │   ├── encyclopedia.js ansiklopedi ekranı
 │   └── speech.js   soruları sesli okuma
-├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG, ön/son test listesi (ASSESS)
+├── data/stages.js  duraklar, koordinatlar, sorular, CONFIG
 ├── data/ansiklopedi.js  ansiklopedi maddeleri (ENCYCLOPEDIA)
 ├── araclar/        muzik_uret.py (müzikler), word_belgesi.js (soru/ansiklopedi Word belgesi), apk_yap.sh (Android APK)
 ├── android/        Android uygulama kabuğu (WebView)
@@ -180,11 +179,9 @@ Bir durakta `questionsPerStage` sayısından fazla soru varsa her oyunda bunlard
   items: [{t: "Bursa'nın fethi", y: 1326}, {t: "Çirmen Savaşı", y: 1371}, {t: "I. Kosova Savaşı", y: 1389}], why: "…", src: "…" }
 ```
 
-**Ön/son test soruları** `data/stages.js` sonundaki `ASSESS` listesindedir: `[yıl, "sorunun başlangıcı"]`. Soru o durağın havuzundan bulunur ve şıkları olmalıdır. `?test=1` paneli bulunamayan soruları bildirir.
-
 Yeni bir **durak** eklemek için `STAGES` dizisine aynı yapıda bir nesne ekleyin ve haritasını `assets/maps/` klasörüne koyun. İsteğe bağlı alanlar:
 - `march`: yürüyüşte üst şeritte görünen yazı (örn. `"Bursa'ya sefer"`)
-- `lost`: bu durakta kaybedilen eski durakların yılları. Sancakları haritadan kalkar (1402 Ankara'da `[1397, 1400]`).
+- `lost`: bu durakta kaybedilen eski durakların yılları. Sancakları haritadan kalkar (1402 Ankara'da `[1390, 1397, 1400]`).
 - `type`: `"battle"` (kılıç), `"peace"` (mühür), `"defeat"` (kırılan kılıç), `"interlude"` (sorusuz ara sahne)
 
 ## Koordinatlar geliştirici moduyla nasıl ayarlanır?
@@ -199,7 +196,7 @@ Ek geliştirici kısayolları:
 - `index.html?stage=1402` → oyuna doğrudan o yılın durağından başlar (`?stage=11` gibi sıra numarası da olur).
 - `index.html?test=1` → cevap kontrolünün birim testlerini ve veri kontrolünü bir tabloda gösterir.
 - Bir duraktan geçerken `path` içinde `{x, y, sea: true}` olan noktaya giden bölüm denizdir; piyon orada kadırgaya dönüşür.
-- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova, Çamurlu) haritanın sol kenarındaki ahşap **"Rumeli"** tabelasında (x=36, y=132) yapılır. Haritalarda bu ok olmadığı için tabelayı oyun kendisi koyar (`assets/img/rumeli_isareti.png`). Yerini değiştirmek isterseniz hem `data/stages.js` içindeki üç durağın `target` değerini hem de `js/map.js` içindeki `RUMELI` değerini güncelleyin.
+- Harita dışında kalan Rumeli savaşları (Çirmen, Kosova) haritanın sol kenarındaki ahşap **"Rumeli"** tabelasında (x=36, y=132) yapılır. Haritalarda bu ok olmadığı için tabelayı oyun kendisi koyar (`assets/img/rumeli_isareti.png`). Yerini değiştirmek isterseniz hem `data/stages.js` içindeki üç durağın `target` değerini hem de `js/map.js` içindeki `RUMELI` değerini güncelleyin.
 - Anadolu ile Rumeli arasındaki seferlerde piyon Gelibolu'dan (x=50, y=235) Karesi kıyısına (x=190, y=320) kadırgayla geçer.
 
 ## Ekran boyutları

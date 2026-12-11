@@ -34,7 +34,7 @@
     var sel = $("prEra");
     if (!sel.options.length) {
       [["Bütün dönemler", 1299, 1453], ["Kuruluş (1326–1354)", 1326, 1354], ["Rumeli'de ilerleme (1362–1389)", 1362, 1389],
-        ["Yıldırım ve Ankara (1397–1402)", 1397, 1402], ["Fetret ve toparlanma (1403–1416)", 1403, 1416], ["II. Murad ve fetih (1425–1453)", 1425, 1453]]
+        ["Yıldırım ve Ankara (1390–1402)", 1390, 1402], ["Toparlanma ve fetih (1416–1453)", 1416, 1453]]
         .forEach(function (e) { var o = document.createElement("option"); o.value = e[1] + "-" + e[2]; o.textContent = e[0]; sel.appendChild(o); });
     }
   }

@@ -189,8 +189,7 @@ namespace KurulustanFethe
 
         static readonly object[][] DONEMLER = {
             new object[] { "Kuruluş (1326–1354)", 1326, 1354 }, new object[] { "Rumeli'de ilerleme (1362–1389)", 1362, 1389 },
-            new object[] { "Yıldırım ve Ankara (1397–1402)", 1397, 1402 }, new object[] { "Fetret ve toparlanma (1403–1416)", 1403, 1416 },
-            new object[] { "II. Murad ve fetih (1425–1453)", 1425, 1453 } };
+            new object[] { "Yıldırım ve Ankara (1390–1402)", 1390, 1402 }, new object[] { "Toparlanma ve fetih (1416–1453)", 1416, 1453 } };
 
         public override void Ac()
         {
@@ -200,7 +199,6 @@ namespace KurulustanFethe
             var p = Depo.Profil();
             var dz = new System.Text.StringBuilder(); // dosyaya yazılacak düz metin
             int yuzde = o.cevaplanan > 0 ? Mathf.RoundToInt(o.dogru * 100f / o.cevaplanan) : 0;
-            var on = Depo.SonSonuc("on"); var son = Depo.SonSonuc("son");
 
             Paragraf(govde, "Kuruluştan Fethe · " + o.tarih.ToString("dd.MM.yyyy HH:mm"), 17, TextAnchor.MiddleCenter, false, true, Varliklar.MurekkepAcik);
             var bilgiler = new List<string[]> {
@@ -209,8 +207,6 @@ namespace KurulustanFethe
                 new[] { "Puan", o.puan.ToString(), "Doğru oranı", "%" + yuzde + " (" + o.dogru + "/" + o.cevaplanan + ")" },
                 new[] { "Süre", SureYaz(o.saniye), "Şık ipucu", o.ist.hints + " kez" },
                 new[] { "Harita soruları", o.ist.mapOk + " / " + o.ist.mapAsked, "Sıralama soruları", o.ist.orderOk + " / " + o.ist.orderAsked } };
-            if (on != null || son != null)
-                bilgiler.Add(new[] { "Ön test", on != null ? on.correct + " / " + on.total : "—", "Son test", son != null ? son.correct + " / " + son.total : "—" });
             dz.AppendLine("KURULUŞTAN FETHE – OYUN RAPORU (" + o.tarih.ToString("dd.MM.yyyy HH:mm") + ")");
             foreach (var b in bilgiler)
             {

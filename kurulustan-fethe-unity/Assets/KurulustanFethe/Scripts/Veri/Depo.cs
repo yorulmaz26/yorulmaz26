@@ -5,7 +5,7 @@
 //    - Öğrenci adı ve sınıfı
 //    - Ayarlar (ses, müzik, sesli okuma, yazı boyutu, renk körü modu, oyun modu)
 //    - Yarım kalan oyun (Devam Et)
-//    - Sonuçlar (ön test, son test, oyun) -> öğretmen ekranı ve CSV dosyası
+//    - Oyun sonuçları -> öğretmen ekranı ve CSV dosyası
 //    - Şeref Defteri (en yüksek 10 puan)
 //    - Rozetler ve yanlış yapılan sorular (öğrenci başına)
 //
@@ -73,7 +73,8 @@ namespace KurulustanFethe
     [Serializable]
     public class OyunKaydi
     {
-        public int v = 1;              // kayıt biçiminin sürümü
+        public int v = 2;              // kayıt biçiminin sürümü (2: Fetret durakları çıkarıldı, 1390 eklendi;
+                                       // durak sırası değiştiği için v=1 kayıtları yüklenmez)
         public int stage;              // kaldığı durak sırası
         public int score, correct, answered;
         public List<GozdenGecir> review = new List<GozdenGecir>();
@@ -88,7 +89,7 @@ namespace KurulustanFethe
     [Serializable]
     public class SonucKaydi
     {
-        public string type;      // "on" (ön test) | "son" (son test) | "oyun"
+        public string type;      // "oyun" (eski sürümlerde "on"/"son" test kayıtları da vardı)
         public string name, cls, date, diff, mode;
         public int score, correct, total, reached;
         public int secs;
@@ -175,7 +176,7 @@ namespace KurulustanFethe
         {
             if (!PlayerPrefs.HasKey(K_KAYIT)) return null;
             var k = Oku<OyunKaydi>(K_KAYIT);
-            return k.v == 1 && k.stage > 0 ? k : null;
+            return k.v == 2 && k.stage > 0 ? k : null;
         }
         public static void OyunuKaydet(OyunKaydi k) { Yaz(K_KAYIT, k); }
         public static void KaydiSil() { PlayerPrefs.DeleteKey(K_KAYIT); PlayerPrefs.Save(); }
@@ -195,18 +196,6 @@ namespace KurulustanFethe
         }
         public static void SonuclariSil() { PlayerPrefs.DeleteKey(K_SONUC); PlayerPrefs.DeleteKey(K_SKOR); PlayerPrefs.DeleteKey(K_ROZET); PlayerPrefs.Save(); }
 
-        /// <summary>Bu öğrencinin verilen türdeki EN SON sonucu (ör. son ön testi).</summary>
-        public static SonucKaydi SonSonuc(string tur)
-        {
-            var list = Sonuclar(); string k = ProfilAnahtari();
-            for (int i = list.Count - 1; i >= 0; i--)
-                if (list[i].type == tur && Anahtar(list[i].name, list[i].cls) == k) return list[i];
-            return null;
-        }
-
-        public static readonly Dictionary<string, string> TUR_ADLARI = new Dictionary<string, string>
-        { { "on", "Ön test" }, { "son", "Son test" }, { "oyun", "Oyun" } };
-
         public static string TarihYaz(string iso)
         {
             DateTime d;
@@ -223,7 +212,8 @@ namespace KurulustanFethe
             sb.Append("Tarih;Öğrenci;Sınıf;Tür;Zorluk;Puan;Doğru;Soru;Başarı %;Ulaşılan durak;Süre (sn);Bitirdi;Yanlış yapılan konular\r\n");
             foreach (var r in Sonuclar())
             {
-                string tur; TUR_ADLARI.TryGetValue(r.type, out tur);
+                if (r.type != "oyun") continue; // eski ön/son test kayıtları aktarılmaz
+                string tur = "Oyun";
                 var hucreler = new[] {
                     TarihYaz(r.date), r.name, r.cls, tur ?? r.type, r.diff ?? "", r.score.ToString(), r.correct.ToString(), r.total.ToString(),
                     r.total > 0 ? Mathf.RoundToInt(r.correct * 100f / r.total).ToString() : "",
@@ -279,14 +269,13 @@ namespace KurulustanFethe
         public static readonly RozetTanimi[] ROZETLER = {
             new RozetTanimi("kurulus", "☾", "Kuruluş Beyi", "1326–1354 duraklarını ilk denemede bildin"),
             new RozetTanimi("rumeli", "⚔", "Rumeli Akıncısı", "1354–1389 duraklarını ilk denemede bildin"),
-            new RozetTanimi("fetret", "⚑", "Fetret'i Atlattın", "1413 Çamurlu durağını geçtin"),
+            new RozetTanimi("fetret", "⚑", "Yeniden Toparlanma", "Ankara yenilgisinden sonra 1416 durağını geçtin"),
             new RozetTanimi("fatih", "★", "Fatih", "İstanbul'u fethettin"),
             new RozetTanimi("hatasiz", "✦", "Hatasız Sefer", "Oyunu hiç yanlış yapmadan bitirdin"),
             new RozetTanimi("zor", "✒", "Kalem Ehli", "Oyunu Zor modda bitirdin"),
             new RozetTanimi("ipucusuz", "✎", "Kendi Bilgisiyle", "Zor modda hiç şık ipucu almadan bitirdin"),
             new RozetTanimi("harita", "⌖", "Harita Ustası", "Bir oyunda en az 3 harita sorusunun hepsini bildin"),
-            new RozetTanimi("kronoloji", "⌛", "Kronoloji Ustası", "Bir oyunda en az 2 sıralama sorusunun hepsini bildin"),
-            new RozetTanimi("gelisim", "▲", "Gelişim", "Son testte ön testten daha yüksek puan aldın")
+            new RozetTanimi("kronoloji", "⌛", "Kronoloji Ustası", "Bir oyunda en az 2 sıralama sorusunun hepsini bildin")
         };
         public static RozetTanimi RozetBul(string id) { foreach (var r in ROZETLER) if (r.id == id) return r; return null; }
 

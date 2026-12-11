@@ -183,7 +183,6 @@ namespace KurulustanFethe
             Ekle(Ekran.Olustur<YenilgiEkrani>(ekranKatmani, this));
             Ekle(Ekran.Olustur<OgrendiklerEkrani>(ekranKatmani, this));
             Ekle(Ekran.Olustur<RaporEkrani>(ekranKatmani, this));
-            Ekle(Ekran.Olustur<TestEkrani>(ekranKatmani, this));
             Ekle(Ekran.Olustur<TekrarEkrani>(ekranKatmani, this));
             Ekle(Ekran.Olustur<AnsiklopediEkrani>(ekranKatmani, this));
             Ekle(Ekran.Olustur<SerefDefteri>(ekranKatmani, this));
@@ -792,7 +791,7 @@ namespace KurulustanFethe
             var rozetler = new List<string>();
             if (HepsiIlkDenemede(1326, 1354)) rozetler.Add("kurulus");
             if (HepsiIlkDenemede(1354, 1389)) rozetler.Add("rumeli");
-            if (ist.passed >= 1413) rozetler.Add("fetret");
+            if (ist.passed >= 1416) rozetler.Add("fetret");   // Ankara yenilgisinden sonra 1416 durağı geçildi
             if (bitti)
             {
                 rozetler.Add("fatih");

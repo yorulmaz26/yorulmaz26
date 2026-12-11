@@ -4,7 +4,7 @@
 //  Oyunun açılış ekranı. İki sütundan oluşur:
 //    SOL : tuğra, oyun adı, öğrenci adı ve sınıfı, zorluk seçimi (Kolay/Zor),
 //          büyük "Oyna" düğmesi ve (yarım kalmış oyun varsa) "Devam Et".
-//    SAĞ : diğer bölümler – Ön/Son Test, Tekrar, Ansiklopedi, Şeref Defteri,
+//    SAĞ : diğer bölümler – Tekrar, Ansiklopedi, Şeref Defteri,
 //          Nasıl Oynanır, Ayarlar, Hakkında, Öğretmen.
 //  Arka planda korlar süzülür.
 //
@@ -82,7 +82,6 @@ namespace KurulustanFethe
             izgara.childAlignment = TextAnchor.MiddleCenter;
             Arayuz.Boyut(sag.gameObject, 474, 4 * 66 + 3 * 12);
 
-            Arayuz.Dugme(sag, "Ön / Son Test", DugmeTuru.Yesil, () => { ProfilKaydet(); oyun.EkranGoster("test"); }, 230, 66, 19);
             tekrar = Arayuz.Dugme(sag, "Tekrar", DugmeTuru.Yesil, () => { ProfilKaydet(); oyun.EkranGoster("tekrar"); }, 230, 66, 19);
             Arayuz.Dugme(sag, "Ansiklopedi", DugmeTuru.Yesil, () => oyun.EkranGoster("ansiklopedi"), 230, 66, 19);
             Arayuz.Dugme(sag, "Şeref Defteri", DugmeTuru.Yesil, () => { ProfilKaydet(); oyun.EkranGoster("seref"); }, 230, 66, 19);

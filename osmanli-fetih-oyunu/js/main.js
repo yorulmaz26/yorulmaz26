@@ -169,8 +169,8 @@
   }
 
   /* ---------- ekranlar ---------- */
-  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review", "settings", "assess", "scores", "teacher", "report", "practice", "enc"];
-  var MENU_SCREENS = ["menu", "howto", "about", "settings", "assess", "scores", "teacher", "practice", "enc"];
+  var SCREENS = ["menu", "howto", "about", "gameover", "victory", "review", "settings", "scores", "teacher", "report", "practice", "enc"];
+  var MENU_SCREENS = ["menu", "howto", "about", "settings", "scores", "teacher", "practice", "enc"];
   function showScreen(id) {
     SCREENS.forEach(function (s) { $(s).classList.toggle("open", s === id); });
     document.body.classList.toggle("in-menu", MENU_SCREENS.indexOf(id) >= 0);
@@ -578,7 +578,7 @@
     var ids = [];
     if (allFirst(stageYears(1326, 1354))) ids.push("kurulus");
     if (allFirst(stageYears(1354, 1389))) ids.push("rumeli");
-    if ((st.passed || 0) >= 1413) ids.push("fetret");
+    if ((st.passed || 0) >= 1416) ids.push("fetret");
     if (done) {
       ids.push("fatih");
       if (!game.review.length) ids.push("hatasiz");
@@ -608,7 +608,6 @@
     if (!L) return;
     var p = Store.Profile.get();
     var ratio = L.answered ? Math.round(L.correct / L.answered * 100) : 0;
-    var pre = Store.Results.lastOf("on"), post = Store.Results.lastOf("son");
     var h = "<header class='rp-head'><img src='assets/img/tugra.png' alt=''><div><h2>Kuruluştan Fethe · Oyun Raporu</h2>" +
       "<p>" + esc(Store.fmtDate(L.date.toISOString())) + "</p></div></header>";
     h += "<table class='tbl rp-info'>" +
@@ -617,11 +616,10 @@
       "<tr><th>Puan</th><td>" + L.score + "</td><th>Doğru oranı</th><td>%" + ratio + " (" + L.correct + "/" + L.answered + ")</td></tr>" +
       "<tr><th>Süre</th><td>" + fmtTime(L.secs * 1000) + "</td><th>Şık ipucu</th><td>" + (L.stats.hints || 0) + " kez</td></tr>" +
       "<tr><th>Harita soruları</th><td>" + L.stats.mapOk + " / " + L.stats.mapAsked + "</td><th>Sıralama soruları</th><td>" + L.stats.orderOk + " / " + L.stats.orderAsked + "</td></tr>" +
-      (pre || post ? "<tr><th>Ön test</th><td>" + (pre ? pre.correct + " / " + pre.total : "—") + "</td><th>Son test</th><td>" + (post ? post.correct + " / " + post.total : "—") + "</td></tr>" : "") +
       "</table>";
     // dönemlere göre ilk denemede doğru
-    var periods = [["Kuruluş (1326–1354)", 1326, 1354], ["Rumeli'de ilerleme (1362–1389)", 1362, 1389], ["Yıldırım ve Ankara (1397–1402)", 1397, 1402],
-      ["Fetret ve toparlanma (1403–1416)", 1403, 1416], ["II. Murad ve fetih (1425–1453)", 1425, 1453]];
+    var periods = [["Kuruluş (1326–1354)", 1326, 1354], ["Rumeli'de ilerleme (1362–1389)", 1362, 1389], ["Yıldırım ve Ankara (1390–1402)", 1390, 1402],
+      ["Toparlanma ve fetih (1416–1453)", 1416, 1453]];
     h += "<h3>Dönemlere göre ilk denemede doğru</h3><table class='tbl rp-periods'>";
     periods.forEach(function (pr) {
       var ys = stageYears(pr[1], pr[2]), seen = ys.filter(function (y) { return L.stats.first[y] != null; });
@@ -668,7 +666,7 @@
 
   /* ---------- öğretmen ekranı ---------- */
   function showTeacher() {
-    var list = Store.Results.all().slice().reverse();
+    var list = Store.Results.all().filter(function (r) { return r.type === "oyun"; }).reverse();
     var h = "<tr><th>Tarih</th><th>Öğrenci</th><th>Sınıf</th><th>Tür</th><th>Sonuç</th><th>Ayrıntı</th></tr>";
     if (!list.length) h += "<tr><td colspan='6' class='empty'>Henüz kayıt yok.</td></tr>";
     list.forEach(function (r) {
@@ -678,20 +676,12 @@
         (Store.TYPE_NAMES[r.type] || r.type) + "</td><td>" + res + "</td><td>" + det + "</td></tr>";
     });
     $("tTable").innerHTML = h;
-    // özet: öğrenci başına son ön/son test
-    var byStu = {};
-    Store.Results.all().forEach(function (r) {
-      if (r.type !== "on" && r.type !== "son") return;
-      var k = (r.name || "").toLocaleLowerCase("tr") + "|" + (r.cls || "").toLocaleLowerCase("tr");
-      byStu[k] = byStu[k] || {}; byStu[k][r.type] = r;
-    });
-    var pairs = Object.keys(byStu).map(function (k) { return byStu[k]; }).filter(function (x) { return x.on && x.son; });
-    var sum = "<b>" + list.length + "</b> kayıt";
-    if (pairs.length) {
-      var avg = function (t) { return pairs.reduce(function (a, x) { return a + x[t].correct / x[t].total * 100; }, 0) / pairs.length; };
-      var a1 = avg("on"), a2 = avg("son");
-      sum += " · Ön ve son testi olan <b>" + pairs.length + "</b> öğrenci: ön test ortalaması <b>%" + Math.round(a1) + "</b>, son test ortalaması <b>%" + Math.round(a2) +
-        "</b> (" + (a2 >= a1 ? "+" : "") + Math.round(a2 - a1) + " puan)";
+    // özet: oyun sayısı, ortalama puan, bitiren sayısı
+    var sum = "<b>" + list.length + "</b> oyun kaydı";
+    if (list.length) {
+      var ort = list.reduce(function (a, r) { return a + (r.score || 0); }, 0) / list.length;
+      var bitiren = list.filter(function (r) { return r.done; }).length;
+      sum += " · ortalama puan <b>" + Math.round(ort) + "</b> · İstanbul'u fetheden <b>" + bitiren + "</b>";
     }
     $("tSummary").innerHTML = sum;
     showScreen("teacher");
@@ -765,8 +755,6 @@
         if (!q.choices || q.choices.length < 3) dataErr.push(s.year + ": şık eksik → " + q.q);
       });
     });
-    var as = Assess.resolve();
-    as.missing.forEach(function (m) { dataErr.push("ön/son test sorusu bulunamadı → " + m); });
     h += "</table><p>Veri kontrolü: " + (dataErr.length ? "<b class='bad'>Sorunlu: " + esc(dataErr.join(", ")) + "</b>" : "bütün cevaplar geçerli ✔") + "</p>";
     h += "<button class='btn btn-seal' id='testClose'>Kapat</button>";
     var p = $("testPanel");
@@ -796,7 +784,6 @@
     document.querySelectorAll(".seg button").forEach(function (b) {
       b.onclick = function () { SFX.unlock(); setSetting(b.parentNode.getAttribute("data-set"), b.getAttribute("data-v")); SFX.play("click"); };
     });
-    $("btnAssess").onclick = function () { SFX.play("click"); saveProfile(); Assess.open(); };
     $("btnPractice").onclick = function () { SFX.play("click"); saveProfile(); Practice.open(); };
     $("btnEnc").onclick = function () { SFX.play("click"); Encyclopedia.open(); };
     $("reviewPractice").onclick = function () { SFX.play("click"); Practice.openMistakes(); };
@@ -901,7 +888,6 @@
     bind();
     var prof = Store.Profile.get();
     $("plName").value = prof.name; $("plCls").value = prof.cls;
-    Assess.init({ showScreen: showScreen, renderBadges: renderBadges });
     Practice.init({ showScreen: showScreen, home: goMenu });
     Encyclopedia.init({ showScreen: showScreen });
     applySettings();
