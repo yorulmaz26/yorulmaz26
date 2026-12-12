@@ -142,7 +142,8 @@ Ayrıntılar: `docs/VARSAYIMLAR.md` §8, API: `docs/API.md` ("Son 15 Dakika Rada
 
 Uygulama telefonda tek başına çalışır; bilgisayar gerekmez.
 
-- **Maçlar:** tahminler her sabah 06:43'te (TSİ) bulutta otomatik görevle hesaplanır (`real-data` + `bulten`) ve
+- **Maçlar:** tahminler her gün 06:43'te ve (kaynakta yeni maç varsa) 14:43'te (TSİ) GitHub Actions ile hesaplanır
+  (`real-data` + `bulten`; iş dosyası varsayılan daldaki `.github/workflows/akilli-tahmin-bulten.yml`) ve
   `veri/bulten/bulten.json` olarak GitHub'a konur; uygulama bu dosyayı indirir (son bülten çevrimdışı da görünür).
   Kartlarda 1/X/2, 2,5 Üst, KG Var, ilk yarıda gol, son 15 dakika gol olasılıkları; "Tüm olasılıklar"da MODEL A /
   MODEL B ve kalibrasyon durumu. Sistem güvenilir seçim bulamadıysa bunu açıkça söyler.

@@ -190,4 +190,11 @@ Talep: "Sadece telefonda çalışanı yap bilgisayara bağlantı olmadan".
 - Uygulama yalnızca uygulama açıkken canlı kontrol yapar (arka plan servisi yoktur).
 - 2026-12-06'da fark edildi: 22 Kasım'da kurulan günlük görevin oturumlarının depoya yazma izni yoktu (git
   403); veri yansısı iki hafta güncellenmedi. Görev, depoya erişimi olan ayrı bir oturuma taşındı.
+- 2026-12-12: günlük iş Claude oturumundan GitHub Actions'a taşındı (kullanıcı onayı). Neden: kalıcı oturum
+  her çalışmada bütün konuşma geçmişini yeniden okuduğu için maliyeti giderek artıyordu (6–12 Aralık ≈ 23 $
+  liste fiyatı). Zamanlanmış işler GitHub'da yalnızca varsayılan daldan çalıştığı için iş dosyası
+  (`.github/workflows/akilli-tahmin-bulten.yml`) Kuaförüm Cepte'nin varsayılan dalına eklendi; yalnızca bu daldaki
+  `akilli-tahmin/veri/` klasörünü günceller. 14:43 çalışması yalnızca maç listesi veya güncel sezon dosyaları
+  değiştiyse modeli kurar. Not: herkese açık depolarda zamanlanmış işler 60 gün depo etkinliği olmazsa GitHub
+  tarafından durdurulur.
 
