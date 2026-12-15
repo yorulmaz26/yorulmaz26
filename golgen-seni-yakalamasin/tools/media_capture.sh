@@ -8,8 +8,8 @@
 #   mod = tablet   : 7" (1200x1920, sw600dp) ve 10" (1600x2560, sw800dp) ekran ölçülerinde EN/TR 4'er sahne (PNG)
 set -u
 APK="$1"; OUT="$2"; MODE="${3:-telefon}"
-PKG=com.golgen.oyun
-ACT=$PKG/.MainActivity
+PKG=com.magiclumos.doppelglow
+ACT=$PKG/com.golgen.oyun.MainActivity
 REMOTE=/sdcard/Android/data/$PKG/files/cekim
 mkdir -p "$OUT"
 adbt() { timeout 60 adb "$@"; }

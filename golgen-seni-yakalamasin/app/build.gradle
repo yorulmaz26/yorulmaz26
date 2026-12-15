@@ -7,7 +7,8 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.golgen.oyun'
+        // Google Play uygulama kimliği (kalıcıdır, yayından sonra değiştirilemez). Kod paketi (namespace) com.golgen.oyun olarak kalır.
+        applicationId 'com.magiclumos.doppelglow'
         minSdk 26
         // Google Play: 31 Ağustos 2026'dan itibaren yeni uygulama ve güncellemeler API 36 hedeflemeli
         targetSdk 36

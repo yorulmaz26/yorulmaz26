@@ -4,8 +4,8 @@
 # Kullanım: tools/smoke_test.sh <debug.apk> <çıktı_klasörü>
 set -u
 APK="$1"; OUT="$2"
-PKG=com.golgen.oyun
-ACT=$PKG/.MainActivity
+PKG=com.magiclumos.doppelglow
+ACT=$PKG/com.golgen.oyun.MainActivity
 mkdir -p "$OUT/ekranlar"
 PASS=0; FAIL=0
 RESULTS="$OUT/test_sonuclari.txt"
