@@ -1,8 +1,8 @@
 # Gizlilik Politikası — Gezegen Kaçışı / Planet Gap (TASLAK)
 
-Geliştirici: Magic Lumos Software · Son güncelleme: 28 Kasım 2026 · İletişim: [E-POSTA ADRESİNİZİ YAZIN]
+Geliştirici: Magic Lumos Software · Son güncelleme: 28 Kasım 2026 · İletişim: magiclumossoftware@gmail.com
 
-> Bu bir taslaktır. Yayından önce iletişim bilgilerini doldurun, bir web sayfasında yayınlayın ve bağlantısını Play Console'a girin. Hukuki danışmanlık değildir.
+> Yayında: https://yorulmaz26.github.io/yorulmaz26/planetgap/privacy/ (Play Console'a bu adres girilir). Hukuki danışmanlık değildir.
 
 ## Türkçe
 **Topladığımız veriler.** Oyun hesap, ad, e-posta veya konum istemez. İlerleme, para, satın alınan araçlar, canlar, dil ve ses ayarları yalnızca cihazınızda saklanır; bize gönderilmez.

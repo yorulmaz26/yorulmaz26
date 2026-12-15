@@ -43,7 +43,7 @@ Bkz. 08_Test_Reports/Test_Report.md. Başarısız test yok. Gerçek cihaz, gerç
 Teknik olarak hazır (API 36, AAB, 64 bit/16 KB uyumlu, gereksiz izin yok). **Yayını engelleyen maddeler:**
 1. **Paket adı `com.example.gezegenkacisi`** — Google Play "com.example" paket adlarını kabul etmez. Talimatınız gereği değiştirilmedi; yayından önce değiştirmeniz gerekir (ör. `com.magiclumos.planetgap`). Uygulama henüz yayında olmadığı için mağaza kullanıcısı etkilenmez; yalnızca bu test APK'sını kurmuş cihazlar yeni uygulamayı ayrıca kurar.
 2. Yükleme anahtarıyla imzalama.
-3. AdMob gerçek kimlikleri, gizlilik politikası URL'si, app-ads.txt.
+3. AdMob gerçek kimlikleri, app-ads.txt. (Gizlilik politikası yayında: https://yorulmaz26.github.io/yorulmaz26/planetgap/privacy/)
 
 ## 7. Manuel olarak tamamlanması gerekenler
 Paket adı, yükleme anahtarı + `keystore.properties`, AdMob kimlikleri, gizlilik politikası yayını, veri güvenliği formu, IARC anketi, hedef yaş, marka tescil araştırması, fragmanın YouTube'a yüklenmesi, gerçek cihaz testleri, mağaza metinlerinin ana dili konuşanlarca son okuması.

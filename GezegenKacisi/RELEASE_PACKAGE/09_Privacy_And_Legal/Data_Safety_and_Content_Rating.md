@@ -24,7 +24,7 @@ INTERNET, ACCESS_NETWORK_STATE (reklam + saat), ACCESS_WIFI_STATE, CHANGE_WIFI_M
 - **Reklam içerir:** Evet. **Uygulama içi satın alma:** Yok (Google Play Billing kullanılmıyor → UYGULANAMAZ).
 - **Hedef yaş:** Öneri 13+ (13 yaş altı seçilirse Aileler politikası, çocuklara yönelik reklam ayarları ve sertifikalı reklam SDK'sı zorunlu olur).
 - **İçerik derecelendirmesi (IARC anketi önerilen yanıtlar):** Şiddet: yok (yalnızca uzay aracı çarpışınca küçük patlama efekti, kan yok) · Korku/cinsellik/kumar/uyuşturucu: yok · Kullanıcı etkileşimi: yerel çok oyunculu, sohbet yok, kullanıcı içeriği yok · Konum paylaşımı: yok · Dijital satın alma: yok. Beklenen sonuç: PEGI 3 / ESRB Everyone / USK 0.
-- **Gizlilik politikası URL'si:** Privacy_Policy_TR_EN.md bir web sayfasında yayınlanmalı → ERİŞİM GEREKLİ.
+- **Gizlilik politikası URL'si:** https://yorulmaz26.github.io/yorulmaz26/planetgap/privacy/ → TAMAMLANDI.
 - **app-ads.txt:** geliştirici web sitesinde yayınlanmalı → ERİŞİM GEREKLİ.
 
 ## Üçüncü taraf materyal lisansları

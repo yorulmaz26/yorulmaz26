@@ -10,7 +10,7 @@
 | Paket adı com.magiclumos.planetgap | TAMAMLANDI |
 | Sürüm kodu 13 / sürüm adı 3.0 | TAMAMLANDI |
 | AdMob TEST kimliklerinin gerçek kimliklerle değiştirilmesi (app/build.gradle.kts) | ERİŞİM GEREKLİ |
-| Gizlilik politikasının web'de yayınlanması ve URL'si | ERİŞİM GEREKLİ |
+| Gizlilik politikasının web'de yayınlanması ve URL'si | TAMAMLANDI — https://yorulmaz26.github.io/yorulmaz26/planetgap/privacy/ |
 | app-ads.txt | ERİŞİM GEREKLİ |
 | Veri güvenliği formu | MANUEL KONTROL GEREKLİ (taslak hazır) |
 | İçerik derecelendirmesi (IARC) ve hedef kitle | MANUEL KONTROL GEREKLİ (önerilen yanıtlar hazır) |
