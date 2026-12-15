@@ -1,7 +1,7 @@
 # FINAL RELEASE REPORT — Magic Lumos Software
 
 **Oyun:** 5 Saniyelik Dünya → uluslararası ad **Stopwatch Shuffle**  
-**Sürüm:** 1.1.0 (versionCode 2) · paket adı `com.besaniyelik.dunya` (değiştirilmedi) · rapor tarihi 28 Kasım 2026  
+**Sürüm:** 1.1.0 (versionCode 2) · paket adı `com.magiclumos.stopwatchshuffle` (15 Aralık 2026'da değişti) · rapor tarihi 28 Kasım 2026  
 **Yedek:** çalışma öncesi durum `159e260` (uzak dalda) + git etiketi `backup-before-global-release` + `/home/user/backups/…tar.gz` (oturum ortamında)
 
 Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · UYGULANAMAZ · MANUEL KONTROL GEREKLİ

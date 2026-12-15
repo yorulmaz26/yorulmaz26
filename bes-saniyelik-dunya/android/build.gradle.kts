@@ -60,7 +60,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.besaniyelik.dunya"
+        applicationId = "com.magiclumos.stopwatchshuffle"
         minSdk = 24 // Google Mobile Ads 25.x en az Android 7.0 (API 24) ister
         targetSdk = 36
         versionCode = 2

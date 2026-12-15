@@ -2,7 +2,7 @@
 
 Son güncelleme: 28 Kasım 2026
 
-5 Saniyelik Dünya / Stopwatch Shuffle (paket adı: `com.besaniyelik.dunya`), Magic Lumos Software tarafından geliştirilen ve çevrimdışı da oynanabilen bir oyundur. Oyunun kendisi sizden hiçbir kişisel bilgi istemez; hesap açmanız gerekmez.
+5 Saniyelik Dünya / Stopwatch Shuffle (paket adı: `com.magiclumos.stopwatchshuffle`), Magic Lumos Software tarafından geliştirilen ve çevrimdışı da oynanabilen bir oyundur. Oyunun kendisi sizden hiçbir kişisel bilgi istemez; hesap açmanız gerekmez.
 
 > Yayımlamadan önce: aşağıdaki "Reklam modu" bölümünde, `ads.properties` dosyasındaki `audience` ayarınıza uyan paragrafı bırakıp diğerini silin ve iletişim e-postanızı yazın.
 
@@ -61,7 +61,7 @@ Sorularınız için: **[GELİŞTİRİCİ E-POSTA ADRESİNİZİ BURAYA YAZIN]** (
 
 Last updated: 28 November 2026
 
-Stopwatch Shuffle / 5 Saniyelik Dünya (package name `com.besaniyelik.dunya`) is a game developed by Magic Lumos Software that can also be played offline. The game itself asks you for no personal information and requires no account.
+Stopwatch Shuffle / 5 Saniyelik Dünya (package name `com.magiclumos.stopwatchshuffle`) is a game developed by Magic Lumos Software that can also be played offline. The game itself asks you for no personal information and requires no account.
 
 ## Ads and data collected
 

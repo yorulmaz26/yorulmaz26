@@ -20,7 +20,7 @@
 Görsel ölçüleri ve saydamlık, 8 videonun süre/kodek/fps değerleri, ZIP boyutları, çeviri ve mağaza metni sınırları, pakette şifre/anahtar olmaması.
 
 ## Android paketi
-`aapt2`: com.besaniyelik.dunya, sürüm 1.1.0 (kod 2), minSdk 24, targetSdk 36; Türkçe cihazda ad "5 Saniyelik Dünya", diğerlerinde "Stopwatch Shuffle"; 4 ABI; `zipalign -c -P 16` geçti.
+`aapt2`: com.magiclumos.stopwatchshuffle, sürüm 1.1.0 (kod 2), minSdk 24, targetSdk 36; Türkçe cihazda ad "5 Saniyelik Dünya", diğerlerinde "Stopwatch Shuffle"; 4 ABI; `zipalign -c -P 16` geçti.
 
 ## Yapılamayanlar
 - Gerçek telefon/emülatör testi: bu ortamda donanım hızlandırma (KVM) ve cihaz yok. Batarya, ısınma, düşük donanımlı cihaz ve gerçek reklam davranışı ölçülemedi.

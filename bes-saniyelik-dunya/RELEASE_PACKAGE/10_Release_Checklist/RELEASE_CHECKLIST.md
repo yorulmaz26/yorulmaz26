@@ -9,7 +9,7 @@ Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ ·
 | Android App Bundle | TAMAMLANDI | `01_Game_Build/AAB/stopwatch-shuffle-1.1.0-signed-upload.aab` — yükleme anahtarıyla imzalı (15 Aralık 2026) |
 | 64-bit (arm64-v8a, x86_64) + 16 KB sayfa hizası | TEST EDİLDİ | `zipalign -c -P 16`, `readelf` |
 | İzinler | TEST EDİLDİ | VIBRATE, INTERNET, ACCESS_NETWORK_STATE + reklam kitaplığının ölçüm izinleri; `audience=child` iken AD_ID yok |
-| Paket adı `com.besaniyelik.dunya` (değiştirilmedi) | TAMAMLANDI | kayıtlarla uyum korunur |
+| Paket adı `com.magiclumos.stopwatchshuffle` | TAMAMLANDI | 15 Aralık 2026 kullanıcı isteğiyle değişti; Play'e ilk yüklemeden sonra değiştirilemez |
 | Uygulama adı: Türkçe cihazda "5 Saniyelik Dünya", diğer dillerde "Stopwatch Shuffle" | TAMAMLANDI | `res/values`, `res/values-tr` |
 | 6 dil, otomatik dil algılama, ayarlardan değiştirme | TEST EDİLDİ | LocalizationTest 9/9, eksik çeviri 0 |
 | Kalıcı can sistemi (20 dk) | TEST EDİLDİ | LivesTest 16/16 |
