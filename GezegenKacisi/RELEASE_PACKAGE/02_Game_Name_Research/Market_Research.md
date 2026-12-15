@@ -475,3 +475,14 @@ Olumsuz anlam: EN: none known, apart from the mild hair-extension sense of 'weav
 - **USPTO** (ERİŞİLEMEDİ): Not queried (search budget exhausted, no fallback search possible).
 - **TURKPATENT** (ERİŞİLEMEDİ): Not queried (search budget exhausted, no fallback search possible).
 
+
+## Ek doğrudan mağaza taraması — 15 Aralık 2026
+| Kaynak | Yöntem | Sonuç |
+|---|---|---|
+| Apple App Store (ABD) | iTunes arama API'si, "planet gap" ve "planetgap" (42 ve 40 sonuç) | Aynı ya da benzer adlı uygulama yok |
+| Apple App Store (Türkiye) | iTunes arama API'si, "planet gap" (16 sonuç) | Aynı ya da benzer adlı uygulama yok |
+| Google Play (ABD) | Mağaza arama sayfası, "planet gap" (30 uygulama) ve "planetgap" | Aynı ya da benzer adlı uygulama yok (en yakın: "Gap", "Gap Tap", "PLANET-B") |
+| Steam | Mağaza araması | Steam isteği sınırladı (HTTP 429); web aramasında da Steam/itch.io'da bu ad yok |
+| Web, YouTube, TikTok, Instagram | Web araması | Bu adla oyun bulunmadı |
+| Marka (Justia/USPTO dizini) | Web araması | "PLANET GAP" kaydı bulunmadı; GAP markası Gap (Apparel) LLC'ye ait |
+| TÜRKPATENT, EUIPO, WIPO, USPTO resmî arama | — | Bu ortamdan sorgulanamadı → MANUEL KONTROL GEREKLİ |
