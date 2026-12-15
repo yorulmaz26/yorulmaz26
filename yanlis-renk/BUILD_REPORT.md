@@ -10,7 +10,7 @@
 
 SHA-256 özetleri: `dist/SHA256SUMS.txt` (`dist/` git'e eklenmez; komutlarla yeniden üretilir).
 
-* Paket adı: `com.yanlisrenk.oyun` · sürüm 1.3.0 (kod 14) · minSdk 26 (Android 8.0) · targetSdk/compileSdk 35
+* Paket adı: `com.magiclumos.miscolor` · sürüm 1.4.0 (kod 15) · minSdk 26 (Android 8.0) · targetSdk/compileSdk 36
 * ABI: armeabi-v7a, arm64-v8a, x86, x86_64
 * İzinler: `INTERNET` (yalnızca güvenilir zaman için), `VIBRATE`
 * Yönlendirme: dikey · Kenar yumuşatma: 4× MSAA

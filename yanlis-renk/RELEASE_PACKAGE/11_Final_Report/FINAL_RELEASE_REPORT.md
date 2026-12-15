@@ -1,6 +1,6 @@
 # FINAL RELEASE REPORT — Yanlış Renk / Miscolor 1.4.0
 
-**Geliştirici:** Magic Lumos Software · **Tarih:** 2026-11-28 · **Paket adı:** `com.yanlisrenk.oyun` (değiştirilmedi) · **versionCode/Name:** 15 / 1.4.0
+**Geliştirici:** Magic Lumos Software · **Tarih:** 2026-11-28 · **Paket adı:** `com.magiclumos.miscolor` (kullanıcı isteğiyle değiştirildi; eski: com.yanlisrenk.oyun) · **versionCode/Name:** 15 / 1.4.0
 **Yedek:** git etiketi `backup-before-global-release` (commit eec6a3c, yerel) + `yanlis-renk-1.3.0-backup.tar.gz` (oturum geçici klasörü).
 
 Durum kodları: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · UYGULANAMAZ · MANUEL KONTROL GEREKLİ

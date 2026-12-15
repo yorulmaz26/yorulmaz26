@@ -9,7 +9,7 @@ Durum kodları: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · U
 | AAB formatı | TAMAMLANDI | 01_Game_Build/AAB |
 | 64-bit yerel kitaplıklar | TEST EDİLDİ | arm64-v8a, x86_64 (+ armeabi-v7a, x86) |
 | 16 KB sayfa boyutu (zorunluluk 01.02.2027) | TEST EDİLDİ | ELF LOAD hizası 0x4000; `zipalign -c -P 16` başarılı |
-| Paket adı değişmedi | TAMAMLANDI | com.yanlisrenk.oyun |
+| Paket adı | TAMAMLANDI | com.magiclumos.miscolor (kullanıcı isteğiyle; eski com.yanlisrenk.oyun) |
 | versionCode / versionName | TAMAMLANDI | 15 / 1.4.0 |
 | Yayın imzası | TAMAMLANDI | Yükleme anahtarı (upload key) ile imzalı; Play App Signing ile kullanın |
 | Gerçek AdMob kimlikleri | ERİŞİM GEREKLİ | Şu an Google TEST kimlikleri. `-PadmobAppId=… -PadmobBanner=… -PadmobInterstitial=… -PadmobRewarded=…` ile derleyin |

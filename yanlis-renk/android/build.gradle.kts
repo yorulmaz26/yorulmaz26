@@ -18,7 +18,7 @@ android {
     compileSdk = 36
     buildFeatures { buildConfig = true }
     defaultConfig {
-        applicationId = "com.yanlisrenk.oyun"
+        applicationId = "com.magiclumos.miscolor"
         minSdk = 26
         targetSdk = 36
         versionCode = 15
