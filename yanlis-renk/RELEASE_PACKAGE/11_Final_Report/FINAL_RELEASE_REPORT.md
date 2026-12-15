@@ -109,7 +109,7 @@ Durum kodları: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · U
 |---|---|
 | `01_Game_Build/APK/Miscolor-YanlisRenk-1.4.0.apk` | TEST EDİLDİ (emülatörde) |
 | `01_Game_Build/AAB/Miscolor-YanlisRenk-1.4.0.aab` | TAMAMLANDI |
-| İmza | **Hata ayıklama anahtarı** → Play'e yüklenemez. ERİŞİM GEREKLİ: kendi keystore'unuz |
+| İmza | Yükleme anahtarıyla imzalı (CN=Magic Lumos Software, SHA-256 59:80:6F:…:C4:61). Anahtar pakette/git'te YOK, kullanıcıya ayrıca teslim edildi | TAMAMLANDI |
 | AdMob kimlikleri | Test kimlikleri. ERİŞİM GEREKLİ: gerçek kimlikler |
 
 ## 12. Play hazırlık durumu

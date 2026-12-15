@@ -11,7 +11,7 @@ Durum kodları: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · U
 | 16 KB sayfa boyutu (zorunluluk 01.02.2027) | TEST EDİLDİ | ELF LOAD hizası 0x4000; `zipalign -c -P 16` başarılı |
 | Paket adı değişmedi | TAMAMLANDI | com.yanlisrenk.oyun |
 | versionCode / versionName | TAMAMLANDI | 15 / 1.4.0 |
-| Yayın imzası | ERİŞİM GEREKLİ | Paket hata ayıklama anahtarıyla imzalı. Kendi keystore'unuzla `keystore.properties` oluşturup yeniden derleyin (BUILD_REPORT.md). Play App Signing önerilir |
+| Yayın imzası | TAMAMLANDI | Yükleme anahtarı (upload key) ile imzalı; Play App Signing ile kullanın |
 | Gerçek AdMob kimlikleri | ERİŞİM GEREKLİ | Şu an Google TEST kimlikleri. `-PadmobAppId=… -PadmobBanner=… -PadmobInterstitial=… -PadmobRewarded=…` ile derleyin |
 | Reklam SDK güncelliği | TAMAMLANDI | play-services-ads 25.5.0 (23.x kullanımdan kaldırılmış), UMP 4.0.0 |
 | Gereksiz izin | MANUEL KONTROL GEREKLİ | Oyun yalnız INTERNET+VIBRATE ister; diğerleri Ads SDK'dan. FOREGROUND_SERVICE için Console beyanı istenirse yanıtlayın |
