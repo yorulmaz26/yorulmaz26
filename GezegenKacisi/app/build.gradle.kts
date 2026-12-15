@@ -18,7 +18,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.gezegenkacisi"
+        applicationId = "com.magiclumos.planetgap"
         minSdk = 26
         targetSdk = 36
         versionCode = 13

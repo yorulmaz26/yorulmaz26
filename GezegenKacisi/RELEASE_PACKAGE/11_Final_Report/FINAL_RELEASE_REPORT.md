@@ -1,6 +1,9 @@
 # FINAL RELEASE REPORT — Gezegen Kaçışı / Planet Gap 3.0
 Magic Lumos Software · 28 Kasım 2026
 
+> **Güncelleme 15 Aralık 2026:** Paket adı **com.magiclumos.planetgap** yapıldı ve AAB yükleme anahtarıyla imzalandı (SHA-256 15:E0:5E:92:95:3E:D0:4A:2F:C7:65:3C:F6:83:F3:EC:FD:8A:DA:C6:8F:0D:C5:48:C4:76:42:5A:9F:11:7D:87). Aşağıdaki "paket adı" ve "imza" engelleri giderildi. Anahtar pakete konmadı, ayrı teslim edildi.
+
+
 ## Özet
 | Konu | Durum |
 |---|---|
@@ -12,7 +15,7 @@ Magic Lumos Software · 28 Kasım 2026
 | Görseller | 1 simge (+1024 sürüm), 2 kapak, 48 telefon, 10 tablet (7") + 10 tablet (10"), 16 logo dosyası + 8 şeffaf kopya + yazısız simge, 16 sosyal medya görseli, 4 video kapağı | TAMAMLANDI |
 | Videolar | 8 MP4 (TR/EN × dikey, yatay, 2 sosyal), 2 SRT, kaynak dosyalar | TAMAMLANDI |
 | APK | Test APK (sabit test imzası, SHA-256 f25c07…7d10) | TAMAMLANDI |
-| AAB | İmzasız sürüm paketi | TAMAMLANDI / imza ERİŞİM GEREKLİ |
+| AAB | Yükleme anahtarıyla imzalı, paket com.magiclumos.planetgap | TAMAMLANDI |
 | Play'e yayın / harici yükleme | Yapılmadı (onayınız olmadan yapılmaz) | — |
 
 ## 1. Yazılım değişiklikleri
