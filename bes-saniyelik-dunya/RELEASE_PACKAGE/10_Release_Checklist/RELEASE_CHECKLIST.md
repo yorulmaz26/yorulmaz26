@@ -6,7 +6,7 @@ Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ ·
 | Madde | Durum | Not |
 |---|---|---|
 | Hedef API 36, compileSdk 36, minSdk 24 | TEST EDİLDİ | `aapt2 dump badging` |
-| Android App Bundle | TAMAMLANDI | `01_Game_Build/AAB/` — hata ayıklama anahtarıyla imzalı |
+| Android App Bundle | TAMAMLANDI | `01_Game_Build/AAB/stopwatch-shuffle-1.1.0-signed-upload.aab` — yükleme anahtarıyla imzalı (15 Aralık 2026) |
 | 64-bit (arm64-v8a, x86_64) + 16 KB sayfa hizası | TEST EDİLDİ | `zipalign -c -P 16`, `readelf` |
 | İzinler | TEST EDİLDİ | VIBRATE, INTERNET, ACCESS_NETWORK_STATE + reklam kitaplığının ölçüm izinleri; `audience=child` iken AD_ID yok |
 | Paket adı `com.besaniyelik.dunya` (değiştirilmedi) | TAMAMLANDI | kayıtlarla uyum korunur |
@@ -18,7 +18,7 @@ Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ ·
 ## B. Sizin yapmanız gerekenler (onayınız/erişiminiz gerekir)
 | Madde | Durum | Ne yapılacak |
 |---|---|---|
-| Yükleme anahtarı (upload key) | ERİŞİM GEREKLİ | `docs/play_store/YAYIN_REHBERI.md` §2.1 — anahtarı siz oluşturmalısınız, depoya konmaz |
+| Yükleme anahtarı (upload key) | TAMAMLANDI | onayınızla oluşturuldu (RSA 4096, 2054'e kadar, SHA-256 6E:26:E7:87:…:D9:63); dosya ve şifre size ayrıca gönderildi, depoya konmadı — güvenli saklamak sizde |
 | Google Play geliştirici hesabı ("Magic Lumos Software" adıyla) | ERİŞİM GEREKLİ | kimlik doğrulama, 25 USD |
 | Gizlilik politikasını web'de yayımlama | ERİŞİM GEREKLİ | `09_Privacy_And_Legal/privacy_policy_tr_en.md`, iletişim e-postası eklenmeli |
 | AdMob hesabı ve gerçek reklam kimlikleri (`ads.properties`) | ERİŞİM GEREKLİ | `docs/play_store/REKLAM_REHBERI.md` |

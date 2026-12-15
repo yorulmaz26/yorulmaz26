@@ -18,7 +18,7 @@ Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ ·
 | Sosyal medya paketi | TAMAMLANDI (16 görsel) |
 | Mağaza metinleri ve ASO (6 dil) | TAMAMLANDI |
 | Testler | TEST EDİLDİ: 99/99 birim, 274/274 paket denetimi |
-| APK / AAB | TAMAMLANDI — hata ayıklama anahtarıyla imzalı; yükleme anahtarı ERİŞİM GEREKLİ |
+| APK / AAB | TAMAMLANDI — 15 Aralık 2026'da yükleme anahtarıyla imzalandı (Play'e yüklenebilir) |
 | Gerçek cihaz testi | MANUEL KONTROL GEREKLİ |
 
 ## 2. İsim
@@ -81,8 +81,9 @@ Türkçe, İngilizce, Almanca, İtalyanca, Fransızca, İspanyolca — **eksik �
 Masaüstünde 12 bölüm art arda: ort. 16,7 ms/kare, p95 ≤ 20,6 ms; bellek 4 → 8 MB'ta sabit (sızıntı yok); ilk kare 1,2 sn. Paket: APK 58,6 MB, AAB 58,3 MB (çoğu yüksek çözünürlüklü görseller). Grafik kalitesi düşürülmedi. Batarya, ısınma ve düşük donanımlı cihaz ölçümü **MANUEL KONTROL GEREKLİ**. Reklam kitaplığının gereksiz dillerdeki metinleri pakette duruyor (zararsız; dil filtresi uygulanmadı).
 
 ## 9. APK ve AAB
-- `01_Game_Build/APK/stopwatch-shuffle-1.1.0-debug-signed-test.apk` — test için kurulabilir.
-- `01_Game_Build/AAB/stopwatch-shuffle-1.1.0-debug-signed.aab` — **Play Console bu imzayı kabul etmez**; `keystore.properties` ile kendi yükleme anahtarınızla `./gradlew :android:bundleRelease` çalıştırın (ERİŞİM GEREKLİ).
+- `01_Game_Build/AAB/stopwatch-shuffle-1.1.0-signed-upload.aab` — yükleme anahtarıyla imzalı, Play Console'a yüklenecek dosya.
+- `01_Game_Build/APK/stopwatch-shuffle-1.1.0-signed.apk` — aynı imzayla, telefona doğrudan kurmak için.
+- Yükleme anahtarı (`upload.jks`, RSA 4096, 2 Mayıs 2054'e kadar, SHA-256 `6E:26:E7:87:CD:B1:6A:A4:DB:64:A3:C8:F6:3C:E8:D8:17:4A:B5:3C:B6:9E:F0:35:C4:42:BA:38:54:C9:D9:63`) kullanıcı onayıyla oluşturuldu; dosya ve şifre kullanıcıya ayrıca verildi, depoda yoktur.
 - Emülatör/cihazda çalıştırma: bu ortamda yapılamadı (KVM yok) — MANUEL KONTROL GEREKLİ.
 
 ## 10. Testler
@@ -100,13 +101,13 @@ Başarılı: 99/99 birim/entegrasyon testi, 274/274 paket denetimi, 6 dilde uçt
 | İçerik derecelendirmesi / hedef yaş | MANUEL KONTROL GEREKLİ (`audience` ayarıyla tutarlı olmalı) |
 | SDK güncelliği | play-services-ads 25.5.0 (30 Haz 2027'de kullanımdan kalkıyor, 2028'den önce yeni nesil SDK'ya geçilmeli) |
 | Uygulama içi satın alma / Play Billing | UYGULANAMAZ (gerçek parayla satın alma yok) |
-| İmza | ERİŞİM GEREKLİ |
+| İmza | TAMAMLANDI (yükleme anahtarı) |
 | Üçüncü taraf lisansları | Nunito (OFL), libGDX (Apache 2.0), Google Mobile Ads (Google şartları); görseller kullanıcıya ait; müzik ve sesler kodla üretildi |
 
 Kaynak doğrulama: hedef API, 16 KB ve imzalama kuralları 21 Kasım'da developer.android.com'dan okunmuştu; Play Console yardım sayfaları bu ortamdan açılamadı (arama alıntıları). Tablet ekran görüntüsü kuralları kaynaklarda çelişkili (16:9 ↔ 16:10).
 
 ## 12. Manuel tamamlanması gerekenler
-1. Yükleme anahtarı oluşturup imzalı AAB derlemek.
+1. Yükleme anahtarını (upload.jks + şifre) güvenli iki yerde saklamak; ilk yüklemede Play App Signing'i kabul etmek.
 2. Google Play geliştirici hesabı (geliştirici adı: Magic Lumos Software), kimlik doğrulama.
 3. Gizlilik politikasını web'de yayımlamak, iletişim e-postasını eklemek.
 4. AdMob hesabı, gerçek reklam kimlikleri, app-ads.txt, `audience` kararı.
