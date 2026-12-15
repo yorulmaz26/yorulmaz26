@@ -2,8 +2,8 @@
 
 | Dosya | Boyut | SHA-256 | Durum |
 |---|---|---|---|
-| `APK/Prismway-IsikYolu-1.8.0-test.apk` | 2,86 MB (2.861.637 bayt) | `bbac175006684c60a327039b0c2288f3c250ba0916acc4877b7d514977833c07` | Test APK'sı. R8 ile küçültülmüş release derlemesi, **debug anahtarıyla** imzalı (APK Signature Scheme v2). Telefona doğrudan kurulabilir. |
-| `AAB/Prismway-IsikYolu-1.8.0-debug-signed.aab` | 5,18 MB (5.183.437 bayt) | `f61e42283879bdfe92b653709e5ae1c57f4accea5b41449bf45cd0f02da3689f` | Play biçiminde paket, ama **debug anahtarıyla imzalı**. **Play Console'a yüklenmemeli.** |
+| `APK/Prismway-IsikYolu-1.8.0-test.apk` | 2,86 MB (2.861.697 bayt) | `86408b9e3a85f4062a738e30aa9cbdbc33f95896fc3d76f5d14837a39c6fcd5f` | Test APK'sı. R8 ile küçültülmüş release derlemesi, **debug anahtarıyla** imzalı (APK Signature Scheme v2). Telefona doğrudan kurulabilir. |
+| `AAB/Prismway-IsikYolu-1.8.0-debug-signed.aab` | 5,18 MB (5.183.599 bayt) | `239e0248f005b8c73e9d492c1acc8d572ff08324033719a744757d29d1c8de44` | Play biçiminde paket, ama **debug anahtarıyla imzalı**. **Play Console'a yüklenmemeli.** |
 
 ## Doğrulananlar
 
@@ -11,6 +11,8 @@
 - **16 KB:** yerel (.so) kütüphane yok. `zipalign -c -P 16 -v 4` → "Verification succesful".
 - **Dil ve ad:** APK'da yalnızca 6 oyun dili var. Uygulama adı Türkçe telefonda "Işık Yolu", diğerlerinde "Prismway".
 - **Reklam kimlikleri:** test kimlikleri (Google'ın resmî test reklam birimleri). Gerçek kimlikler verilmedi.
+- **Gizlilik adresi:** derlemede `https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/`; Ayarlar > Gizlilik
+  Politikası > "Web'de Aç" seçili dilin sayfasını açar (15.12.2026 derlemesi).
 
 ## Play'e yüklenecek AAB'yi üretmek (ERİŞİM GEREKLİ: yükleme anahtarı)
 
