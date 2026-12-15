@@ -4,7 +4,7 @@ Son güncelleme: 28 Kasım 2026
 
 5 Saniyelik Dünya / Stopwatch Shuffle (paket adı: `com.magiclumos.stopwatchshuffle`), Magic Lumos Software tarafından geliştirilen ve çevrimdışı da oynanabilen bir oyundur. Oyunun kendisi sizden hiçbir kişisel bilgi istemez; hesap açmanız gerekmez.
 
-> Yayımlamadan önce: aşağıdaki "Reklam modu" bölümünde, `ads.properties` dosyasındaki `audience` ayarınıza uyan paragrafı bırakıp diğerini silin ve iletişim e-postanızı yazın.
+> Yayımlanan sayfa: https://yorulmaz26.github.io/yorulmaz26/stopwatch-shuffle/privacy/ (çocuklara uygun reklam modu, `audience=child`).
 
 ## Reklamlar ve toplanan veriler
 
@@ -53,7 +53,7 @@ Bu politika değişirse güncel metin bu sayfada ve oyunun Ayarlar > Gizlilik Po
 
 ## İletişim
 
-Sorularınız için: **[GELİŞTİRİCİ E-POSTA ADRESİNİZİ BURAYA YAZIN]** (Google Play sayfasında görünen geliştirici e-postası ile aynı olmalı).
+Sorularınız için: **magiclumossoftware@gmail.com**.
 
 ---
 
@@ -92,4 +92,4 @@ This data is not sent to the developer of the game; it is processed by Google fo
 
 **Changes:** If this policy changes, the current text will be published on this page and on the in-game Settings > Privacy Policy screen.
 
-**Contact:** **[YOUR DEVELOPER E-MAIL ADDRESS]** (the same address shown on the Google Play listing).
+**Contact:** **magiclumossoftware@gmail.com**.

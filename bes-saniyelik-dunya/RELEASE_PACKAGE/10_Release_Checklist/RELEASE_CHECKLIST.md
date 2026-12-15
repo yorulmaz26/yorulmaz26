@@ -20,7 +20,7 @@ Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ ·
 |---|---|---|
 | Yükleme anahtarı (upload key) | TAMAMLANDI | onayınızla oluşturuldu (RSA 4096, 2054'e kadar, SHA-256 6E:26:E7:87:…:D9:63); dosya ve şifre size ayrıca gönderildi, depoya konmadı — güvenli saklamak sizde |
 | Google Play geliştirici hesabı ("Magic Lumos Software" adıyla) | ERİŞİM GEREKLİ | kimlik doğrulama, 25 USD |
-| Gizlilik politikasını web'de yayımlama | ERİŞİM GEREKLİ | `09_Privacy_And_Legal/privacy_policy_tr_en.md`, iletişim e-postası eklenmeli |
+| Gizlilik politikasını web'de yayımlama | TAMAMLANDI | https://yorulmaz26.github.io/yorulmaz26/stopwatch-shuffle/privacy/ — Play Console > Uygulama içeriği > Gizlilik politikası alanına girin |
 | AdMob hesabı ve gerçek reklam kimlikleri (`ads.properties`) | ERİŞİM GEREKLİ | `docs/play_store/REKLAM_REHBERI.md` |
 | Uygulama içeriği formları (veri güvenliği, reklam, hedef yaş, IARC) | MANUEL KONTROL GEREKLİ | yanıtlar `YAYIN_REHBERI.md` §2.4 ve `REKLAM_REHBERI.md` |
 | Mağaza girişi: 6 dilde metin, simge, kapak, 8'er ekran görüntüsü, tablet görüntüleri | TAMAMLANDI (yükleme sizde) | `04_PlayStore`, `06_Store_Descriptions` |
