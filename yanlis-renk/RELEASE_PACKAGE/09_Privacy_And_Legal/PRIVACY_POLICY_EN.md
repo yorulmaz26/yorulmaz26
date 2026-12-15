@@ -2,7 +2,7 @@
 
 **Developer:** Magic Lumos Software
 **Last updated:** [DATE OF PUBLICATION — fill in]
-**Contact:** [developer support e-mail — fill in]
+**Contact:** magiclumossoftware@gmail.com
 
 > Draft prepared from the app's source code (version 1.4.0). It must be reviewed, completed and hosted at a public URL by the developer before publishing. It is not legal advice.
 

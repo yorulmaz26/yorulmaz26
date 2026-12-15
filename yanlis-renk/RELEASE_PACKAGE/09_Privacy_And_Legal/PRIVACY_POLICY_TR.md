@@ -2,7 +2,7 @@
 
 **Geliştirici:** Magic Lumos Software
 **Son güncelleme:** [YAYIN TARİHİ — doldurun]
-**İletişim:** [destek e-posta adresi — doldurun]
+**İletişim:** magiclumossoftware@gmail.com
 
 > Bu taslak, uygulamanın 1.4.0 sürüm kaynak kodu incelenerek hazırlanmıştır. Yayından önce geliştirici tarafından gözden geçirilmeli, tamamlanmalı ve herkese açık bir adreste yayımlanmalıdır. Hukuki danışmanlık değildir.
 
