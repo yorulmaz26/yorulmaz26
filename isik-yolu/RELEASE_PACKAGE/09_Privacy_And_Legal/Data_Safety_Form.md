@@ -34,7 +34,7 @@ Bu yanıtlar tahmin değildir. İki kaynağa dayanır:
 | **Uygulama etkinliği › Uygulama etkileşimleri** | Evet | Evet | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | Hayır | "Collects user product interactions ... including app launch, taps, and video views." |
 | **Uygulama bilgileri ve performansı › Kilitlenme günlükleri** | Evet | Evet | Analiz, Dolandırıcılığı önleme | Hayır | "crash logs" |
 | **Uygulama bilgileri ve performansı › Tanılama** | Evet | Evet | Analiz, Dolandırıcılığı önleme | Hayır | "app launch time, hang rate, and energy usage" |
-| **Cihaz veya diğer kimlikler** | Evet | Evet | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | Hayır (zorunlu): SDK uygulama grubu kimliğini her zaman toplar; kullanıcı reklam kimliğini Android ayarlarından sıfırlayabilir/silebilir | "Collects Android advertising (ad) ID, app set ID ..." |
+| **Cihaz veya diğer kimlikler** | Evet | Evet | Reklam veya pazarlama, Analiz, Dolandırıcılığı önleme | Hayır (zorunlu): SDK uygulama grubu kimliğini her zaman toplar; kullanıcı reklam kimliğini Android ayarlarından sıfırlayabilir/silebilir | "Collects Android advertising (ad) ID, app set ID, and, if applicable, other identifiers related to signed-in accounts on the device." |
 
 Toplanmayanlar: ad, e-posta, telefon, adres, kesin konum, kişiler, fotoğraf/video, ses, dosyalar, takvim, SMS,
 arama geçmişi, sağlık, finans ve ödeme bilgileri, web tarama geçmişi.

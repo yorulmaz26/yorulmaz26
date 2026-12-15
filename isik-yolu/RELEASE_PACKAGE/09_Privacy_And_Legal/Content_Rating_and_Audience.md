@@ -38,4 +38,4 @@ Bu yanıtlar Play Console'da **senin hesabınla** doldurulmalıdır. Aşağıdak
 | Kamu kurumu / haber / sağlık / finans uygulaması | Hayır |
 | Ön plan hizmeti (FGS) beyanı | Gerekmiyor görünüyor. Birleşik manifestte yalnızca WorkManager'ın türü belirtilmemiş `SystemForegroundService` hizmeti ve `FOREGROUND_SERVICE` izni var (AdMob → WorkManager). Oyun ön plan hizmeti başlatmaz, tür izni (ör. `FOREGROUND_SERVICE_DATA_SYNC`) yok. Play Console yine de sorarsa "kullanılmıyor" de. **Manuel kontrol gerekli.** |
 | Veri güvenliği | `Data_Safety_Form.md` |
-| Gizlilik politikası adresi | `privacy_policy_<dil>.md` dosyalarını herkese açık bir adreste yayımla. Adresi Play Console'a ve derlemede `privacyPolicyUrl=` özelliğine yaz. **Erişim gerekli:** yayın adresi henüz yok. |
+| Gizlilik politikası adresi | `https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/` (GitHub Pages; İngilizce sayfa ve 6 dilin bağlantıları). Oyun derlemesi de bu adresi kullanır. |

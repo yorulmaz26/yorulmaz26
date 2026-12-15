@@ -1,7 +1,12 @@
 # FINAL RELEASE REPORT — Prismway (Işık Yolu) 1.8.0
 
 **Geliştirici:** Magic Lumos Software
-**Rapor tarihi:** 28 Kasım 2026
+**Rapor tarihi:** 28 Kasım 2026 (güncelleme: 15 Aralık 2026)
+**15 Aralık güncellemesi:** gizlilik politikası iletişim e-postasıyla (`magiclumossoftware@gmail.com`) 6 dilde
+GitHub Pages'te yayımlandı: https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/. Bağımsız incelemede
+bulunan eksikler giderildi: hesap kimlikleri (Google'ın AdMob açıklaması), Prizma Taşı, yeniden başlatma sayacı,
+reklam sıklığı sayaçları. Oyun bu adresi varsayılan kullanıyor ("Web'de Aç" seçili dilin sayfasını açar).
+APK ve AAB yeniden derlendi.
 **Sürüm:** 1.8.0 (versionCode 12)
 **Paket adı:** `com.isikyolu.game` (değişmedi)
 **Dal:** `ccr-015fd7c3-q10ggh`
@@ -171,7 +176,7 @@ Yaklaşık 54 kaynak dosyası, +5.900 / −350 satır, 15 commit.
 | Tüm arayüz metinleri yerelleştirildi; kodda sabit Türkçe metin yok | TEST EDİLDİ (`I18nTest`) |
 | Yerelleştirilen alanlar: açılış, menü, ayarlar, bölüm seçimi, oyun içi, öğretici, kurallar, başarılar, dünya ve bölüm adları, market, canlar, günlük ödüller, reklam bildirimleri, kazanma/kaybetme, duraklatma, hatalar, onaylar, istatistikler, bildirimler, gizlilik | TAMAMLANDI |
 | Çeviri kalitesi: her dil için ayrı çevirmen + anadil editörü (de 14, it 22, fr 17, es 13 düzeltme) | TAMAMLANDI |
-| Taşma: 6 dilde 13 ekranda taşma yok | TEST EDİLDİ (`LocalizedUiTest`) |
+| Taşma: 6 dilde 14 ekran/pencerede taşma yok (gizlilik penceresi dahil) | TEST EDİLDİ (`LocalizedUiTest`) |
 | Özel karakterler (ı, ş, ğ, ä, ß, é, ç, ñ, ¡¿, «») | TEST EDİLDİ |
 | Tekil/çoğul | TEST EDİLDİ |
 | Merkezi yönetici (`L`), dil dosyaları `assets/i18n/<dil>.json` | TAMAMLANDI |
@@ -290,8 +295,8 @@ Doğrulayıcı ajanlar kullanım sınırına takıldığı için her bulgu tek t
 Bilinçli olarak değiştirilmeyenler:
 - **Mağaza simgesi:** uygulamanın kendi uyarlanabilir simgesiyle birebir aynı tutuldu. Simgenin ışın halesi oyundaki
   tasarımla aynı.
-- **Gizlilik politikasındaki iletişim e-postası:** yer tutucu olarak kaldı. Senin e-posta adresini bilmiyorum;
-  ERİŞİM GEREKLİ.
+- **Gizlilik politikasındaki iletişim e-postası:** QA sırasında yer tutucuydu. 15.12.2026'da senin verdiğin
+  `magiclumossoftware@gmail.com` yazıldı ve politika yayımlandı (bkz. §12 ve §13).
 
 ---
 
@@ -340,7 +345,7 @@ Ayrıntılı tablo ve resmî kaynaklar: `08_Test_Reports/Play_Requirements.md`.
 | AAB | TAMAMLANDI (imza: ERİŞİM GEREKLİ) |
 | 64 bit ve 16 KB (yerel kod yok) | TEST EDİLDİ |
 | İzinler: uygulamanın kendi izinleri yalnızca VIBRATE, INTERNET, ACCESS_NETWORK_STATE; diğerleri AdMob SDK'sından | TAMAMLANDI |
-| Gizlilik politikası (6 dil) | TAMAMLANDI. Yayın adresi: ERİŞİM GEREKLİ |
+| Gizlilik politikası (6 dil) | TEST EDİLDİ. Yayında: https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/ (6 sayfa HTTP 200, içerik üretilen dosyalarla birebir) |
 | Veri güvenliği formu (bağımlılık analizi + Google'ın resmî AdMob açıklaması) | TAMAMLANDI. Console'a girilmesi: MANUEL |
 | Reklam beyanı, reklam kimliği, içerik derecelendirmesi, hedef yaş | MANUEL KONTROL GEREKLİ (önerilen yanıtlar hazır) |
 | SDK güncelliği: AdMob 25.5.0 (desteklenen son eski SDK; kullanımdan kalkma 30.06.2027), UMP 4.0.0 | TAMAMLANDI. 2027'de Next-Gen SDK'ya geçiş planlanmalı. |
@@ -358,8 +363,8 @@ hesabınla yapılmalı.
 
 1. **Yükleme anahtarı:** oluştur, Gradle'a tanıt, `bundleRelease` ile imzalı AAB üret.
 2. **AdMob:** gerçek kimliklerini (4 adet) Gradle'a yaz.
-3. **Gizlilik politikası:** e-posta adresini ekle, 6 dildeki politikayı herkese açık bir adreste yayımla, adresi
-   Console'a ve `privacyPolicyUrl` özelliğine gir.
+3. **Gizlilik politikası:** yayında (TAMAMLANDI): https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/. Bu adresi Play Console'daki
+   "Gizlilik politikası" alanına gir. Oyun bu adresi zaten kullanıyor.
 4. **Play Console:**
    - mağaza girişleri (6 dil; metin ve görseller hazır),
    - uygulama içeriği formları (veri güvenliği, reklam, reklam kimliği, IARC, hedef kitle).

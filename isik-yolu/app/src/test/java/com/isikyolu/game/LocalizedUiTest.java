@@ -1,5 +1,6 @@
 package com.isikyolu.game;
 
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.robolectric.Shadows.shadowOf;
@@ -171,6 +172,13 @@ public class LocalizedUiTest {
         // dil listesi
         View langRow = findText(act.currentScreen(), L.t("settings.language"));
         if (langRow != null) { ((View) langRow.getParent()).performClick(); idle(500); check("13_dil_secimi"); closeOverlays(); }
+        // gizlilik penceresi ("Web'de Aç" düğmesiyle)
+        View privacyRow = findText(act.currentScreen(), L.t("privacy.title"));
+        assertNotNull("gizlilik düğmesi", privacyRow);
+        ((View) privacyRow.getParent()).performClick(); idle(500);
+        if (!BuildConfig.PRIVACY_URL.isEmpty())
+            assertNotNull("web düğmesi " + L.lang(), findText(topOverlay(), L.t("privacy.open_web")));
+        check("14_gizlilik"); closeOverlays();
         act.finish();
         idle(300);
     }

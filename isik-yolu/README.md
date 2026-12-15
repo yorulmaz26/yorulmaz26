@@ -91,8 +91,9 @@ Reklamlar oyun akışını bozmayacak biçimde yerleştirildi:
 - **İzin:** Google UMP izin formu ilk ana menüde (açılış animasyonundan sonra) gösterilir. Form yalnızca gereken
   bölgelerde (AB/İngiltere) çıkar. İzin yoksa reklam istenmez. İzin bilgisi alınamazsa (çevrimdışı açılış) uygulamaya
   her dönüşte yeniden denenir. Gerekiyorsa Ayarlar'da "Reklam Gizlilik Seçenekleri" düğmesi çıkar.
-- **Gizlilik politikası:** oyun içinde Ayarlar > Gizlilik Politikası. Web'de yayımlanacak metin
-  `docs/GIZLILIK.md`'de; adresi `privacyPolicyUrl` gradle özelliğine yazılır.
+- **Gizlilik politikası:** oyun içinde Ayarlar > Gizlilik Politikası; tam metin 6 dilde web'de:
+  https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/ (GitHub Pages, `gh-pages` dalı, `tools/magaza/privacy_site.py` üretir). "Web'de Aç" seçili dilin sayfasını
+  açar; başka adres için `privacyPolicyUrl` gradle özelliği.
 - **İçerik:** reklam içeriği "PG" ile sınırlıdır.
 - **Çevrimdışı:** oyun internet olmadan tamamen oynanır. Reklam yüklenmezse banner görünmez, geçişler bekletilmez,
   video düğmeleri gösterilmez.
@@ -120,7 +121,7 @@ Play Console'da yapılması gerekenler:
 - Veri güvenliği formunda reklam kimliği ve AdMob'un topladığı veriler.
 - Hedef kitle beyanı.
 - Uygulama çocuklara yönelikse Aileler politikası; bu durumda reklam isteklerine çocuk etiketi eklenmeli.
-- Gizlilik politikası adresi.
+- Gizlilik politikası adresi: https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/
 - AdMob'da "Gizlilik ve mesajlaşma" altında GDPR mesajı oluşturulmalı (yoksa izin formu çıkmaz).
 - app-ads.txt dosyası yayımlanmalı.
 

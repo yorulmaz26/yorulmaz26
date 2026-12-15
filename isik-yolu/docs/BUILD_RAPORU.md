@@ -83,7 +83,7 @@ yerel Android (Java) olarak kuruldu. Android SDK, command-line tools ile `/opt/a
     kilidi korur. Yine de yatay tablette ve bölünmüş ekranda oynanır, banner yeni genişliğe göre yeniden kurulur.
   - **Gezinme çubuğu:** pencere rengi saydam, kontrast perdesi kapalı. Çubuğun arkasını uygulama boyar; stüdyo
     açılışında logo rengindedir.
-- **Gizlilik politikası:** Ayarlar'da uygulama içi metin; web için `docs/GIZLILIK.md` (`privacyPolicyUrl`).
+- **Gizlilik politikası:** Ayarlar'da uygulama içi metin; tam metin web'de: https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/ (6 dil, `privacyPolicyUrl` ile değiştirilebilir).
 - **Reklam kimlikleri:** dördü birlikte verilmezse derleme durur.
 - **İzin isteği:** çevrimdışı ilk açılıştan sonra yeniden denenir.
 - **Ödüllü video:** sonuç üç durumludur (kazanıldı / yarıda kapatıldı / açılamadı) ve her biri için doğru uyarı verilir.

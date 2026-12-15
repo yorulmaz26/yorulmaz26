@@ -1,6 +1,6 @@
 # Prismway (Işık Yolu) — Privacy Policy
 
-Last updated: November 28, 2026
+Last updated: December 15, 2026
 
 This policy applies to the Android game **Prismway (Işık Yolu)** developed by Magic Lumos Software (package name
 `com.isikyolu.game`). A short version of this text is available in the game under Settings > Privacy Policy.
@@ -9,16 +9,18 @@ This policy applies to the Android game **Prismway (Işık Yolu)** developed by 
 
 - It does not ask you to create an account and does not ask for personal information such as your name, email
   address or phone number.
-- Your progress, stars, settings, language choice, lives, in-game currency and in-game items are stored on your
-  device. They are never sent to us; we do not operate any server.
+- Your progress, stars, settings, language choice, lives, in-game currency, in-game items and ad-frequency counters
+  (when ads were last shown, how many optional videos were watched) are stored on your device. They are never sent to
+  us; we do not operate any server.
 - If Android backup is turned on on your device, this game data (the save file and language choice) can also be
   included in the Android backup of your own Google account and restored on a new device. That backup is managed by
   Google under Google's terms; we have no access to it. You can turn backup off in Android settings.
 - To calculate life refill times, the game reads the device's own clocks (system clock, time since boot and, if
-  available, network time) on the device. This information is not sent to us (it can only be
+  available, network time) and its restart counter on the device. This information is not sent to us (it can only be
   part of the save file in the Android backup described above).
 - The game can be played fully offline.
-- There are no in-app purchases. Items in the shop can only be bought with crystals earned in the game.
+- There are no in-app purchases. Items in the shop can only be bought with in-game currency earned in the game
+  (crystals and Prism Gems); no real money is involved.
 
 ## Ads (Google AdMob)
 
@@ -32,7 +34,8 @@ following data for advertising, analytics and fraud prevention purposes:
 - IP address (which may be used to estimate the general location of the device),
 - product interactions (app launches, taps, video views),
 - diagnostic information (crash logs, app launch time, hang rate, energy usage),
-- device identifiers (Android advertising ID, app set ID).
+- device and account identifiers (Android advertising ID, app set ID and, if applicable, other identifiers related to
+  accounts signed in on the device).
 
 This data is encrypted in transit (TLS). How Google uses data: https://policies.google.com/technologies/ads
 
@@ -62,4 +65,4 @@ change.
 
 ## Contact
 
-Magic Lumos Software — [developer email address]
+Magic Lumos Software — magiclumossoftware@gmail.com

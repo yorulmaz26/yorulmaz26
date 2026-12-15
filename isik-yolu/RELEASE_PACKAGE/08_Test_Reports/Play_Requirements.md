@@ -20,7 +20,7 @@
 | 16 KB sayfa boyutu | API 35+ hedefleyen uygulamalar 64 bit cihazlarda 16 KB'ı desteklemeli; 1 Şubat 2027'den sonra desteklemeyen güncellemeler yayınlanamaz. Yalnızca Java/Kotlin kullanan uygulama "zaten destekler" | Yerel kod yok. `zipalign -c -P 16 -v 4` → "Verification succesful" | TEST EDİLDİ |
 | İzinler | Gereksiz izin olmamalı | Uygulamanın kendi izinleri: `VIBRATE`, `INTERNET`, `ACCESS_NETWORK_STATE`. Diğerleri AdMob SDK'sının birleşik manifestinden gelir: `AD_ID`, `ACCESS_ADSERVICES_*`, `WAKE_LOCK`, `FOREGROUND_SERVICE`. Konum, kamera, depolama, kişiler gibi izin **yok** | TAMAMLANDI |
 | Ön plan hizmeti beyanı | API 34+ hedefleyen ve ön plan hizmeti **türü** kullanan uygulamalar beyan verir | Tür izni yok; WorkManager'ın türsüz `SystemForegroundService` hizmeti ve `FOREGROUND_SERVICE` izni SDK'dan gelir; oyun ön plan hizmeti başlatmaz | MANUEL KONTROL GEREKLİ (Play Console sorarsa "kullanılmıyor") |
-| Gizlilik politikası | Zorunlu; herkese açık URL | 6 dilde metin hazır (`09_Privacy_And_Legal`). Oyun içinde Ayarlar > Gizlilik Politikası | ERİŞİM GEREKLİ (yayın adresi yok) |
+| Gizlilik politikası | Zorunlu; herkese açık URL | 6 dilde metin hazır (`09_Privacy_And_Legal`). Oyun içinde Ayarlar > Gizlilik Politikası | TEST EDİLDİ: yayında https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/ (6 sayfa HTTP 200, 15.12.2026) |
 | Veri güvenliği | SDK verileri dahil beyan edilmeli | `Data_Safety_Form.md` (AdMob resmî tablosu + bağımlılık analizi) | TAMAMLANDI (Console'a girilmesi MANUEL) |
 | Reklam beyanı | "Reklam içerir" | Evet: banner, geçiş, ödüllü video | MANUEL KONTROL GEREKLİ (Console) |
 | Reklam kimliği | AD_ID izni olan uygulama beyan eder | Evet (reklam, analiz) | MANUEL KONTROL GEREKLİ (Console) |

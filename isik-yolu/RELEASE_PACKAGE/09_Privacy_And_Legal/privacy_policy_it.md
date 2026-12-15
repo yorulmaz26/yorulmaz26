@@ -1,6 +1,6 @@
 # Prismway (Işık Yolu) — Informativa sulla privacy
 
-Ultimo aggiornamento: 28 novembre 2026
+Ultimo aggiornamento: 15 dicembre 2026
 
 La presente informativa si applica al gioco Android **Prismway (Işık Yolu)** sviluppato da Magic Lumos Software (nome del
 pacchetto `com.isikyolu.game`). Una versione breve di questo testo è disponibile nel gioco in Impostazioni > Informativa
@@ -10,18 +10,21 @@ sulla privacy.
 
 - Non ti chiede di creare un account e non ti chiede informazioni personali come il tuo nome, indirizzo email o numero
   di telefono.
-- I tuoi progressi, le stelle, le impostazioni, la lingua scelta, le vite, la valuta di gioco e gli oggetti di gioco
-  vengono memorizzati sul tuo dispositivo. Non ci vengono mai inviati; non gestiamo alcun server.
+- I tuoi progressi, le stelle, le impostazioni, la lingua scelta, le vite, la valuta di gioco, gli oggetti di gioco e
+  i contatori della frequenza degli annunci (quando è stato mostrato l'ultimo annuncio, quante volte sono stati
+  guardati i video facoltativi) vengono memorizzati sul tuo dispositivo. Non ci vengono mai inviati; non gestiamo
+  alcun server.
 - Se sul tuo dispositivo è attivo il backup di Android, questi dati di gioco (file di salvataggio e lingua scelta)
   possono essere inclusi anche nel backup Android del tuo account Google e ripristinati su un nuovo dispositivo. Quel
   backup è gestito da Google secondo i termini di Google; noi non vi abbiamo accesso. Puoi disattivare il backup nelle
   impostazioni di Android.
 - Per calcolare i tempi di ricarica delle vite, il gioco legge sul dispositivo gli orologi del dispositivo stesso
-  (orologio di sistema, tempo trascorso dall'avvio e, se disponibile, ora di rete). Queste informazioni non ci vengono
-  inviate (possono finire solo nel backup di Android descritto sopra, come parte del file di salvataggio).
+  (orologio di sistema, tempo trascorso dall'avvio e, se disponibile, ora di rete) e il contatore dei riavvii del
+  dispositivo. Queste informazioni non ci vengono inviate (possono finire solo nel backup di Android descritto sopra,
+  come parte del file di salvataggio).
 - Il gioco può essere giocato completamente offline.
-- Non ci sono acquisti in-app. Gli oggetti del negozio possono essere acquistati solo con i cristalli guadagnati nel
-  gioco.
+- Non ci sono acquisti in-app. Gli oggetti del negozio possono essere acquistati solo con la valuta di gioco
+  guadagnata giocando (cristalli e Gemme Prisma); non si usa denaro reale.
 
 ## Pubblicità (Google AdMob)
 
@@ -36,7 +39,8 @@ seguenti dati per finalità di pubblicità, analisi e prevenzione delle frodi:
 - interazioni con il prodotto (avvii dell'app, tocchi, visualizzazioni di video),
 - informazioni diagnostiche (log degli arresti anomali, tempo di avvio dell'app, tasso di blocchi, consumo
   energetico),
-- identificatori del dispositivo (ID pubblicità Android, ID set di app).
+- identificatori del dispositivo e dell'account (ID pubblicità Android, ID set di app e, se applicabile, altri
+  identificatori relativi agli account connessi sul dispositivo).
 
 Questi dati sono crittografati durante il trasferimento (TLS). Come Google utilizza i dati:
 https://policies.google.com/technologies/ads
@@ -70,4 +74,4 @@ aggiornamento” cambierà.
 
 ## Contatti
 
-Magic Lumos Software — [indirizzo email dello sviluppatore]
+Magic Lumos Software — magiclumossoftware@gmail.com

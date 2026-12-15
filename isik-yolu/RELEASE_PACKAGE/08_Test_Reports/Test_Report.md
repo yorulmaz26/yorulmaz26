@@ -18,7 +18,7 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
 |---|---|---|
 | **LivesTest** | 22 | Can sistemi (aşağıda ayrıntılı) |
 | **UiFlowTest** | 33 | Arayüz akışları: bütün ekranlar, 500 bölümün arayüzden oynanması, can akışı, reklamlar, market, dil değişimi … |
-| **LocalizedUiTest** | 6 | 6 dilde 13 ekran/pencerede metin taşması |
+| **LocalizedUiTest** | 6 | 6 dilde 14 ekran/pencerede metin taşması |
 | **LanguageDetectionTest** | 7 | Sistem dili, İngilizce yedek, kalıcı seçim, çoğul, sayı biçimi, iki dilli ad |
 | **I18nTest** | 3 | Eksik/fazla anahtar, yer tutucu, çoğul; koddaki anahtarlar; sabit Türkçe metin taraması |
 | **WorldKeysTest** | 2 | Dünya, bölüm grubu, konu, mekanik, renk ve başarı anahtarları; Türkçe metinler motorla aynı |
@@ -77,7 +77,8 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
   - başarılar,
   - market (4 sekme),
   - ayarlar,
-  - dil seçimi.
+  - dil seçimi,
+- gizlilik penceresi ("Web'de Aç" düğmesiyle).
   - Bulunup düzeltilenler:
     - İspanyolcada can rozeti sıkışıyordu.
     - İtalyancada oyun alt başlığı kesiliyordu.

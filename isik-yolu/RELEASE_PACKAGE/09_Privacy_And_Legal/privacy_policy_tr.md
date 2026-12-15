@@ -1,6 +1,6 @@
 # Işık Yolu (Prismway) — Gizlilik Politikası
 
-Son güncelleme: 28 Kasım 2026
+Son güncelleme: 15 Aralık 2026
 
 Bu politika, Magic Lumos Software tarafından geliştirilen Android oyunu **Işık Yolu (Prismway)** için geçerlidir
 (paket adı `com.isikyolu.game`). Oyun içinde Ayarlar > Gizlilik Politikası bölümünde bu metnin kısa hâli bulunur.
@@ -8,16 +8,18 @@ Bu politika, Magic Lumos Software tarafından geliştirilen Android oyunu **Iş�
 ## Oyunun kendisi
 
 - Hesap açtırmaz; ad, e-posta, telefon numarası gibi kişisel bilgi istemez.
-- İlerleme, yıldızlar, ayarlar, dil seçimi, canlar, oyun içi para ve oyun içi ürünler cihazında saklanır. Bize
-  gönderilmez; bizim bir sunucumuz yoktur.
+- İlerleme, yıldızlar, ayarlar, dil seçimi, canlar, oyun içi para, oyun içi ürünler ve reklam sıklığı sayaçları (son
+  reklamın ne zaman gösterildiği, isteğe bağlı videoların kaç kez izlendiği) cihazında saklanır. Bize gönderilmez;
+  bizim bir sunucumuz yoktur.
 - Cihazında Android yedeklemesi açıksa bu oyun verileri (kayıt dosyası ve dil seçimi) kendi Google hesabındaki Android
   yedeğine de girebilir ve yeni bir cihaza geri yüklenebilir. Bu yedek Google tarafından, Google'ın koşullarıyla
   yönetilir; bizim erişimimiz yoktur. Yedeklemeyi Android ayarlarından kapatabilirsin.
-- Can sisteminin süre hesabı için cihazın kendi saatleri (sistem saati, açılıştan beri geçen süre ve varsa ağ
-  saati) cihazda okunur. Bu bilgiler bize gönderilmez
-  (yalnızca kayıt dosyasının parçası olarak yukarıdaki Android yedeğine girebilir).
+- Can sisteminin süre hesabı için cihazın kendi saatleri (sistem saati, açılıştan beri geçen süre ve varsa ağ saati)
+  ile yeniden başlatma sayacı cihazda okunur. Bu bilgiler bize gönderilmez (yalnızca kayıt dosyasının parçası olarak
+  yukarıdaki Android yedeğine girebilir).
 - Oyun internet olmadan da tamamen oynanır.
-- Uygulama içi satın alma yoktur. Marketteki ürünler yalnızca oyunda kazanılan kristallerle alınır.
+- Uygulama içi satın alma yoktur. Marketteki ürünler yalnızca oyunda kazanılan oyun parasıyla (kristal ve Prizma Taşı)
+  alınır; gerçek para kullanılmaz.
 
 ## Reklamlar (Google AdMob)
 
@@ -31,7 +33,8 @@ amacıyla otomatik olarak toplar ve paylaşır:
 - IP adresi (cihazın genel konumunu tahmin etmek için kullanılabilir),
 - ürün etkileşimleri (uygulamanın açılması, dokunmalar, video izlemeleri),
 - tanılama bilgileri (çökme kayıtları, açılış süresi, donma oranı, enerji kullanımı),
-- cihaz kimlikleri (Android reklam kimliği, uygulama grubu kimliği).
+- cihaz ve hesap kimlikleri (Android reklam kimliği, uygulama grubu kimliği ve varsa cihazda oturum açılmış hesaplarla
+  ilgili diğer kimlikler).
 
 Bu veriler aktarım sırasında şifrelenir (TLS). Google'ın verileri nasıl kullandığı:
 https://policies.google.com/technologies/ads
@@ -63,4 +66,4 @@ Bu politika değişirse güncel hâli bu adreste yayımlanır ve "Son güncellem
 
 ## İletişim
 
-Magic Lumos Software — [geliştirici e-posta adresi]
+Magic Lumos Software — magiclumossoftware@gmail.com

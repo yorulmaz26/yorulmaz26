@@ -192,13 +192,19 @@ public final class SettingsScreen extends Screen {
         TextView body = o.body(privacyText());
         body.setGravity(Gravity.START);
         body.setTextSize(13);
-        String url = com.isikyolu.game.BuildConfig.PRIVACY_URL;
+        String url = privacyUrl(com.isikyolu.game.BuildConfig.PRIVACY_URL, L.lang());
         if (!url.isEmpty()) o.button(L.t("privacy.open_web"), Ui.PRIMARY, Icon.NEXT, v -> {
             try { a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))); }
             catch (RuntimeException e) { a.toast(url); }
         });
         o.button(L.t("common.ok"), Ui.SECONDARY, -1, v -> o.dismiss());
         o.show(a.overlayLayer());
+    }
+
+    /** Web'deki politika: adres "/" ile bitiyorsa seçili dilin sayfası (…/privacy/tr.html), değilse adresin kendisi. */
+    public static String privacyUrl(String base, String lang) {
+        if (base == null || base.isEmpty()) return "";
+        return base.endsWith("/") ? base + lang + ".html" : base;
     }
 
     /** Uygulama içi kısa gizlilik metni (seçili dilde; paragraflar boş satırla ayrılır). */

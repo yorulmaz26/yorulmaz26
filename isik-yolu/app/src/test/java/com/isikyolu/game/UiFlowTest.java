@@ -999,6 +999,22 @@ public class UiFlowTest {
         assertNotNull(topOverlay());
         assertNotNull("AdMob açıklaması", findText(topOverlay(), "Işık Yolu bir bulmaca oyunudur"));
         shot("21_gizlilik");
+        // tam metin web'de: seçili dilin sayfası açılır (varsayılan GitHub Pages; privacyPolicyUrl ile değiştirilebilir)
+        assertEquals("https://x/p/en.html", SettingsScreen.privacyUrl("https://x/p/", "en"));
+        assertEquals("adres dosyaya gidiyorsa olduğu gibi", "https://x/p.html", SettingsScreen.privacyUrl("https://x/p.html", "de"));
+        assertEquals("adres yoksa düğme yok", "", SettingsScreen.privacyUrl("", "tr"));
+        if (BuildConfig.PRIVACY_URL.isEmpty()) {
+            assertNull("adres verilmediyse web düğmesi yok", topButton("Web'de Aç"));
+            return;
+        }
+        topButton("Web'de Aç").performClick();
+        idle(200);
+        android.content.Intent web = shadowOf(act).getNextStartedActivity();
+        assertNotNull("tarayıcı açılır", web);
+        assertEquals(android.content.Intent.ACTION_VIEW, web.getAction());
+        assertEquals(SettingsScreen.privacyUrl(BuildConfig.PRIVACY_URL, "tr"), String.valueOf(web.getData()));
+        if (BuildConfig.PRIVACY_URL.equals("https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/"))
+            assertEquals("https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/tr.html", String.valueOf(web.getData()));
     }
 
     /** Dil seçici: Ayarlar'dan İngilizceye geçilir, açık ekran yeni dilde kurulur; Türkçeye dönülür; ilerleme değişmez. */

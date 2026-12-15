@@ -23,7 +23,8 @@ yapılmalı. Hiçbir şey Play Console'a, YouTube'a ya da başka bir platforma y
 - [ ] Gerçek AdMob kimliklerini (dördü birlikte) `~/.gradle/gradle.properties` dosyasına yaz:
       `admobAppId`, `admobBanner`, `admobInterstitial`, `admobRewarded`. Verilmezse test kimlikleri kullanılır, gelir
       gelmez.
-- [ ] `privacyPolicyUrl=https://…` özelliğini ver: oyun içindeki "Web'de aç" düğmesi bu adresi açar.
+- [x] Gizlilik politikası adresi derlemede varsayılan: `https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/`. Oyun içindeki "Web'de Aç" seçili
+      dilin sayfasını açar (…/tr.html, …/en.html …). Başka adres gerekirse `privacyPolicyUrl=https://…` ver.
 - [ ] **AdMob › Gizlilik ve mesajlaşma:** bu uygulama için bir **GDPR (AB/İngiltere/İsviçre) izin mesajı** oluştur ve
       yayımla. İstersen ABD eyaletleri mesajını da ekle.
   - Mesaj yoksa izin formu (UMP) hiç görünmez ve "Reklam Gizlilik Seçenekleri" düğmesi çıkmaz.
@@ -47,12 +48,13 @@ yapılmalı. Hiçbir şey Play Console'a, YouTube'a ya da başka bir platforma y
   2. **Para kazanmayı kapat**, yerleştirmeye izin ver, yaş kısıtlaması koyma.
   3. URL'yi "Preview video" alanına gir. Oynatma listesi ya da kanal bağlantısı olmasın.
 - [ ] Kategori: Oyun › Bulmaca. Etiketler: `store_listing.md` içinde.
-- [ ] İletişim e-postası ve gizlilik politikası URL'si.
+- [ ] İletişim e-postası (`magiclumossoftware@gmail.com`) ve gizlilik politikası URL'si (`https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/`).
 
 ## C. Uygulama içeriği (Play Console › App content)
-- [ ] Gizlilik politikası URL'si.
-  - `09_Privacy_And_Legal/privacy_policy_<dil>.md` dosyalarını yayımla.
-  - `[geliştirici e-posta adresi]` alanını doldur.
+- [ ] Gizlilik politikası URL'si: `https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/`
+  - Yayında (GitHub Pages, `gh-pages` dalı): İngilizce sayfa ve 6 dilin bağlantıları; iletişim `magiclumossoftware@gmail.com`.
+  - Metin değişirse: `privacy_policy_<dil>.md` dosyalarını güncelle, `tools/magaza/privacy_site.py` ile üret,
+    `gh-pages` dalına gönder.
 - [ ] Reklamlar: **Evet**.
 - [ ] Reklam kimliği: **Evet** (reklam ve analiz).
 - [ ] Veri güvenliği: `Data_Safety_Form.md` yanıtları.
@@ -62,7 +64,7 @@ yapılmalı. Hiçbir şey Play Console'a, YouTube'a ya da başka bir platforma y
 
 ## D. Test
 - [x] 160+ otomatik test geçti (ayrıntı: `08_Test_Reports/Test_Report.md`).
-- [x] 6 dilde 13 ekran ve pencerede metin taşması yok (`LocalizedUiTest`).
+- [x] 6 dilde 14 ekran ve pencerede metin taşması yok (`LocalizedUiTest`, gizlilik penceresi dahil).
 - [ ] **Gerçek cihazda kısa deneme** (bu ortamda emülatör ya da cihaz yok):
   - ilk açılış dili,
   - Ayarlar'dan dil değiştirme,

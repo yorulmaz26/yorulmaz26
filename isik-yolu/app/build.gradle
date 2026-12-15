@@ -21,8 +21,11 @@ def uploadKeyGiven = project.hasProperty('uploadStoreFile') || System.getenv('UP
 if (uploadKeyGiven && realAdKeys.isEmpty() && !project.hasProperty('allowTestAds'))
     throw new GradleException("Yükleme anahtarı verildi ama gerçek AdMob kimlikleri (admobAppId, admobBanner, admobInterstitial, admobRewarded) yok. " +
             "Play sürümü test reklamlarıyla derlenmesin diye durduruldu. Bilerek test reklamıyla derlemek için: -PallowTestAds")
-// Gizlilik politikası adresi (Play Console'a da girilir): privacyPolicyUrl=https://...
-def privacyUrl = project.hasProperty('privacyPolicyUrl') ? project.property('privacyPolicyUrl').toString().trim() : ''
+// Gizlilik politikası adresi (Play Console'a da girilir). GitHub Pages'te yayında (gh-pages dalı,
+// tools/magaza/privacy_site.py üretir). "/" ile biten adreste oyun seçili dilin sayfasını açar (…/tr.html).
+// Başka adres için: privacyPolicyUrl=https://...
+def PRIVACY_URL_DEFAULT = 'https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/'
+def privacyUrl = project.hasProperty('privacyPolicyUrl') ? project.property('privacyPolicyUrl').toString().trim() : PRIVACY_URL_DEFAULT
 
 android {
     namespace 'com.isikyolu.game'

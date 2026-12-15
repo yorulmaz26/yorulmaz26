@@ -1,6 +1,6 @@
 # Prismway (Işık Yolu) — Datenschutzerklärung
 
-Zuletzt aktualisiert: 28. November 2026
+Zuletzt aktualisiert: 15. Dezember 2026
 
 Diese Datenschutzerklärung gilt für das Android-Spiel **Prismway (Işık Yolu)**, entwickelt von Magic Lumos Software
 (Paketname `com.isikyolu.game`). Eine Kurzfassung dieses Textes findest du im Spiel unter Einstellungen >
@@ -10,18 +10,20 @@ Datenschutzerklärung.
 
 - Das Spiel verlangt nicht, dass du ein Konto erstellst, und fragt keine persönlichen Informationen wie deinen Namen,
   deine E-Mail-Adresse oder deine Telefonnummer ab.
-- Dein Fortschritt, deine Sterne, Einstellungen und Sprachauswahl, deine Leben, die Spielwährung und deine
-  Gegenstände im Spiel werden auf deinem Gerät gespeichert. Sie werden niemals an uns gesendet; wir
-  betreiben keinen Server.
+- Dein Fortschritt, deine Sterne, Einstellungen und Sprachauswahl, deine Leben, die Spielwährung, deine Gegenstände im
+  Spiel und Zähler für die Werbehäufigkeit (wann zuletzt Werbung gezeigt wurde, wie oft optionale Videos angesehen
+  wurden) werden auf deinem Gerät gespeichert. Sie werden niemals an uns gesendet; wir betreiben keinen Server.
 - Wenn auf deinem Gerät die Android-Sicherung aktiviert ist, können diese Spieldaten (Speicherdatei und Sprachauswahl)
   auch in die Android-Sicherung deines eigenen Google-Kontos aufgenommen und auf einem neuen Gerät wiederhergestellt
   werden. Diese Sicherung wird von Google nach den Bedingungen von Google verwaltet; wir haben keinen Zugriff darauf.
   Du kannst die Sicherung in den Android-Einstellungen ausschalten.
-- Um die Zeiten für das Auffüllen der Leben zu berechnen, liest das Spiel auf dem Gerät dessen eigene Uhren aus
-  (Systemuhr, Zeit seit dem Systemstart und, falls verfügbar, Netzwerkzeit). Diese Informationen werden nicht an uns
-  gesendet (sie können nur als Teil der Speicherdatei in die oben beschriebene Android-Sicherung gelangen).
+- Um die Zeiten für das Auffüllen der Leben zu berechnen, liest das Spiel auf dem Gerät dessen eigene Uhren
+  (Systemuhr, Zeit seit dem Systemstart und, falls verfügbar, Netzwerkzeit) und den Neustartzähler des Geräts aus.
+  Diese Informationen werden nicht an uns gesendet (sie können nur als Teil der Speicherdatei in die oben beschriebene
+  Android-Sicherung gelangen).
 - Das Spiel kann vollständig offline gespielt werden.
-- Es gibt keine In-App-Käufe. Artikel im Shop können nur mit Kristallen gekauft werden, die im Spiel verdient werden.
+- Es gibt keine In-App-Käufe. Artikel im Shop können nur mit im Spiel verdienter Spielwährung (Kristalle und
+  Prismensteine) gekauft werden; echtes Geld wird nicht verwendet.
 
 ## Werbung (Google AdMob)
 
@@ -35,7 +37,8 @@ zur Betrugsprävention automatisch die folgenden Daten und gibt sie weiter:
 - IP-Adresse (die zur Schätzung des ungefähren Standorts des Geräts verwendet werden kann),
 - Produktinteraktionen (App-Starts, Tippen, Videoaufrufe),
 - Diagnosedaten (Absturzprotokolle, App-Startzeit, Hängerate, Energieverbrauch),
-- Geräte-IDs (Android-Werbe-ID, App-Set-ID).
+- Geräte- und Konto-IDs (Android-Werbe-ID, App-Set-ID und gegebenenfalls weitere IDs zu Konten, die auf dem Gerät
+  angemeldet sind).
 
 Diese Daten werden bei der Übertragung verschlüsselt (TLS). Wie Google Daten verwendet:
 https://policies.google.com/technologies/ads
@@ -70,4 +73,4 @@ Datum „Zuletzt aktualisiert“ ändert sich.
 
 ## Kontakt
 
-Magic Lumos Software — [E-Mail-Adresse des Entwicklers]
+Magic Lumos Software — magiclumossoftware@gmail.com

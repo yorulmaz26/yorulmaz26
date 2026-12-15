@@ -1,6 +1,6 @@
 # Prismway (Işık Yolu) — Politique de confidentialité
 
-Dernière mise à jour : 28 novembre 2026
+Dernière mise à jour : 15 décembre 2026
 
 La présente politique s’applique au jeu Android **Prismway (Işık Yolu)** développé par Magic Lumos Software (nom du
 package `com.isikyolu.game`). Une version abrégée de ce texte est disponible dans le jeu, sous Paramètres > Politique de
@@ -10,20 +10,21 @@ confidentialité.
 
 - Il ne te demande pas de créer de compte et ne te demande aucune information personnelle telle que ton nom, ton
   adresse e-mail ou ton numéro de téléphone.
-- Ta progression, tes étoiles, tes paramètres, ton choix de langue, tes vies, ta monnaie virtuelle et tes objets du jeu
-  sont stockés sur ton appareil. Ils ne nous sont jamais envoyés ; nous n’exploitons
-  aucun serveur.
+- Ta progression, tes étoiles, tes paramètres, ton choix de langue, tes vies, ta monnaie virtuelle, tes objets du jeu
+  et les compteurs de fréquence des publicités (moment de la dernière publicité affichée, nombre de vidéos
+  facultatives regardées) sont stockés sur ton appareil. Ils ne nous sont jamais envoyés ; nous n’exploitons aucun
+  serveur.
 - Si la sauvegarde Android est activée sur ton appareil, ces données de jeu (fichier de sauvegarde et choix de langue)
   peuvent aussi être incluses dans la sauvegarde Android de ton propre compte Google et restaurées sur un nouvel
   appareil. Cette sauvegarde est gérée par Google selon les conditions de Google ; nous n’y avons pas accès. Tu peux
   désactiver la sauvegarde dans les paramètres Android.
 - Pour calculer les délais de recharge des vies, le jeu lit, sur l’appareil, les horloges propres à l’appareil
-  (horloge système, temps écoulé depuis le démarrage et, si elle est disponible, heure du réseau). Ces informations ne nous sont
-  pas envoyées (elles peuvent seulement figurer, dans le fichier de sauvegarde, dans la sauvegarde Android décrite
-  plus haut).
+  (horloge système, temps écoulé depuis le démarrage et, si elle est disponible, heure du réseau) ainsi que le
+  compteur de redémarrages de l’appareil. Ces informations ne nous sont pas envoyées (elles peuvent seulement figurer,
+  dans le fichier de sauvegarde, dans la sauvegarde Android décrite plus haut).
 - Le jeu peut se jouer entièrement hors ligne.
-- Il n’y a aucun achat intégré. Les objets de la boutique ne peuvent être achetés qu’avec des cristaux gagnés dans le
-  jeu.
+- Il n’y a aucun achat intégré. Les objets de la boutique ne peuvent être achetés qu’avec la monnaie virtuelle gagnée
+  dans le jeu (cristaux et Gemmes Prisme) ; aucun argent réel n’est utilisé.
 
 ## Publicités (Google AdMob)
 
@@ -38,7 +39,8 @@ suivantes à des fins de publicité, d’analyse et de prévention de la fraude�
 - les interactions avec le produit (lancements de l’application, appuis, visionnages de vidéos),
 - les informations de diagnostic (journaux de plantage, délai de lancement de l’application, taux de blocage,
   consommation d’énergie),
-- les identifiants de l’appareil (identifiant publicitaire Android, identifiant de groupe d’applications).
+- les identifiants de l’appareil et du compte (identifiant publicitaire Android, identifiant de groupe d’applications
+  et, le cas échéant, d’autres identifiants liés aux comptes connectés sur l’appareil).
 
 Ces données sont chiffrées pendant leur transfert (TLS). Comment Google utilise les données :
 https://policies.google.com/technologies/ads
@@ -72,4 +74,4 @@ Si cette politique est modifiée, la version mise à jour sera publiée à cette
 
 ## Contact
 
-Magic Lumos Software — [adresse e-mail du développeur]
+Magic Lumos Software — magiclumossoftware@gmail.com
