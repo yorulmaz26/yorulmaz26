@@ -9,7 +9,7 @@ void main() {
     await pumpApp(t);
     expect(find.byKey(const Key('bottom_nav')), findsOneWidget);
     await t.tap(find.byKey(const Key('tab_style_world')));
-    await t.pumpAndSettle();
+    await settle(t);
     expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
     expect(find.text('Bu özellik gelecek güncellemede kullanıma açılacak.'), findsOneWidget);
   });

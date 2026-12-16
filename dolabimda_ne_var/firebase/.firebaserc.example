@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "dev": "dolabimda-ne-var-dev",
+    "staging": "dolabimda-ne-var-staging",
+    "prod": "dolabimda-ne-var-prod"
+  }
+}

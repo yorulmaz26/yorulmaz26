@@ -10,13 +10,13 @@ import '../../domain/wardrobe_models.dart';
 
 /// Yuva/kategoriye göre yer tutucu ikon.
 IconData slotIcon(OutfitSlot slot) => switch (slot) {
-      OutfitSlot.top => Icons.checkroom_rounded,
-      OutfitSlot.bottom => Icons.straighten_rounded,
-      OutfitSlot.onePiece => Icons.woman_rounded,
-      OutfitSlot.outer => Icons.dry_cleaning_outlined,
-      OutfitSlot.shoes => Icons.ice_skating_outlined,
-      OutfitSlot.accessory => Icons.watch_outlined,
-    };
+  OutfitSlot.top => Icons.checkroom_rounded,
+  OutfitSlot.bottom => Icons.straighten_rounded,
+  OutfitSlot.onePiece => Icons.woman_rounded,
+  OutfitSlot.outer => Icons.dry_cleaning_outlined,
+  OutfitSlot.shoes => Icons.ice_skating_outlined,
+  OutfitSlot.accessory => Icons.watch_outlined,
+};
 
 /// Göreli fotoğraf yolunu uygulama dizinine göre çözer.
 String resolvePhotoPath(String filesDir, String relative) =>
@@ -51,7 +51,11 @@ class GarmentImage extends ConsumerWidget {
     final placeholder = ColoredBox(
       color: pal.surfaceVariant,
       child: Center(
-        child: Icon(slotIcon(slot), size: AppSizes.iconL, color: pal.textSecondary),
+        child: Icon(
+          slotIcon(slot),
+          size: AppSizes.iconL,
+          color: pal.textSecondary,
+        ),
       ),
     );
     Widget child = placeholder;

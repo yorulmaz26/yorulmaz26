@@ -8,6 +8,7 @@ import 'outfits_strings.dart';
 import 'profile_strings.dart';
 import 'shopping_strings.dart';
 import 'stats_strings.dart';
+import 'style_world_strings.dart';
 import 'wardrobe_strings.dart';
 
 /// Tüm metin tabloları (anahtar → [tr, en, de, fr, es, ar]).
@@ -24,6 +25,7 @@ const stringTables = <String, Map<String, List<String>>>{
   'onboarding': onboardingStrings,
   'home': homeStrings,
   'notifications': notificationsStrings,
+  'style_world': styleWorldStrings,
 };
 
 final Map<String, List<String>> allStrings = {

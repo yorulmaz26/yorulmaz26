@@ -46,3 +46,19 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Ortam yapılandırması: yalnızca *.example.json depoya girer
+/env/*.json
+!/env/*.example.json
+# Firebase yerel dosyaları
+google-services.json
+GoogleService-Info.plist
+.firebaserc
+firebase-debug.log
+/firebase/rules-tests/node_modules/
+/firebase/rules-tests/*.log
+
+# Firebase kural testleri
+firebase/rules-tests/node_modules/
+firebase/rules-tests/*.log
+firebase/*.log

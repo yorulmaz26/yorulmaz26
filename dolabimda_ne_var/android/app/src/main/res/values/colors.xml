@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Açılış arka planı: tasarım tokenı neutral.light.background (#F8F7F5) -->
+    <color name="launch_background">#F8F7F5</color>
+</resources>

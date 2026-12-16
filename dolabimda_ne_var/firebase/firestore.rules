@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Dolabımda Ne Var? — Firestore güvenlik kuralları
+// V1: kişisel dolap verisi CİHAZDA tutulur; Firestore'a istemciden yazılmaz.
+//     Yalnızca kullanıcının kendi hesap belgesi (ayar/onay kaydı) için yol açıktır.
+// V2: dolap senkronu users/{uid}/... altında, yalnızca sahibine açık.
+// Varsayılan: HER ŞEY KAPALI (deny-by-default).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function verified() {
+      return signedIn() && (request.auth.token.email_verified == true
+        || request.auth.token.firebase.sign_in_provider == 'google.com');
+    }
+    // Yalnızca izinli alanlar yazılabilir.
+    function onlyFields(allowed) {
+      return request.resource.data.keys().hasOnly(allowed);
+    }
+
+    // Hesap belgesi: tercih ve onay kayıtları (konum/fotoğraf/beden YOK).
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && onlyFields(['locale', 'createdAt', 'updatedAt', 'consents', 'schemaVersion']);
+      allow delete: if isOwner(uid);
+
+      // V2 senkron alanları: yalnızca sahibi; başka kullanıcının dolabına erişim yok.
+      // V1 istemcisi bu yollara yazmaz; kurallar V2 için önceden sabitlenmiştir.
+      match /wardrobes/{wardrobeId} {
+        allow read, write: if isOwner(uid) && verified();
+      }
+      match /garments/{garmentId} {
+        allow read, write: if isOwner(uid) && verified()
+          && (request.resource == null || request.resource.data.ownerId == uid);
+      }
+      match /outfits/{outfitId} {
+        allow read, write: if isOwner(uid) && verified()
+          && (request.resource == null || request.resource.data.ownerId == uid);
+      }
+      match /plans/{planId} {
+        allow read, write: if isOwner(uid) && verified()
+          && (request.resource == null || request.resource.data.ownerId == uid);
+      }
+    }
+
+    // Stil Dünyası (V2): istemciden doğrudan sayaç/beğeni/oy/XP yazılamaz;
+    // bu işlemler doğrulanmış backend (Cloud Functions) üzerinden yapılır.
+    match /posts/{postId} {
+      allow read: if signedIn()
+        && resource.data.visibility == 'public'
+        && resource.data.moderationStatus == 'approved';
+      allow write: if false;
+    }
+
+    // Diğer her şey kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

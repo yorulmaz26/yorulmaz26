@@ -1,3 +1,22 @@
 // stats özelliği metinleri. Sütun sırası: [tr, en, de, fr, es, ar].
 const statsStrings = <String, List<String>>{
+  'stats.total': ['Toplam kıyafet', 'Total items', 'Teile gesamt', 'Total des vêtements', 'Prendas totales', 'إجمالي القطع'],
+  'stats.total_wears': ['Kayıtlı giyilme', 'Recorded wears', 'Erfasstes Tragen', 'Ports enregistrés', 'Usos registrados', 'مرات الارتداء المسجلة'],
+  'stats.never_worn': ['Hiç giyilmeyen', 'Never worn', 'Nie getragen', 'Jamais porté', 'Nunca usadas', 'لم تُرتدَ أبدًا'],
+  'stats.by_category': ['Kategori dağılımı', 'By category', 'Nach Kategorie', 'Par catégorie', 'Por categoría', 'حسب الفئة'],
+  'stats.by_status': ['Durum', 'Status', 'Zustand', 'État', 'Estado', 'الحالة'],
+  'stats.usage': ['Kullanım', 'Usage', 'Nutzung', 'Utilisation', 'Uso', 'الاستخدام'],
+  'stats.most_worn': ['En çok giyilenler', 'Most worn', 'Am häufigsten getragen', 'Les plus portés', 'Más usadas', 'الأكثر ارتداءً'],
+  'stats.least_worn': ['En az giyilenler', 'Least worn', 'Am seltensten getragen', 'Les moins portés', 'Menos usadas', 'الأقل ارتداءً'],
+  'stats.wears': ['{count} kez', '{count} times', '{count}-mal', '{count} fois', '{count} veces', '{count} مرات'],
+  'stats.cost': ['Bilinen alış maliyeti', 'Known purchase cost', 'Bekannte Kaufkosten', 'Coût d\'achat connu', 'Coste de compra conocido', 'تكلفة الشراء المعروفة'],
+  'stats.known_cost': ['Toplam', 'Total', 'Gesamt', 'Total', 'Total', 'الإجمالي'],
+  'stats.priced_items': ['{total} kıyafetin {count} tanesinin fiyatı biliniyor.', 'Price known for {count} of {total} items.', 'Preis bekannt für {count} von {total} Teilen.', 'Prix connu pour {count} sur {total} vêtements.', 'Precio conocido de {count} de {total} prendas.', 'السعر معروف لـ {count} من {total} قطعة.'],
+  'stats.cost_per_wear': ['Maliyet / kullanım', 'Cost per wear', 'Kosten pro Tragen', 'Coût par port', 'Coste por uso', 'التكلفة لكل ارتداء'],
+  'stats.avg_cpw': ['Ortalama', 'Average', 'Durchschnitt', 'Moyenne', 'Media', 'المتوسط'],
+  'stats.cpw_note': ['Yalnızca fiyatı bilinen ve en az bir kez giyilen parçalar hesaba katılır.', 'Only items with a known price that were worn at least once are included.', 'Nur Teile mit bekanntem Preis, die mindestens einmal getragen wurden.', 'Seuls les vêtements au prix connu et portés au moins une fois sont inclus.', 'Solo prendas con precio conocido usadas al menos una vez.', 'تُحتسب فقط القطع ذات السعر المعروف والتي ارتُديت مرة على الأقل.'],
+  'stats.style': ['Stil profilim', 'My style profile', 'Mein Stilprofil', 'Mon profil de style', 'Mi perfil de estilo', 'ملف أسلوبي'],
+  'stats.style.empty': ['Henüz stil tercihi eklemedin.', 'You haven\'t added style preferences yet.', 'Du hast noch keine Stilvorlieben angegeben.', 'Vous n\'avez pas encore ajouté de préférences.', 'Aún no has añadido preferencias de estilo.', 'لم تُضف تفضيلات أسلوب بعد.'],
+  'stats.empty.title': ['Henüz veri yok', 'No data yet', 'Noch keine Daten', 'Pas encore de données', 'Aún no hay datos', 'لا توجد بيانات بعد'],
+  'stats.empty.body': ['Kıyafet ekleyip giydiklerini takvimden onayladıkça gerçek istatistiklerin burada oluşur.', 'As you add items and confirm what you wear, real statistics appear here.', 'Sobald du Teile hinzufügst und Getragenes bestätigst, erscheinen hier echte Statistiken.', 'En ajoutant des vêtements et en confirmant vos tenues, de vraies statistiques apparaîtront ici.', 'Al añadir prendas y confirmar lo que usas, aquí verás estadísticas reales.', 'عندما تضيف قطعًا وتؤكد ما ترتديه، ستظهر هنا إحصاءات حقيقية.'],
 };

@@ -1,0 +1,28 @@
+// Stil Dünyası arayüz metinleri (V1'de yalnızca test/demo tasarım
+// referanslarında görünür). Sütun sırası: [tr, en, de, fr, es, ar].
+const styleWorldStrings = <String, List<String>>{
+  'sw.tab.explore': ['Keşfet', 'Explore', 'Entdecken', 'Explorer', 'Explorar', 'استكشف'],
+  'sw.follow': ['Takip et', 'Follow', 'Folgen', 'Suivre', 'Seguir', 'متابعة'],
+  'sw.like': ['Beğen', 'Like', 'Gefällt mir', 'J\'aime', 'Me gusta', 'إعجاب'],
+  'sw.comment': ['Yorum yap', 'Comment', 'Kommentieren', 'Commenter', 'Comentar', 'تعليق'],
+  'sw.share': ['Paylaş', 'Share', 'Teilen', 'Partager', 'Compartir', 'مشاركة'],
+  'sw.save': ['Kaydet', 'Save', 'Speichern', 'Enregistrer', 'Guardar', 'حفظ'],
+  'sw.items': ['Parçalar', 'Pieces', 'Teile', 'Pièces', 'Prendas', 'القطع'],
+  'sw.total_price': ['Toplam fiyat', 'Total price', 'Gesamtpreis', 'Prix total', 'Precio total', 'السعر الإجمالي'],
+  'sw.price_unknown': ['Fiyat bilgisi paylaşılmadı', 'Price not shared', 'Preis nicht angegeben', 'Prix non communiqué', 'Precio no compartido', 'لم تتم مشاركة السعر'],
+  'sw.brand_unknown': ['Marka belirtilmedi', 'Brand not specified', 'Marke nicht angegeben', 'Marque non précisée', 'Marca no indicada', 'العلامة غير محددة'],
+  'sw.size_unknown': ['Beden belirtilmedi', 'Size not specified', 'Größe nicht angegeben', 'Taille non précisée', 'Talla no indicada', 'المقاس غير محدد'],
+  'sw.recreate_cta': ['Kendi dolabımla oluştur', 'Create with my closet', 'Mit meinem Schrank erstellen', 'Créer avec mon placard', 'Crear con mi armario', 'أنشئها من خزانتي'],
+  'sw.publish.title': ['Kombinini paylaş', 'Share your outfit', 'Teile dein Outfit', 'Partagez votre tenue', 'Comparte tu conjunto', 'شارك إطلالتك'],
+  'sw.publish.fields': ['Paylaşılacak bilgiler', 'Details to share', 'Zu teilende Angaben', 'Informations à partager', 'Datos a compartir', 'البيانات التي ستُشارك'],
+  'sw.publish.copy_notice': ['Herkese açık paylaşımlar başkaları tarafından kopyalanabilir. Dolabın, bedenin ve aile kayıtların varsayılan olarak gizlidir; yalnızca seçtiğin alanların bir kopyası paylaşılır.', 'Public posts can be copied by others. Your closet, sizes and family records stay private by default; only a copy of the fields you choose is shared.', 'Öffentliche Beiträge können von anderen kopiert werden. Schrank, Größen und Familiendaten bleiben standardmäßig privat; geteilt wird nur eine Kopie der gewählten Felder.', 'Les publications publiques peuvent être copiées. Votre placard, vos tailles et votre famille restent privés par défaut ; seule une copie des champs choisis est partagée.', 'Otros pueden copiar las publicaciones públicas. Tu armario, tallas y familia son privados por defecto; solo se comparte una copia de los campos que elijas.', 'يمكن للآخرين نسخ المنشورات العامة. تبقى خزانتك ومقاساتك وسجلات عائلتك خاصة افتراضيًا؛ وتُشارك نسخة من الحقول التي تختارها فقط.'],
+  'sw.publish.button': ['Yayınla', 'Publish', 'Veröffentlichen', 'Publier', 'Publicar', 'نشر'],
+  'sw.field.photo': ['Fotoğraf', 'Photo', 'Foto', 'Photo', 'Foto', 'الصورة'],
+  'sw.field.brand': ['Marka', 'Brand', 'Marke', 'Marque', 'Marca', 'العلامة'],
+  'sw.field.price': ['Fiyat', 'Price', 'Preis', 'Prix', 'Precio', 'السعر'],
+  'sw.field.size': ['Beden', 'Size', 'Größe', 'Taille', 'Talla', 'المقاس'],
+  'sw.brand.placeholder_title': ['Marka alanı', 'Brand space', 'Markenbereich', 'Espace marque', 'Espacio de marca', 'مساحة العلامة'],
+  'sw.brand.placeholder_body': ['Doğrulanmış marka profilleri burada yer alacak.', 'Verified brand profiles will appear here.', 'Hier erscheinen verifizierte Markenprofile.', 'Les profils de marques vérifiés apparaîtront ici.', 'Aquí aparecerán perfiles de marcas verificadas.', 'ستظهر هنا ملفات العلامات الموثقة.'],
+  'sw.affiliate.disclosure': ['Bu gönderide ürün bağlantısı var; içerik üreticisi satıştan pay alabilir.', 'This post contains product links; the creator may earn a commission.', 'Dieser Beitrag enthält Produktlinks; die Person kann eine Provision erhalten.', 'Cette publication contient des liens produits ; le créateur peut toucher une commission.', 'Esta publicación contiene enlaces de productos; quien la creó puede recibir comisión.', 'يحتوي هذا المنشور على روابط منتجات؛ قد يحصل صانع المحتوى على عمولة.'],
+  'sw.report': ['Şikâyet et', 'Report', 'Melden', 'Signaler', 'Denunciar', 'إبلاغ'],
+};

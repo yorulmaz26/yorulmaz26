@@ -16,15 +16,15 @@ enum GarmentStatus {
 
   /// Durum makinesi: hangi duruma geçilebilir.
   Set<GarmentStatus> get allowedNext => switch (this) {
-        GarmentStatus.clean => {GarmentStatus.dirty, GarmentStatus.repair},
-        GarmentStatus.dirty => {
-            GarmentStatus.laundry,
-            GarmentStatus.clean,
-            GarmentStatus.repair
-          },
-        GarmentStatus.laundry => {GarmentStatus.clean, GarmentStatus.dirty},
-        GarmentStatus.repair => {GarmentStatus.clean, GarmentStatus.dirty},
-      };
+    GarmentStatus.clean => {GarmentStatus.dirty, GarmentStatus.repair},
+    GarmentStatus.dirty => {
+      GarmentStatus.laundry,
+      GarmentStatus.clean,
+      GarmentStatus.repair,
+    },
+    GarmentStatus.laundry => {GarmentStatus.clean, GarmentStatus.dirty},
+    GarmentStatus.repair => {GarmentStatus.clean, GarmentStatus.dirty},
+  };
 
   bool canMoveTo(GarmentStatus next) => allowedNext.contains(next);
 
@@ -43,11 +43,11 @@ enum Season {
 
   /// Kuzey yarımküre varsayılanı; kullanıcı öneri ekranında değiştirebilir.
   static Season ofMonth(int month) => switch (month) {
-        3 || 4 || 5 => Season.spring,
-        6 || 7 || 8 => Season.summer,
-        9 || 10 || 11 => Season.autumn,
-        _ => Season.winter,
-      };
+    3 || 4 || 5 => Season.spring,
+    6 || 7 || 8 => Season.summer,
+    9 || 10 || 11 => Season.autumn,
+    _ => Season.winter,
+  };
 }
 
 enum Occasion {
@@ -110,26 +110,69 @@ const builtinCategories = <BuiltinCategory>[
   BuiltinCategory('cat.tops', OutfitSlot.top),
   BuiltinCategory('cat.tops.tshirt', OutfitSlot.top, parent: 'cat.tops'),
   BuiltinCategory('cat.tops.shirt', OutfitSlot.top, parent: 'cat.tops'),
-  BuiltinCategory('cat.tops.blouse', OutfitSlot.top, parent: 'cat.tops', emphasis: _f),
+  BuiltinCategory(
+    'cat.tops.blouse',
+    OutfitSlot.top,
+    parent: 'cat.tops',
+    emphasis: _f,
+  ),
   BuiltinCategory('cat.tops.sweater', OutfitSlot.top, parent: 'cat.tops'),
   BuiltinCategory('cat.tops.cardigan', OutfitSlot.top, parent: 'cat.tops'),
   BuiltinCategory('cat.bottoms', OutfitSlot.bottom),
-  BuiltinCategory('cat.bottoms.jeans', OutfitSlot.bottom, parent: 'cat.bottoms'),
-  BuiltinCategory('cat.bottoms.trousers', OutfitSlot.bottom, parent: 'cat.bottoms'),
-  BuiltinCategory('cat.bottoms.shorts', OutfitSlot.bottom, parent: 'cat.bottoms'),
-  BuiltinCategory('cat.bottoms.leggings', OutfitSlot.bottom, parent: 'cat.bottoms', emphasis: _f),
+  BuiltinCategory(
+    'cat.bottoms.jeans',
+    OutfitSlot.bottom,
+    parent: 'cat.bottoms',
+  ),
+  BuiltinCategory(
+    'cat.bottoms.trousers',
+    OutfitSlot.bottom,
+    parent: 'cat.bottoms',
+  ),
+  BuiltinCategory(
+    'cat.bottoms.shorts',
+    OutfitSlot.bottom,
+    parent: 'cat.bottoms',
+  ),
+  BuiltinCategory(
+    'cat.bottoms.leggings',
+    OutfitSlot.bottom,
+    parent: 'cat.bottoms',
+    emphasis: _f,
+  ),
   BuiltinCategory('cat.dresses', OutfitSlot.onePiece, emphasis: _f),
   BuiltinCategory('cat.skirts', OutfitSlot.bottom, emphasis: _f),
   BuiltinCategory('cat.jumpsuits', OutfitSlot.onePiece, emphasis: _f),
   BuiltinCategory('cat.outerwear', OutfitSlot.outer),
-  BuiltinCategory('cat.outerwear.coat', OutfitSlot.outer, parent: 'cat.outerwear'),
-  BuiltinCategory('cat.outerwear.jacket', OutfitSlot.outer, parent: 'cat.outerwear'),
-  BuiltinCategory('cat.outerwear.blazer', OutfitSlot.outer, parent: 'cat.outerwear'),
-  BuiltinCategory('cat.outerwear.trench', OutfitSlot.outer, parent: 'cat.outerwear'),
+  BuiltinCategory(
+    'cat.outerwear.coat',
+    OutfitSlot.outer,
+    parent: 'cat.outerwear',
+  ),
+  BuiltinCategory(
+    'cat.outerwear.jacket',
+    OutfitSlot.outer,
+    parent: 'cat.outerwear',
+  ),
+  BuiltinCategory(
+    'cat.outerwear.blazer',
+    OutfitSlot.outer,
+    parent: 'cat.outerwear',
+  ),
+  BuiltinCategory(
+    'cat.outerwear.trench',
+    OutfitSlot.outer,
+    parent: 'cat.outerwear',
+  ),
   BuiltinCategory('cat.suits', OutfitSlot.onePiece, emphasis: _m),
   BuiltinCategory('cat.shoes', OutfitSlot.shoes),
   BuiltinCategory('cat.shoes.sneakers', OutfitSlot.shoes, parent: 'cat.shoes'),
-  BuiltinCategory('cat.shoes.heels', OutfitSlot.shoes, parent: 'cat.shoes', emphasis: _f),
+  BuiltinCategory(
+    'cat.shoes.heels',
+    OutfitSlot.shoes,
+    parent: 'cat.shoes',
+    emphasis: _f,
+  ),
   BuiltinCategory('cat.shoes.boots', OutfitSlot.shoes, parent: 'cat.shoes'),
   BuiltinCategory('cat.shoes.flats', OutfitSlot.shoes, parent: 'cat.shoes'),
   BuiltinCategory('cat.shoes.loafers', OutfitSlot.shoes, parent: 'cat.shoes'),
@@ -175,7 +218,9 @@ class CategoryInfo {
 /// Profile göre kategori sıralaması: vurgulanan kategoriler öne alınır,
 /// ancak liste HER ZAMAN tüm kategorileri içerir.
 List<CategoryInfo> orderCategoriesFor(
-    List<CategoryInfo> all, LookProfile profile) {
+  List<CategoryInfo> all,
+  LookProfile profile,
+) {
   int rank(CategoryInfo c) {
     if (c.emphasis == null) return 1;
     return c.emphasis == profile ? 0 : 2;
@@ -297,35 +342,36 @@ class GarmentModel {
     bool? noPhoto,
     GarmentPhotoInfo? photo,
     int? wearCount,
-  }) =>
-      GarmentModel(
-        id: id,
-        wardrobeId: wardrobeId,
-        categoryId: categoryId ?? this.categoryId,
-        subcategoryId:
-            clearSubcategory ? null : (subcategoryId ?? this.subcategoryId),
-        name: name ?? this.name,
-        colors: colors ?? this.colors,
-        pattern: clearPattern ? null : (pattern ?? this.pattern),
-        brand: brand ?? this.brand,
-        size: size ?? this.size,
-        seasons: seasons ?? this.seasons,
-        occasions: occasions ?? this.occasions,
-        priceMinor: clearPrice ? null : (priceMinor ?? this.priceMinor),
-        currency: clearPrice ? null : (currency ?? this.currency),
-        purchaseDate:
-            clearPurchaseDate ? null : (purchaseDate ?? this.purchaseDate),
-        status: status ?? this.status,
-        location: location ?? this.location,
-        favorite: favorite ?? this.favorite,
-        note: note ?? this.note,
-        archived: archived ?? this.archived,
-        noPhoto: noPhoto ?? this.noPhoto,
-        photo: photo ?? this.photo,
-        wearCount: wearCount ?? this.wearCount,
-        createdAt: createdAt,
-        updatedAt: updatedAt,
-      );
+  }) => GarmentModel(
+    id: id,
+    wardrobeId: wardrobeId,
+    categoryId: categoryId ?? this.categoryId,
+    subcategoryId: clearSubcategory
+        ? null
+        : (subcategoryId ?? this.subcategoryId),
+    name: name ?? this.name,
+    colors: colors ?? this.colors,
+    pattern: clearPattern ? null : (pattern ?? this.pattern),
+    brand: brand ?? this.brand,
+    size: size ?? this.size,
+    seasons: seasons ?? this.seasons,
+    occasions: occasions ?? this.occasions,
+    priceMinor: clearPrice ? null : (priceMinor ?? this.priceMinor),
+    currency: clearPrice ? null : (currency ?? this.currency),
+    purchaseDate: clearPurchaseDate
+        ? null
+        : (purchaseDate ?? this.purchaseDate),
+    status: status ?? this.status,
+    location: location ?? this.location,
+    favorite: favorite ?? this.favorite,
+    note: note ?? this.note,
+    archived: archived ?? this.archived,
+    noPhoto: noPhoto ?? this.noPhoto,
+    photo: photo ?? this.photo,
+    wearCount: wearCount ?? this.wearCount,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+  );
 }
 
 enum GarmentSort { newest, oldest, name, mostWorn, leastWorn }
@@ -379,15 +425,14 @@ class GarmentFilter {
     bool? favoritesOnly,
     bool? includeArchived,
     GarmentSort? sort,
-  }) =>
-      GarmentFilter(
-        query: query ?? this.query,
-        categoryId: clearCategory ? null : (categoryId ?? this.categoryId),
-        colors: colors ?? this.colors,
-        seasons: seasons ?? this.seasons,
-        statuses: statuses ?? this.statuses,
-        favoritesOnly: favoritesOnly ?? this.favoritesOnly,
-        includeArchived: includeArchived ?? this.includeArchived,
-        sort: sort ?? this.sort,
-      );
+  }) => GarmentFilter(
+    query: query ?? this.query,
+    categoryId: clearCategory ? null : (categoryId ?? this.categoryId),
+    colors: colors ?? this.colors,
+    seasons: seasons ?? this.seasons,
+    statuses: statuses ?? this.statuses,
+    favoritesOnly: favoritesOnly ?? this.favoritesOnly,
+    includeArchived: includeArchived ?? this.includeArchived,
+    sort: sort ?? this.sort,
+  );
 }

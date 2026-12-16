@@ -309,8 +309,11 @@ class FeatureCard extends StatelessWidget {
     final semantic = comingSoon
         ? '$label, ${context.tr('common.coming_soon')}'
         : label;
-    return SizedBox(
-      height: AppSizes.featureCardHeight,
+    // Tüm durumlarda aynı ölçü; büyük yazı ölçeğinde taşmamak için yükseklik
+    // alt sınırdır (1.0 ölçekte tam olarak featureCardHeight).
+    return ConstrainedBox(
+      constraints:
+          const BoxConstraints(minHeight: AppSizes.featureCardHeight),
       child: AppCard(
         semanticLabel: semantic,
         onTap: onTap,
@@ -335,7 +338,7 @@ class FeatureCard extends StatelessWidget {
                 if (comingSoon) const ComingSoonBadge(),
               ],
             ),
-            const Spacer(),
+            const SizedBox(height: AppSpacing.s),
             Text(
               label,
               style: t.titleSmall?.copyWith(fontWeight: FontWeight.w600),

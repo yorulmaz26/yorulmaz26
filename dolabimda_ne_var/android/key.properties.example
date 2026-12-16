@@ -1,0 +1,6 @@
+# Bu dosyayı android/key.properties olarak kopyalayın ve kendi değerlerinizi girin.
+# key.properties ve .jks dosyaları ASLA depoya eklenmez (.gitignore).
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks

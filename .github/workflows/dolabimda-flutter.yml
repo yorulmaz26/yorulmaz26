@@ -1,0 +1,134 @@
+name: Dolabımda Ne Var? (Flutter)
+
+on:
+  push:
+    paths: ["dolabimda_ne_var/**", ".github/workflows/dolabimda-flutter.yml"]
+  pull_request:
+    paths: ["dolabimda_ne_var/**", ".github/workflows/dolabimda-flutter.yml"]
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: "iOS derlemesini de çalıştır (imzasız)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: dolabimda-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: dolabimda_ne_var
+
+jobs:
+  android:
+    name: Analiz, testler, APK + AAB
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Testler (birim + widget + golden + akış)
+        run: flutter test --reporter expanded
+      # Ortam yapılandırması (gizli değil ama depoya konmaz). Tanımlı değilse
+      # uygulama misafir modunda çalışır ve hesap ekranları "yapılandırılmamış" der.
+      - name: Ortam dosyası (DNV_ENV_PROD_JSON gizli değişkeninden, varsa)
+        env:
+          DNV_ENV_PROD_JSON: ${{ secrets.DNV_ENV_PROD_JSON }}
+        run: |
+          if [ -n "$DNV_ENV_PROD_JSON" ]; then
+            printf '%s' "$DNV_ENV_PROD_JSON" > env/prod.json
+          else
+            cp env/prod.example.json env/prod.json
+            echo "::notice::DNV_ENV_PROD_JSON yok: Firebase'siz (yalnız misafir modu) derleme."
+          fi
+      # Yayın imzası: DNV_KEYSTORE_BASE64, DNV_KEYSTORE_PASSWORD, DNV_KEY_ALIAS,
+      # DNV_KEY_PASSWORD gizli değişkenleri. Yoksa debug anahtarıyla imzalanır
+      # (Play Console'a YÜKLENEMEZ, yalnızca test içindir).
+      - name: İmza anahtarı (varsa)
+        env:
+          KS: ${{ secrets.DNV_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.DNV_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.DNV_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.DNV_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            {
+              echo "storeFile=$RUNNER_TEMP/upload.jks"
+              echo "storePassword=$KS_PASS"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASS"
+            } > android/key.properties
+            echo "SIGNED=release" >> "$GITHUB_ENV"
+          else
+            echo "SIGNED=debug" >> "$GITHUB_ENV"
+            echo "::warning::İmza anahtarı yok: AAB debug anahtarıyla imzalanacak."
+          fi
+      - name: Release APK (test dağıtımı)
+        run: flutter build apk --release --dart-define-from-file=env/prod.json
+      - name: Release AAB (Play Console)
+        run: flutter build appbundle --release --dart-define-from-file=env/prod.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolabimda-ne-var-android-${{ env.SIGNED }}
+          path: |
+            dolabimda_ne_var/build/app/outputs/flutter-apk/app-release.apk
+            dolabimda_ne_var/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+  integration:
+    name: Entegrasyon testleri (Android emülatör)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          working-directory: dolabimda_ne_var
+          script: flutter test integration_test --reporter expanded
+
+  ios:
+    name: iOS derlemesi (imzasız)
+    if: github.event_name == 'workflow_dispatch' && inputs.ios
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - run: cp env/prod.example.json env/prod.json
+      - run: flutter build ios --release --no-codesign --dart-define-from-file=env/prod.json

@@ -150,7 +150,9 @@ ColorAssessment assessColors(List<String> dominantHexes) {
   final families = <ColorFamily>{for (final h in accents) familyOf(h)};
   if (families.length == 1) {
     return const ColorAssessment(
-        ok: true, reasonKey: 'rule.color.monochrome_with_neutrals');
+      ok: true,
+      reasonKey: 'rule.color.monochrome_with_neutrals',
+    );
   }
   if (families.length > 2) {
     return const ColorAssessment(ok: false, reasonKey: 'rule.color.too_many');
@@ -162,14 +164,22 @@ ColorAssessment assessColors(List<String> dominantHexes) {
   final pair = reps.values.toList();
   final k = harmonyOf(pair[0], pair[1]);
   return switch (k) {
-    HarmonyKind.analogous =>
-      const ColorAssessment(ok: true, reasonKey: 'rule.color.analogous'),
-    HarmonyKind.complementary =>
-      const ColorAssessment(ok: true, reasonKey: 'rule.color.complementary'),
-    HarmonyKind.monochrome || HarmonyKind.neutralBase =>
-      const ColorAssessment(ok: true, reasonKey: 'rule.color.monochrome_with_neutrals'),
-    HarmonyKind.clash =>
-      const ColorAssessment(ok: false, reasonKey: 'rule.color.clash'),
+    HarmonyKind.analogous => const ColorAssessment(
+      ok: true,
+      reasonKey: 'rule.color.analogous',
+    ),
+    HarmonyKind.complementary => const ColorAssessment(
+      ok: true,
+      reasonKey: 'rule.color.complementary',
+    ),
+    HarmonyKind.monochrome || HarmonyKind.neutralBase => const ColorAssessment(
+      ok: true,
+      reasonKey: 'rule.color.monochrome_with_neutrals',
+    ),
+    HarmonyKind.clash => const ColorAssessment(
+      ok: false,
+      reasonKey: 'rule.color.clash',
+    ),
   };
 }
 

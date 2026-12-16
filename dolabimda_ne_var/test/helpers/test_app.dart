@@ -49,7 +49,9 @@ class TestEnv {
     required this.notifications,
     required this.prefs,
     required this.filesDir,
+    this.clock,
   });
+  final DateTime Function()? clock;
   final AppDatabase db;
   final AuthService auth;
   final NoopLocalNotifications notifications;
@@ -62,6 +64,7 @@ class TestEnv {
         appFilesDirProvider.overrideWithValue(filesDir),
         authServiceProvider.overrideWithValue(auth),
         localNotificationsProvider.overrideWithValue(notifications),
+        if (clock != null) clockProvider.overrideWithValue(clock!),
       ];
 
   ProviderContainer container() =>
@@ -72,6 +75,7 @@ Future<TestEnv> createTestEnv({
   Map<String, Object>? prefs,
   AuthService? auth,
   AppDatabase? db,
+  DateTime Function()? clock,
 }) async {
   SharedPreferences.setMockInitialValues(prefs ?? onboardedPrefs());
   final p = await SharedPreferences.getInstance();
@@ -82,6 +86,7 @@ Future<TestEnv> createTestEnv({
     notifications: NoopLocalNotifications(),
     prefs: p,
     filesDir: dir.path,
+    clock: clock,
   );
 }
 
@@ -93,8 +98,11 @@ Future<TestEnv> pumpApp(
   String? initialLocation,
   Size size = const Size(412, 915),
   double textScale = 1.0,
+  DateTime Function()? clock,
+  Future<void> Function(TestEnv env)? seed,
 }) async {
-  final env = await createTestEnv(prefs: prefs, auth: auth);
+  final env = await createTestEnv(prefs: prefs, auth: auth, clock: clock);
+  if (seed != null) await seed(env);
   tester.view.physicalSize = size * 2;
   tester.view.devicePixelRatio = 2;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
@@ -102,7 +110,12 @@ Future<TestEnv> pumpApp(
     tester.view.reset();
     tester.platformDispatcher.clearAllTestValues();
   });
-  addTearDown(env.db.close);
+  addTearDown(() async {
+    // Ağacı sök ve drift akış zamanlayıcılarını boşalt, sonra DB'yi kapat.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+    await tester.runAsync(() => env.db.close());
+  });
   await tester.pumpWidget(
     ProviderScope(
       overrides: env.overrides,
@@ -112,7 +125,7 @@ Future<TestEnv> pumpApp(
   await tester.pump();
   // Marka ekranından geçiş.
   await tester.pump(const Duration(seconds: 2));
-  await tester.pumpAndSettle();
+  await settle(tester);
   if (initialLocation != null) {
     await goTo(tester, initialLocation);
   }
@@ -124,5 +137,14 @@ Future<void> goTo(WidgetTester tester, String location) async {
   final ctx = tester.element(find.byType(Navigator).first);
   final router = ProviderScope.containerOf(ctx).read(routerProvider);
   router.go(location);
-  await tester.pumpAndSettle();
+  await settle(tester);
+}
+
+/// Sınırlı "settle": sonsuz animasyonlu göstergelerden etkilenmeden, kare
+/// kalmayana veya üst sınıra kadar pompalar.
+Future<void> settle(WidgetTester t, {int max = 60}) async {
+  for (var i = 0; i < max; i++) {
+    await t.pump(const Duration(milliseconds: 100));
+    if (!t.binding.hasScheduledFrame) break;
+  }
 }

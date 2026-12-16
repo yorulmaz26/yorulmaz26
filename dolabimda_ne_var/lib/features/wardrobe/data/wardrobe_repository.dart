@@ -26,7 +26,9 @@ class WardrobeRepository {
     return db.transaction(() async {
       var order = 0;
       for (final c in builtinCategories) {
-        await db.into(db.categories).insert(
+        await db
+            .into(db.categories)
+            .insert(
               CategoriesCompanion.insert(
                 id: c.id,
                 ownerId: systemOwnerId,
@@ -45,81 +47,104 @@ class WardrobeRepository {
   }
 
   Future<String> defaultWardrobeId() async {
-    final existing = await (db.select(db.wardrobes)
-          ..where((w) =>
-              w.ownerId.equals(ownerId) &
-              w.isDefault.equals(true) &
-              w.deletedAt.isNull()))
-        .getSingleOrNull();
+    final existing =
+        await (db.select(db.wardrobes)..where(
+              (w) =>
+                  w.ownerId.equals(ownerId) &
+                  w.isDefault.equals(true) &
+                  w.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
     if (existing != null) return existing.id;
     final id = newId();
-    await db.into(db.wardrobes).insert(WardrobesCompanion.insert(
-          id: id,
-          ownerId: ownerId,
-          createdAt: _utc,
-          updatedAt: _utc,
-          name: 'default',
-        ));
+    await db
+        .into(db.wardrobes)
+        .insert(
+          WardrobesCompanion.insert(
+            id: id,
+            ownerId: ownerId,
+            createdAt: _utc,
+            updatedAt: _utc,
+            name: 'default',
+          ),
+        );
     return id;
   }
 
-  Stream<List<Wardrobe>> watchWardrobes() => (db.select(db.wardrobes)
-        ..where((w) => w.ownerId.equals(ownerId) & w.deletedAt.isNull()))
-      .watch();
+  Stream<List<Wardrobe>> watchWardrobes() => (db.select(
+    db.wardrobes,
+  )..where((w) => w.ownerId.equals(ownerId) & w.deletedAt.isNull())).watch();
 
   // ───────────────────────── Kategoriler ─────────────────────────
 
   CategoryInfo _cat(Category c) => CategoryInfo(
-        id: c.id,
-        slot: OutfitSlot.parse(c.slot),
-        parentId: c.parentId,
-        builtinKey: c.builtinKey,
-        customName: c.name,
-        emphasis: c.builtinKey == null ? null : builtinById(c.builtinKey!)?.emphasis,
-        sortOrder: c.sortOrder,
-      );
+    id: c.id,
+    slot: OutfitSlot.parse(c.slot),
+    parentId: c.parentId,
+    builtinKey: c.builtinKey,
+    customName: c.name,
+    emphasis: c.builtinKey == null
+        ? null
+        : builtinById(c.builtinKey!)?.emphasis,
+    sortOrder: c.sortOrder,
+  );
 
-  Stream<List<CategoryInfo>> watchCategories() => (db.select(db.categories)
-        ..where((c) =>
-            (c.ownerId.equals(systemOwnerId) | c.ownerId.equals(ownerId)) &
-            c.deletedAt.isNull())
-        ..orderBy([(c) => OrderingTerm.asc(c.sortOrder)]))
-      .watch()
-      .map((rows) => rows.map(_cat).toList());
+  Stream<List<CategoryInfo>> watchCategories() =>
+      (db.select(db.categories)
+            ..where(
+              (c) =>
+                  (c.ownerId.equals(systemOwnerId) |
+                      c.ownerId.equals(ownerId)) &
+                  c.deletedAt.isNull(),
+            )
+            ..orderBy([(c) => OrderingTerm.asc(c.sortOrder)]))
+          .watch()
+          .map((rows) => rows.map(_cat).toList());
 
-  Future<List<CategoryInfo>> categories() async => (await (db.select(
-                  db.categories)
-                ..where((c) =>
-                    (c.ownerId.equals(systemOwnerId) |
-                        c.ownerId.equals(ownerId)) &
-                    c.deletedAt.isNull())
+  Future<List<CategoryInfo>> categories() async =>
+      (await (db.select(db.categories)
+                ..where(
+                  (c) =>
+                      (c.ownerId.equals(systemOwnerId) |
+                          c.ownerId.equals(ownerId)) &
+                      c.deletedAt.isNull(),
+                )
                 ..orderBy([(c) => OrderingTerm.asc(c.sortOrder)]))
               .get())
-      .map(_cat)
-      .toList();
+          .map(_cat)
+          .toList();
 
   /// Kullanıcı tanımlı kategori. Aynı adlı kategori varsa onu döndürür.
-  Future<String> addCustomCategory(String name,
-      {required OutfitSlot slot, String? parentId}) async {
+  Future<String> addCustomCategory(
+    String name, {
+    required OutfitSlot slot,
+    String? parentId,
+  }) async {
     final trimmed = name.trim();
-    final dup = await (db.select(db.categories)
-          ..where((c) =>
-              c.ownerId.equals(ownerId) &
-              c.name.lower().equals(trimmed.toLowerCase()) &
-              c.deletedAt.isNull()))
-        .getSingleOrNull();
+    final dup =
+        await (db.select(db.categories)..where(
+              (c) =>
+                  c.ownerId.equals(ownerId) &
+                  c.name.lower().equals(trimmed.toLowerCase()) &
+                  c.deletedAt.isNull(),
+            ))
+            .getSingleOrNull();
     if (dup != null) return dup.id;
     final id = newId();
-    await db.into(db.categories).insert(CategoriesCompanion.insert(
-          id: id,
-          ownerId: ownerId,
-          createdAt: _utc,
-          updatedAt: _utc,
-          parentId: Value(parentId),
-          name: Value(trimmed),
-          slot: slot.name,
-          sortOrder: const Value(1000),
-        ));
+    await db
+        .into(db.categories)
+        .insert(
+          CategoriesCompanion.insert(
+            id: id,
+            ownerId: ownerId,
+            createdAt: _utc,
+            updatedAt: _utc,
+            parentId: Value(parentId),
+            name: Value(trimmed),
+            slot: slot.name,
+            sortOrder: const Value(1000),
+          ),
+        );
     return id;
   }
 
@@ -129,76 +154,95 @@ class WardrobeRepository {
     final cnt = db.wearEvents.id.count();
     final q = db.selectOnly(db.wearEvents)
       ..addColumns([db.wearEvents.garmentId, cnt])
-      ..where(db.wearEvents.ownerId.equals(ownerId) &
-          db.wearEvents.deletedAt.isNull())
+      ..where(
+        db.wearEvents.ownerId.equals(ownerId) &
+            db.wearEvents.deletedAt.isNull(),
+      )
       ..groupBy([db.wearEvents.garmentId]);
     final rows = await q.get();
     return {
-      for (final r in rows) r.read(db.wearEvents.garmentId)!: r.read(cnt) ?? 0
+      for (final r in rows) r.read(db.wearEvents.garmentId)!: r.read(cnt) ?? 0,
     };
   }
 
   GarmentModel _map(Garment g, GarmentPhoto? p, int wear) => GarmentModel(
-        id: g.id,
-        wardrobeId: g.wardrobeId,
-        categoryId: g.categoryId,
-        subcategoryId: g.subcategoryId,
-        name: g.name,
-        colors: decodeStringList(g.colors),
-        pattern: GarmentPattern.parse(g.pattern),
-        brand: g.brand,
-        size: g.size,
-        seasons: decodeStringList(g.seasons)
-            .map(Season.parse)
-            .whereType<Season>()
-            .toSet(),
-        occasions: decodeStringList(g.occasions)
-            .map(Occasion.parse)
-            .whereType<Occasion>()
-            .toSet(),
-        priceMinor: g.priceMinor,
-        currency: g.currency,
-        purchaseDate: g.purchaseDate,
-        status: GarmentStatus.parse(g.status),
-        location: g.location,
-        favorite: g.favorite,
-        note: g.note,
-        archived: g.archived,
-        noPhoto: g.noPhoto,
-        photo: p == null
-            ? null
-            : GarmentPhotoInfo(
-                id: p.id,
-                filePath: p.filePath,
-                thumbPath: p.thumbPath,
-                width: p.width,
-                height: p.height,
-                backgroundRemoved: p.backgroundRemoved,
-              ),
-        wearCount: wear,
-        createdAt: g.createdAt,
-        updatedAt: g.updatedAt,
-      );
+    id: g.id,
+    wardrobeId: g.wardrobeId,
+    categoryId: g.categoryId,
+    subcategoryId: g.subcategoryId,
+    name: g.name,
+    colors: decodeStringList(g.colors),
+    pattern: GarmentPattern.parse(g.pattern),
+    brand: g.brand,
+    size: g.size,
+    seasons: decodeStringList(g.seasons)
+        .map(Season.parse)
+        .whereType<Season>()
+        .toSet(),
+    occasions: decodeStringList(g.occasions)
+        .map(Occasion.parse)
+        .whereType<Occasion>()
+        .toSet(),
+    priceMinor: g.priceMinor,
+    currency: g.currency,
+    purchaseDate: g.purchaseDate,
+    status: GarmentStatus.parse(g.status),
+    location: g.location,
+    favorite: g.favorite,
+    note: g.note,
+    archived: g.archived,
+    noPhoto: g.noPhoto,
+    photo: p == null
+        ? null
+        : GarmentPhotoInfo(
+            id: p.id,
+            filePath: p.filePath,
+            thumbPath: p.thumbPath,
+            width: p.width,
+            height: p.height,
+            backgroundRemoved: p.backgroundRemoved,
+          ),
+    wearCount: wear,
+    createdAt: g.createdAt,
+    updatedAt: g.updatedAt,
+  );
 
   /// Sahibin silinmemiş tüm kıyafetleri (fotoğraf + giyilme sayısı ile).
   Stream<List<GarmentModel>> watchAll() {
-    final q = db.select(db.garments).join([
-      leftOuterJoin(
-        db.garmentPhotos,
-        db.garmentPhotos.garmentId.equalsExp(db.garments.id) &
-            db.garmentPhotos.isPrimary.equals(true) &
-            db.garmentPhotos.deletedAt.isNull(),
-      ),
-    ])
-      ..where(db.garments.ownerId.equals(ownerId) &
-          db.garments.deletedAt.isNull())
-      ..orderBy([OrderingTerm.desc(db.garments.createdAt)]);
-    // Giyilme sayıları değiştiğinde de yeniden yayınlansın.
-    return q.watch().asyncMap((rows) async {
+    final q =
+        db.select(db.garments).join([
+            leftOuterJoin(
+              db.garmentPhotos,
+              db.garmentPhotos.garmentId.equalsExp(db.garments.id) &
+                  db.garmentPhotos.isPrimary.equals(true) &
+                  db.garmentPhotos.deletedAt.isNull(),
+            ),
+          ])
+          ..where(
+            db.garments.ownerId.equals(ownerId) &
+                db.garments.deletedAt.isNull(),
+          )
+          ..orderBy([OrderingTerm.desc(db.garments.createdAt)]);
+    // Giyilme sayıları (wear_events) değiştiğinde de yeniden yayınlansın.
+    Future<List<TypedResult>> load() => q.get();
+    final changes = db.tableUpdates(TableUpdateQuery.onAllTables(
+        [db.garments, db.garmentPhotos, db.wearEvents]));
+    final rowsStream = (() async* {
+      yield await load();
+      await for (final _ in changes) {
+        yield await load();
+      }
+    })();
+    return rowsStream.asyncMap((rows) async {
       final wear = await _wearCounts();
       return rows
-          .map((r) => _map(r.readTable(db.garments),
-              r.readTableOrNull(db.garmentPhotos), wear[r.readTable(db.garments).id] ?? 0))
+          .map(
+            (r) => _map(
+              r.readTable(db.garments),
+              r.readTableOrNull(db.garmentPhotos),
+              wear[r.readTable(db.garments).id] ?? 0,
+            ),
+          )
           .toList();
     });
   }
@@ -261,7 +305,9 @@ class WardrobeRepository {
       case GarmentSort.oldest:
         out.sort(byDate);
       case GarmentSort.name:
-        out.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        out.sort(
+          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        );
       case GarmentSort.mostWorn:
         out.sort((a, b) => b.wearCount.compareTo(a.wearCount));
       case GarmentSort.leastWorn:
@@ -271,25 +317,25 @@ class WardrobeRepository {
   }
 
   GarmentsCompanion _companion(GarmentModel g) => GarmentsCompanion(
-        categoryId: Value(g.categoryId),
-        subcategoryId: Value(g.subcategoryId),
-        name: Value(g.name.trim()),
-        colors: Value(encodeStringList(g.colors)),
-        pattern: Value(g.pattern?.name),
-        brand: Value(_nullIfBlank(g.brand)),
-        size: Value(_nullIfBlank(g.size)),
-        seasons: Value(encodeStringList(g.seasons.map((s) => s.name))),
-        occasions: Value(encodeStringList(g.occasions.map((s) => s.name))),
-        priceMinor: Value(g.priceMinor),
-        currency: Value(g.priceMinor == null ? null : g.currency),
-        purchaseDate: Value(g.purchaseDate),
-        status: Value(g.status.name),
-        location: Value(_nullIfBlank(g.location)),
-        favorite: Value(g.favorite),
-        note: Value(_nullIfBlank(g.note)),
-        archived: Value(g.archived),
-        noPhoto: Value(g.noPhoto),
-      );
+    categoryId: Value(g.categoryId),
+    subcategoryId: Value(g.subcategoryId),
+    name: Value(g.name.trim()),
+    colors: Value(encodeStringList(g.colors)),
+    pattern: Value(g.pattern?.name),
+    brand: Value(_nullIfBlank(g.brand)),
+    size: Value(_nullIfBlank(g.size)),
+    seasons: Value(encodeStringList(g.seasons.map((s) => s.name))),
+    occasions: Value(encodeStringList(g.occasions.map((s) => s.name))),
+    priceMinor: Value(g.priceMinor),
+    currency: Value(g.priceMinor == null ? null : g.currency),
+    purchaseDate: Value(g.purchaseDate),
+    status: Value(g.status.name),
+    location: Value(_nullIfBlank(g.location)),
+    favorite: Value(g.favorite),
+    note: Value(_nullIfBlank(g.note)),
+    archived: Value(g.archived),
+    noPhoto: Value(g.noPhoto),
+  );
 
   static String? _nullIfBlank(String? s) =>
       (s == null || s.trim().isEmpty) ? null : s.trim();
@@ -305,14 +351,17 @@ class WardrobeRepository {
       throw ArgumentError('Fotoğraf veya görselsiz kayıt tercihi zorunludur');
     }
     final id = g.id.isEmpty ? newId() : g.id;
-    final wardrobeId =
-        g.wardrobeId.isEmpty ? await defaultWardrobeId() : g.wardrobeId;
+    final wardrobeId = g.wardrobeId.isEmpty
+        ? await defaultWardrobeId()
+        : g.wardrobeId;
     await db.transaction(() async {
-      final exists = await (db.select(db.garments)
-            ..where((x) => x.id.equals(id)))
-          .getSingleOrNull();
+      final exists = await (db.select(
+        db.garments,
+      )..where((x) => x.id.equals(id))).getSingleOrNull();
       if (exists != null) return; // idempotent
-      await db.into(db.garments).insert(
+      await db
+          .into(db.garments)
+          .insert(
             _companion(g).copyWith(
               id: Value(id),
               ownerId: Value(ownerId),
@@ -322,20 +371,24 @@ class WardrobeRepository {
             ),
           );
       if (photo != null) {
-        await db.into(db.garmentPhotos).insert(GarmentPhotosCompanion.insert(
-              id: newId(),
-              ownerId: ownerId,
-              createdAt: _utc,
-              updatedAt: _utc,
-              garmentId: id,
-              filePath: photo.filePath,
-              thumbPath: photo.thumbPath,
-              width: photo.width,
-              height: photo.height,
-              bytes: photo.bytes,
-              backgroundRemoved: Value(photo.backgroundRemoved),
-              contentHash: Value(photo.contentHash),
-            ));
+        await db
+            .into(db.garmentPhotos)
+            .insert(
+              GarmentPhotosCompanion.insert(
+                id: newId(),
+                ownerId: ownerId,
+                createdAt: _utc,
+                updatedAt: _utc,
+                garmentId: id,
+                filePath: photo.filePath,
+                thumbPath: photo.thumbPath,
+                width: photo.width,
+                height: photo.height,
+                bytes: photo.bytes,
+                backgroundRemoved: Value(photo.backgroundRemoved),
+                contentHash: Value(photo.contentHash),
+              ),
+            );
       }
     });
     return id;
@@ -344,27 +397,32 @@ class WardrobeRepository {
   /// Aynı içerik özetine sahip fotoğraf bu sahipte zaten var mı?
   /// (Misafir aktarımı ve toplu eklemede mükerrer önleme.)
   Future<String?> garmentIdWithPhotoHash(String hash) async {
-    final p = await (db.select(db.garmentPhotos)
-          ..where((x) =>
-              x.ownerId.equals(ownerId) &
-              x.contentHash.equals(hash) &
-              x.deletedAt.isNull())
-          ..limit(1))
-        .getSingleOrNull();
+    final p =
+        await (db.select(db.garmentPhotos)
+              ..where(
+                (x) =>
+                    x.ownerId.equals(ownerId) &
+                    x.contentHash.equals(hash) &
+                    x.deletedAt.isNull(),
+              )
+              ..limit(1))
+            .getSingleOrNull();
     return p?.garmentId;
   }
 
   Future<void> update(GarmentModel g) async {
-    final current = await (db.select(db.garments)
-          ..where((x) => x.id.equals(g.id) & x.ownerId.equals(ownerId)))
-        .getSingleOrNull();
+    final current =
+        await (db.select(db.garments)
+              ..where((x) => x.id.equals(g.id) & x.ownerId.equals(ownerId)))
+            .getSingleOrNull();
     if (current == null) throw StateError('Kayıt bulunamadı');
-    await (db.update(db.garments)
-          ..where((x) => x.id.equals(g.id) & x.ownerId.equals(ownerId)))
-        .write(_companion(g).copyWith(
-      updatedAt: Value(_utc),
-      revision: Value(current.revision + 1),
-    ));
+    await (db.update(
+      db.garments,
+    )..where((x) => x.id.equals(g.id) & x.ownerId.equals(ownerId))).write(
+      _companion(
+        g,
+      ).copyWith(updatedAt: Value(_utc), revision: Value(current.revision + 1)),
+    );
   }
 
   /// Birincil fotoğrafı değiştirir (eski fotoğraf yumuşak silinir).
@@ -372,85 +430,109 @@ class WardrobeRepository {
   Future<List<String>> replacePhoto(String garmentId, NewPhoto photo) async {
     final removed = <String>[];
     await db.transaction(() async {
-      final old = await (db.select(db.garmentPhotos)
-            ..where((x) =>
-                x.garmentId.equals(garmentId) &
-                x.ownerId.equals(ownerId) &
-                x.deletedAt.isNull()))
-          .get();
+      final old =
+          await (db.select(db.garmentPhotos)..where(
+                (x) =>
+                    x.garmentId.equals(garmentId) &
+                    x.ownerId.equals(ownerId) &
+                    x.deletedAt.isNull(),
+              ))
+              .get();
       for (final p in old) {
-        removed..add(p.filePath)..add(p.thumbPath);
+        removed
+          ..add(p.filePath)
+          ..add(p.thumbPath);
       }
-      await (db.update(db.garmentPhotos)
-            ..where((x) =>
-                x.garmentId.equals(garmentId) & x.ownerId.equals(ownerId)))
+      await (db.update(db.garmentPhotos)..where(
+            (x) => x.garmentId.equals(garmentId) & x.ownerId.equals(ownerId),
+          ))
           .write(GarmentPhotosCompanion(deletedAt: Value(_utc)));
-      await db.into(db.garmentPhotos).insert(GarmentPhotosCompanion.insert(
-            id: newId(),
-            ownerId: ownerId,
-            createdAt: _utc,
-            updatedAt: _utc,
-            garmentId: garmentId,
-            filePath: photo.filePath,
-            thumbPath: photo.thumbPath,
-            width: photo.width,
-            height: photo.height,
-            bytes: photo.bytes,
-            backgroundRemoved: Value(photo.backgroundRemoved),
-            contentHash: Value(photo.contentHash),
-          ));
+      await db
+          .into(db.garmentPhotos)
+          .insert(
+            GarmentPhotosCompanion.insert(
+              id: newId(),
+              ownerId: ownerId,
+              createdAt: _utc,
+              updatedAt: _utc,
+              garmentId: garmentId,
+              filePath: photo.filePath,
+              thumbPath: photo.thumbPath,
+              width: photo.width,
+              height: photo.height,
+              bytes: photo.bytes,
+              backgroundRemoved: Value(photo.backgroundRemoved),
+              contentHash: Value(photo.contentHash),
+            ),
+          );
       await (db.update(db.garments)
             ..where((x) => x.id.equals(garmentId) & x.ownerId.equals(ownerId)))
-          .write(GarmentsCompanion(
-              noPhoto: const Value(false), updatedAt: Value(_utc)));
+          .write(
+            GarmentsCompanion(
+              noPhoto: const Value(false),
+              updatedAt: Value(_utc),
+            ),
+          );
     });
     return removed;
   }
 
   Future<void> setFavorite(String id, bool fav) =>
-      (db.update(db.garments)
-            ..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId)))
-          .write(GarmentsCompanion(favorite: Value(fav), updatedAt: Value(_utc)));
+      (db.update(
+        db.garments,
+      )..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId))).write(
+        GarmentsCompanion(favorite: Value(fav), updatedAt: Value(_utc)),
+      );
 
   Future<void> setArchived(String id, bool archived) =>
-      (db.update(db.garments)
-            ..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId)))
-          .write(GarmentsCompanion(
-              archived: Value(archived), updatedAt: Value(_utc)));
+      (db.update(
+        db.garments,
+      )..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId))).write(
+        GarmentsCompanion(archived: Value(archived), updatedAt: Value(_utc)),
+      );
 
   /// Durum geçişi (durum makinesine göre) + bakım kaydı.
   Future<void> setStatus(String id, GarmentStatus next, {String? note}) async {
     await db.transaction(() async {
-      final g = await (db.select(db.garments)
-            ..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId)))
-          .getSingle();
+      final g = await (db.select(
+        db.garments,
+      )..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId))).getSingle();
       final cur = GarmentStatus.parse(g.status);
       if (cur == next) return;
       if (!cur.canMoveTo(next)) {
         throw StateError('Geçersiz durum geçişi: $cur → $next');
       }
       await (db.update(db.garments)..where((x) => x.id.equals(id))).write(
-          GarmentsCompanion(status: Value(next.name), updatedAt: Value(_utc)));
-      await db.into(db.careEvents).insert(CareEventsCompanion.insert(
-            id: newId(),
-            ownerId: ownerId,
-            createdAt: _utc,
-            updatedAt: _utc,
-            garmentId: id,
-            fromStatus: cur.name,
-            toStatus: next.name,
-            atUtc: _utc,
-            note: Value(note),
-          ));
+        GarmentsCompanion(status: Value(next.name), updatedAt: Value(_utc)),
+      );
+      await db
+          .into(db.careEvents)
+          .insert(
+            CareEventsCompanion.insert(
+              id: newId(),
+              ownerId: ownerId,
+              createdAt: _utc,
+              updatedAt: _utc,
+              garmentId: id,
+              fromStatus: cur.name,
+              toStatus: next.name,
+              atUtc: _utc,
+              note: Value(note),
+            ),
+          );
     });
   }
 
   Stream<List<CareEvent>> watchCareEvents({String? garmentId}) {
     final q = db.select(db.careEvents)
-      ..where((c) =>
-          c.ownerId.equals(ownerId) &
-          c.deletedAt.isNull() &
-          (garmentId == null ? const Constant(true) : c.garmentId.equals(garmentId)))
+      ..where(
+        (c) =>
+            c.ownerId.equals(ownerId) &
+            c.deletedAt.isNull() &
+            (garmentId == null
+                ? const Constant(true)
+                : c.garmentId.equals(garmentId)),
+      )
       ..orderBy([(c) => OrderingTerm.desc(c.atUtc)]);
     return q.watch();
   }
@@ -461,20 +543,25 @@ class WardrobeRepository {
   Future<List<String>> delete(String id) async {
     final toRemove = <String>[];
     await db.transaction(() async {
-      final used = await (db.select(db.outfitItems)
-            ..where((i) => i.garmentId.equals(id) & i.deletedAt.isNull())
-            ..limit(1))
-          .getSingleOrNull();
-      final photos = await (db.select(db.garmentPhotos)
-            ..where((p) => p.garmentId.equals(id) & p.ownerId.equals(ownerId)))
-          .get();
+      final used =
+          await (db.select(db.outfitItems)
+                ..where((i) => i.garmentId.equals(id) & i.deletedAt.isNull())
+                ..limit(1))
+              .getSingleOrNull();
+      final photos =
+          await (db.select(db.garmentPhotos)..where(
+                (p) => p.garmentId.equals(id) & p.ownerId.equals(ownerId),
+              ))
+              .get();
       for (final p in photos) {
         toRemove.add(p.filePath);
         if (used == null) toRemove.add(p.thumbPath);
       }
-      await (db.update(db.garments)
-            ..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId)))
-          .write(GarmentsCompanion(deletedAt: Value(_utc), updatedAt: Value(_utc)));
+      await (db.update(
+        db.garments,
+      )..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId))).write(
+        GarmentsCompanion(deletedAt: Value(_utc), updatedAt: Value(_utc)),
+      );
       await (db.update(db.garmentPhotos)
             ..where((p) => p.garmentId.equals(id) & p.ownerId.equals(ownerId)))
           .write(GarmentPhotosCompanion(deletedAt: Value(_utc)));
@@ -484,21 +571,25 @@ class WardrobeRepository {
 
   /// Kaç kombinde kullanıldığı (silme onayı metni için).
   Future<int> outfitUsageCount(String garmentId) async {
-    final rows = await (db.select(db.outfitItems)
-          ..where((i) =>
-              i.garmentId.equals(garmentId) &
-              i.ownerId.equals(ownerId) &
-              i.deletedAt.isNull()))
-        .get();
+    final rows =
+        await (db.select(db.outfitItems)..where(
+              (i) =>
+                  i.garmentId.equals(garmentId) &
+                  i.ownerId.equals(ownerId) &
+                  i.deletedAt.isNull(),
+            ))
+            .get();
     return rows.map((r) => r.outfitId).toSet().length;
   }
 
   Stream<List<WearEvent>> watchWearHistory(String garmentId) =>
       (db.select(db.wearEvents)
-            ..where((w) =>
-                w.garmentId.equals(garmentId) &
-                w.ownerId.equals(ownerId) &
-                w.deletedAt.isNull())
+            ..where(
+              (w) =>
+                  w.garmentId.equals(garmentId) &
+                  w.ownerId.equals(ownerId) &
+                  w.deletedAt.isNull(),
+            )
             ..orderBy([(w) => OrderingTerm.desc(w.localDate)]))
           .watch();
 }
@@ -545,7 +636,6 @@ final garmentsProvider = StreamProvider<List<GarmentModel>>((ref) {
   return ref.watch(wardrobeRepositoryProvider).watchAll();
 });
 
-final garmentProvider =
-    StreamProvider.family<GarmentModel?, String>((ref, id) {
+final garmentProvider = StreamProvider.family<GarmentModel?, String>((ref, id) {
   return ref.watch(wardrobeRepositoryProvider).watchById(id);
 });
