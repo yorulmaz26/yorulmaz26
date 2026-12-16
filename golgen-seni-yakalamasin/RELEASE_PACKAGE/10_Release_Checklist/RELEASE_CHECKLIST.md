@@ -8,9 +8,9 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | Hedef API seviyesi 36 (31 Ağu 2026 kuralı) | ✅ | `targetSdk 36`, `compileSdk 36`; Android 16 emülatöründe UI testi |
 | Android App Bundle (AAB) | ✅ | CI `bundleRelease` → `01_Game_Build/AAB` |
 | 64 bit / 16 KB sayfa boyutu | ✅ | APK'da native (.so) kütüphane yok; yalnızca Java/Kotlin → kural etkilemez |
-| Paket adı / Application ID | ✅ | `com.golgen.oyun` (değiştirilmedi) |
+| Paket adı / Application ID | ✅ | `com.magiclumos.doppelglow` (kod paketi com.golgen.oyun) |
 | Sürüm kodu / adı | ✅ | 2 / 1.1.0 |
-| Yükleme anahtarıyla imzalama | 🔑 | Anahtar depoda yok. `-PuploadStoreFile=… -PuploadStorePassword=… -PuploadKeyAlias=… -PuploadKeyPassword=…` ile derleyin; Play App Signing açın |
+| Yükleme anahtarıyla imzalama | ✅ | `01_Game_Build/AAB/Doppelglow-1.1.0-upload-signed.aab` yükleme anahtarıyla imzalı (anahtar depoda değil, sahibinde); Play App Signing açılmalı |
 | AdMob gerçek kimlikleri | 🔑 | Şu an Google TEST kimlikleri. `-PadmobAppId -PadmobBannerId -PadmobInterstitialId -PadmobRewardedId` |
 | `app-ads.txt` | 🔑 | Geliştirici web sitesinde yayınlanmalı |
 | İzinler | ✅ | VIBRATE + AdMob/WorkManager'ın eklediği izinler (bkz. 09_Privacy_And_Legal) |
