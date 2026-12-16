@@ -77,3 +77,7 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 
 ---
 *Bu taslak hukuki danışmanlık değildir; göndermeden önce hukuki inceleme önerilir.*
+
+## Yayınlanan adres
+
+https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/ (GitHub Pages, gh-pages dalı, 16 Aralık 2026)

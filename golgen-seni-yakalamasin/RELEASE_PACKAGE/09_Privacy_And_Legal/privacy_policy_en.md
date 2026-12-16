@@ -1,12 +1,11 @@
 # Privacy Policy — Gölgen Seni Yakalamasın (Doppelglow)
 
-> **Effective date:** [EFFECTIVE DATE]
+> **Effective date:** 16 December 2026
 > **App:** Gölgen Seni Yakalamasın (provisional English brand: "Doppelglow" — trademark clearance pending)
-> **Package name:** com.golgen.oyun — **Version:** 1.1.0
+> **Package name:** com.magiclumos.doppelglow — **Version:** 1.1.0
 > **Developer:** Magic Lumos Software
-> **Contact:** [CONTACT EMAIL]
+> **Contact:** magiclumossoftware@gmail.com
 
-> **Publishing note (for the developer — remove this box when publishing):** Google Play requires apps that include an ads SDK to host this policy at a **public, non-geofenced, login-free, non-PDF URL**, and to enter that URL in Play Console ("App content > Privacy policy") and on the store listing. This text is not legal advice; legal review before publishing is recommended.
 
 ## 1. Summary
 
@@ -70,7 +69,7 @@ Menu names may differ by device manufacturer. You can also manage ad personaliza
 
 ## 7. Children's privacy
 
-The game is **not directed to children under 13**; the recommended audience is 13 and older. We do not knowingly collect personal data from children under 13. If you believe a child has used the game and shared data via the ads SDK, please contact us at [CONTACT EMAIL].
+The game is **not directed to children under 13**; the recommended audience is 13 and older. We do not knowingly collect personal data from children under 13. If you believe a child has used the game and shared data via the ads SDK, please contact us at magiclumossoftware@gmail.com.
 
 ## 8. Data retention
 
@@ -101,7 +100,7 @@ Under the **EU/UK General Data Protection Regulation (GDPR)** and, for users in 
 - Data portability (GDPR),
 - Lodge a complaint with a supervisory authority (in Türkiye, the Personal Data Protection Authority; in the EEA/UK, your local data protection authority).
 
-In the relevant regions, the legal basis for personalized advertising is your consent obtained through UMP. For requests concerning data collected by the ads SDK you can also use Google's privacy tools. Requests to Magic Lumos Software: [CONTACT EMAIL].
+In the relevant regions, the legal basis for personalized advertising is your consent obtained through UMP. For requests concerning data collected by the ads SDK you can also use Google's privacy tools. Requests to Magic Lumos Software: magiclumossoftware@gmail.com.
 
 ## 12. Changes
 
@@ -110,7 +109,5 @@ We may update this policy from time to time. The current version will always be 
 ## 13. Contact
 
 Magic Lumos Software
-Email: [CONTACT EMAIL]
+Email: magiclumossoftware@gmail.com
 
----
-*Legal review before publishing is recommended.*

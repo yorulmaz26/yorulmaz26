@@ -1,12 +1,11 @@
 # Gizlilik Politikası — Gölgen Seni Yakalamasın
 
-> **Yürürlük tarihi:** [YÜRÜRLÜK TARİHİ]
+> **Yürürlük tarihi:** 16 Aralık 2026
 > **Uygulama:** Gölgen Seni Yakalamasın (geçici İngilizce marka adı: "Doppelglow" — marka tescil araştırması devam ediyor)
-> **Paket adı:** com.golgen.oyun — **Sürüm:** 1.1.0
+> **Paket adı:** com.magiclumos.doppelglow — **Sürüm:** 1.1.0
 > **Geliştirici:** Magic Lumos Software
-> **İletişim:** [İLETİŞİM E-POSTASI]
+> **İletişim:** magiclumossoftware@gmail.com
 
-> **Yayın notu (geliştirici için, yayımlarken bu kutuyu kaldırın):** Google Play, reklam SDK'sı içeren uygulamalar için bu politikanın **herkese açık, giriş gerektirmeyen, PDF olmayan bir web adresinde (URL)** yayımlanmasını ve bu adresin Play Console'a ("Uygulama içeriği > Gizlilik politikası") ve mağaza kaydına girilmesini şart koşar. Bu metin hukuki danışmanlık değildir; yayımlamadan önce bir hukuk uzmanına inceletilmesi önerilir.
 
 ## 1. Özet
 
@@ -70,7 +69,7 @@ Menü adları cihaz üreticisine göre farklılık gösterebilir. Ayrıca reklam
 
 ## 7. Çocukların gizliliği
 
-Oyun **13 yaş altındaki çocuklara yönelik değildir**; önerilen hedef kitle 13 yaş ve üzeridir. 13 yaş altındaki çocuklardan bilerek kişisel veri toplamıyoruz. Bir çocuğun oyunu kullanarak reklam SDK'sı üzerinden veri paylaştığını düşünüyorsanız lütfen [İLETİŞİM E-POSTASI] adresinden bizimle iletişime geçin.
+Oyun **13 yaş altındaki çocuklara yönelik değildir**; önerilen hedef kitle 13 yaş ve üzeridir. 13 yaş altındaki çocuklardan bilerek kişisel veri toplamıyoruz. Bir çocuğun oyunu kullanarak reklam SDK'sı üzerinden veri paylaştığını düşünüyorsanız lütfen magiclumossoftware@gmail.com adresinden bizimle iletişime geçin.
 
 ## 8. Veri saklama süresi
 
@@ -101,7 +100,7 @@ Oyunun kendisi veri iletmez. Reklam SDK'sının Google'a gönderdiği veriler, G
 - Veri taşınabilirliği (GDPR),
 - Yetkili denetim makamına şikâyette bulunma (Türkiye'de Kişisel Verileri Koruma Kurumu; AEA'da ilgili veri koruma otoritesi).
 
-Kişiselleştirilmiş reklamlar için hukuki dayanak, ilgili bölgelerde UMP üzerinden alınan açık rızanızdır. Reklam SDK'sı tarafından toplanan verilere ilişkin talepler için Google'ın gizlilik araçlarını da kullanabilirsiniz. Magic Lumos Software'e yönelik talepler için: [İLETİŞİM E-POSTASI].
+Kişiselleştirilmiş reklamlar için hukuki dayanak, ilgili bölgelerde UMP üzerinden alınan açık rızanızdır. Reklam SDK'sı tarafından toplanan verilere ilişkin talepler için Google'ın gizlilik araçlarını da kullanabilirsiniz. Magic Lumos Software'e yönelik talepler için: magiclumossoftware@gmail.com.
 
 ## 12. Değişiklikler
 
@@ -110,7 +109,5 @@ Bu politikayı zaman zaman güncelleyebiliriz. Güncel sürüm her zaman aynı w
 ## 13. İletişim
 
 Magic Lumos Software
-E-posta: [İLETİŞİM E-POSTASI]
+E-posta: magiclumossoftware@gmail.com
 
----
-*Yayımlamadan önce hukuki inceleme yapılması önerilir.*

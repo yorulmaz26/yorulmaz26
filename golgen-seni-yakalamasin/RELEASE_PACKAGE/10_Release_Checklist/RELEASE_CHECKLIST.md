@@ -25,7 +25,7 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | Telefon ekran görüntüleri (6 dil × 8) | ✅ | `04_PlayStore/Phone_Screenshots` |
 | Tablet 7"/10" ekran görüntüleri | ✅ | `04_PlayStore/Tablet_*` |
 | Tanıtım videosu | ✋ | Play, YouTube bağlantısı ister: videoyu YouTube'a sizin yüklemeniz gerekir |
-| Gizlilik politikası URL'si | 🔑 | Metin hazır (`09_Privacy_And_Legal`); herkese açık bir adreste yayınlanmalı, e-posta doldurulmalı |
+| Gizlilik politikası URL'si | ✅ | https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/ |
 | Veri güvenliği formu | ✋ | Taslak hazır; AdMob satırları Google'ın resmî sayfasıyla doğrulanmalı |
 | İçerik derecelendirmesi (IARC) | ✋ | Önerilen yanıtlar hazır; anketi Play Console'da doldurun |
 | Hedef kitle 13+ / reklam içerir: Evet / uygulama içi satın alma: Yok | ✋ | Play Console'da beyan |
