@@ -436,6 +436,8 @@ Adım adım liste: `10_Release_Checklist/Release_Checklist.md`.
 **Yedek:**
 - Çalışmaya başlamadan önceki durum: git etiketi `yedek-1.7.1-global-oncesi` (yerel) ve commit `6d94540`.
 
-**Paylaşılmayanlar:**
-- İmza anahtarı, şifre ya da gizli API anahtarı pakette yok.
-- Hiçbir şey yayımlanmadı ya da harici bir platforma yüklenmedi.
+**Paylaşılmayanlar ve yayımlananlar:**
+- İmza anahtarı, şifre ya da gizli API anahtarı bu depoda ve `RELEASE_PACKAGE` klasöründe yok. Yükleme anahtarı
+  yalnızca sahibine verilen teslim zipinde (`Prismway_PlayConsole_1.8.0.zip`).
+- Yayımlanan tek şey, sahibinin onayıyla, GitHub Pages'teki gizlilik politikası (15.12.2026). Play Console'a ya da
+  başka bir platforma hiçbir şey yüklenmedi.
