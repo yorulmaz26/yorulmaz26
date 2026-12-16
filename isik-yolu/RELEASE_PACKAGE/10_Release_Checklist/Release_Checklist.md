@@ -8,10 +8,11 @@ yapılmalı. Hiçbir şey Play Console'a, YouTube'a ya da başka bir platforma y
 - [x] Hedef API 36 (Android 16). minSdk 26.
 - [x] Release APK ve AAB derlendi (R8 küçültme, kaynak küçültme, 6 dil filtresi).
 - [x] Yerel (.so) kütüphane yok. 16 KB hizalama doğrulandı.
-- [ ] **Yükleme anahtarı oluştur** ve `~/.gradle/gradle.properties` dosyasına ekle. Teslimdeki AAB debug imzalıdır,
-      Play'e yüklenmemeli.
+- [x] **Yükleme anahtarı oluşturuldu** (16.12.2026; sertifika SHA-256 `D2:CA:4F:6B:…:31:AA`). Anahtar ve şifresi
+      depoda yok, yalnızca teslim zipinde (`02_IMZA_ANAHTARI_GIZLI`). Play'e yüklenecek dosya:
+      `01_Game_Build/AAB/Prismway-IsikYolu-1.8.0-upload-signed-test-ads.aab` (test reklamlı; dahili/kapalı test).
+      Sonraki sürümler için anahtarı `~/.gradle/gradle.properties` dosyasına ekle:
   ```
-  keytool -genkeypair -v -keystore ~/prismway-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
   # ~/.gradle/gradle.properties:
   uploadStoreFile=/home/<sen>/prismway-upload.jks
   uploadStorePassword=…

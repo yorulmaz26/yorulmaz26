@@ -7,7 +7,7 @@ Magic Lumos Software · Google Play küresel yayın paketi · 28 Kasım 2026
 | Klasör | İçerik |
 |---|---|
 | `01_Game_Build/APK` | Test APK'sı (2,86 MB, debug imzalı). Telefona kurulabilir. |
-| `01_Game_Build/AAB` | Android App Bundle (debug imzalı). **Play'e yüklenmez.** Kendi yükleme anahtarınla `./gradlew :app:bundleRelease` (bkz. `01_Game_Build/README.md`). |
+| `01_Game_Build/AAB` | **Play'e yüklenecek AAB:** `…-upload-signed-test-ads.aab` (yükleme anahtarıyla imzalı, test reklamlı). Yanında debug imzalı kopya (Play'e yüklenmez). Anahtar depoda yok (bkz. `01_Game_Build/README.md`). |
 | `02_Game_Name_Research` | 31 İngilizce ad adayı, puanlar, pazar ve marka araştırması, seçilen ad: **Prismway** |
 | `03_Logos` | Türkçe, İngilizce, iki dilli logo (koyu/açık/şeffaf) ve yazısız amblem |
 | `04_PlayStore` | Simge 512, öne çıkan görsel TR/EN, 6 dilde 8'er telefon ekran görüntüsü, 6 dilde 7" ve 10" tablet görüntüleri |

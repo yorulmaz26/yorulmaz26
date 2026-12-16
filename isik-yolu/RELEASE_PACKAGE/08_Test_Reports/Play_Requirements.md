@@ -30,7 +30,7 @@
 | Uygulama içi satın alma / Billing | Gerçek para varsa Play Billing | Yok; Play Billing kütüphanesi yok | UYGULANAMAZ |
 | Sürüm kodu/adı | Her yüklemede artmalı | 11 → **12**, "1.7.1" → **"1.8.0"** | TAMAMLANDI |
 | Paket adı / applicationId | Değişmemeli | `com.isikyolu.game` (aynı) | TAMAMLANDI |
-| İmza | Play App Signing; yükleme anahtarı geliştiricide | Gradle `uploadStoreFile` … ile kendi anahtarını kullanır. Verilmezse debug anahtarı (yalnızca test). Teslimdeki AAB **debug imzalı** | ERİŞİM GEREKLİ (yükleme anahtarı) |
+| İmza | Play App Signing; yükleme anahtarı geliştiricide | Gradle `uploadStoreFile` … ile kendi anahtarını kullanır. Verilmezse debug anahtarı (yalnızca test). Teslimde yükleme anahtarıyla imzalı AAB var (anahtar depoda yok) | TAMAMLANDI (16.12.2026) |
 | Uygulama adı | ≤ 30 karakter, emoji/büyük harf/"en iyi" yok | Mağaza başlıkları 20 karakter; `store_texts.py` denetimi geçti | TEST EDİLDİ |
 | Kısa/uzun açıklama | 80 / 4000 karakter | En uzun: kısa 80/80 (fr), uzun 1.709 (fr) | TEST EDİLDİ |
 | Simge | 512×512, 32 bit PNG (alfa), ≤ 1024 KB | `app_icon_512.png` | bkz. `Media_QA.md` |

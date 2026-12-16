@@ -7,6 +7,8 @@ GitHub Pages'te yayımlandı: https://yorulmaz26.github.io/yorulmaz26/prismway/p
 bulunan eksikler giderildi: hesap kimlikleri (Google'ın AdMob açıklaması), Prizma Taşı, yeniden başlatma sayacı,
 reklam sıklığı sayaçları. Oyun bu adresi varsayılan kullanıyor ("Web'de Aç" seçili dilin sayfasını açar).
 APK ve AAB yeniden derlendi.
+**16 Aralık güncellemesi:** yükleme anahtarı oluşturuldu; Play'e yüklenecek AAB bu anahtarla imzalandı (test
+reklamlı, içerik test edilen derlemeyle aynı). Anahtar ve şifresi depoda yok, yalnızca sahibine verilen teslim zipinde.
 **Sürüm:** 1.8.0 (versionCode 12)
 **Paket adı:** `com.isikyolu.game` (değişmedi)
 **Dal:** `ccr-015fd7c3-q10ggh`
@@ -38,7 +40,7 @@ Durum etiketleri:
 | Mağaza metinleri | 6 dil, sınırlar içinde | TEST EDİLDİ |
 | Testler | 155 test, 0 başarısız (4'ü kayıt modunda ayrıca çalıştırıldı) | TEST EDİLDİ |
 | APK | 2,86 MB, test imzalı | TEST EDİLDİ |
-| AAB | 5,18 MB, **debug imzalı** | ERİŞİM GEREKLİ (yükleme anahtarı) |
+| AAB | 5,18 MB; Play için **yükleme anahtarıyla imzalı** (test reklamlı) + debug imzalı kopya | TAMAMLANDI (16.12.2026) |
 | Google Play'e hazırlık | Teknik gereksinimler karşılandı; Console formları, anahtar ve URL'ler sende | MANUEL KONTROL GEREKLİ |
 
 ---
@@ -318,7 +320,7 @@ Bilinçli olarak değiştirilmeyenler:
 |---|---|
 | `01_Game_Build/APK/Prismway-IsikYolu-1.8.0-test.apk`: imza doğrulandı, 16 KB hizalı, hedef API 36 | TEST EDİLDİ |
 | `01_Game_Build/AAB/Prismway-IsikYolu-1.8.0-debug-signed.aab` | TAMAMLANDI, ama Play'e yüklenmemeli |
-| Play'e yüklenecek AAB | **ERİŞİM GEREKLİ:** yükleme anahtarın (keystore) ve şifreleri yok. Yöntem `01_Game_Build/README.md` içinde. |
+| Play'e yüklenecek AAB | TAMAMLANDI: `01_Game_Build/AAB/Prismway-IsikYolu-1.8.0-upload-signed-test-ads.aab` (yükleme anahtarıyla imzalı, `jarsigner` doğrulandı; test reklamlı). Anahtar depoda yok, yalnızca teslim zipinde. |
 | Emülatörde ya da cihazda çalıştırma | ERİŞİM GEREKLİ (bu ortamda yok). Robolectric ile gerçek çizimle 33 arayüz akışı çalıştırıldı. |
 | Gerçek AdMob kimlikleri | ERİŞİM GEREKLİ (test kimlikleriyle derlendi) |
 
@@ -342,7 +344,7 @@ Ayrıntılı tablo ve resmî kaynaklar: `08_Test_Reports/Play_Requirements.md`.
 | Gereksinim | Durum |
 |---|---|
 | Hedef API 36 (31.08.2026'dan beri zorunlu) | TEST EDİLDİ |
-| AAB | TAMAMLANDI (imza: ERİŞİM GEREKLİ) |
+| AAB | TAMAMLANDI (yükleme anahtarıyla imzalı; test reklamlı) |
 | 64 bit ve 16 KB (yerel kod yok) | TEST EDİLDİ |
 | İzinler: uygulamanın kendi izinleri yalnızca VIBRATE, INTERNET, ACCESS_NETWORK_STATE; diğerleri AdMob SDK'sından | TAMAMLANDI |
 | Gizlilik politikası (6 dil) | TEST EDİLDİ. Yayında: https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/ (6 sayfa HTTP 200, içerik üretilen dosyalarla birebir) |
@@ -361,7 +363,8 @@ hesabınla yapılmalı.
 
 ## 13. Senin tamamlaman gerekenler
 
-1. **Yükleme anahtarı:** oluştur, Gradle'a tanıt, `bundleRelease` ile imzalı AAB üret.
+1. **Yükleme anahtarı:** TAMAMLANDI (16.12.2026). Anahtarı ve şifresini teslim zipinden alıp en az iki güvenli yerde
+   sakla; sonraki sürümler için `~/.gradle/gradle.properties` dosyasına tanıt.
 2. **AdMob:** gerçek kimliklerini (4 adet) Gradle'a yaz.
 3. **Gizlilik politikası:** yayında (TAMAMLANDI): https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/. Bu adresi Play Console'daki
    "Gizlilik politikası" alanına gir. Oyun bu adresi zaten kullanıyor.
