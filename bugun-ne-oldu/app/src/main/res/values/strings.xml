@@ -373,7 +373,7 @@
     <string name="event_new_category">Yeni kategori</string>
     <string name="event_category_name">Kategori adı</string>
     <string name="event_delete_category_title">Kategori silinsin mi?</string>
-    <string name="event_delete_category_message">Bu kategorideki olaylar silinmez; "Diğer" kategorisinde görünür.</string>
+    <string name="event_delete_category_message">Bu kategorideki olaylar silinmez; \"Diğer\" kategorisinde görünür.</string>
     <string name="event_yearly">Her yıl tekrarla</string>
     <string name="event_yearly_hint">Sonraki yıllarda aynı gün takvimde yıl dönümü olarak görünür. 29 Şubat olayları artık yıl olmayan yıllarda 28 Şubat\'ta gösterilir.</string>
     <string name="event_cover_optional">Kapak fotoğrafı (isteğe bağlı)</string>
@@ -448,7 +448,7 @@
     <string name="book_photos_note">Her anıdan en fazla %1$d fotoğraf, dosya boyutu küçük kalsın diye küçültülerek eklenir. Video ve ses kayıtları PDF\'e eklenemez; yalnızca not düşülür.</string>
     <string name="book_empty_title">Bu dönemde anı yok</string>
     <string name="book_empty_message">Başka bir ay ya da yıl seçebilirsin.</string>
-    <string name="book_empty_favorites">Bu dönemde favori anı yok. "Yalnızca favoriler" seçeneğini kapatmayı deneyebilirsin.</string>
+    <string name="book_empty_favorites">Bu dönemde favori anı yok. \"Yalnızca favoriler\" seçeneğini kapatmayı deneyebilirsin.</string>
     <string name="book_selected_count">Seçilen anılar: %1$d / %2$d</string>
     <string name="book_select_all">Tümünü seç</string>
     <string name="book_select_none">Hiçbirini seçme</string>
@@ -472,7 +472,7 @@
     <string name="book_cancelled">PDF oluşturma iptal edildi.</string>
     <string name="book_nothing_selected">PDF için en az bir anı seç.</string>
     <string name="book_error_space">Cihazda yeterli boş alan yok. Biraz yer açıp yeniden dene.</string>
-    <string name="book_error_memory">Fotoğraflar için bellek yetmedi. "Fotoğrafları ekle" seçeneğini kapatıp ya da daha kısa bir dönem seçip yeniden dene.</string>
+    <string name="book_error_memory">Fotoğraflar için bellek yetmedi. \"Fotoğrafları ekle\" seçeneğini kapatıp ya da daha kısa bir dönem seçip yeniden dene.</string>
     <string name="book_error_generic">PDF oluşturulamadı. Lütfen yeniden dene.</string>
     <string name="book_error_save">PDF seçtiğin konuma kaydedilemedi.</string>
     <string name="book_title_month">Aylık Anı Kitabım</string>
