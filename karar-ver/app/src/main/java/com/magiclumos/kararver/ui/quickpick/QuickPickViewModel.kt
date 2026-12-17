@@ -16,7 +16,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class OptionItem(val key: Long, val label: String)
+data class OptionItem(val key: Long, val label: String, val emoji: String? = null) {
+    /** Çarkta ve sonuçta gösterilen metin. */
+    val display: String get() = if (emoji != null) "$emoji $label" else label
+}
 
 /** Çarkın dönmesi için istek; [token] her istekte artar, böylece aynı indeks tekrar seçilse de animasyon tetiklenir. */
 data class SpinRequest(val index: Int, val token: Long)
@@ -55,7 +58,9 @@ class QuickPickViewModel(
     private val _state = MutableStateFlow(
         QuickPickState(
             title = savedState.get<String>(KEY_TITLE).orEmpty(),
-            options = savedState.get<ArrayList<String>>(KEY_OPTIONS).orEmpty().map { OptionItem(nextKey++, it) },
+            options = savedState.get<ArrayList<String>>(KEY_OPTIONS).orEmpty().mapIndexed { i, l ->
+                OptionItem(nextKey++, l, savedState.get<ArrayList<String>>(KEY_EMOJIS)?.getOrNull(i)?.ifEmpty { null })
+            },
             savedId = savedState.get<Long>(KEY_SAVED_ID)?.takeIf { it > 0 },
         ),
     )
@@ -73,7 +78,8 @@ class QuickPickViewModel(
             if (loaded == null) {
                 _state.update { it.copy(loading = false, message = UiText(R.string.not_found)) }
             } else {
-                setState { copy(loading = false, title = loaded.first, options = loaded.second.map { OptionItem(nextKey++, it) }, savedId = id) }
+                val rows = repository.loadQuickPickOptions(id)
+                setState { copy(loading = false, title = loaded.first, options = rows.map { OptionItem(nextKey++, it.label, it.emoji) }, savedId = id) }
             }
         }
     }
@@ -154,6 +160,8 @@ class QuickPickViewModel(
         return null
     }
 
+    fun setEmoji(key: Long, emoji: String?) = setState { copy(options = options.map { if (it.key == key) it.copy(emoji = emoji) else it }) }
+
     fun removeOption(key: Long) = setState { copy(options = options.filterNot { it.key == key }) }
 
     fun moveOption(key: Long, delta: Int) = setState {
@@ -170,12 +178,12 @@ class QuickPickViewModel(
         when (val r = picker.pick(s.options.map { it.label })) {
             is PickResult.Invalid -> _state.update { it.copy(message = UiText(R.string.qp_min_options)) }
             is PickResult.Picked -> if (animated) {
-                pendingResult = r.label
+                pendingResult = s.options[r.index].display
                 _state.update {
                     it.copy(spin = SpinRequest(r.index, ++spinToken), isSpinning = true, result = null, lastMethod = ResultMethod.WHEEL, savedResult = false)
                 }
             } else {
-                _state.update { it.copy(result = r.label, spin = SpinRequest(r.index, ++spinToken), isSpinning = false, lastMethod = ResultMethod.INSTANT, savedResult = false) }
+                _state.update { it.copy(result = s.options[r.index].display, spin = SpinRequest(r.index, ++spinToken), isSpinning = false, lastMethod = ResultMethod.INSTANT, savedResult = false) }
             }
         }
     }
@@ -199,6 +207,7 @@ class QuickPickViewModel(
                 options = s.options.map { it.label },
                 result = s.result.takeUnless { s.savedResult },
                 method = s.lastMethod,
+                emojis = s.options.map { it.emoji },
             )
             savedState[KEY_SAVED_ID] = id
             _state.update { it.copy(savedId = id, savedResult = it.result != null, message = UiText(R.string.saved_message)) }
@@ -218,6 +227,7 @@ class QuickPickViewModel(
         val s = _state.value
         savedState[KEY_TITLE] = s.title
         savedState[KEY_OPTIONS] = ArrayList(s.options.map { it.label })
+        savedState[KEY_EMOJIS] = ArrayList(s.options.map { it.emoji.orEmpty() })
     }
 
     companion object {
@@ -225,6 +235,7 @@ class QuickPickViewModel(
         const val MAX_TITLE = 100
         private const val KEY_TITLE = "qp_title"
         private const val KEY_OPTIONS = "qp_options"
+        private const val KEY_EMOJIS = "qp_emojis"
         private const val KEY_SAVED_ID = "qp_saved_id"
         private const val KEY_PREFILLED = "qp_prefilled"
     }

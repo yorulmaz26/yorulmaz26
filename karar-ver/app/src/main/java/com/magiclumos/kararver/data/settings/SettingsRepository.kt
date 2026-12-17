@@ -10,12 +10,16 @@ import kotlinx.coroutines.flow.map
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+/** Çark renk temaları (2. aşama); hepsi dilim metni için ≥ 4.5:1 kontrast sağlar. */
+enum class WheelPalette { CLASSIC, OCEAN, SUNSET, HIGH_CONTRAST }
+
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val haptics: Boolean = true,
     val sound: Boolean = false,
     val reduceMotion: Boolean = false,
     val onboardingDone: Boolean = false,
+    val wheelPalette: WheelPalette = WheelPalette.CLASSIC,
 )
 
 class SettingsRepository(private val store: DataStore<Preferences>) {
@@ -26,6 +30,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val sound = booleanPreferencesKey("sound")
         val reduceMotion = booleanPreferencesKey("reduce_motion")
         val onboardingDone = booleanPreferencesKey("onboarding_done")
+        val wheelPalette = stringPreferencesKey("wheel_palette")
     }
 
     val settings: Flow<AppSettings> = store.data.map { p ->
@@ -35,6 +40,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             sound = p[Keys.sound] ?: false,
             reduceMotion = p[Keys.reduceMotion] ?: false,
             onboardingDone = p[Keys.onboardingDone] ?: false,
+            wheelPalette = p[Keys.wheelPalette]?.let { runCatching { WheelPalette.valueOf(it) }.getOrNull() } ?: WheelPalette.CLASSIC,
         )
     }
 
@@ -42,6 +48,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setHaptics(on: Boolean) = store.edit { it[Keys.haptics] = on }
     suspend fun setSound(on: Boolean) = store.edit { it[Keys.sound] = on }
     suspend fun setReduceMotion(on: Boolean) = store.edit { it[Keys.reduceMotion] = on }
+    suspend fun setWheelPalette(p: WheelPalette) = store.edit { it[Keys.wheelPalette] = p.name }
     suspend fun setOnboardingDone(done: Boolean) = store.edit { it[Keys.onboardingDone] = done }
 
     /** Tüm ayarları varsayılana döndürür. Tanıtım tekrar gösterilmesin diye onboarding işareti korunur. */

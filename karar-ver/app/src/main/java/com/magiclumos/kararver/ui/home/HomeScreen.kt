@@ -46,6 +46,10 @@ import com.magiclumos.kararver.data.db.DecisionSummaryRow
 import com.magiclumos.kararver.ui.components.AppTopBar
 import com.magiclumos.kararver.ui.components.SectionHeader
 import com.magiclumos.kararver.ui.components.TypeLabel
+import com.magiclumos.kararver.ui.components.categoryName
+import com.magiclumos.kararver.ui.components.statusName
+import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.NotificationsActive
 
 @Composable
 fun HomeScreen(
@@ -57,8 +61,11 @@ fun HomeScreen(
     onSettings: () -> Unit,
     onTemplate: (QuickTemplate) -> Unit,
     onOpenDecision: (Long) -> Unit,
+    onProsCons: () -> Unit = {},
+    onTemplates: () -> Unit = {},
 ) {
     val recent by viewModel.recent.collectAsStateWithLifecycle()
+    val due by viewModel.dueReviews.collectAsStateWithLifecycle()
     Scaffold(
         topBar = {
             AppTopBar(stringResource(R.string.app_name), actions = {
@@ -77,6 +84,25 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item { Text(stringResource(R.string.home_greeting), style = MaterialTheme.typography.headlineSmall) }
+            if (due.isNotEmpty()) {
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                        modifier = Modifier.fillMaxWidth().testTag("home_due_reviews"),
+                    ) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Outlined.NotificationsActive, null)
+                                Spacer(Modifier.width(8.dp))
+                                Text(stringResource(R.string.home_due_reviews), style = MaterialTheme.typography.titleMedium)
+                            }
+                            due.forEach { d ->
+                                TextButton(onClick = { onOpenDecision(d.id) }) { Text(stringResource(R.string.home_due_item, d.title)) }
+                            }
+                        }
+                    }
+                }
+            }
             item { SectionHeader(stringResource(R.string.home_section_luck)) }
             item {
                 EntryCard(Icons.Outlined.Casino, R.string.home_quick_pick, R.string.home_quick_pick_desc, "home_quick_pick", MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer, onQuickPick)
@@ -89,16 +115,33 @@ fun HomeScreen(
                 EntryCard(Icons.Outlined.Tune, R.string.home_compare, R.string.home_compare_desc, "home_compare", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer, onCompare)
             }
             item {
+                EntryCard(Icons.Outlined.Balance, R.string.home_pros_cons, R.string.home_pros_cons_desc, "home_pros_cons", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer, onProsCons)
+            }
+            item {
                 EntryCard(Icons.Outlined.History, R.string.home_history, R.string.home_history_desc, "home_history", MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurface, onHistory)
             }
-            item { SectionHeader(stringResource(R.string.home_templates)) }
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SectionHeader(stringResource(R.string.home_templates), Modifier.weight(1f))
+                    TextButton(onClick = onTemplates, modifier = Modifier.testTag("home_templates")) { Text(stringResource(R.string.tpl_manage)) }
+                }
+            }
             item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(QuickTemplate.entries) { t ->
                         AssistChip(
                             onClick = { onTemplate(t) },
                             label = { Text(stringResource(t.title)) },
-                            leadingIcon = { Icon(if (t.compare) Icons.Outlined.Tune else Icons.Outlined.Casino, null, Modifier.size(18.dp)) },
+                            leadingIcon = {
+                                Icon(
+                                    when (t.kind) {
+                                        com.magiclumos.kararver.data.db.TemplateKind.QUICK_PICK -> Icons.Outlined.Casino
+                                        com.magiclumos.kararver.data.db.TemplateKind.COMPARE -> Icons.Outlined.Tune
+                                        com.magiclumos.kararver.data.db.TemplateKind.PROS_CONS -> Icons.Outlined.Balance
+                                    },
+                                    null, Modifier.size(18.dp),
+                                )
+                            },
                         )
                     }
                 }
@@ -156,7 +199,15 @@ fun RecentRow(row: DecisionSummaryRow, onClick: () -> Unit) {
             .clickable(role = Role.Button, onClick = onClick),
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            TypeLabel(row.type)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TypeLabel(row.type)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(statusName(row.status)) + " · " + stringResource(categoryName(row.category)),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Text(row.title, style = MaterialTheme.typography.titleMedium)
             val result = row.finalChoice ?: row.lastResult
             if (result != null) {

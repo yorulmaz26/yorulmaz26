@@ -125,7 +125,7 @@ fun InfoNote(text: String, modifier: Modifier = Modifier) {
 /** Karar türü etiketi: renk yanında ikon ve metinle de ayırt edilir. */
 @Composable
 fun TypeLabel(type: DecisionType, modifier: Modifier = Modifier) {
-    val random = type != DecisionType.COMPARE
+    val random = type == DecisionType.QUICK_PICK || type == DecisionType.YES_NO
     val (bg, fg) = if (random) {
         MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
     } else {
@@ -148,4 +148,5 @@ fun typeName(type: DecisionType): Int = when (type) {
     DecisionType.QUICK_PICK -> R.string.type_quick_pick
     DecisionType.YES_NO -> R.string.type_yes_no
     DecisionType.COMPARE -> R.string.type_compare
+    DecisionType.PROS_CONS -> R.string.type_pros_cons
 }

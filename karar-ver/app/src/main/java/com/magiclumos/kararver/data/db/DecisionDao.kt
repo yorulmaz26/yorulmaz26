@@ -12,18 +12,27 @@ data class DecisionSummaryRow(
     val id: Long,
     val title: String,
     val type: DecisionType,
+    val createdAt: Long,
     val updatedAt: Long,
+    val category: DecisionCategory,
+    val status: DecisionStatus,
+    val reviewAt: Long?,
     val finalChoice: String?,
     val lastResult: String?,
     val lastResultTie: Boolean?,
 )
+
+/** replaceChildren girdileri (sıra = liste sırası). */
+data class OptionRow(val label: String, val emoji: String? = null, val prosCons: List<ProConRow> = emptyList())
+data class ProConRow(val kind: String, val text: String, val importance: Int)
+data class CriterionRow(val name: String, val weight: Int, val group: String? = null, val rationale: String? = null)
 
 @Dao
 interface DecisionDao {
 
     @Query(
         """
-        SELECT d.id, d.title, d.type, d.updatedAt, d.finalChoice,
+        SELECT d.id, d.title, d.type, d.createdAt, d.updatedAt, d.category, d.status, d.reviewAt, d.finalChoice,
           (SELECT r.resultText FROM decision_results r WHERE r.decisionId = d.id ORDER BY r.createdAt DESC, r.id DESC LIMIT 1) AS lastResult,
           (SELECT r.isTie FROM decision_results r WHERE r.decisionId = d.id ORDER BY r.createdAt DESC, r.id DESC LIMIT 1) AS lastResultTie
         FROM decisions d
@@ -91,18 +100,48 @@ interface DecisionDao {
     @Query("SELECT COUNT(*) FROM decisions")
     suspend fun countDecisions(): Int
 
+    @Insert
+    suspend fun insertProsCons(items: List<ProConEntity>)
+
+    @Query(
+        "SELECT p.* FROM pros_cons p INNER JOIN decision_options o ON o.id = p.optionId WHERE o.decisionId = :decisionId ORDER BY p.position, p.id",
+    )
+    suspend fun getProsCons(decisionId: Long): List<ProConEntity>
+
+    @Query(
+        "SELECT p.* FROM pros_cons p INNER JOIN decision_options o ON o.id = p.optionId WHERE o.decisionId = :decisionId ORDER BY p.position, p.id",
+    )
+    fun observeProsCons(decisionId: Long): Flow<List<ProConEntity>>
+
+    @Query("SELECT * FROM decisions WHERE reviewAt IS NOT NULL ORDER BY reviewAt")
+    fun observeScheduledReviews(): Flow<List<DecisionEntity>>
+
+    @Query("SELECT * FROM decisions WHERE reviewAt IS NOT NULL")
+    suspend fun getScheduledReviews(): List<DecisionEntity>
+
     @Transaction
     suspend fun replaceChildren(
         decisionId: Long,
-        options: List<String>,
-        criteria: List<Pair<String, Int>>,
+        options: List<OptionRow>,
+        criteria: List<CriterionRow>,
         /** (seçenek sırası, ölçüt sırası) → puan */
         scores: Map<Pair<Int, Int>, Int>,
     ) {
         deleteOptions(decisionId)
         deleteCriteria(decisionId)
-        val optionIds = insertOptions(options.mapIndexed { i, l -> DecisionOptionEntity(decisionId = decisionId, label = l, position = i) })
-        val criterionIds = insertCriteria(criteria.mapIndexed { i, (n, w) -> CriterionEntity(decisionId = decisionId, name = n, weight = w, position = i) })
+        val optionIds = insertOptions(
+            options.mapIndexed { i, o -> DecisionOptionEntity(decisionId = decisionId, label = o.label, position = i, emoji = o.emoji) },
+        )
+        val criterionIds = insertCriteria(
+            criteria.mapIndexed { i, c ->
+                CriterionEntity(decisionId = decisionId, name = c.name, weight = c.weight, position = i, groupName = c.group, rationale = c.rationale)
+            },
+        )
+        insertProsCons(
+            options.flatMapIndexed { i, o ->
+                o.prosCons.mapIndexed { j, p -> ProConEntity(optionId = optionIds[i], kind = p.kind, text = p.text, importance = p.importance, position = j) }
+            },
+        )
         insertScores(
             scores.mapNotNull { (key, score) ->
                 val o = optionIds.getOrNull(key.first) ?: return@mapNotNull null

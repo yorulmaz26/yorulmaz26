@@ -1,6 +1,9 @@
 package com.magiclumos.kararver
 
+import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.mutableStateOf
+import com.magiclumos.kararver.reminders.ReviewNotifications
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -21,15 +24,29 @@ import com.magiclumos.kararver.ui.theme.KararVerTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    /** Bildirimden açılan karar (hatırlatma). */
+    private val openDecision = mutableStateOf<Long?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { KararVerRoot(appContainer) }
+        if (savedInstanceState == null) openDecision.value = intent.decisionId()
+        setContent {
+            KararVerRoot(appContainer, openDecision.value) { openDecision.value = null }
+        }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.decisionId()?.let { openDecision.value = it }
+    }
+
+    private fun Intent.decisionId(): Long? =
+        getLongExtra(ReviewNotifications.EXTRA_DECISION_ID, -1L).takeIf { it > 0 }
 }
 
 @Composable
-fun KararVerRoot(container: AppContainer) {
+fun KararVerRoot(container: AppContainer, openDecisionId: Long? = null, onOpenHandled: () -> Unit = {}) {
     val settings: AppSettings? by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
     val s = settings
@@ -43,6 +60,8 @@ fun KararVerRoot(container: AppContainer) {
                     container = container,
                     startOnboarding = !s.onboardingDone,
                     onOnboardingDone = { scope.launch { container.settings.setOnboardingDone(true) } },
+                    openDecisionId = openDecisionId.takeIf { s.onboardingDone },
+                    onOpenDecisionHandled = onOpenHandled,
                 )
             }
         }

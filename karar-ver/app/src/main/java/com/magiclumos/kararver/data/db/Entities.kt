@@ -7,7 +7,13 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /** Karar türü; veritabanında metin olarak saklanır (sıra değişse de güvenli). */
-enum class DecisionType { QUICK_PICK, YES_NO, COMPARE }
+enum class DecisionType { QUICK_PICK, YES_NO, COMPARE, PROS_CONS }
+
+/** Karar kategorisi (v2). Hazır kategoriler genel ve tarafsızdır. */
+enum class DecisionCategory { DAILY, SHOPPING, EDUCATION_WORK, TRAVEL, HOBBY, OTHER }
+
+/** Karar günlüğü durumu (v2). OPEN: henüz karar verilmedi. */
+enum class DecisionStatus { OPEN, DECIDED, POSTPONED, ABANDONED }
 
 /** Sonucun hangi yöntemle üretildiği. */
 enum class ResultMethod { WHEEL, INSTANT, YES_NO, WEIGHTED }
@@ -26,6 +32,15 @@ data class DecisionEntity(
     val finalChoice: String? = null,
     val createdAt: Long,
     val updatedAt: Long,
+    // --- v2: karar günlüğü ---
+    @ColumnInfo(defaultValue = "OTHER") val category: DecisionCategory = DecisionCategory.OTHER,
+    @ColumnInfo(defaultValue = "OPEN") val status: DecisionStatus = DecisionStatus.OPEN,
+    /** Durumun DECIDED/POSTPONED/ABANDONED olarak işaretlendiği an. */
+    val decidedAt: Long? = null,
+    /** “Bu karar nasıl sonuçlandı?” sonradan değerlendirme notu. */
+    val outcomeNote: String? = null,
+    /** Değerlendirme hatırlatma zamanı (null: hatırlatma yok). */
+    val reviewAt: Long? = null,
 )
 
 @Entity(
@@ -38,6 +53,8 @@ data class DecisionOptionEntity(
     val decisionId: Long,
     val label: String,
     val position: Int,
+    /** v2: isteğe bağlı emoji. */
+    val emoji: String? = null,
 )
 
 @Entity(
@@ -52,6 +69,10 @@ data class CriterionEntity(
     /** Önem ağırlığı 1–5. */
     val weight: Int,
     val position: Int,
+    /** v2: ölçüt grubu (ör. “Maliyet”). */
+    val groupName: String? = null,
+    /** v2: “Bu ölçüt neden önemli?” notu. */
+    val rationale: String? = null,
 )
 
 /** Seçenek × ölçüt puanı (1–5). Seçenek veya ölçüt silinince puan da silinir. */
@@ -84,4 +105,50 @@ data class DecisionResultEntity(
     val resultText: String,
     @ColumnInfo(defaultValue = "0") val isTie: Boolean = false,
     val createdAt: Long,
+)
+
+/** v2: Artı/eksi maddesi; seçenek silinince silinir. */
+@Entity(
+    tableName = "pros_cons",
+    foreignKeys = [ForeignKey(DecisionOptionEntity::class, ["id"], ["optionId"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("optionId")],
+)
+data class ProConEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val optionId: Long,
+    /** PRO veya CON */
+    val kind: String,
+    val text: String,
+    /** Önem 1–5 */
+    val importance: Int,
+    val position: Int,
+)
+
+enum class TemplateKind { QUICK_PICK, COMPARE, PROS_CONS }
+
+/** v2: Kullanıcı tanımlı şablon. Hazır şablonlar kodda tanımlıdır ve veritabanına yazılmaz. */
+@Entity(tableName = "templates")
+data class TemplateEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val category: DecisionCategory,
+    val kind: TemplateKind,
+    val createdAt: Long,
+    val updatedAt: Long,
+)
+
+/** v2: Şablon maddesi: OPTION (seçenek) veya CRITERION (ölçüt, ağırlık ve grup ile). */
+@Entity(
+    tableName = "template_items",
+    foreignKeys = [ForeignKey(TemplateEntity::class, ["id"], ["templateId"], onDelete = ForeignKey.CASCADE)],
+    indices = [Index("templateId")],
+)
+data class TemplateItemEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val templateId: Long,
+    val itemType: String,
+    val text: String,
+    @ColumnInfo(defaultValue = "3") val weight: Int = 3,
+    val groupName: String? = null,
+    val position: Int,
 )

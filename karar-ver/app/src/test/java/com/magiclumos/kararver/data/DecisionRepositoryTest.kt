@@ -9,6 +9,8 @@ import com.magiclumos.kararver.data.db.KararVerDatabase
 import com.magiclumos.kararver.data.db.ResultMethod
 import com.magiclumos.kararver.data.repo.CompareDraft
 import com.magiclumos.kararver.data.repo.ComputedSnapshot
+import com.magiclumos.kararver.data.repo.CriterionDraft
+import com.magiclumos.kararver.data.repo.OptionDraft
 import com.magiclumos.kararver.data.repo.DecisionRepository
 import com.magiclumos.kararver.inMemoryDb
 import kotlinx.coroutines.flow.first
@@ -55,8 +57,8 @@ class DecisionRepositoryTest {
         val repo = DecisionRepository(db, clock)
         val draft = CompareDraft(
             title = "Laptop",
-            options = listOf("X", "Y"),
-            criteria = listOf("Fiyat" to 5, "Pil" to 2),
+            options = listOf(OptionDraft("X", "💻"), OptionDraft("Y")),
+            criteria = listOf(CriterionDraft("Fiyat", 5, "Maliyet", "Bütçem sınırlı"), CriterionDraft("Pil", 2)),
             scores = mapOf((0 to 0) to 4, (0 to 1) to 3, (1 to 0) to 2),
             note = "not",
             finalChoice = "X",
@@ -68,7 +70,7 @@ class DecisionRepositoryTest {
         assertNull(loaded.scores[1 to 1])
 
         // Düzenleme: seçenek silinince ona ait puanlar da gider.
-        val edited = draft.copy(options = listOf("Y"), scores = mapOf((0 to 0) to 2), finalChoice = null)
+        val edited = draft.copy(options = listOf(OptionDraft("Y")), scores = mapOf((0 to 0) to 2), finalChoice = null)
         repo.saveCompare(id, edited, null)
         assertEquals(edited.copy(note = "not"), repo.loadCompareDraft(id))
         val detail = repo.observeDetail(id).first()!!
@@ -83,7 +85,7 @@ class DecisionRepositoryTest {
         val repo = DecisionRepository(db, clock)
         val a = repo.saveQuickPick(null, "A", listOf("1", "2"), "1", ResultMethod.WHEEL)
         val b = repo.saveYesNo("Soru?", "Evet")
-        repo.saveCompare(null, CompareDraft("C", listOf("x", "y"), listOf("k" to 3), mapOf((0 to 0) to 1, (1 to 0) to 2), null, null), null)
+        repo.saveCompare(null, CompareDraft("C", listOf(OptionDraft("x"), OptionDraft("y")), listOf(CriterionDraft("k", 3)), mapOf((0 to 0) to 1, (1 to 0) to 2), null, null), null)
         assertEquals(3, repo.count())
 
         repo.delete(a)

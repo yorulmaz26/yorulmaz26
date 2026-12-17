@@ -45,7 +45,9 @@ Not: Çark “şans oyunu” değildir; ödül, bahis veya para içermez — ank
 - Google bulut yedeği: karar verileri hariç tutulmuştur (`data_extraction_rules.xml`).
 
 ## İzinler
-`VIBRATE` (sonuç titreşimi). Başka izin yok.
+`VIBRATE` (sonuç titreşimi), `POST_NOTIFICATIONS` (1.1.0+: yalnızca kullanıcı bir değerlendirme hatırlatması
+kurduğunda istenir; isteğe bağlı). `INTERNET` izni yoktur. Data safety formu değişmez: veri toplanmaz/paylaşılmaz
+(kullanıcının kendi başlattığı Android paylaşımı, Play tanımına göre “veri paylaşımı” sayılmaz).
 
 ## Gizlilik politikası
 Play Console zorunlu olarak bir URL ister: `docs/PRIVACY_POLICY.md` metnini bir web sayfasında yayımlayın.

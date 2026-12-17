@@ -106,6 +106,22 @@ fun KararVerTheme(themeMode: ThemeMode = ThemeMode.SYSTEM, content: @Composable 
     )
 }
 
+/** Seçili çark temasının (arka plan, metin) renk çiftleri. */
+fun wheelColors(p: com.magiclumos.kararver.data.settings.WheelPalette): List<Pair<Color, Color>> = when (p) {
+    com.magiclumos.kararver.data.settings.WheelPalette.CLASSIC -> WheelColors
+    com.magiclumos.kararver.data.settings.WheelPalette.OCEAN -> listOf(
+        Color(0xFF0B3C5D) to Color.White, Color(0xFF328CC1) to Color.White, Color(0xFFA9D6E5) to Navy,
+        Color(0xFF1D7874) to Color.White, Color(0xFFD9F0F3) to Navy,
+    )
+    com.magiclumos.kararver.data.settings.WheelPalette.SUNSET -> listOf(
+        Color(0xFF6D2E46) to Color.White, Color(0xFFD6AD60) to Navy, Color(0xFFA26769) to Color.White,
+        Color(0xFFF4D6A0) to Navy, Color(0xFF3B2C35) to Color.White,
+    )
+    com.magiclumos.kararver.data.settings.WheelPalette.HIGH_CONTRAST -> listOf(
+        Color.Black to Color.White, Color(0xFFFFD500) to Color.Black, Color.White to Color.Black, Color(0xFF0047AB) to Color.White,
+    )
+}
+
 /** Çark dilimleri için sıralı renkler ve üzerlerindeki metin rengi (kontrast ≥ 4.5:1). */
 val WheelColors: List<Pair<Color, Color>> = listOf(
     Navy to Color.White,

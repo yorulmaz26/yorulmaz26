@@ -39,6 +39,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.magiclumos.kararver.BuildConfig
 import com.magiclumos.kararver.R
 import com.magiclumos.kararver.data.settings.ThemeMode
+import com.magiclumos.kararver.data.settings.WheelPalette
+import com.magiclumos.kararver.ui.theme.wheelColors
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import com.magiclumos.kararver.ui.components.AppTopBar
 import com.magiclumos.kararver.ui.components.ConfirmDialog
 import com.magiclumos.kararver.ui.components.SectionHeader
@@ -81,6 +87,25 @@ fun SettingsScreen(viewModel: SettingsViewModel, onBack: () -> Unit, onShowOnboa
                     ) {
                         RadioButton(selected = s.themeMode == mode, onClick = null)
                         Text(stringResource(label), modifier = Modifier.padding(start = 12.dp))
+                    }
+                }
+            }
+            Text(stringResource(R.string.set_wheel_palette), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp))
+            Column(Modifier.selectableGroup()) {
+                WheelPalette.entries.forEach { p ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = s.wheelPalette == p, role = Role.RadioButton, onClick = { viewModel.setWheelPalette(p) })
+                            .testTag("palette_${p.name}"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = s.wheelPalette == p, onClick = null)
+                        Text(stringResource(paletteName(p)), modifier = Modifier.padding(start = 12.dp).weight(1f))
+                        wheelColors(p).take(4).forEach { (bg, _) ->
+                            Box(Modifier.padding(start = 2.dp).size(16.dp).background(bg, CircleShape))
+                        }
                     }
                 }
             }
@@ -141,4 +166,11 @@ private fun ToggleRow(title: Int, desc: Int, checked: Boolean, onChange: (Boolea
         }
         Switch(checked = checked, onCheckedChange = null)
     }
+}
+
+fun paletteName(p: WheelPalette): Int = when (p) {
+    WheelPalette.CLASSIC -> R.string.palette_classic
+    WheelPalette.OCEAN -> R.string.palette_ocean
+    WheelPalette.SUNSET -> R.string.palette_sunset
+    WheelPalette.HIGH_CONTRAST -> R.string.palette_high_contrast
 }

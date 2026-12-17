@@ -42,11 +42,17 @@ import com.magiclumos.kararver.ui.components.ConfirmDialog
 import com.magiclumos.kararver.ui.components.EmptyState
 import com.magiclumos.kararver.ui.components.formatDateTime
 import com.magiclumos.kararver.ui.components.typeName
+import com.magiclumos.kararver.ui.components.categoryName
+import com.magiclumos.kararver.ui.components.statusName
+import com.magiclumos.kararver.data.db.DecisionCategory
+import com.magiclumos.kararver.data.db.DecisionStatus
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material3.TextButton
 import com.magiclumos.kararver.ui.home.RecentRow
 import kotlinx.coroutines.launch
 
 @Composable
-fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long) -> Unit) {
+fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long) -> Unit, onStats: () -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var pendingDelete by remember { mutableStateOf<DecisionSummaryRow?>(null) }
     val snackbar = remember { SnackbarHostState() }
@@ -54,7 +60,13 @@ fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long
     val context = LocalContext.current
 
     Scaffold(
-        topBar = { AppTopBar(stringResource(R.string.hist_title), onBack = onBack) },
+        topBar = {
+            AppTopBar(stringResource(R.string.hist_title), onBack = onBack, actions = {
+                IconButton(onClick = onStats, modifier = Modifier.testTag("hist_stats")) {
+                    Icon(Icons.Outlined.BarChart, stringResource(R.string.stats_title))
+                }
+            })
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
@@ -74,12 +86,32 @@ fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long
                     item {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             item {
-                                FilterChip(selected = state.filter == null, onClick = { viewModel.setFilter(null) }, label = { Text(stringResource(R.string.hist_filter_all)) })
+                                FilterChip(selected = state.filter.type == null, onClick = { viewModel.setFilter(null) }, label = { Text(stringResource(R.string.hist_filter_all)) })
                             }
                             items(DecisionType.entries) { t ->
-                                FilterChip(selected = state.filter == t, onClick = { viewModel.setFilter(t) }, label = { Text(stringResource(typeName(t))) })
+                                FilterChip(selected = state.filter.type == t, onClick = { viewModel.setFilter(if (state.filter.type == t) null else t) }, label = { Text(stringResource(typeName(t))) })
                             }
                         }
+                    }
+                    item {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(DecisionCategory.entries) { c ->
+                                FilterChip(selected = state.filter.category == c, onClick = { viewModel.setCategory(if (state.filter.category == c) null else c) }, label = { Text(stringResource(categoryName(c))) })
+                            }
+                        }
+                    }
+                    item {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(DateRange.entries) { r ->
+                                FilterChip(selected = state.filter.range == r, onClick = { viewModel.setRange(r) }, label = { Text(stringResource(rangeName(r))) }, modifier = Modifier.testTag("range_${r.name}"))
+                            }
+                            items(DecisionStatus.entries) { st ->
+                                FilterChip(selected = state.filter.status == st, onClick = { viewModel.setStatus(if (state.filter.status == st) null else st) }, label = { Text(stringResource(statusName(st))) })
+                            }
+                        }
+                    }
+                    if (state.filter.isActive) {
+                        item { TextButton(onClick = viewModel::clearFilters) { Text(stringResource(R.string.hist_clear_filters)) } }
                     }
                     if (state.visible.isEmpty()) {
                         item { Text(stringResource(R.string.hist_empty_filtered), modifier = Modifier.padding(16.dp)) }
@@ -116,4 +148,11 @@ fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long
             onDismiss = { pendingDelete = null },
         )
     }
+}
+
+fun rangeName(r: DateRange): Int = when (r) {
+    DateRange.ALL -> R.string.range_all
+    DateRange.WEEK -> R.string.range_week
+    DateRange.MONTH -> R.string.range_month
+    DateRange.YEAR -> R.string.range_year
 }

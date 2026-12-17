@@ -164,7 +164,8 @@ class UiFlowsTest {
 
         rule.onNodeWithTag("set_delete_all").performClick()
         rule.onNodeWithText("Evet, hepsini sil").performClick()
-        awaitTrue { c.decisions.count() == 0 }
+        // Silme sırası: hatırlatmalar → kararlar → şablonlar → ayarlar; sonuncusunu bekle.
+        awaitTrue { c.decisions.count() == 0 && c.settings.settings.first().themeMode == ThemeMode.SYSTEM }
         val s = runBlocking { c.settings.settings.first() }
         assertEquals(ThemeMode.SYSTEM, s.themeMode)
         assertTrue(s.onboardingDone)

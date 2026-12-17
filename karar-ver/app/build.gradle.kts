@@ -21,8 +21,8 @@ android {
         // minSdk 26 (Android 8.0): java.time yerel desteği, adaptive icon; etkin cihazların ~%97'si.
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -60,8 +60,9 @@ android {
         buildConfig = true
     }
     sourceSets {
-        // Room şema dosyaları migration testlerinde kullanılır.
-        getByName("test").assets.srcDir("$projectDir/schemas")
+        // Room şema dosyaları migration testlerinde kullanılır. Robolectric yalnızca
+        // varyantın birleştirilmiş assets'ini gördüğü için debug'a eklenir (release'e girmez).
+        getByName("debug").assets.srcDir("$projectDir/schemas")
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
@@ -106,6 +107,7 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.work.runtime)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
@@ -123,6 +125,7 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.junit)
     testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.androidx.work.testing)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
 }

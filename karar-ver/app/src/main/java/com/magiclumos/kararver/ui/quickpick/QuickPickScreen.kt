@@ -68,6 +68,8 @@ import com.magiclumos.kararver.R
 import com.magiclumos.kararver.domain.WheelMath
 import com.magiclumos.kararver.ui.components.AppTopBar
 import com.magiclumos.kararver.ui.components.DecisionWheel
+import com.magiclumos.kararver.ui.components.EmojiButton
+import com.magiclumos.kararver.ui.theme.wheelColors
 import com.magiclumos.kararver.ui.components.InfoNote
 import com.magiclumos.kararver.ui.components.LocalAppSettings
 import com.magiclumos.kararver.ui.components.UiText
@@ -196,6 +198,7 @@ fun QuickPickScreen(
                     canMoveDown = index < state.options.lastIndex,
                     enabled = !state.isSpinning,
                     onEdit = { editing = option },
+                    onEmoji = { viewModel.setEmoji(option.key, it) },
                     onRemove = { viewModel.removeOption(option.key) },
                     onMove = { viewModel.moveOption(option.key, it) },
                 )
@@ -207,7 +210,8 @@ fun QuickPickScreen(
                 item {
                     val wheelDesc = pluralStringResource(R.plurals.qp_wheel_desc, state.options.size, state.options.size)
                     DecisionWheel(
-                        labels = state.options.map { it.label },
+                        labels = state.options.map { it.display },
+                        palette = wheelColors(settings.wheelPalette),
                         rotation = rotation.value,
                         modifier = Modifier
                             .padding(vertical = 8.dp)
@@ -327,10 +331,12 @@ private fun OptionRow(
     onEdit: () -> Unit,
     onRemove: () -> Unit,
     onMove: (Int) -> Unit,
+    onEmoji: (String?) -> Unit,
 ) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
         Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(option.label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            if (enabled) EmojiButton(option.emoji, option.label, onEmoji) else option.emoji?.let { Text(it) }
             IconButton(onClick = { onMove(-1) }, enabled = enabled && canMoveUp) {
                 Icon(Icons.Outlined.KeyboardArrowUp, contentDescription = stringResource(R.string.action_move_up, option.label))
             }

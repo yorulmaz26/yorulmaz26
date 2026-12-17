@@ -4,6 +4,8 @@
 
     <!-- MVP: İnternet izni yok. Tüm veriler cihazda kalır. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- 2. aşama: “Bu karar nasıl sonuçlandı?” hatırlatması. Android 13+ çalışma zamanında istenir. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".KararVerApp"
@@ -20,6 +22,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.KararVer">
             <intent-filter>
@@ -27,5 +30,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Paylaşım görseli için (yalnızca uygulamanın önbellek klasöründeki shared/ dizini). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

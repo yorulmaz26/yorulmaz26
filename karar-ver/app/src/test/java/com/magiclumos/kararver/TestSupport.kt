@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.magiclumos.kararver.data.db.KararVerDatabase
 import com.magiclumos.kararver.domain.RandomSource
+import com.magiclumos.kararver.reminders.InMemoryReviewReminders
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -29,11 +30,16 @@ fun inMemoryDb(context: Context = ApplicationProvider.getApplicationContext()): 
         .allowMainThreadQueries()
         .build()
 
-fun testContainer(random: RandomSource = ScriptedRandom(), onboardingDone: Boolean = true): AppContainer {
+fun testContainer(
+    random: RandomSource = ScriptedRandom(),
+    onboardingDone: Boolean = true,
+    reminders: InMemoryReviewReminders = InMemoryReviewReminders(),
+    clock: () -> Long = System::currentTimeMillis,
+): AppContainer {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val file = File(context.cacheDir, "settings-${UUID.randomUUID()}.preferences_pb")
     val store = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + SupervisorJob())) { file }
-    val container = AppContainer(context, random, inMemoryDb(context), store)
+    val container = AppContainer(context, random, inMemoryDb(context), store, reminders, clock)
     if (onboardingDone) kotlinx.coroutines.runBlocking { container.settings.setOnboardingDone(true) }
     return container
 }

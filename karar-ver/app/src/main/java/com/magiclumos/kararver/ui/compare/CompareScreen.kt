@@ -72,6 +72,8 @@ import com.magiclumos.kararver.domain.ScoringError
 import com.magiclumos.kararver.domain.ScoringOutcome
 import com.magiclumos.kararver.domain.WeightedScoring
 import com.magiclumos.kararver.ui.components.AppTopBar
+import com.magiclumos.kararver.ui.components.CategoryChips
+import com.magiclumos.kararver.ui.components.EmojiButton
 import com.magiclumos.kararver.ui.components.ConfirmDialog
 import com.magiclumos.kararver.ui.components.InfoNote
 import com.magiclumos.kararver.ui.components.SectionHeader
@@ -152,6 +154,8 @@ private fun EditContent(state: CompareState, vm: CompareViewModel, modifier: Mod
                     .testTag("cmp_title"),
             )
         }
+        item { SectionHeader(stringResource(R.string.journal_category)) }
+        item { CategoryChips(state.category, vm::onCategory) }
         item { SectionHeader(stringResource(R.string.cmp_step_options)) }
         items(state.options, key = { "o${it.key}" }) { o ->
             val index = state.options.indexOf(o)
@@ -165,6 +169,7 @@ private fun EditContent(state: CompareState, vm: CompareViewModel, modifier: Mod
                         .weight(1f)
                         .testTag("cmp_option_$index"),
                 )
+                EmojiButton(o.emoji, o.label) { vm.setEmoji(o.key, it) }
                 IconButton(onClick = { vm.moveOption(o.key, -1) }, enabled = index > 0) {
                     Icon(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.action_move_up, o.label))
                 }
@@ -196,10 +201,29 @@ private fun EditContent(state: CompareState, vm: CompareViewModel, modifier: Mod
                                 .weight(1f)
                                 .testTag("cmp_criterion_$index"),
                         )
+                        IconButton(onClick = { vm.moveCriterion(c.key, -1) }, enabled = index > 0) {
+                            Icon(Icons.Outlined.KeyboardArrowUp, stringResource(R.string.action_move_up, c.name))
+                        }
+                        IconButton(onClick = { vm.moveCriterion(c.key, 1) }, enabled = index < state.criteria.lastIndex) {
+                            Icon(Icons.Outlined.KeyboardArrowDown, stringResource(R.string.action_move_down, c.name))
+                        }
                         IconButton(onClick = { vm.removeCriterion(c.key) }) {
                             Icon(Icons.Outlined.Close, stringResource(R.string.action_remove_item, c.name))
                         }
                     }
+                    OutlinedTextField(
+                        value = c.group,
+                        onValueChange = { vm.setGroup(c.key, it) },
+                        label = { Text(stringResource(R.string.cmp_group_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("cmp_group_$index"),
+                    )
+                    OutlinedTextField(
+                        value = c.rationale,
+                        onValueChange = { vm.setRationale(c.key, it) },
+                        label = { Text(stringResource(R.string.cmp_rationale_hint)) },
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                    )
                     Text(stringResource(R.string.cmp_weight_label, c.weight), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
                     val weightCd = stringResource(R.string.cmp_weight_cd, c.name)
                     Slider(
@@ -364,6 +388,20 @@ private fun ResultContent(state: CompareState, outcome: ScoringOutcome.Computed,
                 maxPossible = outcome.maxPossible,
             )
         }
+        item { ScoreChart(state, outcome) }
+        item { ScoreTable(state, outcome) }
+        state.sensitivity?.let { report -> item { SensitivitySection(state, report) } }
+        val rationales = state.criteria.filter { it.rationale.isNotBlank() }
+        if (rationales.isNotEmpty()) {
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(R.string.cmp_rationale_title), style = MaterialTheme.typography.titleSmall)
+                        rationales.forEach { Text("• ${it.name}: ${it.rationale}", style = MaterialTheme.typography.bodySmall) }
+                    }
+                }
+            }
+        }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
                 Column(Modifier.padding(16.dp)) {
@@ -372,7 +410,7 @@ private fun ResultContent(state: CompareState, outcome: ScoringOutcome.Computed,
                 }
             }
         }
-        item { InfoNote(stringResource(R.string.cmp_disclaimer)) }
+        item { InfoNote(stringResource(R.string.cmp_subjective_note) + " " + stringResource(R.string.cmp_disclaimer)) }
         item { SectionHeader(stringResource(R.string.cmp_final_choice)) }
         item {
             Column(Modifier.selectableGroup()) {

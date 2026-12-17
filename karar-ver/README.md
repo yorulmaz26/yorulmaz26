@@ -12,6 +12,7 @@ Android için hızlı, anlaşılır ve güvenilir karar destek uygulaması. İki
 | Aşama | İçerik | Durum |
 |---|---|---|
 | 1 — MVP | Hızlı Seçim, Evet/Hayır, Karşılaştırma, Geçmiş, Ayarlar, Onboarding, çevrimdışı, Room v1 | ✅ |
+| 2 — Gelişmiş araçlar (1.1.0) | Kullanıcı şablonları, gelişmiş karşılaştırma (grup, gerekçe, grafik, tablo, hassasiyet), artı/eksi analizi, karar günlüğü + hatırlatma, geçmiş filtreleri + istatistik, onaylı paylaşım, çark paleti + emoji, Room v2 migration | ✅ |
 
 ## Derleme ve çalıştırma
 
@@ -68,23 +69,29 @@ minSdk 26: `java.time`, adaptive icon, etkin cihazların ~%97'si. Bu sürüm set
 birlikte derlendiği doğrulanmış settir. Lint daha yeni sürümler bildiriyor (AGP 9.x, Kotlin 2.5, Compose BOM 2026.12);
 AGP 9 geçişi ayrı bir iş olarak planlanmalıdır.
 
-## Veri modeli (Room, şema v1)
+## Veri modeli (Room, şema v2)
 
 | Tablo | Alanlar | İlişki / silme |
 |---|---|---|
-| `decisions` | id, title, type (QUICK_PICK/YES_NO/COMPARE), note, finalChoice, createdAt, updatedAt | kök |
-| `decision_options` | id, decisionId, label, position | karar silinince CASCADE |
-| `criteria` | id, decisionId, name, weight (1–5), position | karar silinince CASCADE |
+| `decisions` | id, title, type (QUICK_PICK/YES_NO/COMPARE/PROS_CONS), note, finalChoice, createdAt, updatedAt, **category**, **status** (OPEN/DECIDED/POSTPONED/ABANDONED), **decidedAt**, **outcomeNote**, **reviewAt** | kök |
+| `decision_options` | id, decisionId, label, position, **emoji** | karar silinince CASCADE |
+| `criteria` | id, decisionId, name, weight (1–5), position, **groupName**, **rationale** | karar silinince CASCADE |
 | `option_scores` | optionId, criterionId, score (1–5) — PK (optionId, criterionId) | seçenek veya ölçüt silinince CASCADE |
 | `decision_results` | id, decisionId, method (WHEEL/INSTANT/YES_NO/WEIGHTED), resultText, isTie, createdAt | karar silinince CASCADE |
-| AppSettings (DataStore) | themeMode, haptics, sound, reduceMotion, onboardingDone | “Tüm verilerimi sil” ile sıfırlanır |
+| **`pros_cons`** | id, optionId, kind (PRO/CON), text, importance (1–5), position | seçenek silinince CASCADE |
+| **`templates`** | id, name, category, kind (QUICK_PICK/COMPARE/PROS_CONS), createdAt, updatedAt | kök |
+| **`template_items`** | id, templateId, itemType (OPTION/CRITERION), text, weight, groupName, position | şablon silinince CASCADE |
+| AppSettings (DataStore) | themeMode, haptics, sound, reduceMotion, onboardingDone, **wheelPalette** | “Tüm verilerimi sil” ile sıfırlanır |
 
-Tarihler epoch milisaniye. Şemalar `app/schemas/` altında dışa aktarılır; yıkıcı migration kullanılmaz,
-her sürüm artışı `KararVerDatabase.MIGRATIONS` + migration testi gerektirir.
+Tarihler epoch milisaniye. Şemalar `app/schemas/` altında (1.json, 2.json); yıkıcı migration kullanılmaz.
+`MIGRATION_1_2` yalnızca sütun/tablo ekler; sonucu veya son seçimi olan eski kararlar `DECIDED`, diğerleri `OPEN` olur,
+tüm eski kayıtların kategorisi `OTHER` olur. Ayrıntı: [`docs/MIGRATION_VE_REGRESYON_RAPORU.md`](docs/MIGRATION_VE_REGRESYON_RAPORU.md).
 
-## Test raporu (1. aşama)
+## Test raporu (2. aşama sonrası)
 
-`./gradlew :domain:test :app:testDebugUnitTest` → **39 test, 0 hata** (JVM + Robolectric, API 35).
+`./gradlew :domain:test :app:testDebugUnitTest` → **63 test, 0 hata** (domain 21 + uygulama 42; JVM + Robolectric, API 35 ve 32).
+1. aşamanın 39 testi değiştirilmeden (yalnızca yeni API imzalarına uyarlanarak) çalışmaya devam eder; 2. aşama testleri
+için bkz. migration ve regresyon raporu.
 
 | Alan | Testler |
 |---|---|
@@ -105,5 +112,9 @@ Lint (release): 0 hata; uyarılar yalnızca daha yeni bağımlılık sürümleri
   Yayın öncesi en az bir gerçek cihazda (ve TalkBack açıkken) elle kontrol gerekir — bkz. `docs/RELEASE_CHECKLIST.md`.
 - Çark animasyonu sırasında ekran döndürülürse animasyon baştan oynar (sonuç değişmez).
 - Yalnızca Türkçe metinler mevcut; mimari çoklu dile hazır.
+- Hatırlatma bildirimleri WorkManager ile planlanır (cihaz yeniden başlasa da korunur). Bildirim izni verilmezse
+  bildirim gösterilmez; zamanı gelen değerlendirmeler ana sayfada “Değerlendirme bekleyenler” bölümünde görünür.
+  Gerçek cihazda bildirim zamanlaması elle doğrulanmalıdır (Robolectric'te yalnızca planlama ve izin dalları test edildi).
+- Migration testleri için şema JSON'ları yalnızca **debug** varyantının assets'ine eklenir (release APK'ye girmez).
 
-Belgeler: [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md) · [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)
+Belgeler: [`docs/KULLANIM_KILAVUZU.md`](docs/KULLANIM_KILAVUZU.md) · [`docs/SURUM_NOTLARI.md`](docs/SURUM_NOTLARI.md) · [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md) · [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)

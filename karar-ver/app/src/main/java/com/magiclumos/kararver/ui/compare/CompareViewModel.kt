@@ -4,7 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.magiclumos.kararver.R
+import com.magiclumos.kararver.data.db.DecisionCategory
 import com.magiclumos.kararver.data.repo.CompareDraft
+import com.magiclumos.kararver.data.repo.CriterionDraft
+import com.magiclumos.kararver.data.repo.OptionDraft
+import com.magiclumos.kararver.domain.SensitivityAnalysis
+import com.magiclumos.kararver.domain.SensitivityReport
 import com.magiclumos.kararver.data.repo.ComputedSnapshot
 import com.magiclumos.kararver.data.repo.DecisionRepository
 import com.magiclumos.kararver.domain.CriterionInput
@@ -19,8 +24,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class CmpOption(val key: Long, val label: String)
-data class CmpCriterion(val key: Long, val name: String, val weight: Int = DEFAULT_WEIGHT)
+data class CmpOption(val key: Long, val label: String, val emoji: String? = null)
+data class CmpCriterion(
+    val key: Long,
+    val name: String,
+    val weight: Int = DEFAULT_WEIGHT,
+    val group: String = "",
+    val rationale: String = "",
+)
 
 const val DEFAULT_WEIGHT = 3
 
@@ -33,6 +44,8 @@ data class CompareState(
     val scores: Map<Pair<Long, Long>, Int> = emptyMap(),
     val errors: List<ScoringError> = emptyList(),
     val outcome: ScoringOutcome.Computed? = null,
+    val sensitivity: SensitivityReport? = null,
+    val category: DecisionCategory = DecisionCategory.OTHER,
     val showResult: Boolean = false,
     val note: String = "",
     val finalChoice: String? = null,
@@ -73,8 +86,8 @@ class CompareViewModel(
                 _state.update { it.copy(loading = false, message = UiText(R.string.not_found)) }
                 return@launch
             }
-            val options = draft.options.map { CmpOption(nextKey++, it) }
-            val criteria = draft.criteria.map { (n, w) -> CmpCriterion(nextKey++, n, w) }
+            val options = draft.options.map { CmpOption(nextKey++, it.label, it.emoji) }
+            val criteria = draft.criteria.map { c -> CmpCriterion(nextKey++, c.name, c.weight, c.group.orEmpty(), c.rationale.orEmpty()) }
             val scores = draft.scores.mapNotNull { (k, v) ->
                 val o = options.getOrNull(k.first)?.key ?: return@mapNotNull null
                 val c = criteria.getOrNull(k.second)?.key ?: return@mapNotNull null
@@ -82,17 +95,40 @@ class CompareViewModel(
             }.toMap()
             _state.value = CompareState(
                 title = draft.title, options = options, criteria = criteria, scores = scores,
-                note = draft.note.orEmpty(), finalChoice = draft.finalChoice, savedId = id,
+                note = draft.note.orEmpty(), finalChoice = draft.finalChoice, savedId = id, category = draft.category,
             )
         }
     }
 
     /** Şablonla doldurur (yalnızca yeni ve el değmemiş taslakta, bir kez). */
-    fun prefill(title: String, criteria: List<String>) {
+    fun prefill(title: String, criteria: List<String>) =
+        prefillTemplate(title, emptyList(), criteria.map { CriterionDraft(it, DEFAULT_WEIGHT) }, DecisionCategory.OTHER)
+
+    /** Şablondan doldurur (hazır veya kullanıcı şablonu). */
+    fun prefillTemplate(title: String, options: List<String>, criteria: List<CriterionDraft>, category: DecisionCategory) {
         val s = _state.value
         if (savedState.get<Boolean>(KEY_PREFILLED) == true || s.savedId != null || s.dirty) return
         savedState[KEY_PREFILLED] = true
-        _state.update { it.copy(title = title, criteria = criteria.map { n -> CmpCriterion(nextKey++, n) }) }
+        _state.update {
+            it.copy(
+                title = title,
+                category = category,
+                options = if (options.size >= 2) options.map { o -> CmpOption(nextKey++, o) } else it.options,
+                criteria = if (criteria.isNotEmpty()) criteria.map { c -> CmpCriterion(nextKey++, c.name, c.weight, c.group.orEmpty()) } else it.criteria,
+            )
+        }
+    }
+
+    fun onCategory(c: DecisionCategory) = _state.update { it.copy(category = c, dirty = true) }
+    fun setEmoji(key: Long, emoji: String?) = edit { copy(options = options.map { if (it.key == key) it.copy(emoji = emoji) else it }) }
+    fun setGroup(key: Long, group: String) = edit { copy(criteria = criteria.map { if (it.key == key) it.copy(group = group.take(40)) else it }) }
+    fun setRationale(key: Long, text: String) = _state.update { st ->
+        st.copy(criteria = st.criteria.map { if (it.key == key) it.copy(rationale = text.take(500)) else it }, dirty = true)
+    }
+    fun moveCriterion(key: Long, delta: Int) = edit {
+        val i = criteria.indexOfFirst { it.key == key }
+        val j = i + delta
+        if (i < 0 || j !in criteria.indices) this else copy(criteria = criteria.toMutableList().apply { add(j, removeAt(i)) })
     }
 
     fun onTitleChange(v: String) = edit { copy(title = v.take(100), titleError = false) }
@@ -135,14 +171,17 @@ class CompareViewModel(
 
     fun calculate() {
         val s = _state.value
-        val outcome = WeightedScoring.compute(
-            options = s.options.map { OptionInput(it.key.toString(), it.label) },
-            criteria = s.criteria.map { CriterionInput(it.key.toString(), it.name, it.weight) },
-            scores = s.options.flatMap { o -> s.criteria.map { c -> (o.key.toString() to c.key.toString()) to s.scores[o.key to c.key] } }.toMap(),
-        )
-        when (outcome) {
-            is ScoringOutcome.Invalid -> _state.update { it.copy(errors = outcome.errors, outcome = null, showResult = false) }
-            is ScoringOutcome.Computed -> _state.update { it.copy(errors = emptyList(), outcome = outcome, showResult = true) }
+        val options = s.options.map { OptionInput(it.key.toString(), it.label) }
+        val criteria = s.criteria.map { CriterionInput(it.key.toString(), it.name, it.weight) }
+        val scores = s.options.flatMap { o -> s.criteria.map { c -> (o.key.toString() to c.key.toString()) to s.scores[o.key to c.key] } }.toMap()
+        when (val outcome = WeightedScoring.compute(options, criteria, scores)) {
+            is ScoringOutcome.Invalid -> _state.update { it.copy(errors = outcome.errors, outcome = null, sensitivity = null, showResult = false) }
+            is ScoringOutcome.Computed -> _state.update {
+                it.copy(
+                    errors = emptyList(), outcome = outcome, showResult = true,
+                    sensitivity = SensitivityAnalysis.analyze(options, criteria, scores),
+                )
+            }
         }
     }
 
@@ -159,8 +198,8 @@ class CompareViewModel(
         val criterionIndex = s.criteria.withIndex().associate { it.value.key to it.index }
         val draft = CompareDraft(
             title = s.title.trim(),
-            options = s.options.map { it.label.trim() },
-            criteria = s.criteria.map { it.name.trim() to it.weight },
+            options = s.options.map { OptionDraft(it.label.trim(), it.emoji) },
+            criteria = s.criteria.map { CriterionDraft(it.name.trim(), it.weight, it.group.trim(), it.rationale.trim()) },
             scores = s.scores.mapNotNull { (k, v) ->
                 val o = optionIndex[k.first] ?: return@mapNotNull null
                 val c = criterionIndex[k.second] ?: return@mapNotNull null
@@ -168,6 +207,7 @@ class CompareViewModel(
             }.toMap(),
             note = s.note,
             finalChoice = s.finalChoice,
+            category = s.category,
         )
         val snapshot = s.outcome?.let { o ->
             ComputedSnapshot(o.leaderKeys.joinToString(tieSeparator) { s.optionLabel(it) }, o.isTie)
@@ -183,7 +223,7 @@ class CompareViewModel(
 
     /** Girdi değişince önceki hesap geçersiz olur: eski sonucun yanlışlıkla kaydedilmesi engellenir. */
     private fun edit(block: CompareState.() -> CompareState) =
-        _state.update { block(it).copy(dirty = true, outcome = null, showResult = false, errors = emptyList()) }
+        _state.update { block(it).copy(dirty = true, outcome = null, sensitivity = null, showResult = false, errors = emptyList()) }
 
     companion object {
         const val ARG_ID = "id"

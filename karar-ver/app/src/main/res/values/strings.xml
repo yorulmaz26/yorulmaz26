@@ -55,7 +55,7 @@
     <string name="tpl_order">Kim başlasın?</string>
     <string name="tpl_order_options">1. kişi\n2. kişi\n3. kişi</string>
     <string name="tpl_compare_purchase">Alışveriş karşılaştırması</string>
-    <string name="tpl_compare_purchase_criteria">Fiyat\nKalite\nİhtiyaca uygunluk</string>
+    <string name="tpl_compare_purchase_criteria">Fiyat\nKalite\nİhtiyaca uygunluk\nDayanıklılık</string>
 
     <!-- Karar türleri -->
     <string name="type_quick_pick">Hızlı Seçim</string>
@@ -199,6 +199,147 @@
     <string name="set_disclaimer">Karar Ver bir karar düzenleme aracıdır; tıbbi, hukuki, finansal veya güvenlik konularında profesyonel tavsiye vermez.</string>
     <string name="set_version">Sürüm %1$s</string>
     <string name="set_show_onboarding">Tanıtımı yeniden göster</string>
+
+    <!-- ===== 2. aşama ===== -->
+    <string name="type_pros_cons">Artı / Eksi</string>
+    <string name="home_pros_cons">Artı / Eksi Analizi</string>
+    <string name="home_pros_cons_desc">Seçenekleri artı ve eksileriyle yan yana gör</string>
+    <string name="home_due_reviews">Değerlendirme bekleyenler</string>
+    <string name="home_due_item">Bu karar nasıl sonuçlandı? %1$s</string>
+
+    <string name="cat_daily">Günlük yaşam</string>
+    <string name="cat_shopping">Alışveriş</string>
+    <string name="cat_education_work">Eğitim / İş</string>
+    <string name="cat_travel">Gezi</string>
+    <string name="cat_hobby">Hobi</string>
+    <string name="cat_other">Diğer</string>
+
+    <string name="status_open">Açık</string>
+    <string name="status_decided">Karar verildi</string>
+    <string name="status_postponed">Ertelendi</string>
+    <string name="status_abandoned">Vazgeçildi</string>
+
+    <string name="emoji_pick_title">Emoji seç</string>
+    <string name="emoji_remove">Emojiyi kaldır</string>
+    <string name="emoji_button_cd">Emoji seç: %1$s</string>
+
+    <string name="cmp_group_hint">Grup (isteğe bağlı, ör. Maliyet)</string>
+    <string name="cmp_rationale_hint">Bu ölçüt neden önemli? (isteğe bağlı)</string>
+    <string name="cmp_rationale_title">Ölçütler neden önemli?</string>
+    <string name="cmp_subjective_note">Puanlar ve ağırlıklar senin öznel değerlendirmendir.</string>
+    <string name="chart_title">Puan dağılımı</string>
+    <string name="chart_cd">Puan dağılımı grafiği: %1$s</string>
+    <string name="table_title">Puan tablosu</string>
+    <string name="table_criterion">Ölçüt</string>
+    <string name="table_criterion_weight">%1$s (önem %2$d)</string>
+    <string name="table_group_total">%1$s toplamı</string>
+    <string name="table_total">Toplam</string>
+    <string name="sens_title">Hassasiyet analizi</string>
+    <string name="sens_assumption">Varsayım: Yalnızca ilgili ölçütün önemi 1–5 arasında değiştirilir; diğer önemler ve tüm puanlar aynı kalır.</string>
+    <string name="sens_robust">Bu ölçütün önemi ne olursa olsun önde olan seçenek değişmiyor.</string>
+    <string name="sens_changes">Önde olan seçenek yalnızca şu önem değerlerinde aynı kalıyor: %1$s</string>
+    <string name="sens_line">Önem %1$d → önde: %2$s</string>
+    <string name="sens_line_tie">Önem %1$d → berabere: %2$s</string>
+    <string name="sens_current">(şu anki)</string>
+    <string name="sens_subjective">Bu analiz bir tahmin değil, girdiğin puanlara dayalı bir “ya şöyle olsaydı” hesabıdır.</string>
+
+    <string name="pc_title">Artı / Eksi Analizi</string>
+    <string name="pc_result_title">Yan yana karşılaştırma</string>
+    <string name="pc_add_pro">Artı ekle</string>
+    <string name="pc_add_con">Eksi ekle</string>
+    <string name="pc_pro">Artı</string>
+    <string name="pc_con">Eksi</string>
+    <string name="pc_importance">Önem:</string>
+    <string name="pc_show">Yan yana karşılaştır</string>
+    <string name="pc_pros_header">Artılar (%1$d · önem %2$d)</string>
+    <string name="pc_cons_header">Eksiler (%1$d · önem %2$d)</string>
+    <string name="pc_item_line_pro">+ %1$s (önem %2$d)</string>
+    <string name="pc_item_line_con">− %1$s (önem %2$d)</string>
+    <string name="pc_balance">Net denge: %1$d</string>
+    <string name="pc_leader">En yüksek net denge: %1$s</string>
+    <string name="pc_leader_tie">Net denge eşit: %1$s</string>
+    <string name="pc_no_items">Henüz artı veya eksi eklenmedi.</string>
+    <string name="pc_explain">Net denge = artıların önem toplamı − eksilerin önem toplamı. Önem düzeylerini sen belirlersin.</string>
+
+    <string name="journal_title">Karar günlüğü</string>
+    <string name="journal_category">Kategori</string>
+    <string name="journal_status">Durum</string>
+    <string name="journal_decided_at">Durum tarihi: %1$s</string>
+    <string name="journal_outcome">Bu karar nasıl sonuçlandı?</string>
+    <string name="journal_reminder">Değerlendirme hatırlatması</string>
+    <string name="journal_reminder_at">Hatırlatma: %1$s</string>
+    <string name="journal_reminder_none">Hatırlatma yok</string>
+    <string name="journal_in_week">1 hafta sonra</string>
+    <string name="journal_in_month">1 ay sonra</string>
+    <string name="journal_in_3months">3 ay sonra</string>
+    <string name="journal_reminder_clear">Hatırlatmayı kaldır</string>
+    <string name="journal_permission_denied">Bildirim izni yok. Hatırlatma yine kaydedilir; zamanı gelince ana sayfadaki “Değerlendirme bekleyenler” bölümünde görünür.</string>
+    <string name="journal_save">Günlüğü kaydet</string>
+    <string name="journal_saved">Karar günlüğü güncellendi.</string>
+
+    <string name="notif_channel_name">Karar değerlendirme hatırlatmaları</string>
+    <string name="notif_channel_desc">Kurduğun “Bu karar nasıl sonuçlandı?” hatırlatmaları</string>
+    <string name="notif_review_title">Bu karar nasıl sonuçlandı?</string>
+    <string name="notif_review_body">“%1$s” kararını değerlendirmek ister misin?</string>
+
+    <string name="hist_clear_filters">Filtreleri temizle</string>
+    <string name="range_all">Tüm zamanlar</string>
+    <string name="range_week">Son 7 gün</string>
+    <string name="range_month">Son 30 gün</string>
+    <string name="range_year">Son 1 yıl</string>
+
+    <string name="stats_title">İstatistikler</string>
+    <string name="stats_total">Toplam karar</string>
+    <string name="stats_completed">Karar verildi olarak işaretlenen</string>
+    <string name="stats_most_used">En sık kullanılan yöntem: %1$s</string>
+    <string name="stats_by_type">Yönteme göre</string>
+    <string name="stats_by_status">Duruma göre</string>
+    <string name="stats_by_category">Kategoriye göre</string>
+    <string name="stats_note">Bu sayılar yalnızca kayıtlarının özetidir; başarı, başarısızlık veya kişilik hakkında bir yorum içermez.</string>
+
+    <string name="share_title">Paylaş</string>
+    <string name="share_preview_title">Paylaşım önizlemesi</string>
+    <string name="share_include_notes">Kişisel notlarımı ekle</string>
+    <string name="share_privacy_note">Yalnızca bu karar paylaşılır. Notların varsayılan olarak eklenmez.</string>
+    <string name="share_as_text">Metin olarak paylaş</string>
+    <string name="share_as_image">Görsel olarak paylaş</string>
+    <string name="share_meta">%1$s · %2$s</string>
+    <string name="share_footer">Karar Ver ile hazırlandı</string>
+
+    <string name="set_wheel_palette">Çark renkleri</string>
+    <string name="palette_classic">Klasik</string>
+    <string name="palette_ocean">Okyanus</string>
+    <string name="palette_sunset">Gün batımı</string>
+    <string name="palette_high_contrast">Yüksek kontrast</string>
+
+    <string name="tpl_title">Şablonlar</string>
+    <string name="tpl_manage">Şablonlar</string>
+    <string name="tpl_mine">Şablonlarım</string>
+    <string name="tpl_mine_empty">Henüz kendi şablonun yok. “Yeni şablon” ile oluşturabilir veya hazır bir şablonu çoğaltabilirsin.</string>
+    <string name="tpl_builtin">Hazır şablonlar</string>
+    <string name="tpl_new">Yeni şablon</string>
+    <string name="tpl_edit">Şablonu düzenle</string>
+    <string name="tpl_use">Kullan</string>
+    <string name="tpl_duplicate">Çoğalt</string>
+    <string name="tpl_copy_suffix">(kopya)</string>
+    <string name="tpl_name">Şablon adı</string>
+    <string name="tpl_name_required">Şablon adı gerekli.</string>
+    <string name="tpl_kind">Şablon türü</string>
+    <string name="tpl_delete_title">Şablon silinsin mi?</string>
+    <string name="tpl_delete_body">“%1$s” şablonu silinecek. Bu şablonla oluşturulmuş kararlar etkilenmez.</string>
+    <string name="tpl_neutral_note">Hazır şablonlar yalnızca genel başlangıç noktalarıdır; seçenekleri ve ölçütleri kendine göre değiştirebilirsin.</string>
+    <string name="tpl_course">Kurs / eğitim seçimi</string>
+    <string name="tpl_course_criteria">Maliyet\nSüre\nİçerik uygunluğu\nZaman esnekliği</string>
+    <string name="tpl_trip">Gezi planı</string>
+    <string name="tpl_trip_criteria">Bütçe\nUlaşım süresi\nYapılacak etkinlikler\nKonaklama rahatlığı</string>
+    <string name="tpl_pros_cons">Artı / eksi listesi</string>
+    <string name="tpl_pros_cons_options">Seçenek A\nSeçenek B</string>
+    <string name="grp_cost">Maliyet</string>
+    <string name="grp_quality">Kalite</string>
+    <string name="grp_need">İhtiyaç</string>
+    <string name="grp_time">Zaman</string>
+    <string name="grp_experience">Deneyim</string>
+    <string name="grp_comfort">Rahatlık</string>
 
     <!-- Çoğul biçimler (çeviriler için one/other) -->
     <plurals name="qp_options_header">
