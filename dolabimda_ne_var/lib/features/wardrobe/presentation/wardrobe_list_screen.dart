@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/coming_soon_screen.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/flags/feature_registry.dart';
 import '../../../core/localization/l10n.dart';
@@ -326,6 +327,10 @@ class _CategoryChips extends ConsumerWidget {
             const SizedBox(width: AppSpacing.s),
             ChoiceChip(
               key: Key('chip_${c.id}'),
+              avatar: BrandPhotos.byCategory[c.id] == null
+                  ? null
+                  : BrandThumb(BrandPhotos.byCategory[c.id]!,
+                      size: 24, circle: true),
               label: Text(categoryLabel(context, c)),
               selected: selected == c.id,
               onSelected: (on) => notifier.setCategory(on ? c.id : null),

@@ -37,6 +37,22 @@ abstract final class BrandPhotos {
   static const homeSmartOutfit = 'assets/photos/home_smart_outfit.jpg';
   static const homeWeekSummary = 'assets/photos/home_week_summary.jpg';
 
+  // Paket 03/04 – kategoriler (üst kategori kimliği → fotoğraf). Yalnızca
+  // kategori seçiminde/çiplerinde kullanılır; kullanıcının fotoğrafsız
+  // kıyafeti için yer tutucu olarak KULLANILMAZ (kendi kıyafeti sanılmasın).
+  static const byCategory = <String, String>{
+    'cat.tops': 'assets/photos/cat_tops.jpg',
+    'cat.bottoms': 'assets/photos/cat_bottoms.jpg',
+    'cat.dresses': 'assets/photos/cat_dresses.jpg',
+    'cat.skirts': 'assets/photos/cat_skirts.jpg',
+    'cat.jumpsuits': 'assets/photos/cat_jumpsuits.jpg',
+    'cat.suits': 'assets/photos/cat_suits.jpg',
+    'cat.outerwear': 'assets/photos/cat_outerwear.jpg',
+    'cat.shoes': 'assets/photos/cat_shoes.jpg',
+    'cat.bags': 'assets/photos/cat_bags.jpg',
+    'cat.belts': 'assets/photos/cat_belts.jpg',
+  };
+
   /// Araç kartlarında simge yerine gösterilen küçük fotoğraf (özellik kimliği).
   /// Yakında olan özellikler fotoğrafla tanıtılmaz; simgeleri kalır.
   static const byFeature = <String, String>{
@@ -85,6 +101,34 @@ class BrandPhoto extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Küçük, dekoratif fotoğraf (kart simgesi, kategori çipi). Ekran okuyucudan
+/// gizlidir; yüklenemezse aynı boyutta boşluk bırakır.
+class BrandThumb extends StatelessWidget {
+  const BrandThumb(this.asset,
+      {required this.size, this.circle = false, this.radius = 8, super.key});
+  final String asset;
+  final double size;
+  final bool circle;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final img = Image.asset(
+      asset,
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
+      errorBuilder: (_, _, _) => SizedBox(width: size, height: size),
+    );
+    return ExcludeSemantics(
+      child: circle
+          ? ClipOval(child: img)
+          : ClipRRect(borderRadius: BorderRadius.circular(radius), child: img),
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/device_prefs.dart';
@@ -925,9 +926,19 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
             for (final c in tops)
               DropdownMenuItem(
                 value: c.id,
-                child: Text(
-                  categoryLabel(context, c),
-                  overflow: TextOverflow.ellipsis,
+                child: Row(
+                  children: [
+                    if (BrandPhotos.byCategory[c.id] case final photo?) ...[
+                      BrandThumb(photo, size: 28, radius: 6),
+                      const SizedBox(width: AppSpacing.s),
+                    ],
+                    Expanded(
+                      child: Text(
+                        categoryLabel(context, c),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
               ),
           ],

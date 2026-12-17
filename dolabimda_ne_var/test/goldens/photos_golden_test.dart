@@ -37,6 +37,8 @@ void main() {
     'special_events': (onboardedPrefs(), '/special-events', 0),
     'notifications': (onboardedPrefs(), '/notifications', 0),
     'style_chat': (onboardedPrefs(), '/style-chat', 0),
+    // Paket 03 – kategori seçimi (menü açık)
+    'category_menu': (onboardedPrefs(), '/wardrobe/add', 0),
   };
   for (final theme in ['light', 'dark']) {
     for (final sc in screens.entries) {
@@ -56,6 +58,12 @@ void main() {
         if (route != null) await goTo(t, route);
         for (var i = 0; i < swipes; i++) {
           await t.tap(find.byKey(const Key('onb_next')));
+          await settle(t);
+        }
+        if (sc.key == 'category_menu') {
+          await t.ensureVisible(find.byKey(const Key('category_field')));
+          await settle(t);
+          await t.tap(find.byKey(const Key('category_field')));
           await settle(t);
         }
         await decodeImages(t);

@@ -330,7 +330,7 @@ class FeatureCard extends StatelessWidget {
             Row(
               children: [
                 if (photo != null && !comingSoon)
-                  _Thumb(photo!, size: 40)
+                  BrandThumb(photo!, size: 40, radius: AppRadius.sm)
                 else
                   Container(
                     width: 40,
@@ -393,28 +393,6 @@ bool _wraps(BuildContext context, String text, TextStyle? style, double maxW) {
 }
 
 // ───────────────────────── Durum görünümleri ─────────────────────────
-
-/// Küçük, dekoratif kare fotoğraf (ekran okuyucudan gizli).
-class _Thumb extends StatelessWidget {
-  const _Thumb(this.asset, {required this.size});
-  final String asset;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-        child: ClipRRect(
-          borderRadius: AppRadius.smAll,
-          child: Image.asset(
-            asset,
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-            cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
-            errorBuilder: (_, _, _) => SizedBox(width: size, height: size),
-          ),
-        ),
-      );
-}
 
 class _StateView extends StatelessWidget {
   const _StateView({
