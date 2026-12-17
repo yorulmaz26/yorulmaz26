@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/coming_soon_screen.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/database.dart';
@@ -159,6 +160,7 @@ class CareBasicScreen extends ConsumerWidget {
                   return FeatureCard(
                     key: const Key('care_advanced_card'),
                     icon: AppIcon.of(d.iconToken),
+                    photo: BrandPhotos.byFeature[d.featureId],
                     label: context.tr(d.labelKey),
                     comingSoon: !reg.isAvailable(d.featureId),
                     onTap: () => context.push(d.route),

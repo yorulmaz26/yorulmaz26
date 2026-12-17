@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/coming_soon_screen.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/flags/feature_registry.dart';
 import '../../../core/localization/l10n.dart';
@@ -213,6 +214,7 @@ class RegistryFeatureCard extends ConsumerWidget {
       label: context.tr(d.labelKey),
       description: d.descKey == null || soon ? null : context.tr(d.descKey!),
       comingSoon: soon,
+      photo: BrandPhotos.byFeature[featureId],
       onTap: () => context.push(d.route),
     );
   }

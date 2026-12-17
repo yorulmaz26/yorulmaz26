@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
 import '../../../core/design_system/coming_soon_screen.dart' show featureRegistryProvider;
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -63,6 +64,9 @@ class OutfitsScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: 96),
         children: [
           const OutfitsCalendarSwitch(calendarSelected: false),
+          const SizedBox(height: AppSpacing.s),
+          const BrandPhoto(BrandPhotos.outfitsTab,
+              aspectRatio: 2.6, maxHeightFactor: 0.2),
           SectionHeader(context.tr('outfits.modes')),
           const CardGrid(children: [
             RegistryFeatureCard(featureId: 'outfits_create'),

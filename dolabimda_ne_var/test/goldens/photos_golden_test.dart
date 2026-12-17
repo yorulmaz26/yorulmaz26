@@ -39,6 +39,12 @@ void main() {
     'style_chat': (onboardedPrefs(), '/style-chat', 0),
     // Paket 03 – kategori seçimi (menü açık)
     'category_menu': (onboardedPrefs(), '/wardrobe/add', 0),
+    // Paket 05/07 – dolap/kombin/takvim kartları, profil
+    'outfits': (onboardedPrefs(), '/outfits', 0),
+    'calendar': (onboardedPrefs(), '/calendar', 0),
+    'profile': (onboardedPrefs(), '/profile', 0),
+    'stats': (onboardedPrefs(), '/profile/stats/basic', 0),
+    'care_basic': (onboardedPrefs(), '/wardrobe/care/basic', 0),
   };
   for (final theme in ['light', 'dark']) {
     for (final sc in screens.entries) {

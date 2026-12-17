@@ -37,6 +37,12 @@ abstract final class BrandPhotos {
   static const homeSmartOutfit = 'assets/photos/home_smart_outfit.jpg';
   static const homeWeekSummary = 'assets/photos/home_week_summary.jpg';
 
+  // Paket 05/07 – sekme başlıkları (geniş şerit)
+  static const outfitsTab = 'assets/photos/outfits_tab.jpg';
+  static const profile = 'assets/photos/profile.jpg';
+  /// Kaynak dosya kesik geldi; sağlam üst kısmı geniş şerit olarak kırpıldı.
+  static const profileStatsBasic = 'assets/photos/profile_stats_basic.jpg';
+
   // Paket 03/04 – kategoriler (üst kategori kimliği → fotoğraf). Yalnızca
   // kategori seçiminde/çiplerinde kullanılır; kullanıcının fotoğrafsız
   // kıyafeti için yer tutucu olarak KULLANILMAZ (kendi kıyafeti sanılmasın).
@@ -65,6 +71,26 @@ abstract final class BrandPhotos {
     'inspiration': homeInspiration,
     'special_events': homeSpecialEvents,
     'notifications': homeNotifications,
+    // Paket 05 – dolap modülleri ve kombinler
+    'wardrobe_care_advanced': 'assets/photos/wardrobe_care_advanced.jpg',
+    'wardrobe_archive': 'assets/photos/wardrobe_archive.jpg',
+    'wardrobe_capsule': 'assets/photos/wardrobe_capsule.jpg',
+    'wardrobe_optimize': 'assets/photos/wardrobe_optimize.jpg',
+    'wardrobe_import': 'assets/photos/wardrobe_import.jpg',
+    'wardrobe_challenges': 'assets/photos/wardrobe_challenges.jpg',
+    'outfits_create': 'assets/photos/outfits_create.jpg',
+    'outfits_suggest_advanced': 'assets/photos/outfits_weather.jpg',
+    'outfits_try_on': 'assets/photos/outfits_try_on.jpg',
+    // Paket 07 – takvim ve profil
+    'calendar_week_plan': 'assets/photos/calendar_week_plan.jpg',
+    'calendar_weather': 'assets/photos/calendar_weather.jpg',
+    'calendar_journal': 'assets/photos/calendar_journal.jpg',
+    'profile_style_basic': 'assets/photos/profile_style_basic.jpg',
+    'profile_style_advanced': 'assets/photos/profile_style_advanced.jpg',
+    'profile_color_analysis': 'assets/photos/profile_color_analysis.jpg',
+    'profile_sizes': 'assets/photos/profile_sizes.jpg',
+    'profile_family': 'assets/photos/profile_family.jpg',
+    'profile_stats_basic': 'assets/photos/profile_stats_basic.jpg',
   };
 }
 

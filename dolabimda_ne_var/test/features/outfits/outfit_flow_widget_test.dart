@@ -66,6 +66,12 @@ void main() {
     final env = await startApp(t, location: '/outfits');
     expect(find.byKey(const Key('outfits_empty')), findsOneWidget);
     // V2: Hissiyat çalışan ekran; Sanal Deneme sağlayıcı olmadan geçici kapalı.
+    // Liste tembel kurulur; kart ekranın altındaysa önce oraya kaydır.
+    await t.scrollUntilVisible(
+        find.byKey(const Key('feature_card_outfits_mood')), 200,
+        scrollable: find.descendant(
+            of: find.byKey(const Key('outfits_list')),
+            matching: find.byType(Scrollable)).first);
     await t.ensureVisible(find.byKey(const Key('feature_card_outfits_mood')));
     await settle(t);
     await t.tap(find.byKey(const Key('feature_card_outfits_mood')));

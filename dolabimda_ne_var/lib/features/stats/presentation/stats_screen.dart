@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/coming_soon_screen.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -49,6 +50,9 @@ class StatsBasicScreen extends ConsumerWidget {
           key: const Key('stats_list'),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
           children: [
+            const BrandPhoto(BrandPhotos.profileStatsBasic,
+                aspectRatio: 2.6, maxHeightFactor: 0.2),
+            const SizedBox(height: AppSpacing.m),
             if (s.isEmpty)
               AppCard(
                 key: const Key('stats_empty'),

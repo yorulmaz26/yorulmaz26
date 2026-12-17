@@ -40,7 +40,11 @@ class FeatureTile extends ConsumerWidget {
       child: ListTile(
         key: Key('tile_$featureId'),
         minTileHeight: 56,
-        leading: Icon(AppIcon.of(d.iconToken)),
+        leading: switch (BrandPhotos.byFeature[featureId]) {
+          final photo? when !soon =>
+            BrandThumb(photo, size: 40, radius: AppRadius.sm),
+          _ => Icon(AppIcon.of(d.iconToken)),
+        },
         title: Text(label),
         trailing: soon
             ? const ComingSoonBadge()
@@ -87,6 +91,9 @@ class ProfileScreen extends ConsumerWidget {
         key: const Key('profile_list'),
         padding: const EdgeInsets.only(top: AppSpacing.s, bottom: AppSpacing.xl),
         children: [
+          const BrandPhoto(BrandPhotos.profile,
+              aspectRatio: 2.6, maxHeightFactor: 0.2),
+          const SizedBox(height: AppSpacing.s),
           _AccountHeader(session: session),
           const _Section('profile.section.account', ['profile_account']),
           const _Section('profile.section.style', [
