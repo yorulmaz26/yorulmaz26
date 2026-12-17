@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Açılış arka planı: tasarım tokenı neutral.light.background (#F8F7F5) -->
-    <color name="launch_background">#F8F7F5</color>
-    <!-- Uygulama simgesi arka planı (uyarlanabilir simge) -->
-    <color name="ic_launcher_background">#86454F</color>
+    <!-- ClosetNexa krem zemin (onaylı görsel paketindeki açılış/ikon zemini) -->
+    <color name="launch_background">#F9EFE4</color>
+    <!-- Uyarlanabilir simge arka planı: aynı krem, ön plan sanatıyla kesintisiz -->
+    <color name="ic_launcher_background">#F9EFE4</color>
 </resources>

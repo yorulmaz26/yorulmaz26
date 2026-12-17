@@ -1,8 +1,11 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/device_prefs.dart';
@@ -33,42 +36,57 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pal = AppTokens.of(context).palette;
     final t = Theme.of(context).textTheme;
+    // Onaylı açılış görseli krem zeminlidir; tema ne olursa olsun metin antrasit.
+    const ink = BrandColors.anthracite;
     return Scaffold(
       key: const Key('splash_screen'),
-      backgroundColor: pal.background,
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.l),
+      backgroundColor: BrandColors.cream,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Ekran oranı görselden farklıysa boşluklar aynı görselin bulanık
+          // kopyasıyla dolar; asıl görsel hiçbir zaman esnetilmez/kırpılmaz.
+          ExcludeSemantics(
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+              child: Image.asset(BrandAssets.splash, fit: BoxFit.cover),
+            ),
+          ),
+          SafeArea(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                ClipRRect(
-                  borderRadius: AppRadius.lgAll,
-                  child: Image.asset('assets/brand/logo.png',
-                      key: const Key('brand_logo'),
-                      width: 96,
-                      height: 96,
-                      excludeFromSemantics: true),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    label: context.tr('app.name'),
+                    image: true,
+                    child: Image.asset(BrandAssets.splash,
+                        key: const Key('brand_logo'),
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true),
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.l),
-                Semantics(
-                  header: true,
-                  child: Text(context.tr('app.name'),
-                      style: t.headlineSmall, textAlign: TextAlign.center),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.l, AppSpacing.s, AppSpacing.l, AppSpacing.l),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(context.tr('app.slogan'),
+                          style: t.bodyMedium?.copyWith(color: ink),
+                          textAlign: TextAlign.center),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(context.tr('app.company'),
+                          style: t.bodySmall?.copyWith(color: ink),
+                          textAlign: TextAlign.center),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(context.tr('app.slogan'),
-                    style: t.bodyMedium, textAlign: TextAlign.center),
-                const SizedBox(height: AppSpacing.s),
-                Text(context.tr('app.company'),
-                    style: t.bodySmall, textAlign: TextAlign.center),
               ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }

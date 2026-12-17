@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- neutral.dark.background (#141618) -->
-    <color name="launch_background">#141618</color>
+    <!-- Açılış görseli krem zeminli olduğundan koyu temada da aynı krem kullanılır;
+         böylece yerel açılıştan Flutter açılışına geçişte renk sıçraması olmaz. -->
+    <color name="launch_background">#F9EFE4</color>
 </resources>

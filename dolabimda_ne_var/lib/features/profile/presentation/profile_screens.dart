@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/app_providers.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/config/env.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/coming_soon_screen.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/flags/feature_registry.dart';
@@ -876,6 +877,19 @@ class SupportScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.m),
+            child: ClipRRect(
+              borderRadius: AppRadius.lgAll,
+              child: AspectRatio(
+                aspectRatio: BrandAssets.logoAspectRatio,
+                child: Image.asset(BrandAssets.logo,
+                    key: const Key('support_brand_logo'),
+                    fit: BoxFit.contain,
+                    semanticLabel: context.tr('app.name')),
+              ),
+            ),
+          ),
           Text(context.tr('support.intro')),
           const SizedBox(height: AppSpacing.m),
           AppButton(
