@@ -11,6 +11,58 @@ abstract final class BrandAssets {
   static const logoAspectRatio = 1536 / 1024;
 }
 
+/// Ekran üstü dekoratif marka fotoğrafları (docs/brand/photo-prompts ile
+/// üretildi; dosya adları prompttaki teslim adlarıdır). Yazı içermez.
+abstract final class BrandPhotos {
+  static const onbLanguage = 'assets/photos/onb_language.jpg';
+  static const onbPage1 = 'assets/photos/onb_page1.jpg';
+  static const onbPage2 = 'assets/photos/onb_page2.jpg';
+  static const onbPage3 = 'assets/photos/onb_page3.jpg';
+  static const welcomeAuth = 'assets/photos/welcome_auth.jpg';
+  static const onbStyle = 'assets/photos/onb_style.jpg';
+  static const authSignIn = 'assets/photos/auth_sign_in.jpg';
+  static const authSignUp = 'assets/photos/auth_sign_up.jpg';
+  static const authVerify = 'assets/photos/auth_verify.jpg';
+  static const authReset = 'assets/photos/auth_reset.jpg';
+}
+
+/// Dekoratif fotoğraf: oranı korunur, yüksekliği ekranın [maxHeightFactor]
+/// kadarıyla sınırlanır (küçük ekranda formu aşağı itmesin). Ekran okuyucudan
+/// gizlenir; dosya yüklenemezse yer kaplamaz.
+class BrandPhoto extends StatelessWidget {
+  const BrandPhoto(this.asset,
+      {required this.aspectRatio, this.maxHeightFactor = 0.3, super.key});
+  final String asset;
+  final double aspectRatio;
+  final double maxHeightFactor;
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final maxH = mq.size.height * maxHeightFactor;
+    return ExcludeSemantics(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxH),
+          child: AspectRatio(
+            aspectRatio: aspectRatio,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.asset(
+                asset,
+                fit: BoxFit.cover,
+                cacheWidth: (maxH * aspectRatio * mq.devicePixelRatio).ceil(),
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Marka renkleri (görsel paketindeki önerilen tokenlar).
 /// Altın yalnızca dekor/vurgu içindir; küçük metinde kullanılmaz.
 abstract final class BrandColors {

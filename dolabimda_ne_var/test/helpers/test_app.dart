@@ -148,3 +148,15 @@ Future<void> settle(WidgetTester t, {int max = 60}) async {
     if (!t.binding.hasScheduledFrame) break;
   }
 }
+
+/// Ekrandaki görselleri gerçekten çözer (widget testlerinde görüntü çözme
+/// gerçek zamanlı iş gerektirir); golden'ların kararlı olması için.
+Future<void> decodeImages(WidgetTester t) async {
+  await t.runAsync(() async {
+    for (final e in find.byType(Image).evaluate()) {
+      final img = e.widget as Image;
+      await precacheImage(img.image, e);
+    }
+  });
+  await t.pump();
+}

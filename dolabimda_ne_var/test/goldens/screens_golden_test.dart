@@ -151,6 +151,7 @@ void main() {
           await goTo(t, sc.value());
           await t.pump(const Duration(milliseconds: 500));
           await settle(t);
+          await decodeImages(t);
           expect(t.takeException(), isNull);
           await expectLater(
             find.byType(MaterialApp),

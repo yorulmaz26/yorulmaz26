@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
 import '../../../core/auth/auth_service.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/device_prefs.dart';
@@ -13,9 +14,12 @@ import 'auth_flow.dart';
 
 /// Hesap ekranları için ortak çerçeve.
 class _AuthScaffold extends StatelessWidget {
-  const _AuthScaffold({required this.title, required this.children, super.key});
+  const _AuthScaffold(
+      {required this.title, required this.children, this.photo, this.photoAspect = 16 / 9, super.key});
   final String title;
   final List<Widget> children;
+  final String? photo;
+  final double photoAspect;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +41,13 @@ class _AuthScaffold extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
               padding: const EdgeInsets.all(AppSpacing.m),
-              children: children,
+              children: [
+                if (photo != null) ...[
+                  BrandPhoto(photo!, aspectRatio: photoAspect, maxHeightFactor: 0.22),
+                  const SizedBox(height: AppSpacing.m),
+                ],
+                ...children,
+              ],
             ),
           ),
         ),
@@ -219,6 +229,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final auth = ref.watch(authServiceProvider);
     return _AuthScaffold(
       key: const Key('sign_in_screen'),
+      photo: BrandPhotos.authSignIn,
       title: context.tr('feature.auth_sign_in'),
       children: [
         if (!auth.isConfigured)
@@ -349,6 +360,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final auth = ref.watch(authServiceProvider);
     return _AuthScaffold(
       key: const Key('sign_up_screen'),
+      photo: BrandPhotos.authSignUp,
       title: context.tr('feature.auth_sign_up'),
       children: [
         if (!auth.isConfigured)
@@ -509,11 +521,10 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
     final t = Theme.of(context).textTheme;
     return _AuthScaffold(
       key: const Key('verify_screen'),
+      photo: BrandPhotos.authVerify,
+      photoAspect: 1,
       title: context.tr('feature.auth_verify'),
       children: [
-        Icon(AppIcon.of('mail'),
-            size: AppSizes.iconXl, color: AppTokens.of(context).palette.primary),
-        const SizedBox(height: AppSpacing.m),
         Text(
           context.tr('auth.verify.body', {'email': user?.email ?? ''}),
           style: t.bodyLarge,
@@ -606,6 +617,8 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     final auth = ref.watch(authServiceProvider);
     return _AuthScaffold(
       key: const Key('reset_screen'),
+      photo: BrandPhotos.authReset,
+      photoAspect: 1,
       title: context.tr('feature.auth_reset'),
       children: [
         if (!auth.isConfigured)

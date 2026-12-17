@@ -11,18 +11,6 @@ import 'package:material_ui/material_ui.dart';
 import '../helpers/fake_auth.dart';
 import '../helpers/test_app.dart';
 
-/// Ekrandaki marka görsellerini gerçekten çözer (widget testlerinde görüntü
-/// çözme gerçek zamanlı iş gerektirir).
-Future<void> _decodeImages(WidgetTester t) async {
-  await t.runAsync(() async {
-    for (final e in find.byType(Image).evaluate()) {
-      final img = e.widget as Image;
-      await precacheImage(img.image, e);
-    }
-  });
-  await t.pump();
-}
-
 void main() {
   for (final theme in ['light', 'dark']) {
     testWidgets('açılış – nötr $theme', (t) async {
@@ -39,7 +27,7 @@ void main() {
           overrides: env.overrides, child: const DolabimdaNeVarApp()));
       await t.pump();
       expect(find.byKey(const Key('splash_screen')), findsOneWidget);
-      await _decodeImages(t);
+      await decodeImages(t);
       final img = t.widget<Image>(find.byKey(const Key('brand_logo')));
       expect(img.fit, BoxFit.contain);
       await expectLater(find.byType(MaterialApp),
@@ -55,7 +43,7 @@ void main() {
           prefs: onboardedPrefs(theme: theme),
           auth: FakeAuthService(),
           initialLocation: '/profile/support');
-      await _decodeImages(t);
+      await decodeImages(t);
       final logo = find.byKey(const Key('support_brand_logo'));
       expect(logo, findsOneWidget);
       final box = t.getSize(logo);

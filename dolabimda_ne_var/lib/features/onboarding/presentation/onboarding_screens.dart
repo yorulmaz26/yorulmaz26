@@ -109,9 +109,8 @@ class LanguageScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.m),
               children: [
                 const SizedBox(height: AppSpacing.l),
-                Icon(AppIcon.of('language'),
-                    size: AppSizes.iconXl,
-                    color: AppTokens.of(context).palette.primary),
+                const BrandPhoto(BrandPhotos.onbLanguage,
+                    aspectRatio: 1, maxHeightFactor: 0.24),
                 const SizedBox(height: AppSpacing.m),
                 Semantics(
                   header: true,
@@ -163,9 +162,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   int _page = 0;
 
   static const _pages = [
-    (Icons.checkroom_rounded, 'onb.page1.title', 'onb.page1.body'),
-    (Icons.style_rounded, 'onb.page2.title', 'onb.page2.body'),
-    (Icons.calendar_month_rounded, 'onb.page3.title', 'onb.page3.body'),
+    (BrandPhotos.onbPage1, 'onb.page1.title', 'onb.page1.body'),
+    (BrandPhotos.onbPage2, 'onb.page2.title', 'onb.page2.body'),
+    (BrandPhotos.onbPage3, 'onb.page3.title', 'onb.page3.body'),
   ];
 
   @override
@@ -205,15 +204,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     padding: const EdgeInsets.all(AppSpacing.l),
                     child: Column(
                       children: [
-                        const SizedBox(height: AppSpacing.xl),
-                        Container(
-                          width: 120,
-                          height: 120,
-                          decoration: BoxDecoration(
-                              color: pal.primaryContainer,
-                              borderRadius: AppRadius.lgAll),
-                          child: Icon(p.$1, size: 64, color: pal.onPrimaryContainer),
-                        ),
+                        BrandPhoto(p.$1, aspectRatio: 4 / 5, maxHeightFactor: 0.42),
                         const SizedBox(height: AppSpacing.l),
                         Semantics(
                           header: true,
@@ -296,8 +287,9 @@ class AuthChoiceScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.all(AppSpacing.m),
               children: [
-                const SizedBox(height: AppSpacing.xl),
-                Icon(Icons.checkroom_rounded, size: 64, color: pal.primary),
+                const SizedBox(height: AppSpacing.m),
+                const BrandPhoto(BrandPhotos.welcomeAuth,
+                    aspectRatio: 4 / 5, maxHeightFactor: 0.3),
                 const SizedBox(height: AppSpacing.m),
                 Semantics(
                   header: true,
@@ -456,6 +448,9 @@ class _StylePrefsScreenState extends ConsumerState<StylePrefsScreen> {
             child: ListView(
               padding: const EdgeInsets.all(AppSpacing.m),
               children: [
+                const BrandPhoto(BrandPhotos.onbStyle,
+                    aspectRatio: 1, maxHeightFactor: 0.2),
+                const SizedBox(height: AppSpacing.m),
                 Text(context.tr('onb.style.intro'), style: t.bodyMedium),
                 SectionHeader(context.tr('onb.style.gender')),
                 Text(context.tr('onb.style.gender_note'), style: t.bodySmall),
