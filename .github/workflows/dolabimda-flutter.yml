@@ -24,6 +24,8 @@ jobs:
   android:
     name: Analiz, testler, APK + AAB
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -86,6 +88,21 @@ jobs:
             dolabimda_ne_var/build/app/outputs/flutter-apk/app-release.apk
             dolabimda_ne_var/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
+      # Test APK'sı ön yayın (pre-release) olarak; yalnızca elle tetiklenince
+      # veya geliştirme dalına gönderimde. Play'e yüklenecek AAB eklenmez.
+      - name: Test APK'sını ön yayına ekle
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: dolabimda-v1.0.0-test
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/dolabimda-ne-var-1.0.0-test.apk"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
+              --title "Dolabımda Ne Var? 1.0.0 (test APK)" \
+              --notes "Test amaçlı APK (imza: ${SIGNED}). Play Console'a yüklenecek sürüm değildir."
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP/dolabimda-ne-var-1.0.0-test.apk" --clobber
 
   integration:
     name: Entegrasyon testleri (Android emülatör)
