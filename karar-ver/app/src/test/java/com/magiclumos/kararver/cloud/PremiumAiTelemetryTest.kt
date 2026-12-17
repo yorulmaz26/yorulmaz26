@@ -29,9 +29,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
 /** Satın alma (sunucu doğrulamalı), AI onay/sınırları ve telemetri gizliliği. */
 @RunWith(AndroidJUnit4::class)
+@Config(sdk = [35])
 class PremiumAiTelemetryTest {
     @get:Rule val main = MainDispatcherRule()
     private val backend = FakeBackend()

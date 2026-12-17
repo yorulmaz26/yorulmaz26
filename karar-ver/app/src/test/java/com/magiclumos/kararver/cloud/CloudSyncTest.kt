@@ -16,10 +16,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 import java.util.concurrent.atomic.AtomicLong
 
 /** Senkronizasyon: iki cihaz, çakışmalar, silme/düzenleme, bağlantı kopması, onay ve hesap değişimi. */
 @RunWith(AndroidJUnit4::class)
+@Config(sdk = [35])
 class CloudSyncTest {
     private lateinit var backend: FakeBackend
     private val time = AtomicLong(1_800_000_000_000L)
