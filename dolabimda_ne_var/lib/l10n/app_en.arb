@@ -1926,6 +1926,10 @@
   "@commonOptional": {
     "description": "key: common.optional"
   },
+  "commonPremiumBadge": "Premium",
+  "@commonPremiumBadge": {
+    "description": "key: common.premium_badge"
+  },
   "commonRequired": "Required field",
   "@commonRequired": {
     "description": "key: common.required"
@@ -1957,6 +1961,10 @@
   "commonToday": "Today",
   "@commonToday": {
     "description": "key: common.today"
+  },
+  "commonUnavailableShort": "Unavailable",
+  "@commonUnavailableShort": {
+    "description": "key: common.unavailable_short"
   },
   "commonUndo": "Undo",
   "@commonUndo": {

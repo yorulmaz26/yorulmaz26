@@ -51,6 +51,7 @@ class ShoppingScreen extends ConsumerWidget {
                 label: context.tr(analyze.labelKey),
                 description: context.tr(analyze.descKey!),
                 comingSoon: !reg.isAvailable(analyze.featureId),
+                availability: reg.availabilityOf(analyze.featureId),
                 photo: BrandPhotos.homeShoppingAnalyze,
                 onTap: () => context.push(analyze.route),
               ),

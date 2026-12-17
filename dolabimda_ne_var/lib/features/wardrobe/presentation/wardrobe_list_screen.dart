@@ -566,6 +566,7 @@ class _WardrobeTools extends ConsumerWidget {
         icon: AppIcon.of(d.iconToken),
         label: context.tr(d.labelKey),
         comingSoon: avail != FeatureAvailability.available,
+        availability: avail,
         photo: BrandPhotos.byFeature[id],
         onTap: () => context.push(d.route),
       );

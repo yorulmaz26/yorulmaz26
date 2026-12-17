@@ -2,6 +2,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../flags/feature_registry.dart';
 import '../localization/l10n.dart';
 import 'app_tokens.dart';
 import 'brand.dart';
@@ -259,9 +260,24 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// "Yakında" rozeti. Premium rozetinden görsel olarak farklıdır.
+/// Kartın durum rozeti metni. "Yakında" yalnızca henüz yayınlanmamış
+/// özellik içindir; kodu hazır olup sunucu/sağlayıcı bekleyen özellik
+/// "Şu an kapalı", Premium gerektiren "Premium" gösterir (V3 sözleşmesi:
+/// servis kesintisinde "Yakında" değil gerçek durum).
+String availabilityBadgeText(BuildContext context, FeatureAvailability? a) =>
+    switch (a) {
+      FeatureAvailability.temporarilyUnavailable =>
+        context.tr('common.unavailable_short'),
+      FeatureAvailability.premiumRequired => context.tr('common.premium_badge'),
+      _ => context.tr('common.coming_soon'),
+    };
+
+/// Durum rozeti ("Yakında" / "Şu an kapalı" / "Premium").
 class ComingSoonBadge extends StatelessWidget {
-  const ComingSoonBadge({super.key});
+  const ComingSoonBadge({super.key, this.availability});
+
+  /// Boşsa "Yakında".
+  final FeatureAvailability? availability;
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +291,9 @@ class ComingSoonBadge extends StatelessWidget {
         border: Border.all(color: p.outline.withValues(alpha: 0.5)),
       ),
       child: Text(
-        context.tr('common.coming_soon'),
+        availabilityBadgeText(context, availability),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: Theme.of(context)
             .textTheme
             .labelSmall
@@ -295,7 +313,11 @@ class FeatureCard extends StatelessWidget {
     this.comingSoon = false,
     this.description,
     this.photo,
+    this.availability,
   });
+
+  /// Rozet metni için gerçek durum (yakında / şu an kapalı / premium).
+  final FeatureAvailability? availability;
 
   final IconData icon;
   final String label;
@@ -312,7 +334,7 @@ class FeatureCard extends StatelessWidget {
     final p = tokens.palette;
     final t = Theme.of(context).textTheme;
     final semantic = comingSoon
-        ? '$label, ${context.tr('common.coming_soon')}'
+        ? '$label, ${availabilityBadgeText(context, availability)}'
         : label;
     // Tüm durumlarda aynı ölçü; büyük yazı ölçeğinde taşmamak için yükseklik
     // alt sınırdır (1.0 ölçekte tam olarak featureCardHeight).
@@ -342,8 +364,15 @@ class FeatureCard extends StatelessWidget {
                     child: Icon(icon,
                         color: comingSoon ? p.textSecondary : p.onPrimaryContainer),
                   ),
-                const Spacer(),
-                if (comingSoon) const ComingSoonBadge(),
+                const SizedBox(width: AppSpacing.s),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: comingSoon
+                        ? ComingSoonBadge(availability: availability)
+                        : const SizedBox.shrink(),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: AppSpacing.s),

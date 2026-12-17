@@ -33,9 +33,10 @@ class FeatureTile extends ConsumerWidget {
     final d = reg.byId(featureId);
     final soon = !reg.isAvailable(featureId);
     final label = context.tr(d.labelKey);
+    final avail = reg.availabilityOf(featureId);
     return Semantics(
       button: true,
-      label: soon ? '$label, ${context.tr('common.coming_soon')}' : label,
+      label: soon ? '$label, ${availabilityBadgeText(context, avail)}' : label,
       excludeSemantics: true,
       child: ListTile(
         key: Key('tile_$featureId'),
@@ -47,7 +48,7 @@ class FeatureTile extends ConsumerWidget {
         },
         title: Text(label),
         trailing: soon
-            ? const ComingSoonBadge()
+            ? ComingSoonBadge(availability: avail)
             : const Icon(Icons.chevron_right_rounded),
         onTap: () {
           if (d.tab == AppTab.profile && d.inShell) {

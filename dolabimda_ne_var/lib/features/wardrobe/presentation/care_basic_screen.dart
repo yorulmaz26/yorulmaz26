@@ -163,6 +163,7 @@ class CareBasicScreen extends ConsumerWidget {
                     photo: BrandPhotos.byFeature[d.featureId],
                     label: context.tr(d.labelKey),
                     comingSoon: !reg.isAvailable(d.featureId),
+                    availability: reg.availabilityOf(d.featureId),
                     onTap: () => context.push(d.route),
                   );
                 },

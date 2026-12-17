@@ -66,6 +66,7 @@ class ToolGrid extends ConsumerWidget {
               label: context.tr(d.labelKey),
               description: d.descKey == null ? null : context.tr(d.descKey!),
               comingSoon: !reg.isAvailable(d.featureId),
+              availability: reg.availabilityOf(d.featureId),
               photo: BrandPhotos.byFeature[d.featureId],
               onTap: () => openFeature(context, d, from: from),
             );

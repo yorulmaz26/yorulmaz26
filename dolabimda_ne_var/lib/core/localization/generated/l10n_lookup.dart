@@ -437,6 +437,7 @@ const Map<String, L10nGetter> l10nLookup = {
   'common.not_calculable': _commonNotCalculable,
   'common.notifications': _commonNotifications,
   'common.optional': _commonOptional,
+  'common.premium_badge': _commonPremiumBadge,
   'common.required': _commonRequired,
   'common.retry': _commonRetry,
   'common.save': _commonSave,
@@ -445,6 +446,7 @@ const Map<String, L10nGetter> l10nLookup = {
   'common.see_all': _commonSeeAll,
   'common.skip': _commonSkip,
   'common.today': _commonToday,
+  'common.unavailable_short': _commonUnavailableShort,
   'common.undo': _commonUndo,
   'common.unknown': _commonUnknown,
   'common.yes': _commonYes,
@@ -2170,6 +2172,7 @@ String _commonNone(AppLocalizations l, Map<String, Object?> a) => l.commonNone;
 String _commonNotCalculable(AppLocalizations l, Map<String, Object?> a) => l.commonNotCalculable;
 String _commonNotifications(AppLocalizations l, Map<String, Object?> a) => l.commonNotifications;
 String _commonOptional(AppLocalizations l, Map<String, Object?> a) => l.commonOptional;
+String _commonPremiumBadge(AppLocalizations l, Map<String, Object?> a) => l.commonPremiumBadge;
 String _commonRequired(AppLocalizations l, Map<String, Object?> a) => l.commonRequired;
 String _commonRetry(AppLocalizations l, Map<String, Object?> a) => l.commonRetry;
 String _commonSave(AppLocalizations l, Map<String, Object?> a) => l.commonSave;
@@ -2178,6 +2181,7 @@ String _commonSearch(AppLocalizations l, Map<String, Object?> a) => l.commonSear
 String _commonSeeAll(AppLocalizations l, Map<String, Object?> a) => l.commonSeeAll;
 String _commonSkip(AppLocalizations l, Map<String, Object?> a) => l.commonSkip;
 String _commonToday(AppLocalizations l, Map<String, Object?> a) => l.commonToday;
+String _commonUnavailableShort(AppLocalizations l, Map<String, Object?> a) => l.commonUnavailableShort;
 String _commonUndo(AppLocalizations l, Map<String, Object?> a) => l.commonUndo;
 String _commonUnknown(AppLocalizations l, Map<String, Object?> a) => l.commonUnknown;
 String _commonYes(AppLocalizations l, Map<String, Object?> a) => l.commonYes;

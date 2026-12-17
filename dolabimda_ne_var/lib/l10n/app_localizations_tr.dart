@@ -1461,6 +1461,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonOptional => 'İsteğe bağlı';
 
   @override
+  String get commonPremiumBadge => 'Premium';
+
+  @override
   String get commonRequired => 'Zorunlu alan';
 
   @override
@@ -1483,6 +1486,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commonToday => 'Bugün';
+
+  @override
+  String get commonUnavailableShort => 'Şu an kapalı';
 
   @override
   String get commonUndo => 'Geri al';

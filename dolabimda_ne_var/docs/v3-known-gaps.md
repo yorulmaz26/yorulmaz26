@@ -43,6 +43,7 @@ kapanması için kimin ne yapması gerektiği yazılıdır.
 | D2 | Dar ekranda (360 dp) uzun İspanyolca/Almanca araç etiketi iki satıra kayınca kart 16 px taşıyordu | `test/regression/v3_matrix_test.dart` (es/detailed) | Kart ölçüsü sabit; etiket iki satıra kayarsa açıklama satırı gizlenir |
 | D3 | Android bildirim kanalı adı sistem ayarlarında her dilde İngilizce görünüyordu | Kod incelemesi | Kanal adı/açıklaması uygulama diline göre (6 dil) |
 | D4 | İtalyancada "Brand" çevrilmemişti | ARB denetimi | "Marca" |
+| D5 | Kodu hazır olup sunucu bekleyen özellik kartları (stil asistanı, sanal deneme, anket, çift kombini…) "Yakında" rozeti gösteriyordu; sözleşme servis kesintisinde "Yakında" değil gerçek durumu ister | Kullanıcı cihaz ekran görüntüsü | Kart/satır rozeti gerçek durumu gösterir: "Şu an kapalı" (6 dil), Premium gerektiren "Premium", yalnızca yayınlanmamış olan "Yakında". Test: `test/core/availability_badge_test.dart` |
 
 Performans ve güvenlik kollarında bulunan diğer maddeler ilgili raporlardadır:
 `docs/v3-performance-report.md`, `docs/v3-security-and-ai-cost.md`.

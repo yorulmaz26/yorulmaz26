@@ -148,6 +148,7 @@ class StatsBasicScreen extends ConsumerWidget {
               label: context.tr(adv.labelKey),
               description: context.tr(adv.descKey!),
               comingSoon: !reg.isAvailable(adv.featureId),
+              availability: reg.availabilityOf(adv.featureId),
               photo: BrandPhotos.byFeature[adv.featureId],
               onTap: () => context.push(adv.route),
             ),

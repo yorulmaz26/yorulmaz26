@@ -1474,6 +1474,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonOptional => 'Facultatif';
 
   @override
+  String get commonPremiumBadge => 'Premium';
+
+  @override
   String get commonRequired => 'Champ obligatoire';
 
   @override
@@ -1496,6 +1499,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonToday => 'Aujourd\'hui';
+
+  @override
+  String get commonUnavailableShort => 'Indisponible';
 
   @override
   String get commonUndo => 'Annuler';

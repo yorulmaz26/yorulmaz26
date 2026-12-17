@@ -2677,6 +2677,12 @@ abstract class AppLocalizations {
   /// **'Optional'**
   String get commonOptional;
 
+  /// key: common.premium_badge
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get commonPremiumBadge;
+
   /// key: common.required
   ///
   /// In en, this message translates to:
@@ -2724,6 +2730,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get commonToday;
+
+  /// key: common.unavailable_short
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get commonUnavailableShort;
 
   /// key: common.undo
   ///

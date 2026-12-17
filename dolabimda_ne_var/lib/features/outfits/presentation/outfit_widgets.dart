@@ -214,6 +214,7 @@ class RegistryFeatureCard extends ConsumerWidget {
       label: context.tr(d.labelKey),
       description: d.descKey == null || soon ? null : context.tr(d.descKey!),
       comingSoon: soon,
+      availability: reg.availabilityOf(featureId),
       photo: BrandPhotos.byFeature[featureId],
       onTap: () => context.push(d.route),
     );
