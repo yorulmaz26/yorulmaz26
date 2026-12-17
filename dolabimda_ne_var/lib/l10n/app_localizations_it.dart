@@ -2297,6 +2297,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureStyleWorldFollowingDesc => 'Post delle persone che segui.';
 
   @override
+  String get featureStyleWorldGlobal => 'Impostazioni Esplora globale';
+
+  @override
+  String get featureStyleWorldGlobalDesc =>
+      'Scegli tendenze locali o globali per paese, stagione e valuta.';
+
+  @override
   String get featureStyleWorldLineage => 'Genealogia dell\'outfit';
 
   @override
@@ -2944,6 +2951,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get moodTitle => 'Umore';
+
+  @override
+  String get notifChannelReminders => 'Promemoria';
+
+  @override
+  String get notifChannelRemindersDesc =>
+      'Promemoria per i piani outfit e lo stile del giorno';
 
   @override
   String get notifClear => 'Cancella tutto';
@@ -4800,6 +4814,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get supportNoMailApp => 'Impossibile aprire un\'app di posta.';
 
   @override
+  String get supportNotConfigured =>
+      'Per questa build non è ancora stato impostato un indirizzo email di supporto. Puoi usare il contatto dello sviluppatore nella pagina dello store.';
+
+  @override
   String supportVersion(Object v) {
     return 'Versione: $v';
   }
@@ -4822,7 +4840,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get swComment => 'Commenta';
 
   @override
-  String get swFieldBrand => 'Brand';
+  String get swFieldBrand => 'Marca';
 
   @override
   String get swFieldPhoto => 'Foto';
@@ -5616,7 +5634,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get wardrobeFilterSort => 'Ordina per';
 
   @override
-  String get wardrobeFormBrand => 'Brand';
+  String get wardrobeFormBrand => 'Marca';
 
   @override
   String get wardrobeFormCategory => 'Categoria';

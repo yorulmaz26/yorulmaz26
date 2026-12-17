@@ -73,7 +73,10 @@ void main() {
       ]));
       final r = await svc().ask('  ne giysem  ', locale: 'tr', owned: {'g1', 'g2'});
       expect(r.kind, ChatOutcomeKind.remote);
-      expect(backend.calls.single.$2, {'text': 'ne giysem', 'locale': 'tr'});
+      final sent = Map.of(backend.calls.single.$2);
+      // Yeniden denemede çift ücretlendirmeyi önleyen tek kullanımlık istek kimliği.
+      expect(sent.remove('requestId'), isA<String>().having((s) => s.length, 'len', greaterThanOrEqualTo(8)));
+      expect(sent, {'text': 'ne giysem', 'locale': 'tr'});
       final a = r.answer!;
       expect(a.outfits, hasLength(1));
       expect(a.outfits.single.garmentIds, ['g1', 'g2']);

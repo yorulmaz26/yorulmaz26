@@ -74,6 +74,7 @@ abstract final class AppIcon {
     'sync': Icons.cloud_sync_outlined,
     'premium': Icons.workspace_premium_outlined,
     'language': Icons.translate_rounded,
+    'globe': Icons.public_rounded,
   };
 
   static IconData of(String token) => _map[token] ?? Icons.circle_outlined;

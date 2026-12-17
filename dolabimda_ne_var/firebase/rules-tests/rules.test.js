@@ -260,3 +260,40 @@ test('yetenek belgesi oturumlu kullanıcıya okunur, kimse yazamaz; diğer confi
   await assertFails(setDoc(doc(alice(), 'config/capabilities'), { ai: true }));
   await assertFails(getDoc(doc(alice(), 'config/quotas')));
 });
+
+// ── V3 güvenlik ──
+test('V3: AI önbelleği, istek işaretleri, bütçe ve kullanım günlüğü istemciye kapalı', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const f = ctx.firestore();
+    await setDoc(doc(f, 'users/alice/aiCache/k1'), { answer: { reply: 'x' } });
+    await setDoc(doc(f, 'users/alice/aiRequests/r1'), { status: 'done' });
+    await setDoc(doc(f, 'users/alice/aiUsageLog/l1'), { feature: 'chat' });
+    await setDoc(doc(f, 'system/aiBudget/days/2026-12-17'), { spentCents: 1 });
+  });
+  for (const p of ['users/alice/aiCache/k1', 'users/alice/aiRequests/r1', 'users/alice/aiUsageLog/l1']) {
+    await assertFails(getDoc(doc(alice(), p)));
+    await assertFails(setDoc(doc(alice(), p), { x: 1 }));
+  }
+  await assertFails(getDoc(doc(alice(), 'system/aiBudget/days/2026-12-17')));
+  await assertFails(setDoc(doc(alice(), 'system/aiBudget/days/2026-12-17'), { spentCents: 0 }));
+});
+
+test('V3 Storage: deneme girdisi yalnız JPEG ve ≤ 4 MB', async () => {
+  const s = env.authenticatedContext('alice').storage();
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0]);
+  await assertSucceeds(uploadBytes(ref(s, 'users/alice/tryon/j2/input.jpg'), jpeg, { contentType: 'image/jpeg' }));
+  await assertFails(uploadBytes(ref(s, 'users/alice/tryon/j3/input.jpg'), jpeg, { contentType: 'image/png' }));
+  const big = new Uint8Array(4 * 1024 * 1024 + 1);
+  await assertFails(uploadBytes(ref(s, 'users/alice/tryon/j4/input.jpg'), big, { contentType: 'image/jpeg' }));
+});
+
+test('V3 Storage: veri dışa aktarımı yalnız sahibine okunur, istemci yazamaz', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await uploadBytes(ref(ctx.storage(), 'users/alice/exports/e.json'), new Uint8Array([123, 125]),
+      { contentType: 'application/json' });
+  });
+  await assertSucceeds(getBytes(ref(env.authenticatedContext('alice').storage(), 'users/alice/exports/e.json')));
+  await assertFails(getBytes(ref(env.authenticatedContext('bob').storage(), 'users/alice/exports/e.json')));
+  await assertFails(uploadBytes(ref(env.authenticatedContext('alice').storage(), 'users/alice/exports/x.json'),
+    new Uint8Array([1]), { contentType: 'application/json' }));
+});

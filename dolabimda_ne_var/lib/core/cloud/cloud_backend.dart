@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'app_check.dart';
 
 /// Sunucu çağrısı hatası. [code], Cloud Functions'ın döndürdüğü makine
 /// kodudur (ör. `ai_not_configured`, `quota_exhausted`, `ai_consent_required`)
@@ -56,8 +57,11 @@ class FirebaseCloudBackend implements CloudBackend {
   final FirebaseFirestore _firestore;
 
   /// Firebase başlatıldıysa gerçek arka uç, değilse kullanılamaz arka uç.
-  static CloudBackend createIfInitialized() =>
-      Firebase.apps.isEmpty ? const UnavailableCloudBackend() : FirebaseCloudBackend();
+  static CloudBackend createIfInitialized() {
+    if (Firebase.apps.isEmpty) return const UnavailableCloudBackend();
+    activateAppCheckOnce();
+    return FirebaseCloudBackend();
+  }
 
   @override
   bool get available => true;

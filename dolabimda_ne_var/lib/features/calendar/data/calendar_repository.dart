@@ -97,7 +97,10 @@ class CalendarRepository {
           ..orderBy([(p) => OrderingTerm.asc(p.localDate)]))
         .get();
     if (rows.isEmpty) return const [];
-    final outfits = {for (final o in await _outfits.all()) o.id: o};
+    final outfits = {
+      for (final o in await _outfits.byIds({for (final p in rows) ?p.outfitId}))
+        o.id: o
+    };
     return rows.map((p) {
       final snap = decodeMap(p.outfitSnapshot);
       return PlanView(

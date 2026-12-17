@@ -1,3 +1,4 @@
+import { requireNotRevoked } from './session';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { bucket, db } from './admin';
@@ -148,6 +149,7 @@ export const transferOwnership = onCall({ enforceAppCheck: ENFORCE_APP_CHECK }, 
   const data = obj(req.data);
   const fid = reqString(data, 'familyId', 64, ID_RE);
   const to = reqString(data, 'toUid', 128);
+  await requireNotRevoked(req, uid);
   await db().runTransaction(async (tx) => {
     const fam = await tx.get(famRef(fid));
     const members = fam.get('members') as Record<string, Role> | undefined;

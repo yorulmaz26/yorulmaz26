@@ -31,3 +31,21 @@ export const WEATHER_PROVIDER = defineString('WEATHER_PROVIDER', { default: '' }
 export function csv(v: string): string[] {
   return v.split(',').map((s) => s.trim()).filter(Boolean);
 }
+
+// ── V3 cost controls ──
+/** Output-token cap per chat call (keep small; answers are short JSON). */
+export const AI_MAX_OUTPUT_TOKENS = defineInt('AI_MAX_OUTPUT_TOKENS', { default: 900 });
+/** Max serialized wardrobe facts sent per call (characters ≈ input tokens × 4). */
+export const AI_MAX_FACT_CHARS = defineInt('AI_MAX_FACT_CHARS', { default: 16000 });
+/** Identical-request cache lifetime (hours); 0 disables the cache. */
+export const AI_CACHE_TTL_HOURS = defineInt('AI_CACHE_TTL_HOURS', { default: 6 });
+/**
+ * Global daily AI spending cap in US cents (all users). 0 disables paid AI calls.
+ * The per-call costs below are publisher ESTIMATES from the provider's price
+ * list; update them when the model or price changes.
+ */
+export const AI_DAILY_BUDGET_CENTS = defineInt('AI_DAILY_BUDGET_CENTS', { default: 500 });
+export const AI_COST_CENTS_CHAT = defineInt('AI_COST_CENTS_CHAT', { default: 1 });
+export const AI_COST_CENTS_TRYON = defineInt('AI_COST_CENTS_TRYON', { default: 10 });
+/** Try-on input upload limit (bytes); the app downsizes to ≤1536 px JPEG before upload. */
+export const TRYON_MAX_INPUT_BYTES = defineInt('TRYON_MAX_INPUT_BYTES', { default: 4 * 1024 * 1024 });

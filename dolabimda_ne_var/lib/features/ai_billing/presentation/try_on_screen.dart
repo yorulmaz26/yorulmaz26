@@ -117,7 +117,7 @@ class _TryOnScreenState extends ConsumerState<TryOnScreen> {
                   if (_photo != null)
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: Image.file(File(_photo!), height: 180, fit: BoxFit.cover,
+                      child: Image.file(File(_photo!), height: 180, fit: BoxFit.cover, cacheHeight: 540,
                           errorBuilder: (_, _, _) => const SizedBox(height: 40)),
                     ),
                   AppButton(

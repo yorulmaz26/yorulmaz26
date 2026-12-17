@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/app_providers.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/config/env.dart';
+import '../../ai_billing/presentation/ai_widgets.dart' show NoteCard;
 import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/coming_soon_screen.dart';
 import '../../../core/design_system/components.dart';
@@ -890,23 +891,30 @@ class SupportScreen extends StatelessWidget {
               ),
             ),
           ),
-          Text(context.tr('support.intro')),
-          const SizedBox(height: AppSpacing.m),
-          AppButton(
-            key: const Key('support_email'),
-            icon: Icons.mail_outline_rounded,
-            label: Env.supportEmail,
-            onPressed: () async {
-              final ok = await launchUrl(Uri(
-                scheme: 'mailto',
-                path: Env.supportEmail,
-                queryParameters: {'subject': context.tr('app.name')},
-              ));
-              if (!ok && context.mounted) {
-                showAppSnack(context, context.tr('support.no_mail_app'));
-              }
-            },
-          ),
+          if (Env.supportEmail.isNotEmpty) ...[
+            Text(context.tr('support.intro')),
+            const SizedBox(height: AppSpacing.m),
+          ],
+          if (Env.supportEmail.isEmpty)
+            NoteCard(
+                key: const Key('support_not_configured'),
+                text: context.tr('support.not_configured'))
+          else
+            AppButton(
+              key: const Key('support_email'),
+              icon: Icons.mail_outline_rounded,
+              label: Env.supportEmail,
+              onPressed: () async {
+                final ok = await launchUrl(Uri(
+                  scheme: 'mailto',
+                  path: Env.supportEmail,
+                  queryParameters: {'subject': context.tr('app.name')},
+                ));
+                if (!ok && context.mounted) {
+                  showAppSnack(context, context.tr('support.no_mail_app'));
+                }
+              },
+            ),
           SectionHeader(context.tr('support.faq')),
           for (var i = 1; i <= 4; i++)
             ExpansionTile(

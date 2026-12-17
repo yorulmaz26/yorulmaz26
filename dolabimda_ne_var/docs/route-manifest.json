@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "productVersion": 2,
+  "productVersion": 3,
   "note": "Kaynak: lib/core/flags/feature_registry.dart. Kimlik ve rotalar kalıcıdır.",
   "tabs": [
     "home",
@@ -1056,6 +1056,20 @@
       "iconToken": "link",
       "labelKey": "feature.style_world_affiliate",
       "descKey": "feature.style_world_affiliate.desc",
+      "minVersion": 3,
+      "entitlement": "free",
+      "inShell": true,
+      "isTool": false,
+      "availabilityV1": "comingSoon"
+    },
+    {
+      "featureId": "style_world_global",
+      "route": "/style-world/global",
+      "tab": "style_world",
+      "parent": "style_world",
+      "iconToken": "globe",
+      "labelKey": "feature.style_world_global",
+      "descKey": "feature.style_world_global.desc",
       "minVersion": 3,
       "entitlement": "free",
       "inShell": true,

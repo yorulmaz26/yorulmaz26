@@ -146,7 +146,7 @@ void main() {
     await t.tap(find.byKey(const Key('chat_send')));
     await settle(t);
     expect(backend.count('styleChat'), 1);
-    expect(backend.calls.last.$2.keys.toSet(), {'text', 'locale'});
+    expect(backend.calls.last.$2.keys.toSet(), {'text', 'locale', 'requestId'}); // fotoğraf/dolap içeriği gönderilmez
     final list = find.descendant(
         of: find.byKey(const Key('chat_list')), matching: find.byType(Scrollable)).first;
     await t.scrollUntilVisible(find.byKey(const Key('chat_outfit_0')), 200, scrollable: list);

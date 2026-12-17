@@ -10,6 +10,7 @@ import 'app/app.dart';
 import 'core/app_providers.dart';
 import 'core/auth/firebase_auth_service.dart';
 import 'core/cloud/cloud_backend.dart';
+import 'core/localization/languages.dart';
 import 'core/notifications/local_notifications.dart';
 import 'core/persistence/database_open.dart';
 import 'core/persistence/device_prefs.dart';
@@ -26,13 +27,17 @@ Future<void> main() async {
   final filesDir = (await getApplicationDocumentsDirectory()).path;
   final db = openAppDatabase();
   final auth = await createAuthService();
-  final notifications = PluginLocalNotifications();
+  final devicePrefs = DevicePrefs(prefs);
+  final notifications = PluginLocalNotifications(
+    languageCode: () => resolveLanguage(devicePrefs.languageCode,
+        fallbackSystem: PlatformDispatcher.instance.locale.languageCode),
+  );
   unawaited(notifications.init());
 
   runApp(
     ProviderScope(
       overrides: [
-        devicePrefsProvider.overrideWithValue(DevicePrefs(prefs)),
+        devicePrefsProvider.overrideWithValue(devicePrefs),
         databaseProvider.overrideWithValue(db),
         appFilesDirProvider.overrideWithValue(filesDir),
         authServiceProvider.overrideWithValue(auth),

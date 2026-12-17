@@ -3,7 +3,7 @@
 const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { initializeApp } = require('firebase/app');
-const { getAuth, connectAuthEmulator, createUserWithEmailAndPassword, signOut } = require('firebase/auth');
+const { getAuth, connectAuthEmulator, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } = require('firebase/auth');
 const { getFunctions, connectFunctionsEmulator, httpsCallable } = require('firebase/functions');
 
 const app = initializeApp({ projectId: 'demo-dolabimda', apiKey: 'demo-key', authDomain: 'localhost' });
@@ -35,5 +35,26 @@ test('family invite → accept → member leaves; honest unconfigured providers;
 
   assert.deepEqual(await call('leaveFamily', { familyId }), { left: true, deleted: false });
   assert.match(await code(call('leaveFamily', { familyId })), /not_member/);
+  assert.deepEqual(await call('deleteAccount', {}), { deleted: true });
+});
+
+test('V3: data export into own folder; sign out everywhere revokes old sessions', async () => {
+  const stamp = Date.now();
+  const email = `export${stamp}@example.com`;
+  await createUserWithEmailAndPassword(auth, email, 'secret123');
+  const uid = auth.currentUser.uid;
+  const ex = await call('exportMyData', {});
+  assert.match(ex.path, new RegExp(`^users/${uid}/exports/export-.*\\.json$`));
+  assert.equal(ex.expiresInDays, 7);
+  // Unknown request ids are validated (no injection into document paths).
+  assert.match(await code(call('styleChat', { text: 'hi', requestId: '../../x' })), /invalid_requestId|ai_consent_required/);
+
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.deepEqual(await call('revokeMySessions', {}), { revoked: true });
+  await new Promise((r) => setTimeout(r, 1500));
+  // The old ID token is still cryptographically valid but sensitive calls refuse it.
+  assert.match(await code(call('exportMyData', {})), /session_revoked|unauthenticated/);
+  await signOut(auth);
+  await signInWithEmailAndPassword(auth, email, 'secret123');
   assert.deepEqual(await call('deleteAccount', {}), { deleted: true });
 });

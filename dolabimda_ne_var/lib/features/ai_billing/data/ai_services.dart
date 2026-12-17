@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:drift/drift.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
@@ -14,6 +15,7 @@ import '../../../core/persistence/database.dart';
 import '../../../core/privacy/consents.dart';
 import '../../../core/util/ids_and_dates.dart';
 import '../domain/ai_models.dart';
+import 'tryon_input.dart';
 
 // ───────────────────────── Rıza aynası ─────────────────────────
 
@@ -115,6 +117,8 @@ class StyleChatService {
     try {
       final r = await backend.call('styleChat', {
         'text': t.length > maxText ? t.substring(0, maxText) : t,
+        // Yeniden denemede aynı istek iki kez ücretlendirilmez (sunucu idempotency).
+        'requestId': newId(),
         'locale': locale,
         if (weather != null && weather.isNotEmpty) 'weather': weather,
       });
@@ -240,7 +244,14 @@ class FirebaseTryOnUploader implements TryOnUploader {
   @override
   Future<void> upload(String uid, String inputId, String localPath) async {
     final ref = FirebaseStorage.instance.ref('users/$uid/tryon/$inputId/input.jpg');
-    await ref.putFile(File(localPath), SettableMetadata(contentType: 'image/jpeg'));
+    // Küçültülmüş, EXIF'siz JPEG yüklenir (maliyet + gizlilik; sunucu da doğrular).
+    final Uint8List bytes;
+    try {
+      bytes = await compute(prepareTryOnInput, await File(localPath).readAsBytes());
+    } on TryOnInputException catch (e) {
+      throw CloudCallError(e.code);
+    }
+    await ref.putData(bytes, SettableMetadata(contentType: 'image/jpeg'));
   }
 
   @override

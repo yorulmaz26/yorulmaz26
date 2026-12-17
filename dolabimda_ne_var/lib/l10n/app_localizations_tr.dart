@@ -2285,6 +2285,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Takip ettiğin kişilerin paylaşımları.';
 
   @override
+  String get featureStyleWorldGlobal => 'Global keşfet ayarları';
+
+  @override
+  String get featureStyleWorldGlobalDesc =>
+      'Ülke, sezon ve para birimine göre yerel veya global trendleri seç.';
+
+  @override
   String get featureStyleWorldLineage => 'Kombin soy ağacı';
 
   @override
@@ -2929,6 +2936,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get moodTitle => 'Hissiyat';
+
+  @override
+  String get notifChannelReminders => 'Hatırlatmalar';
+
+  @override
+  String get notifChannelRemindersDesc =>
+      'Kombin planı ve günlük stil hatırlatmaları';
 
   @override
   String get notifClear => 'Tümünü temizle';
@@ -4767,6 +4781,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get supportNoMailApp => 'E-posta uygulaması açılamadı.';
+
+  @override
+  String get supportNotConfigured =>
+      'Destek e-posta adresi bu derlemede henüz tanımlanmadı. Sorular için uygulamanın mağaza sayfasındaki geliştirici iletişim bilgisini kullanabilirsin.';
 
   @override
   String supportVersion(Object v) {

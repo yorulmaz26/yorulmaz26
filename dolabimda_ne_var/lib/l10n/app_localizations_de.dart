@@ -2305,6 +2305,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beiträge von Personen, denen du folgst.';
 
   @override
+  String get featureStyleWorldGlobal => 'Globale Entdecken-Einstellungen';
+
+  @override
+  String get featureStyleWorldGlobalDesc =>
+      'Wähle lokale oder globale Trends nach Land, Saison und Währung.';
+
+  @override
   String get featureStyleWorldLineage => 'Outfit-Stammbaum';
 
   @override
@@ -2955,6 +2962,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get moodTitle => 'Stimmung';
+
+  @override
+  String get notifChannelReminders => 'Erinnerungen';
+
+  @override
+  String get notifChannelRemindersDesc =>
+      'Erinnerungen an Outfit-Pläne und den Tagesstil';
 
   @override
   String get notifClear => 'Alle löschen';
@@ -4810,6 +4824,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get supportNoMailApp => 'Keine E-Mail-App gefunden.';
+
+  @override
+  String get supportNotConfigured =>
+      'Für diese Version ist noch keine Support-E-Mail-Adresse hinterlegt. Nutze den Entwicklerkontakt auf der Store-Seite der App.';
 
   @override
   String supportVersion(Object v) {

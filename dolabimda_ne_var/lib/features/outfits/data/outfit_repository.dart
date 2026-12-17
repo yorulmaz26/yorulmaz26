@@ -30,12 +30,22 @@ class OutfitRepository {
       .watch()
       .map((_) {});
 
-  Future<List<OutfitView>> _load({String? onlyId}) async {
+  /// Bu sayının üstünde referans varsa tek tek sorgu yerine tüm dolap
+  /// okunur (IN listesi büyümez; çoğu kıyafet zaten gerekir).
+  static const _targetedLimit = 400;
+
+  Future<List<OutfitView>> _load({String? onlyId, Iterable<String>? onlyIds}) async {
+    final ids0 = onlyIds?.toSet();
+    if (ids0 != null && ids0.isEmpty) return const [];
     final outfits = await (db.select(db.outfits)
           ..where((o) =>
               o.ownerId.equals(ownerId) &
               o.deletedAt.isNull() &
-              (onlyId == null ? const Constant(true) : o.id.equals(onlyId)))
+              (onlyId != null
+                  ? o.id.equals(onlyId)
+                  : ids0 != null
+                      ? o.id.isIn(ids0)
+                      : const Constant(true)))
           ..orderBy([(o) => OrderingTerm.desc(o.updatedAt)]))
         .get();
     if (outfits.isEmpty) return const [];
@@ -47,8 +57,12 @@ class OutfitRepository {
               i.deletedAt.isNull())
           ..orderBy([(i) => OrderingTerm.asc(i.position)]))
         .get();
+    final refs = {for (final i in items) ?i.garmentId};
     final garments = {
-      for (final g in await _wardrobe.all(includeArchived: true)) g.id: g
+      for (final g in refs.length > _targetedLimit
+          ? await _wardrobe.all(includeArchived: true)
+          : await _wardrobe.byIds(refs))
+        g.id: g
     };
     final byOutfit = <String, List<OutfitItemView>>{};
     for (final i in items) {
@@ -81,6 +95,9 @@ class OutfitRepository {
       _changes().asyncMap((_) async => (await _load(onlyId: id)).firstOrNull);
 
   Future<List<OutfitView>> all() => _load();
+
+  /// Yalnız verilen kombinler (takvim gibi ekranlar tüm listeyi yüklemez).
+  Future<List<OutfitView>> byIds(Iterable<String> ids) => _load(onlyIds: ids);
 
   Future<OutfitView?> byId(String id) async =>
       (await _load(onlyId: id)).firstOrNull;

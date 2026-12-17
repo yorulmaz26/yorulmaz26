@@ -10,5 +10,5 @@ export {
   listMyFamilies,
 } from './family';
 export { closeExpiredPolls, onPollClosed } from './polls';
-export { deleteAccount } from './account';
+export { deleteAccount, revokeMySessions, exportMyData, sweepExpiredData } from './account';
 export { refreshCapabilities, refreshCapabilitiesDaily } from './capabilities';

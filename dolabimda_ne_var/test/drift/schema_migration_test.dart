@@ -12,7 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 ///   UPDATE_SCHEMA=1 flutter test test/drift/schema_migration_test.dart
 ///
-/// (bkz. docs/v2-interfaces-and-migration.md, test/drift/v1_to_v2_migration_test.dart)
+/// (bkz. docs/v2-interfaces-and-migration.md, test/drift/v1_to_v2_migration_test.dart,
+/// test/drift/v3_migration_test.dart)
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
@@ -43,7 +44,7 @@ void main() {
     expect(db.schemaVersion, recordedVersions());
   });
 
-  test('kod şeması, kayıtlı en son şemayla (v2) birebir aynı', () async {
+  test('kod şeması, kayıtlı en son şemayla birebir aynı', () async {
     final db = AppDatabase(NativeDatabase.memory());
     final v = db.schemaVersion;
     await db.close();
@@ -80,7 +81,11 @@ void main() {
       expect(names, contains(t));
     }
     expect(names, containsAll(['idx_garments_owner', 'idx_plans_owner_date',
-        'uq_vote_once', 'idx_sync_status']));
+        'uq_vote_once', 'idx_sync_status',
+        // V3
+        'idx_garments_owner_created', 'idx_wear_owner_garment',
+        'idx_outfits_owner_updated', 'idx_sync_entity', 'idx_garments_sync',
+        'idx_wear_sync', 'idx_outfit_items_sync', 'idx_plans_sync']));
   });
 
   test('giyilme kaydı dedupeKey benzersizdir (idempotency)', () async {

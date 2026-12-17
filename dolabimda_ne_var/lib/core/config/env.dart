@@ -35,8 +35,9 @@ abstract final class Env {
   static const authEmulatorPort =
       int.fromEnvironment('AUTH_EMULATOR_PORT', defaultValue: 9099);
 
-  static const supportEmail = String.fromEnvironment('SUPPORT_EMAIL',
-      defaultValue: 'destek@magiclumos.com');
+  /// Yayıncının gerçek destek adresi (ortam dosyasından). Varsayılan YOK:
+  /// uydurma adres gösterilmez; boşsa Destek ekranı dürüst not gösterir.
+  static const supportEmail = String.fromEnvironment('SUPPORT_EMAIL');
   static const privacyUrl = String.fromEnvironment('PRIVACY_URL');
 
   /// Mağaza abonelik ürün kimlikleri (virgülle ayrılmış). Fiyat/deneme/

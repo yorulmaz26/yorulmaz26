@@ -682,6 +682,8 @@ const Map<String, L10nGetter> l10nLookup = {
   'feature.style_world.desc': _featureStyleWorldDesc,
   'feature.style_world_following': _featureStyleWorldFollowing,
   'feature.style_world_following.desc': _featureStyleWorldFollowingDesc,
+  'feature.style_world_global': _featureStyleWorldGlobal,
+  'feature.style_world_global.desc': _featureStyleWorldGlobalDesc,
   'feature.style_world_lineage': _featureStyleWorldLineage,
   'feature.style_world_lineage.desc': _featureStyleWorldLineageDesc,
   'feature.style_world_post': _featureStyleWorldPost,
@@ -868,6 +870,8 @@ const Map<String, L10nGetter> l10nLookup = {
   'mood.sporty': _moodSporty,
   'mood.sporty.desc': _moodSportyDesc,
   'mood.title': _moodTitle,
+  'notif.channel.reminders': _notifChannelReminders,
+  'notif.channel.reminders_desc': _notifChannelRemindersDesc,
   'notif.clear': _notifClear,
   'notif.clear.confirm': _notifClearConfirm,
   'notif.empty.body': _notifEmptyBody,
@@ -1411,6 +1415,7 @@ const Map<String, L10nGetter> l10nLookup = {
   'support.faq.q4': _supportFaqQ4,
   'support.intro': _supportIntro,
   'support.no_mail_app': _supportNoMailApp,
+  'support.not_configured': _supportNotConfigured,
   'support.version': _supportVersion,
   'sw.affiliate.disclosure': _swAffiliateDisclosure,
   'sw.brand.placeholder_body': _swBrandPlaceholderBody,
@@ -2410,6 +2415,8 @@ String _featureStyleWorldCreatorDesc(AppLocalizations l, Map<String, Object?> a)
 String _featureStyleWorldDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldDesc;
 String _featureStyleWorldFollowing(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldFollowing;
 String _featureStyleWorldFollowingDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldFollowingDesc;
+String _featureStyleWorldGlobal(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldGlobal;
+String _featureStyleWorldGlobalDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldGlobalDesc;
 String _featureStyleWorldLineage(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldLineage;
 String _featureStyleWorldLineageDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldLineageDesc;
 String _featureStyleWorldPost(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldPost;
@@ -2596,6 +2603,8 @@ String _moodRomanticDesc(AppLocalizations l, Map<String, Object?> a) => l.moodRo
 String _moodSporty(AppLocalizations l, Map<String, Object?> a) => l.moodSporty;
 String _moodSportyDesc(AppLocalizations l, Map<String, Object?> a) => l.moodSportyDesc;
 String _moodTitle(AppLocalizations l, Map<String, Object?> a) => l.moodTitle;
+String _notifChannelReminders(AppLocalizations l, Map<String, Object?> a) => l.notifChannelReminders;
+String _notifChannelRemindersDesc(AppLocalizations l, Map<String, Object?> a) => l.notifChannelRemindersDesc;
 String _notifClear(AppLocalizations l, Map<String, Object?> a) => l.notifClear;
 String _notifClearConfirm(AppLocalizations l, Map<String, Object?> a) => l.notifClearConfirm;
 String _notifEmptyBody(AppLocalizations l, Map<String, Object?> a) => l.notifEmptyBody;
@@ -3139,6 +3148,7 @@ String _supportFaqQ3(AppLocalizations l, Map<String, Object?> a) => l.supportFaq
 String _supportFaqQ4(AppLocalizations l, Map<String, Object?> a) => l.supportFaqQ4;
 String _supportIntro(AppLocalizations l, Map<String, Object?> a) => l.supportIntro;
 String _supportNoMailApp(AppLocalizations l, Map<String, Object?> a) => l.supportNoMailApp;
+String _supportNotConfigured(AppLocalizations l, Map<String, Object?> a) => l.supportNotConfigured;
 String _supportVersion(AppLocalizations l, Map<String, Object?> a) => l.supportVersion(a['v'] ?? '');
 String _swAffiliateDisclosure(AppLocalizations l, Map<String, Object?> a) => l.swAffiliateDisclosure;
 String _swBrandPlaceholderBody(AppLocalizations l, Map<String, Object?> a) => l.swBrandPlaceholderBody;

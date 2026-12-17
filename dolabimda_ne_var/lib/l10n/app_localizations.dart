@@ -4147,6 +4147,18 @@ abstract class AppLocalizations {
   /// **'Posts from people you follow.'**
   String get featureStyleWorldFollowingDesc;
 
+  /// key: feature.style_world_global
+  ///
+  /// In en, this message translates to:
+  /// **'Global explore settings'**
+  String get featureStyleWorldGlobal;
+
+  /// key: feature.style_world_global.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Choose local or global trends by country, season and currency.'**
+  String get featureStyleWorldGlobalDesc;
+
   /// key: feature.style_world_lineage
   ///
   /// In en, this message translates to:
@@ -5267,6 +5279,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mood'**
   String get moodTitle;
+
+  /// key: notif.channel.reminders
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifChannelReminders;
+
+  /// key: notif.channel.reminders_desc
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit plan and daily style reminders'**
+  String get notifChannelRemindersDesc;
 
   /// key: notif.clear
   ///
@@ -8525,6 +8549,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open an email app.'**
   String get supportNoMailApp;
+
+  /// key: support.not_configured
+  ///
+  /// In en, this message translates to:
+  /// **'No support email address has been set for this build yet. You can use the developer contact on the app\'s store page.'**
+  String get supportNotConfigured;
 
   /// key: support.version
   ///

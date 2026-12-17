@@ -7,7 +7,7 @@
 library;
 
 /// Uygulamanın şu anki ürün sürümü (V1 = ilk yayın).
-const int kCurrentProductVersion = 2;
+const int kCurrentProductVersion = 3;
 
 enum FeatureAvailability {
   comingSoon,
@@ -182,6 +182,7 @@ const List<FeatureDef> featureDefs = [
   FeatureDef(featureId: 'style_world_privacy', route: '/style-world/privacy', iconToken: 'privacy', labelKey: 'feature.style_world_privacy', descKey: 'feature.style_world_privacy.desc', minVersion: _v2, tab: AppTab.styleWorld, parent: 'style_world'),
   FeatureDef(featureId: 'style_world_brands', route: '/style-world/brands', iconToken: 'brand', labelKey: 'feature.style_world_brands', descKey: 'feature.style_world_brands.desc', minVersion: _v3, tab: AppTab.styleWorld, parent: 'style_world'),
   FeatureDef(featureId: 'style_world_affiliate', route: '/style-world/affiliate', iconToken: 'link', labelKey: 'feature.style_world_affiliate', descKey: 'feature.style_world_affiliate.desc', minVersion: _v3, tab: AppTab.styleWorld, parent: 'style_world'),
+  FeatureDef(featureId: 'style_world_global', route: '/style-world/global', iconToken: 'globe', labelKey: 'feature.style_world_global', descKey: 'feature.style_world_global.desc', minVersion: _v3, tab: AppTab.styleWorld, parent: 'style_world'),
 
   // ───────────── Profil ─────────────
   FeatureDef(featureId: 'auth_sign_in', route: '/auth/sign-in', iconToken: 'login', labelKey: 'feature.auth_sign_in', minVersion: _v1, tab: AppTab.profile, parent: 'profile', implementedIn: _v1, inShell: false),

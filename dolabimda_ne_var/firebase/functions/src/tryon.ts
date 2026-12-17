@@ -3,10 +3,15 @@ import { onDocumentCreated } from 'firebase-functions/v2/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { bucket, db } from './admin';
-import { ENFORCE_APP_CHECK, TRYON_PROVIDER, TRYON_RETENTION_DAYS, TRYON_TIMEOUT_MINUTES } from './config';
+import {
+  AI_COST_CENTS_TRYON, ENFORCE_APP_CHECK, TRYON_MAX_INPUT_BYTES, TRYON_PROVIDER, TRYON_RETENTION_DAYS,
+  TRYON_TIMEOUT_MINUTES,
+} from './config';
 import { ID_RE, logEvent, obj, reqString, requireAuth } from './common';
 import { refund, FeatureUsage, periodKeys } from './lib/quota';
-import { consumeQuota } from './quotaStore';
+import { consumeInTx, quotaContext, quotaError } from './quotaStore';
+import { budgetAlert, releaseAiBudget, reserveInTx } from './budgetStore';
+import { checkTryOnInput } from './lib/media';
 
 /**
  * Try-on provider adapter. No adapter ships in this repository: a real,
@@ -46,6 +51,12 @@ async function refundJob(uid: string, jobId: string): Promise<void> {
     }
     tx.update(jobRef, { refunded: true });
   });
+  // Released outside the quota transaction (separate doc, idempotent via `refunded`).
+  const job = await jobRef.get();
+  if (job.get('budgetReleased') !== true && job.get('budgetDay')) {
+    await releaseAiBudget({ day: job.get('budgetDay') as string, costCents: (job.get('costCents') as number) ?? 0 });
+    await jobRef.update({ budgetReleased: true });
+  }
 }
 
 export const createTryOnJob = onCall({ enforceAppCheck: ENFORCE_APP_CHECK }, async (req) => {
@@ -64,16 +75,48 @@ export const createTryOnJob = onCall({ enforceAppCheck: ENFORCE_APP_CHECK }, asy
   if (!garment.exists || garment.get('ownerId') !== uid || garment.get('deletedAt') != null) {
     throw new HttpsError('not-found', 'garment_not_found');
   }
-  const [inputExists] = await bucket().file(`users/${uid}/tryon/${inputId}/input.jpg`).exists();
+  const file = bucket().file(`users/${uid}/tryon/${inputId}/input.jpg`);
+  const [inputExists] = await file.exists();
   if (!inputExists) throw new HttpsError('failed-precondition', 'input_photo_missing');
+  const [meta] = await file.getMetadata();
+  const check = checkTryOnInput({ contentType: meta.contentType, size: Number(meta.size) },
+    TRYON_MAX_INPUT_BYTES.value());
+  if (!check.ok) {
+    await file.delete({ ignoreNotFound: true });
+    throw new HttpsError('invalid-argument', check.reason);
+  }
 
-  const ticket = await consumeQuota(uid, 'tryOn');
+  // Job, quota unit and budget reservation are created atomically; a retried
+  // call with the same inputId returns the existing job and is not charged again.
+  const ctx = await quotaContext(uid);
   const jobRef = db().collection(`users/${uid}/tryOnJobs`).doc(inputId);
-  await jobRef.create({
-    ownerId: uid, garmentId, status: 'queued' as JobStatus,
-    consumedAt: Timestamp.fromDate(ticket.consumedAt), refunded: false,
-    createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+  const cost = AI_COST_CENTS_TRYON.value();
+  const r = await db().runTransaction(async (tx) => {
+    const existing = await tx.get(jobRef);
+    if (existing.exists) return { kind: 'existing' as const };
+    const q = await consumeInTx(tx, uid, 'tryOn', ctx);
+    const b = await reserveInTx(tx, cost);
+    if (!q.result.allowed) return { kind: 'quota' as const, q };
+    if (!b.step.allowed) { b.write(); return { kind: 'budget' as const, b }; }
+    q.write(); b.write();
+    tx.create(jobRef, {
+      ownerId: uid, garmentId, status: 'queued' as JobStatus,
+      consumedAt: Timestamp.fromDate(q.ticket.consumedAt), refunded: false,
+      budgetDay: b.day, costCents: cost, budgetReleased: false,
+      createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+    });
+    return { kind: 'created' as const, q, b };
   });
+  if (r.kind === 'existing') {
+    return { jobId: jobRef.id, duplicate: true, retentionDays: TRYON_RETENTION_DAYS.value() };
+  }
+  if (r.kind === 'quota') throw quotaError(r.q.ticket, r.q.result.reason!);
+  if (r.kind === 'budget') {
+    budgetAlert(r.b.day, r.b.step.crossed, r.b.step.next.spentCents, r.b.cap);
+    throw new HttpsError('unavailable', 'ai_budget_exhausted');
+  }
+  budgetAlert(r.b.day, r.b.step.crossed, r.b.step.next.spentCents, r.b.cap);
+  const ticket = r.q.ticket;
   logEvent('tryon.queued', { uid, jobId: jobRef.id });
   return { jobId: jobRef.id, remainingMonth: ticket.remainingMonth, monthReset: ticket.monthReset,
     retentionDays: TRYON_RETENTION_DAYS.value() };
@@ -131,6 +174,10 @@ export const processTryOnJob = onDocumentCreated(
       const photoPath = garment.get('cloudPhotoPath') as string | undefined;
       if (!photoPath || !photoPath.startsWith(`users/${uid}/photos/`)) return fail('garment_photo_missing');
       const [person] = await bucket().file(`users/${uid}/tryon/${jobId}/input.jpg`).download();
+      // Re-check the bytes themselves (metadata can lie): JPEG magic + size.
+      const bytesCheck = checkTryOnInput({ contentType: 'image/jpeg', size: person.length, head: person.subarray(0, 4) },
+        TRYON_MAX_INPUT_BYTES.value());
+      if (!bytesCheck.ok) return fail(bytesCheck.reason);
       const [cloth] = await bucket().file(photoPath).download();
       const out = await provider.render(person, cloth, ctrl.signal);
       // Respect a cancel that arrived while rendering.

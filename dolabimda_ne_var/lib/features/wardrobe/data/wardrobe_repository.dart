@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/util/text_fold.dart';
 import '../../../core/app_providers.dart';
 import '../../../core/persistence/database.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -150,13 +151,16 @@ class WardrobeRepository {
 
   // ───────────────────────── Kıyafetler ─────────────────────────
 
-  Future<Map<String, int>> _wearCounts() async {
+  Future<Map<String, int>> _wearCounts([Set<String>? garmentIds]) async {
     final cnt = db.wearEvents.id.count();
     final q = db.selectOnly(db.wearEvents)
       ..addColumns([db.wearEvents.garmentId, cnt])
       ..where(
         db.wearEvents.ownerId.equals(ownerId) &
-            db.wearEvents.deletedAt.isNull(),
+            db.wearEvents.deletedAt.isNull() &
+            (garmentIds == null
+                ? const Constant(true)
+                : db.wearEvents.garmentId.isIn(garmentIds)),
       )
       ..groupBy([db.wearEvents.garmentId]);
     final rows = await q.get();
@@ -212,35 +216,36 @@ class WardrobeRepository {
     sizeSystem: g.sizeSystem,
   );
 
-  /// Sahibin silinmemiş tüm kıyafetleri (fotoğraf + giyilme sayısı ile).
-  Stream<List<GarmentModel>> watchAll() {
-    final q =
-        db.select(db.garments).join([
-            leftOuterJoin(
-              db.garmentPhotos,
-              db.garmentPhotos.garmentId.equalsExp(db.garments.id) &
-                  db.garmentPhotos.isPrimary.equals(true) &
-                  db.garmentPhotos.deletedAt.isNull(),
-            ),
-          ])
-          ..where(
-            db.garments.ownerId.equals(ownerId) &
-                db.garments.deletedAt.isNull(),
-          )
-          ..orderBy([OrderingTerm.desc(db.garments.createdAt)]);
-    // Giyilme sayıları (wear_events) değiştiğinde de yeniden yayınlansın.
-    Future<List<TypedResult>> load() => q.get();
-    final changes = db.tableUpdates(TableUpdateQuery.onAllTables(
-        [db.garments, db.garmentPhotos, db.wearEvents]));
-    final rowsStream = (() async* {
-      yield await load();
-      await for (final _ in changes) {
-        yield await load();
-      }
-    })();
-    return rowsStream.asyncMap((rows) async {
-      final wear = await _wearCounts();
-      return rows
+  /// Kıyafet + birincil fotoğraf sorgusu. [ids] verilirse yalnız o kayıtlar
+  /// (detay/kombin ekranları tüm dolabı yüklemez).
+  JoinedSelectStatement<HasResultSet, dynamic> _garmentQuery(
+      [Iterable<String>? ids]) {
+    final idList = ids?.toList();
+    return db.select(db.garments).join([
+      leftOuterJoin(
+        db.garmentPhotos,
+        db.garmentPhotos.garmentId.equalsExp(db.garments.id) &
+            db.garmentPhotos.isPrimary.equals(true) &
+            db.garmentPhotos.deletedAt.isNull(),
+      ),
+    ])
+      ..where(
+        db.garments.ownerId.equals(ownerId) &
+            db.garments.deletedAt.isNull() &
+            (idList == null
+                ? const Constant(true)
+                : db.garments.id.isIn(idList)),
+      )
+      // Aynı anda eklenenlerde ekleme sırası korunur (indeks seçiminden
+      // bağımsız, belirlenimci sıra).
+      ..orderBy([
+        OrderingTerm.desc(db.garments.createdAt),
+        OrderingTerm.asc(const CustomExpression<int>('"garments"."rowid"')),
+      ]);
+  }
+
+  List<GarmentModel> _mapRows(List<TypedResult> rows, Map<String, int> wear) =>
+      rows
           .map(
             (r) => _map(
               r.readTable(db.garments),
@@ -249,19 +254,45 @@ class WardrobeRepository {
             ),
           )
           .toList();
-    });
+
+  /// Değişiklikte yeniden yayınlanan akış (kıyafet, fotoğraf, giyilme).
+  Stream<T> _watch<T>(Future<T> Function() load) {
+    final changes = db.tableUpdates(TableUpdateQuery.onAllTables(
+        [db.garments, db.garmentPhotos, db.wearEvents]));
+    return (() async* {
+      yield await load();
+      await for (final _ in changes) {
+        yield await load();
+      }
+    })();
   }
 
+  Future<List<GarmentModel>> _loadAll() async {
+    final rows = await _garmentQuery().get();
+    return _mapRows(rows, await _wearCounts());
+  }
+
+  /// Yalnız istenen kıyafetler (silinmemiş; arşivliler dahil).
+  Future<List<GarmentModel>> byIds(Iterable<String> ids) async {
+    final list = ids.toSet();
+    if (list.isEmpty) return const [];
+    final rows = await _garmentQuery(list).get();
+    return _mapRows(rows, await _wearCounts(list));
+  }
+
+  /// Sahibin silinmemiş tüm kıyafetleri (fotoğraf + giyilme sayısı ile).
+  Stream<List<GarmentModel>> watchAll() => _watch(_loadAll);
+
   Future<List<GarmentModel>> all({bool includeArchived = false}) async {
-    final list = await watchAll().first;
+    final list = await _loadAll();
     return includeArchived ? list : list.where((g) => !g.archived).toList();
   }
 
   Stream<GarmentModel?> watchById(String id) =>
-      watchAll().map((l) => l.where((g) => g.id == id).firstOrNull);
+      _watch(() async => (await byIds([id])).firstOrNull);
 
   Future<GarmentModel?> byId(String id) async =>
-      (await watchAll().first).where((g) => g.id == id).firstOrNull;
+      (await byIds([id])).firstOrNull;
 
   /// Filtre uygulaması (saf fonksiyon; testlerde doğrudan kullanılır).
   static List<GarmentModel> applyFilter(
@@ -270,7 +301,7 @@ class WardrobeRepository {
     Map<String, String> categoryNames = const {},
     Map<String, String?> parentOf = const {},
   }) {
-    final q = f.query.trim().toLowerCase();
+    final q = foldForSearch(f.query.trim());
     final out = items.where((g) {
       if (!f.includeArchived && g.archived) return false;
       if (f.favoritesOnly && !g.favorite) return false;
@@ -297,8 +328,8 @@ class WardrobeRepository {
           g.size ?? '',
           categoryNames[g.categoryId] ?? '',
           categoryNames[g.subcategoryId] ?? '',
-        ].join(' ').toLowerCase();
-        if (!hay.contains(q)) return false;
+        ].join(' ');
+        if (!foldForSearch(hay).contains(q)) return false;
       }
       return true;
     }).toList();
@@ -310,9 +341,7 @@ class WardrobeRepository {
       case GarmentSort.oldest:
         out.sort(byDate);
       case GarmentSort.name:
-        out.sort(
-          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
-        );
+        out.sort((a, b) => compareFolded(a.name, b.name));
       case GarmentSort.mostWorn:
         out.sort((a, b) => b.wearCount.compareTo(a.wearCount));
       case GarmentSort.leastWorn:

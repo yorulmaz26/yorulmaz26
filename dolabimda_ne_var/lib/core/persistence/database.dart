@@ -486,7 +486,7 @@ class AppDatabase extends _$AppDatabase {
   // (Bu dosya yalnız drift'e bağlıdır; şema araçları Flutter'ı çözümlemez.)
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -498,6 +498,7 @@ class AppDatabase extends _$AppDatabase {
           // Adım adım; her adım yalnız ekleme yapar (V1 verisi korunur).
           // Testler: test/drift/schema_migration_test.dart, test/drift/app/.
           if (from < 2) await _v1ToV2(m);
+          if (from < 3) await _v2ToV3();
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -547,6 +548,12 @@ class AppDatabase extends _$AppDatabase {
     await _createIndexes();
   }
 
+  /// Şema 2 → 3 (V3 performans): yalnız indeks eklenir; veri ve sütunlar
+  /// değişmez. Ölçüm: test/perf/wardrobe_benchmark_test.dart,
+  /// docs/v3-performance-report.md. Geri alma: indeksler DROP INDEX ile
+  /// silinebilir (veri kaybı olmaz).
+  Future<void> _v2ToV3() => _createIndexes();
+
   Future<void> _createIndexes() async {
     const stmts = [
       'CREATE INDEX IF NOT EXISTS idx_garments_owner ON garments(owner_id, deleted_at)',
@@ -563,6 +570,16 @@ class AppDatabase extends _$AppDatabase {
       'CREATE INDEX IF NOT EXISTS idx_capsule_items ON capsule_items(capsule_id)',
       'CREATE UNIQUE INDEX IF NOT EXISTS uq_vote_once ON votes(poll_id, voter_key)',
       'CREATE INDEX IF NOT EXISTS idx_sync_status ON sync_queue(status, next_attempt_at)',
+      // V3 (şema 3): ölçülen sıcak yollar
+      'CREATE INDEX IF NOT EXISTS idx_garments_owner_created ON garments(owner_id, deleted_at, created_at)',
+      'CREATE INDEX IF NOT EXISTS idx_wear_owner_garment ON wear_events(owner_id, deleted_at, garment_id)',
+      'CREATE INDEX IF NOT EXISTS idx_outfits_owner_updated ON outfits(owner_id, deleted_at, updated_at)',
+      'CREATE INDEX IF NOT EXISTS idx_sync_entity ON sync_queue(entity_table, entity_id, status)',
+      // Artımlı senkron taraması (owner_id = ? AND updated_at > ?)
+      'CREATE INDEX IF NOT EXISTS idx_garments_sync ON garments(owner_id, updated_at)',
+      'CREATE INDEX IF NOT EXISTS idx_wear_sync ON wear_events(owner_id, updated_at)',
+      'CREATE INDEX IF NOT EXISTS idx_outfit_items_sync ON outfit_items(owner_id, updated_at)',
+      'CREATE INDEX IF NOT EXISTS idx_plans_sync ON calendar_plans(owner_id, updated_at)',
     ];
     for (final s in stmts) {
       await customStatement(s);

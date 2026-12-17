@@ -339,22 +339,49 @@ class FeatureCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.s),
-            Text(
-              label,
-              style: t.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            if (description != null && tokens.isDetailed)
-              Text(description!,
-                  style: t.bodySmall,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+            // Uzun (ör. Almanca/İspanyolca) etiket dar kartta iki satıra
+            // kayarsa açıklama satırı gizlenir; kart ölçüsü sabit kalır ve
+            // taşma olmaz (V3 regresyon matrisinde bulundu).
+            LayoutBuilder(builder: (context, c) {
+              final labelStyle =
+                  t.titleSmall?.copyWith(fontWeight: FontWeight.w600);
+              final showDesc = description != null &&
+                  tokens.isDetailed &&
+                  !_wraps(context, label, labelStyle, c.maxWidth);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: labelStyle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (showDesc)
+                    Text(description!,
+                        style: t.bodySmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis),
+                ],
+              );
+            }),
           ],
         ),
       ),
     );
   }
+}
+
+bool _wraps(BuildContext context, String text, TextStyle? style, double maxW) {
+  final tp = TextPainter(
+    text: TextSpan(text: text, style: style),
+    maxLines: 1,
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout(maxWidth: maxW);
+  final r = tp.didExceedMaxLines;
+  tp.dispose();
+  return r;
 }
 
 // ───────────────────────── Durum görünümleri ─────────────────────────

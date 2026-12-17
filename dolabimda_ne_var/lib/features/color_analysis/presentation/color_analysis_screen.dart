@@ -176,7 +176,11 @@ class _ColorAnalysisState extends ConsumerState<ColorAnalysisScreen> {
                     child: Stack(
                       children: [
                         Positioned.fill(
-                          child: Image.file(File(_photoPath!), fit: BoxFit.fill),
+                          child: Image.file(File(_photoPath!),
+                              fit: BoxFit.fill,
+                              // Yalnız gösterim; renk örneklemesi ayrı çözülen
+                              // görüntüden yapılır. Tam çözünürlük belleğe alınmaz.
+                              cacheWidth: 1080),
                         ),
                         if (_point != null)
                           Positioned(

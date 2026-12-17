@@ -14,7 +14,7 @@ import 'package:sqlite3/sqlite3.dart' as sql;
 /// - V1 kayıtları (kıyafet, fotoğraf yolu, kombin, plan, giyilme, tercih)
 ///   değişmeden kalır;
 /// - yeni sütunlar varsayılan değerlerini alır;
-/// - geçirilmiş şema, sıfırdan oluşturulan V2 şemasıyla birebir aynıdır;
+/// - geçirilmiş şema, sıfırdan oluşturulan güncel şemayla birebir aynıdır;
 /// - geçiş ikinci açılışta tekrar çalışmaz (idempotent).
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -99,7 +99,7 @@ void main() {
   test('V1 verisi korunur, yeni alanlar varsayılanla gelir', () async {
     final f = createV1('upgrade');
     final db = AppDatabase(NativeDatabase(f));
-    expect(db.schemaVersion, 2);
+    expect(db.schemaVersion, greaterThanOrEqualTo(2));
 
     final g = await (db.select(db.garments)..where((t) => t.id.equals('g1')))
         .getSingle();
@@ -137,7 +137,7 @@ void main() {
     await db.close();
   });
 
-  test('geçirilmiş şema = sıfırdan V2 şeması', () async {
+  test('geçirilmiş şema = sıfırdan güncel şema', () async {
     final upgraded = createV1('a');
     final db1 = AppDatabase(NativeDatabase(upgraded));
     await db1.customSelect('SELECT 1').get(); // açılışı tetikle
@@ -158,7 +158,7 @@ void main() {
     await db.close();
     db = AppDatabase(NativeDatabase(f));
     final v = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(v.data.values.first, 2);
+    expect(v.data.values.first, db.schemaVersion);
     expect((await db.select(db.garments).get()).length, 1);
 
     final now = DateTime.utc(2026, 3, 1);

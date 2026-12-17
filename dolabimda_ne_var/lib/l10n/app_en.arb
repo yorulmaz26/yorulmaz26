@@ -2951,6 +2951,14 @@
   "@featureStyleWorldFollowingDesc": {
     "description": "key: feature.style_world_following.desc"
   },
+  "featureStyleWorldGlobal": "Global explore settings",
+  "@featureStyleWorldGlobal": {
+    "description": "key: feature.style_world_global"
+  },
+  "featureStyleWorldGlobalDesc": "Choose local or global trends by country, season and currency.",
+  "@featureStyleWorldGlobalDesc": {
+    "description": "key: feature.style_world_global.desc"
+  },
   "featureStyleWorldLineage": "Outfit lineage",
   "@featureStyleWorldLineage": {
     "description": "key: feature.style_world_lineage"
@@ -3832,6 +3840,14 @@
   "moodTitle": "Mood",
   "@moodTitle": {
     "description": "key: mood.title"
+  },
+  "notifChannelReminders": "Reminders",
+  "@notifChannelReminders": {
+    "description": "key: notif.channel.reminders"
+  },
+  "notifChannelRemindersDesc": "Outfit plan and daily style reminders",
+  "@notifChannelRemindersDesc": {
+    "description": "key: notif.channel.reminders_desc"
   },
   "notifClear": "Clear all",
   "@notifClear": {
@@ -6271,6 +6287,10 @@
   "supportNoMailApp": "Could not open an email app.",
   "@supportNoMailApp": {
     "description": "key: support.no_mail_app"
+  },
+  "supportNotConfigured": "No support email address has been set for this build yet. You can use the developer contact on the app's store page.",
+  "@supportNotConfigured": {
+    "description": "key: support.not_configured"
   },
   "supportVersion": "Version: {v}",
   "@supportVersion": {

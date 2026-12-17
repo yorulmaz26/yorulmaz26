@@ -245,13 +245,18 @@ class SyncEngine {
         '${since == null ? '' : ' AND updated_at > ?'}',
         variables: [Variable(ownerId), if (since != null) Variable(since)],
       ).get();
-      for (final r in rows) {
-        final id = r.data['id'] as String;
-        final base = await _base(table, id);
-        if (base != null && _eq(_content(base), _content(r.data))) continue;
-        await enqueue(table, id);
-        n++;
-      }
+      // Tablo başına tek işlem: binlerce kuyruk yazımı tek diske yazmada
+      // tamamlanır. Kesinti olursa damga yazılmadığından tarama tekrarlanır
+      // (enqueue idempotent).
+      await db.transaction(() async {
+        for (final r in rows) {
+          final id = r.data['id'] as String;
+          final base = await _base(table, id);
+          if (base != null && _eq(_content(base), _content(r.data))) continue;
+          await enqueue(table, id);
+          n++;
+        }
+      });
       await state.write(_wm(table), _sqlTime(scanStart));
     }
     return n;
