@@ -80,3 +80,48 @@ okuyucuya kapalıydı → açık etiket verildi.
 - PDF'te video ve ses gömülemez; yalnızca "bu anıda video/ses var" notu düşülür. Fotoğraflar Android PDF motorunda kayıpsız
   sıkıştırıldığından fotoğraflı PDF'ler büyük olabilir (her anıdan en çok 2 fotoğraf, en uzun kenar 1000 px).
 - Uygulama arayüzü şu an yalnızca Türkçedir; PDF tarihleri cihaz diline göre biçimlenir (çoklu dil 3. aşamada).
+
+## 3. aşama (2.0.0 / versionCode 3)
+
+Ortam: Linux, JDK 21, Android SDK 36, Node 20, Firebase Emulator Suite. Gerçek Firebase projesi, Play Console ve AI
+sağlayıcı anahtarı **yok**; bu nedenle aşağıdaki sonuçlar sahte/emülatör ortamındadır (bkz. stage3/KNOWN_LIMITATIONS.md).
+
+### Android — `./gradlew :app:testDebugUnitTest` → **178/178 geçti** (2. aşama sonunda 120)
+
+| Yeni sınıf | Test | Kapsam |
+|---|---|---|
+| `SyncEngineTest` | 10 | ilk yedeklemenin ikinci cihazda tam geri yüklenmesi, çevrimdışı→çevrimiçi veri kaybı olmaması, bağlantı kopunca yeniden denemede çift kayıt olmaması, yarım kalan yüklemenin aynı oturumla devam etmesi, kota aşımında yerel verinin korunması, eşzamanlı düzenlemenin çakışmaya dönüşmesi (benimkini/onlarınkini/ikisini de tut), tombstone ile silmenin yayılması ve düzenleme–silme çakışması, iki cihazda aynı düzenlemenin çakışma sayılmaması, sıfırlamada yerel verinin kalması |
+| `PremiumManagerTest` | 16 | yapılandırma yoksa BillingClient hiç oluşturulmaz; teklifler ve fiyatlar Play'den gelir, hatalar bildirilir; satın almadan önce giriş, karma hesap kimliği (sunucuyla aynı), yetki yalnızca sunucu doğrulamasından sonra; giriş iptali, bekleyen ödeme, kullanıcı iptali, sunucunun etkin saymaması, başka hesaba bağlı jeton; yeni cihazda geri yükleme / geri yüklenecek yok / zaten sahip; iade veya süre bitiminde Premium biter, veriye dokunulmaz; ek süre ve iptal edilmiş-süresi-dolmamış durumda Premium sürer; çıkışta önbellek temizlenir |
+| `AiAssistantTest` | 14 | yalnızca onay verilen alanların gönderilmesi (ruh hâli ayrı onaylı), kullanılabilir veri yoksa ağa çıkmadan durma, sınırlar içinde en yeni kayıtlar ve uzun metin kısaltma, kaynağa dayanmayan/bilinmeyen kimlikli önerilerin atılması, onaysız/yapılandırmasız/Premium'suz istekte sunucunun hiç çağrılmaması, boş dönemde üretim yapılmaması, taslak ve dönem dışı kayıtların hariç tutulması + kaynak bağlantıları + önbellek, arama hataları, onay geri alınınca istek engeli, editör yardımcılarının yalnızca kullanıcının seçtiğini uygulaması |
+| `TelemetryTest` | 3 | varsayılan kapalı (hiçbir şey gönderilmez), açılınca yalnızca izin listesindeki değerler, kapatınca durma; çökme raporu izni analitikten bağımsız |
+| `ThemeContrastTest` | 2 | 5 temanın tüm metin/yüzey çiftleri WCAG AA (4,5:1), Premium bitince klasik temaya dönüş |
+| `LocalizedScreensTest` | 6 | **tr, en, de, fr, it, es** — 320 dp dar ekranda Ana sayfa, Profil, Premium, AI, Tema, Bulut, Veri yönetimi, Gizlilik, İstatistikler, Anı kitabı gezilir; görünen her metnin düzeni alınıp kırpılma/üç nokta aranır; abonelik süre etiketleri ve PIN çoğulları; anı kitabı PDF'i her dilde üretilir; Türkçe kullanıcı içeriğinin çevrilmeden kaldığı doğrulanır. Ekran görüntüleri: `app/build/ui-screenshots/i18n_*` |
+| `AppFlowTest` (genişletildi) | 1 | bulut/Premium/AI yapılandırılmamışken uygulamanın yerel çalışması ve dürüst "bu sürümde kullanılamıyor" metinleri |
+
+Dil testi ilk çalıştırmada gerçek hatalar buldu ve düzeltildi: alt menüde "Ana Sayfa", "Neuer Eintrag", "Erinnerungen",
+"Nouvelle note", "Nueva entrada" kırpılıyordu (etiket artık küçülerek sığar; uzun çeviriler kısaltıldı). Dil belirtmeyen
+iki eski test İngilizce kaynakla çalışmaya başlamıştı; Robolectric varsayılanı tr-TR yapıldı.
+
+### Backend (`backend/`)
+
+| Komut | Sonuç | Kapsam |
+|---|---|---|
+| `functions: npx jest` | **34/34** | Play doğrulama: bilinmeyen ürün/jeton, doğrulayıp hesaba bağlama ve sunucuda acknowledge, aynı hesapta idempotent geri yükleme, başka hesaba bağlı jetonun reddi (IDOR), bekleyen ödemenin Premium vermemesi, acknowledge hatasında yetkinin korunması. RTDN: ek süre → askı, iade (voided) ile yetki kaldırma, iptalde süre sonuna kadar Premium, bilinmeyen ürün. AI: kaynağa dayalı öneriler, onay+Premium şartı, veri yoksa üretim yok, aylık kota ve hata/zaman aşımı/rette kota iadesi, girdi doğrulama, istemde tanı yasağı ve yalnızca seçili alanlar. Diğer: loglarda içerik/ham kimlik olmaması, hesap silmede yakın zamanda giriş şartı |
+| `rules-tests` (Firestore + Storage emülatörü) | **14/14** | sahip kendi verisini okur/yazar; başkasının ağacı ve medyası okunamaz/yazılamaz (IDOR); oturumsuz erişim yok; `rev` her yazmada +1 (eski sürümle üzerine yazma = çakışma); sunucu zaman damgası; fiziksel silme yok (tombstone); izinsiz koleksiyon/aşırı büyük metin reddi; `private/*` istemciden yazılamaz; purchaseTokens kapalı; dosya tür/ad/boyut denetimi; ücretsiz 1 GB kota |
+| `deleteAccount.int.test` — `firebase emulators:exec` ile (Auth + Firestore + Storage emülatörü) | **4/4** | hesap silme Firestore ağacını, jetonları, Storage dosyalarını ve Auth kullanıcısını kaldırır, diğer kullanıcılara dokunmaz; kısmi hatadan sonra tekrar çağrı başarılı (idempotent); eşzamanlı isteklerde bir jeton yalnızca tek hesaba bağlanır; eşzamanlı AI isteklerinde kota aşılmaz |
+
+### Derleme
+
+- `./gradlew :app:bundleRelease` (R8 + kaynak daraltma) başarılı: `app-release.aab` 13,7 MB, **imzasız**
+  (`keystore.properties` sizde). `google-services.json` olmadan derlendi → bulut/Premium/AI kapalı sürüm.
+- Birleşik release manifesti: INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS, RECORD_AUDIO, alarm izinleri;
+  AD_ID, reklam servisleri, install referrer kaldırıldı (PLAY_DATA_SAFETY.md ile uyumlu).
+
+### Elle / gerçek ortamda doğrulanacaklar (burada çalıştırılmadı)
+
+- Gerçek Firebase projesinde Google ile giriş, yedekleme, ikinci cihazda geri yükleme, çakışma ekranı.
+- Play lisans test hesabıyla: abonelik, ücretsiz deneme, bekleyen ödeme, iptal, ek süre, askı, iade, geri yükleme;
+  fiyatların 6 dilde ve farklı para birimlerinde doğru görünmesi.
+- Gerçek AI yanıtlarının kalitesi, gecikmesi ve "AI tarafından oluşturuldu" etiketiyle görünümü.
+- Firebase Console'da analitik/çökme raporlarının yalnızca izin verilince geldiği.
+- Sistem ayarlarından uygulama dilini değiştirme (Android 13+), RTL olmayan 6 dilde büyük yazı tipi (%130+).
