@@ -5,7 +5,10 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.magiclumos.bugunneoldu.core.time.FixedAppClock
 import com.magiclumos.bugunneoldu.data.db.AppDatabase
+import com.magiclumos.bugunneoldu.data.db.PreMigrationBackup
 import com.magiclumos.bugunneoldu.data.media.MediaFileStore
+import com.magiclumos.bugunneoldu.data.media.MediaInspector
+import com.magiclumos.bugunneoldu.data.media.VideoInfo
 import com.magiclumos.bugunneoldu.data.repo.JournalRepository
 import java.io.File
 import java.time.Clock
@@ -32,8 +35,10 @@ class TestEnv(
         .apply { if (queryContext != null) setQueryCoroutineContext(queryContext) }
         .build()
     val dao = db.journalDao()
-    val media = MediaFileStore(context, dispatcher)
-    val repo = JournalRepository(db, dao, media, appClock)
+    val inspector = FakeMediaInspector()
+    val media = MediaFileStore(context, dispatcher, inspector)
+    val preMigrationBackup = PreMigrationBackup(context, "unused-test.db", AppDatabase.VERSION)
+    val repo = JournalRepository(db, dao, db.capsuleDao(), db.eventDao(), media, preMigrationBackup, appClock)
 
     init {
         media.mediaDir.listFiles()?.forEach { it.delete() }
@@ -43,6 +48,22 @@ class TestEnv(
         File(context.cacheDir, name).apply { writeBytes(ByteArray(bytes) { (it % 251).toByte() }) }
 
     fun close() = db.close()
+}
+
+/** MediaMetadataRetriever Robolectric'te çalışmadığı için: dosya adı/içeriğine göre davranan sahte denetleyici. */
+class FakeMediaInspector : MediaInspector {
+    var videoDurationMs: Long? = 12_000
+    var isVideo: (File) -> Boolean = { true }
+    var thumbnailOk = true
+    var audioDuration: Long? = 5_000
+
+    override fun inspectVideo(file: File): VideoInfo? = if (isVideo(file)) VideoInfo(videoDurationMs, 1920, 1080) else null
+    override fun createVideoThumbnail(video: File, target: File, maxSize: Int): Boolean {
+        if (!thumbnailOk) return false
+        target.writeBytes(ByteArray(64) { 7 })
+        return true
+    }
+    override fun audioDurationMs(file: File): Long? = audioDuration
 }
 
 class MutableClock(var instant: Instant, private val zoneId: ZoneId) : Clock() {

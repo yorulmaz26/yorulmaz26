@@ -3,8 +3,16 @@ package com.magiclumos.bugunneoldu.core.di
 import android.content.Context
 import androidx.room.Room
 import com.magiclumos.bugunneoldu.data.db.AppDatabase
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
+import com.magiclumos.bugunneoldu.data.db.BackupBeforeOpenFactory
+import com.magiclumos.bugunneoldu.data.db.CapsuleDao
+import com.magiclumos.bugunneoldu.data.db.EventDao
 import com.magiclumos.bugunneoldu.data.db.JournalDao
+import com.magiclumos.bugunneoldu.data.db.PreMigrationBackup
+import com.magiclumos.bugunneoldu.data.db.StatsDao
 import com.magiclumos.bugunneoldu.data.db.Migrations
+import com.magiclumos.bugunneoldu.data.media.AndroidMediaInspector
+import com.magiclumos.bugunneoldu.data.media.MediaInspector
 import com.magiclumos.bugunneoldu.security.DeviceSecret
 import com.magiclumos.bugunneoldu.security.KeystoreDeviceSecret
 import dagger.Binds
@@ -28,10 +36,24 @@ object AppModule {
     fun database(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
             .addMigrations(*Migrations.ALL)
+            .openHelperFactory(BackupBeforeOpenFactory(FrameworkSQLiteOpenHelperFactory(), preMigrationBackup(context)))
             .build()
 
     @Provides
+    fun preMigrationBackup(@ApplicationContext context: Context): PreMigrationBackup =
+        PreMigrationBackup(context, AppDatabase.NAME, AppDatabase.VERSION)
+
+    @Provides
     fun journalDao(db: AppDatabase): JournalDao = db.journalDao()
+
+    @Provides
+    fun capsuleDao(db: AppDatabase): CapsuleDao = db.capsuleDao()
+
+    @Provides
+    fun eventDao(db: AppDatabase): EventDao = db.eventDao()
+
+    @Provides
+    fun statsDao(db: AppDatabase): StatsDao = db.statsDao()
 
     @Provides
     @IoDispatcher
@@ -48,4 +70,11 @@ object AppModule {
 abstract class BindingsModule {
     @Binds
     abstract fun deviceSecret(impl: KeystoreDeviceSecret): DeviceSecret
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class MediaModule {
+    @Binds
+    abstract fun mediaInspector(impl: AndroidMediaInspector): MediaInspector
 }

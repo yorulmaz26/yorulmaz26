@@ -239,4 +239,13 @@
     <string name="cd_move_photo_right">%1$d. fotoğrafı arkaya al</string>
     <string name="cd_pin_progress">%1$d rakam girildi</string>
     <string name="cd_delete_digit">Son rakamı sil</string>
+    <!-- ===== 2. aşama: önemli olaylar ===== -->
+    <string name="event_cat_birthday">Doğum günü</string>
+    <string name="event_cat_graduation">Mezuniyet</string>
+    <string name="event_cat_new_job">İşe başlama</string>
+    <string name="event_cat_moving">Taşınma</string>
+    <string name="event_cat_travel">Seyahat</string>
+    <string name="event_cat_celebration">Kutlama</string>
+    <string name="event_cat_other">Diğer</string>
+    <string name="event_cat_custom">Özel kategori</string>
 </resources>

@@ -28,7 +28,7 @@ interface JournalDao {
           AND (:from IS NULL OR entryDate >= :from)
           AND (:to IS NULL OR entryDate <= :to)
           AND (:likeQuery IS NULL OR searchText LIKE :likeQuery ESCAPE '\')
-          AND (:photosOnly = 0 OR EXISTS (SELECT 1 FROM media_attachments m WHERE m.entryId = journal_entries.id))
+          AND (:photosOnly = 0 OR EXISTS (SELECT 1 FROM media_attachments m WHERE m.entryId = journal_entries.id AND m.mediaType = 'IMAGE'))
         ORDER BY entryDate DESC, createdAt DESC
         """,
     )
@@ -56,6 +56,35 @@ interface JournalDao {
     @Transaction
     @Query("SELECT * FROM journal_entries ORDER BY entryDate DESC, createdAt DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<EntryWithMedia>>
+
+    /**
+     * Geçmişte Bugün: [before] tarihinden önceki yıllarda, ay-günü [monthDays] ("MM-dd") içinde olan kayıtlar.
+     * entryDate epochDay olduğu için gün * 86400 saniye UTC'de aynı takvim gününe denk gelir (saat dilimi kaymaz).
+     */
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM journal_entries
+        WHERE strftime('%m-%d', entryDate * 86400, 'unixepoch') IN (:monthDays) AND entryDate < :before
+        ORDER BY entryDate DESC, createdAt DESC
+        LIMIT :limit
+        """,
+    )
+    fun observeOnThisDay(monthDays: List<String>, before: LocalDate, limit: Int): Flow<List<EntryWithMedia>>
+
+    @Transaction
+    @Query("SELECT * FROM journal_entries WHERE id IN (:ids) ORDER BY entryDate DESC, createdAt DESC")
+    fun observeEntriesByIds(ids: List<String>): Flow<List<EntryWithMedia>>
+
+    @Transaction
+    @Query(
+        """
+        SELECT * FROM journal_entries WHERE entryDate BETWEEN :from AND :to
+          AND (:favoritesOnly = 0 OR isFavorite = 1)
+        ORDER BY entryDate ASC, createdAt ASC
+        """,
+    )
+    suspend fun entriesBetween(from: LocalDate, to: LocalDate, favoritesOnly: Boolean): List<EntryWithMedia>
 
     @Query(
         """
@@ -91,6 +120,12 @@ interface JournalDao {
 
     @Query("SELECT localPath FROM media_attachments")
     suspend fun allMediaPaths(): List<String>
+
+    @Query("SELECT thumbnailPath FROM media_attachments WHERE thumbnailPath IS NOT NULL")
+    suspend fun allThumbnailPaths(): List<String>
+
+    @Query("SELECT COUNT(*) FROM media_attachments WHERE entryId = :entryId AND mediaType = :type")
+    suspend fun mediaCountOfType(entryId: String, type: String): Int
 
     @Query("SELECT * FROM media_attachments WHERE entryId = :entryId ORDER BY displayOrder ASC")
     suspend fun mediaForEntry(entryId: String): List<MediaAttachmentEntity>

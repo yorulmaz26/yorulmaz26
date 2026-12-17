@@ -16,10 +16,18 @@ data class JournalEntry(
     val isFavorite: Boolean,
     val isDraft: Boolean,
     val photos: List<Photo>,
+    val videos: List<VideoClip> = emptyList(),
+    val audios: List<AudioClip> = emptyList(),
 ) {
     val hasMeaningfulContent: Boolean
-        get() = title.isNotBlank() || content.isNotBlank() || highlight.isNotBlank() || photos.isNotEmpty()
+        get() = title.isNotBlank() || content.isNotBlank() || highlight.isNotBlank() ||
+            photos.isNotEmpty() || videos.isNotEmpty() || audios.isNotEmpty()
+
+    /** Kartta gösterilecek ilk görsel: önce fotoğraf, yoksa video küçük resmi. */
+    val coverImage: File? get() = photos.firstOrNull()?.file ?: videos.firstOrNull()?.thumbnail
 }
+
+enum class MediaType { IMAGE, AUDIO, VIDEO }
 
 /** Uygulamanın özel depolama alanına kopyalanmış fotoğraf. */
 data class Photo(
@@ -27,6 +35,30 @@ data class Photo(
     val entryId: String,
     val file: File,
     val displayOrder: Int,
+)
+
+/** Uygulama klasörüne kopyalanmış video. [thumbnail] üretilemediyse null. */
+data class VideoClip(
+    val id: String,
+    val entryId: String,
+    val file: File,
+    val thumbnail: File?,
+    val mimeType: String?,
+    val durationMs: Long?,
+    val sizeBytes: Long?,
+    val displayOrder: Int,
+)
+
+/** Sesli günlük kaydı. */
+data class AudioClip(
+    val id: String,
+    val entryId: String,
+    val file: File,
+    val mimeType: String?,
+    val durationMs: Long?,
+    val sizeBytes: Long?,
+    val displayOrder: Int,
+    val createdAt: Long,
 )
 
 /** Anılarım filtreleri. Boş/null alanlar filtre uygulanmadığı anlamına gelir. */
