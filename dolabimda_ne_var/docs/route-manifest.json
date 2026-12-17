@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "productVersion": 1,
+  "productVersion": 2,
   "note": "Kaynak: lib/core/flags/feature_registry.dart. Kimlik ve rotalar kalıcıdır.",
   "tabs": [
     "home",
@@ -136,7 +136,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "style_chat",
@@ -206,7 +206,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "travel",
@@ -220,7 +220,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": true,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "inspiration",
@@ -234,7 +234,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": true,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "special_events",
@@ -248,7 +248,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe",
@@ -360,7 +360,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe_care_advanced",
@@ -374,7 +374,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe_archive",
@@ -388,7 +388,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe_capsule",
@@ -402,7 +402,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe_optimize",
@@ -416,7 +416,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe_import",
@@ -430,7 +430,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "wardrobe_challenges",
@@ -444,7 +444,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfits",
@@ -500,7 +500,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfits_try_on",
@@ -528,7 +528,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfits_replace",
@@ -542,7 +542,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfits_mood",
@@ -556,7 +556,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfits_recreate",
@@ -584,7 +584,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfits_poll",
@@ -626,7 +626,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "outfit_edit",
@@ -696,7 +696,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "calendar_weather",
@@ -710,7 +710,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "calendar_journal",
@@ -724,7 +724,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "style_world",
@@ -1256,7 +1256,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "profile_color_analysis",
@@ -1270,7 +1270,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "profile_sizes",
@@ -1284,7 +1284,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "profile_family",
@@ -1312,7 +1312,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "available"
     },
     {
       "featureId": "profile_sync",

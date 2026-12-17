@@ -129,6 +129,9 @@ class OutfitDraft {
     this.favorite = false,
     this.source = 'manual',
     this.pieces = const [],
+    this.occasion,
+    this.mood,
+    this.parentOutfitId,
   });
 
   final String name;
@@ -136,6 +139,11 @@ class OutfitDraft {
   final bool favorite;
   final String source;
   final List<DraftPiece> pieces;
+
+  /// V2: öneri bağlamı (etkinlik/özel gün kimliği, ruh hali) ve kaynak kombin.
+  final String? occasion;
+  final String? mood;
+  final String? parentOutfitId;
 }
 
 /// Kombin geçerliliği: üst+alt ya da tek parça zorunludur.

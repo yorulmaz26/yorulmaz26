@@ -1,3 +1,4 @@
+import '../../profile/data/user_prefs_repository.dart' show garmentMaterialKeys;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -10,6 +11,8 @@ import '../../../core/util/ids_and_dates.dart';
 import '../data/photo_pipeline.dart';
 import '../data/wardrobe_repository.dart';
 import '../domain/wardrobe_models.dart';
+import '../data/wardrobe_v2_repository.dart' show locationsProvider;
+import 'v2/locations_screen.dart' show locationNameFor;
 import 'wardrobe_common.dart';
 import 'widgets/garment_image.dart';
 
@@ -119,6 +122,7 @@ class _Detail extends ConsumerWidget {
     final title = garmentTitle(context, g, categories);
     final repo = ref.read(wardrobeRepositoryProvider);
     final history = ref.watch(_wearHistoryProvider(g.id));
+    final locations = ref.watch(locationsProvider).value ?? const [];
 
     String? catText() {
       final main = categoryLabelById(context, categories, g.categoryId);
@@ -129,7 +133,21 @@ class _Detail extends ConsumerWidget {
     final fields = <(String, String)>[
       (context.tr('wardrobe.form.category'), catText() ?? ''),
       if (g.brand != null) (context.tr('wardrobe.form.brand'), g.brand!),
-      if (g.size != null) (context.tr('wardrobe.form.size'), g.size!),
+      if (g.size != null)
+        (
+          context.tr('wardrobe.form.size'),
+          g.sizeSystem == null ? g.size! : '${g.size!} (${g.sizeSystem})',
+        ),
+      if (g.material != null) (context.tr('garment2.material'),
+            garmentMaterialKeys.contains(g.material) ? context.tr('style2.material.${g.material}') : g.material!),
+      if (g.careSymbols.isNotEmpty || g.careNote != null)
+        (
+          context.tr('care2.label'),
+          [
+            ...g.careSymbols.map((s) => context.tr('care2.symbol.$s')),
+            ?g.careNote,
+          ].join(' · '),
+        ),
       if (g.pattern != null)
         (context.tr('wardrobe.form.pattern'), context.tr(g.pattern!.labelKey)),
       if (g.seasons.isNotEmpty)
@@ -152,8 +170,16 @@ class _Detail extends ConsumerWidget {
           context.tr('wardrobe.form.purchase_date'),
           DateFormat.yMMMd(locale).format(parseLocalDateKey(g.purchaseDate!)),
         ),
+      if (locationNameFor(context, locations, g.wardrobeId) case final l?
+          when locations.length > 1)
+        (context.tr('garment2.location'), l),
       if (g.location != null)
         (context.tr('wardrobe.form.location'), g.location!),
+      if (g.archived && g.archiveReason != null)
+        (
+          context.tr('archive.reason'),
+          context.tr('archive.reason.${g.archiveReason}'),
+        ),
       if (g.note != null) (context.tr('wardrobe.form.note'), g.note!),
     ];
 

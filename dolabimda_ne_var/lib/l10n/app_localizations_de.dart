@@ -10,6 +10,83 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get accAddToOutfit => 'Zum Outfit hinzufügen';
+
+  @override
+  String get accAdded => 'Accessoire zum Outfit hinzugefügt';
+
+  @override
+  String get accColorCheck => 'Farbabstimmung prüfen';
+
+  @override
+  String get accColorOk => 'Farben passen';
+
+  @override
+  String get accIdeaHair =>
+      'Eine schlichte oder hochgesteckte Frisur passend zum Outfit.';
+
+  @override
+  String get accIdeaMakeup => 'Ein Lippen- oder Augenton nahe der Akzentfarbe.';
+
+  @override
+  String get accIdeaNails => 'Nagellack in der Akzentfarbe oder neutral.';
+
+  @override
+  String accIdeaWithColor(Object color) {
+    return 'Ein Teil in $color könnte das Outfit abrunden.';
+  }
+
+  @override
+  String get accIdeas => 'Ideen (nicht in deinem Schrank)';
+
+  @override
+  String get accIdeasNote => 'Das sind nur Ideen, keine Kaufempfehlungen.';
+
+  @override
+  String get accIntro =>
+      'Wähle ein Outfit, um passende Accessoires aus deinem Schrank und getrennt davon Ideen zu sehen, die du nicht besitzt. Accessoires sind für alle.';
+
+  @override
+  String get accKindBag => 'Tasche';
+
+  @override
+  String get accKindBelt => 'Gürtel';
+
+  @override
+  String get accKindHair => 'Haare';
+
+  @override
+  String get accKindJewelry => 'Schmuck';
+
+  @override
+  String get accKindMakeup => 'Make-up';
+
+  @override
+  String get accKindNails => 'Nägel';
+
+  @override
+  String get accKindOther => 'Weiteres Accessoire';
+
+  @override
+  String get accKindScarf => 'Schal';
+
+  @override
+  String get accKindTie => 'Krawatte';
+
+  @override
+  String get accKindWatch => 'Uhr';
+
+  @override
+  String get accOwned => 'In deinem Schrank';
+
+  @override
+  String get accOwnedNone =>
+      'In deinem Schrank gibt es keine sauberen Accessoires.';
+
+  @override
+  String get accSuggestionBadge => 'Idee';
+
+  @override
   String get accountDelete => 'Konto löschen';
 
   @override
@@ -59,6 +136,152 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountVerified => 'E-Mail bestätigt';
 
   @override
+  String get analyzeAddToList => 'Zur Einkaufsliste hinzufügen';
+
+  @override
+  String get analyzeBudgetLimit => 'Dein Budgetlimit';
+
+  @override
+  String get analyzeBudgetNoPrice =>
+      'Kein Preis eingegeben – das Budget wurde nicht berechnet. Preise werden nie geschätzt.';
+
+  @override
+  String analyzeBudgetOver(Object over, Object total) {
+    return 'Budget überschritten: Zusammen mit deiner Liste sind es $total, also $over über deinem Limit.';
+  }
+
+  @override
+  String analyzeBudgetProjected(Object total) {
+    return 'Damit beträgt deine offene Einkaufsliste insgesamt $total.';
+  }
+
+  @override
+  String analyzeBudgetWithin(Object limit, Object total) {
+    return 'Zusammen mit deiner Liste sind es $total – innerhalb deines Limits von $limit.';
+  }
+
+  @override
+  String get analyzeCategory => 'Kategorie';
+
+  @override
+  String get analyzeColor => 'Farbe';
+
+  @override
+  String get analyzeColorNothingToCompare =>
+      'Es gibt keine sauberen ergänzenden Teile mit Farbangabe zum Vergleichen.';
+
+  @override
+  String analyzeColorResult(Object ok, Object total) {
+    return 'Nach den Farbregeln passt es zu $ok von $total sauberen ergänzenden Teilen.';
+  }
+
+  @override
+  String get analyzeColorUnknown =>
+      'Keine Farbe gewählt – die Farbharmonie wurde nicht berechnet.';
+
+  @override
+  String analyzeDataUsed(Object count) {
+    return 'Verwendete Daten: Kategorie, Farbe und Jahreszeit der $count sauberen, aktiven Teile in deinem Kleiderschrank sowie deine Eingaben. Es gelten dieselben Regeln wie bei den Outfitvorschlägen.';
+  }
+
+  @override
+  String get analyzeIntro =>
+      'Beschreibe das Teil, das du kaufen möchtest, und sieh, wie es zu den echten Teilen in deinem Kleiderschrank passt. Wir berechnen keine Gesamtpunktzahl, sondern zeigen nur die einzelnen Bestandteile.';
+
+  @override
+  String get analyzeKindNeed => 'Du hast es als Bedarf markiert.';
+
+  @override
+  String get analyzeKindWant =>
+      'Du hast es als Wunsch markiert – kein Grund zur Eile.';
+
+  @override
+  String get analyzeLink => 'Produktlink';
+
+  @override
+  String get analyzeLinkInvalid =>
+      'Du kannst nur einen gültigen Link eingeben, der mit https:// beginnt.';
+
+  @override
+  String get analyzeLinkNote =>
+      'Der Link wird nur als Notiz gespeichert. Produktdetails, Preis und Verfügbarkeit werden nicht über den Link abgerufen oder geprüft – gib die Angaben selbst ein.';
+
+  @override
+  String get analyzeNameRequired =>
+      'Gib einen Namen ein, um es zur Liste hinzuzufügen.';
+
+  @override
+  String analyzeOutfits(Object count, Object seasons) {
+    return 'Für $seasons ermöglicht dieses Teil $count neue gültige Outfits.';
+  }
+
+  @override
+  String analyzeOutfitsCapped(Object count, Object seasons) {
+    return 'Für $seasons ermöglicht dieses Teil mindestens $count neue gültige Outfits (Zählung hier beendet).';
+  }
+
+  @override
+  String get analyzePattern => 'Muster';
+
+  @override
+  String get analyzePhotoAdd => 'Foto hinzufügen (optional)';
+
+  @override
+  String get analyzePhotoChange => 'Foto ändern';
+
+  @override
+  String get analyzePhotoNote =>
+      'Das Foto wird nur auf diesem Gerät für Farbvorschläge verwendet und beim Verlassen der Analyse gelöscht. Kategorie und Farbe werden nicht automatisch erkannt – du wählst sie aus.';
+
+  @override
+  String get analyzePhotoSuggested =>
+      'Aus dem Foto vorgeschlagene Farben (zum Bestätigen tippen):';
+
+  @override
+  String get analyzePickCategory =>
+      'Wähle zuerst eine Kategorie, um die Analyse zu sehen.';
+
+  @override
+  String get analyzePreview => 'Beispiel-Outfits mit diesem Teil';
+
+  @override
+  String analyzePreviewItem(Object n) {
+    return 'Beispiel-Outfit $n';
+  }
+
+  @override
+  String get analyzePreviewNone =>
+      'Mit diesem Teil lässt sich gerade kein gültiges Outfit zusammenstellen:';
+
+  @override
+  String get analyzeResults => 'Passt zum Kleiderschrank';
+
+  @override
+  String get analyzeSeasons => 'Jahreszeiten';
+
+  @override
+  String analyzeSimilar(Object count) {
+    return 'Ähnliche Teile ($count)';
+  }
+
+  @override
+  String get analyzeSimilarNote =>
+      'Die Ähnlichkeit ist ein Vorschlag nach Kategorie, Farbe und Muster – sie bedeutet nicht, dass die Teile identisch sind.';
+
+  @override
+  String analyzeSlotCount(Object count, Object slot) {
+    return 'Du hast bereits $count Teile der Art $slot für diese Jahreszeiten.';
+  }
+
+  @override
+  String analyzeSlotGap(Object slot) {
+    return 'Du hast für diese Jahreszeiten keine Teile der Art $slot; dieses Teil schließt eine Lücke.';
+  }
+
+  @override
+  String get analyzeUpdateItem => 'Listeneintrag aktualisieren';
+
+  @override
   String get appCompany => 'Magic Lumos Software';
 
   @override
@@ -69,6 +292,65 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appSlogan => 'Dein Kleiderschrank. Dein Stil. Deine Welt.';
+
+  @override
+  String get archiveAdd => 'Archivieren';
+
+  @override
+  String archiveDone(Object count) {
+    return '$count Teile archiviert.';
+  }
+
+  @override
+  String get archiveEmpty => 'Keine archivierte Kleidung.';
+
+  @override
+  String get archiveIntro =>
+      'Lege Kleidung außerhalb der Saison oder derzeit Ungenutztes ins Archiv. Nichts wird gelöscht; frühere Outfits bleiben erhalten, archivierte Teile fehlen nur in Vorschlägen und aktiven Statistiken.';
+
+  @override
+  String get archiveNote =>
+      'Teile ohne Saisonangabe gelten als ganzjährig und erscheinen nicht im Saisonvorschlag.';
+
+  @override
+  String get archiveReason => 'Archivgrund';
+
+  @override
+  String get archiveReasonDisposal => 'Weggegeben / verkauft';
+
+  @override
+  String get archiveReasonInactive => 'Inaktiv (derzeit ungenutzt)';
+
+  @override
+  String get archiveReasonOther => 'Sonstiges';
+
+  @override
+  String get archiveReasonSeason => 'Außerhalb der Saison';
+
+  @override
+  String get archiveRestore => 'Wiederherstellen';
+
+  @override
+  String archiveRestored(Object count) {
+    return '$count Teile wiederhergestellt.';
+  }
+
+  @override
+  String archiveSeasonBody(Object count) {
+    return '$count Teile sind nicht für diese Saison markiert. Du kannst sie prüfen und archivieren.';
+  }
+
+  @override
+  String get archiveSeasonNone =>
+      'Keine Teile sind als außerhalb der Saison markiert.';
+
+  @override
+  String get archiveSeasonReview => 'Prüfen';
+
+  @override
+  String archiveSeasonTitle(Object season) {
+    return 'Saisonarchiv ($season)';
+  }
 
   @override
   String get authEmail => 'E-Mail';
@@ -302,10 +584,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get calendarReminderSet => 'Erinnerung eingestellt';
 
   @override
-  String get calendarReminderTitle => 'Heutiges Outfit';
+  String get calendarReminderTime => 'Erinnerungszeit';
 
   @override
-  String get calendarReminderTime => 'Erinnerungszeit';
+  String get calendarReminderTitle => 'Heutiges Outfit';
 
   @override
   String get calendarRemovePlan => 'Plan entfernen';
@@ -340,6 +622,204 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get calendarWornLocked =>
       'Ein getragener Plan kann nicht geändert werden; zuerst Bestätigung zurücknehmen.';
+
+  @override
+  String capsuleColors(Object count) {
+    return 'Farbfamilien-Vielfalt: $count';
+  }
+
+  @override
+  String get capsuleDeleteBody =>
+      'Die Capsule wird gelöscht; die Kleidung bleibt in deinem Schrank.';
+
+  @override
+  String get capsuleEmpty => 'Noch keine Capsule.';
+
+  @override
+  String get capsuleIntro =>
+      'Stelle eine Capsule aus wenigen Teilen zusammen; die App zählt die echten gültigen Outfits daraus.';
+
+  @override
+  String capsuleMissing(Object list) {
+    return 'Es fehlt: $list';
+  }
+
+  @override
+  String get capsuleName => 'Name der Capsule';
+
+  @override
+  String get capsuleNameHint => 'z. B. Herbst Büro';
+
+  @override
+  String get capsuleNew => 'Neue Capsule';
+
+  @override
+  String get capsuleNoPieces => 'Noch keine Teile ausgewählt.';
+
+  @override
+  String capsuleOutfits(Object count) {
+    return '$count gültige Outfits';
+  }
+
+  @override
+  String capsuleOutfitsCapped(Object count) {
+    return 'Mindestens $count gültige Outfits';
+  }
+
+  @override
+  String capsulePerPiece(Object value) {
+    return 'Outfits pro Teil: $value';
+  }
+
+  @override
+  String get capsulePick => 'Teile für die Capsule wählen';
+
+  @override
+  String capsulePieces(Object count) {
+    return 'Teile ($count)';
+  }
+
+  @override
+  String get capsuleRuleNote =>
+      'Gezählt wird nach derselben Regel wie bei den Vorschlägen: (Oberteil + Unterteil oder Einteiler) + Schuhe mit passenden Farben. Sauber/schmutzig zählt bei der Planung nicht.';
+
+  @override
+  String capsuleSeasons(Object list) {
+    return 'Jahreszeiten mit gültigen Outfits: $list';
+  }
+
+  @override
+  String capsuleSummary(Object outfits, Object pieces, Object target) {
+    return '$pieces Teile · $outfits Outfits · Ziel $target';
+  }
+
+  @override
+  String get capsuleTarget => 'Ziel-Anzahl Outfits';
+
+  @override
+  String capsuleTargetMet(Object target) {
+    return 'Ziel von $target Outfits erreicht.';
+  }
+
+  @override
+  String capsuleTargetMissing(Object left, Object target) {
+    return 'Ziel $target; es fehlen $left Outfits.';
+  }
+
+  @override
+  String get care2ActionDone => 'Gereinigt';
+
+  @override
+  String get care2ActionDryClean => 'Chemische Reinigung';
+
+  @override
+  String get care2ActionIron => 'Gebügelt';
+
+  @override
+  String get care2ActionRepair => 'Zur Reparatur';
+
+  @override
+  String get care2ActionRepaired => 'Von der Reparatur zurück';
+
+  @override
+  String get care2ActionWash => 'In die Wäsche';
+
+  @override
+  String get care2Applied => 'Pflege gespeichert.';
+
+  @override
+  String get care2GroupBleach => 'Bleichen';
+
+  @override
+  String get care2GroupDry => 'Trocknen';
+
+  @override
+  String get care2GroupIron => 'Bügeln';
+
+  @override
+  String get care2GroupPro => 'Professionelle Reinigung';
+
+  @override
+  String get care2GroupWash => 'Waschen';
+
+  @override
+  String get care2Intro =>
+      'Erfasse Waschen, chemische Reinigung, Bügeln und Reparaturen. Die Status folgen denselben Regeln wie die Basispflege.';
+
+  @override
+  String get care2Label => 'Pflegeetikett';
+
+  @override
+  String get care2LabelNote =>
+      'Pflegeetiketten werden nicht automatisch gelesen; wähle die Symbole wie auf dem Etikett. Die Herstellerangaben haben immer Vorrang.';
+
+  @override
+  String get care2NoLabel => 'Kein Pflegeetikett eingetragen';
+
+  @override
+  String get care2NotAllowed =>
+      'Diese Aktion ist im aktuellen Status nicht möglich.';
+
+  @override
+  String get care2Note => 'Pflegehinweis';
+
+  @override
+  String get care2NoteHelp =>
+      'Hier kannst du zusätzliche Hinweise vom Etikett eintragen.';
+
+  @override
+  String get care2SymbolBleachOk => 'Bleichen erlaubt';
+
+  @override
+  String get care2SymbolDryClean => 'Chemisch reinigen';
+
+  @override
+  String get care2SymbolFlatDry => 'Liegend trocknen';
+
+  @override
+  String get care2SymbolHandWash => 'Handwäsche';
+
+  @override
+  String get care2SymbolIronHigh => 'Bügeln, hohe Stufe';
+
+  @override
+  String get care2SymbolIronLow => 'Bügeln, niedrige Stufe';
+
+  @override
+  String get care2SymbolIronMedium => 'Bügeln, mittlere Stufe';
+
+  @override
+  String get care2SymbolLineDry => 'Hängend trocknen';
+
+  @override
+  String get care2SymbolNoBleach => 'Nicht bleichen';
+
+  @override
+  String get care2SymbolNoDryClean => 'Nicht chemisch reinigen';
+
+  @override
+  String get care2SymbolNoIron => 'Nicht bügeln';
+
+  @override
+  String get care2SymbolNoTumble => 'Nicht im Trockner';
+
+  @override
+  String get care2SymbolNoWash => 'Nicht waschen';
+
+  @override
+  String get care2SymbolTumbleLow => 'Trockner, niedrige Temperatur';
+
+  @override
+  String get care2SymbolTumbleNormal => 'Trockner';
+
+  @override
+  String get care2SymbolWash30 => 'Waschen bei 30 °C';
+
+  @override
+  String get care2SymbolWash40 => 'Waschen bei 40 °C';
+
+  @override
+  String get care2SymbolWash60 => 'Waschen bei 60 °C';
 
   @override
   String get catAccessories => 'Weitere Accessoires';
@@ -442,6 +922,90 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get catWatches => 'Uhren';
+
+  @override
+  String get challengeAbandon => 'Aufgeben';
+
+  @override
+  String get challengeActive => 'Laufende Aufgaben';
+
+  @override
+  String get challengeAvailable => 'Aufgabe starten';
+
+  @override
+  String get challengeFewPiecesDesc =>
+      'Wähle 3–10 Teile; trage an 5 der nächsten 7 Tage nur diese.';
+
+  @override
+  String get challengeFewPiecesMin => 'Bitte wähle mindestens 3 Teile.';
+
+  @override
+  String get challengeFewPiecesPick => '3–10 Teile wählen';
+
+  @override
+  String get challengeFewPiecesTitle => 'Eine Woche mit wenigen Teilen';
+
+  @override
+  String get challengeForgottenDesc =>
+      'Trage innerhalb von 14 Tagen ein Teil, das du seit 90 Tagen nicht getragen hast.';
+
+  @override
+  String get challengeForgottenNone =>
+      'Kein Teil ist seit 90 Tagen ungetragen; diese Aufgabe ist gerade nicht nötig.';
+
+  @override
+  String get challengeForgottenTitle => 'Vergessenes Teil';
+
+  @override
+  String get challengeHistory => 'Frühere Aufgaben';
+
+  @override
+  String get challengeIntro =>
+      'Optionale Entdecker-Aufgaben helfen dir, deine Kleidung neu zu entdecken. Der Fortschritt stammt nur aus echten Trage-Einträgen; keine Aufgabe erfordert Einkäufe.';
+
+  @override
+  String get challengeNoShoppingDesc =>
+      '7 Tage lang keinen Kleidungskauf erfassen. Ein Teil mit Kaufdatum oder ein als „gekauft“ markierter Einkaufseintrag beendet die Aufgabe.';
+
+  @override
+  String get challengeNoShoppingTitle => 'Woche ohne Einkäufe';
+
+  @override
+  String get challengeNote =>
+      'Der Fortschritt aktualisiert sich, wenn du im Kalender „getragen“ bestätigst oder einen Eintrag hinzufügst.';
+
+  @override
+  String challengeProgress(Object progress, Object target) {
+    return 'Fortschritt: $progress/$target';
+  }
+
+  @override
+  String get challengeSevenDaysDesc =>
+      'Trage innerhalb von 14 Tagen an 7 verschiedenen Tagen jeweils ein anderes Outfit.';
+
+  @override
+  String get challengeSevenDaysTitle => '7 verschiedene Tage';
+
+  @override
+  String get challengeStart => 'Starten';
+
+  @override
+  String get challengeStarted => 'Aufgabe gestartet.';
+
+  @override
+  String get challengeStateAbandoned => 'Aufgegeben';
+
+  @override
+  String get challengeStateActive => 'Läuft';
+
+  @override
+  String get challengeStateCompleted => 'Geschafft';
+
+  @override
+  String get challengeStateExpired => 'Zeit abgelaufen';
+
+  @override
+  String get challengeStateFailed => 'Nicht geschafft';
 
   @override
   String get colorBeige => 'Beige';
@@ -562,6 +1126,63 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get colorYellow => 'Gelb';
+
+  @override
+  String get coloranAddManual => 'Farben wählen';
+
+  @override
+  String get coloranAdded => 'Zur Palette hinzugefügt.';
+
+  @override
+  String get coloranAlready => 'Diese Farbe ist schon in deiner Palette.';
+
+  @override
+  String get coloranDecodeFailed => 'Das Foto konnte nicht geöffnet werden.';
+
+  @override
+  String get coloranIntro =>
+      'Stelle eine persönliche Palette aus Farben zusammen, die du magst. Sie dient als Lieblingsfarben in Vorschlägen und Analysen.';
+
+  @override
+  String coloranNearest(Object name) {
+    return 'Nächste Farbe: $name';
+  }
+
+  @override
+  String get coloranNoInference =>
+      'Das Foto ist freiwillig, wird nur auf deinem Gerät verarbeitet und nicht gespeichert. Die App zieht keine Schlüsse über Gesicht, Haut oder Herkunft; die Palette bestimmst du.';
+
+  @override
+  String get coloranPalette => 'Meine Palette';
+
+  @override
+  String get coloranPaletteEmpty =>
+      'Deine Palette ist leer. Füge unten Farben hinzu.';
+
+  @override
+  String get coloranPhoto => 'Farbe aus einem Foto übernehmen (optional)';
+
+  @override
+  String get coloranPhotoHelp =>
+      'Wähle ein Foto und tippe auf die Stelle mit der gewünschten Farbe, z. B. einen Stoff, den du magst.';
+
+  @override
+  String get coloranPick => 'Foto auswählen';
+
+  @override
+  String get coloranPickOther => 'Anderes Foto auswählen';
+
+  @override
+  String get coloranTapHint =>
+      'Tippe auf das Foto, um eine Farbe zu übernehmen.';
+
+  @override
+  String get coloranUncertain =>
+      'Die Probe ist evtl. ungleichmäßig oder das Licht zu schwach/stark; prüfe das Ergebnis.';
+
+  @override
+  String get coloranUncertainty =>
+      'Farben auf Fotos können je nach Licht, Kamera und Weißabgleich anders wirken als in echt; die Probe ist daher nur ein Vorschlag.';
 
   @override
   String get colorfamilyBlue => 'Blautöne';
@@ -709,6 +1330,207 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get commonYes => 'Ja';
+
+  @override
+  String get dailyAlternatives => 'Alternativen';
+
+  @override
+  String get dailyAlternativesNote =>
+      'Wählst du eine Alternative, wirst du vor dem Ersetzen des aktuellen Plans gefragt.';
+
+  @override
+  String get dailyDirtyMessage =>
+      'Ausgewählte Teile werden als schmutzig markiert und erst nach dem Waschen wieder vorgeschlagen. Du kannst auch keines wählen.';
+
+  @override
+  String get dailyDirtyTitle => 'Welche Teile müssen gewaschen werden?';
+
+  @override
+  String get dailyNoPlan =>
+      'Für diesen Tag gibt es keinen Plan; du kannst einen der Vorschläge unten planen.';
+
+  @override
+  String get dailyNotifBody =>
+      'Sieh dir den heutigen Plan und die Vorschläge an.';
+
+  @override
+  String get dailyNotifTitle => 'Was ziehe ich heute an?';
+
+  @override
+  String get dailyOpenDay => 'Tag öffnen';
+
+  @override
+  String get dailyPlan => 'Plan für den Tag';
+
+  @override
+  String get dailyReminder => 'Morgenerinnerung';
+
+  @override
+  String dailyReminderAt(Object time) {
+    return 'Gegen $time';
+  }
+
+  @override
+  String get dailyReminderDenied =>
+      'Benachrichtigungen sind nicht erlaubt; Vorschläge siehst du weiterhin in der App.';
+
+  @override
+  String get dailyReminderNote =>
+      'Die Erinnerung wird bei jedem Öffnen der App für den nächsten Morgen neu gestellt. Wegen Akku- und Systemgrenzen kann sie einige Minuten später kommen.';
+
+  @override
+  String get dailyReminderOff => 'Aus';
+
+  @override
+  String get dailyReminderSet => 'Morgenerinnerung eingestellt';
+
+  @override
+  String get dailyReminderTime => 'Erinnerungszeit';
+
+  @override
+  String get dailyReminderToggle => 'Jeden Morgen erinnern';
+
+  @override
+  String get dailyShowAlternatives => 'Alternativen zeigen';
+
+  @override
+  String get dailySuggestions => 'Vorschläge';
+
+  @override
+  String get dailyTomorrow => 'Morgen';
+
+  @override
+  String get dailyWeatherConcern =>
+      'Dieser Plan passt womöglich nicht ideal zum eingetragenen Wetter. Nichts wurde geändert; sieh dir bei Bedarf Alternativen an.';
+
+  @override
+  String get disposalAdd => 'Zu einer Liste hinzufügen';
+
+  @override
+  String get disposalDoneBody =>
+      'Das Teil wird als „weggegeben / verkauft“ archiviert. Frühere Outfits und Statistiken bleiben erhalten.';
+
+  @override
+  String get disposalDoneRepairBody =>
+      'Das Teil wird als von der Reparatur zurück markiert und auf sauber gesetzt.';
+
+  @override
+  String get disposalEmpty => 'Deine Listen sind leer.';
+
+  @override
+  String get disposalHistory => 'Verlauf';
+
+  @override
+  String get disposalHistoryEmpty => 'Noch keine Einträge.';
+
+  @override
+  String get disposalKindDiscard => 'Recyceln / entsorgen';
+
+  @override
+  String get disposalKindDonate => 'Spenden';
+
+  @override
+  String get disposalKindRepair => 'Reparieren';
+
+  @override
+  String get disposalKindSell => 'Verkaufen';
+
+  @override
+  String get disposalListed => 'Zur Liste hinzugefügt.';
+
+  @override
+  String get disposalLists => 'Spenden-, Verkaufs- und Reparaturlisten';
+
+  @override
+  String get disposalMarkDone => 'Als erledigt markieren';
+
+  @override
+  String get disposalNoPlatform =>
+      'Es gibt keine Anbindung an Verkaufsplattformen, Zahlung oder Versand; die Listen dienen nur deiner Übersicht.';
+
+  @override
+  String get disposalStatusCancelled => 'Abgebrochen';
+
+  @override
+  String get disposalStatusDone => 'Erledigt';
+
+  @override
+  String get disposalStatusListed => 'Auf der Liste';
+
+  @override
+  String get eventsAnniversary => 'Jahrestag';
+
+  @override
+  String get eventsAnniversaryHint =>
+      'Elegant und persönlich; deine Lieblingsteile zuerst.';
+
+  @override
+  String get eventsBirthday => 'Geburtstag';
+
+  @override
+  String get eventsBirthdayHint =>
+      'Lässig, aber gepflegt; ein guter Tag für Farbe.';
+
+  @override
+  String get eventsDressActive => 'Sportlich';
+
+  @override
+  String get eventsDressCasual => 'Lässig';
+
+  @override
+  String get eventsDressFormal => 'Formell';
+
+  @override
+  String get eventsDressSmart => 'Elegant';
+
+  @override
+  String get eventsEngagement => 'Verlobung';
+
+  @override
+  String get eventsEngagementHint =>
+      'Formell wie bei einer Hochzeit; gepflegte, elegante Teile.';
+
+  @override
+  String get eventsGraduation => 'Abschlussfeier';
+
+  @override
+  String get eventsGraduationHint =>
+      'Elegant, aber bequem; achte auf die Schuhe, du stehst viel.';
+
+  @override
+  String get eventsIntro =>
+      'Wähle einen Anlass, und passende Outfits zum Dresscode werden aus deinem Schrank vorgeschlagen. Zuerst wählst du das Datum.';
+
+  @override
+  String get eventsJobInterview => 'Vorstellungsgespräch';
+
+  @override
+  String get eventsJobInterviewHint =>
+      'Schlicht und elegant; Hemden, Hosen und Blazer zuerst.';
+
+  @override
+  String get eventsNote =>
+      'Dresscodes sind allgemeine Hinweise; der Wunsch der Gastgeber geht immer vor.';
+
+  @override
+  String get eventsPickDate => 'Datum des Anlasses';
+
+  @override
+  String get eventsSchoolWork => 'Schule / Arbeit';
+
+  @override
+  String get eventsSchoolWorkHint =>
+      'Ordentlich und bequem; für die Arbeit markierte Teile zuerst.';
+
+  @override
+  String get eventsTitle => 'Besonderer Anlass';
+
+  @override
+  String get eventsWedding => 'Hochzeit';
+
+  @override
+  String get eventsWeddingHint =>
+      'Formelle Teile zuerst; Sneaker, Shorts und T-Shirts fallen weg.';
 
   @override
   String get featureAuthReset => 'Passwort zurücksetzen';
@@ -936,9 +1758,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureShopping => 'Einkaufsliste';
 
   @override
-  String get featureShoppingDesc => 'Plane Bedarf und Wünsche.';
-
-  @override
   String get featureShoppingAdd => 'Zur Liste hinzufügen';
 
   @override
@@ -947,6 +1766,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureShoppingAnalyzeDesc =>
       'Sieh vor dem Kauf, wie viele Outfits ein Teil mit deinem Schrank ergibt.';
+
+  @override
+  String get featureShoppingDesc => 'Plane Bedarf und Wünsche.';
 
   @override
   String get featureShoppingItem => 'Listeneintrag';
@@ -964,10 +1786,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureStyleChatDesc =>
       'Frag per Text oder Sprache und erhalte Antworten passend zu deinem Schrank.';
-
-  @override
-  String get featureStyleWorldDesc =>
-      'Teile Outfits, lass dich inspirieren und style Looks mit deinem Schrank nach.';
 
   @override
   String get featureStyleWorldAdvice => 'Stilberatung';
@@ -1044,6 +1862,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureStyleWorldCreatorDesc =>
       'Sieh Reichweite und Interaktion deiner Beiträge.';
+
+  @override
+  String get featureStyleWorldDesc =>
+      'Teile Outfits, lass dich inspirieren und style Looks mit deinem Schrank nach.';
 
   @override
   String get featureStyleWorldFollowing => 'Abonniert';
@@ -1212,6 +2034,85 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureWelcomeLanguage => 'Sprache';
 
   @override
+  String get garment2Location => 'Ort (Schrank/Wohnung/Lager)';
+
+  @override
+  String get garment2Material => 'Material';
+
+  @override
+  String get garment2MaterialHint => 'z. B. Baumwolle, Wolle, Leinen';
+
+  @override
+  String get garment2SizeSystem => 'Größensystem (optional)';
+
+  @override
+  String get healthCOutfits => 'Outfit-Potenzial';
+
+  @override
+  String get healthCUnique => 'Einzigartigkeit';
+
+  @override
+  String get healthCUsage => 'Nutzung';
+
+  @override
+  String get healthCVariety => 'Vielfalt';
+
+  @override
+  String healthDOutfits(Object count, Object full) {
+    return '$count gültige Outfits (ab $full volle Punktzahl)';
+  }
+
+  @override
+  String healthDUnique(Object dupes) {
+    return '$dupes fast gleiche Teile (gleiche Art, Farbe und Muster)';
+  }
+
+  @override
+  String healthDUsage(Object active, Object worn) {
+    return '$worn von $active aktiven Teilen in den letzten 90 Tagen getragen.';
+  }
+
+  @override
+  String healthDUsageInsufficient(
+    Object days,
+    Object minDays,
+    Object minWears,
+    Object wears,
+  ) {
+    return 'Zu wenig Daten: $days Tage Verlauf, $wears Einträge (nötig: mindestens $minDays Tage und $minWears Einträge).';
+  }
+
+  @override
+  String healthDVariety(Object families, Object slots) {
+    return 'Grundbereiche: $slots/4 · Farbfamilien: $families';
+  }
+
+  @override
+  String get healthFormula =>
+      'Formel: 100 × (0,40 Nutzung + 0,20 Vielfalt + 0,25 Outfits + 0,15 Einzigartigkeit). Bestandteile ohne genug Daten werden ausgelassen und die Gewichte neu skaliert.';
+
+  @override
+  String healthNotEnough(Object count, Object min) {
+    return 'Für einen Wert sind mindestens $min aktive Teile nötig (aktuell $count).';
+  }
+
+  @override
+  String get healthNotPerson =>
+      'Dieser Wert misst nur, wie gut dein Kleiderschrank funktioniert; er bewertet nie dich, deinen Körper oder dein Aussehen.';
+
+  @override
+  String get healthPartial =>
+      'Die Nutzungsdaten reichen nicht; der Wert basiert auf den übrigen Bestandteilen.';
+
+  @override
+  String healthScoreLabel(Object score) {
+    return 'Gesundheitswert $score von 100';
+  }
+
+  @override
+  String get healthTitle => 'Kleiderschrank-Gesundheitswert';
+
+  @override
   String get homeDayNone => 'Kein Plan';
 
   @override
@@ -1279,6 +2180,351 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeWorn => 'Getragen';
+
+  @override
+  String importApply(Object count) {
+    return '$count Einträge importieren';
+  }
+
+  @override
+  String importDone(Object count) {
+    return 'Import abgeschlossen: $count Einträge hinzugefügt.';
+  }
+
+  @override
+  String get importErrorFormat =>
+      'Diese Datei hat nicht das Exportformat dieser App.';
+
+  @override
+  String get importErrorNewer =>
+      'Die Datei stammt aus einer neueren App-Version. Bitte aktualisiere zuerst die App.';
+
+  @override
+  String get importErrorNotJson => 'Die Datei ist kein gültiges JSON.';
+
+  @override
+  String get importErrorRead => 'Die Datei konnte nicht gelesen werden.';
+
+  @override
+  String get importIntro =>
+      'Importiere eine Exportdatei (JSON) aus dieser App. Bereits vorhandene Einträge werden nicht doppelt angelegt.';
+
+  @override
+  String get importInvalid => 'Diese Datei kann nicht importiert werden';
+
+  @override
+  String importMissingPhotos(Object count) {
+    return '$count Fotos wurden auf diesem Gerät nicht gefunden; diese Teile werden ohne Foto angelegt.';
+  }
+
+  @override
+  String get importNothing => 'Keine neuen Einträge';
+
+  @override
+  String get importOnDevice => 'Exporte auf diesem Gerät';
+
+  @override
+  String get importPhotosNote =>
+      'Fotos sind nicht in der Exportdatei enthalten. Fehlt ein Foto auf diesem Gerät, wird das Teil ohne Foto angelegt. Erinnerungen werden nicht neu erstellt; Import aus anderen Apps oder Websites gibt es nicht.';
+
+  @override
+  String get importPickFile => 'Datei auswählen';
+
+  @override
+  String importPreview(Object source) {
+    return 'Vorschau: $source';
+  }
+
+  @override
+  String get importRemindersNote =>
+      'Plan-Erinnerungen werden nicht importiert; stelle sie bei Bedarf im Kalender neu ein.';
+
+  @override
+  String importSkipped(Object count) {
+    return '$count Einträge waren schon vorhanden und wurden übersprungen.';
+  }
+
+  @override
+  String get importTGarments => 'Kleidung';
+
+  @override
+  String get importTLocations => 'Orte';
+
+  @override
+  String get importTOther => 'Weitere Einträge';
+
+  @override
+  String get importTOutfits => 'Outfits';
+
+  @override
+  String get importTPlans => 'Kalenderpläne';
+
+  @override
+  String get importTShopping => 'Einkaufseinträge';
+
+  @override
+  String get importTWears => 'Trage-Einträge';
+
+  @override
+  String get inspoAddPiece => 'Teil hinzufügen';
+
+  @override
+  String get inspoCategoryOnly =>
+      'Nur nach Kategorie zugeordnet, da keine Farbe angegeben wurde.';
+
+  @override
+  String get inspoConfirmPiece => 'Teil bestätigen';
+
+  @override
+  String get inspoDoIHave => 'Habe ich diesen Look im Kleiderschrank?';
+
+  @override
+  String get inspoEdit => 'Inspiration bearbeiten';
+
+  @override
+  String get inspoEmptyBody =>
+      'Füge ein Foto oder einen Screenshot eines Looks hinzu, der dir gefällt, und markiere die Teile – wir prüfen, ob du ähnliche im Kleiderschrank hast.';
+
+  @override
+  String get inspoEmptyError =>
+      'Füge ein Foto, eine Notiz oder mindestens ein Teil hinzu.';
+
+  @override
+  String get inspoEmptyTitle => 'Deine Inspirationswand ist leer';
+
+  @override
+  String inspoHaveCount(Object have, Object total) {
+    return 'Ähnliches für $have von $total Teilen';
+  }
+
+  @override
+  String get inspoLink => 'Quelllink';
+
+  @override
+  String inspoMissing(Object count) {
+    return 'Fehlende Teile ($count)';
+  }
+
+  @override
+  String get inspoMissingToShopping =>
+      'Fehlende Teile zur Wunschliste hinzufügen';
+
+  @override
+  String get inspoNew => 'Inspiration hinzufügen';
+
+  @override
+  String get inspoNoPieces => 'Keine Teile markiert';
+
+  @override
+  String get inspoNoPiecesHelp =>
+      'Markiere zuerst die Teile im Bild, um zu vergleichen.';
+
+  @override
+  String get inspoNotFound =>
+      'Diese Inspiration wurde nicht gefunden oder gelöscht.';
+
+  @override
+  String get inspoNote => 'Notiz';
+
+  @override
+  String get inspoPhotoAdd => 'Foto oder Screenshot hinzufügen';
+
+  @override
+  String get inspoPhotoChange => 'Foto ändern';
+
+  @override
+  String get inspoPhotoNote =>
+      'Das Foto wird nur auf diesem Gerät gespeichert. Speichere Bilder anderer nur zur persönlichen Inspiration.';
+
+  @override
+  String get inspoPieces => 'Teile im Bild';
+
+  @override
+  String get inspoPiecesNote =>
+      'Die App erkennt Teile nicht automatisch. Du markierst die Teile, die du siehst, mit Kategorie und Farbe.';
+
+  @override
+  String get inspoResultComplete => 'Du hast für jedes Teil etwas Ähnliches.';
+
+  @override
+  String inspoResultPartial(Object have, Object total) {
+    return 'Du hast für $have von $total Teilen etwas Ähnliches.';
+  }
+
+  @override
+  String get inspoShoppingNote => 'Von der Inspirationswand hinzugefügt';
+
+  @override
+  String get inspoUntitled => 'Inspiration';
+
+  @override
+  String get journalAdd => 'Zum Tagebuch hinzufügen';
+
+  @override
+  String get journalDeleteMessage =>
+      'Der Eintrag und sein Foto werden von diesem Gerät gelöscht.';
+
+  @override
+  String get journalDeleteTitle => 'Eintrag löschen?';
+
+  @override
+  String get journalEmptyMessage =>
+      'Halte getragene Outfits mit Fotos und Notizen fest.';
+
+  @override
+  String get journalEmptyTitle => 'Dein Tagebuch ist leer';
+
+  @override
+  String get journalFilterNone => 'Keine Einträge passen zu diesem Filter.';
+
+  @override
+  String get journalFilterPhoto => 'Mit Foto';
+
+  @override
+  String get journalNeedContent =>
+      'Füge ein Outfit, ein Foto oder eine Notiz hinzu.';
+
+  @override
+  String get journalOutfitOptional => 'Outfit wählen (optional)';
+
+  @override
+  String get journalPhotoCamera => 'Mit der Kamera';
+
+  @override
+  String get journalPhotoConfirmMessage =>
+      'Das Foto wird nur in deinem Tagebuch auf diesem Gerät gespeichert.';
+
+  @override
+  String get journalPhotoConfirmTitle => 'Dieses Foto hinzufügen?';
+
+  @override
+  String get journalPhotoFailed =>
+      'Das Foto konnte nicht verarbeitet werden. Versuche ein anderes.';
+
+  @override
+  String get journalPhotoGallery => 'Aus der Galerie';
+
+  @override
+  String get journalPhotoNote =>
+      'Nur das ausgewählte Bild wird verwendet; der System-Fotoauswähler wird genutzt, ohne Galeriezugriff.';
+
+  @override
+  String get journalPrivate =>
+      'Dein Tagebuch ist privat: Es bleibt auf diesem Gerät und wird nicht geteilt.';
+
+  @override
+  String get locationsAdd => 'Ort hinzufügen';
+
+  @override
+  String get locationsAll => 'Alle';
+
+  @override
+  String get locationsAssign => 'Kleidung hierher verschieben';
+
+  @override
+  String locationsAssignTitle(Object name) {
+    return 'Nach $name verschieben';
+  }
+
+  @override
+  String locationsAssigned(Object count) {
+    return '$count Teile verschoben.';
+  }
+
+  @override
+  String get locationsDefault => 'Standard';
+
+  @override
+  String locationsDeleteBody(Object count, Object target) {
+    return 'Die $count Teile hier werden nach „$target“ verschoben.';
+  }
+
+  @override
+  String get locationsDeleteTitle => 'Ort löschen?';
+
+  @override
+  String locationsDeleted(Object count) {
+    return 'Ort gelöscht, $count Teile verschoben.';
+  }
+
+  @override
+  String get locationsIntro =>
+      'Ordne deine Kleidung nach Schrank, Wohnung und Lager. Wenn du einen Ort löschst, wandern seine Teile in den Standardschrank; es wird nichts gelöscht.';
+
+  @override
+  String get locationsKindCloset => 'Kleiderschrank';
+
+  @override
+  String get locationsKindHome => 'Andere Wohnung';
+
+  @override
+  String get locationsKindStorage => 'Lager';
+
+  @override
+  String get locationsMoveDown => 'Nach unten';
+
+  @override
+  String get locationsMoveUp => 'Nach oben';
+
+  @override
+  String get locationsName => 'Name des Orts';
+
+  @override
+  String get locationsShowInWardrobe => 'Im Kleiderschrank zeigen';
+
+  @override
+  String get moodBold => 'Mutig';
+
+  @override
+  String get moodBoldDesc => 'Kräftige Farben und Muster.';
+
+  @override
+  String get moodClassic => 'Klassisch';
+
+  @override
+  String get moodClassicDesc => 'Neutrale Farben und elegante Teile.';
+
+  @override
+  String get moodEnergetic => 'Energiegeladen';
+
+  @override
+  String get moodEnergeticDesc => 'Lebhafte, kräftige Farben.';
+
+  @override
+  String get moodIntro =>
+      'Wie möchtest du dich heute fühlen? Deine Wahl lenkt die Vorschläge und ordnet dich nicht ein.';
+
+  @override
+  String get moodMinimal => 'Minimalistisch';
+
+  @override
+  String get moodMinimalDesc => 'Schlicht, neutral und reduziert.';
+
+  @override
+  String get moodNote =>
+      'Die Stimmung vergibt nur Punkte nach Farben und Teilearten.';
+
+  @override
+  String get moodRelaxed => 'Entspannt';
+
+  @override
+  String get moodRelaxedDesc => 'Lässige, bequeme Teile.';
+
+  @override
+  String get moodRomantic => 'Romantisch';
+
+  @override
+  String get moodRomanticDesc =>
+      'Zarte Töne, Blumenmuster und fließende Teile.';
+
+  @override
+  String get moodSporty => 'Sportlich';
+
+  @override
+  String get moodSportyDesc => 'Teile mit Bewegungsfreiheit.';
+
+  @override
+  String get moodTitle => 'Stimmung';
 
   @override
   String get notifClear => 'Alle löschen';
@@ -1390,6 +2636,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onbStyleIntro =>
       'Alles ist optional und wird nur auf diesem Gerät gespeichert. Es dient dazu, Vorschläge und Darstellung anzupassen.';
+
+  @override
+  String get optimizeDays => 'Tage';
+
+  @override
+  String optimizeInsufficient(Object days, Object threshold) {
+    return 'Dein Verlauf umfasst $days Tage – für eine Schwelle von $threshold Tagen noch zu wenig. Die Ergebnisse sind nicht eindeutig.';
+  }
+
+  @override
+  String get optimizeIntro =>
+      'Sieh anhand deiner echten Trage-Einträge, was du lange nicht getragen hast, und setze es bei Bedarf auf eine Spenden-, Verkaufs- oder Reparaturliste.';
+
+  @override
+  String optimizeLastWorn(Object date, Object days) {
+    return 'Zuletzt getragen: $date (vor $days Tagen)';
+  }
+
+  @override
+  String optimizeNeverWorn(Object days) {
+    return 'Nie als getragen erfasst · seit $days Tagen im Schrank';
+  }
+
+  @override
+  String get optimizeNotAnOrder =>
+      'Das sind nur Vorschläge; du musst nichts löschen oder kaufen.';
+
+  @override
+  String optimizeThreshold(Object days) {
+    return '$days Tage';
+  }
+
+  @override
+  String get optimizeThresholdCustom => 'Eigener Zeitraum';
+
+  @override
+  String optimizeTooNew(Object count) {
+    return '$count neuere Teile werden noch nicht bewertet.';
+  }
+
+  @override
+  String optimizeUnusedSummary(Object count, Object days) {
+    return 'Seit $days Tagen nicht getragen: $count Teile.';
+  }
+
+  @override
+  String get optimizeUnusedTitle => 'Ungenutzte Kleidung';
 
   @override
   String get outfitAddAccessory => 'Accessoire hinzufügen';
@@ -1510,14 +2803,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get outfitWornTodayUndo => 'Heute getragen · rückgängig';
 
   @override
+  String get outfitsEmptyFavTitle => 'Keine Lieblingsoutfits';
+
+  @override
   String get outfitsEmptyMessage =>
       'Erstelle dein erstes Outfit aus deinem Schrank oder hol dir einen Vorschlag.';
 
   @override
   String get outfitsEmptyTitle => 'Noch keine Outfits';
-
-  @override
-  String get outfitsEmptyFavTitle => 'Keine Lieblingsoutfits';
 
   @override
   String get outfitsModes => 'Outfit-Modi';
@@ -1527,6 +2820,36 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get outfitsSaved => 'Gespeicherte Outfits';
+
+  @override
+  String get packingEssCharger => 'Ladegerät';
+
+  @override
+  String get packingEssGloves => 'Handschuhe';
+
+  @override
+  String get packingEssRainLayer => 'Regenjacke';
+
+  @override
+  String get packingEssSleepwear => 'Schlafkleidung';
+
+  @override
+  String get packingEssSocks => 'Socken (Paar)';
+
+  @override
+  String get packingEssSwimwear => 'Badebekleidung';
+
+  @override
+  String get packingEssThermal => 'Thermounterwäsche';
+
+  @override
+  String get packingEssToiletries => 'Kulturbeutel';
+
+  @override
+  String get packingEssUmbrella => 'Regenschirm';
+
+  @override
+  String get packingEssUnderwear => 'Unterwäsche';
 
   @override
   String get patternChecked => 'Kariert';
@@ -1586,6 +2909,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get permPhotosBody =>
       'Die System-Fotoauswahl wird genutzt; kein Vollzugriff auf die Galerie. Nur ausgewählte Fotos werden kopiert.';
+
+  @override
+  String get pickerEmpty => 'Keine Kleidungsstücke zur Auswahl.';
+
+  @override
+  String pickerMax(Object count) {
+    return 'Du kannst höchstens $count Teile auswählen.';
+  }
+
+  @override
+  String pickerSelected(Object count) {
+    return '$count ausgewählt';
+  }
 
   @override
   String get privacyAccountBody =>
@@ -1895,6 +3231,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguage => 'Sprache';
 
   @override
+  String get settingsLanguageSystem => 'Gerätesprache';
+
+  @override
   String get settingsLook => 'Darstellungsprofil';
 
   @override
@@ -2036,6 +3375,91 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopTransferred => 'Im Schrank';
 
   @override
+  String get sizesAddBrand => 'Größe hinzufügen';
+
+  @override
+  String get sizesBrand => 'Marke';
+
+  @override
+  String get sizesCategory => 'Kategorie';
+
+  @override
+  String get sizesFit => 'Wie saß es?';
+
+  @override
+  String get sizesFitGood => 'Passt gut';
+
+  @override
+  String get sizesFitLarge => 'Zu groß';
+
+  @override
+  String get sizesFitSmall => 'Zu klein';
+
+  @override
+  String get sizesHistory => 'Größenverlauf nach Marke / Kategorie';
+
+  @override
+  String get sizesHistoryEmpty => 'Noch keine Einträge.';
+
+  @override
+  String get sizesIntro =>
+      'Speichere deinen Größenverlauf und bei Bedarf deine Maße. Die Daten bleiben auf diesem Gerät.';
+
+  @override
+  String get sizesInvalid => 'Gib einen gültigen Wert ein.';
+
+  @override
+  String get sizesMChest => 'Brustumfang';
+
+  @override
+  String get sizesMFoot => 'Fußlänge';
+
+  @override
+  String get sizesMHeight => 'Körpergröße';
+
+  @override
+  String get sizesMHips => 'Hüftumfang';
+
+  @override
+  String get sizesMInseam => 'Innenbeinlänge';
+
+  @override
+  String get sizesMShoulder => 'Schulterbreite';
+
+  @override
+  String get sizesMWaist => 'Taillenumfang';
+
+  @override
+  String get sizesMeasurements => 'Maße';
+
+  @override
+  String get sizesMeasurementsOptional =>
+      'Ganz freiwillig; du kannst sie jederzeit löschen.';
+
+  @override
+  String get sizesNoGuarantee =>
+      'Dieser Ratgeber zeigt nur deinen eigenen Verlauf; für die Größe eines gekauften Teils gibt es keine Garantie. Marken fallen unterschiedlich aus.';
+
+  @override
+  String get sizesNotSet => 'Nicht angegeben';
+
+  @override
+  String get sizesSize => 'Größe';
+
+  @override
+  String get sizesSizeHint => 'z. B. M, 38, 42';
+
+  @override
+  String get sizesSystem => 'Größensystem';
+
+  @override
+  String get sizesUsual => 'Deine übliche Größe';
+
+  @override
+  String get sizesUsualNone =>
+      'Füge Größen mit Kategorie und „passt gut“ hinzu, um hier eine Übersicht zu sehen.';
+
+  @override
   String get slotAccessory => 'Accessoire';
 
   @override
@@ -2085,6 +3509,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stateUnavailableTitle => 'Vorübergehend nicht verfügbar';
+
+  @override
+  String get stats2ByCategory => 'Getragen nach Art';
+
+  @override
+  String get stats2ByColor => 'Getragen nach Farbfamilie';
+
+  @override
+  String get stats2CostPerWear => 'Kosten pro Tragen';
+
+  @override
+  String stats2CpwAvg(Object value) {
+    return 'Durchschnitt: $value';
+  }
+
+  @override
+  String get stats2CpwNone =>
+      'Dafür brauchst du Teile mit Preis, die mindestens einmal getragen wurden.';
+
+  @override
+  String stats2CpwNote(Object priced, Object total) {
+    return 'Bei $priced von $total Teilen ist der Preis bekannt; nur diese zählen.';
+  }
+
+  @override
+  String get stats2DataNote =>
+      'Alle Zahlen stammen nur aus deinen echten Einträgen auf diesem Gerät; keine Schätzungen oder Beispieldaten.';
+
+  @override
+  String get stats2Monthly => 'Monatlich getragen (letzte 12 Monate)';
+
+  @override
+  String get stats2MostUsed => 'Am häufigsten getragen';
+
+  @override
+  String get stats2NoWears =>
+      'Noch keine Trage-Einträge. Sie erscheinen, sobald du im Kalender ein Outfit als getragen bestätigst.';
+
+  @override
+  String get stats2Yearly => 'Jährlich getragen';
 
   @override
   String get statsAvgCpw => 'Durchschnitt';
@@ -2160,6 +3624,408 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get statusRepair => 'In Reparatur';
+
+  @override
+  String get style2AvoidedColors => 'Farben, die du meidest';
+
+  @override
+  String get style2AvoidedColorsHint =>
+      'Teile in diesen Farben werden bei strengen Regeln nicht vorgeschlagen und verlieren bei flexiblen Regeln Punkte.';
+
+  @override
+  String get style2AvoidedMaterials => 'Materialien, die du meidest';
+
+  @override
+  String get style2City => 'Deine Stadt';
+
+  @override
+  String get style2CityHint =>
+      'Wird als Standardstadt für manuelles Wetter genutzt; keine Standortberechtigung nötig.';
+
+  @override
+  String get style2EditBasic => 'Stile und Lieblingsfarben bearbeiten';
+
+  @override
+  String get style2FavMaterials => 'Materialien, die du magst';
+
+  @override
+  String get style2Intro =>
+      'Lege fest, wie Vorschläge entstehen. Deine Einstellungen bleiben auf diesem Gerät und lassen sich jederzeit zurücksetzen.';
+
+  @override
+  String get style2Learning => 'Lernen';
+
+  @override
+  String style2LearningCount(Object n) {
+    return 'Gespeichertes Feedback: $n';
+  }
+
+  @override
+  String get style2LearningDesc =>
+      'Nur ausdrücklich gegebene Bewertungen werden genutzt; ausgeschaltet wird kein Feedback gespeichert.';
+
+  @override
+  String get style2LearningToggle => 'Aus meinem Feedback lernen';
+
+  @override
+  String get style2LengthUnit => 'Länge';
+
+  @override
+  String get style2MaterialCashmere => 'Kaschmir';
+
+  @override
+  String get style2MaterialCotton => 'Baumwolle';
+
+  @override
+  String get style2MaterialDenim => 'Denim';
+
+  @override
+  String get style2MaterialFleece => 'Fleece';
+
+  @override
+  String get style2MaterialKnit => 'Strick';
+
+  @override
+  String get style2MaterialLeather => 'Leder';
+
+  @override
+  String get style2MaterialLinen => 'Leinen';
+
+  @override
+  String get style2MaterialNylon => 'Nylon';
+
+  @override
+  String get style2MaterialPolyester => 'Polyester';
+
+  @override
+  String get style2MaterialSilk => 'Seide';
+
+  @override
+  String get style2MaterialSuede => 'Wildleder';
+
+  @override
+  String get style2MaterialSyntheticLeather => 'Kunstleder';
+
+  @override
+  String get style2MaterialViscose => 'Viskose';
+
+  @override
+  String get style2MaterialWool => 'Wolle';
+
+  @override
+  String get style2MaterialsNote =>
+      'Das Material wird nur genutzt, wenn es beim Teil eingetragen ist.';
+
+  @override
+  String get style2Reset => 'Gelerntes zurücksetzen';
+
+  @override
+  String get style2ResetConfirm => 'Zurücksetzen';
+
+  @override
+  String get style2ResetDone => 'Gelerntes zurückgesetzt';
+
+  @override
+  String get style2ResetMessage =>
+      'Alle deine Bewertungen werden gelöscht. Vorlieben und Outfits bleiben erhalten.';
+
+  @override
+  String get style2SizeSystem => 'Größensystem';
+
+  @override
+  String get style2Strictness => 'Regel-Flexibilität';
+
+  @override
+  String get style2StrictnessRelaxed => 'Flexibel';
+
+  @override
+  String get style2StrictnessRelaxedDesc =>
+      'Diese Regeln senken nur die Punktzahl; du siehst mehr und mutigere Outfits.';
+
+  @override
+  String get style2StrictnessStrict => 'Streng';
+
+  @override
+  String get style2StrictnessStrictDesc =>
+      'Farbharmonie, Anlass und Gemiedenes sind feste Regeln.';
+
+  @override
+  String get style2TempUnit => 'Temperatur';
+
+  @override
+  String get style2UnitC => '°C';
+
+  @override
+  String get style2UnitCm => 'cm';
+
+  @override
+  String get style2UnitF => '°F';
+
+  @override
+  String get style2UnitIn => 'Zoll';
+
+  @override
+  String get style2UnitKg => 'kg';
+
+  @override
+  String get style2UnitLb => 'lb';
+
+  @override
+  String get style2Units => 'Größensystem und Einheiten';
+
+  @override
+  String get style2WeightUnit => 'Gewicht';
+
+  @override
+  String get suggest2Disclaimer =>
+      'Die Punktzahl zeigt, wie gut das Outfit zu den Regeln passt; sie bewertet nie dich oder dein Aussehen. Die letzte Entscheidung liegt immer bei dir.';
+
+  @override
+  String get suggest2Dislike => 'Gefällt mir nicht';
+
+  @override
+  String get suggest2FeedbackDisliked =>
+      'Danke; dieses Outfit wird nicht mehr vorgeschlagen.';
+
+  @override
+  String get suggest2FeedbackLearningOff =>
+      'Lernen ist aus; das Feedback wurde nicht gespeichert. Du kannst es im Stilprofil einschalten.';
+
+  @override
+  String get suggest2FeedbackLiked =>
+      'Danke; ähnliche Vorschläge werden höher eingestuft.';
+
+  @override
+  String get suggest2Intro =>
+      'Vorschläge entstehen auf diesem Gerät aus den sauberen Teilen deines Kleiderschranks und werden nach klaren Regeln für Wetter, Anlass, Stimmung und deine Vorlieben bewertet. Du kannst Teile fixieren und einzelne Teile tauschen.';
+
+  @override
+  String get suggest2Like => 'Gefällt mir';
+
+  @override
+  String get suggest2Lock => 'Dieses Teil fixieren';
+
+  @override
+  String get suggest2LockPick => 'Teil auswählen, das du tragen willst';
+
+  @override
+  String get suggest2Locked => 'Fixierte Teile';
+
+  @override
+  String suggest2MissingFiltered(Object slot) {
+    return 'Nach deinen Vorlieben und Regeln bleibt kein Teil übrig: $slot. Im Stilprofil kannst du die Regeln lockern.';
+  }
+
+  @override
+  String get suggest2MissingLockBodyConflict =>
+      'Ein Einteiler kann nicht zusammen mit Ober- oder Unterteil fixiert werden.';
+
+  @override
+  String suggest2MissingLockConflict(Object slot) {
+    return 'Zwei Teile können nicht im selben Platz fixiert werden: $slot.';
+  }
+
+  @override
+  String get suggest2MissingNoMore =>
+      'Es gibt keine weiteren gültigen Outfits.';
+
+  @override
+  String get suggest2More => 'Andere Vorschläge zeigen';
+
+  @override
+  String suggest2OneFiveCount(Object n) {
+    return '$n verschiedene Outfits';
+  }
+
+  @override
+  String get suggest2OneFiveFewer =>
+      'So viele gültige Outfits ergeben sich aus deinen sauberen, passenden Teilen.';
+
+  @override
+  String get suggest2OneFiveIntro =>
+      'Wähle ein Teil, und bis zu fünf verschiedene Outfits werden darum zusammengestellt. Gibt es nicht genug gültige, werden weniger gezeigt.';
+
+  @override
+  String get suggest2OneFivePick => 'Teil auswählen';
+
+  @override
+  String get suggest2ReasonColor => 'Farben';
+
+  @override
+  String get suggest2ReasonComfort => 'Nicht bequem';
+
+  @override
+  String get suggest2ReasonOccasion => 'Passt nicht zum Anlass';
+
+  @override
+  String get suggest2ReasonOther => 'Sonstiges';
+
+  @override
+  String get suggest2ReasonStyle => 'Nicht mein Stil';
+
+  @override
+  String get suggest2ReasonTitle => 'Warum nicht?';
+
+  @override
+  String get suggest2ReasonWeather => 'Passt nicht zum Wetter';
+
+  @override
+  String get suggest2RefreshIntro =>
+      'Behalte die Basis eines früheren Outfits und sieh Alternativen für Schuhe, Oberbekleidung und Accessoires.';
+
+  @override
+  String get suggest2RefreshNone =>
+      'Keine passende saubere Alternative für diesen Platz.';
+
+  @override
+  String get suggest2RefreshSaveVariant => 'Variante speichern';
+
+  @override
+  String get suggest2ReplaceIntro =>
+      'Tausche ein einzelnes Teil in einem gespeicherten Outfit; die anderen bleiben und Alternativen werden neu bewertet.';
+
+  @override
+  String get suggest2ReplaceNone =>
+      'Keine andere saubere Option passt zu den übrigen Teilen.';
+
+  @override
+  String get suggest2ReplacePiece => 'Dieses Teil tauschen';
+
+  @override
+  String get suggest2ReplaceRemoved =>
+      'Dieses Outfit enthält ein Teil, das nicht mehr im Schrank ist; bearbeite zuerst das Outfit.';
+
+  @override
+  String get suggest2ReplaceResult => 'Neues Outfit';
+
+  @override
+  String get suggest2ReplaceSaveNew => 'Als neues Outfit speichern';
+
+  @override
+  String suggest2ReplaceTitle(Object slot) {
+    return 'Alternativen: $slot';
+  }
+
+  @override
+  String get suggest2ReplaceUpdate => 'Dieses Outfit aktualisieren';
+
+  @override
+  String get suggest2ReplaceUpdateMsg =>
+      'Die Teile des Outfits ändern sich. Frühere Kalenderpläne behalten ihre gespeicherte Ansicht.';
+
+  @override
+  String get suggest2ReplaceWhich => 'Welches Teil möchtest du tauschen?';
+
+  @override
+  String get suggest2Restart => 'Von vorn';
+
+  @override
+  String get suggest2ScoreAvoidedColor =>
+      'Enthält eine Farbe, die du meidest (flexible Regel).';
+
+  @override
+  String get suggest2ScoreAvoidedColorLocked =>
+      'Das fixierte Teil hat eine Farbe, die du meidest.';
+
+  @override
+  String get suggest2ScoreAvoidedMaterial =>
+      'Enthält ein Material, das du meidest (flexible Regel).';
+
+  @override
+  String suggest2ScoreDressCode(Object code, Object event) {
+    return '$event · Dresscode: $code.';
+  }
+
+  @override
+  String get suggest2ScoreFavColor => 'Enthält deine Lieblingsfarben.';
+
+  @override
+  String get suggest2ScoreFavMaterial => 'Materialien, die du magst.';
+
+  @override
+  String get suggest2ScoreFavorites => 'Enthält deine Lieblingsteile.';
+
+  @override
+  String suggest2ScoreLabel(Object score) {
+    return 'Punkte $score';
+  }
+
+  @override
+  String get suggest2ScoreLearned =>
+      'Anhand deiner früheren Bewertungen angepasst.';
+
+  @override
+  String get suggest2ScoreLikedBefore =>
+      'Dieses Outfit hat dir schon gefallen.';
+
+  @override
+  String suggest2ScoreMood(Object mood) {
+    return 'Passt zur gewählten Stimmung: $mood.';
+  }
+
+  @override
+  String get suggest2ScoreNote =>
+      'Die Punktzahl ist nur die Summe der obigen Bestandteile; nichts ist zufällig.';
+
+  @override
+  String suggest2ScoreOccasionMismatch(Object occasion) {
+    return 'Einige Teile sind nicht für $occasion markiert.';
+  }
+
+  @override
+  String get suggest2ScoreRecentRepeat =>
+      'Dieses Set wurde kürzlich vorgeschlagen oder gespeichert.';
+
+  @override
+  String suggest2ScoreRotation(Object n) {
+    return 'Die Teile wurden insgesamt $n-mal getragen; seltener getragene kommen zuerst.';
+  }
+
+  @override
+  String get suggest2ScoreStyle => 'Passt zu den Stilen in deinem Profil.';
+
+  @override
+  String get suggest2ScoreWeatherHeavy => 'Schwere Teile bei heißem Wetter.';
+
+  @override
+  String get suggest2ScoreWeatherLight => 'Leichte Teile für heißes Wetter.';
+
+  @override
+  String get suggest2ScoreWeatherNoOuter =>
+      'Keine Oberbekleidung bei kühlem oder kaltem Wetter.';
+
+  @override
+  String get suggest2ScoreWeatherOuter =>
+      'Mit Oberbekleidung für kühles oder kaltes Wetter.';
+
+  @override
+  String get suggest2ScoreWeatherWarm => 'Warme Teile für kaltes Wetter.';
+
+  @override
+  String get suggest2ScoreWeatherWetBad => 'Schuhe nicht für Nässe geeignet.';
+
+  @override
+  String get suggest2ScoreWeatherWetGood =>
+      'Teile, die für Nässe geeignet sind.';
+
+  @override
+  String get suggest2ScoreWeatherWindy =>
+      'Teile, die bei Wind flattern können.';
+
+  @override
+  String get suggest2Unlock => 'Fixierung lösen';
+
+  @override
+  String suggest2ValidCount(Object n) {
+    return '$n gültige Outfits';
+  }
+
+  @override
+  String get suggest2WarnNoOuter =>
+      'Es ist kalt, aber keine passende saubere Oberbekleidung ist verfügbar.';
+
+  @override
+  String get suggest2WhyScore => 'Warum diese Punktzahl?';
 
   @override
   String get suggestAdvancedModes => 'Erweiterte Modi';
@@ -2359,6 +4225,262 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tabWardrobe => 'Mein Schrank';
+
+  @override
+  String get travelAddItem => 'Eintrag hinzufügen';
+
+  @override
+  String travelChecklist(Object packed, Object total) {
+    return 'Packliste ($packed/$total)';
+  }
+
+  @override
+  String get travelCreatePlan => 'Speichern und Plan erstellen';
+
+  @override
+  String travelDays(Object count) {
+    return '$count Tage';
+  }
+
+  @override
+  String get travelDecrease => 'Verringern';
+
+  @override
+  String get travelDestination => 'Zielort';
+
+  @override
+  String get travelEdit => 'Reise bearbeiten';
+
+  @override
+  String get travelEmptyBody =>
+      'Füge eine Reise hinzu – wir planen Outfits für jeden Tag und eine Packliste aus den sauberen Teilen in deinem Kleiderschrank.';
+
+  @override
+  String get travelEmptyTitle => 'Noch keine Reisen';
+
+  @override
+  String get travelEvents => 'Aktivitäten';
+
+  @override
+  String get travelFewPieces => 'Abwechslung mit weniger Teilen';
+
+  @override
+  String get travelFewPiecesHelp =>
+      'Wenn aktiv, werden dieselben Teile an verschiedenen Tagen wiederverwendet; wenn aus, werden möglichst viele verschiedene Teile gewählt.';
+
+  @override
+  String get travelGarmentRemoved => 'Gelöschtes Teil';
+
+  @override
+  String get travelIncrease => 'Erhöhen';
+
+  @override
+  String get travelItemName => 'Name';
+
+  @override
+  String get travelKind => 'Reiseart';
+
+  @override
+  String get travelKindBeach => 'Strand';
+
+  @override
+  String get travelKindBusiness => 'Geschäftlich';
+
+  @override
+  String get travelKindCamping => 'Camping';
+
+  @override
+  String get travelKindCity => 'Stadt';
+
+  @override
+  String get travelKindSki => 'Ski';
+
+  @override
+  String get travelLaundry => 'Waschmöglichkeit vorhanden';
+
+  @override
+  String travelLaundryHelp(Object days) {
+    return 'Outfits wiederholen sich höchstens alle $days Tage.';
+  }
+
+  @override
+  String get travelLimitInvalid => 'Gib ein gültiges Gewicht ein.';
+
+  @override
+  String get travelLuggageLimit => 'Gepäcklimit (kg)';
+
+  @override
+  String get travelLuggageLimitNote =>
+      'Gib das Limit selbst ein – Airline-Regeln sind nicht in der App enthalten und werden nie geschätzt.';
+
+  @override
+  String get travelMaxTemp => 'Höchstwert °C';
+
+  @override
+  String get travelMinTemp => 'Tiefstwert °C';
+
+  @override
+  String travelMissingAdded(Object count) {
+    return '$count Einträge zur Einkaufsliste hinzugefügt.';
+  }
+
+  @override
+  String get travelMissingTitle =>
+      'Fehlende Teile: keine passenden sauberen Teile im Kleiderschrank';
+
+  @override
+  String get travelMissingToShopping => 'Zur Einkaufsliste hinzufügen';
+
+  @override
+  String get travelName => 'Name der Reise';
+
+  @override
+  String get travelNew => 'Neue Reise';
+
+  @override
+  String get travelNoWeather =>
+      'Keine Wetterbedingungen eingegeben – der Plan basiert auf Datum und Reiseart.';
+
+  @override
+  String get travelNotFound =>
+      'Diese Reise wurde nicht gefunden oder gelöscht.';
+
+  @override
+  String get travelPacked => 'Eingepackt';
+
+  @override
+  String get travelPast => 'Vergangene Reisen';
+
+  @override
+  String get travelPlan => 'Outfits Tag für Tag';
+
+  @override
+  String get travelPlanNone =>
+      'Es konnte kein Plan erstellt werden. Prüfe die fehlenden Teile oder ob deine Kleidung sauber ist.';
+
+  @override
+  String get travelQuantity => 'Anzahl';
+
+  @override
+  String get travelRain => 'Regen erwartet';
+
+  @override
+  String get travelRegenerate => 'Plan neu erstellen';
+
+  @override
+  String get travelRegenerated =>
+      'Der Plan wurde anhand deines aktuellen Kleiderschranks neu erstellt.';
+
+  @override
+  String get travelReturn => 'Rückkehr: Getragenes markieren';
+
+  @override
+  String travelReturnConfirm(Object count) {
+    return 'Rückkehr abschließen ($count schmutzig)';
+  }
+
+  @override
+  String travelReturnDone(Object count) {
+    return '$count Teile als schmutzig markiert.';
+  }
+
+  @override
+  String get travelReturnIntro =>
+      'Wähle die Teile, die du auf der Reise getragen hast. Nur die ausgewählten werden als schmutzig markiert; der Rest bleibt unverändert.';
+
+  @override
+  String get travelReturnNothing =>
+      'Im Gepäck sind keine Teile aus deinem Kleiderschrank.';
+
+  @override
+  String get travelReturned => 'Zurück';
+
+  @override
+  String travelReturnedNote(Object count) {
+    return 'Du bist von dieser Reise zurück; $count Teile wurden als getragen markiert.';
+  }
+
+  @override
+  String get travelSetWeight => 'Gewicht eingeben';
+
+  @override
+  String get travelShare => 'Teilen';
+
+  @override
+  String get travelShareChecklist => 'Packliste:';
+
+  @override
+  String get travelShareCopy => 'Kopieren';
+
+  @override
+  String get travelShareNote =>
+      'Nur der folgende Text wird geteilt, keine Fotos.';
+
+  @override
+  String get travelSharePreview => 'Vorschau zum Teilen';
+
+  @override
+  String get travelTempInvalid =>
+      'Gib eine ganze Zahl zwischen -50 und 60 ein.';
+
+  @override
+  String get travelUpcoming => 'Geplant';
+
+  @override
+  String get travelWeather => 'Wetterbedingungen';
+
+  @override
+  String get travelWeatherManual =>
+      'Es ist kein Wetterdienst verbunden. Du kannst die erwarteten Bedingungen selbst eingeben; leer gelassen werden Datum und Reiseart verwendet.';
+
+  @override
+  String travelWeatherSummary(Object max, Object min, Object season) {
+    return 'Deine Angaben: $min…$max °C. Planungsjahreszeit: $season.';
+  }
+
+  @override
+  String get travelWeight => 'Gepäckgewicht';
+
+  @override
+  String get travelWeightBlankUnknown => 'Leer lassen, wenn du es nicht weißt.';
+
+  @override
+  String get travelWeightG => 'Gewicht (g)';
+
+  @override
+  String travelWeightKnown(Object kg) {
+    return 'Eingegebene Gewichte: $kg kg';
+  }
+
+  @override
+  String travelWeightMissing(Object count, Object total) {
+    return 'Bei $count von $total Einträgen fehlt das Gewicht – die tatsächliche Summe kann höher sein.';
+  }
+
+  @override
+  String get travelWeightNote =>
+      'Das Gewicht wird nur aus deinen Angaben berechnet; den Koffer selbst kannst du als eigenen Eintrag hinzufügen.';
+
+  @override
+  String travelWeightOver(Object limit) {
+    return 'Die eingegebenen Gewichte überschreiten dein Limit von $limit kg.';
+  }
+
+  @override
+  String travelWeightUncertain(Object limit) {
+    return 'Die eingegebenen Gewichte liegen unter deinem Limit von $limit kg, aber wegen fehlender Gewichte ist das Ergebnis unsicher.';
+  }
+
+  @override
+  String get travelWeightUnknown => 'kein Gewicht angegeben';
+
+  @override
+  String travelWeightWithin(Object limit) {
+    return 'Alle Gewichte eingegeben – die Summe liegt innerhalb deines Limits von $limit kg.';
+  }
+
+  @override
+  String get travelWind => 'Wind erwartet';
 
   @override
   String get wardrobeAddBatchHint => 'Mehrere Fotos auf einmal hinzufügen';
@@ -2767,5 +4889,141 @@ class AppLocalizationsDe extends AppLocalizations {
   String get wardrobeUnarchive => 'Aus Archiv holen';
 
   @override
-  String get settingsLanguageSystem => 'Gerätesprache';
+  String get weatherAltNote =>
+      'Bevor der aktuelle Plan ersetzt wird, wirst du um Bestätigung gebeten.';
+
+  @override
+  String get weatherAltTitle => 'Alternative Outfits';
+
+  @override
+  String get weatherCalendarIntro =>
+      'Trage die Bedingungen für die nächsten 7 Tage ein. Passt ein geplantes Outfit nicht zum Wetter, wird eine Alternative vorgeschlagen; dein Plan ändert sich nie ohne deine Zustimmung.';
+
+  @override
+  String get weatherCity => 'Stadt';
+
+  @override
+  String get weatherDialogHint =>
+      'Gespeichert wird nur, was du einträgst; es ist keine Vorhersage. Leere Felder werden ignoriert.';
+
+  @override
+  String get weatherDialogTitle => 'Wetterbedingungen';
+
+  @override
+  String get weatherEnter => 'Eintragen';
+
+  @override
+  String get weatherInvalid => 'Gib einen gültigen Wert ein.';
+
+  @override
+  String get weatherNoAlt =>
+      'Keine passende Alternative für diese Bedingungen.';
+
+  @override
+  String get weatherNoProvider =>
+      'In dieser Version gibt es keine Live-Vorhersage; du trägst die Bedingungen ein, und die Vorschläge richten sich danach.';
+
+  @override
+  String get weatherNotSet => 'Kein Wetter eingetragen';
+
+  @override
+  String get weatherPlanOk =>
+      'Das geplante Outfit passt zu diesen Bedingungen.';
+
+  @override
+  String get weatherPrecip => 'Niederschlag';
+
+  @override
+  String get weatherPrecipNone => 'Kein Niederschlag';
+
+  @override
+  String get weatherPrecipRain => 'Regen';
+
+  @override
+  String get weatherPrecipSnow => 'Schnee';
+
+  @override
+  String weatherSourceManual(Object time) {
+    return 'Manuell eingetragen · $time';
+  }
+
+  @override
+  String weatherSourceManualPlace(Object place, Object time) {
+    return '$place · manuell eingetragen · $time';
+  }
+
+  @override
+  String get weatherSuggestAlt => 'Wettergerechte Alternative vorschlagen';
+
+  @override
+  String get weatherTempC => 'Temperatur (°C)';
+
+  @override
+  String get weatherTempF => 'Temperatur (°F)';
+
+  @override
+  String get weatherWind => 'Wind (km/h)';
+
+  @override
+  String weatherWindValue(Object v) {
+    return 'Wind $v km/h';
+  }
+
+  @override
+  String weekApplied(Object n, Object s) {
+    return '$n Tage geplant, $s übersprungen.';
+  }
+
+  @override
+  String weekApply(Object n) {
+    return 'Die $n gewählten Tage planen';
+  }
+
+  @override
+  String get weekApplyNote =>
+      'Nur angehakte freie Tage werden geplant; inzwischen geplante Tage werden übersprungen.';
+
+  @override
+  String get weekEditDay => 'Diesen Tag bearbeiten';
+
+  @override
+  String get weekIntro =>
+      'Erhalte mit einem Tipp Vorschläge für freie Tage; dieselben Teile werden möglichst nicht wiederholt. Geplante Tage bleiben unverändert.';
+
+  @override
+  String get weekNext => 'Nächste Woche';
+
+  @override
+  String get weekNoProposal => 'Kein gültiges Outfit für diesen Tag.';
+
+  @override
+  String get weekOther => 'Andere';
+
+  @override
+  String weekOutfitName(Object date) {
+    return 'Plan · $date';
+  }
+
+  @override
+  String get weekPast => 'Vergangener Tag';
+
+  @override
+  String get weekPropose => 'Für freie Tage vorschlagen';
+
+  @override
+  String get weekReplaceConfirm => 'Ersetzen';
+
+  @override
+  String weekReplaceMessage(Object date) {
+    return 'Für $date gibt es bereits einen Plan. Durch das neue Outfit ersetzen?';
+  }
+
+  @override
+  String get weekReplaceTitle => 'Plan ersetzen?';
+
+  @override
+  String get weekRepropose => 'Erneut vorschlagen';
+
+  @override
+  String get weekThis => 'Diese Woche';
 }

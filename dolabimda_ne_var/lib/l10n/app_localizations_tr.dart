@@ -10,6 +10,83 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
+  String get accAddToOutfit => 'Kombine ekle';
+
+  @override
+  String get accAdded => 'Aksesuar kombine eklendi';
+
+  @override
+  String get accColorCheck => 'Renk uyumunu kontrol et';
+
+  @override
+  String get accColorOk => 'Renkler uyumlu';
+
+  @override
+  String get accIdeaHair => 'Kombine göre sade veya toplu bir saç şekli.';
+
+  @override
+  String get accIdeaMakeup =>
+      'Kombindeki vurgu rengine yakın bir dudak veya göz tonu.';
+
+  @override
+  String get accIdeaNails => 'Vurgu rengini tekrar eden veya nötr bir oje.';
+
+  @override
+  String accIdeaWithColor(Object color) {
+    return '$color tonunda bir parça kombini tamamlayabilir.';
+  }
+
+  @override
+  String get accIdeas => 'Öneriler (dolabında yok)';
+
+  @override
+  String get accIdeasNote =>
+      'Bunlar yalnızca fikirdir; satın alma önerisi değildir.';
+
+  @override
+  String get accIntro =>
+      'Bir kombin seç; dolabındaki uygun aksesuarları ve dolabında olmayan fikirleri ayrı ayrı gör. Aksesuarlar cinsiyetten bağımsızdır.';
+
+  @override
+  String get accKindBag => 'Çanta';
+
+  @override
+  String get accKindBelt => 'Kemer';
+
+  @override
+  String get accKindHair => 'Saç';
+
+  @override
+  String get accKindJewelry => 'Takı';
+
+  @override
+  String get accKindMakeup => 'Makyaj';
+
+  @override
+  String get accKindNails => 'Oje';
+
+  @override
+  String get accKindOther => 'Diğer aksesuar';
+
+  @override
+  String get accKindScarf => 'Şal / atkı';
+
+  @override
+  String get accKindTie => 'Kravat';
+
+  @override
+  String get accKindWatch => 'Saat';
+
+  @override
+  String get accOwned => 'Dolabında';
+
+  @override
+  String get accOwnedNone => 'Dolabında temiz bir aksesuar yok.';
+
+  @override
+  String get accSuggestionBadge => 'Öneri';
+
+  @override
   String get accountDelete => 'Hesabı sil';
 
   @override
@@ -58,6 +135,148 @@ class AppLocalizationsTr extends AppLocalizations {
   String get accountVerified => 'E-posta doğrulandı';
 
   @override
+  String get analyzeAddToList => 'Alışveriş listesine ekle';
+
+  @override
+  String get analyzeBudgetLimit => 'Bütçe sınırın';
+
+  @override
+  String get analyzeBudgetNoPrice =>
+      'Fiyat girilmedi; bütçe hesaplanmadı. Fiyat tahmin edilmez.';
+
+  @override
+  String analyzeBudgetOver(Object over, Object total) {
+    return 'Bütçe aşımı: listenle birlikte toplam $total; sınırını $over aşıyor.';
+  }
+
+  @override
+  String analyzeBudgetProjected(Object total) {
+    return 'Bununla açık alışveriş listenin toplamı $total olur.';
+  }
+
+  @override
+  String analyzeBudgetWithin(Object limit, Object total) {
+    return 'Listenle birlikte toplam $total; $limit sınırının içinde.';
+  }
+
+  @override
+  String get analyzeCategory => 'Kategori';
+
+  @override
+  String get analyzeColor => 'Renk';
+
+  @override
+  String get analyzeColorNothingToCompare =>
+      'Karşılaştırılacak, rengi girilmiş temiz tamamlayıcı parça yok.';
+
+  @override
+  String analyzeColorResult(Object ok, Object total) {
+    return 'Renk kuralına göre tamamlayıcı $total temiz parçanın $ok tanesiyle uyumlu.';
+  }
+
+  @override
+  String get analyzeColorUnknown => 'Renk seçilmedi; renk uyumu hesaplanmadı.';
+
+  @override
+  String analyzeDataUsed(Object count) {
+    return 'Kullanılan veri: dolabındaki $count temiz ve aktif parçanın kategori, renk ve mevsim bilgileri ile senin girdiklerin. Kurallar öneri motoruyla aynıdır.';
+  }
+
+  @override
+  String get analyzeIntro =>
+      'Almayı düşündüğün parçayı tarif et; dolabındaki gerçek parçalarla nasıl uyduğunu gösterelim. Tek bir puan üretmeyiz, yalnızca hesabın bileşenlerini gösteririz.';
+
+  @override
+  String get analyzeKindNeed => 'İhtiyaç olarak işaretledin.';
+
+  @override
+  String get analyzeKindWant =>
+      'İstek olarak işaretledin; acele etmene gerek yok.';
+
+  @override
+  String get analyzeLink => 'Ürün bağlantısı';
+
+  @override
+  String get analyzeLinkInvalid =>
+      'Yalnızca https:// ile başlayan geçerli bir bağlantı girebilirsin.';
+
+  @override
+  String get analyzeLinkNote =>
+      'Bağlantı yalnızca not olarak saklanır. Ürün bilgileri, fiyat veya stok bağlantıdan alınmaz ve doğrulanmaz; bilgileri elle gir.';
+
+  @override
+  String get analyzeNameRequired => 'Listeye eklemek için bir ad gir.';
+
+  @override
+  String analyzeOutfits(Object count, Object seasons) {
+    return '$seasons için bu parçayla $count yeni geçerli kombin oluşabiliyor.';
+  }
+
+  @override
+  String analyzeOutfitsCapped(Object count, Object seasons) {
+    return '$seasons için bu parçayla en az $count yeni geçerli kombin oluşabiliyor (sayım burada durduruldu).';
+  }
+
+  @override
+  String get analyzePattern => 'Desen';
+
+  @override
+  String get analyzePhotoAdd => 'Fotoğraf ekle (isteğe bağlı)';
+
+  @override
+  String get analyzePhotoChange => 'Fotoğrafı değiştir';
+
+  @override
+  String get analyzePhotoNote =>
+      'Fotoğraf yalnızca bu cihazda renk önerisi için kullanılır ve analizden çıkınca silinir. Kategori ve renk otomatik belirlenmez; sen seçersin.';
+
+  @override
+  String get analyzePhotoSuggested =>
+      'Fotoğraftan önerilen renkler (dokunarak onayla):';
+
+  @override
+  String get analyzePickCategory => 'Analiz için önce bir kategori seç.';
+
+  @override
+  String get analyzePreview => 'Bu parçayla örnek kombinler';
+
+  @override
+  String analyzePreviewItem(Object n) {
+    return 'Örnek kombin $n';
+  }
+
+  @override
+  String get analyzePreviewNone => 'Şu an bu parçayla geçerli kombin çıkmıyor:';
+
+  @override
+  String get analyzeResults => 'Gardırop uyumu';
+
+  @override
+  String get analyzeSeasons => 'Mevsimler';
+
+  @override
+  String analyzeSimilar(Object count) {
+    return 'Benzer parçalar ($count)';
+  }
+
+  @override
+  String get analyzeSimilarNote =>
+      'Benzerlik kategori, renk ve desene göre bir öneridir; aynı ürün olduğu anlamına gelmez.';
+
+  @override
+  String analyzeSlotCount(Object count, Object slot) {
+    return 'Bu mevsimlere uyan $count $slot parçan zaten var.';
+  }
+
+  @override
+  String analyzeSlotGap(Object slot) {
+    return 'Bu mevsimlerde hiç $slot parçan yok; bu parça bir boşluğu doldurur.';
+  }
+
+  @override
+  String get analyzeUpdateItem => 'Listedeki öğeyi güncelle';
+
+  @override
   String get appCompany => 'Magic Lumos Software';
 
   @override
@@ -68,6 +287,64 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appSlogan => 'Senin Dolabın. Senin Tarzın. Senin Dünyan.';
+
+  @override
+  String get archiveAdd => 'Arşive kaldır';
+
+  @override
+  String archiveDone(Object count) {
+    return '$count kıyafet arşive kaldırıldı.';
+  }
+
+  @override
+  String get archiveEmpty => 'Arşivde kıyafet yok.';
+
+  @override
+  String get archiveIntro =>
+      'Mevsim dışı veya şimdilik kullanmadığın kıyafetleri arşive kaldır. Arşivdekiler silinmez; geçmiş kombinlerin korunur, öneri ve aktif istatistiklerde kullanılmazlar.';
+
+  @override
+  String get archiveNote =>
+      'Mevsim girilmemiş kıyafetler her mevsime uygun sayılır ve mevsimsel öneriye girmez.';
+
+  @override
+  String get archiveReason => 'Arşiv nedeni';
+
+  @override
+  String get archiveReasonDisposal => 'Elden çıkarıldı';
+
+  @override
+  String get archiveReasonInactive => 'Pasif (şimdilik kullanılmıyor)';
+
+  @override
+  String get archiveReasonOther => 'Diğer';
+
+  @override
+  String get archiveReasonSeason => 'Mevsim dışı';
+
+  @override
+  String get archiveRestore => 'Geri yükle';
+
+  @override
+  String archiveRestored(Object count) {
+    return '$count kıyafet dolaba geri döndü.';
+  }
+
+  @override
+  String archiveSeasonBody(Object count) {
+    return '$count kıyafetin bu mevsime işaretli değil. İstersen gözden geçirip arşive kaldırabilirsin.';
+  }
+
+  @override
+  String get archiveSeasonNone => 'Mevsim dışı işaretli kıyafet yok.';
+
+  @override
+  String get archiveSeasonReview => 'Gözden geçir';
+
+  @override
+  String archiveSeasonTitle(Object season) {
+    return 'Mevsimsel arşiv ($season)';
+  }
 
   @override
   String get authEmail => 'E-posta';
@@ -302,10 +579,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get calendarReminderSet => 'Hatırlatma kuruldu';
 
   @override
-  String get calendarReminderTitle => 'Bugünün kombini';
+  String get calendarReminderTime => 'Hatırlatma saati';
 
   @override
-  String get calendarReminderTime => 'Hatırlatma saati';
+  String get calendarReminderTitle => 'Bugünün kombini';
 
   @override
   String get calendarRemovePlan => 'Planı kaldır';
@@ -340,6 +617,203 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get calendarWornLocked =>
       'Giyildi onaylı plan değiştirilemez; önce onayı geri al.';
+
+  @override
+  String capsuleColors(Object count) {
+    return 'Renk ailesi çeşitliliği: $count';
+  }
+
+  @override
+  String get capsuleDeleteBody =>
+      'Kapsül silinir; içindeki kıyafetler dolabında kalır.';
+
+  @override
+  String get capsuleEmpty => 'Henüz kapsül yok.';
+
+  @override
+  String get capsuleIntro =>
+      'Az sayıda parçadan oluşan bir kapsül kur; uygulama bu parçalarla kurulabilen gerçek geçerli kombin sayısını hesaplar.';
+
+  @override
+  String capsuleMissing(Object list) {
+    return 'Eksik yuva: $list';
+  }
+
+  @override
+  String get capsuleName => 'Kapsül adı';
+
+  @override
+  String get capsuleNameHint => 'ör. Sonbahar ofis';
+
+  @override
+  String get capsuleNew => 'Yeni kapsül';
+
+  @override
+  String get capsuleNoPieces => 'Henüz parça seçilmedi.';
+
+  @override
+  String capsuleOutfits(Object count) {
+    return '$count geçerli kombin';
+  }
+
+  @override
+  String capsuleOutfitsCapped(Object count) {
+    return 'En az $count geçerli kombin';
+  }
+
+  @override
+  String capsulePerPiece(Object value) {
+    return 'Parça başına kombin: $value';
+  }
+
+  @override
+  String get capsulePick => 'Kapsül parçalarını seç';
+
+  @override
+  String capsulePieces(Object count) {
+    return 'Parçalar ($count)';
+  }
+
+  @override
+  String get capsuleRuleNote =>
+      'Sayım, öneri motoruyla aynı kurala göre yapılır: (üst + alt veya tek parça) + ayakkabı ve uyumlu renkler. Kirli/temiz durumu planlamada dikkate alınmaz.';
+
+  @override
+  String capsuleSeasons(Object list) {
+    return 'Kombin kurulabilen mevsimler: $list';
+  }
+
+  @override
+  String capsuleSummary(Object outfits, Object pieces, Object target) {
+    return '$pieces parça · $outfits kombin · hedef $target';
+  }
+
+  @override
+  String get capsuleTarget => 'Hedef kombin sayısı';
+
+  @override
+  String capsuleTargetMet(Object target) {
+    return '$target kombinlik hedefe ulaşıldı.';
+  }
+
+  @override
+  String capsuleTargetMissing(Object left, Object target) {
+    return 'Hedef $target; $left kombin eksik.';
+  }
+
+  @override
+  String get care2ActionDone => 'Temizlendi';
+
+  @override
+  String get care2ActionDryClean => 'Kuru temizlemeye';
+
+  @override
+  String get care2ActionIron => 'Ütülendi';
+
+  @override
+  String get care2ActionRepair => 'Tamire gönder';
+
+  @override
+  String get care2ActionRepaired => 'Tamirden geldi';
+
+  @override
+  String get care2ActionWash => 'Yıkamaya at';
+
+  @override
+  String get care2Applied => 'Bakım kaydedildi.';
+
+  @override
+  String get care2GroupBleach => 'Ağartma';
+
+  @override
+  String get care2GroupDry => 'Kurutma';
+
+  @override
+  String get care2GroupIron => 'Ütü';
+
+  @override
+  String get care2GroupPro => 'Profesyonel temizleme';
+
+  @override
+  String get care2GroupWash => 'Yıkama';
+
+  @override
+  String get care2Intro =>
+      'Yıkama, kuru temizleme, ütü ve tamir kayıtlarını tut. Durumlar temel bakımla aynı kurallara uyar.';
+
+  @override
+  String get care2Label => 'Bakım etiketi';
+
+  @override
+  String get care2LabelNote =>
+      'Bakım etiketi otomatik okunmaz; sembolleri etiketteki gibi kendin seç. Üreticinin talimatı her zaman önceliklidir.';
+
+  @override
+  String get care2NoLabel => 'Bakım etiketi girilmedi';
+
+  @override
+  String get care2NotAllowed =>
+      'Bu işlem kıyafetin şu anki durumunda yapılamaz.';
+
+  @override
+  String get care2Note => 'Bakım notu';
+
+  @override
+  String get care2NoteHelp => 'Etikette yazan ek talimatı buraya yazabilirsin.';
+
+  @override
+  String get care2SymbolBleachOk => 'Ağartıcı kullanılabilir';
+
+  @override
+  String get care2SymbolDryClean => 'Kuru temizleme';
+
+  @override
+  String get care2SymbolFlatDry => 'Serip kurut';
+
+  @override
+  String get care2SymbolHandWash => 'Elde yıkama';
+
+  @override
+  String get care2SymbolIronHigh => 'Yüksek ısıda ütü';
+
+  @override
+  String get care2SymbolIronLow => 'Düşük ısıda ütü';
+
+  @override
+  String get care2SymbolIronMedium => 'Orta ısıda ütü';
+
+  @override
+  String get care2SymbolLineDry => 'Asarak kurut';
+
+  @override
+  String get care2SymbolNoBleach => 'Ağartıcı kullanma';
+
+  @override
+  String get care2SymbolNoDryClean => 'Kuru temizleme yapılmaz';
+
+  @override
+  String get care2SymbolNoIron => 'Ütülenmez';
+
+  @override
+  String get care2SymbolNoTumble => 'Makinede kurutma yok';
+
+  @override
+  String get care2SymbolNoWash => 'Yıkanmaz';
+
+  @override
+  String get care2SymbolTumbleLow => 'Düşük ısıda makinede kurutma';
+
+  @override
+  String get care2SymbolTumbleNormal => 'Makinede kurutma';
+
+  @override
+  String get care2SymbolWash30 => '30 °C yıkama';
+
+  @override
+  String get care2SymbolWash40 => '40 °C yıkama';
+
+  @override
+  String get care2SymbolWash60 => '60 °C yıkama';
 
   @override
   String get catAccessories => 'Diğer aksesuarlar';
@@ -442,6 +916,90 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get catWatches => 'Saatler';
+
+  @override
+  String get challengeAbandon => 'Bırak';
+
+  @override
+  String get challengeActive => 'Devam eden görevler';
+
+  @override
+  String get challengeAvailable => 'Görev başlat';
+
+  @override
+  String get challengeFewPiecesDesc =>
+      '3–10 parça seç; 7 gün içinde 5 gün yalnızca bunlardan giyin.';
+
+  @override
+  String get challengeFewPiecesMin => 'En az 3 parça seçmelisin.';
+
+  @override
+  String get challengeFewPiecesPick => '3–10 parça seç';
+
+  @override
+  String get challengeFewPiecesTitle => 'Az parçayla bir hafta';
+
+  @override
+  String get challengeForgottenDesc =>
+      '14 gün içinde 90 gündür giymediğin bir parçayı giy.';
+
+  @override
+  String get challengeForgottenNone =>
+      '90 gündür giyilmeyen parça bulunamadı; bu görev şu an gerekmiyor.';
+
+  @override
+  String get challengeForgottenTitle => 'Unutulmuş kıyafet';
+
+  @override
+  String get challengeHistory => 'Geçmiş görevler';
+
+  @override
+  String get challengeIntro =>
+      'İsteğe bağlı keşif görevleri dolabındakileri yeniden keşfetmene yardım eder. İlerleme yalnızca gerçek giyilme kayıtlarından hesaplanır; alışveriş gerektiren görev yoktur.';
+
+  @override
+  String get challengeNoShoppingDesc =>
+      '7 gün boyunca yeni kıyafet satın alma kaydı olmasın. Alış tarihi girilen kıyafet veya “alındı” işaretli alışveriş kalemi görevi bitirir.';
+
+  @override
+  String get challengeNoShoppingTitle => 'Alışverişsiz hafta';
+
+  @override
+  String get challengeNote =>
+      'İlerleme takvimde “giyildi” onayı veya giyilme kaydı eklediğinde güncellenir.';
+
+  @override
+  String challengeProgress(Object progress, Object target) {
+    return 'İlerleme: $progress/$target';
+  }
+
+  @override
+  String get challengeSevenDaysDesc =>
+      '14 gün içinde 7 farklı günde birbirinden farklı kombin giy.';
+
+  @override
+  String get challengeSevenDaysTitle => '7 farklı gün';
+
+  @override
+  String get challengeStart => 'Başlat';
+
+  @override
+  String get challengeStarted => 'Görev başladı.';
+
+  @override
+  String get challengeStateAbandoned => 'Bırakıldı';
+
+  @override
+  String get challengeStateActive => 'Devam ediyor';
+
+  @override
+  String get challengeStateCompleted => 'Tamamlandı';
+
+  @override
+  String get challengeStateExpired => 'Süre doldu';
+
+  @override
+  String get challengeStateFailed => 'Tamamlanamadı';
 
   @override
   String get colorBeige => 'Bej';
@@ -562,6 +1120,62 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get colorYellow => 'Sarı';
+
+  @override
+  String get coloranAddManual => 'Renk seç';
+
+  @override
+  String get coloranAdded => 'Palete eklendi.';
+
+  @override
+  String get coloranAlready => 'Bu renk zaten paletinde.';
+
+  @override
+  String get coloranDecodeFailed => 'Fotoğraf açılamadı.';
+
+  @override
+  String get coloranIntro =>
+      'Sevdiğin renklerden kişisel bir palet oluştur. Bu palet, favori renkler olarak öneri ve analizlerde kullanılır.';
+
+  @override
+  String coloranNearest(Object name) {
+    return 'En yakın renk: $name';
+  }
+
+  @override
+  String get coloranNoInference =>
+      'Fotoğraf isteğe bağlıdır ve yalnızca cihazında işlenir, kaydedilmez. Uygulama yüzün, tenin veya kökenin hakkında hiçbir çıkarım yapmaz; paleti sen belirlersin.';
+
+  @override
+  String get coloranPalette => 'Paletim';
+
+  @override
+  String get coloranPaletteEmpty =>
+      'Paletin boş. Aşağıdan renk ekleyebilirsin.';
+
+  @override
+  String get coloranPhoto => 'Fotoğraftan renk örnekle (isteğe bağlı)';
+
+  @override
+  String get coloranPhotoHelp =>
+      'Bir fotoğraf seç ve rengi almak istediğin noktaya dokun; örneğin sevdiğin bir kumaş.';
+
+  @override
+  String get coloranPick => 'Fotoğraf seç';
+
+  @override
+  String get coloranPickOther => 'Başka fotoğraf seç';
+
+  @override
+  String get coloranTapHint => 'Renk almak için fotoğrafa dokun.';
+
+  @override
+  String get coloranUncertain =>
+      'Örnek tutarsız ya da ışık yetersiz/aşırı olabilir; sonucu kontrol et.';
+
+  @override
+  String get coloranUncertainty =>
+      'Fotoğraftaki renk; ışık, kamera ve beyaz dengesine göre gerçek renkten farklı görünebilir. Bu yüzden örnek yalnızca bir öneridir.';
 
   @override
   String get colorfamilyBlue => 'Mavi tonları';
@@ -708,6 +1322,206 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commonYes => 'Evet';
+
+  @override
+  String get dailyAlternatives => 'Alternatifler';
+
+  @override
+  String get dailyAlternativesNote =>
+      'Bir alternatifi seçersen mevcut planı değiştirmek için onayın istenir.';
+
+  @override
+  String get dailyDirtyMessage =>
+      'Seçtiklerin kirli olarak işaretlenir ve temizlenene kadar önerilmez. Hiçbirini seçmeyebilirsin.';
+
+  @override
+  String get dailyDirtyTitle => 'Hangi parçalar yıkanacak?';
+
+  @override
+  String get dailyNoPlan =>
+      'Bu gün için plan yok; aşağıdaki önerilerden birini planlayabilirsin.';
+
+  @override
+  String get dailyNotifBody => 'Günün planına ve önerilere göz at.';
+
+  @override
+  String get dailyNotifTitle => 'Bugün ne giysem?';
+
+  @override
+  String get dailyOpenDay => 'Günü aç';
+
+  @override
+  String get dailyPlan => 'Günün planı';
+
+  @override
+  String get dailyReminder => 'Sabah bildirimi';
+
+  @override
+  String dailyReminderAt(Object time) {
+    return 'Saat $time civarında';
+  }
+
+  @override
+  String get dailyReminderDenied =>
+      'Bildirim izni yok; önerileri uygulama içinde görmeye devam edebilirsin.';
+
+  @override
+  String get dailyReminderNote =>
+      'Bildirim, uygulamayı her açtığında bir sonraki sabah için yeniden kurulur. Cihazın pil ve sistem kısıtları nedeniyle birkaç dakika gecikebilir.';
+
+  @override
+  String get dailyReminderOff => 'Kapalı';
+
+  @override
+  String get dailyReminderSet => 'Sabah bildirimi kuruldu';
+
+  @override
+  String get dailyReminderTime => 'Bildirim saati';
+
+  @override
+  String get dailyReminderToggle => 'Her sabah stil önerisi hatırlat';
+
+  @override
+  String get dailyShowAlternatives => 'Alternatif göster';
+
+  @override
+  String get dailySuggestions => 'Öneriler';
+
+  @override
+  String get dailyTomorrow => 'Yarın';
+
+  @override
+  String get dailyWeatherConcern =>
+      'Girilen havaya göre bu plan ideal olmayabilir. Plan değişmedi; istersen alternatiflere bak.';
+
+  @override
+  String get disposalAdd => 'Listeye ekle';
+
+  @override
+  String get disposalDoneBody =>
+      'Kıyafet “elden çıkarıldı” nedeniyle arşive kaldırılır. Geçmiş kombinlerin ve istatistiklerin korunur.';
+
+  @override
+  String get disposalDoneRepairBody =>
+      'Kıyafet tamirden döndü olarak işaretlenir ve temiz durumuna geçer.';
+
+  @override
+  String get disposalEmpty => 'Listelerin boş.';
+
+  @override
+  String get disposalHistory => 'Elden çıkarma geçmişi';
+
+  @override
+  String get disposalHistoryEmpty => 'Henüz kayıt yok.';
+
+  @override
+  String get disposalKindDiscard => 'Geri dönüşüm / at';
+
+  @override
+  String get disposalKindDonate => 'Bağışla';
+
+  @override
+  String get disposalKindRepair => 'Tamir ettir';
+
+  @override
+  String get disposalKindSell => 'Sat';
+
+  @override
+  String get disposalListed => 'Listeye eklendi.';
+
+  @override
+  String get disposalLists => 'Bağış / satış / tamir listeleri';
+
+  @override
+  String get disposalMarkDone => 'Tamamlandı olarak işaretle';
+
+  @override
+  String get disposalNoPlatform =>
+      'Satış platformu, ödeme veya kargo bağlantısı yoktur; listeler yalnızca senin takibin içindir.';
+
+  @override
+  String get disposalStatusCancelled => 'Vazgeçildi';
+
+  @override
+  String get disposalStatusDone => 'Tamamlandı';
+
+  @override
+  String get disposalStatusListed => 'Listede';
+
+  @override
+  String get eventsAnniversary => 'Yıl dönümü';
+
+  @override
+  String get eventsAnniversaryHint =>
+      'Şık ve kişisel; sevdiğin parçalar öne çıkar.';
+
+  @override
+  String get eventsBirthday => 'Doğum günü';
+
+  @override
+  String get eventsBirthdayHint =>
+      'Günlük ama özenli; renkli parçalar için iyi bir gün.';
+
+  @override
+  String get eventsDressActive => 'Aktif';
+
+  @override
+  String get eventsDressCasual => 'Günlük';
+
+  @override
+  String get eventsDressFormal => 'Resmi';
+
+  @override
+  String get eventsDressSmart => 'Şık';
+
+  @override
+  String get eventsEngagement => 'Nişan';
+
+  @override
+  String get eventsEngagementHint =>
+      'Düğüne benzer resmi bir kural; özenli ve şık parçalar.';
+
+  @override
+  String get eventsGraduation => 'Mezuniyet';
+
+  @override
+  String get eventsGraduationHint =>
+      'Şık ama rahat; uzun süre ayakta kalacağın için ayakkabıya dikkat et.';
+
+  @override
+  String get eventsIntro =>
+      'Bir özel gün seç; kıyafet kuralına uygun kombinler dolabındaki parçalardan önerilir. Önce günü seçersin.';
+
+  @override
+  String get eventsJobInterview => 'İş görüşmesi';
+
+  @override
+  String get eventsJobInterviewHint =>
+      'Sade ve şık; gömlek, pantolon, blazer gibi parçalar öne çıkar.';
+
+  @override
+  String get eventsNote =>
+      'Kıyafet kuralları genel ipuçlarıdır; davet sahibinin isteği her zaman önce gelir.';
+
+  @override
+  String get eventsPickDate => 'Etkinlik günü';
+
+  @override
+  String get eventsSchoolWork => 'Okul / iş';
+
+  @override
+  String get eventsSchoolWorkHint =>
+      'Düzenli ve rahat; iş/okul için işaretli parçalar öne çıkar.';
+
+  @override
+  String get eventsTitle => 'Özel gün';
+
+  @override
+  String get eventsWedding => 'Düğün';
+
+  @override
+  String get eventsWeddingHint =>
+      'Resmi parçalar öne çıkar; spor ayakkabı, şort ve tişört elenir.';
 
   @override
   String get featureAuthReset => 'Parola sıfırlama';
@@ -935,9 +1749,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get featureShopping => 'Alışveriş listesi';
 
   @override
-  String get featureShoppingDesc => 'İhtiyaçlarını ve isteklerini planla.';
-
-  @override
   String get featureShoppingAdd => 'Listeye ekle';
 
   @override
@@ -946,6 +1757,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get featureShoppingAnalyzeDesc =>
       'Almadan önce ürünün dolabınla kaç kombin oluşturacağını gör.';
+
+  @override
+  String get featureShoppingDesc => 'İhtiyaçlarını ve isteklerini planla.';
 
   @override
   String get featureShoppingItem => 'Liste öğesi';
@@ -963,10 +1777,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get featureStyleChatDesc =>
       'Sorularını yazarak veya sesle sor, dolabına göre yanıt al.';
-
-  @override
-  String get featureStyleWorldDesc =>
-      'Kombinlerini paylaş, ilham al ve kendi dolabınla yeniden oluştur.';
 
   @override
   String get featureStyleWorldAdvice => 'Stil danışma';
@@ -1043,6 +1853,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get featureStyleWorldCreatorDesc =>
       'Paylaşımlarının erişimini ve etkileşimini gör.';
+
+  @override
+  String get featureStyleWorldDesc =>
+      'Kombinlerini paylaş, ilham al ve kendi dolabınla yeniden oluştur.';
 
   @override
   String get featureStyleWorldFollowing => 'Takip ettiklerim';
@@ -1211,6 +2025,85 @@ class AppLocalizationsTr extends AppLocalizations {
   String get featureWelcomeLanguage => 'Dil seçimi';
 
   @override
+  String get garment2Location => 'Konum (dolap/ev/depo)';
+
+  @override
+  String get garment2Material => 'Malzeme';
+
+  @override
+  String get garment2MaterialHint => 'ör. pamuk, yün, keten';
+
+  @override
+  String get garment2SizeSystem => 'Beden sistemi (isteğe bağlı)';
+
+  @override
+  String get healthCOutfits => 'Kombin potansiyeli';
+
+  @override
+  String get healthCUnique => 'Benzersizlik';
+
+  @override
+  String get healthCUsage => 'Kullanım';
+
+  @override
+  String get healthCVariety => 'Çeşitlilik';
+
+  @override
+  String healthDOutfits(Object count, Object full) {
+    return '$count geçerli kombin ($full ve üzeri tam puan)';
+  }
+
+  @override
+  String healthDUnique(Object dupes) {
+    return 'Birbirine çok benzeyen $dupes parça (aynı tür, renk ve desen)';
+  }
+
+  @override
+  String healthDUsage(Object active, Object worn) {
+    return 'Son 90 günde $active aktif parçanın $worn tanesi giyildi.';
+  }
+
+  @override
+  String healthDUsageInsufficient(
+    Object days,
+    Object minDays,
+    Object minWears,
+    Object wears,
+  ) {
+    return 'Yetersiz veri: $days günlük geçmiş, $wears kayıt (en az $minDays gün ve $minWears kayıt gerekir).';
+  }
+
+  @override
+  String healthDVariety(Object families, Object slots) {
+    return 'Temel yuvalar: $slots/4 · renk ailesi: $families';
+  }
+
+  @override
+  String get healthFormula =>
+      'Formül: 100 × (0,40 Kullanım + 0,20 Çeşitlilik + 0,25 Kombin + 0,15 Benzersizlik). Eksik veri olan bileşen dışarıda bırakılır ve ağırlıklar yeniden ölçeklenir.';
+
+  @override
+  String healthNotEnough(Object count, Object min) {
+    return 'Puan için en az $min aktif parça gerekir (şu an $count).';
+  }
+
+  @override
+  String get healthNotPerson =>
+      'Bu puan yalnızca gardırobunun işlevselliğini ölçer; seni, bedenini veya görünüşünü puanlamaz.';
+
+  @override
+  String get healthPartial =>
+      'Kullanım verisi yetersiz olduğu için puan diğer bileşenlerle hesaplandı.';
+
+  @override
+  String healthScoreLabel(Object score) {
+    return 'Sağlık puanı $score / 100';
+  }
+
+  @override
+  String get healthTitle => 'Gardırop Sağlık Puanı';
+
+  @override
   String get homeDayNone => 'Plan yok';
 
   @override
@@ -1276,6 +2169,347 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeWorn => 'Giyildi';
+
+  @override
+  String importApply(Object count) {
+    return '$count kaydı içe aktar';
+  }
+
+  @override
+  String importDone(Object count) {
+    return 'İçe aktarma tamamlandı: $count kayıt eklendi.';
+  }
+
+  @override
+  String get importErrorFormat =>
+      'Bu dosya bu uygulamanın dışa aktarım biçiminde değil.';
+
+  @override
+  String get importErrorNewer =>
+      'Dosya uygulamanın daha yeni bir sürümünden. Önce uygulamayı güncelle.';
+
+  @override
+  String get importErrorNotJson => 'Dosya okunabilir bir JSON değil.';
+
+  @override
+  String get importErrorRead => 'Dosya okunamadı.';
+
+  @override
+  String get importIntro =>
+      'Bu uygulamadan aldığın dışa aktarım dosyasını (JSON) içe aktar. Aynı kayıtlar ikinci kez eklenmez.';
+
+  @override
+  String get importInvalid => 'Bu dosya içe aktarılamıyor';
+
+  @override
+  String importMissingPhotos(Object count) {
+    return '$count fotoğraf bu cihazda bulunamadı; ilgili kıyafetler görselsiz eklenir.';
+  }
+
+  @override
+  String get importNothing => 'Eklenecek yeni kayıt yok';
+
+  @override
+  String get importOnDevice => 'Bu cihazdaki dışa aktarımlar';
+
+  @override
+  String get importPhotosNote =>
+      'Fotoğraflar dışa aktarım dosyasının içinde değildir. Fotoğraf bu cihazda yoksa kıyafet görselsiz eklenir. Hatırlatmalar yeniden kurulmaz; başka uygulama veya sitelerden içe aktarma yapılmaz.';
+
+  @override
+  String get importPickFile => 'Dosya seç';
+
+  @override
+  String importPreview(Object source) {
+    return 'Önizleme: $source';
+  }
+
+  @override
+  String get importRemindersNote =>
+      'Plan hatırlatmaları içe aktarılmaz; gerekirse takvimden yeniden kur.';
+
+  @override
+  String importSkipped(Object count) {
+    return '$count kayıt zaten vardı, atlandı.';
+  }
+
+  @override
+  String get importTGarments => 'Kıyafet';
+
+  @override
+  String get importTLocations => 'Konum';
+
+  @override
+  String get importTOther => 'Diğer kayıtlar';
+
+  @override
+  String get importTOutfits => 'Kombin';
+
+  @override
+  String get importTPlans => 'Takvim planı';
+
+  @override
+  String get importTShopping => 'Alışveriş kalemi';
+
+  @override
+  String get importTWears => 'Giyilme kaydı';
+
+  @override
+  String get inspoAddPiece => 'Parça ekle';
+
+  @override
+  String get inspoCategoryOnly =>
+      'Renk belirtilmediği için yalnızca kategoriye göre eşleşti.';
+
+  @override
+  String get inspoConfirmPiece => 'Parçayı onayla';
+
+  @override
+  String get inspoDoIHave => 'Gardırobumda bu kombin var mı?';
+
+  @override
+  String get inspoEdit => 'İlhamı düzenle';
+
+  @override
+  String get inspoEmptyBody =>
+      'Beğendiğin bir kombinin fotoğrafını veya ekran görüntüsünü ekle, içindeki parçaları işaretle; dolabında benzerleri olup olmadığını görelim.';
+
+  @override
+  String get inspoEmptyError => 'Fotoğraf, not veya en az bir parça ekle.';
+
+  @override
+  String get inspoEmptyTitle => 'İlham panon boş';
+
+  @override
+  String inspoHaveCount(Object have, Object total) {
+    return '$total parçanın $have tanesine benzer var';
+  }
+
+  @override
+  String get inspoLink => 'Kaynak bağlantısı';
+
+  @override
+  String inspoMissing(Object count) {
+    return 'Eksik parçalar ($count)';
+  }
+
+  @override
+  String get inspoMissingToShopping => 'Eksikleri istek listesine ekle';
+
+  @override
+  String get inspoNew => 'İlham ekle';
+
+  @override
+  String get inspoNoPieces => 'Parça işaretlenmedi';
+
+  @override
+  String get inspoNoPiecesHelp =>
+      'Karşılaştırmak için önce görseldeki parçaları işaretle.';
+
+  @override
+  String get inspoNotFound => 'Bu ilham bulunamadı veya silindi.';
+
+  @override
+  String get inspoNote => 'Not';
+
+  @override
+  String get inspoPhotoAdd => 'Fotoğraf veya ekran görüntüsü ekle';
+
+  @override
+  String get inspoPhotoChange => 'Fotoğrafı değiştir';
+
+  @override
+  String get inspoPhotoNote =>
+      'Fotoğraf yalnızca bu cihazda saklanır. Başkasına ait görselleri yalnızca kişisel ilham için kaydet.';
+
+  @override
+  String get inspoPieces => 'Görseldeki parçalar';
+
+  @override
+  String get inspoPiecesNote =>
+      'Uygulamada otomatik parça tanıma yok. Gördüğün parçaları kategori ve renkle sen işaretlersin.';
+
+  @override
+  String get inspoResultComplete =>
+      'Her parça için dolabında benzer bir parça var.';
+
+  @override
+  String inspoResultPartial(Object have, Object total) {
+    return '$total parçanın $have tanesi için dolabında benzer var.';
+  }
+
+  @override
+  String get inspoShoppingNote => 'İlham panosundan eklendi';
+
+  @override
+  String get inspoUntitled => 'İlham';
+
+  @override
+  String get journalAdd => 'Günlüğe ekle';
+
+  @override
+  String get journalDeleteMessage => 'Kayıt ve fotoğrafı bu cihazdan silinir.';
+
+  @override
+  String get journalDeleteTitle => 'Kayıt silinsin mi?';
+
+  @override
+  String get journalEmptyMessage =>
+      'Giydiğin kombinleri fotoğraf ve notlarla kaydet.';
+
+  @override
+  String get journalEmptyTitle => 'Günlüğün boş';
+
+  @override
+  String get journalFilterNone => 'Bu filtreye uyan kayıt yok.';
+
+  @override
+  String get journalFilterPhoto => 'Fotoğraflı';
+
+  @override
+  String get journalNeedContent => 'Kombin, fotoğraf veya not ekle.';
+
+  @override
+  String get journalOutfitOptional => 'Kombin seç (isteğe bağlı)';
+
+  @override
+  String get journalPhotoCamera => 'Kamerayla';
+
+  @override
+  String get journalPhotoConfirmMessage =>
+      'Fotoğraf yalnızca bu cihazdaki günlüğünde saklanır.';
+
+  @override
+  String get journalPhotoConfirmTitle => 'Bu fotoğraf eklensin mi?';
+
+  @override
+  String get journalPhotoFailed =>
+      'Fotoğraf işlenemedi. Başka bir fotoğraf dene.';
+
+  @override
+  String get journalPhotoGallery => 'Galeriden';
+
+  @override
+  String get journalPhotoNote =>
+      'Fotoğraf yalnızca senin seçtiğin görseldir; sistem fotoğraf seçicisi kullanılır, galeri erişimi istenmez.';
+
+  @override
+  String get journalPrivate =>
+      'Günlüğün özeldir: yalnızca bu cihazda tutulur, paylaşılmaz.';
+
+  @override
+  String get locationsAdd => 'Konum ekle';
+
+  @override
+  String get locationsAll => 'Tümü';
+
+  @override
+  String get locationsAssign => 'Kıyafet taşı';
+
+  @override
+  String locationsAssignTitle(Object name) {
+    return '$name konumuna taşı';
+  }
+
+  @override
+  String locationsAssigned(Object count) {
+    return '$count kıyafet taşındı.';
+  }
+
+  @override
+  String get locationsDefault => 'varsayılan';
+
+  @override
+  String locationsDeleteBody(Object count, Object target) {
+    return 'Buradaki $count kıyafet “$target” konumuna taşınacak.';
+  }
+
+  @override
+  String get locationsDeleteTitle => 'Konum silinsin mi?';
+
+  @override
+  String locationsDeleted(Object count) {
+    return 'Konum silindi, $count kıyafet taşındı.';
+  }
+
+  @override
+  String get locationsIntro =>
+      'Kıyafetlerini dolap, ev ve saklama alanlarına göre düzenle. Bir konumu silersen içindekiler varsayılan dolaba taşınır; hiçbir kıyafet silinmez.';
+
+  @override
+  String get locationsKindCloset => 'Dolap';
+
+  @override
+  String get locationsKindHome => 'Diğer ev';
+
+  @override
+  String get locationsKindStorage => 'Saklama alanı';
+
+  @override
+  String get locationsMoveDown => 'Aşağı taşı';
+
+  @override
+  String get locationsMoveUp => 'Yukarı taşı';
+
+  @override
+  String get locationsName => 'Konum adı';
+
+  @override
+  String get locationsShowInWardrobe => 'Dolapta göster';
+
+  @override
+  String get moodBold => 'Cesur';
+
+  @override
+  String get moodBoldDesc => 'Güçlü renkler ve desenler.';
+
+  @override
+  String get moodClassic => 'Klasik';
+
+  @override
+  String get moodClassicDesc => 'Nötr renkler ve şık parçalar.';
+
+  @override
+  String get moodEnergetic => 'Enerjik';
+
+  @override
+  String get moodEnergeticDesc => 'Canlı, parlak renkler.';
+
+  @override
+  String get moodIntro =>
+      'Bugün nasıl hissetmek istiyorsun? Seçtiğin hissiyat önerileri yönlendirir; seni etiketlemez.';
+
+  @override
+  String get moodMinimal => 'Sade';
+
+  @override
+  String get moodMinimalDesc => 'Düz, nötr ve az parçalı.';
+
+  @override
+  String get moodNote =>
+      'Hissiyat yalnızca renk ve parça türlerine göre puan ekler.';
+
+  @override
+  String get moodRelaxed => 'Rahat';
+
+  @override
+  String get moodRelaxedDesc => 'Gündelik, rahat parçalar.';
+
+  @override
+  String get moodRomantic => 'Romantik';
+
+  @override
+  String get moodRomanticDesc =>
+      'Yumuşak tonlar, çiçek desenleri, akışkan parçalar.';
+
+  @override
+  String get moodSporty => 'Sportif';
+
+  @override
+  String get moodSportyDesc => 'Hareket rahatlığı olan parçalar.';
+
+  @override
+  String get moodTitle => 'Hissiyat';
 
   @override
   String get notifClear => 'Tümünü temizle';
@@ -1386,6 +2620,53 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get onbStyleIntro =>
       'Bu bilgilerin hepsi isteğe bağlıdır ve yalnızca bu cihazda saklanır. Önerileri ve görünümü sana göre ayarlamak için kullanılır.';
+
+  @override
+  String get optimizeDays => 'gün';
+
+  @override
+  String optimizeInsufficient(Object days, Object threshold) {
+    return 'Kayıt geçmişin $days gün; $threshold günlük eşik için henüz yeterli değil. Sonuçlar kesin değildir.';
+  }
+
+  @override
+  String get optimizeIntro =>
+      'Uzun süredir giymediğin kıyafetleri gerçek giyilme kayıtlarına göre gör ve istersen bağış, satış veya tamir listesine ekle.';
+
+  @override
+  String optimizeLastWorn(Object date, Object days) {
+    return 'Son giyilme: $date ($days gün önce)';
+  }
+
+  @override
+  String optimizeNeverWorn(Object days) {
+    return 'Hiç giyilme kaydı yok · $days gündür dolapta';
+  }
+
+  @override
+  String get optimizeNotAnOrder =>
+      'Bunlar yalnızca öneridir; hiçbir şeyi silmen ya da yeni bir şey satın alman gerekmez.';
+
+  @override
+  String optimizeThreshold(Object days) {
+    return '$days gün';
+  }
+
+  @override
+  String get optimizeThresholdCustom => 'Özel süre';
+
+  @override
+  String optimizeTooNew(Object count) {
+    return '$count yeni parça henüz değerlendirilmedi.';
+  }
+
+  @override
+  String optimizeUnusedSummary(Object count, Object days) {
+    return '$days gündür giyilmeyen: $count parça.';
+  }
+
+  @override
+  String get optimizeUnusedTitle => 'Kullanılmayan kıyafetler';
 
   @override
   String get outfitAddAccessory => 'Aksesuar ekle';
@@ -1505,14 +2786,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get outfitWornTodayUndo => 'Bugün giyildi · geri al';
 
   @override
+  String get outfitsEmptyFavTitle => 'Favori kombinin yok';
+
+  @override
   String get outfitsEmptyMessage =>
       'Dolabındaki parçalarla ilk kombinini oluştur ya da öneri al.';
 
   @override
   String get outfitsEmptyTitle => 'Henüz kombin yok';
-
-  @override
-  String get outfitsEmptyFavTitle => 'Favori kombinin yok';
 
   @override
   String get outfitsModes => 'Kombin modları';
@@ -1522,6 +2803,36 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get outfitsSaved => 'Kayıtlı kombinler';
+
+  @override
+  String get packingEssCharger => 'Şarj aleti';
+
+  @override
+  String get packingEssGloves => 'Eldiven';
+
+  @override
+  String get packingEssRainLayer => 'Yağmurluk';
+
+  @override
+  String get packingEssSleepwear => 'Pijama';
+
+  @override
+  String get packingEssSocks => 'Çorap (çift)';
+
+  @override
+  String get packingEssSwimwear => 'Mayo / bikini';
+
+  @override
+  String get packingEssThermal => 'Termal içlik';
+
+  @override
+  String get packingEssToiletries => 'Kişisel bakım çantası';
+
+  @override
+  String get packingEssUmbrella => 'Şemsiye';
+
+  @override
+  String get packingEssUnderwear => 'İç çamaşırı';
 
   @override
   String get patternChecked => 'Kareli';
@@ -1580,6 +2891,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get permPhotosBody =>
       'Sistem fotoğraf seçicisi kullanılır; galerinin tamamına erişim izni istenmez. Yalnızca seçtiğin fotoğraflar uygulamaya kopyalanır.';
+
+  @override
+  String get pickerEmpty => 'Seçilecek kıyafet yok.';
+
+  @override
+  String pickerMax(Object count) {
+    return 'En fazla $count parça seçebilirsin.';
+  }
+
+  @override
+  String pickerSelected(Object count) {
+    return '$count seçili';
+  }
 
   @override
   String get privacyAccountBody =>
@@ -1885,6 +3209,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLanguage => 'Dil';
 
   @override
+  String get settingsLanguageSystem => 'Cihaz dili';
+
+  @override
   String get settingsLook => 'Görünüm profili';
 
   @override
@@ -2025,6 +3352,91 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopTransferred => 'Dolaba aktarıldı';
 
   @override
+  String get sizesAddBrand => 'Beden ekle';
+
+  @override
+  String get sizesBrand => 'Marka';
+
+  @override
+  String get sizesCategory => 'Kategori';
+
+  @override
+  String get sizesFit => 'Nasıl oldu?';
+
+  @override
+  String get sizesFitGood => 'Tam oldu';
+
+  @override
+  String get sizesFitLarge => 'Bol geldi';
+
+  @override
+  String get sizesFitSmall => 'Dar geldi';
+
+  @override
+  String get sizesHistory => 'Marka / kategori beden geçmişi';
+
+  @override
+  String get sizesHistoryEmpty => 'Henüz kayıt yok.';
+
+  @override
+  String get sizesIntro =>
+      'Kendi beden geçmişini ve istersen ölçülerini kaydet. Bilgiler yalnızca bu cihazda tutulur.';
+
+  @override
+  String get sizesInvalid => 'Geçerli bir değer gir.';
+
+  @override
+  String get sizesMChest => 'Göğüs';
+
+  @override
+  String get sizesMFoot => 'Ayak uzunluğu';
+
+  @override
+  String get sizesMHeight => 'Boy';
+
+  @override
+  String get sizesMHips => 'Kalça';
+
+  @override
+  String get sizesMInseam => 'İç bacak boyu';
+
+  @override
+  String get sizesMShoulder => 'Omuz genişliği';
+
+  @override
+  String get sizesMWaist => 'Bel';
+
+  @override
+  String get sizesMeasurements => 'Ölçüler';
+
+  @override
+  String get sizesMeasurementsOptional =>
+      'Tamamen isteğe bağlı; istediğin zaman silebilirsin.';
+
+  @override
+  String get sizesNoGuarantee =>
+      'Bu rehber yalnızca senin geçmişini gösterir; satın alacağın ürünün bedeni için garanti vermez. Markaların kalıpları farklı olabilir.';
+
+  @override
+  String get sizesNotSet => 'Girilmedi';
+
+  @override
+  String get sizesSize => 'Beden';
+
+  @override
+  String get sizesSizeHint => 'ör. M, 38, 42';
+
+  @override
+  String get sizesSystem => 'Beden sistemi';
+
+  @override
+  String get sizesUsual => 'Genelde aldığın beden';
+
+  @override
+  String get sizesUsualNone =>
+      'Kategori seçerek “tam oldu” işaretli beden ekledikçe burada özet görünür.';
+
+  @override
   String get slotAccessory => 'Aksesuar';
 
   @override
@@ -2073,6 +3485,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stateUnavailableTitle => 'Geçici olarak kullanılamıyor';
+
+  @override
+  String get stats2ByCategory => 'Türe göre giyilme';
+
+  @override
+  String get stats2ByColor => 'Renk ailesine göre giyilme';
+
+  @override
+  String get stats2CostPerWear => 'Kullanım başına maliyet';
+
+  @override
+  String stats2CpwAvg(Object value) {
+    return 'Ortalama: $value';
+  }
+
+  @override
+  String get stats2CpwNone =>
+      'Hesaplamak için fiyatı girilmiş ve en az bir kez giyilmiş kıyafet gerekir.';
+
+  @override
+  String stats2CpwNote(Object priced, Object total) {
+    return '$total parçanın $priced tanesinin fiyatı biliniyor; yalnızca bunlar hesaba katılır.';
+  }
+
+  @override
+  String get stats2DataNote =>
+      'Tüm sayılar yalnızca bu cihazdaki gerçek kayıtlarından hesaplanır; tahmin veya örnek veri kullanılmaz.';
+
+  @override
+  String get stats2Monthly => 'Aylık giyilme (son 12 ay)';
+
+  @override
+  String get stats2MostUsed => 'En çok kullanılanlar';
+
+  @override
+  String get stats2NoWears =>
+      'Henüz giyilme kaydı yok. Takvimde kombini “giyildi” olarak onayladığında burada görünür.';
+
+  @override
+  String get stats2Yearly => 'Yıllık giyilme';
 
   @override
   String get statsAvgCpw => 'Ortalama';
@@ -2148,6 +3600,405 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get statusRepair => 'Tamirde';
+
+  @override
+  String get style2AvoidedColors => 'Kaçındığın renkler';
+
+  @override
+  String get style2AvoidedColorsHint =>
+      'Bu renklerdeki parçalar katı kuralda önerilmez, esnek kuralda puan kaybeder.';
+
+  @override
+  String get style2AvoidedMaterials => 'Kaçındığın malzemeler';
+
+  @override
+  String get style2City => 'Şehrin';
+
+  @override
+  String get style2CityHint =>
+      'Elle hava girişinde varsayılan şehir olarak kullanılır; konum izni istenmez.';
+
+  @override
+  String get style2EditBasic => 'Tarz ve favori renkleri düzenle';
+
+  @override
+  String get style2FavMaterials => 'Sevdiğin malzemeler';
+
+  @override
+  String get style2Intro =>
+      'Önerilerin nasıl hazırlanacağını belirle. Bilgiler bu cihazda kalır ve istediğin an sıfırlanabilir.';
+
+  @override
+  String get style2Learning => 'Öğrenme';
+
+  @override
+  String style2LearningCount(Object n) {
+    return 'Kayıtlı geri bildirim: $n';
+  }
+
+  @override
+  String get style2LearningDesc =>
+      'Yalnızca açıkça verdiğin beğeni/ret kullanılır; kapalıyken hiçbir geri bildirim kaydedilmez.';
+
+  @override
+  String get style2LearningToggle => 'Geri bildirimlerimden öğren';
+
+  @override
+  String get style2LengthUnit => 'Uzunluk';
+
+  @override
+  String get style2MaterialCashmere => 'Kaşmir';
+
+  @override
+  String get style2MaterialCotton => 'Pamuk';
+
+  @override
+  String get style2MaterialDenim => 'Denim';
+
+  @override
+  String get style2MaterialFleece => 'Polar';
+
+  @override
+  String get style2MaterialKnit => 'Triko';
+
+  @override
+  String get style2MaterialLeather => 'Deri';
+
+  @override
+  String get style2MaterialLinen => 'Keten';
+
+  @override
+  String get style2MaterialNylon => 'Naylon';
+
+  @override
+  String get style2MaterialPolyester => 'Polyester';
+
+  @override
+  String get style2MaterialSilk => 'İpek';
+
+  @override
+  String get style2MaterialSuede => 'Süet';
+
+  @override
+  String get style2MaterialSyntheticLeather => 'Suni deri';
+
+  @override
+  String get style2MaterialViscose => 'Viskon';
+
+  @override
+  String get style2MaterialWool => 'Yün';
+
+  @override
+  String get style2MaterialsNote =>
+      'Malzeme yalnızca kıyafete girildiyse kullanılır.';
+
+  @override
+  String get style2Reset => 'Öğrenilenleri sıfırla';
+
+  @override
+  String get style2ResetConfirm => 'Sıfırla';
+
+  @override
+  String get style2ResetDone => 'Öğrenilenler sıfırlandı';
+
+  @override
+  String get style2ResetMessage =>
+      'Tüm beğeni ve ret kayıtların silinir. Tercihlerin ve kombinlerin korunur.';
+
+  @override
+  String get style2SizeSystem => 'Beden sistemi';
+
+  @override
+  String get style2Strictness => 'Kural esnekliği';
+
+  @override
+  String get style2StrictnessRelaxed => 'Esnek';
+
+  @override
+  String get style2StrictnessRelaxedDesc =>
+      'Bu kurallar yalnızca puanı düşürür; daha fazla, daha cesur kombin görürsün.';
+
+  @override
+  String get style2StrictnessStrict => 'Katı';
+
+  @override
+  String get style2StrictnessStrictDesc =>
+      'Renk uyumu, etkinlik ve kaçındıkların kesin kuraldır.';
+
+  @override
+  String get style2TempUnit => 'Sıcaklık';
+
+  @override
+  String get style2UnitC => '°C';
+
+  @override
+  String get style2UnitCm => 'cm';
+
+  @override
+  String get style2UnitF => '°F';
+
+  @override
+  String get style2UnitIn => 'inç';
+
+  @override
+  String get style2UnitKg => 'kg';
+
+  @override
+  String get style2UnitLb => 'lb';
+
+  @override
+  String get style2Units => 'Beden sistemi ve birimler';
+
+  @override
+  String get style2WeightUnit => 'Ağırlık';
+
+  @override
+  String get suggest2Disclaimer =>
+      'Puan kombinin kurallara uygunluğunu gösterir; seni veya görünüşünü değerlendirmez. Son karar her zaman senin.';
+
+  @override
+  String get suggest2Dislike => 'Beğenmedim';
+
+  @override
+  String get suggest2FeedbackDisliked =>
+      'Teşekkürler; bu kombin bir daha önerilmeyecek.';
+
+  @override
+  String get suggest2FeedbackLearningOff =>
+      'Öğrenme kapalı; geri bildirim kaydedilmedi. Stil profilinden açabilirsin.';
+
+  @override
+  String get suggest2FeedbackLiked =>
+      'Teşekkürler; benzer öneriler öne çıkacak.';
+
+  @override
+  String get suggest2Intro =>
+      'Öneriler bu cihazda; dolabındaki temiz parçalardan, hava, etkinlik, ruh hali ve tercihlerine göre açık kurallarla puanlanır. Parça kilitleyebilir, tek parçayı değiştirebilirsin.';
+
+  @override
+  String get suggest2Like => 'Beğendim';
+
+  @override
+  String get suggest2Lock => 'Bu parçayı kilitle';
+
+  @override
+  String get suggest2LockPick => 'Giymek istediğin parçayı seç';
+
+  @override
+  String get suggest2Locked => 'Kilitli parçalar';
+
+  @override
+  String suggest2MissingFiltered(Object slot) {
+    return 'Tercihlerin ve kurallar nedeniyle uygun parça kalmadı: $slot. Stil profilinde kuralları esnetebilirsin.';
+  }
+
+  @override
+  String get suggest2MissingLockBodyConflict =>
+      'Tek parça ile üst/alt birlikte kilitlenemez.';
+
+  @override
+  String suggest2MissingLockConflict(Object slot) {
+    return 'Aynı yuvada iki parça kilitlenemez: $slot.';
+  }
+
+  @override
+  String get suggest2MissingNoMore =>
+      'Gösterilecek başka geçerli kombin kalmadı.';
+
+  @override
+  String get suggest2More => 'Başka öneriler göster';
+
+  @override
+  String suggest2OneFiveCount(Object n) {
+    return '$n farklı kombin';
+  }
+
+  @override
+  String get suggest2OneFiveFewer =>
+      'Dolabındaki temiz ve uyumlu parçalarla bu kadar geçerli kombin oluşabildi.';
+
+  @override
+  String get suggest2OneFiveIntro =>
+      'Bir parça seç; onunla en fazla beş farklı kombin hazırlanır. Yeterli geçerli kombin yoksa daha az gösterilir.';
+
+  @override
+  String get suggest2OneFivePick => 'Parça seç';
+
+  @override
+  String get suggest2ReasonColor => 'Renkler';
+
+  @override
+  String get suggest2ReasonComfort => 'Rahat değil';
+
+  @override
+  String get suggest2ReasonOccasion => 'Etkinliğe uymuyor';
+
+  @override
+  String get suggest2ReasonOther => 'Diğer';
+
+  @override
+  String get suggest2ReasonStyle => 'Tarzıma uymuyor';
+
+  @override
+  String get suggest2ReasonTitle => 'Neden beğenmedin?';
+
+  @override
+  String get suggest2ReasonWeather => 'Havaya uymuyor';
+
+  @override
+  String get suggest2RefreshIntro =>
+      'Geçmiş bir kombinin gövdesini koru; ayakkabı, dış giyim ve aksesuar için alternatifler gör.';
+
+  @override
+  String get suggest2RefreshNone => 'Bu yuva için uyumlu temiz alternatif yok.';
+
+  @override
+  String get suggest2RefreshSaveVariant => 'Varyasyon kaydet';
+
+  @override
+  String get suggest2ReplaceIntro =>
+      'Kayıtlı bir kombinde tek parçayı değiştir; diğer parçalar korunur ve alternatifler yeniden puanlanır.';
+
+  @override
+  String get suggest2ReplaceNone =>
+      'Diğer parçalarla uyumlu başka temiz seçenek yok.';
+
+  @override
+  String get suggest2ReplacePiece => 'Bu parçayı değiştir';
+
+  @override
+  String get suggest2ReplaceRemoved =>
+      'Bu kombinde dolaptan kaldırılmış bir parça var; önce kombini düzenle.';
+
+  @override
+  String get suggest2ReplaceResult => 'Yeni kombin';
+
+  @override
+  String get suggest2ReplaceSaveNew => 'Yeni kombin olarak kaydet';
+
+  @override
+  String suggest2ReplaceTitle(Object slot) {
+    return 'Alternatif: $slot';
+  }
+
+  @override
+  String get suggest2ReplaceUpdate => 'Mevcut kombini güncelle';
+
+  @override
+  String get suggest2ReplaceUpdateMsg =>
+      'Kombinin parçaları değişecek. Takvimdeki geçmiş planlar kayıtlı görünümleriyle korunur.';
+
+  @override
+  String get suggest2ReplaceWhich => 'Hangi parçayı değiştirmek istiyorsun?';
+
+  @override
+  String get suggest2Restart => 'Baştan göster';
+
+  @override
+  String get suggest2ScoreAvoidedColor =>
+      'Kaçındığın bir renk var (esnek kural).';
+
+  @override
+  String get suggest2ScoreAvoidedColorLocked =>
+      'Kilitlediğin parça kaçındığın bir renkte.';
+
+  @override
+  String get suggest2ScoreAvoidedMaterial =>
+      'Kaçındığın bir malzeme var (esnek kural).';
+
+  @override
+  String suggest2ScoreDressCode(Object code, Object event) {
+    return '$event · kıyafet kuralı: $code.';
+  }
+
+  @override
+  String get suggest2ScoreFavColor => 'Favori renklerini içeriyor.';
+
+  @override
+  String get suggest2ScoreFavMaterial => 'Sevdiğin malzemeler.';
+
+  @override
+  String get suggest2ScoreFavorites => 'Favori parçalarını içeriyor.';
+
+  @override
+  String suggest2ScoreLabel(Object score) {
+    return 'Puan $score';
+  }
+
+  @override
+  String get suggest2ScoreLearned => 'Önceki beğeni/retlerine göre ayarlandı.';
+
+  @override
+  String get suggest2ScoreLikedBefore => 'Bu kombini daha önce beğendin.';
+
+  @override
+  String suggest2ScoreMood(Object mood) {
+    return 'Seçtiğin hissiyata uygun: $mood.';
+  }
+
+  @override
+  String get suggest2ScoreNote =>
+      'Puan yalnızca yukarıdaki bileşenlerin toplamıdır; rastgele değer yoktur.';
+
+  @override
+  String suggest2ScoreOccasionMismatch(Object occasion) {
+    return 'Bazı parçalar $occasion için işaretlenmemiş.';
+  }
+
+  @override
+  String get suggest2ScoreRecentRepeat =>
+      'Bu set son günlerde önerildi veya kaydedildi.';
+
+  @override
+  String suggest2ScoreRotation(Object n) {
+    return 'Parçalar toplam $n kez giyildi; az giyilenler öne alınır.';
+  }
+
+  @override
+  String get suggest2ScoreStyle => 'Stil profilindeki tarzlara uygun.';
+
+  @override
+  String get suggest2ScoreWeatherHeavy => 'Sıcak hava için kalın parça var.';
+
+  @override
+  String get suggest2ScoreWeatherLight => 'Sıcak hava için hafif parçalar.';
+
+  @override
+  String get suggest2ScoreWeatherNoOuter => 'Serin/soğuk havada dış giyim yok.';
+
+  @override
+  String get suggest2ScoreWeatherOuter =>
+      'Serin/soğuk hava için dış giyim var.';
+
+  @override
+  String get suggest2ScoreWeatherWarm =>
+      'Soğuk hava için sıcak tutan parçalar.';
+
+  @override
+  String get suggest2ScoreWeatherWetBad =>
+      'Yağışlı havaya uygun olmayan ayakkabı.';
+
+  @override
+  String get suggest2ScoreWeatherWetGood => 'Yağışlı hava için uygun parçalar.';
+
+  @override
+  String get suggest2ScoreWeatherWindy =>
+      'Rüzgârlı havada uçuşabilecek parçalar.';
+
+  @override
+  String get suggest2Unlock => 'Kilidi kaldır';
+
+  @override
+  String suggest2ValidCount(Object n) {
+    return '$n geçerli kombin';
+  }
+
+  @override
+  String get suggest2WarnNoOuter =>
+      'Hava soğuk ama uygun temiz bir dış giyim yok.';
+
+  @override
+  String get suggest2WhyScore => 'Neden bu puan?';
 
   @override
   String get suggestAdvancedModes => 'Gelişmiş modlar';
@@ -2347,6 +4198,259 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tabWardrobe => 'Dolabım';
+
+  @override
+  String get travelAddItem => 'Kalem ekle';
+
+  @override
+  String travelChecklist(Object packed, Object total) {
+    return 'Valiz listesi ($packed/$total)';
+  }
+
+  @override
+  String get travelCreatePlan => 'Kaydet ve planı oluştur';
+
+  @override
+  String travelDays(Object count) {
+    return '$count gün';
+  }
+
+  @override
+  String get travelDecrease => 'Azalt';
+
+  @override
+  String get travelDestination => 'Hedef şehir';
+
+  @override
+  String get travelEdit => 'Seyahati düzenle';
+
+  @override
+  String get travelEmptyBody =>
+      'Bir seyahat ekle; dolabındaki temiz parçalardan gün gün kombin ve valiz listesi hazırlayalım.';
+
+  @override
+  String get travelEmptyTitle => 'Henüz seyahat yok';
+
+  @override
+  String get travelEvents => 'Etkinlikler';
+
+  @override
+  String get travelFewPieces => 'Az parçayla çeşitlilik';
+
+  @override
+  String get travelFewPiecesHelp =>
+      'Açıkken aynı parçalar farklı günlerde yeniden kullanılır; kapalıyken mümkün olduğunca farklı parça seçilir.';
+
+  @override
+  String get travelGarmentRemoved => 'Silinmiş kıyafet';
+
+  @override
+  String get travelIncrease => 'Artır';
+
+  @override
+  String get travelItemName => 'Ad';
+
+  @override
+  String get travelKind => 'Seyahat türü';
+
+  @override
+  String get travelKindBeach => 'Deniz';
+
+  @override
+  String get travelKindBusiness => 'İş';
+
+  @override
+  String get travelKindCamping => 'Kamp';
+
+  @override
+  String get travelKindCity => 'Şehir';
+
+  @override
+  String get travelKindSki => 'Kayak';
+
+  @override
+  String get travelLaundry => 'Çamaşır yıkama imkânı var';
+
+  @override
+  String travelLaundryHelp(Object days) {
+    return 'Kıyafetler en fazla $days günde bir tekrar planlanır.';
+  }
+
+  @override
+  String get travelLimitInvalid => 'Geçerli bir ağırlık gir.';
+
+  @override
+  String get travelLuggageLimit => 'Bagaj sınırı (kg)';
+
+  @override
+  String get travelLuggageLimitNote =>
+      'Sınırı kendin gir; havayolu kuralları uygulamada yoktur ve tahmin edilmez.';
+
+  @override
+  String get travelMaxTemp => 'En yüksek °C';
+
+  @override
+  String get travelMinTemp => 'En düşük °C';
+
+  @override
+  String travelMissingAdded(Object count) {
+    return '$count öğe alışveriş listesine eklendi.';
+  }
+
+  @override
+  String get travelMissingTitle =>
+      'Eksik eşya: dolabında uygun temiz parça yok';
+
+  @override
+  String get travelMissingToShopping => 'Alışveriş listesine ekle';
+
+  @override
+  String get travelName => 'Seyahat adı';
+
+  @override
+  String get travelNew => 'Yeni seyahat';
+
+  @override
+  String get travelNoWeather =>
+      'Hava koşulu girilmedi; plan tarih ve seyahat türüne göre yapıldı.';
+
+  @override
+  String get travelNotFound => 'Bu seyahat bulunamadı veya silindi.';
+
+  @override
+  String get travelPacked => 'Valize kondu';
+
+  @override
+  String get travelPast => 'Geçmiş seyahatler';
+
+  @override
+  String get travelPlan => 'Gün gün kombinler';
+
+  @override
+  String get travelPlanNone =>
+      'Plan oluşturulamadı. Eksik eşyalara bak veya kıyafetlerinin temiz olduğundan emin ol.';
+
+  @override
+  String get travelQuantity => 'Adet';
+
+  @override
+  String get travelRain => 'Yağmur bekleniyor';
+
+  @override
+  String get travelRegenerate => 'Planı yeniden oluştur';
+
+  @override
+  String get travelRegenerated =>
+      'Plan güncel dolabına göre yeniden oluşturuldu.';
+
+  @override
+  String get travelReturn => 'Dönüş: giydiklerimi işaretle';
+
+  @override
+  String travelReturnConfirm(Object count) {
+    return 'Dönüşü tamamla ($count kirli)';
+  }
+
+  @override
+  String travelReturnDone(Object count) {
+    return '$count parça kirli olarak işaretlendi.';
+  }
+
+  @override
+  String get travelReturnIntro =>
+      'Seyahatte giydiğin parçaları seç. Yalnızca seçtiklerin kirli olarak işaretlenir; diğerleri olduğu gibi kalır.';
+
+  @override
+  String get travelReturnNothing => 'Valizde dolabından parça yok.';
+
+  @override
+  String get travelReturned => 'Dönüldü';
+
+  @override
+  String travelReturnedNote(Object count) {
+    return 'Bu seyahatten dönüldü; $count parça giyildi olarak işaretlendi.';
+  }
+
+  @override
+  String get travelSetWeight => 'Ağırlık gir';
+
+  @override
+  String get travelShare => 'Paylaş';
+
+  @override
+  String get travelShareChecklist => 'Valiz listesi:';
+
+  @override
+  String get travelShareCopy => 'Kopyala';
+
+  @override
+  String get travelShareNote =>
+      'Yalnızca aşağıdaki metin paylaşılır; fotoğraf paylaşılmaz.';
+
+  @override
+  String get travelSharePreview => 'Paylaşım önizlemesi';
+
+  @override
+  String get travelTempInvalid => '-50 ile 60 arasında bir tam sayı gir.';
+
+  @override
+  String get travelUpcoming => 'Planlanan';
+
+  @override
+  String get travelWeather => 'Hava koşulları';
+
+  @override
+  String get travelWeatherManual =>
+      'Hava durumu servisi bağlı değil. Beklediğin koşulları elle girebilirsin; boş bırakırsan tarih ve seyahat türü kullanılır.';
+
+  @override
+  String travelWeatherSummary(Object max, Object min, Object season) {
+    return 'Girdiğin koşullar: $min…$max °C. Plan mevsimi: $season.';
+  }
+
+  @override
+  String get travelWeight => 'Bagaj ağırlığı';
+
+  @override
+  String get travelWeightBlankUnknown => 'Bilmiyorsan boş bırak.';
+
+  @override
+  String get travelWeightG => 'Ağırlık (g)';
+
+  @override
+  String travelWeightKnown(Object kg) {
+    return 'Girilen ağırlıklar: $kg kg';
+  }
+
+  @override
+  String travelWeightMissing(Object count, Object total) {
+    return '$total kalemin $count tanesinin ağırlığı girilmedi; gerçek toplam daha fazla olabilir.';
+  }
+
+  @override
+  String get travelWeightNote =>
+      'Ağırlık yalnızca senin girdiğin değerlerden hesaplanır; valizin kendi ağırlığını ayrı bir kalem olarak ekleyebilirsin.';
+
+  @override
+  String travelWeightOver(Object limit) {
+    return 'Girilen ağırlıklar $limit kg sınırını aşıyor.';
+  }
+
+  @override
+  String travelWeightUncertain(Object limit) {
+    return 'Girilen ağırlıklar $limit kg sınırının altında, ancak eksik ağırlıklar yüzünden sonuç kesin değil.';
+  }
+
+  @override
+  String get travelWeightUnknown => 'ağırlık girilmedi';
+
+  @override
+  String travelWeightWithin(Object limit) {
+    return 'Tüm ağırlıklar girildi; toplam $limit kg sınırının içinde.';
+  }
+
+  @override
+  String get travelWind => 'Rüzgâr bekleniyor';
 
   @override
   String get wardrobeAddBatchHint => 'Birden fazla fotoğrafı tek seferde ekle';
@@ -2756,5 +4860,140 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wardrobeUnarchive => 'Arşivden çıkar';
 
   @override
-  String get settingsLanguageSystem => 'Cihaz dili';
+  String get weatherAltNote =>
+      'Plana eklemeden önce mevcut planı değiştirmek için onayın istenir.';
+
+  @override
+  String get weatherAltTitle => 'Alternatif kombinler';
+
+  @override
+  String get weatherCalendarIntro =>
+      'Önümüzdeki 7 gün için koşulları gir. Planlı kombin havaya uymuyorsa alternatif önerilir; planın onayın olmadan değişmez.';
+
+  @override
+  String get weatherCity => 'Şehir';
+
+  @override
+  String get weatherDialogHint =>
+      'Tahmin değil, senin girdiğin bilgi kaydedilir. Boş bırakılan alan kullanılmaz.';
+
+  @override
+  String get weatherDialogTitle => 'Hava koşulları';
+
+  @override
+  String get weatherEnter => 'Gir';
+
+  @override
+  String get weatherInvalid => 'Geçerli bir değer gir.';
+
+  @override
+  String get weatherNoAlt => 'Bu koşullar için uygun alternatif bulunamadı.';
+
+  @override
+  String get weatherNoProvider =>
+      'Bu sürümde canlı hava tahmini yok; koşulları sen girersin ve öneriler buna göre yapılır.';
+
+  @override
+  String get weatherNotSet => 'Hava bilgisi girilmedi';
+
+  @override
+  String get weatherPlanOk =>
+      'Planlı kombin girilen koşullara uygun görünüyor.';
+
+  @override
+  String get weatherPrecip => 'Yağış';
+
+  @override
+  String get weatherPrecipNone => 'Yağış yok';
+
+  @override
+  String get weatherPrecipRain => 'Yağmur';
+
+  @override
+  String get weatherPrecipSnow => 'Kar';
+
+  @override
+  String weatherSourceManual(Object time) {
+    return 'Elle girildi · $time';
+  }
+
+  @override
+  String weatherSourceManualPlace(Object place, Object time) {
+    return '$place · elle girildi · $time';
+  }
+
+  @override
+  String get weatherSuggestAlt => 'Havaya göre alternatif öner';
+
+  @override
+  String get weatherTempC => 'Sıcaklık (°C)';
+
+  @override
+  String get weatherTempF => 'Sıcaklık (°F)';
+
+  @override
+  String get weatherWind => 'Rüzgâr (km/sa)';
+
+  @override
+  String weatherWindValue(Object v) {
+    return 'Rüzgâr $v km/sa';
+  }
+
+  @override
+  String weekApplied(Object n, Object s) {
+    return '$n gün planlandı, $s gün atlandı.';
+  }
+
+  @override
+  String weekApply(Object n) {
+    return 'Seçilen $n günü planla';
+  }
+
+  @override
+  String get weekApplyNote =>
+      'Yalnızca işaretli boş günler planlanır; bu sırada plan eklenen günler atlanır.';
+
+  @override
+  String get weekEditDay => 'Bu günü düzenle';
+
+  @override
+  String get weekIntro =>
+      'Boş günler için tek dokunuşla öneri al; günler arasında aynı parçaları tekrarlamamaya çalışır. Planlı günlere dokunulmaz.';
+
+  @override
+  String get weekNext => 'Gelecek hafta';
+
+  @override
+  String get weekNoProposal => 'Bu gün için geçerli kombin bulunamadı.';
+
+  @override
+  String get weekOther => 'Başka';
+
+  @override
+  String weekOutfitName(Object date) {
+    return 'Plan · $date';
+  }
+
+  @override
+  String get weekPast => 'Geçmiş gün';
+
+  @override
+  String get weekPropose => 'Boş günler için öner';
+
+  @override
+  String get weekReplaceConfirm => 'Değiştir';
+
+  @override
+  String weekReplaceMessage(Object date) {
+    return '$date için zaten bir plan var. Yeni kombinle değiştirilsin mi?';
+  }
+
+  @override
+  String get weekReplaceTitle => 'Plan değiştirilsin mi?';
+
+  @override
+  String get weekRepropose => 'Yeniden öner';
+
+  @override
+  String get weekThis => 'Bu hafta';
 }

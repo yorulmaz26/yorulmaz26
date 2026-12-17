@@ -57,14 +57,21 @@ void main() {
     }
   });
 
-  test('V1 kullanılabilirlik: kodu olan V1 aktif, diğerleri Yakında', () {
+  test('V2 kullanılabilirlik: kodu olan aktif, sağlayıcısı yoksa geçici kapalı, kodu yoksa Yakında', () {
     for (final d in reg.defs) {
       final a = reg.availabilityOf(d.featureId);
-      if (d.minVersion == 1 && d.hasCode) {
-        expect(a, FeatureAvailability.available, reason: d.featureId);
-      } else {
+      if (!d.hasCode || d.minVersion > kCurrentProductVersion) {
         expect(a, FeatureAvailability.comingSoon, reason: d.featureId);
+      } else if (d.requires != null) {
+        expect(a, FeatureAvailability.temporarilyUnavailable, reason: d.featureId);
+      } else {
+        expect(a, FeatureAvailability.available, reason: d.featureId);
       }
+    }
+    // Stil Dünyası: gerçek moderasyon olmadan kapalı.
+    for (final d in reg.childrenOf('style_world')) {
+      expect(reg.availabilityOf(d.featureId), FeatureAvailability.comingSoon,
+          reason: d.featureId);
     }
     expect(reg.availabilityOf('style_world'), FeatureAvailability.comingSoon);
     expect(reg.availabilityOf('profile_premium'), FeatureAvailability.comingSoon);
@@ -83,11 +90,11 @@ void main() {
   test('sunucu bayrağı kodu olmayan özelliği açamaz; geçici kapatma çalışır', () {
     final r = FeatureRegistry(
       flags: const RemoteFlags(
-        enabled: {'travel', 'style_world'},
+        enabled: {'outfits_recreate', 'style_world'},
         disabled: {'shopping'},
       ),
     );
-    expect(r.availabilityOf('travel'), FeatureAvailability.comingSoon);
+    expect(r.availabilityOf('outfits_recreate'), FeatureAvailability.comingSoon);
     expect(r.availabilityOf('style_world'), FeatureAvailability.comingSoon);
     expect(r.availabilityOf('shopping'),
         FeatureAvailability.temporarilyUnavailable);

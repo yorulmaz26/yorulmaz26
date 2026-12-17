@@ -8,6 +8,7 @@ import '../../../core/persistence/database.dart';
 import '../../../core/util/ids_and_dates.dart';
 import '../../wardrobe/data/wardrobe_repository.dart';
 import '../../wardrobe/domain/wardrobe_models.dart';
+import '../domain/advanced_engine.dart' show pieceHash;
 import '../domain/outfit_models.dart';
 
 /// Kombin verileri. Tüm sorgular [ownerId] ile sınırlıdır.
@@ -127,6 +128,10 @@ class OutfitRepository {
             favorite: Value(d.favorite),
             source: Value(d.source),
             seasons: Value(encodeStringList(seasons)),
+            occasion: Value(d.occasion),
+            mood: Value(d.mood),
+            parentOutfitId: Value(d.parentOutfitId),
+            pieceHash: Value(pieceHash(d.pieces.map((p) => p.garmentId))),
           ));
       await _insertItems(id, d.pieces, garments);
     });
@@ -149,6 +154,7 @@ class OutfitRepository {
           note: Value(_blank(d.note)),
           favorite: Value(d.favorite),
           seasons: Value(encodeStringList(seasons)),
+          pieceHash: Value(pieceHash(d.pieces.map((p) => p.garmentId))),
           updatedAt: Value(_utc),
           revision: Value(cur.revision + 1),
         ),
@@ -192,6 +198,20 @@ class OutfitRepository {
             ..where((i) => i.outfitId.equals(id) & i.ownerId.equals(ownerId)))
           .write(OutfitItemsCompanion(deletedAt: Value(_utc)));
     });
+  }
+
+  /// Son [days] gün içinde oluşturulan/güncellenen kombinlerin parça özetleri
+  /// (gelişmiş motorda benzerlik cezası için).
+  Future<Set<String>> recentHashes({int days = 14}) async {
+    final from = _utc.subtract(Duration(days: days));
+    final rows = await (db.select(db.outfits)
+          ..where((o) =>
+              o.ownerId.equals(ownerId) &
+              o.deletedAt.isNull() &
+              o.pieceHash.isNotNull() &
+              o.updatedAt.isBiggerOrEqualValue(from)))
+        .get();
+    return {for (final r in rows) r.pieceHash!};
   }
 
   /// Kayıtlı kombinlerin parça setleri (öneri motoru için).

@@ -282,6 +282,11 @@ class GarmentModel {
     this.wearCount = 0,
     this.createdAt,
     this.updatedAt,
+    this.material,
+    this.careSymbols = const [],
+    this.careNote,
+    this.archiveReason,
+    this.sizeSystem,
   });
 
   final String id;
@@ -310,6 +315,20 @@ class GarmentModel {
   final int wearCount;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+
+  // ── V2 ──
+  /// Malzeme anahtarı (ör. cotton) veya serbest metin.
+  final String? material;
+
+  /// Kullanıcının doğruladığı bakım sembolü anahtarları.
+  final List<String> careSymbols;
+  final String? careNote;
+
+  /// Arşiv nedeni: season/inactive/disposal (arşivde değilse null).
+  final String? archiveReason;
+
+  /// Beden sistemi: EU/UK/US/TR/INT.
+  final String? sizeSystem;
 
   /// Etkin kategori (alt kategori varsa o, yoksa ana kategori).
   String get effectiveCategoryId => subcategoryId ?? categoryId;
@@ -342,9 +361,16 @@ class GarmentModel {
     bool? noPhoto,
     GarmentPhotoInfo? photo,
     int? wearCount,
+    String? wardrobeId,
+    String? material,
+    List<String>? careSymbols,
+    String? careNote,
+    String? archiveReason,
+    bool clearArchiveReason = false,
+    String? sizeSystem,
   }) => GarmentModel(
     id: id,
-    wardrobeId: wardrobeId,
+    wardrobeId: wardrobeId ?? this.wardrobeId,
     categoryId: categoryId ?? this.categoryId,
     subcategoryId: clearSubcategory
         ? null
@@ -371,6 +397,12 @@ class GarmentModel {
     wearCount: wearCount ?? this.wearCount,
     createdAt: createdAt,
     updatedAt: updatedAt,
+    material: material ?? this.material,
+    careSymbols: careSymbols ?? this.careSymbols,
+    careNote: careNote ?? this.careNote,
+    archiveReason:
+        clearArchiveReason ? null : (archiveReason ?? this.archiveReason),
+    sizeSystem: sizeSystem ?? this.sizeSystem,
   );
 }
 

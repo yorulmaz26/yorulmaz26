@@ -9,6 +9,7 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/device_prefs.dart';
 import '../data/wardrobe_repository.dart';
 import '../domain/wardrobe_models.dart';
+import 'v2/locations_screen.dart' show LocationFilterChip, selectedLocationProvider;
 import 'wardrobe_common.dart';
 import 'widgets/garment_image.dart';
 
@@ -159,8 +160,9 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
             ErrorState(onRetry: () => ref.invalidate(garmentsProvider)),
         data: (all) {
           final names = {for (final c in cats) c.id: categoryLabel(context, c)};
+          final loc = ref.watch(selectedLocationProvider);
           final visible = WardrobeRepository.applyFilter(
-            all,
+            loc == null ? all : all.where((g) => g.wardrobeId == loc).toList(),
             filter,
             categoryNames: names,
           );
@@ -258,36 +260,16 @@ class _WardrobeSelector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final wardrobes = ref.watch(_wardrobesProvider).value ?? const [];
-    final p = AppTokens.of(context).palette;
-    String name(String n) =>
-        n == 'default' ? context.tr('wardrobe.default_name') : n;
     return Wrap(
       spacing: AppSpacing.s,
       runSpacing: AppSpacing.s,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Semantics(
-          label: context.tr('wardrobe.selector_label'),
-          child: InputChip(
-            key: const Key('wardrobe_selector'),
-            avatar: Icon(Icons.checkroom_outlined, color: p.primary),
-            label: Text(
-              wardrobes.isEmpty
-                  ? context.tr('wardrobe.default_name')
-                  : name(wardrobes.first.name),
-            ),
-            selected: true,
-            showCheckmark: false,
-            onPressed: () {},
-          ),
-        ),
+        const LocationFilterChip(),
         ActionChip(
           key: const Key('wardrobe_locations'),
           avatar: const Icon(Icons.place_outlined),
-          label: Text(
-            '${context.tr('feature.wardrobe_locations')} · ${context.tr('common.coming_soon')}',
-          ),
+          label: Text(context.tr('feature.wardrobe_locations')),
           onPressed: () => context.push('/wardrobe/locations'),
         ),
       ],
@@ -295,10 +277,6 @@ class _WardrobeSelector extends ConsumerWidget {
   }
 }
 
-final _wardrobesProvider = StreamProvider((ref) {
-  ref.watch(wardrobeSeedProvider);
-  return ref.watch(wardrobeRepositoryProvider).watchWardrobes();
-});
 
 class _CategoryChips extends ConsumerWidget {
   const _CategoryChips({

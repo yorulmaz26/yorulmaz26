@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/network/weather/weather_provider.dart';
 import '../../../core/notifications/local_notifications.dart';
 import '../../../core/persistence/database.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -124,6 +125,27 @@ class CalendarRepository {
 
   Stream<PlanView?> watchDay(String dateKey) =>
       watchRange(dateKey, dateKey).map((l) => l.firstOrNull);
+
+  Future<PlanView?> planForDay(String dateKey) async =>
+      (await _load(dateKey, dateKey)).firstOrNull;
+
+  /// V2: plana öneri bağlamı (etkinlik) ve o an görülen hava özeti eklenir.
+  /// Kombin değişmez.
+  Future<void> setPlanContext(String planId,
+      {String? occasion, WeatherReport? weather}) async {
+    final p = await _row(planId);
+    if (p == null) return;
+    await (db.update(db.calendarPlans)..where((x) => x.id.equals(planId)))
+        .write(CalendarPlansCompanion(
+      occasion: Value(occasion),
+      weatherSnapshot: Value(weather?.toSnapshot()),
+      updatedAt: Value(_utc),
+    ));
+  }
+
+  /// Plan yapılırken kaydedilen hava özeti.
+  Future<WeatherReport?> planWeather(String planId) async =>
+      WeatherReport.fromSnapshot((await _row(planId))?.weatherSnapshot);
 
   Future<PlanView?> planById(String id) async =>
       (await _load('', '', onlyId: id)).firstOrNull;

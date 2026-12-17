@@ -9,6 +9,7 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/database.dart';
 import '../data/wardrobe_repository.dart';
 import '../domain/wardrobe_models.dart';
+import 'v2/care_advanced_screen.dart' show careEventLabel;
 import 'wardrobe_common.dart';
 import 'wardrobe_list_screen.dart';
 
@@ -147,7 +148,7 @@ class CareBasicScreen extends ConsumerWidget {
                       names[e.garmentId] ?? context.tr('wardrobe.deleted_item'),
                     ),
                     subtitle: Text(
-                      '${context.tr('status.${e.fromStatus}')} → ${context.tr('status.${e.toStatus}')} · '
+                      '${careEventLabel(context, e)} · '
                       '${DateFormat.yMMMd(locale).add_Hm().format(e.atUtc.toLocal())}',
                     ),
                   ),

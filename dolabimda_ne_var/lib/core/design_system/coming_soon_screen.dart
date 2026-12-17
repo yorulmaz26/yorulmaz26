@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../entitlements/entitlements.dart';
+import '../flags/capabilities.dart';
 import '../flags/feature_registry.dart';
 import '../localization/l10n.dart';
 import '../persistence/device_prefs.dart';
@@ -130,7 +132,10 @@ class _ComingSoonScreenState extends ConsumerState<ComingSoonScreen> {
 }
 
 final featureRegistryProvider = Provider<FeatureRegistry>(
-  (ref) => FeatureRegistry(),
+  (ref) => FeatureRegistry(
+    capabilities: ref.watch(capabilitiesProvider),
+    hasPremium: ref.watch(hasPremiumProvider).value ?? false,
+  ),
 );
 
 /// Rota kapısı: özellik kullanılabilir değilse aktif ekran yerine durumuna

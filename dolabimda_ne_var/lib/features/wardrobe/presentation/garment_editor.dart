@@ -16,6 +16,11 @@ import '../data/shopping_transfer.dart';
 import '../data/wardrobe_repository.dart';
 import '../domain/color_rules.dart';
 import '../domain/wardrobe_models.dart';
+import '../../profile/data/user_prefs_repository.dart'
+    show garmentMaterialKeys, sizeSystems;
+import '../domain/wardrobe_v2_models.dart' show normalizeCareSymbols;
+import 'v2/care_advanced_screen.dart' show CareLabelSheet;
+import 'v2/locations_screen.dart' show LocationDropdown;
 import 'wardrobe_common.dart';
 import 'wardrobe_list_screen.dart';
 import 'widgets/garment_image.dart';
@@ -109,6 +114,12 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
   final _price = TextEditingController();
   final _location = TextEditingController();
   final _note = TextEditingController();
+  // V2
+  String? _material;
+  final _careNote = TextEditingController();
+  List<String> _careSymbols = [];
+  String? _sizeSystem;
+  String _wardrobeId = '';
   List<String> _colors = [];
   GarmentPattern? _pattern;
   Set<Season> _seasons = {};
@@ -131,6 +142,11 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
       _size.text = g.size ?? '';
       _location.text = g.location ?? '';
       _note.text = g.note ?? '';
+      _material = (g.material ?? '').trim().isEmpty ? null : g.material!.trim();
+      _careNote.text = g.careNote ?? '';
+      _careSymbols = [...g.careSymbols];
+      _sizeSystem = g.sizeSystem;
+      _wardrobeId = g.wardrobeId;
       _colors = [...g.colors];
       _pattern = g.pattern;
       _seasons = {...g.seasons};
@@ -196,7 +212,7 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
     if (_unsaved.isNotEmpty) {
       _store.deleteRelative(_unsaved.toList());
     }
-    for (final c in [_name, _brand, _size, _price, _location, _note]) {
+    for (final c in [_name, _brand, _size, _price, _location, _note, _careNote]) {
       c.dispose();
     }
     super.dispose();
@@ -457,6 +473,11 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
         favorite: _favorite,
         note: _note.text,
         noPhoto: _staged == null && _noPhoto,
+        material: _material ?? '',
+        careSymbols: _careSymbols,
+        careNote: _careNote.text,
+        sizeSystem: _sizeSystem ?? '',
+        wardrobeId: _wardrobeId,
       );
       String id;
       if (widget.isEdit) {
@@ -613,6 +634,7 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
                     controller: _size,
                     textInputAction: TextInputAction.next,
                   ),
+                  _buildV2Details(),
                   _buildPrice(),
                   _buildPurchaseDate(),
                   if (!widget.isEdit) ...[
@@ -627,6 +649,10 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
                     ),
                     const SizedBox(height: AppSpacing.m),
                   ],
+                  LocationDropdown(
+                    value: _wardrobeId,
+                    onChanged: (v) => setState(() => _wardrobeId = v),
+                  ),
                   AppTextField(
                     label: context.tr('wardrobe.form.location'),
                     hint: context.tr('wardrobe.form.location_hint'),
@@ -666,6 +692,87 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
           ],
         ),
       ),
+    );
+  }
+
+  /// V2 ayrıntıları: beden sistemi, malzeme ve kullanıcı doğrulamalı bakım
+  /// etiketi (otomatik etiket okuma yok).
+  Widget _buildV2Details() {
+    final t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(context.tr('garment2.size_system'), style: t.bodySmall),
+        Wrap(
+          spacing: AppSpacing.xs,
+          children: [
+            for (final s in sizeSystems)
+              ChoiceChip(
+                key: Key('size_system_$s'),
+                label: Text(s),
+                selected: _sizeSystem == s,
+                onSelected: (on) => setState(() => _sizeSystem = on ? s : null),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.m),
+        Text(context.tr('garment2.material'), style: t.bodySmall),
+        Wrap(
+          key: const Key('field_material'),
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final m in [
+              ...garmentMaterialKeys,
+              // Eski serbest metin değer korunur (listeden seçilene dek).
+              if (_material != null && !garmentMaterialKeys.contains(_material)) _material!,
+            ])
+              ChoiceChip(
+                key: Key('material_$m'),
+                label: Text(garmentMaterialKeys.contains(m)
+                    ? context.tr('style2.material.$m')
+                    : m),
+                selected: _material == m,
+                onSelected: (on) => setState(() => _material = on ? m : null),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.s),
+        ListTile(
+          key: const Key('field_care_label'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.local_laundry_service_outlined),
+          title: Text(context.tr('care2.label')),
+          subtitle: Text(_careSymbols.isEmpty && _careNote.text.trim().isEmpty
+              ? context.tr('care2.no_label')
+              : [
+                  ..._careSymbols.map((s) => context.tr('care2.symbol.$s')),
+                  if (_careNote.text.trim().isNotEmpty) _careNote.text.trim(),
+                ].join(' · ')),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () async {
+            final res = await showModalBottomSheet<(List<String>, String)>(
+              context: context,
+              isScrollControlled: true,
+              showDragHandle: true,
+              builder: (_) => CareLabelSheet(
+                garment: GarmentModel(
+                  id: '',
+                  wardrobeId: '',
+                  categoryId: '',
+                  careSymbols: _careSymbols,
+                  careNote: _careNote.text,
+                ),
+              ),
+            );
+            if (res == null) return;
+            setState(() {
+              _careSymbols = normalizeCareSymbols(res.$1);
+              _careNote.text = res.$2;
+            });
+          },
+        ),
+      ],
     );
   }
 

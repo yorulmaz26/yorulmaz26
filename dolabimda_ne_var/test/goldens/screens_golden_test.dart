@@ -130,7 +130,7 @@ final screens = <String, String Function()>{
   'stats': () => '/profile/stats/basic',
   'profile': () => '/profile',
   'sign_in': () => '/auth/sign-in',
-  'coming_soon': () => '/travel',
+  'coming_soon': () => '/outfits/recreate',
 };
 
 void main() {

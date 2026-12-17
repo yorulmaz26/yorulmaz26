@@ -25,7 +25,38 @@ const ownerScopedTables = [
   'notification_preferences',
   'inbox_notifications',
   'import_queue_items',
+  // ── V2 (şema 2) ──
+  'suggestion_feedbacks',
+  'trips',
+  'packing_items',
+  'inspirations',
+  'journal_entries',
+  'body_sizes',
+  'challenges',
+  'disposal_records',
+  'capsules',
+  'capsule_items',
+  'family_members',
+  'invitations',
+  'polls',
+  'votes',
+  'subscription_entitlements',
+  'ai_usages',
+  'sync_queue',
+  'sync_conflicts',
+  'consent_records',
+  'try_on_jobs',
+  'ai_chat_messages',
+  'weather_cache',
 ];
+
+/// Kullanıcı dosyası (fotoğraf) yolu tutan tablolar ve sütunlar.
+const ownerFileColumns = <String, List<String>>{
+  'garment_photos': ['file_path', 'thumb_path'],
+  'inspirations': ['photo_path', 'thumb_path'],
+  'journal_entries': ['photo_path', 'thumb_path'],
+  'try_on_jobs': ['user_photo_path', 'result_path'],
+};
 
 /// Yerel verinin dışa aktarımı ve silinmesi (yalnızca aktif sahip için).
 class LocalDataService {
@@ -68,18 +99,20 @@ class LocalDataService {
 
   /// Sahibin fotoğraf dosyalarının mutlak yolları (var olanlar).
   Future<List<File>> photoFiles(String ownerId) async {
-    final rows = await db
-        .customSelect(
-            'SELECT file_path, thumb_path FROM garment_photos WHERE owner_id = ?',
-            variables: [Variable.withString(ownerId)])
-        .get();
     final out = <File>[];
-    for (final r in rows) {
-      for (final k in ['file_path', 'thumb_path']) {
-        final rel = r.data[k] as String?;
-        if (rel == null || rel.isEmpty) continue;
-        final f = File(p.isAbsolute(rel) ? rel : p.join(filesDir, rel));
-        if (f.existsSync()) out.add(f);
+    for (final e in ownerFileColumns.entries) {
+      final rows = await db
+          .customSelect(
+              'SELECT ${e.value.join(', ')} FROM ${e.key} WHERE owner_id = ?',
+              variables: [Variable.withString(ownerId)])
+          .get();
+      for (final r in rows) {
+        for (final k in e.value) {
+          final rel = r.data[k] as String?;
+          if (rel == null || rel.isEmpty) continue;
+          final f = File(p.isAbsolute(rel) ? rel : p.join(filesDir, rel));
+          if (f.existsSync()) out.add(f);
+        }
       }
     }
     return out;
@@ -107,17 +140,49 @@ class LocalDataService {
         } catch (_) {}
       }
     }
+    final shared = await _referencedByOthers(ownerId);
     for (final f in files) {
+      if (shared.contains(p.normalize(f.absolute.path))) continue;
       try {
         await f.delete();
       } catch (_) {}
     }
-    final ownerDir = Directory(p.join(filesDir, 'photos', ownerId));
-    if (ownerDir.existsSync()) {
+    // Sahibin fotoğraf klasörü (ham ve dosya adına uygun hâli). Misafir
+    // aktarımından sonra hesaba geçen satırlar hâlâ bu klasördeki dosyaları
+    // gösterebilir: başka bir sahibin kaydının işaret ettiği dosya silinmez.
+    final keep = shared;
+    final sanitized = ownerId.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
+    for (final name in {ownerId, sanitized}) {
+      final dir = Directory(p.join(filesDir, 'photos', name));
+      if (!dir.existsSync()) continue;
       try {
-        await ownerDir.delete(recursive: true);
+        for (final e in dir.listSync(recursive: true).whereType<File>()) {
+          if (!keep.contains(p.normalize(e.absolute.path))) await e.delete();
+        }
+        final left = dir.listSync(recursive: true).whereType<File>();
+        if (left.isEmpty) await dir.delete(recursive: true);
       } catch (_) {}
     }
+  }
+
+  Future<Set<String>> _referencedByOthers(String ownerId) async {
+    final out = <String>{};
+    for (final e in ownerFileColumns.entries) {
+      final rows = await db
+          .customSelect(
+              'SELECT ${e.value.join(', ')} FROM ${e.key} WHERE owner_id <> ?',
+              variables: [Variable.withString(ownerId)])
+          .get();
+      for (final r in rows) {
+        for (final k in e.value) {
+          final rel = r.data[k] as String?;
+          if (rel == null || rel.isEmpty) continue;
+          out.add(p.normalize(
+              File(p.isAbsolute(rel) ? rel : p.join(filesDir, rel)).absolute.path));
+        }
+      }
+    }
+    return out;
   }
 
   /// Sahibe ait kayıt var mı (misafir aktarımı sorusu için)?
@@ -127,6 +192,12 @@ class LocalDataService {
       'outfits',
       'calendar_plans',
       'shopping_items',
+      'trips',
+      'inspirations',
+      'journal_entries',
+      'capsules',
+      'body_sizes',
+      'disposal_records',
     ]) {
       final r = await db
           .customSelect('SELECT COUNT(*) AS c FROM $t WHERE owner_id = ? AND deleted_at IS NULL',

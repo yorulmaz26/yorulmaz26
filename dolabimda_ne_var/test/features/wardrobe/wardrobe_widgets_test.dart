@@ -147,7 +147,7 @@ void main() {
     expect(find.byKey(const Key('bulk_laundry_to_clean')), findsOneWidget);
   });
 
-  testWidgets('V2 dolap kartları gerçek rotalarında Yakında gösterir', (
+  testWidgets('V2 dolap kartları gerçek ekranlarını açar', (
     t,
   ) async {
     await pumpWardrobeApp(t, location: '/wardrobe');
@@ -163,7 +163,8 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(card);
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
+    expect(find.byKey(const Key('coming_soon_screen')), findsNothing);
+    expect(find.byKey(const Key('capsule_list')), findsOneWidget);
   });
 
   testWidgets('dar ekran ve büyük yazıda taşma yok', (t) async {

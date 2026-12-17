@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/coming_soon_screen.dart' show featureRegistryProvider;
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -622,6 +623,7 @@ class OutfitDetailScreen extends ConsumerWidget {
         }
         final wornToday = wearDates.contains(today);
         final repo = ref.read(outfitRepositoryProvider);
+        final reg = ref.watch(featureRegistryProvider);
         final cal = ref.read(calendarRepositoryProvider);
         return AppScaffold(
           title: outfitTitle(context, o),
@@ -646,6 +648,8 @@ class OutfitDetailScreen extends ConsumerWidget {
               onSelected: (v) async {
                 if (v == 'copy') {
                   context.push('/outfits/create?copy=${o.id}');
+                } else if (v.startsWith('/')) {
+                  context.push('$v?outfit=${o.id}');
                 } else if (v == 'delete') {
                   final ok = await confirmDialog(
                     context,
@@ -667,6 +671,17 @@ class OutfitDetailScreen extends ConsumerWidget {
                     key: const Key('menu_copy'),
                     value: 'copy',
                     child: Text(ctx.tr('outfit.copy'))),
+                // V2 araçları (yalnızca bu derlemede açıksa).
+                for (final (id, route) in const [
+                  ('outfits_replace', '/outfits/replace'),
+                  ('outfits_refresh', '/outfits/refresh'),
+                  ('outfits_accessories', '/outfits/accessories'),
+                ])
+                  if (reg.isAvailable(id))
+                    PopupMenuItem(
+                        key: Key('menu_$id'),
+                        value: route,
+                        child: Text(ctx.tr('feature.$id'))),
                 PopupMenuItem(
                     key: const Key('menu_delete'),
                     value: 'delete',

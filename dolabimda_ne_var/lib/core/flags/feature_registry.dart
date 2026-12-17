@@ -7,7 +7,7 @@
 library;
 
 /// Uygulamanın şu anki ürün sürümü (V1 = ilk yayın).
-const int kCurrentProductVersion = 1;
+const int kCurrentProductVersion = 2;
 
 enum FeatureAvailability {
   comingSoon,
@@ -43,6 +43,7 @@ class FeatureDef {
     this.implementedIn,
     this.isTool = false,
     this.inShell = true,
+    this.requires,
   });
 
   /// Kalıcı kimlik (snake_case).
@@ -80,6 +81,11 @@ class FeatureDef {
   /// Alt menülü ana iskelet içinde mi açılır (açılış/giriş akışı hariç).
   final bool inShell;
 
+  /// Çalışması için gereken sunucu yeteneği (bkz. `Capability`). Yetenek
+  /// gerçekten kurulu değilse özellik "geçici olarak kullanılamıyor" görünür;
+  /// sahte servisle açılmaz.
+  final String? requires;
+
   bool get hasCode =>
       implementedIn != null && implementedIn! <= kCurrentProductVersion;
 }
@@ -100,15 +106,15 @@ const List<FeatureDef> featureDefs = [
   // ───────────── Ana Sayfa ─────────────
   FeatureDef(featureId: 'home', route: '/home', iconToken: 'home', labelKey: 'tab.home', minVersion: _v1, tab: AppTab.home, implementedIn: _v1),
   FeatureDef(featureId: 'notifications', route: '/notifications', iconToken: 'notifications', labelKey: 'feature.notifications', minVersion: _v1, tab: AppTab.home, parent: 'home', implementedIn: _v1),
-  FeatureDef(featureId: 'daily_style', route: '/daily-style', iconToken: 'sun', labelKey: 'feature.daily_style', descKey: 'feature.daily_style.desc', minVersion: _v2, tab: AppTab.home, parent: 'home'),
-  FeatureDef(featureId: 'style_chat', route: '/style-chat', iconToken: 'chat', labelKey: 'feature.style_chat', descKey: 'feature.style_chat.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', isTool: true),
+  FeatureDef(featureId: 'daily_style', route: '/daily-style', iconToken: 'sun', labelKey: 'feature.daily_style', descKey: 'feature.daily_style.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', implementedIn: _v2),
+  FeatureDef(featureId: 'style_chat', route: '/style-chat', iconToken: 'chat', labelKey: 'feature.style_chat', descKey: 'feature.style_chat.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', isTool: true, requires: 'ai'),
   FeatureDef(featureId: 'shopping', route: '/shopping', iconToken: 'shopping', labelKey: 'feature.shopping', descKey: 'feature.shopping.desc', minVersion: _v1, tab: AppTab.home, parent: 'home', implementedIn: _v1, isTool: true),
   FeatureDef(featureId: 'shopping_add', route: '/shopping/add', iconToken: 'shopping', labelKey: 'feature.shopping_add', minVersion: _v1, tab: AppTab.home, parent: 'shopping', implementedIn: _v1),
   FeatureDef(featureId: 'shopping_item', route: '/shopping/item/:id', iconToken: 'shopping', labelKey: 'feature.shopping_item', minVersion: _v1, tab: AppTab.home, parent: 'shopping', implementedIn: _v1),
-  FeatureDef(featureId: 'shopping_analyze', route: '/shopping/analyze', iconToken: 'analyze', labelKey: 'feature.shopping_analyze', descKey: 'feature.shopping_analyze.desc', minVersion: _v2, tab: AppTab.home, parent: 'shopping'),
-  FeatureDef(featureId: 'travel', route: '/travel', iconToken: 'luggage', labelKey: 'feature.travel', descKey: 'feature.travel.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', isTool: true),
-  FeatureDef(featureId: 'inspiration', route: '/inspiration', iconToken: 'inspiration', labelKey: 'feature.inspiration', descKey: 'feature.inspiration.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', isTool: true),
-  FeatureDef(featureId: 'special_events', route: '/special-events', iconToken: 'event', labelKey: 'feature.special_events', descKey: 'feature.special_events.desc', minVersion: _v2, tab: AppTab.home, parent: 'home'),
+  FeatureDef(featureId: 'shopping_analyze', route: '/shopping/analyze', iconToken: 'analyze', labelKey: 'feature.shopping_analyze', descKey: 'feature.shopping_analyze.desc', minVersion: _v2, tab: AppTab.home, parent: 'shopping', implementedIn: _v2),
+  FeatureDef(featureId: 'travel', route: '/travel', iconToken: 'luggage', labelKey: 'feature.travel', descKey: 'feature.travel.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', isTool: true, implementedIn: _v2),
+  FeatureDef(featureId: 'inspiration', route: '/inspiration', iconToken: 'inspiration', labelKey: 'feature.inspiration', descKey: 'feature.inspiration.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', isTool: true, implementedIn: _v2),
+  FeatureDef(featureId: 'special_events', route: '/special-events', iconToken: 'event', labelKey: 'feature.special_events', descKey: 'feature.special_events.desc', minVersion: _v2, tab: AppTab.home, parent: 'home', implementedIn: _v2),
 
   // ───────────── Dolabım ─────────────
   FeatureDef(featureId: 'wardrobe', route: '/wardrobe', iconToken: 'wardrobe', labelKey: 'tab.wardrobe', minVersion: _v1, tab: AppTab.wardrobe, implementedIn: _v1),
@@ -118,28 +124,28 @@ const List<FeatureDef> featureDefs = [
   FeatureDef(featureId: 'wardrobe_item_edit', route: '/wardrobe/item/:id/edit', iconToken: 'garment', labelKey: 'feature.wardrobe_item_edit', minVersion: _v1, tab: AppTab.wardrobe, parent: 'wardrobe_item', implementedIn: _v1),
   FeatureDef(featureId: 'wardrobe_filter', route: '/wardrobe/filter', iconToken: 'filter', labelKey: 'feature.wardrobe_filter', minVersion: _v1, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v1),
   FeatureDef(featureId: 'wardrobe_care_basic', route: '/wardrobe/care/basic', iconToken: 'care', labelKey: 'feature.wardrobe_care_basic', minVersion: _v1, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v1),
-  FeatureDef(featureId: 'wardrobe_locations', route: '/wardrobe/locations', iconToken: 'location', labelKey: 'feature.wardrobe_locations', descKey: 'feature.wardrobe_locations.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe'),
-  FeatureDef(featureId: 'wardrobe_care_advanced', route: '/wardrobe/care/advanced', iconToken: 'care', labelKey: 'feature.wardrobe_care_advanced', descKey: 'feature.wardrobe_care_advanced.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe_care_basic'),
-  FeatureDef(featureId: 'wardrobe_archive', route: '/wardrobe/archive', iconToken: 'archive', labelKey: 'feature.wardrobe_archive', descKey: 'feature.wardrobe_archive.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe'),
-  FeatureDef(featureId: 'wardrobe_capsule', route: '/wardrobe/capsule', iconToken: 'capsule', labelKey: 'feature.wardrobe_capsule', descKey: 'feature.wardrobe_capsule.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe'),
-  FeatureDef(featureId: 'wardrobe_optimize', route: '/wardrobe/optimize', iconToken: 'optimize', labelKey: 'feature.wardrobe_optimize', descKey: 'feature.wardrobe_optimize.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe'),
-  FeatureDef(featureId: 'wardrobe_import', route: '/wardrobe/import', iconToken: 'import', labelKey: 'feature.wardrobe_import', descKey: 'feature.wardrobe_import.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe'),
-  FeatureDef(featureId: 'wardrobe_challenges', route: '/wardrobe/challenges', iconToken: 'challenge', labelKey: 'feature.wardrobe_challenges', descKey: 'feature.wardrobe_challenges.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe'),
+  FeatureDef(featureId: 'wardrobe_locations', route: '/wardrobe/locations', iconToken: 'location', labelKey: 'feature.wardrobe_locations', descKey: 'feature.wardrobe_locations.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v2),
+  FeatureDef(featureId: 'wardrobe_care_advanced', route: '/wardrobe/care/advanced', iconToken: 'care', labelKey: 'feature.wardrobe_care_advanced', descKey: 'feature.wardrobe_care_advanced.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe_care_basic', implementedIn: _v2),
+  FeatureDef(featureId: 'wardrobe_archive', route: '/wardrobe/archive', iconToken: 'archive', labelKey: 'feature.wardrobe_archive', descKey: 'feature.wardrobe_archive.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v2),
+  FeatureDef(featureId: 'wardrobe_capsule', route: '/wardrobe/capsule', iconToken: 'capsule', labelKey: 'feature.wardrobe_capsule', descKey: 'feature.wardrobe_capsule.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v2),
+  FeatureDef(featureId: 'wardrobe_optimize', route: '/wardrobe/optimize', iconToken: 'optimize', labelKey: 'feature.wardrobe_optimize', descKey: 'feature.wardrobe_optimize.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v2),
+  FeatureDef(featureId: 'wardrobe_import', route: '/wardrobe/import', iconToken: 'import', labelKey: 'feature.wardrobe_import', descKey: 'feature.wardrobe_import.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v2),
+  FeatureDef(featureId: 'wardrobe_challenges', route: '/wardrobe/challenges', iconToken: 'challenge', labelKey: 'feature.wardrobe_challenges', descKey: 'feature.wardrobe_challenges.desc', minVersion: _v2, tab: AppTab.wardrobe, parent: 'wardrobe', implementedIn: _v2),
 
   // ───────────── Kombinler ─────────────
   FeatureDef(featureId: 'outfits', route: '/outfits', iconToken: 'outfit', labelKey: 'tab.outfits', minVersion: _v1, tab: AppTab.outfits, implementedIn: _v1),
   FeatureDef(featureId: 'outfits_create', route: '/outfits/create', iconToken: 'outfit_add', labelKey: 'feature.outfits_create', minVersion: _v1, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v1),
   FeatureDef(featureId: 'outfits_suggest_basic', route: '/outfits/suggest/basic', iconToken: 'smart', labelKey: 'feature.outfits_suggest_basic', descKey: 'feature.outfits_suggest_basic.desc', minVersion: _v1, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v1, isTool: true),
-  FeatureDef(featureId: 'outfits_suggest_advanced', route: '/outfits/suggest/advanced', iconToken: 'weather', labelKey: 'feature.outfits_suggest_advanced', descKey: 'feature.outfits_suggest_advanced.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits_suggest_basic'),
-  FeatureDef(featureId: 'outfits_try_on', route: '/outfits/try-on', iconToken: 'try_on', labelKey: 'feature.outfits_try_on', descKey: 'feature.outfits_try_on.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', entitlement: Entitlement.premium, isTool: true),
-  FeatureDef(featureId: 'outfits_one_five', route: '/outfits/one-five', iconToken: 'one_five', labelKey: 'feature.outfits_one_five', descKey: 'feature.outfits_one_five.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
-  FeatureDef(featureId: 'outfits_replace', route: '/outfits/replace', iconToken: 'swap', labelKey: 'feature.outfits_replace', descKey: 'feature.outfits_replace.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
-  FeatureDef(featureId: 'outfits_mood', route: '/outfits/mood', iconToken: 'mood', labelKey: 'feature.outfits_mood', descKey: 'feature.outfits_mood.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
+  FeatureDef(featureId: 'outfits_suggest_advanced', route: '/outfits/suggest/advanced', iconToken: 'weather', labelKey: 'feature.outfits_suggest_advanced', descKey: 'feature.outfits_suggest_advanced.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits_suggest_basic', implementedIn: _v2),
+  FeatureDef(featureId: 'outfits_try_on', route: '/outfits/try-on', iconToken: 'try_on', labelKey: 'feature.outfits_try_on', descKey: 'feature.outfits_try_on.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', entitlement: Entitlement.premium, isTool: true, requires: 'tryOn'),
+  FeatureDef(featureId: 'outfits_one_five', route: '/outfits/one-five', iconToken: 'one_five', labelKey: 'feature.outfits_one_five', descKey: 'feature.outfits_one_five.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v2),
+  FeatureDef(featureId: 'outfits_replace', route: '/outfits/replace', iconToken: 'swap', labelKey: 'feature.outfits_replace', descKey: 'feature.outfits_replace.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v2),
+  FeatureDef(featureId: 'outfits_mood', route: '/outfits/mood', iconToken: 'mood', labelKey: 'feature.outfits_mood', descKey: 'feature.outfits_mood.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v2),
   FeatureDef(featureId: 'outfits_recreate', route: '/outfits/recreate', iconToken: 'recreate', labelKey: 'feature.outfits_recreate', descKey: 'feature.outfits_recreate.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
-  FeatureDef(featureId: 'outfits_refresh', route: '/outfits/refresh', iconToken: 'refresh', labelKey: 'feature.outfits_refresh', descKey: 'feature.outfits_refresh.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
-  FeatureDef(featureId: 'outfits_poll', route: '/outfits/poll', iconToken: 'poll', labelKey: 'feature.outfits_poll', descKey: 'feature.outfits_poll.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
-  FeatureDef(featureId: 'outfits_couple', route: '/outfits/couple', iconToken: 'couple', labelKey: 'feature.outfits_couple', descKey: 'feature.outfits_couple.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
-  FeatureDef(featureId: 'outfits_accessories', route: '/outfits/accessories', iconToken: 'accessory', labelKey: 'feature.outfits_accessories', descKey: 'feature.outfits_accessories.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits'),
+  FeatureDef(featureId: 'outfits_refresh', route: '/outfits/refresh', iconToken: 'refresh', labelKey: 'feature.outfits_refresh', descKey: 'feature.outfits_refresh.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v2),
+  FeatureDef(featureId: 'outfits_poll', route: '/outfits/poll', iconToken: 'poll', labelKey: 'feature.outfits_poll', descKey: 'feature.outfits_poll.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', requires: 'polls'),
+  FeatureDef(featureId: 'outfits_couple', route: '/outfits/couple', iconToken: 'couple', labelKey: 'feature.outfits_couple', descKey: 'feature.outfits_couple.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', requires: 'family'),
+  FeatureDef(featureId: 'outfits_accessories', route: '/outfits/accessories', iconToken: 'accessory', labelKey: 'feature.outfits_accessories', descKey: 'feature.outfits_accessories.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v2),
   // /outfits/:id en sonda: sabit alt yollar önce eşleşir.
   FeatureDef(featureId: 'outfit_edit', route: '/outfits/:id/edit', iconToken: 'outfit', labelKey: 'feature.outfit_edit', minVersion: _v1, tab: AppTab.outfits, parent: 'outfit_detail', implementedIn: _v1),
   FeatureDef(featureId: 'outfit_detail', route: '/outfits/:id', iconToken: 'outfit', labelKey: 'feature.outfit_detail', minVersion: _v1, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v1),
@@ -147,9 +153,9 @@ const List<FeatureDef> featureDefs = [
   // ───────────── Kombinler › Takvim ─────────────
   FeatureDef(featureId: 'calendar', route: '/calendar', iconToken: 'calendar', labelKey: 'feature.calendar', minVersion: _v1, tab: AppTab.outfits, parent: 'outfits', implementedIn: _v1),
   FeatureDef(featureId: 'calendar_day', route: '/calendar/day/:date', iconToken: 'calendar', labelKey: 'feature.calendar_day', minVersion: _v1, tab: AppTab.outfits, parent: 'calendar', implementedIn: _v1),
-  FeatureDef(featureId: 'calendar_week_plan', route: '/calendar/week-plan', iconToken: 'week', labelKey: 'feature.calendar_week_plan', descKey: 'feature.calendar_week_plan.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'calendar'),
-  FeatureDef(featureId: 'calendar_weather', route: '/calendar/weather', iconToken: 'weather', labelKey: 'feature.calendar_weather', descKey: 'feature.calendar_weather.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'calendar'),
-  FeatureDef(featureId: 'calendar_journal', route: '/calendar/journal', iconToken: 'journal', labelKey: 'feature.calendar_journal', descKey: 'feature.calendar_journal.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'calendar'),
+  FeatureDef(featureId: 'calendar_week_plan', route: '/calendar/week-plan', iconToken: 'week', labelKey: 'feature.calendar_week_plan', descKey: 'feature.calendar_week_plan.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'calendar', implementedIn: _v2),
+  FeatureDef(featureId: 'calendar_weather', route: '/calendar/weather', iconToken: 'weather', labelKey: 'feature.calendar_weather', descKey: 'feature.calendar_weather.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'calendar', implementedIn: _v2),
+  FeatureDef(featureId: 'calendar_journal', route: '/calendar/journal', iconToken: 'journal', labelKey: 'feature.calendar_journal', descKey: 'feature.calendar_journal.desc', minVersion: _v2, tab: AppTab.outfits, parent: 'calendar', implementedIn: _v2),
 
   // ───────────── Stil Dünyası ─────────────
   FeatureDef(featureId: 'style_world', route: '/style-world', iconToken: 'explore', labelKey: 'tab.style_world', descKey: 'feature.style_world.desc', minVersion: _v2, tab: AppTab.styleWorld),
@@ -191,13 +197,13 @@ const List<FeatureDef> featureDefs = [
   FeatureDef(featureId: 'profile_permissions', route: '/profile/permissions', iconToken: 'permission', labelKey: 'feature.profile_permissions', minVersion: _v1, tab: AppTab.profile, parent: 'profile', implementedIn: _v1),
   FeatureDef(featureId: 'profile_support', route: '/profile/support', iconToken: 'help', labelKey: 'feature.profile_support', minVersion: _v1, tab: AppTab.profile, parent: 'profile', implementedIn: _v1),
   FeatureDef(featureId: 'profile_appearance', route: '/profile/appearance', iconToken: 'palette', labelKey: 'feature.profile_appearance', minVersion: _v1, tab: AppTab.profile, parent: 'profile_settings', implementedIn: _v1),
-  FeatureDef(featureId: 'profile_style_advanced', route: '/profile/style/advanced', iconToken: 'style', labelKey: 'feature.profile_style_advanced', descKey: 'feature.profile_style_advanced.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile_style_basic'),
-  FeatureDef(featureId: 'profile_color_analysis', route: '/profile/color-analysis', iconToken: 'palette', labelKey: 'feature.profile_color_analysis', descKey: 'feature.profile_color_analysis.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile'),
-  FeatureDef(featureId: 'profile_sizes', route: '/profile/sizes', iconToken: 'ruler', labelKey: 'feature.profile_sizes', descKey: 'feature.profile_sizes.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile'),
-  FeatureDef(featureId: 'profile_family', route: '/profile/family', iconToken: 'family', labelKey: 'feature.profile_family', descKey: 'feature.profile_family.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile'),
-  FeatureDef(featureId: 'profile_stats_advanced', route: '/profile/stats/advanced', iconToken: 'health', labelKey: 'feature.profile_stats_advanced', descKey: 'feature.profile_stats_advanced.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile_stats_basic'),
-  FeatureDef(featureId: 'profile_sync', route: '/profile/sync', iconToken: 'sync', labelKey: 'feature.profile_sync', descKey: 'feature.profile_sync.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile'),
-  FeatureDef(featureId: 'profile_premium', route: '/profile/premium', iconToken: 'premium', labelKey: 'feature.profile_premium', descKey: 'feature.profile_premium.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile'),
+  FeatureDef(featureId: 'profile_style_advanced', route: '/profile/style/advanced', iconToken: 'style', labelKey: 'feature.profile_style_advanced', descKey: 'feature.profile_style_advanced.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile_style_basic', implementedIn: _v2),
+  FeatureDef(featureId: 'profile_color_analysis', route: '/profile/color-analysis', iconToken: 'palette', labelKey: 'feature.profile_color_analysis', descKey: 'feature.profile_color_analysis.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile', implementedIn: _v2),
+  FeatureDef(featureId: 'profile_sizes', route: '/profile/sizes', iconToken: 'ruler', labelKey: 'feature.profile_sizes', descKey: 'feature.profile_sizes.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile', implementedIn: _v2),
+  FeatureDef(featureId: 'profile_family', route: '/profile/family', iconToken: 'family', labelKey: 'feature.profile_family', descKey: 'feature.profile_family.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile', requires: 'family'),
+  FeatureDef(featureId: 'profile_stats_advanced', route: '/profile/stats/advanced', iconToken: 'health', labelKey: 'feature.profile_stats_advanced', descKey: 'feature.profile_stats_advanced.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile_stats_basic', implementedIn: _v2),
+  FeatureDef(featureId: 'profile_sync', route: '/profile/sync', iconToken: 'sync', labelKey: 'feature.profile_sync', descKey: 'feature.profile_sync.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile', requires: 'cloudSync'),
+  FeatureDef(featureId: 'profile_premium', route: '/profile/premium', iconToken: 'premium', labelKey: 'feature.profile_premium', descKey: 'feature.profile_premium.desc', minVersion: _v2, tab: AppTab.profile, parent: 'profile', requires: 'billing'),
 ];
 
 /// Ana sayfa araç kartlarının SABİT sırası.
@@ -231,6 +237,7 @@ class FeatureRegistry {
     this.productVersion = kCurrentProductVersion,
     this.flags = RemoteFlags.empty,
     this.hasPremium = false,
+    this.capabilities = const {},
   }) : _byId = {for (final d in defs) d.featureId: d},
        defs = List.unmodifiable(defs);
 
@@ -239,6 +246,9 @@ class FeatureRegistry {
   final int productVersion;
   final RemoteFlags flags;
   final bool hasPremium;
+
+  /// Sunucuda gerçekten kurulu yetenekler (`config/capabilities`).
+  final Set<String> capabilities;
 
   FeatureDef byId(String id) {
     final d = _byId[id];
@@ -260,6 +270,9 @@ class FeatureRegistry {
     final released = d.minVersion <= productVersion ||
         (flags.enabled.contains(id) && code);
     if (!released || !code) return FeatureAvailability.comingSoon;
+    if (d.requires != null && !capabilities.contains(d.requires)) {
+      return FeatureAvailability.temporarilyUnavailable;
+    }
     if (d.entitlement == Entitlement.premium && !hasPremium) {
       return FeatureAvailability.premiumRequired;
     }

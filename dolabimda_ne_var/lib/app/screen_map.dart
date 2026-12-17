@@ -7,9 +7,12 @@ import '../features/home/presentation/home_screen.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
 import '../features/onboarding/presentation/onboarding_screens.dart';
 import '../features/outfits/presentation/outfit_screens.dart';
+import '../features/outfits/presentation/v2/outfits_v2_screens.dart';
 import '../features/profile/presentation/profile_screens.dart';
 import '../features/shopping/presentation/shopping_screens.dart';
 import '../features/stats/presentation/stats_screen.dart';
+import '../features/tools_v2/presentation/tools_v2_screens.dart';
+import '../features/wardrobe/presentation/v2/wardrobe_v2_screens.dart';
 import '../features/wardrobe/presentation/wardrobe_screens.dart';
 
 typedef ScreenBuilder = Widget Function(BuildContext context, GoRouterState s);
@@ -72,4 +75,8 @@ final Map<String, ScreenBuilder> screenBuilders = {
   'profile_permissions': (c, s) => const PermissionsScreen(),
   'profile_support': (c, s) => const SupportScreen(),
   'profile_appearance': (c, s) => const AppearanceScreen(),
+  // V2 modülleri (her modül kendi eşlemesini sahiplenir)
+  ...outfitsV2Screens,
+  ...wardrobeV2Screens,
+  ...toolsV2Screens,
 };

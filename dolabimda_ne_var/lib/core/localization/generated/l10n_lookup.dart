@@ -8,6 +8,30 @@ typedef L10nGetter = String Function(
 
 /// Sabit anahtar → tipli çeviri erişimcisi.
 const Map<String, L10nGetter> l10nLookup = {
+  'acc.add_to_outfit': _accAddToOutfit,
+  'acc.added': _accAdded,
+  'acc.color_check': _accColorCheck,
+  'acc.color_ok': _accColorOk,
+  'acc.idea.hair': _accIdeaHair,
+  'acc.idea.makeup': _accIdeaMakeup,
+  'acc.idea.nails': _accIdeaNails,
+  'acc.idea.with_color': _accIdeaWithColor,
+  'acc.ideas': _accIdeas,
+  'acc.ideas_note': _accIdeasNote,
+  'acc.intro': _accIntro,
+  'acc.kind.bag': _accKindBag,
+  'acc.kind.belt': _accKindBelt,
+  'acc.kind.hair': _accKindHair,
+  'acc.kind.jewelry': _accKindJewelry,
+  'acc.kind.makeup': _accKindMakeup,
+  'acc.kind.nails': _accKindNails,
+  'acc.kind.other': _accKindOther,
+  'acc.kind.scarf': _accKindScarf,
+  'acc.kind.tie': _accKindTie,
+  'acc.kind.watch': _accKindWatch,
+  'acc.owned': _accOwned,
+  'acc.owned_none': _accOwnedNone,
+  'acc.suggestion_badge': _accSuggestionBadge,
   'account.delete': _accountDelete,
   'account.delete.body': _accountDeleteBody,
   'account.delete.confirm': _accountDeleteConfirm,
@@ -22,10 +46,63 @@ const Map<String, L10nGetter> l10nLookup = {
   'account.sign_out.delete_local': _accountSignOutDeleteLocal,
   'account.signed_out': _accountSignedOut,
   'account.verified': _accountVerified,
+  'analyze.add_to_list': _analyzeAddToList,
+  'analyze.budget_limit': _analyzeBudgetLimit,
+  'analyze.budget.no_price': _analyzeBudgetNoPrice,
+  'analyze.budget.over': _analyzeBudgetOver,
+  'analyze.budget.projected': _analyzeBudgetProjected,
+  'analyze.budget.within': _analyzeBudgetWithin,
+  'analyze.category': _analyzeCategory,
+  'analyze.color': _analyzeColor,
+  'analyze.color.nothing_to_compare': _analyzeColorNothingToCompare,
+  'analyze.color.result': _analyzeColorResult,
+  'analyze.color.unknown': _analyzeColorUnknown,
+  'analyze.data_used': _analyzeDataUsed,
+  'analyze.intro': _analyzeIntro,
+  'analyze.kind.need': _analyzeKindNeed,
+  'analyze.kind.want': _analyzeKindWant,
+  'analyze.link': _analyzeLink,
+  'analyze.link.invalid': _analyzeLinkInvalid,
+  'analyze.link.note': _analyzeLinkNote,
+  'analyze.name_required': _analyzeNameRequired,
+  'analyze.outfits': _analyzeOutfits,
+  'analyze.outfits.capped': _analyzeOutfitsCapped,
+  'analyze.pattern': _analyzePattern,
+  'analyze.photo.add': _analyzePhotoAdd,
+  'analyze.photo.change': _analyzePhotoChange,
+  'analyze.photo.note': _analyzePhotoNote,
+  'analyze.photo.suggested': _analyzePhotoSuggested,
+  'analyze.pick_category': _analyzePickCategory,
+  'analyze.preview': _analyzePreview,
+  'analyze.preview.item': _analyzePreviewItem,
+  'analyze.preview.none': _analyzePreviewNone,
+  'analyze.results': _analyzeResults,
+  'analyze.seasons': _analyzeSeasons,
+  'analyze.similar': _analyzeSimilar,
+  'analyze.similar.note': _analyzeSimilarNote,
+  'analyze.slot.count': _analyzeSlotCount,
+  'analyze.slot.gap': _analyzeSlotGap,
+  'analyze.update_item': _analyzeUpdateItem,
   'app.company': _appCompany,
   'app.name': _appName,
   'app.name_short': _appNameShort,
   'app.slogan': _appSlogan,
+  'archive.add': _archiveAdd,
+  'archive.done': _archiveDone,
+  'archive.empty': _archiveEmpty,
+  'archive.intro': _archiveIntro,
+  'archive.note': _archiveNote,
+  'archive.reason': _archiveReason,
+  'archive.reason.disposal': _archiveReasonDisposal,
+  'archive.reason.inactive': _archiveReasonInactive,
+  'archive.reason.other': _archiveReasonOther,
+  'archive.reason.season': _archiveReasonSeason,
+  'archive.restore': _archiveRestore,
+  'archive.restored': _archiveRestored,
+  'archive.season.body': _archiveSeasonBody,
+  'archive.season.none': _archiveSeasonNone,
+  'archive.season.review': _archiveSeasonReview,
+  'archive.season.title': _archiveSeasonTitle,
   'auth.email': _authEmail,
   'auth.error.accountExistsWithDifferentCredential': _authErrorAccountExistsWithDifferentCredential,
   'auth.error.cancelled': _authErrorCancelled,
@@ -92,8 +169,8 @@ const Map<String, L10nGetter> l10nLookup = {
   'calendar.reminder.past': _calendarReminderPast,
   'calendar.reminder.permission': _calendarReminderPermission,
   'calendar.reminder.set': _calendarReminderSet,
-  'calendar.reminder.title': _calendarReminderTitle,
   'calendar.reminder_time': _calendarReminderTime,
+  'calendar.reminder.title': _calendarReminderTitle,
   'calendar.remove_plan': _calendarRemovePlan,
   'calendar.remove_plan.message': _calendarRemovePlanMessage,
   'calendar.remove_plan.worn_message': _calendarRemovePlanWornMessage,
@@ -104,6 +181,63 @@ const Map<String, L10nGetter> l10nLookup = {
   'calendar.worn_done': _calendarWornDone,
   'calendar.worn_future': _calendarWornFuture,
   'calendar.worn_locked': _calendarWornLocked,
+  'capsule.colors': _capsuleColors,
+  'capsule.delete_body': _capsuleDeleteBody,
+  'capsule.empty': _capsuleEmpty,
+  'capsule.intro': _capsuleIntro,
+  'capsule.missing': _capsuleMissing,
+  'capsule.name': _capsuleName,
+  'capsule.name_hint': _capsuleNameHint,
+  'capsule.new': _capsuleNew,
+  'capsule.no_pieces': _capsuleNoPieces,
+  'capsule.outfits': _capsuleOutfits,
+  'capsule.outfits_capped': _capsuleOutfitsCapped,
+  'capsule.per_piece': _capsulePerPiece,
+  'capsule.pick': _capsulePick,
+  'capsule.pieces': _capsulePieces,
+  'capsule.rule_note': _capsuleRuleNote,
+  'capsule.seasons': _capsuleSeasons,
+  'capsule.summary': _capsuleSummary,
+  'capsule.target': _capsuleTarget,
+  'capsule.target_met': _capsuleTargetMet,
+  'capsule.target_missing': _capsuleTargetMissing,
+  'care2.action.done': _care2ActionDone,
+  'care2.action.dry_clean': _care2ActionDryClean,
+  'care2.action.iron': _care2ActionIron,
+  'care2.action.repair': _care2ActionRepair,
+  'care2.action.repaired': _care2ActionRepaired,
+  'care2.action.wash': _care2ActionWash,
+  'care2.applied': _care2Applied,
+  'care2.group.bleach': _care2GroupBleach,
+  'care2.group.dry': _care2GroupDry,
+  'care2.group.iron': _care2GroupIron,
+  'care2.group.pro': _care2GroupPro,
+  'care2.group.wash': _care2GroupWash,
+  'care2.intro': _care2Intro,
+  'care2.label': _care2Label,
+  'care2.label_note': _care2LabelNote,
+  'care2.no_label': _care2NoLabel,
+  'care2.not_allowed': _care2NotAllowed,
+  'care2.note': _care2Note,
+  'care2.note_help': _care2NoteHelp,
+  'care2.symbol.bleach_ok': _care2SymbolBleachOk,
+  'care2.symbol.dry_clean': _care2SymbolDryClean,
+  'care2.symbol.flat_dry': _care2SymbolFlatDry,
+  'care2.symbol.hand_wash': _care2SymbolHandWash,
+  'care2.symbol.iron_high': _care2SymbolIronHigh,
+  'care2.symbol.iron_low': _care2SymbolIronLow,
+  'care2.symbol.iron_medium': _care2SymbolIronMedium,
+  'care2.symbol.line_dry': _care2SymbolLineDry,
+  'care2.symbol.no_bleach': _care2SymbolNoBleach,
+  'care2.symbol.no_dry_clean': _care2SymbolNoDryClean,
+  'care2.symbol.no_iron': _care2SymbolNoIron,
+  'care2.symbol.no_tumble': _care2SymbolNoTumble,
+  'care2.symbol.no_wash': _care2SymbolNoWash,
+  'care2.symbol.tumble_low': _care2SymbolTumbleLow,
+  'care2.symbol.tumble_normal': _care2SymbolTumbleNormal,
+  'care2.symbol.wash_30': _care2SymbolWash30,
+  'care2.symbol.wash_40': _care2SymbolWash40,
+  'care2.symbol.wash_60': _care2SymbolWash60,
   'cat.accessories': _catAccessories,
   'cat.bags': _catBags,
   'cat.belts': _catBelts,
@@ -138,6 +272,31 @@ const Map<String, L10nGetter> l10nLookup = {
   'cat.tops.sweater': _catTopsSweater,
   'cat.tops.tshirt': _catTopsTshirt,
   'cat.watches': _catWatches,
+  'challenge.abandon': _challengeAbandon,
+  'challenge.active': _challengeActive,
+  'challenge.available': _challengeAvailable,
+  'challenge.few_pieces.desc': _challengeFewPiecesDesc,
+  'challenge.few_pieces.min': _challengeFewPiecesMin,
+  'challenge.few_pieces.pick': _challengeFewPiecesPick,
+  'challenge.few_pieces.title': _challengeFewPiecesTitle,
+  'challenge.forgotten.desc': _challengeForgottenDesc,
+  'challenge.forgotten.none': _challengeForgottenNone,
+  'challenge.forgotten.title': _challengeForgottenTitle,
+  'challenge.history': _challengeHistory,
+  'challenge.intro': _challengeIntro,
+  'challenge.no_shopping.desc': _challengeNoShoppingDesc,
+  'challenge.no_shopping.title': _challengeNoShoppingTitle,
+  'challenge.note': _challengeNote,
+  'challenge.progress': _challengeProgress,
+  'challenge.seven_days.desc': _challengeSevenDaysDesc,
+  'challenge.seven_days.title': _challengeSevenDaysTitle,
+  'challenge.start': _challengeStart,
+  'challenge.started': _challengeStarted,
+  'challenge.state.abandoned': _challengeStateAbandoned,
+  'challenge.state.active': _challengeStateActive,
+  'challenge.state.completed': _challengeStateCompleted,
+  'challenge.state.expired': _challengeStateExpired,
+  'challenge.state.failed': _challengeStateFailed,
   'color.beige': _colorBeige,
   'color.black': _colorBlack,
   'color.blue': _colorBlue,
@@ -178,6 +337,22 @@ const Map<String, L10nGetter> l10nLookup = {
   'color.turquoise': _colorTurquoise,
   'color.white': _colorWhite,
   'color.yellow': _colorYellow,
+  'coloran.add_manual': _coloranAddManual,
+  'coloran.added': _coloranAdded,
+  'coloran.already': _coloranAlready,
+  'coloran.decode_failed': _coloranDecodeFailed,
+  'coloran.intro': _coloranIntro,
+  'coloran.nearest': _coloranNearest,
+  'coloran.no_inference': _coloranNoInference,
+  'coloran.palette': _coloranPalette,
+  'coloran.palette_empty': _coloranPaletteEmpty,
+  'coloran.photo': _coloranPhoto,
+  'coloran.photo_help': _coloranPhotoHelp,
+  'coloran.pick': _coloranPick,
+  'coloran.pick_other': _coloranPickOther,
+  'coloran.tap_hint': _coloranTapHint,
+  'coloran.uncertain': _coloranUncertain,
+  'coloran.uncertainty': _coloranUncertainty,
   'colorfamily.blue': _colorfamilyBlue,
   'colorfamily.brown': _colorfamilyBrown,
   'colorfamily.green': _colorfamilyGreen,
@@ -226,6 +401,66 @@ const Map<String, L10nGetter> l10nLookup = {
   'common.undo': _commonUndo,
   'common.unknown': _commonUnknown,
   'common.yes': _commonYes,
+  'daily.alternatives': _dailyAlternatives,
+  'daily.alternatives_note': _dailyAlternativesNote,
+  'daily.dirty.message': _dailyDirtyMessage,
+  'daily.dirty.title': _dailyDirtyTitle,
+  'daily.no_plan': _dailyNoPlan,
+  'daily.notif.body': _dailyNotifBody,
+  'daily.notif.title': _dailyNotifTitle,
+  'daily.open_day': _dailyOpenDay,
+  'daily.plan': _dailyPlan,
+  'daily.reminder': _dailyReminder,
+  'daily.reminder.at': _dailyReminderAt,
+  'daily.reminder.denied': _dailyReminderDenied,
+  'daily.reminder.note': _dailyReminderNote,
+  'daily.reminder.off': _dailyReminderOff,
+  'daily.reminder.set': _dailyReminderSet,
+  'daily.reminder.time': _dailyReminderTime,
+  'daily.reminder.toggle': _dailyReminderToggle,
+  'daily.show_alternatives': _dailyShowAlternatives,
+  'daily.suggestions': _dailySuggestions,
+  'daily.tomorrow': _dailyTomorrow,
+  'daily.weather_concern': _dailyWeatherConcern,
+  'disposal.add': _disposalAdd,
+  'disposal.done_body': _disposalDoneBody,
+  'disposal.done_repair_body': _disposalDoneRepairBody,
+  'disposal.empty': _disposalEmpty,
+  'disposal.history': _disposalHistory,
+  'disposal.history_empty': _disposalHistoryEmpty,
+  'disposal.kind.discard': _disposalKindDiscard,
+  'disposal.kind.donate': _disposalKindDonate,
+  'disposal.kind.repair': _disposalKindRepair,
+  'disposal.kind.sell': _disposalKindSell,
+  'disposal.listed': _disposalListed,
+  'disposal.lists': _disposalLists,
+  'disposal.mark_done': _disposalMarkDone,
+  'disposal.no_platform': _disposalNoPlatform,
+  'disposal.status.cancelled': _disposalStatusCancelled,
+  'disposal.status.done': _disposalStatusDone,
+  'disposal.status.listed': _disposalStatusListed,
+  'events.anniversary': _eventsAnniversary,
+  'events.anniversary.hint': _eventsAnniversaryHint,
+  'events.birthday': _eventsBirthday,
+  'events.birthday.hint': _eventsBirthdayHint,
+  'events.dress.active': _eventsDressActive,
+  'events.dress.casual': _eventsDressCasual,
+  'events.dress.formal': _eventsDressFormal,
+  'events.dress.smart': _eventsDressSmart,
+  'events.engagement': _eventsEngagement,
+  'events.engagement.hint': _eventsEngagementHint,
+  'events.graduation': _eventsGraduation,
+  'events.graduation.hint': _eventsGraduationHint,
+  'events.intro': _eventsIntro,
+  'events.job_interview': _eventsJobInterview,
+  'events.job_interview.hint': _eventsJobInterviewHint,
+  'events.note': _eventsNote,
+  'events.pick_date': _eventsPickDate,
+  'events.school_work': _eventsSchoolWork,
+  'events.school_work.hint': _eventsSchoolWorkHint,
+  'events.title': _eventsTitle,
+  'events.wedding': _eventsWedding,
+  'events.wedding.hint': _eventsWeddingHint,
   'feature.auth_reset': _featureAuthReset,
   'feature.auth_sign_in': _featureAuthSignIn,
   'feature.auth_sign_up': _featureAuthSignUp,
@@ -294,16 +529,15 @@ const Map<String, L10nGetter> l10nLookup = {
   'feature.profile_sync': _featureProfileSync,
   'feature.profile_sync.desc': _featureProfileSyncDesc,
   'feature.shopping': _featureShopping,
-  'feature.shopping.desc': _featureShoppingDesc,
   'feature.shopping_add': _featureShoppingAdd,
   'feature.shopping_analyze': _featureShoppingAnalyze,
   'feature.shopping_analyze.desc': _featureShoppingAnalyzeDesc,
+  'feature.shopping.desc': _featureShoppingDesc,
   'feature.shopping_item': _featureShoppingItem,
   'feature.special_events': _featureSpecialEvents,
   'feature.special_events.desc': _featureSpecialEventsDesc,
   'feature.style_chat': _featureStyleChat,
   'feature.style_chat.desc': _featureStyleChatDesc,
-  'feature.style_world.desc': _featureStyleWorldDesc,
   'feature.style_world_advice': _featureStyleWorldAdvice,
   'feature.style_world_advice.desc': _featureStyleWorldAdviceDesc,
   'feature.style_world_affiliate': _featureStyleWorldAffiliate,
@@ -326,6 +560,7 @@ const Map<String, L10nGetter> l10nLookup = {
   'feature.style_world_collections.desc': _featureStyleWorldCollectionsDesc,
   'feature.style_world_creator': _featureStyleWorldCreator,
   'feature.style_world_creator.desc': _featureStyleWorldCreatorDesc,
+  'feature.style_world.desc': _featureStyleWorldDesc,
   'feature.style_world_following': _featureStyleWorldFollowing,
   'feature.style_world_following.desc': _featureStyleWorldFollowingDesc,
   'feature.style_world_lineage': _featureStyleWorldLineage,
@@ -375,6 +610,25 @@ const Map<String, L10nGetter> l10nLookup = {
   'feature.wardrobe_optimize.desc': _featureWardrobeOptimizeDesc,
   'feature.welcome_auth': _featureWelcomeAuth,
   'feature.welcome_language': _featureWelcomeLanguage,
+  'garment2.location': _garment2Location,
+  'garment2.material': _garment2Material,
+  'garment2.material_hint': _garment2MaterialHint,
+  'garment2.size_system': _garment2SizeSystem,
+  'health.c.outfits': _healthCOutfits,
+  'health.c.unique': _healthCUnique,
+  'health.c.usage': _healthCUsage,
+  'health.c.variety': _healthCVariety,
+  'health.d.outfits': _healthDOutfits,
+  'health.d.unique': _healthDUnique,
+  'health.d.usage': _healthDUsage,
+  'health.d.usage_insufficient': _healthDUsageInsufficient,
+  'health.d.variety': _healthDVariety,
+  'health.formula': _healthFormula,
+  'health.not_enough': _healthNotEnough,
+  'health.not_person': _healthNotPerson,
+  'health.partial': _healthPartial,
+  'health.score_label': _healthScoreLabel,
+  'health.title': _healthTitle,
   'home.day.none': _homeDayNone,
   'home.greeting': _homeGreeting,
   'home.guide.body': _homeGuideBody,
@@ -396,6 +650,105 @@ const Map<String, L10nGetter> l10nLookup = {
   'home.week': _homeWeek,
   'home.week_summary': _homeWeekSummary,
   'home.worn': _homeWorn,
+  'import.apply': _importApply,
+  'import.done': _importDone,
+  'import.error.format': _importErrorFormat,
+  'import.error.newer': _importErrorNewer,
+  'import.error.not_json': _importErrorNotJson,
+  'import.error.read': _importErrorRead,
+  'import.intro': _importIntro,
+  'import.invalid': _importInvalid,
+  'import.missing_photos': _importMissingPhotos,
+  'import.nothing': _importNothing,
+  'import.on_device': _importOnDevice,
+  'import.photos_note': _importPhotosNote,
+  'import.pick_file': _importPickFile,
+  'import.preview': _importPreview,
+  'import.reminders_note': _importRemindersNote,
+  'import.skipped': _importSkipped,
+  'import.t.garments': _importTGarments,
+  'import.t.locations': _importTLocations,
+  'import.t.other': _importTOther,
+  'import.t.outfits': _importTOutfits,
+  'import.t.plans': _importTPlans,
+  'import.t.shopping': _importTShopping,
+  'import.t.wears': _importTWears,
+  'inspo.add_piece': _inspoAddPiece,
+  'inspo.category_only': _inspoCategoryOnly,
+  'inspo.confirm_piece': _inspoConfirmPiece,
+  'inspo.do_i_have': _inspoDoIHave,
+  'inspo.edit': _inspoEdit,
+  'inspo.empty.body': _inspoEmptyBody,
+  'inspo.empty_error': _inspoEmptyError,
+  'inspo.empty.title': _inspoEmptyTitle,
+  'inspo.have_count': _inspoHaveCount,
+  'inspo.link': _inspoLink,
+  'inspo.missing': _inspoMissing,
+  'inspo.missing.to_shopping': _inspoMissingToShopping,
+  'inspo.new': _inspoNew,
+  'inspo.no_pieces': _inspoNoPieces,
+  'inspo.no_pieces.help': _inspoNoPiecesHelp,
+  'inspo.not_found': _inspoNotFound,
+  'inspo.note': _inspoNote,
+  'inspo.photo.add': _inspoPhotoAdd,
+  'inspo.photo.change': _inspoPhotoChange,
+  'inspo.photo.note': _inspoPhotoNote,
+  'inspo.pieces': _inspoPieces,
+  'inspo.pieces.note': _inspoPiecesNote,
+  'inspo.result.complete': _inspoResultComplete,
+  'inspo.result.partial': _inspoResultPartial,
+  'inspo.shopping_note': _inspoShoppingNote,
+  'inspo.untitled': _inspoUntitled,
+  'journal.add': _journalAdd,
+  'journal.delete.message': _journalDeleteMessage,
+  'journal.delete.title': _journalDeleteTitle,
+  'journal.empty.message': _journalEmptyMessage,
+  'journal.empty.title': _journalEmptyTitle,
+  'journal.filter.none': _journalFilterNone,
+  'journal.filter.photo': _journalFilterPhoto,
+  'journal.need_content': _journalNeedContent,
+  'journal.outfit_optional': _journalOutfitOptional,
+  'journal.photo.camera': _journalPhotoCamera,
+  'journal.photo.confirm_message': _journalPhotoConfirmMessage,
+  'journal.photo.confirm_title': _journalPhotoConfirmTitle,
+  'journal.photo.failed': _journalPhotoFailed,
+  'journal.photo.gallery': _journalPhotoGallery,
+  'journal.photo.note': _journalPhotoNote,
+  'journal.private': _journalPrivate,
+  'locations.add': _locationsAdd,
+  'locations.all': _locationsAll,
+  'locations.assign': _locationsAssign,
+  'locations.assign.title': _locationsAssignTitle,
+  'locations.assigned': _locationsAssigned,
+  'locations.default': _locationsDefault,
+  'locations.delete.body': _locationsDeleteBody,
+  'locations.delete.title': _locationsDeleteTitle,
+  'locations.deleted': _locationsDeleted,
+  'locations.intro': _locationsIntro,
+  'locations.kind.closet': _locationsKindCloset,
+  'locations.kind.home': _locationsKindHome,
+  'locations.kind.storage': _locationsKindStorage,
+  'locations.move_down': _locationsMoveDown,
+  'locations.move_up': _locationsMoveUp,
+  'locations.name': _locationsName,
+  'locations.show_in_wardrobe': _locationsShowInWardrobe,
+  'mood.bold': _moodBold,
+  'mood.bold.desc': _moodBoldDesc,
+  'mood.classic': _moodClassic,
+  'mood.classic.desc': _moodClassicDesc,
+  'mood.energetic': _moodEnergetic,
+  'mood.energetic.desc': _moodEnergeticDesc,
+  'mood.intro': _moodIntro,
+  'mood.minimal': _moodMinimal,
+  'mood.minimal.desc': _moodMinimalDesc,
+  'mood.note': _moodNote,
+  'mood.relaxed': _moodRelaxed,
+  'mood.relaxed.desc': _moodRelaxedDesc,
+  'mood.romantic': _moodRomantic,
+  'mood.romantic.desc': _moodRomanticDesc,
+  'mood.sporty': _moodSporty,
+  'mood.sporty.desc': _moodSportyDesc,
+  'mood.title': _moodTitle,
   'notif.clear': _notifClear,
   'notif.clear.confirm': _notifClearConfirm,
   'notif.empty.body': _notifEmptyBody,
@@ -429,6 +782,17 @@ const Map<String, L10nGetter> l10nLookup = {
   'onb.style.gender': _onbStyleGender,
   'onb.style.gender_note': _onbStyleGenderNote,
   'onb.style.intro': _onbStyleIntro,
+  'optimize.days': _optimizeDays,
+  'optimize.insufficient': _optimizeInsufficient,
+  'optimize.intro': _optimizeIntro,
+  'optimize.last_worn': _optimizeLastWorn,
+  'optimize.never_worn': _optimizeNeverWorn,
+  'optimize.not_an_order': _optimizeNotAnOrder,
+  'optimize.threshold': _optimizeThreshold,
+  'optimize.threshold.custom': _optimizeThresholdCustom,
+  'optimize.too_new': _optimizeTooNew,
+  'optimize.unused.summary': _optimizeUnusedSummary,
+  'optimize.unused.title': _optimizeUnusedTitle,
   'outfit.add_accessory': _outfitAddAccessory,
   'outfit.choose': _outfitChoose,
   'outfit.copy': _outfitCopy,
@@ -465,12 +829,22 @@ const Map<String, L10nGetter> l10nLookup = {
   'outfit.worn_today': _outfitWornToday,
   'outfit.worn_today_done': _outfitWornTodayDone,
   'outfit.worn_today_undo': _outfitWornTodayUndo,
+  'outfits.empty_fav.title': _outfitsEmptyFavTitle,
   'outfits.empty.message': _outfitsEmptyMessage,
   'outfits.empty.title': _outfitsEmptyTitle,
-  'outfits.empty_fav.title': _outfitsEmptyFavTitle,
   'outfits.modes': _outfitsModes,
   'outfits.more_modes': _outfitsMoreModes,
   'outfits.saved': _outfitsSaved,
+  'packing.ess.charger': _packingEssCharger,
+  'packing.ess.gloves': _packingEssGloves,
+  'packing.ess.rain_layer': _packingEssRainLayer,
+  'packing.ess.sleepwear': _packingEssSleepwear,
+  'packing.ess.socks': _packingEssSocks,
+  'packing.ess.swimwear': _packingEssSwimwear,
+  'packing.ess.thermal': _packingEssThermal,
+  'packing.ess.toiletries': _packingEssToiletries,
+  'packing.ess.umbrella': _packingEssUmbrella,
+  'packing.ess.underwear': _packingEssUnderwear,
   'pattern.checked': _patternChecked,
   'pattern.dotted': _patternDotted,
   'pattern.floral': _patternFloral,
@@ -489,6 +863,9 @@ const Map<String, L10nGetter> l10nLookup = {
   'perm.notifications.body': _permNotificationsBody,
   'perm.photos': _permPhotos,
   'perm.photos.body': _permPhotosBody,
+  'picker.empty': _pickerEmpty,
+  'picker.max': _pickerMax,
+  'picker.selected': _pickerSelected,
   'privacy.account.body': _privacyAccountBody,
   'privacy.account.title': _privacyAccountTitle,
   'privacy.ai.body': _privacyAiBody,
@@ -579,6 +956,7 @@ const Map<String, L10nGetter> l10nLookup = {
   'settings.density.simple': _settingsDensitySimple,
   'settings.density.simple.desc': _settingsDensitySimpleDesc,
   'settings.language': _settingsLanguage,
+  'settings.language.system': _settingsLanguageSystem,
   'settings.look': _settingsLook,
   'settings.look.feminine': _settingsLookFeminine,
   'settings.look.masculine': _settingsLookMasculine,
@@ -622,6 +1000,33 @@ const Map<String, L10nGetter> l10nLookup = {
   'shop.to_buy': _shopToBuy,
   'shop.to_closet': _shopToCloset,
   'shop.transferred': _shopTransferred,
+  'sizes.add_brand': _sizesAddBrand,
+  'sizes.brand': _sizesBrand,
+  'sizes.category': _sizesCategory,
+  'sizes.fit': _sizesFit,
+  'sizes.fit.good': _sizesFitGood,
+  'sizes.fit.large': _sizesFitLarge,
+  'sizes.fit.small': _sizesFitSmall,
+  'sizes.history': _sizesHistory,
+  'sizes.history_empty': _sizesHistoryEmpty,
+  'sizes.intro': _sizesIntro,
+  'sizes.invalid': _sizesInvalid,
+  'sizes.m.chest': _sizesMChest,
+  'sizes.m.foot': _sizesMFoot,
+  'sizes.m.height': _sizesMHeight,
+  'sizes.m.hips': _sizesMHips,
+  'sizes.m.inseam': _sizesMInseam,
+  'sizes.m.shoulder': _sizesMShoulder,
+  'sizes.m.waist': _sizesMWaist,
+  'sizes.measurements': _sizesMeasurements,
+  'sizes.measurements_optional': _sizesMeasurementsOptional,
+  'sizes.no_guarantee': _sizesNoGuarantee,
+  'sizes.not_set': _sizesNotSet,
+  'sizes.size': _sizesSize,
+  'sizes.size_hint': _sizesSizeHint,
+  'sizes.system': _sizesSystem,
+  'sizes.usual': _sizesUsual,
+  'sizes.usual_none': _sizesUsualNone,
   'slot.accessory': _slotAccessory,
   'slot.bottom': _slotBottom,
   'slot.onePiece': _slotOnePiece,
@@ -638,6 +1043,17 @@ const Map<String, L10nGetter> l10nLookup = {
   'state.permission.title': _statePermissionTitle,
   'state.unavailable.message': _stateUnavailableMessage,
   'state.unavailable.title': _stateUnavailableTitle,
+  'stats2.by_category': _stats2ByCategory,
+  'stats2.by_color': _stats2ByColor,
+  'stats2.cost_per_wear': _stats2CostPerWear,
+  'stats2.cpw_avg': _stats2CpwAvg,
+  'stats2.cpw_none': _stats2CpwNone,
+  'stats2.cpw_note': _stats2CpwNote,
+  'stats2.data_note': _stats2DataNote,
+  'stats2.monthly': _stats2Monthly,
+  'stats2.most_used': _stats2MostUsed,
+  'stats2.no_wears': _stats2NoWears,
+  'stats2.yearly': _stats2Yearly,
   'stats.avg_cpw': _statsAvgCpw,
   'stats.by_category': _statsByCategory,
   'stats.by_status': _statsByStatus,
@@ -661,6 +1077,121 @@ const Map<String, L10nGetter> l10nLookup = {
   'status.dirty': _statusDirty,
   'status.laundry': _statusLaundry,
   'status.repair': _statusRepair,
+  'style2.avoided_colors': _style2AvoidedColors,
+  'style2.avoided_colors.hint': _style2AvoidedColorsHint,
+  'style2.avoided_materials': _style2AvoidedMaterials,
+  'style2.city': _style2City,
+  'style2.city.hint': _style2CityHint,
+  'style2.edit_basic': _style2EditBasic,
+  'style2.fav_materials': _style2FavMaterials,
+  'style2.intro': _style2Intro,
+  'style2.learning': _style2Learning,
+  'style2.learning.count': _style2LearningCount,
+  'style2.learning.desc': _style2LearningDesc,
+  'style2.learning.toggle': _style2LearningToggle,
+  'style2.length_unit': _style2LengthUnit,
+  'style2.material.cashmere': _style2MaterialCashmere,
+  'style2.material.cotton': _style2MaterialCotton,
+  'style2.material.denim': _style2MaterialDenim,
+  'style2.material.fleece': _style2MaterialFleece,
+  'style2.material.knit': _style2MaterialKnit,
+  'style2.material.leather': _style2MaterialLeather,
+  'style2.material.linen': _style2MaterialLinen,
+  'style2.material.nylon': _style2MaterialNylon,
+  'style2.material.polyester': _style2MaterialPolyester,
+  'style2.material.silk': _style2MaterialSilk,
+  'style2.material.suede': _style2MaterialSuede,
+  'style2.material.synthetic_leather': _style2MaterialSyntheticLeather,
+  'style2.material.viscose': _style2MaterialViscose,
+  'style2.material.wool': _style2MaterialWool,
+  'style2.materials.note': _style2MaterialsNote,
+  'style2.reset': _style2Reset,
+  'style2.reset.confirm': _style2ResetConfirm,
+  'style2.reset.done': _style2ResetDone,
+  'style2.reset.message': _style2ResetMessage,
+  'style2.size_system': _style2SizeSystem,
+  'style2.strictness': _style2Strictness,
+  'style2.strictness.relaxed': _style2StrictnessRelaxed,
+  'style2.strictness.relaxed.desc': _style2StrictnessRelaxedDesc,
+  'style2.strictness.strict': _style2StrictnessStrict,
+  'style2.strictness.strict.desc': _style2StrictnessStrictDesc,
+  'style2.temp_unit': _style2TempUnit,
+  'style2.unit.c': _style2UnitC,
+  'style2.unit.cm': _style2UnitCm,
+  'style2.unit.f': _style2UnitF,
+  'style2.unit.in': _style2UnitIn,
+  'style2.unit.kg': _style2UnitKg,
+  'style2.unit.lb': _style2UnitLb,
+  'style2.units': _style2Units,
+  'style2.weight_unit': _style2WeightUnit,
+  'suggest2.disclaimer': _suggest2Disclaimer,
+  'suggest2.dislike': _suggest2Dislike,
+  'suggest2.feedback.disliked': _suggest2FeedbackDisliked,
+  'suggest2.feedback.learning_off': _suggest2FeedbackLearningOff,
+  'suggest2.feedback.liked': _suggest2FeedbackLiked,
+  'suggest2.intro': _suggest2Intro,
+  'suggest2.like': _suggest2Like,
+  'suggest2.lock': _suggest2Lock,
+  'suggest2.lock_pick': _suggest2LockPick,
+  'suggest2.locked': _suggest2Locked,
+  'suggest2.missing.filtered': _suggest2MissingFiltered,
+  'suggest2.missing.lock_body_conflict': _suggest2MissingLockBodyConflict,
+  'suggest2.missing.lock_conflict': _suggest2MissingLockConflict,
+  'suggest2.missing.no_more': _suggest2MissingNoMore,
+  'suggest2.more': _suggest2More,
+  'suggest2.one_five.count': _suggest2OneFiveCount,
+  'suggest2.one_five.fewer': _suggest2OneFiveFewer,
+  'suggest2.one_five.intro': _suggest2OneFiveIntro,
+  'suggest2.one_five.pick': _suggest2OneFivePick,
+  'suggest2.reason.color': _suggest2ReasonColor,
+  'suggest2.reason.comfort': _suggest2ReasonComfort,
+  'suggest2.reason.occasion': _suggest2ReasonOccasion,
+  'suggest2.reason.other': _suggest2ReasonOther,
+  'suggest2.reason.style': _suggest2ReasonStyle,
+  'suggest2.reason.title': _suggest2ReasonTitle,
+  'suggest2.reason.weather': _suggest2ReasonWeather,
+  'suggest2.refresh.intro': _suggest2RefreshIntro,
+  'suggest2.refresh.none': _suggest2RefreshNone,
+  'suggest2.refresh.save_variant': _suggest2RefreshSaveVariant,
+  'suggest2.replace.intro': _suggest2ReplaceIntro,
+  'suggest2.replace_none': _suggest2ReplaceNone,
+  'suggest2.replace_piece': _suggest2ReplacePiece,
+  'suggest2.replace.removed': _suggest2ReplaceRemoved,
+  'suggest2.replace.result': _suggest2ReplaceResult,
+  'suggest2.replace.save_new': _suggest2ReplaceSaveNew,
+  'suggest2.replace_title': _suggest2ReplaceTitle,
+  'suggest2.replace.update': _suggest2ReplaceUpdate,
+  'suggest2.replace.update_msg': _suggest2ReplaceUpdateMsg,
+  'suggest2.replace.which': _suggest2ReplaceWhich,
+  'suggest2.restart': _suggest2Restart,
+  'suggest2.score.avoided_color': _suggest2ScoreAvoidedColor,
+  'suggest2.score.avoided_color_locked': _suggest2ScoreAvoidedColorLocked,
+  'suggest2.score.avoided_material': _suggest2ScoreAvoidedMaterial,
+  'suggest2.score.dress_code': _suggest2ScoreDressCode,
+  'suggest2.score.fav_color': _suggest2ScoreFavColor,
+  'suggest2.score.fav_material': _suggest2ScoreFavMaterial,
+  'suggest2.score.favorites': _suggest2ScoreFavorites,
+  'suggest2.score_label': _suggest2ScoreLabel,
+  'suggest2.score.learned': _suggest2ScoreLearned,
+  'suggest2.score.liked_before': _suggest2ScoreLikedBefore,
+  'suggest2.score.mood': _suggest2ScoreMood,
+  'suggest2.score_note': _suggest2ScoreNote,
+  'suggest2.score.occasion_mismatch': _suggest2ScoreOccasionMismatch,
+  'suggest2.score.recent_repeat': _suggest2ScoreRecentRepeat,
+  'suggest2.score.rotation': _suggest2ScoreRotation,
+  'suggest2.score.style': _suggest2ScoreStyle,
+  'suggest2.score.weather_heavy': _suggest2ScoreWeatherHeavy,
+  'suggest2.score.weather_light': _suggest2ScoreWeatherLight,
+  'suggest2.score.weather_no_outer': _suggest2ScoreWeatherNoOuter,
+  'suggest2.score.weather_outer': _suggest2ScoreWeatherOuter,
+  'suggest2.score.weather_warm': _suggest2ScoreWeatherWarm,
+  'suggest2.score.weather_wet_bad': _suggest2ScoreWeatherWetBad,
+  'suggest2.score.weather_wet_good': _suggest2ScoreWeatherWetGood,
+  'suggest2.score.weather_windy': _suggest2ScoreWeatherWindy,
+  'suggest2.unlock': _suggest2Unlock,
+  'suggest2.valid_count': _suggest2ValidCount,
+  'suggest2.warn.no_outer': _suggest2WarnNoOuter,
+  'suggest2.why_score': _suggest2WhyScore,
   'suggest.advanced_modes': _suggestAdvancedModes,
   'suggest.anchor_clear': _suggestAnchorClear,
   'suggest.anchor_pick': _suggestAnchorPick,
@@ -721,6 +1252,78 @@ const Map<String, L10nGetter> l10nLookup = {
   'tab.profile': _tabProfile,
   'tab.style_world': _tabStyleWorld,
   'tab.wardrobe': _tabWardrobe,
+  'travel.add_item': _travelAddItem,
+  'travel.checklist': _travelChecklist,
+  'travel.create_plan': _travelCreatePlan,
+  'travel.days': _travelDays,
+  'travel.decrease': _travelDecrease,
+  'travel.destination': _travelDestination,
+  'travel.edit': _travelEdit,
+  'travel.empty.body': _travelEmptyBody,
+  'travel.empty.title': _travelEmptyTitle,
+  'travel.events': _travelEvents,
+  'travel.few_pieces': _travelFewPieces,
+  'travel.few_pieces.help': _travelFewPiecesHelp,
+  'travel.garment_removed': _travelGarmentRemoved,
+  'travel.increase': _travelIncrease,
+  'travel.item_name': _travelItemName,
+  'travel.kind': _travelKind,
+  'travel.kind.beach': _travelKindBeach,
+  'travel.kind.business': _travelKindBusiness,
+  'travel.kind.camping': _travelKindCamping,
+  'travel.kind.city': _travelKindCity,
+  'travel.kind.ski': _travelKindSki,
+  'travel.laundry': _travelLaundry,
+  'travel.laundry.help': _travelLaundryHelp,
+  'travel.limit_invalid': _travelLimitInvalid,
+  'travel.luggage_limit': _travelLuggageLimit,
+  'travel.luggage_limit.note': _travelLuggageLimitNote,
+  'travel.max_temp': _travelMaxTemp,
+  'travel.min_temp': _travelMinTemp,
+  'travel.missing.added': _travelMissingAdded,
+  'travel.missing.title': _travelMissingTitle,
+  'travel.missing.to_shopping': _travelMissingToShopping,
+  'travel.name': _travelName,
+  'travel.new': _travelNew,
+  'travel.no_weather': _travelNoWeather,
+  'travel.not_found': _travelNotFound,
+  'travel.packed': _travelPacked,
+  'travel.past': _travelPast,
+  'travel.plan': _travelPlan,
+  'travel.plan.none': _travelPlanNone,
+  'travel.quantity': _travelQuantity,
+  'travel.rain': _travelRain,
+  'travel.regenerate': _travelRegenerate,
+  'travel.regenerated': _travelRegenerated,
+  'travel.return': _travelReturn,
+  'travel.return.confirm': _travelReturnConfirm,
+  'travel.return.done': _travelReturnDone,
+  'travel.return.intro': _travelReturnIntro,
+  'travel.return.nothing': _travelReturnNothing,
+  'travel.returned': _travelReturned,
+  'travel.returned.note': _travelReturnedNote,
+  'travel.set_weight': _travelSetWeight,
+  'travel.share': _travelShare,
+  'travel.share.checklist': _travelShareChecklist,
+  'travel.share.copy': _travelShareCopy,
+  'travel.share.note': _travelShareNote,
+  'travel.share.preview': _travelSharePreview,
+  'travel.temp_invalid': _travelTempInvalid,
+  'travel.upcoming': _travelUpcoming,
+  'travel.weather': _travelWeather,
+  'travel.weather.manual': _travelWeatherManual,
+  'travel.weather.summary': _travelWeatherSummary,
+  'travel.weight': _travelWeight,
+  'travel.weight.blank_unknown': _travelWeightBlankUnknown,
+  'travel.weight_g': _travelWeightG,
+  'travel.weight.known': _travelWeightKnown,
+  'travel.weight.missing': _travelWeightMissing,
+  'travel.weight.note': _travelWeightNote,
+  'travel.weight.over': _travelWeightOver,
+  'travel.weight.uncertain': _travelWeightUncertain,
+  'travel.weight_unknown': _travelWeightUnknown,
+  'travel.weight.within': _travelWeightWithin,
+  'travel.wind': _travelWind,
   'wardrobe.add.batch_hint': _wardrobeAddBatchHint,
   'wardrobe.add.camera': _wardrobeAddCamera,
   'wardrobe.add.choose_source': _wardrobeAddChooseSource,
@@ -843,9 +1446,71 @@ const Map<String, L10nGetter> l10nLookup = {
   'wardrobe.suggest.none': _wardrobeSuggestNone,
   'wardrobe.tools': _wardrobeTools,
   'wardrobe.unarchive': _wardrobeUnarchive,
-  'settings.language.system': _settingsLanguageSystem,
+  'weather.alt_note': _weatherAltNote,
+  'weather.alt_title': _weatherAltTitle,
+  'weather.calendar_intro': _weatherCalendarIntro,
+  'weather.city': _weatherCity,
+  'weather.dialog_hint': _weatherDialogHint,
+  'weather.dialog_title': _weatherDialogTitle,
+  'weather.enter': _weatherEnter,
+  'weather.invalid': _weatherInvalid,
+  'weather.no_alt': _weatherNoAlt,
+  'weather.no_provider': _weatherNoProvider,
+  'weather.not_set': _weatherNotSet,
+  'weather.plan_ok': _weatherPlanOk,
+  'weather.precip': _weatherPrecip,
+  'weather.precip.none': _weatherPrecipNone,
+  'weather.precip.rain': _weatherPrecipRain,
+  'weather.precip.snow': _weatherPrecipSnow,
+  'weather.source_manual': _weatherSourceManual,
+  'weather.source_manual_place': _weatherSourceManualPlace,
+  'weather.suggest_alt': _weatherSuggestAlt,
+  'weather.temp_c': _weatherTempC,
+  'weather.temp_f': _weatherTempF,
+  'weather.wind': _weatherWind,
+  'weather.wind_value': _weatherWindValue,
+  'week.applied': _weekApplied,
+  'week.apply': _weekApply,
+  'week.apply_note': _weekApplyNote,
+  'week.edit_day': _weekEditDay,
+  'week.intro': _weekIntro,
+  'week.next': _weekNext,
+  'week.no_proposal': _weekNoProposal,
+  'week.other': _weekOther,
+  'week.outfit_name': _weekOutfitName,
+  'week.past': _weekPast,
+  'week.propose': _weekPropose,
+  'week.replace.confirm': _weekReplaceConfirm,
+  'week.replace.message': _weekReplaceMessage,
+  'week.replace.title': _weekReplaceTitle,
+  'week.repropose': _weekRepropose,
+  'week.this': _weekThis,
 };
 
+String _accAddToOutfit(AppLocalizations l, Map<String, Object?> a) => l.accAddToOutfit;
+String _accAdded(AppLocalizations l, Map<String, Object?> a) => l.accAdded;
+String _accColorCheck(AppLocalizations l, Map<String, Object?> a) => l.accColorCheck;
+String _accColorOk(AppLocalizations l, Map<String, Object?> a) => l.accColorOk;
+String _accIdeaHair(AppLocalizations l, Map<String, Object?> a) => l.accIdeaHair;
+String _accIdeaMakeup(AppLocalizations l, Map<String, Object?> a) => l.accIdeaMakeup;
+String _accIdeaNails(AppLocalizations l, Map<String, Object?> a) => l.accIdeaNails;
+String _accIdeaWithColor(AppLocalizations l, Map<String, Object?> a) => l.accIdeaWithColor(a['color'] ?? '');
+String _accIdeas(AppLocalizations l, Map<String, Object?> a) => l.accIdeas;
+String _accIdeasNote(AppLocalizations l, Map<String, Object?> a) => l.accIdeasNote;
+String _accIntro(AppLocalizations l, Map<String, Object?> a) => l.accIntro;
+String _accKindBag(AppLocalizations l, Map<String, Object?> a) => l.accKindBag;
+String _accKindBelt(AppLocalizations l, Map<String, Object?> a) => l.accKindBelt;
+String _accKindHair(AppLocalizations l, Map<String, Object?> a) => l.accKindHair;
+String _accKindJewelry(AppLocalizations l, Map<String, Object?> a) => l.accKindJewelry;
+String _accKindMakeup(AppLocalizations l, Map<String, Object?> a) => l.accKindMakeup;
+String _accKindNails(AppLocalizations l, Map<String, Object?> a) => l.accKindNails;
+String _accKindOther(AppLocalizations l, Map<String, Object?> a) => l.accKindOther;
+String _accKindScarf(AppLocalizations l, Map<String, Object?> a) => l.accKindScarf;
+String _accKindTie(AppLocalizations l, Map<String, Object?> a) => l.accKindTie;
+String _accKindWatch(AppLocalizations l, Map<String, Object?> a) => l.accKindWatch;
+String _accOwned(AppLocalizations l, Map<String, Object?> a) => l.accOwned;
+String _accOwnedNone(AppLocalizations l, Map<String, Object?> a) => l.accOwnedNone;
+String _accSuggestionBadge(AppLocalizations l, Map<String, Object?> a) => l.accSuggestionBadge;
 String _accountDelete(AppLocalizations l, Map<String, Object?> a) => l.accountDelete;
 String _accountDeleteBody(AppLocalizations l, Map<String, Object?> a) => l.accountDeleteBody;
 String _accountDeleteConfirm(AppLocalizations l, Map<String, Object?> a) => l.accountDeleteConfirm;
@@ -860,10 +1525,63 @@ String _accountSignOutBody(AppLocalizations l, Map<String, Object?> a) => l.acco
 String _accountSignOutDeleteLocal(AppLocalizations l, Map<String, Object?> a) => l.accountSignOutDeleteLocal;
 String _accountSignedOut(AppLocalizations l, Map<String, Object?> a) => l.accountSignedOut;
 String _accountVerified(AppLocalizations l, Map<String, Object?> a) => l.accountVerified;
+String _analyzeAddToList(AppLocalizations l, Map<String, Object?> a) => l.analyzeAddToList;
+String _analyzeBudgetLimit(AppLocalizations l, Map<String, Object?> a) => l.analyzeBudgetLimit;
+String _analyzeBudgetNoPrice(AppLocalizations l, Map<String, Object?> a) => l.analyzeBudgetNoPrice;
+String _analyzeBudgetOver(AppLocalizations l, Map<String, Object?> a) => l.analyzeBudgetOver(a['over'] ?? '', a['total'] ?? '');
+String _analyzeBudgetProjected(AppLocalizations l, Map<String, Object?> a) => l.analyzeBudgetProjected(a['total'] ?? '');
+String _analyzeBudgetWithin(AppLocalizations l, Map<String, Object?> a) => l.analyzeBudgetWithin(a['limit'] ?? '', a['total'] ?? '');
+String _analyzeCategory(AppLocalizations l, Map<String, Object?> a) => l.analyzeCategory;
+String _analyzeColor(AppLocalizations l, Map<String, Object?> a) => l.analyzeColor;
+String _analyzeColorNothingToCompare(AppLocalizations l, Map<String, Object?> a) => l.analyzeColorNothingToCompare;
+String _analyzeColorResult(AppLocalizations l, Map<String, Object?> a) => l.analyzeColorResult(a['ok'] ?? '', a['total'] ?? '');
+String _analyzeColorUnknown(AppLocalizations l, Map<String, Object?> a) => l.analyzeColorUnknown;
+String _analyzeDataUsed(AppLocalizations l, Map<String, Object?> a) => l.analyzeDataUsed(a['count'] ?? '');
+String _analyzeIntro(AppLocalizations l, Map<String, Object?> a) => l.analyzeIntro;
+String _analyzeKindNeed(AppLocalizations l, Map<String, Object?> a) => l.analyzeKindNeed;
+String _analyzeKindWant(AppLocalizations l, Map<String, Object?> a) => l.analyzeKindWant;
+String _analyzeLink(AppLocalizations l, Map<String, Object?> a) => l.analyzeLink;
+String _analyzeLinkInvalid(AppLocalizations l, Map<String, Object?> a) => l.analyzeLinkInvalid;
+String _analyzeLinkNote(AppLocalizations l, Map<String, Object?> a) => l.analyzeLinkNote;
+String _analyzeNameRequired(AppLocalizations l, Map<String, Object?> a) => l.analyzeNameRequired;
+String _analyzeOutfits(AppLocalizations l, Map<String, Object?> a) => l.analyzeOutfits(a['count'] ?? '', a['seasons'] ?? '');
+String _analyzeOutfitsCapped(AppLocalizations l, Map<String, Object?> a) => l.analyzeOutfitsCapped(a['count'] ?? '', a['seasons'] ?? '');
+String _analyzePattern(AppLocalizations l, Map<String, Object?> a) => l.analyzePattern;
+String _analyzePhotoAdd(AppLocalizations l, Map<String, Object?> a) => l.analyzePhotoAdd;
+String _analyzePhotoChange(AppLocalizations l, Map<String, Object?> a) => l.analyzePhotoChange;
+String _analyzePhotoNote(AppLocalizations l, Map<String, Object?> a) => l.analyzePhotoNote;
+String _analyzePhotoSuggested(AppLocalizations l, Map<String, Object?> a) => l.analyzePhotoSuggested;
+String _analyzePickCategory(AppLocalizations l, Map<String, Object?> a) => l.analyzePickCategory;
+String _analyzePreview(AppLocalizations l, Map<String, Object?> a) => l.analyzePreview;
+String _analyzePreviewItem(AppLocalizations l, Map<String, Object?> a) => l.analyzePreviewItem(a['n'] ?? '');
+String _analyzePreviewNone(AppLocalizations l, Map<String, Object?> a) => l.analyzePreviewNone;
+String _analyzeResults(AppLocalizations l, Map<String, Object?> a) => l.analyzeResults;
+String _analyzeSeasons(AppLocalizations l, Map<String, Object?> a) => l.analyzeSeasons;
+String _analyzeSimilar(AppLocalizations l, Map<String, Object?> a) => l.analyzeSimilar(a['count'] ?? '');
+String _analyzeSimilarNote(AppLocalizations l, Map<String, Object?> a) => l.analyzeSimilarNote;
+String _analyzeSlotCount(AppLocalizations l, Map<String, Object?> a) => l.analyzeSlotCount(a['count'] ?? '', a['slot'] ?? '');
+String _analyzeSlotGap(AppLocalizations l, Map<String, Object?> a) => l.analyzeSlotGap(a['slot'] ?? '');
+String _analyzeUpdateItem(AppLocalizations l, Map<String, Object?> a) => l.analyzeUpdateItem;
 String _appCompany(AppLocalizations l, Map<String, Object?> a) => l.appCompany;
 String _appName(AppLocalizations l, Map<String, Object?> a) => l.appName;
 String _appNameShort(AppLocalizations l, Map<String, Object?> a) => l.appNameShort;
 String _appSlogan(AppLocalizations l, Map<String, Object?> a) => l.appSlogan;
+String _archiveAdd(AppLocalizations l, Map<String, Object?> a) => l.archiveAdd;
+String _archiveDone(AppLocalizations l, Map<String, Object?> a) => l.archiveDone(a['count'] ?? '');
+String _archiveEmpty(AppLocalizations l, Map<String, Object?> a) => l.archiveEmpty;
+String _archiveIntro(AppLocalizations l, Map<String, Object?> a) => l.archiveIntro;
+String _archiveNote(AppLocalizations l, Map<String, Object?> a) => l.archiveNote;
+String _archiveReason(AppLocalizations l, Map<String, Object?> a) => l.archiveReason;
+String _archiveReasonDisposal(AppLocalizations l, Map<String, Object?> a) => l.archiveReasonDisposal;
+String _archiveReasonInactive(AppLocalizations l, Map<String, Object?> a) => l.archiveReasonInactive;
+String _archiveReasonOther(AppLocalizations l, Map<String, Object?> a) => l.archiveReasonOther;
+String _archiveReasonSeason(AppLocalizations l, Map<String, Object?> a) => l.archiveReasonSeason;
+String _archiveRestore(AppLocalizations l, Map<String, Object?> a) => l.archiveRestore;
+String _archiveRestored(AppLocalizations l, Map<String, Object?> a) => l.archiveRestored(a['count'] ?? '');
+String _archiveSeasonBody(AppLocalizations l, Map<String, Object?> a) => l.archiveSeasonBody(a['count'] ?? '');
+String _archiveSeasonNone(AppLocalizations l, Map<String, Object?> a) => l.archiveSeasonNone;
+String _archiveSeasonReview(AppLocalizations l, Map<String, Object?> a) => l.archiveSeasonReview;
+String _archiveSeasonTitle(AppLocalizations l, Map<String, Object?> a) => l.archiveSeasonTitle(a['season'] ?? '');
 String _authEmail(AppLocalizations l, Map<String, Object?> a) => l.authEmail;
 String _authErrorAccountExistsWithDifferentCredential(AppLocalizations l, Map<String, Object?> a) => l.authErrorAccountExistsWithDifferentCredential;
 String _authErrorCancelled(AppLocalizations l, Map<String, Object?> a) => l.authErrorCancelled;
@@ -930,8 +1648,8 @@ String _calendarReminderHint(AppLocalizations l, Map<String, Object?> a) => l.ca
 String _calendarReminderPast(AppLocalizations l, Map<String, Object?> a) => l.calendarReminderPast;
 String _calendarReminderPermission(AppLocalizations l, Map<String, Object?> a) => l.calendarReminderPermission;
 String _calendarReminderSet(AppLocalizations l, Map<String, Object?> a) => l.calendarReminderSet;
-String _calendarReminderTitle(AppLocalizations l, Map<String, Object?> a) => l.calendarReminderTitle;
 String _calendarReminderTime(AppLocalizations l, Map<String, Object?> a) => l.calendarReminderTime;
+String _calendarReminderTitle(AppLocalizations l, Map<String, Object?> a) => l.calendarReminderTitle;
 String _calendarRemovePlan(AppLocalizations l, Map<String, Object?> a) => l.calendarRemovePlan;
 String _calendarRemovePlanMessage(AppLocalizations l, Map<String, Object?> a) => l.calendarRemovePlanMessage;
 String _calendarRemovePlanWornMessage(AppLocalizations l, Map<String, Object?> a) => l.calendarRemovePlanWornMessage;
@@ -942,6 +1660,63 @@ String _calendarWeek(AppLocalizations l, Map<String, Object?> a) => l.calendarWe
 String _calendarWornDone(AppLocalizations l, Map<String, Object?> a) => l.calendarWornDone;
 String _calendarWornFuture(AppLocalizations l, Map<String, Object?> a) => l.calendarWornFuture;
 String _calendarWornLocked(AppLocalizations l, Map<String, Object?> a) => l.calendarWornLocked;
+String _capsuleColors(AppLocalizations l, Map<String, Object?> a) => l.capsuleColors(a['count'] ?? '');
+String _capsuleDeleteBody(AppLocalizations l, Map<String, Object?> a) => l.capsuleDeleteBody;
+String _capsuleEmpty(AppLocalizations l, Map<String, Object?> a) => l.capsuleEmpty;
+String _capsuleIntro(AppLocalizations l, Map<String, Object?> a) => l.capsuleIntro;
+String _capsuleMissing(AppLocalizations l, Map<String, Object?> a) => l.capsuleMissing(a['list'] ?? '');
+String _capsuleName(AppLocalizations l, Map<String, Object?> a) => l.capsuleName;
+String _capsuleNameHint(AppLocalizations l, Map<String, Object?> a) => l.capsuleNameHint;
+String _capsuleNew(AppLocalizations l, Map<String, Object?> a) => l.capsuleNew;
+String _capsuleNoPieces(AppLocalizations l, Map<String, Object?> a) => l.capsuleNoPieces;
+String _capsuleOutfits(AppLocalizations l, Map<String, Object?> a) => l.capsuleOutfits(a['count'] ?? '');
+String _capsuleOutfitsCapped(AppLocalizations l, Map<String, Object?> a) => l.capsuleOutfitsCapped(a['count'] ?? '');
+String _capsulePerPiece(AppLocalizations l, Map<String, Object?> a) => l.capsulePerPiece(a['value'] ?? '');
+String _capsulePick(AppLocalizations l, Map<String, Object?> a) => l.capsulePick;
+String _capsulePieces(AppLocalizations l, Map<String, Object?> a) => l.capsulePieces(a['count'] ?? '');
+String _capsuleRuleNote(AppLocalizations l, Map<String, Object?> a) => l.capsuleRuleNote;
+String _capsuleSeasons(AppLocalizations l, Map<String, Object?> a) => l.capsuleSeasons(a['list'] ?? '');
+String _capsuleSummary(AppLocalizations l, Map<String, Object?> a) => l.capsuleSummary(a['outfits'] ?? '', a['pieces'] ?? '', a['target'] ?? '');
+String _capsuleTarget(AppLocalizations l, Map<String, Object?> a) => l.capsuleTarget;
+String _capsuleTargetMet(AppLocalizations l, Map<String, Object?> a) => l.capsuleTargetMet(a['target'] ?? '');
+String _capsuleTargetMissing(AppLocalizations l, Map<String, Object?> a) => l.capsuleTargetMissing(a['left'] ?? '', a['target'] ?? '');
+String _care2ActionDone(AppLocalizations l, Map<String, Object?> a) => l.care2ActionDone;
+String _care2ActionDryClean(AppLocalizations l, Map<String, Object?> a) => l.care2ActionDryClean;
+String _care2ActionIron(AppLocalizations l, Map<String, Object?> a) => l.care2ActionIron;
+String _care2ActionRepair(AppLocalizations l, Map<String, Object?> a) => l.care2ActionRepair;
+String _care2ActionRepaired(AppLocalizations l, Map<String, Object?> a) => l.care2ActionRepaired;
+String _care2ActionWash(AppLocalizations l, Map<String, Object?> a) => l.care2ActionWash;
+String _care2Applied(AppLocalizations l, Map<String, Object?> a) => l.care2Applied;
+String _care2GroupBleach(AppLocalizations l, Map<String, Object?> a) => l.care2GroupBleach;
+String _care2GroupDry(AppLocalizations l, Map<String, Object?> a) => l.care2GroupDry;
+String _care2GroupIron(AppLocalizations l, Map<String, Object?> a) => l.care2GroupIron;
+String _care2GroupPro(AppLocalizations l, Map<String, Object?> a) => l.care2GroupPro;
+String _care2GroupWash(AppLocalizations l, Map<String, Object?> a) => l.care2GroupWash;
+String _care2Intro(AppLocalizations l, Map<String, Object?> a) => l.care2Intro;
+String _care2Label(AppLocalizations l, Map<String, Object?> a) => l.care2Label;
+String _care2LabelNote(AppLocalizations l, Map<String, Object?> a) => l.care2LabelNote;
+String _care2NoLabel(AppLocalizations l, Map<String, Object?> a) => l.care2NoLabel;
+String _care2NotAllowed(AppLocalizations l, Map<String, Object?> a) => l.care2NotAllowed;
+String _care2Note(AppLocalizations l, Map<String, Object?> a) => l.care2Note;
+String _care2NoteHelp(AppLocalizations l, Map<String, Object?> a) => l.care2NoteHelp;
+String _care2SymbolBleachOk(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolBleachOk;
+String _care2SymbolDryClean(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolDryClean;
+String _care2SymbolFlatDry(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolFlatDry;
+String _care2SymbolHandWash(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolHandWash;
+String _care2SymbolIronHigh(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolIronHigh;
+String _care2SymbolIronLow(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolIronLow;
+String _care2SymbolIronMedium(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolIronMedium;
+String _care2SymbolLineDry(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolLineDry;
+String _care2SymbolNoBleach(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolNoBleach;
+String _care2SymbolNoDryClean(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolNoDryClean;
+String _care2SymbolNoIron(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolNoIron;
+String _care2SymbolNoTumble(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolNoTumble;
+String _care2SymbolNoWash(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolNoWash;
+String _care2SymbolTumbleLow(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolTumbleLow;
+String _care2SymbolTumbleNormal(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolTumbleNormal;
+String _care2SymbolWash30(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolWash30;
+String _care2SymbolWash40(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolWash40;
+String _care2SymbolWash60(AppLocalizations l, Map<String, Object?> a) => l.care2SymbolWash60;
 String _catAccessories(AppLocalizations l, Map<String, Object?> a) => l.catAccessories;
 String _catBags(AppLocalizations l, Map<String, Object?> a) => l.catBags;
 String _catBelts(AppLocalizations l, Map<String, Object?> a) => l.catBelts;
@@ -976,6 +1751,31 @@ String _catTopsShirt(AppLocalizations l, Map<String, Object?> a) => l.catTopsShi
 String _catTopsSweater(AppLocalizations l, Map<String, Object?> a) => l.catTopsSweater;
 String _catTopsTshirt(AppLocalizations l, Map<String, Object?> a) => l.catTopsTshirt;
 String _catWatches(AppLocalizations l, Map<String, Object?> a) => l.catWatches;
+String _challengeAbandon(AppLocalizations l, Map<String, Object?> a) => l.challengeAbandon;
+String _challengeActive(AppLocalizations l, Map<String, Object?> a) => l.challengeActive;
+String _challengeAvailable(AppLocalizations l, Map<String, Object?> a) => l.challengeAvailable;
+String _challengeFewPiecesDesc(AppLocalizations l, Map<String, Object?> a) => l.challengeFewPiecesDesc;
+String _challengeFewPiecesMin(AppLocalizations l, Map<String, Object?> a) => l.challengeFewPiecesMin;
+String _challengeFewPiecesPick(AppLocalizations l, Map<String, Object?> a) => l.challengeFewPiecesPick;
+String _challengeFewPiecesTitle(AppLocalizations l, Map<String, Object?> a) => l.challengeFewPiecesTitle;
+String _challengeForgottenDesc(AppLocalizations l, Map<String, Object?> a) => l.challengeForgottenDesc;
+String _challengeForgottenNone(AppLocalizations l, Map<String, Object?> a) => l.challengeForgottenNone;
+String _challengeForgottenTitle(AppLocalizations l, Map<String, Object?> a) => l.challengeForgottenTitle;
+String _challengeHistory(AppLocalizations l, Map<String, Object?> a) => l.challengeHistory;
+String _challengeIntro(AppLocalizations l, Map<String, Object?> a) => l.challengeIntro;
+String _challengeNoShoppingDesc(AppLocalizations l, Map<String, Object?> a) => l.challengeNoShoppingDesc;
+String _challengeNoShoppingTitle(AppLocalizations l, Map<String, Object?> a) => l.challengeNoShoppingTitle;
+String _challengeNote(AppLocalizations l, Map<String, Object?> a) => l.challengeNote;
+String _challengeProgress(AppLocalizations l, Map<String, Object?> a) => l.challengeProgress(a['progress'] ?? '', a['target'] ?? '');
+String _challengeSevenDaysDesc(AppLocalizations l, Map<String, Object?> a) => l.challengeSevenDaysDesc;
+String _challengeSevenDaysTitle(AppLocalizations l, Map<String, Object?> a) => l.challengeSevenDaysTitle;
+String _challengeStart(AppLocalizations l, Map<String, Object?> a) => l.challengeStart;
+String _challengeStarted(AppLocalizations l, Map<String, Object?> a) => l.challengeStarted;
+String _challengeStateAbandoned(AppLocalizations l, Map<String, Object?> a) => l.challengeStateAbandoned;
+String _challengeStateActive(AppLocalizations l, Map<String, Object?> a) => l.challengeStateActive;
+String _challengeStateCompleted(AppLocalizations l, Map<String, Object?> a) => l.challengeStateCompleted;
+String _challengeStateExpired(AppLocalizations l, Map<String, Object?> a) => l.challengeStateExpired;
+String _challengeStateFailed(AppLocalizations l, Map<String, Object?> a) => l.challengeStateFailed;
 String _colorBeige(AppLocalizations l, Map<String, Object?> a) => l.colorBeige;
 String _colorBlack(AppLocalizations l, Map<String, Object?> a) => l.colorBlack;
 String _colorBlue(AppLocalizations l, Map<String, Object?> a) => l.colorBlue;
@@ -1016,6 +1816,22 @@ String _colorTerracotta(AppLocalizations l, Map<String, Object?> a) => l.colorTe
 String _colorTurquoise(AppLocalizations l, Map<String, Object?> a) => l.colorTurquoise;
 String _colorWhite(AppLocalizations l, Map<String, Object?> a) => l.colorWhite;
 String _colorYellow(AppLocalizations l, Map<String, Object?> a) => l.colorYellow;
+String _coloranAddManual(AppLocalizations l, Map<String, Object?> a) => l.coloranAddManual;
+String _coloranAdded(AppLocalizations l, Map<String, Object?> a) => l.coloranAdded;
+String _coloranAlready(AppLocalizations l, Map<String, Object?> a) => l.coloranAlready;
+String _coloranDecodeFailed(AppLocalizations l, Map<String, Object?> a) => l.coloranDecodeFailed;
+String _coloranIntro(AppLocalizations l, Map<String, Object?> a) => l.coloranIntro;
+String _coloranNearest(AppLocalizations l, Map<String, Object?> a) => l.coloranNearest(a['name'] ?? '');
+String _coloranNoInference(AppLocalizations l, Map<String, Object?> a) => l.coloranNoInference;
+String _coloranPalette(AppLocalizations l, Map<String, Object?> a) => l.coloranPalette;
+String _coloranPaletteEmpty(AppLocalizations l, Map<String, Object?> a) => l.coloranPaletteEmpty;
+String _coloranPhoto(AppLocalizations l, Map<String, Object?> a) => l.coloranPhoto;
+String _coloranPhotoHelp(AppLocalizations l, Map<String, Object?> a) => l.coloranPhotoHelp;
+String _coloranPick(AppLocalizations l, Map<String, Object?> a) => l.coloranPick;
+String _coloranPickOther(AppLocalizations l, Map<String, Object?> a) => l.coloranPickOther;
+String _coloranTapHint(AppLocalizations l, Map<String, Object?> a) => l.coloranTapHint;
+String _coloranUncertain(AppLocalizations l, Map<String, Object?> a) => l.coloranUncertain;
+String _coloranUncertainty(AppLocalizations l, Map<String, Object?> a) => l.coloranUncertainty;
 String _colorfamilyBlue(AppLocalizations l, Map<String, Object?> a) => l.colorfamilyBlue;
 String _colorfamilyBrown(AppLocalizations l, Map<String, Object?> a) => l.colorfamilyBrown;
 String _colorfamilyGreen(AppLocalizations l, Map<String, Object?> a) => l.colorfamilyGreen;
@@ -1064,6 +1880,66 @@ String _commonToday(AppLocalizations l, Map<String, Object?> a) => l.commonToday
 String _commonUndo(AppLocalizations l, Map<String, Object?> a) => l.commonUndo;
 String _commonUnknown(AppLocalizations l, Map<String, Object?> a) => l.commonUnknown;
 String _commonYes(AppLocalizations l, Map<String, Object?> a) => l.commonYes;
+String _dailyAlternatives(AppLocalizations l, Map<String, Object?> a) => l.dailyAlternatives;
+String _dailyAlternativesNote(AppLocalizations l, Map<String, Object?> a) => l.dailyAlternativesNote;
+String _dailyDirtyMessage(AppLocalizations l, Map<String, Object?> a) => l.dailyDirtyMessage;
+String _dailyDirtyTitle(AppLocalizations l, Map<String, Object?> a) => l.dailyDirtyTitle;
+String _dailyNoPlan(AppLocalizations l, Map<String, Object?> a) => l.dailyNoPlan;
+String _dailyNotifBody(AppLocalizations l, Map<String, Object?> a) => l.dailyNotifBody;
+String _dailyNotifTitle(AppLocalizations l, Map<String, Object?> a) => l.dailyNotifTitle;
+String _dailyOpenDay(AppLocalizations l, Map<String, Object?> a) => l.dailyOpenDay;
+String _dailyPlan(AppLocalizations l, Map<String, Object?> a) => l.dailyPlan;
+String _dailyReminder(AppLocalizations l, Map<String, Object?> a) => l.dailyReminder;
+String _dailyReminderAt(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderAt(a['time'] ?? '');
+String _dailyReminderDenied(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderDenied;
+String _dailyReminderNote(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderNote;
+String _dailyReminderOff(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderOff;
+String _dailyReminderSet(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderSet;
+String _dailyReminderTime(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderTime;
+String _dailyReminderToggle(AppLocalizations l, Map<String, Object?> a) => l.dailyReminderToggle;
+String _dailyShowAlternatives(AppLocalizations l, Map<String, Object?> a) => l.dailyShowAlternatives;
+String _dailySuggestions(AppLocalizations l, Map<String, Object?> a) => l.dailySuggestions;
+String _dailyTomorrow(AppLocalizations l, Map<String, Object?> a) => l.dailyTomorrow;
+String _dailyWeatherConcern(AppLocalizations l, Map<String, Object?> a) => l.dailyWeatherConcern;
+String _disposalAdd(AppLocalizations l, Map<String, Object?> a) => l.disposalAdd;
+String _disposalDoneBody(AppLocalizations l, Map<String, Object?> a) => l.disposalDoneBody;
+String _disposalDoneRepairBody(AppLocalizations l, Map<String, Object?> a) => l.disposalDoneRepairBody;
+String _disposalEmpty(AppLocalizations l, Map<String, Object?> a) => l.disposalEmpty;
+String _disposalHistory(AppLocalizations l, Map<String, Object?> a) => l.disposalHistory;
+String _disposalHistoryEmpty(AppLocalizations l, Map<String, Object?> a) => l.disposalHistoryEmpty;
+String _disposalKindDiscard(AppLocalizations l, Map<String, Object?> a) => l.disposalKindDiscard;
+String _disposalKindDonate(AppLocalizations l, Map<String, Object?> a) => l.disposalKindDonate;
+String _disposalKindRepair(AppLocalizations l, Map<String, Object?> a) => l.disposalKindRepair;
+String _disposalKindSell(AppLocalizations l, Map<String, Object?> a) => l.disposalKindSell;
+String _disposalListed(AppLocalizations l, Map<String, Object?> a) => l.disposalListed;
+String _disposalLists(AppLocalizations l, Map<String, Object?> a) => l.disposalLists;
+String _disposalMarkDone(AppLocalizations l, Map<String, Object?> a) => l.disposalMarkDone;
+String _disposalNoPlatform(AppLocalizations l, Map<String, Object?> a) => l.disposalNoPlatform;
+String _disposalStatusCancelled(AppLocalizations l, Map<String, Object?> a) => l.disposalStatusCancelled;
+String _disposalStatusDone(AppLocalizations l, Map<String, Object?> a) => l.disposalStatusDone;
+String _disposalStatusListed(AppLocalizations l, Map<String, Object?> a) => l.disposalStatusListed;
+String _eventsAnniversary(AppLocalizations l, Map<String, Object?> a) => l.eventsAnniversary;
+String _eventsAnniversaryHint(AppLocalizations l, Map<String, Object?> a) => l.eventsAnniversaryHint;
+String _eventsBirthday(AppLocalizations l, Map<String, Object?> a) => l.eventsBirthday;
+String _eventsBirthdayHint(AppLocalizations l, Map<String, Object?> a) => l.eventsBirthdayHint;
+String _eventsDressActive(AppLocalizations l, Map<String, Object?> a) => l.eventsDressActive;
+String _eventsDressCasual(AppLocalizations l, Map<String, Object?> a) => l.eventsDressCasual;
+String _eventsDressFormal(AppLocalizations l, Map<String, Object?> a) => l.eventsDressFormal;
+String _eventsDressSmart(AppLocalizations l, Map<String, Object?> a) => l.eventsDressSmart;
+String _eventsEngagement(AppLocalizations l, Map<String, Object?> a) => l.eventsEngagement;
+String _eventsEngagementHint(AppLocalizations l, Map<String, Object?> a) => l.eventsEngagementHint;
+String _eventsGraduation(AppLocalizations l, Map<String, Object?> a) => l.eventsGraduation;
+String _eventsGraduationHint(AppLocalizations l, Map<String, Object?> a) => l.eventsGraduationHint;
+String _eventsIntro(AppLocalizations l, Map<String, Object?> a) => l.eventsIntro;
+String _eventsJobInterview(AppLocalizations l, Map<String, Object?> a) => l.eventsJobInterview;
+String _eventsJobInterviewHint(AppLocalizations l, Map<String, Object?> a) => l.eventsJobInterviewHint;
+String _eventsNote(AppLocalizations l, Map<String, Object?> a) => l.eventsNote;
+String _eventsPickDate(AppLocalizations l, Map<String, Object?> a) => l.eventsPickDate;
+String _eventsSchoolWork(AppLocalizations l, Map<String, Object?> a) => l.eventsSchoolWork;
+String _eventsSchoolWorkHint(AppLocalizations l, Map<String, Object?> a) => l.eventsSchoolWorkHint;
+String _eventsTitle(AppLocalizations l, Map<String, Object?> a) => l.eventsTitle;
+String _eventsWedding(AppLocalizations l, Map<String, Object?> a) => l.eventsWedding;
+String _eventsWeddingHint(AppLocalizations l, Map<String, Object?> a) => l.eventsWeddingHint;
 String _featureAuthReset(AppLocalizations l, Map<String, Object?> a) => l.featureAuthReset;
 String _featureAuthSignIn(AppLocalizations l, Map<String, Object?> a) => l.featureAuthSignIn;
 String _featureAuthSignUp(AppLocalizations l, Map<String, Object?> a) => l.featureAuthSignUp;
@@ -1132,16 +2008,15 @@ String _featureProfileSupport(AppLocalizations l, Map<String, Object?> a) => l.f
 String _featureProfileSync(AppLocalizations l, Map<String, Object?> a) => l.featureProfileSync;
 String _featureProfileSyncDesc(AppLocalizations l, Map<String, Object?> a) => l.featureProfileSyncDesc;
 String _featureShopping(AppLocalizations l, Map<String, Object?> a) => l.featureShopping;
-String _featureShoppingDesc(AppLocalizations l, Map<String, Object?> a) => l.featureShoppingDesc;
 String _featureShoppingAdd(AppLocalizations l, Map<String, Object?> a) => l.featureShoppingAdd;
 String _featureShoppingAnalyze(AppLocalizations l, Map<String, Object?> a) => l.featureShoppingAnalyze;
 String _featureShoppingAnalyzeDesc(AppLocalizations l, Map<String, Object?> a) => l.featureShoppingAnalyzeDesc;
+String _featureShoppingDesc(AppLocalizations l, Map<String, Object?> a) => l.featureShoppingDesc;
 String _featureShoppingItem(AppLocalizations l, Map<String, Object?> a) => l.featureShoppingItem;
 String _featureSpecialEvents(AppLocalizations l, Map<String, Object?> a) => l.featureSpecialEvents;
 String _featureSpecialEventsDesc(AppLocalizations l, Map<String, Object?> a) => l.featureSpecialEventsDesc;
 String _featureStyleChat(AppLocalizations l, Map<String, Object?> a) => l.featureStyleChat;
 String _featureStyleChatDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleChatDesc;
-String _featureStyleWorldDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldDesc;
 String _featureStyleWorldAdvice(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldAdvice;
 String _featureStyleWorldAdviceDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldAdviceDesc;
 String _featureStyleWorldAffiliate(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldAffiliate;
@@ -1164,6 +2039,7 @@ String _featureStyleWorldCollections(AppLocalizations l, Map<String, Object?> a)
 String _featureStyleWorldCollectionsDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldCollectionsDesc;
 String _featureStyleWorldCreator(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldCreator;
 String _featureStyleWorldCreatorDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldCreatorDesc;
+String _featureStyleWorldDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldDesc;
 String _featureStyleWorldFollowing(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldFollowing;
 String _featureStyleWorldFollowingDesc(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldFollowingDesc;
 String _featureStyleWorldLineage(AppLocalizations l, Map<String, Object?> a) => l.featureStyleWorldLineage;
@@ -1213,6 +2089,25 @@ String _featureWardrobeOptimize(AppLocalizations l, Map<String, Object?> a) => l
 String _featureWardrobeOptimizeDesc(AppLocalizations l, Map<String, Object?> a) => l.featureWardrobeOptimizeDesc;
 String _featureWelcomeAuth(AppLocalizations l, Map<String, Object?> a) => l.featureWelcomeAuth;
 String _featureWelcomeLanguage(AppLocalizations l, Map<String, Object?> a) => l.featureWelcomeLanguage;
+String _garment2Location(AppLocalizations l, Map<String, Object?> a) => l.garment2Location;
+String _garment2Material(AppLocalizations l, Map<String, Object?> a) => l.garment2Material;
+String _garment2MaterialHint(AppLocalizations l, Map<String, Object?> a) => l.garment2MaterialHint;
+String _garment2SizeSystem(AppLocalizations l, Map<String, Object?> a) => l.garment2SizeSystem;
+String _healthCOutfits(AppLocalizations l, Map<String, Object?> a) => l.healthCOutfits;
+String _healthCUnique(AppLocalizations l, Map<String, Object?> a) => l.healthCUnique;
+String _healthCUsage(AppLocalizations l, Map<String, Object?> a) => l.healthCUsage;
+String _healthCVariety(AppLocalizations l, Map<String, Object?> a) => l.healthCVariety;
+String _healthDOutfits(AppLocalizations l, Map<String, Object?> a) => l.healthDOutfits(a['count'] ?? '', a['full'] ?? '');
+String _healthDUnique(AppLocalizations l, Map<String, Object?> a) => l.healthDUnique(a['dupes'] ?? '');
+String _healthDUsage(AppLocalizations l, Map<String, Object?> a) => l.healthDUsage(a['active'] ?? '', a['worn'] ?? '');
+String _healthDUsageInsufficient(AppLocalizations l, Map<String, Object?> a) => l.healthDUsageInsufficient(a['days'] ?? '', a['minDays'] ?? '', a['minWears'] ?? '', a['wears'] ?? '');
+String _healthDVariety(AppLocalizations l, Map<String, Object?> a) => l.healthDVariety(a['families'] ?? '', a['slots'] ?? '');
+String _healthFormula(AppLocalizations l, Map<String, Object?> a) => l.healthFormula;
+String _healthNotEnough(AppLocalizations l, Map<String, Object?> a) => l.healthNotEnough(a['count'] ?? '', a['min'] ?? '');
+String _healthNotPerson(AppLocalizations l, Map<String, Object?> a) => l.healthNotPerson;
+String _healthPartial(AppLocalizations l, Map<String, Object?> a) => l.healthPartial;
+String _healthScoreLabel(AppLocalizations l, Map<String, Object?> a) => l.healthScoreLabel(a['score'] ?? '');
+String _healthTitle(AppLocalizations l, Map<String, Object?> a) => l.healthTitle;
 String _homeDayNone(AppLocalizations l, Map<String, Object?> a) => l.homeDayNone;
 String _homeGreeting(AppLocalizations l, Map<String, Object?> a) => l.homeGreeting;
 String _homeGuideBody(AppLocalizations l, Map<String, Object?> a) => l.homeGuideBody;
@@ -1234,6 +2129,105 @@ String _homeUnread(AppLocalizations l, Map<String, Object?> a) => l.homeUnread(a
 String _homeWeek(AppLocalizations l, Map<String, Object?> a) => l.homeWeek;
 String _homeWeekSummary(AppLocalizations l, Map<String, Object?> a) => l.homeWeekSummary(a['planned'] ?? '', a['worn'] ?? '');
 String _homeWorn(AppLocalizations l, Map<String, Object?> a) => l.homeWorn;
+String _importApply(AppLocalizations l, Map<String, Object?> a) => l.importApply(a['count'] ?? '');
+String _importDone(AppLocalizations l, Map<String, Object?> a) => l.importDone(a['count'] ?? '');
+String _importErrorFormat(AppLocalizations l, Map<String, Object?> a) => l.importErrorFormat;
+String _importErrorNewer(AppLocalizations l, Map<String, Object?> a) => l.importErrorNewer;
+String _importErrorNotJson(AppLocalizations l, Map<String, Object?> a) => l.importErrorNotJson;
+String _importErrorRead(AppLocalizations l, Map<String, Object?> a) => l.importErrorRead;
+String _importIntro(AppLocalizations l, Map<String, Object?> a) => l.importIntro;
+String _importInvalid(AppLocalizations l, Map<String, Object?> a) => l.importInvalid;
+String _importMissingPhotos(AppLocalizations l, Map<String, Object?> a) => l.importMissingPhotos(a['count'] ?? '');
+String _importNothing(AppLocalizations l, Map<String, Object?> a) => l.importNothing;
+String _importOnDevice(AppLocalizations l, Map<String, Object?> a) => l.importOnDevice;
+String _importPhotosNote(AppLocalizations l, Map<String, Object?> a) => l.importPhotosNote;
+String _importPickFile(AppLocalizations l, Map<String, Object?> a) => l.importPickFile;
+String _importPreview(AppLocalizations l, Map<String, Object?> a) => l.importPreview(a['source'] ?? '');
+String _importRemindersNote(AppLocalizations l, Map<String, Object?> a) => l.importRemindersNote;
+String _importSkipped(AppLocalizations l, Map<String, Object?> a) => l.importSkipped(a['count'] ?? '');
+String _importTGarments(AppLocalizations l, Map<String, Object?> a) => l.importTGarments;
+String _importTLocations(AppLocalizations l, Map<String, Object?> a) => l.importTLocations;
+String _importTOther(AppLocalizations l, Map<String, Object?> a) => l.importTOther;
+String _importTOutfits(AppLocalizations l, Map<String, Object?> a) => l.importTOutfits;
+String _importTPlans(AppLocalizations l, Map<String, Object?> a) => l.importTPlans;
+String _importTShopping(AppLocalizations l, Map<String, Object?> a) => l.importTShopping;
+String _importTWears(AppLocalizations l, Map<String, Object?> a) => l.importTWears;
+String _inspoAddPiece(AppLocalizations l, Map<String, Object?> a) => l.inspoAddPiece;
+String _inspoCategoryOnly(AppLocalizations l, Map<String, Object?> a) => l.inspoCategoryOnly;
+String _inspoConfirmPiece(AppLocalizations l, Map<String, Object?> a) => l.inspoConfirmPiece;
+String _inspoDoIHave(AppLocalizations l, Map<String, Object?> a) => l.inspoDoIHave;
+String _inspoEdit(AppLocalizations l, Map<String, Object?> a) => l.inspoEdit;
+String _inspoEmptyBody(AppLocalizations l, Map<String, Object?> a) => l.inspoEmptyBody;
+String _inspoEmptyError(AppLocalizations l, Map<String, Object?> a) => l.inspoEmptyError;
+String _inspoEmptyTitle(AppLocalizations l, Map<String, Object?> a) => l.inspoEmptyTitle;
+String _inspoHaveCount(AppLocalizations l, Map<String, Object?> a) => l.inspoHaveCount(a['have'] ?? '', a['total'] ?? '');
+String _inspoLink(AppLocalizations l, Map<String, Object?> a) => l.inspoLink;
+String _inspoMissing(AppLocalizations l, Map<String, Object?> a) => l.inspoMissing(a['count'] ?? '');
+String _inspoMissingToShopping(AppLocalizations l, Map<String, Object?> a) => l.inspoMissingToShopping;
+String _inspoNew(AppLocalizations l, Map<String, Object?> a) => l.inspoNew;
+String _inspoNoPieces(AppLocalizations l, Map<String, Object?> a) => l.inspoNoPieces;
+String _inspoNoPiecesHelp(AppLocalizations l, Map<String, Object?> a) => l.inspoNoPiecesHelp;
+String _inspoNotFound(AppLocalizations l, Map<String, Object?> a) => l.inspoNotFound;
+String _inspoNote(AppLocalizations l, Map<String, Object?> a) => l.inspoNote;
+String _inspoPhotoAdd(AppLocalizations l, Map<String, Object?> a) => l.inspoPhotoAdd;
+String _inspoPhotoChange(AppLocalizations l, Map<String, Object?> a) => l.inspoPhotoChange;
+String _inspoPhotoNote(AppLocalizations l, Map<String, Object?> a) => l.inspoPhotoNote;
+String _inspoPieces(AppLocalizations l, Map<String, Object?> a) => l.inspoPieces;
+String _inspoPiecesNote(AppLocalizations l, Map<String, Object?> a) => l.inspoPiecesNote;
+String _inspoResultComplete(AppLocalizations l, Map<String, Object?> a) => l.inspoResultComplete;
+String _inspoResultPartial(AppLocalizations l, Map<String, Object?> a) => l.inspoResultPartial(a['have'] ?? '', a['total'] ?? '');
+String _inspoShoppingNote(AppLocalizations l, Map<String, Object?> a) => l.inspoShoppingNote;
+String _inspoUntitled(AppLocalizations l, Map<String, Object?> a) => l.inspoUntitled;
+String _journalAdd(AppLocalizations l, Map<String, Object?> a) => l.journalAdd;
+String _journalDeleteMessage(AppLocalizations l, Map<String, Object?> a) => l.journalDeleteMessage;
+String _journalDeleteTitle(AppLocalizations l, Map<String, Object?> a) => l.journalDeleteTitle;
+String _journalEmptyMessage(AppLocalizations l, Map<String, Object?> a) => l.journalEmptyMessage;
+String _journalEmptyTitle(AppLocalizations l, Map<String, Object?> a) => l.journalEmptyTitle;
+String _journalFilterNone(AppLocalizations l, Map<String, Object?> a) => l.journalFilterNone;
+String _journalFilterPhoto(AppLocalizations l, Map<String, Object?> a) => l.journalFilterPhoto;
+String _journalNeedContent(AppLocalizations l, Map<String, Object?> a) => l.journalNeedContent;
+String _journalOutfitOptional(AppLocalizations l, Map<String, Object?> a) => l.journalOutfitOptional;
+String _journalPhotoCamera(AppLocalizations l, Map<String, Object?> a) => l.journalPhotoCamera;
+String _journalPhotoConfirmMessage(AppLocalizations l, Map<String, Object?> a) => l.journalPhotoConfirmMessage;
+String _journalPhotoConfirmTitle(AppLocalizations l, Map<String, Object?> a) => l.journalPhotoConfirmTitle;
+String _journalPhotoFailed(AppLocalizations l, Map<String, Object?> a) => l.journalPhotoFailed;
+String _journalPhotoGallery(AppLocalizations l, Map<String, Object?> a) => l.journalPhotoGallery;
+String _journalPhotoNote(AppLocalizations l, Map<String, Object?> a) => l.journalPhotoNote;
+String _journalPrivate(AppLocalizations l, Map<String, Object?> a) => l.journalPrivate;
+String _locationsAdd(AppLocalizations l, Map<String, Object?> a) => l.locationsAdd;
+String _locationsAll(AppLocalizations l, Map<String, Object?> a) => l.locationsAll;
+String _locationsAssign(AppLocalizations l, Map<String, Object?> a) => l.locationsAssign;
+String _locationsAssignTitle(AppLocalizations l, Map<String, Object?> a) => l.locationsAssignTitle(a['name'] ?? '');
+String _locationsAssigned(AppLocalizations l, Map<String, Object?> a) => l.locationsAssigned(a['count'] ?? '');
+String _locationsDefault(AppLocalizations l, Map<String, Object?> a) => l.locationsDefault;
+String _locationsDeleteBody(AppLocalizations l, Map<String, Object?> a) => l.locationsDeleteBody(a['count'] ?? '', a['target'] ?? '');
+String _locationsDeleteTitle(AppLocalizations l, Map<String, Object?> a) => l.locationsDeleteTitle;
+String _locationsDeleted(AppLocalizations l, Map<String, Object?> a) => l.locationsDeleted(a['count'] ?? '');
+String _locationsIntro(AppLocalizations l, Map<String, Object?> a) => l.locationsIntro;
+String _locationsKindCloset(AppLocalizations l, Map<String, Object?> a) => l.locationsKindCloset;
+String _locationsKindHome(AppLocalizations l, Map<String, Object?> a) => l.locationsKindHome;
+String _locationsKindStorage(AppLocalizations l, Map<String, Object?> a) => l.locationsKindStorage;
+String _locationsMoveDown(AppLocalizations l, Map<String, Object?> a) => l.locationsMoveDown;
+String _locationsMoveUp(AppLocalizations l, Map<String, Object?> a) => l.locationsMoveUp;
+String _locationsName(AppLocalizations l, Map<String, Object?> a) => l.locationsName;
+String _locationsShowInWardrobe(AppLocalizations l, Map<String, Object?> a) => l.locationsShowInWardrobe;
+String _moodBold(AppLocalizations l, Map<String, Object?> a) => l.moodBold;
+String _moodBoldDesc(AppLocalizations l, Map<String, Object?> a) => l.moodBoldDesc;
+String _moodClassic(AppLocalizations l, Map<String, Object?> a) => l.moodClassic;
+String _moodClassicDesc(AppLocalizations l, Map<String, Object?> a) => l.moodClassicDesc;
+String _moodEnergetic(AppLocalizations l, Map<String, Object?> a) => l.moodEnergetic;
+String _moodEnergeticDesc(AppLocalizations l, Map<String, Object?> a) => l.moodEnergeticDesc;
+String _moodIntro(AppLocalizations l, Map<String, Object?> a) => l.moodIntro;
+String _moodMinimal(AppLocalizations l, Map<String, Object?> a) => l.moodMinimal;
+String _moodMinimalDesc(AppLocalizations l, Map<String, Object?> a) => l.moodMinimalDesc;
+String _moodNote(AppLocalizations l, Map<String, Object?> a) => l.moodNote;
+String _moodRelaxed(AppLocalizations l, Map<String, Object?> a) => l.moodRelaxed;
+String _moodRelaxedDesc(AppLocalizations l, Map<String, Object?> a) => l.moodRelaxedDesc;
+String _moodRomantic(AppLocalizations l, Map<String, Object?> a) => l.moodRomantic;
+String _moodRomanticDesc(AppLocalizations l, Map<String, Object?> a) => l.moodRomanticDesc;
+String _moodSporty(AppLocalizations l, Map<String, Object?> a) => l.moodSporty;
+String _moodSportyDesc(AppLocalizations l, Map<String, Object?> a) => l.moodSportyDesc;
+String _moodTitle(AppLocalizations l, Map<String, Object?> a) => l.moodTitle;
 String _notifClear(AppLocalizations l, Map<String, Object?> a) => l.notifClear;
 String _notifClearConfirm(AppLocalizations l, Map<String, Object?> a) => l.notifClearConfirm;
 String _notifEmptyBody(AppLocalizations l, Map<String, Object?> a) => l.notifEmptyBody;
@@ -1267,6 +2261,17 @@ String _onbStart(AppLocalizations l, Map<String, Object?> a) => l.onbStart;
 String _onbStyleGender(AppLocalizations l, Map<String, Object?> a) => l.onbStyleGender;
 String _onbStyleGenderNote(AppLocalizations l, Map<String, Object?> a) => l.onbStyleGenderNote;
 String _onbStyleIntro(AppLocalizations l, Map<String, Object?> a) => l.onbStyleIntro;
+String _optimizeDays(AppLocalizations l, Map<String, Object?> a) => l.optimizeDays;
+String _optimizeInsufficient(AppLocalizations l, Map<String, Object?> a) => l.optimizeInsufficient(a['days'] ?? '', a['threshold'] ?? '');
+String _optimizeIntro(AppLocalizations l, Map<String, Object?> a) => l.optimizeIntro;
+String _optimizeLastWorn(AppLocalizations l, Map<String, Object?> a) => l.optimizeLastWorn(a['date'] ?? '', a['days'] ?? '');
+String _optimizeNeverWorn(AppLocalizations l, Map<String, Object?> a) => l.optimizeNeverWorn(a['days'] ?? '');
+String _optimizeNotAnOrder(AppLocalizations l, Map<String, Object?> a) => l.optimizeNotAnOrder;
+String _optimizeThreshold(AppLocalizations l, Map<String, Object?> a) => l.optimizeThreshold(a['days'] ?? '');
+String _optimizeThresholdCustom(AppLocalizations l, Map<String, Object?> a) => l.optimizeThresholdCustom;
+String _optimizeTooNew(AppLocalizations l, Map<String, Object?> a) => l.optimizeTooNew(a['count'] ?? '');
+String _optimizeUnusedSummary(AppLocalizations l, Map<String, Object?> a) => l.optimizeUnusedSummary(a['count'] ?? '', a['days'] ?? '');
+String _optimizeUnusedTitle(AppLocalizations l, Map<String, Object?> a) => l.optimizeUnusedTitle;
 String _outfitAddAccessory(AppLocalizations l, Map<String, Object?> a) => l.outfitAddAccessory;
 String _outfitChoose(AppLocalizations l, Map<String, Object?> a) => l.outfitChoose;
 String _outfitCopy(AppLocalizations l, Map<String, Object?> a) => l.outfitCopy;
@@ -1303,12 +2308,22 @@ String _outfitWarningNotClean(AppLocalizations l, Map<String, Object?> a) => l.o
 String _outfitWornToday(AppLocalizations l, Map<String, Object?> a) => l.outfitWornToday;
 String _outfitWornTodayDone(AppLocalizations l, Map<String, Object?> a) => l.outfitWornTodayDone;
 String _outfitWornTodayUndo(AppLocalizations l, Map<String, Object?> a) => l.outfitWornTodayUndo;
+String _outfitsEmptyFavTitle(AppLocalizations l, Map<String, Object?> a) => l.outfitsEmptyFavTitle;
 String _outfitsEmptyMessage(AppLocalizations l, Map<String, Object?> a) => l.outfitsEmptyMessage;
 String _outfitsEmptyTitle(AppLocalizations l, Map<String, Object?> a) => l.outfitsEmptyTitle;
-String _outfitsEmptyFavTitle(AppLocalizations l, Map<String, Object?> a) => l.outfitsEmptyFavTitle;
 String _outfitsModes(AppLocalizations l, Map<String, Object?> a) => l.outfitsModes;
 String _outfitsMoreModes(AppLocalizations l, Map<String, Object?> a) => l.outfitsMoreModes;
 String _outfitsSaved(AppLocalizations l, Map<String, Object?> a) => l.outfitsSaved;
+String _packingEssCharger(AppLocalizations l, Map<String, Object?> a) => l.packingEssCharger;
+String _packingEssGloves(AppLocalizations l, Map<String, Object?> a) => l.packingEssGloves;
+String _packingEssRainLayer(AppLocalizations l, Map<String, Object?> a) => l.packingEssRainLayer;
+String _packingEssSleepwear(AppLocalizations l, Map<String, Object?> a) => l.packingEssSleepwear;
+String _packingEssSocks(AppLocalizations l, Map<String, Object?> a) => l.packingEssSocks;
+String _packingEssSwimwear(AppLocalizations l, Map<String, Object?> a) => l.packingEssSwimwear;
+String _packingEssThermal(AppLocalizations l, Map<String, Object?> a) => l.packingEssThermal;
+String _packingEssToiletries(AppLocalizations l, Map<String, Object?> a) => l.packingEssToiletries;
+String _packingEssUmbrella(AppLocalizations l, Map<String, Object?> a) => l.packingEssUmbrella;
+String _packingEssUnderwear(AppLocalizations l, Map<String, Object?> a) => l.packingEssUnderwear;
 String _patternChecked(AppLocalizations l, Map<String, Object?> a) => l.patternChecked;
 String _patternDotted(AppLocalizations l, Map<String, Object?> a) => l.patternDotted;
 String _patternFloral(AppLocalizations l, Map<String, Object?> a) => l.patternFloral;
@@ -1327,6 +2342,9 @@ String _permNotifications(AppLocalizations l, Map<String, Object?> a) => l.permN
 String _permNotificationsBody(AppLocalizations l, Map<String, Object?> a) => l.permNotificationsBody;
 String _permPhotos(AppLocalizations l, Map<String, Object?> a) => l.permPhotos;
 String _permPhotosBody(AppLocalizations l, Map<String, Object?> a) => l.permPhotosBody;
+String _pickerEmpty(AppLocalizations l, Map<String, Object?> a) => l.pickerEmpty;
+String _pickerMax(AppLocalizations l, Map<String, Object?> a) => l.pickerMax(a['count'] ?? '');
+String _pickerSelected(AppLocalizations l, Map<String, Object?> a) => l.pickerSelected(a['count'] ?? '');
 String _privacyAccountBody(AppLocalizations l, Map<String, Object?> a) => l.privacyAccountBody;
 String _privacyAccountTitle(AppLocalizations l, Map<String, Object?> a) => l.privacyAccountTitle;
 String _privacyAiBody(AppLocalizations l, Map<String, Object?> a) => l.privacyAiBody;
@@ -1417,6 +2435,7 @@ String _settingsDensityDetailedDesc(AppLocalizations l, Map<String, Object?> a) 
 String _settingsDensitySimple(AppLocalizations l, Map<String, Object?> a) => l.settingsDensitySimple;
 String _settingsDensitySimpleDesc(AppLocalizations l, Map<String, Object?> a) => l.settingsDensitySimpleDesc;
 String _settingsLanguage(AppLocalizations l, Map<String, Object?> a) => l.settingsLanguage;
+String _settingsLanguageSystem(AppLocalizations l, Map<String, Object?> a) => l.settingsLanguageSystem;
 String _settingsLook(AppLocalizations l, Map<String, Object?> a) => l.settingsLook;
 String _settingsLookFeminine(AppLocalizations l, Map<String, Object?> a) => l.settingsLookFeminine;
 String _settingsLookMasculine(AppLocalizations l, Map<String, Object?> a) => l.settingsLookMasculine;
@@ -1460,6 +2479,33 @@ String _shopPriority3(AppLocalizations l, Map<String, Object?> a) => l.shopPrior
 String _shopToBuy(AppLocalizations l, Map<String, Object?> a) => l.shopToBuy(a['count'] ?? '');
 String _shopToCloset(AppLocalizations l, Map<String, Object?> a) => l.shopToCloset;
 String _shopTransferred(AppLocalizations l, Map<String, Object?> a) => l.shopTransferred;
+String _sizesAddBrand(AppLocalizations l, Map<String, Object?> a) => l.sizesAddBrand;
+String _sizesBrand(AppLocalizations l, Map<String, Object?> a) => l.sizesBrand;
+String _sizesCategory(AppLocalizations l, Map<String, Object?> a) => l.sizesCategory;
+String _sizesFit(AppLocalizations l, Map<String, Object?> a) => l.sizesFit;
+String _sizesFitGood(AppLocalizations l, Map<String, Object?> a) => l.sizesFitGood;
+String _sizesFitLarge(AppLocalizations l, Map<String, Object?> a) => l.sizesFitLarge;
+String _sizesFitSmall(AppLocalizations l, Map<String, Object?> a) => l.sizesFitSmall;
+String _sizesHistory(AppLocalizations l, Map<String, Object?> a) => l.sizesHistory;
+String _sizesHistoryEmpty(AppLocalizations l, Map<String, Object?> a) => l.sizesHistoryEmpty;
+String _sizesIntro(AppLocalizations l, Map<String, Object?> a) => l.sizesIntro;
+String _sizesInvalid(AppLocalizations l, Map<String, Object?> a) => l.sizesInvalid;
+String _sizesMChest(AppLocalizations l, Map<String, Object?> a) => l.sizesMChest;
+String _sizesMFoot(AppLocalizations l, Map<String, Object?> a) => l.sizesMFoot;
+String _sizesMHeight(AppLocalizations l, Map<String, Object?> a) => l.sizesMHeight;
+String _sizesMHips(AppLocalizations l, Map<String, Object?> a) => l.sizesMHips;
+String _sizesMInseam(AppLocalizations l, Map<String, Object?> a) => l.sizesMInseam;
+String _sizesMShoulder(AppLocalizations l, Map<String, Object?> a) => l.sizesMShoulder;
+String _sizesMWaist(AppLocalizations l, Map<String, Object?> a) => l.sizesMWaist;
+String _sizesMeasurements(AppLocalizations l, Map<String, Object?> a) => l.sizesMeasurements;
+String _sizesMeasurementsOptional(AppLocalizations l, Map<String, Object?> a) => l.sizesMeasurementsOptional;
+String _sizesNoGuarantee(AppLocalizations l, Map<String, Object?> a) => l.sizesNoGuarantee;
+String _sizesNotSet(AppLocalizations l, Map<String, Object?> a) => l.sizesNotSet;
+String _sizesSize(AppLocalizations l, Map<String, Object?> a) => l.sizesSize;
+String _sizesSizeHint(AppLocalizations l, Map<String, Object?> a) => l.sizesSizeHint;
+String _sizesSystem(AppLocalizations l, Map<String, Object?> a) => l.sizesSystem;
+String _sizesUsual(AppLocalizations l, Map<String, Object?> a) => l.sizesUsual;
+String _sizesUsualNone(AppLocalizations l, Map<String, Object?> a) => l.sizesUsualNone;
 String _slotAccessory(AppLocalizations l, Map<String, Object?> a) => l.slotAccessory;
 String _slotBottom(AppLocalizations l, Map<String, Object?> a) => l.slotBottom;
 String _slotOnePiece(AppLocalizations l, Map<String, Object?> a) => l.slotOnePiece;
@@ -1476,6 +2522,17 @@ String _statePermissionAllow(AppLocalizations l, Map<String, Object?> a) => l.st
 String _statePermissionTitle(AppLocalizations l, Map<String, Object?> a) => l.statePermissionTitle;
 String _stateUnavailableMessage(AppLocalizations l, Map<String, Object?> a) => l.stateUnavailableMessage;
 String _stateUnavailableTitle(AppLocalizations l, Map<String, Object?> a) => l.stateUnavailableTitle;
+String _stats2ByCategory(AppLocalizations l, Map<String, Object?> a) => l.stats2ByCategory;
+String _stats2ByColor(AppLocalizations l, Map<String, Object?> a) => l.stats2ByColor;
+String _stats2CostPerWear(AppLocalizations l, Map<String, Object?> a) => l.stats2CostPerWear;
+String _stats2CpwAvg(AppLocalizations l, Map<String, Object?> a) => l.stats2CpwAvg(a['value'] ?? '');
+String _stats2CpwNone(AppLocalizations l, Map<String, Object?> a) => l.stats2CpwNone;
+String _stats2CpwNote(AppLocalizations l, Map<String, Object?> a) => l.stats2CpwNote(a['priced'] ?? '', a['total'] ?? '');
+String _stats2DataNote(AppLocalizations l, Map<String, Object?> a) => l.stats2DataNote;
+String _stats2Monthly(AppLocalizations l, Map<String, Object?> a) => l.stats2Monthly;
+String _stats2MostUsed(AppLocalizations l, Map<String, Object?> a) => l.stats2MostUsed;
+String _stats2NoWears(AppLocalizations l, Map<String, Object?> a) => l.stats2NoWears;
+String _stats2Yearly(AppLocalizations l, Map<String, Object?> a) => l.stats2Yearly;
 String _statsAvgCpw(AppLocalizations l, Map<String, Object?> a) => l.statsAvgCpw;
 String _statsByCategory(AppLocalizations l, Map<String, Object?> a) => l.statsByCategory;
 String _statsByStatus(AppLocalizations l, Map<String, Object?> a) => l.statsByStatus;
@@ -1499,6 +2556,121 @@ String _statusClean(AppLocalizations l, Map<String, Object?> a) => l.statusClean
 String _statusDirty(AppLocalizations l, Map<String, Object?> a) => l.statusDirty;
 String _statusLaundry(AppLocalizations l, Map<String, Object?> a) => l.statusLaundry;
 String _statusRepair(AppLocalizations l, Map<String, Object?> a) => l.statusRepair;
+String _style2AvoidedColors(AppLocalizations l, Map<String, Object?> a) => l.style2AvoidedColors;
+String _style2AvoidedColorsHint(AppLocalizations l, Map<String, Object?> a) => l.style2AvoidedColorsHint;
+String _style2AvoidedMaterials(AppLocalizations l, Map<String, Object?> a) => l.style2AvoidedMaterials;
+String _style2City(AppLocalizations l, Map<String, Object?> a) => l.style2City;
+String _style2CityHint(AppLocalizations l, Map<String, Object?> a) => l.style2CityHint;
+String _style2EditBasic(AppLocalizations l, Map<String, Object?> a) => l.style2EditBasic;
+String _style2FavMaterials(AppLocalizations l, Map<String, Object?> a) => l.style2FavMaterials;
+String _style2Intro(AppLocalizations l, Map<String, Object?> a) => l.style2Intro;
+String _style2Learning(AppLocalizations l, Map<String, Object?> a) => l.style2Learning;
+String _style2LearningCount(AppLocalizations l, Map<String, Object?> a) => l.style2LearningCount(a['n'] ?? '');
+String _style2LearningDesc(AppLocalizations l, Map<String, Object?> a) => l.style2LearningDesc;
+String _style2LearningToggle(AppLocalizations l, Map<String, Object?> a) => l.style2LearningToggle;
+String _style2LengthUnit(AppLocalizations l, Map<String, Object?> a) => l.style2LengthUnit;
+String _style2MaterialCashmere(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialCashmere;
+String _style2MaterialCotton(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialCotton;
+String _style2MaterialDenim(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialDenim;
+String _style2MaterialFleece(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialFleece;
+String _style2MaterialKnit(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialKnit;
+String _style2MaterialLeather(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialLeather;
+String _style2MaterialLinen(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialLinen;
+String _style2MaterialNylon(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialNylon;
+String _style2MaterialPolyester(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialPolyester;
+String _style2MaterialSilk(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialSilk;
+String _style2MaterialSuede(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialSuede;
+String _style2MaterialSyntheticLeather(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialSyntheticLeather;
+String _style2MaterialViscose(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialViscose;
+String _style2MaterialWool(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialWool;
+String _style2MaterialsNote(AppLocalizations l, Map<String, Object?> a) => l.style2MaterialsNote;
+String _style2Reset(AppLocalizations l, Map<String, Object?> a) => l.style2Reset;
+String _style2ResetConfirm(AppLocalizations l, Map<String, Object?> a) => l.style2ResetConfirm;
+String _style2ResetDone(AppLocalizations l, Map<String, Object?> a) => l.style2ResetDone;
+String _style2ResetMessage(AppLocalizations l, Map<String, Object?> a) => l.style2ResetMessage;
+String _style2SizeSystem(AppLocalizations l, Map<String, Object?> a) => l.style2SizeSystem;
+String _style2Strictness(AppLocalizations l, Map<String, Object?> a) => l.style2Strictness;
+String _style2StrictnessRelaxed(AppLocalizations l, Map<String, Object?> a) => l.style2StrictnessRelaxed;
+String _style2StrictnessRelaxedDesc(AppLocalizations l, Map<String, Object?> a) => l.style2StrictnessRelaxedDesc;
+String _style2StrictnessStrict(AppLocalizations l, Map<String, Object?> a) => l.style2StrictnessStrict;
+String _style2StrictnessStrictDesc(AppLocalizations l, Map<String, Object?> a) => l.style2StrictnessStrictDesc;
+String _style2TempUnit(AppLocalizations l, Map<String, Object?> a) => l.style2TempUnit;
+String _style2UnitC(AppLocalizations l, Map<String, Object?> a) => l.style2UnitC;
+String _style2UnitCm(AppLocalizations l, Map<String, Object?> a) => l.style2UnitCm;
+String _style2UnitF(AppLocalizations l, Map<String, Object?> a) => l.style2UnitF;
+String _style2UnitIn(AppLocalizations l, Map<String, Object?> a) => l.style2UnitIn;
+String _style2UnitKg(AppLocalizations l, Map<String, Object?> a) => l.style2UnitKg;
+String _style2UnitLb(AppLocalizations l, Map<String, Object?> a) => l.style2UnitLb;
+String _style2Units(AppLocalizations l, Map<String, Object?> a) => l.style2Units;
+String _style2WeightUnit(AppLocalizations l, Map<String, Object?> a) => l.style2WeightUnit;
+String _suggest2Disclaimer(AppLocalizations l, Map<String, Object?> a) => l.suggest2Disclaimer;
+String _suggest2Dislike(AppLocalizations l, Map<String, Object?> a) => l.suggest2Dislike;
+String _suggest2FeedbackDisliked(AppLocalizations l, Map<String, Object?> a) => l.suggest2FeedbackDisliked;
+String _suggest2FeedbackLearningOff(AppLocalizations l, Map<String, Object?> a) => l.suggest2FeedbackLearningOff;
+String _suggest2FeedbackLiked(AppLocalizations l, Map<String, Object?> a) => l.suggest2FeedbackLiked;
+String _suggest2Intro(AppLocalizations l, Map<String, Object?> a) => l.suggest2Intro;
+String _suggest2Like(AppLocalizations l, Map<String, Object?> a) => l.suggest2Like;
+String _suggest2Lock(AppLocalizations l, Map<String, Object?> a) => l.suggest2Lock;
+String _suggest2LockPick(AppLocalizations l, Map<String, Object?> a) => l.suggest2LockPick;
+String _suggest2Locked(AppLocalizations l, Map<String, Object?> a) => l.suggest2Locked;
+String _suggest2MissingFiltered(AppLocalizations l, Map<String, Object?> a) => l.suggest2MissingFiltered(a['slot'] ?? '');
+String _suggest2MissingLockBodyConflict(AppLocalizations l, Map<String, Object?> a) => l.suggest2MissingLockBodyConflict;
+String _suggest2MissingLockConflict(AppLocalizations l, Map<String, Object?> a) => l.suggest2MissingLockConflict(a['slot'] ?? '');
+String _suggest2MissingNoMore(AppLocalizations l, Map<String, Object?> a) => l.suggest2MissingNoMore;
+String _suggest2More(AppLocalizations l, Map<String, Object?> a) => l.suggest2More;
+String _suggest2OneFiveCount(AppLocalizations l, Map<String, Object?> a) => l.suggest2OneFiveCount(a['n'] ?? '');
+String _suggest2OneFiveFewer(AppLocalizations l, Map<String, Object?> a) => l.suggest2OneFiveFewer;
+String _suggest2OneFiveIntro(AppLocalizations l, Map<String, Object?> a) => l.suggest2OneFiveIntro;
+String _suggest2OneFivePick(AppLocalizations l, Map<String, Object?> a) => l.suggest2OneFivePick;
+String _suggest2ReasonColor(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonColor;
+String _suggest2ReasonComfort(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonComfort;
+String _suggest2ReasonOccasion(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonOccasion;
+String _suggest2ReasonOther(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonOther;
+String _suggest2ReasonStyle(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonStyle;
+String _suggest2ReasonTitle(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonTitle;
+String _suggest2ReasonWeather(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReasonWeather;
+String _suggest2RefreshIntro(AppLocalizations l, Map<String, Object?> a) => l.suggest2RefreshIntro;
+String _suggest2RefreshNone(AppLocalizations l, Map<String, Object?> a) => l.suggest2RefreshNone;
+String _suggest2RefreshSaveVariant(AppLocalizations l, Map<String, Object?> a) => l.suggest2RefreshSaveVariant;
+String _suggest2ReplaceIntro(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceIntro;
+String _suggest2ReplaceNone(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceNone;
+String _suggest2ReplacePiece(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplacePiece;
+String _suggest2ReplaceRemoved(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceRemoved;
+String _suggest2ReplaceResult(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceResult;
+String _suggest2ReplaceSaveNew(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceSaveNew;
+String _suggest2ReplaceTitle(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceTitle(a['slot'] ?? '');
+String _suggest2ReplaceUpdate(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceUpdate;
+String _suggest2ReplaceUpdateMsg(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceUpdateMsg;
+String _suggest2ReplaceWhich(AppLocalizations l, Map<String, Object?> a) => l.suggest2ReplaceWhich;
+String _suggest2Restart(AppLocalizations l, Map<String, Object?> a) => l.suggest2Restart;
+String _suggest2ScoreAvoidedColor(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreAvoidedColor;
+String _suggest2ScoreAvoidedColorLocked(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreAvoidedColorLocked;
+String _suggest2ScoreAvoidedMaterial(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreAvoidedMaterial;
+String _suggest2ScoreDressCode(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreDressCode(a['code'] ?? '', a['event'] ?? '');
+String _suggest2ScoreFavColor(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreFavColor;
+String _suggest2ScoreFavMaterial(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreFavMaterial;
+String _suggest2ScoreFavorites(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreFavorites;
+String _suggest2ScoreLabel(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreLabel(a['score'] ?? '');
+String _suggest2ScoreLearned(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreLearned;
+String _suggest2ScoreLikedBefore(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreLikedBefore;
+String _suggest2ScoreMood(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreMood(a['mood'] ?? '');
+String _suggest2ScoreNote(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreNote;
+String _suggest2ScoreOccasionMismatch(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreOccasionMismatch(a['occasion'] ?? '');
+String _suggest2ScoreRecentRepeat(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreRecentRepeat;
+String _suggest2ScoreRotation(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreRotation(a['n'] ?? '');
+String _suggest2ScoreStyle(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreStyle;
+String _suggest2ScoreWeatherHeavy(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherHeavy;
+String _suggest2ScoreWeatherLight(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherLight;
+String _suggest2ScoreWeatherNoOuter(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherNoOuter;
+String _suggest2ScoreWeatherOuter(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherOuter;
+String _suggest2ScoreWeatherWarm(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherWarm;
+String _suggest2ScoreWeatherWetBad(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherWetBad;
+String _suggest2ScoreWeatherWetGood(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherWetGood;
+String _suggest2ScoreWeatherWindy(AppLocalizations l, Map<String, Object?> a) => l.suggest2ScoreWeatherWindy;
+String _suggest2Unlock(AppLocalizations l, Map<String, Object?> a) => l.suggest2Unlock;
+String _suggest2ValidCount(AppLocalizations l, Map<String, Object?> a) => l.suggest2ValidCount(a['n'] ?? '');
+String _suggest2WarnNoOuter(AppLocalizations l, Map<String, Object?> a) => l.suggest2WarnNoOuter;
+String _suggest2WhyScore(AppLocalizations l, Map<String, Object?> a) => l.suggest2WhyScore;
 String _suggestAdvancedModes(AppLocalizations l, Map<String, Object?> a) => l.suggestAdvancedModes;
 String _suggestAnchorClear(AppLocalizations l, Map<String, Object?> a) => l.suggestAnchorClear;
 String _suggestAnchorPick(AppLocalizations l, Map<String, Object?> a) => l.suggestAnchorPick;
@@ -1559,6 +2731,78 @@ String _tabOutfits(AppLocalizations l, Map<String, Object?> a) => l.tabOutfits;
 String _tabProfile(AppLocalizations l, Map<String, Object?> a) => l.tabProfile;
 String _tabStyleWorld(AppLocalizations l, Map<String, Object?> a) => l.tabStyleWorld;
 String _tabWardrobe(AppLocalizations l, Map<String, Object?> a) => l.tabWardrobe;
+String _travelAddItem(AppLocalizations l, Map<String, Object?> a) => l.travelAddItem;
+String _travelChecklist(AppLocalizations l, Map<String, Object?> a) => l.travelChecklist(a['packed'] ?? '', a['total'] ?? '');
+String _travelCreatePlan(AppLocalizations l, Map<String, Object?> a) => l.travelCreatePlan;
+String _travelDays(AppLocalizations l, Map<String, Object?> a) => l.travelDays(a['count'] ?? '');
+String _travelDecrease(AppLocalizations l, Map<String, Object?> a) => l.travelDecrease;
+String _travelDestination(AppLocalizations l, Map<String, Object?> a) => l.travelDestination;
+String _travelEdit(AppLocalizations l, Map<String, Object?> a) => l.travelEdit;
+String _travelEmptyBody(AppLocalizations l, Map<String, Object?> a) => l.travelEmptyBody;
+String _travelEmptyTitle(AppLocalizations l, Map<String, Object?> a) => l.travelEmptyTitle;
+String _travelEvents(AppLocalizations l, Map<String, Object?> a) => l.travelEvents;
+String _travelFewPieces(AppLocalizations l, Map<String, Object?> a) => l.travelFewPieces;
+String _travelFewPiecesHelp(AppLocalizations l, Map<String, Object?> a) => l.travelFewPiecesHelp;
+String _travelGarmentRemoved(AppLocalizations l, Map<String, Object?> a) => l.travelGarmentRemoved;
+String _travelIncrease(AppLocalizations l, Map<String, Object?> a) => l.travelIncrease;
+String _travelItemName(AppLocalizations l, Map<String, Object?> a) => l.travelItemName;
+String _travelKind(AppLocalizations l, Map<String, Object?> a) => l.travelKind;
+String _travelKindBeach(AppLocalizations l, Map<String, Object?> a) => l.travelKindBeach;
+String _travelKindBusiness(AppLocalizations l, Map<String, Object?> a) => l.travelKindBusiness;
+String _travelKindCamping(AppLocalizations l, Map<String, Object?> a) => l.travelKindCamping;
+String _travelKindCity(AppLocalizations l, Map<String, Object?> a) => l.travelKindCity;
+String _travelKindSki(AppLocalizations l, Map<String, Object?> a) => l.travelKindSki;
+String _travelLaundry(AppLocalizations l, Map<String, Object?> a) => l.travelLaundry;
+String _travelLaundryHelp(AppLocalizations l, Map<String, Object?> a) => l.travelLaundryHelp(a['days'] ?? '');
+String _travelLimitInvalid(AppLocalizations l, Map<String, Object?> a) => l.travelLimitInvalid;
+String _travelLuggageLimit(AppLocalizations l, Map<String, Object?> a) => l.travelLuggageLimit;
+String _travelLuggageLimitNote(AppLocalizations l, Map<String, Object?> a) => l.travelLuggageLimitNote;
+String _travelMaxTemp(AppLocalizations l, Map<String, Object?> a) => l.travelMaxTemp;
+String _travelMinTemp(AppLocalizations l, Map<String, Object?> a) => l.travelMinTemp;
+String _travelMissingAdded(AppLocalizations l, Map<String, Object?> a) => l.travelMissingAdded(a['count'] ?? '');
+String _travelMissingTitle(AppLocalizations l, Map<String, Object?> a) => l.travelMissingTitle;
+String _travelMissingToShopping(AppLocalizations l, Map<String, Object?> a) => l.travelMissingToShopping;
+String _travelName(AppLocalizations l, Map<String, Object?> a) => l.travelName;
+String _travelNew(AppLocalizations l, Map<String, Object?> a) => l.travelNew;
+String _travelNoWeather(AppLocalizations l, Map<String, Object?> a) => l.travelNoWeather;
+String _travelNotFound(AppLocalizations l, Map<String, Object?> a) => l.travelNotFound;
+String _travelPacked(AppLocalizations l, Map<String, Object?> a) => l.travelPacked;
+String _travelPast(AppLocalizations l, Map<String, Object?> a) => l.travelPast;
+String _travelPlan(AppLocalizations l, Map<String, Object?> a) => l.travelPlan;
+String _travelPlanNone(AppLocalizations l, Map<String, Object?> a) => l.travelPlanNone;
+String _travelQuantity(AppLocalizations l, Map<String, Object?> a) => l.travelQuantity;
+String _travelRain(AppLocalizations l, Map<String, Object?> a) => l.travelRain;
+String _travelRegenerate(AppLocalizations l, Map<String, Object?> a) => l.travelRegenerate;
+String _travelRegenerated(AppLocalizations l, Map<String, Object?> a) => l.travelRegenerated;
+String _travelReturn(AppLocalizations l, Map<String, Object?> a) => l.travelReturn;
+String _travelReturnConfirm(AppLocalizations l, Map<String, Object?> a) => l.travelReturnConfirm(a['count'] ?? '');
+String _travelReturnDone(AppLocalizations l, Map<String, Object?> a) => l.travelReturnDone(a['count'] ?? '');
+String _travelReturnIntro(AppLocalizations l, Map<String, Object?> a) => l.travelReturnIntro;
+String _travelReturnNothing(AppLocalizations l, Map<String, Object?> a) => l.travelReturnNothing;
+String _travelReturned(AppLocalizations l, Map<String, Object?> a) => l.travelReturned;
+String _travelReturnedNote(AppLocalizations l, Map<String, Object?> a) => l.travelReturnedNote(a['count'] ?? '');
+String _travelSetWeight(AppLocalizations l, Map<String, Object?> a) => l.travelSetWeight;
+String _travelShare(AppLocalizations l, Map<String, Object?> a) => l.travelShare;
+String _travelShareChecklist(AppLocalizations l, Map<String, Object?> a) => l.travelShareChecklist;
+String _travelShareCopy(AppLocalizations l, Map<String, Object?> a) => l.travelShareCopy;
+String _travelShareNote(AppLocalizations l, Map<String, Object?> a) => l.travelShareNote;
+String _travelSharePreview(AppLocalizations l, Map<String, Object?> a) => l.travelSharePreview;
+String _travelTempInvalid(AppLocalizations l, Map<String, Object?> a) => l.travelTempInvalid;
+String _travelUpcoming(AppLocalizations l, Map<String, Object?> a) => l.travelUpcoming;
+String _travelWeather(AppLocalizations l, Map<String, Object?> a) => l.travelWeather;
+String _travelWeatherManual(AppLocalizations l, Map<String, Object?> a) => l.travelWeatherManual;
+String _travelWeatherSummary(AppLocalizations l, Map<String, Object?> a) => l.travelWeatherSummary(a['max'] ?? '', a['min'] ?? '', a['season'] ?? '');
+String _travelWeight(AppLocalizations l, Map<String, Object?> a) => l.travelWeight;
+String _travelWeightBlankUnknown(AppLocalizations l, Map<String, Object?> a) => l.travelWeightBlankUnknown;
+String _travelWeightG(AppLocalizations l, Map<String, Object?> a) => l.travelWeightG;
+String _travelWeightKnown(AppLocalizations l, Map<String, Object?> a) => l.travelWeightKnown(a['kg'] ?? '');
+String _travelWeightMissing(AppLocalizations l, Map<String, Object?> a) => l.travelWeightMissing(a['count'] ?? '', a['total'] ?? '');
+String _travelWeightNote(AppLocalizations l, Map<String, Object?> a) => l.travelWeightNote;
+String _travelWeightOver(AppLocalizations l, Map<String, Object?> a) => l.travelWeightOver(a['limit'] ?? '');
+String _travelWeightUncertain(AppLocalizations l, Map<String, Object?> a) => l.travelWeightUncertain(a['limit'] ?? '');
+String _travelWeightUnknown(AppLocalizations l, Map<String, Object?> a) => l.travelWeightUnknown;
+String _travelWeightWithin(AppLocalizations l, Map<String, Object?> a) => l.travelWeightWithin(a['limit'] ?? '');
+String _travelWind(AppLocalizations l, Map<String, Object?> a) => l.travelWind;
 String _wardrobeAddBatchHint(AppLocalizations l, Map<String, Object?> a) => l.wardrobeAddBatchHint;
 String _wardrobeAddCamera(AppLocalizations l, Map<String, Object?> a) => l.wardrobeAddCamera;
 String _wardrobeAddChooseSource(AppLocalizations l, Map<String, Object?> a) => l.wardrobeAddChooseSource;
@@ -1681,4 +2925,42 @@ String _wardrobeSuggestColors(AppLocalizations l, Map<String, Object?> a) => l.w
 String _wardrobeSuggestNone(AppLocalizations l, Map<String, Object?> a) => l.wardrobeSuggestNone;
 String _wardrobeTools(AppLocalizations l, Map<String, Object?> a) => l.wardrobeTools;
 String _wardrobeUnarchive(AppLocalizations l, Map<String, Object?> a) => l.wardrobeUnarchive;
-String _settingsLanguageSystem(AppLocalizations l, Map<String, Object?> a) => l.settingsLanguageSystem;
+String _weatherAltNote(AppLocalizations l, Map<String, Object?> a) => l.weatherAltNote;
+String _weatherAltTitle(AppLocalizations l, Map<String, Object?> a) => l.weatherAltTitle;
+String _weatherCalendarIntro(AppLocalizations l, Map<String, Object?> a) => l.weatherCalendarIntro;
+String _weatherCity(AppLocalizations l, Map<String, Object?> a) => l.weatherCity;
+String _weatherDialogHint(AppLocalizations l, Map<String, Object?> a) => l.weatherDialogHint;
+String _weatherDialogTitle(AppLocalizations l, Map<String, Object?> a) => l.weatherDialogTitle;
+String _weatherEnter(AppLocalizations l, Map<String, Object?> a) => l.weatherEnter;
+String _weatherInvalid(AppLocalizations l, Map<String, Object?> a) => l.weatherInvalid;
+String _weatherNoAlt(AppLocalizations l, Map<String, Object?> a) => l.weatherNoAlt;
+String _weatherNoProvider(AppLocalizations l, Map<String, Object?> a) => l.weatherNoProvider;
+String _weatherNotSet(AppLocalizations l, Map<String, Object?> a) => l.weatherNotSet;
+String _weatherPlanOk(AppLocalizations l, Map<String, Object?> a) => l.weatherPlanOk;
+String _weatherPrecip(AppLocalizations l, Map<String, Object?> a) => l.weatherPrecip;
+String _weatherPrecipNone(AppLocalizations l, Map<String, Object?> a) => l.weatherPrecipNone;
+String _weatherPrecipRain(AppLocalizations l, Map<String, Object?> a) => l.weatherPrecipRain;
+String _weatherPrecipSnow(AppLocalizations l, Map<String, Object?> a) => l.weatherPrecipSnow;
+String _weatherSourceManual(AppLocalizations l, Map<String, Object?> a) => l.weatherSourceManual(a['time'] ?? '');
+String _weatherSourceManualPlace(AppLocalizations l, Map<String, Object?> a) => l.weatherSourceManualPlace(a['place'] ?? '', a['time'] ?? '');
+String _weatherSuggestAlt(AppLocalizations l, Map<String, Object?> a) => l.weatherSuggestAlt;
+String _weatherTempC(AppLocalizations l, Map<String, Object?> a) => l.weatherTempC;
+String _weatherTempF(AppLocalizations l, Map<String, Object?> a) => l.weatherTempF;
+String _weatherWind(AppLocalizations l, Map<String, Object?> a) => l.weatherWind;
+String _weatherWindValue(AppLocalizations l, Map<String, Object?> a) => l.weatherWindValue(a['v'] ?? '');
+String _weekApplied(AppLocalizations l, Map<String, Object?> a) => l.weekApplied(a['n'] ?? '', a['s'] ?? '');
+String _weekApply(AppLocalizations l, Map<String, Object?> a) => l.weekApply(a['n'] ?? '');
+String _weekApplyNote(AppLocalizations l, Map<String, Object?> a) => l.weekApplyNote;
+String _weekEditDay(AppLocalizations l, Map<String, Object?> a) => l.weekEditDay;
+String _weekIntro(AppLocalizations l, Map<String, Object?> a) => l.weekIntro;
+String _weekNext(AppLocalizations l, Map<String, Object?> a) => l.weekNext;
+String _weekNoProposal(AppLocalizations l, Map<String, Object?> a) => l.weekNoProposal;
+String _weekOther(AppLocalizations l, Map<String, Object?> a) => l.weekOther;
+String _weekOutfitName(AppLocalizations l, Map<String, Object?> a) => l.weekOutfitName(a['date'] ?? '');
+String _weekPast(AppLocalizations l, Map<String, Object?> a) => l.weekPast;
+String _weekPropose(AppLocalizations l, Map<String, Object?> a) => l.weekPropose;
+String _weekReplaceConfirm(AppLocalizations l, Map<String, Object?> a) => l.weekReplaceConfirm;
+String _weekReplaceMessage(AppLocalizations l, Map<String, Object?> a) => l.weekReplaceMessage(a['date'] ?? '');
+String _weekReplaceTitle(AppLocalizations l, Map<String, Object?> a) => l.weekReplaceTitle;
+String _weekRepropose(AppLocalizations l, Map<String, Object?> a) => l.weekRepropose;
+String _weekThis(AppLocalizations l, Map<String, Object?> a) => l.weekThis;

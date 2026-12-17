@@ -1,10 +1,10 @@
 rules_version = '2';
 
-// Dolabımda Ne Var? — Firestore güvenlik kuralları
-// V1: kişisel dolap verisi CİHAZDA tutulur; Firestore'a istemciden yazılmaz.
-//     Yalnızca kullanıcının kendi hesap belgesi (ayar/onay kaydı) için yol açıktır.
-// V2: dolap senkronu users/{uid}/... altında, yalnızca sahibine açık.
-// Varsayılan: HER ŞEY KAPALI (deny-by-default).
+// ClosetNexa — Firestore güvenlik kuralları (V2).
+// Veri modeli: docs/v2-cloud-model.md. Varsayılan: HER ŞEY KAPALI.
+// Hak (entitlement), kota, iş durumu, aile üyeliği ve anket sonuçları yalnız
+// backend (Cloud Functions, Admin SDK) tarafından yazılır; Admin SDK kurallara
+// tabi değildir.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -14,39 +14,175 @@ service cloud.firestore {
       return signedIn() && (request.auth.token.email_verified == true
         || request.auth.token.firebase.sign_in_provider == 'google.com');
     }
-    // Yalnızca izinli alanlar yazılabilir.
     function onlyFields(allowed) {
       return request.resource.data.keys().hasOnly(allowed);
     }
+    function syncCollections() {
+      return ['wardrobes', 'garments', 'outfits', 'outfitItems', 'plans',
+        'wearEvents', 'careEvents', 'shopping', 'trips', 'packingItems',
+        'inspirations', 'journal', 'bodySizes', 'challenges', 'disposals',
+        'capsules', 'capsuleItems', 'feedback', 'prefs'];
+    }
+    // Senkron belgesi: sahiplik, kimlik eşleşmesi, revizyon artışı.
+    function validSyncDoc(uid, id) {
+      let d = request.resource.data;
+      return d.ownerId == uid
+        && d.id == id
+        && d.revision is int && d.revision >= 1
+        && d.opId is string && d.opId.size() > 0 && d.opId.size() <= 64
+        && d.updatedAt == request.time
+        && (!('deletedAt' in d) || d.deletedAt == null || d.deletedAt is timestamp);
+    }
 
-    // Hesap belgesi: tercih ve onay kayıtları (konum/fotoğraf/beden YOK).
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create, update: if isOwner(uid)
-        && onlyFields(['locale', 'createdAt', 'updatedAt', 'consents', 'schemaVersion']);
-      allow delete: if isOwner(uid);
+        && onlyFields(['locale', 'createdAt', 'updatedAt', 'consents',
+          'schemaVersion', 'sync']);
+      // Hesap belgesi istemciden silinmez; hesap silme backend'dedir.
+      allow delete: if false;
 
-      // V2 senkron alanları: yalnızca sahibi; başka kullanıcının dolabına erişim yok.
-      // V1 istemcisi bu yollara yazmaz; kurallar V2 için önceden sabitlenmiştir.
-      match /wardrobes/{wardrobeId} {
-        allow read, write: if isOwner(uid) && verified();
+      // Dolap senkronu: yalnız sahibi; başka kullanıcının dolabına erişim yok.
+      match /{col}/{docId} {
+        allow read: if isOwner(uid) && verified() && col in syncCollections();
+        allow create: if isOwner(uid) && verified() && col in syncCollections()
+          && validSyncDoc(uid, docId);
+        // Tombstone'lanmış kayıt geri getirilemez (cihazlar arası dirilme yok);
+        // revizyon kesin artmalı (eski yazım → istemci çakışma akışı).
+        allow update: if isOwner(uid) && verified() && col in syncCollections()
+          && validSyncDoc(uid, docId)
+          && request.resource.data.revision > resource.data.revision
+          && (resource.data.get('deletedAt', null) == null
+              || request.resource.data.get('deletedAt', null) != null);
+        allow delete: if false;
       }
-      match /garments/{garmentId} {
-        allow read, write: if isOwner(uid) && verified()
-          && (request.resource == null || request.resource.data.ownerId == uid);
+
+      // Backend'e ait alt koleksiyonlar: sahibi okur, kimse yazamaz.
+      match /entitlements/{productId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
       }
-      match /outfits/{outfitId} {
-        allow read, write: if isOwner(uid) && verified()
-          && (request.resource == null || request.resource.data.ownerId == uid);
+      match /usage/{periodKey} {
+        allow read: if isOwner(uid);
+        allow write: if false;
       }
-      match /plans/{planId} {
-        allow read, write: if isOwner(uid) && verified()
-          && (request.resource == null || request.resource.data.ownerId == uid);
+      match /tryOnJobs/{jobId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
       }
     }
 
-    // Stil Dünyası (V2): istemciden doğrudan sayaç/beğeni/oy/XP yazılamaz;
-    // bu işlemler doğrulanmış backend (Cloud Functions) üzerinden yapılır.
+    // Aile / çift: üyelik yalnız backend fonksiyonlarıyla değişir.
+    function isMember(fid) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/families/$(fid)).data.members;
+    }
+    function roleIn(fid, roles) {
+      return signedIn()
+        && get(/databases/$(database)/documents/families/$(fid)).data.members[request.auth.uid] in roles;
+    }
+    function coupleOpen(fid) {
+      let f = get(/databases/$(database)/documents/families/$(fid)).data;
+      return f.kind != 'couple'
+        || (f.members.keys().size() == 2
+            && f.members.keys().hasOnly(f.consents.keys())
+            && f.consents.values().hasOnly([true]));
+    }
+    match /families/{fid} {
+      allow read: if isMember(fid);
+      allow write: if false;
+
+      // Paylaşılan parça snapshot'ları: yalnız sahibi paylaşır, üyeler görür.
+      match /shared/{itemId} {
+        allow read: if isMember(fid) && coupleOpen(fid);
+        allow create: if roleIn(fid, ['owner', 'admin', 'member'])
+          && coupleOpen(fid)
+          && request.resource.data.ownerId == request.auth.uid
+          && onlyFields(['ownerId', 'kind', 'refId', 'snapshot', 'createdAt'])
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if signedIn()
+          && (resource.data.ownerId == request.auth.uid
+              || roleIn(fid, ['owner', 'admin']));
+      }
+    }
+
+    match /invitations/{tokenHash} {
+      allow read, write: if false;
+    }
+
+    // "Hangisini giysem?" anketleri.
+    function canSeePoll(p) {
+      return signedIn()
+        && (p.ownerId == request.auth.uid || request.auth.uid in p.invitees);
+    }
+    match /polls/{pollId} {
+      allow read: if canSeePoll(resource.data);
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && onlyFields(['ownerId', 'title', 'options', 'invitees', 'anonymous',
+          'expiresAt', 'closed', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.options is list
+        && request.resource.data.options.size() >= 2
+        && request.resource.data.options.size() <= 4
+        && request.resource.data.invitees is list
+        && request.resource.data.invitees.size() <= 50
+        && !(request.auth.uid in request.resource.data.invitees)
+        && request.resource.data.anonymous is bool
+        && request.resource.data.closed == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt < request.time + duration.value(14, 'd');
+      // Sahip yalnızca kapatabilir.
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['closed'])
+        && request.resource.data.closed == true;
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      // Tek oy: belge kimliği = oy verenin uid'i; değiştirilemez/silinemez.
+      match /votes/{voterUid} {
+        function poll() {
+          return get(/databases/$(database)/documents/polls/$(pollId)).data;
+        }
+        allow read: if signedIn()
+          && (voterUid == request.auth.uid
+              || (poll().ownerId == request.auth.uid && poll().anonymous == false));
+        allow create: if signedIn()
+          && voterUid == request.auth.uid
+          && request.auth.uid in poll().invitees
+          && poll().closed == false
+          && poll().expiresAt > request.time
+          && onlyFields(['option', 'createdAt', 'voterUid'])
+          && request.resource.data.voterUid == request.auth.uid
+          && request.resource.data.option is int
+          && request.resource.data.option >= 0
+          && request.resource.data.option < poll().options.size()
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+      match /results/{doc} {
+        allow read: if canSeePoll(get(/databases/$(database)/documents/polls/$(pollId)).data);
+        allow write: if false;
+      }
+    }
+
+    match /processedEvents/{eventId} {
+      allow read, write: if false;
+    }
+    // Sunucu yetenekleri (hangi sağlayıcı gerçekten kurulu): yalnız okunur.
+    match /config/capabilities {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /config/{doc} {
+      allow read, write: if false;
+    }
+
+    // Stil Dünyası: yayın kapısı geçilene kadar yalnız onaylı/public okuma;
+    // istemciden doğrudan sayaç/beğeni/oy/XP yazılamaz.
     match /posts/{postId} {
       allow read: if signedIn()
         && resource.data.visibility == 'public'
@@ -54,7 +190,6 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Diğer her şey kapalı.
     match /{document=**} {
       allow read, write: if false;
     }

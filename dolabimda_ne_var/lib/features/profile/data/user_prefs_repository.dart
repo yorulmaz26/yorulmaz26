@@ -17,6 +17,16 @@ class StylePrefs {
     this.bottomSize,
     this.shoeSize,
     this.currency = 'TRY',
+    this.avoidedColors = const [],
+    this.favoriteMaterials = const [],
+    this.avoidedMaterials = const [],
+    this.sizeSystem,
+    this.lengthUnit = 'cm',
+    this.weightUnit = 'kg',
+    this.temperatureUnit = 'c',
+    this.homeCity,
+    this.learningEnabled = true,
+    this.ruleStrictness = 'strict',
   });
 
   final String? genderPref; // female/male/neutral/null
@@ -28,6 +38,18 @@ class StylePrefs {
   final String? bottomSize;
   final String? shoeSize;
   final String currency;
+
+  // ── V2 gelişmiş stil profili ──
+  final List<String> avoidedColors; // namedColors anahtarları
+  final List<String> favoriteMaterials; // garmentMaterialKeys
+  final List<String> avoidedMaterials;
+  final String? sizeSystem; // EU/UK/US/TR
+  final String lengthUnit; // cm/in
+  final String weightUnit; // kg/lb
+  final String temperatureUnit; // c/f
+  final String? homeCity;
+  final bool learningEnabled;
+  final String ruleStrictness; // strict/relaxed
 
   bool get isEmpty =>
       genderPref == null &&
@@ -48,6 +70,18 @@ class StylePrefs {
     String? bottomSize,
     String? shoeSize,
     String? currency,
+    List<String>? avoidedColors,
+    List<String>? favoriteMaterials,
+    List<String>? avoidedMaterials,
+    String? sizeSystem,
+    bool clearSizeSystem = false,
+    String? lengthUnit,
+    String? weightUnit,
+    String? temperatureUnit,
+    String? homeCity,
+    bool clearHomeCity = false,
+    bool? learningEnabled,
+    String? ruleStrictness,
   }) =>
       StylePrefs(
         genderPref: clearGender ? null : (genderPref ?? this.genderPref),
@@ -59,8 +93,39 @@ class StylePrefs {
         bottomSize: bottomSize ?? this.bottomSize,
         shoeSize: shoeSize ?? this.shoeSize,
         currency: currency ?? this.currency,
+        avoidedColors: avoidedColors ?? this.avoidedColors,
+        favoriteMaterials: favoriteMaterials ?? this.favoriteMaterials,
+        avoidedMaterials: avoidedMaterials ?? this.avoidedMaterials,
+        sizeSystem: clearSizeSystem ? null : (sizeSystem ?? this.sizeSystem),
+        lengthUnit: lengthUnit ?? this.lengthUnit,
+        weightUnit: weightUnit ?? this.weightUnit,
+        temperatureUnit: temperatureUnit ?? this.temperatureUnit,
+        homeCity: clearHomeCity ? null : (homeCity ?? this.homeCity),
+        learningEnabled: learningEnabled ?? this.learningEnabled,
+        ruleStrictness: ruleStrictness ?? this.ruleStrictness,
       );
 }
+
+/// Seçilebilir malzemeler (etiketler `style2.material.*`).
+const garmentMaterialKeys = [
+  'cotton',
+  'linen',
+  'wool',
+  'cashmere',
+  'silk',
+  'denim',
+  'leather',
+  'suede',
+  'polyester',
+  'viscose',
+  'nylon',
+  'knit',
+  'fleece',
+  'synthetic_leather',
+];
+
+/// Beden sistemleri.
+const sizeSystems = ['EU', 'UK', 'US', 'TR'];
 
 /// Seçilebilir stil etiketleri (anahtarlar sabit; etiketler `profile.tag.*`).
 const styleTagKeys = [
@@ -94,6 +159,16 @@ class UserPrefsRepository {
           bottomSize: r.bottomSize,
           shoeSize: r.shoeSize,
           currency: r.currency,
+          avoidedColors: decodeStringList(r.avoidedColors),
+          favoriteMaterials: decodeStringList(r.favoriteMaterials),
+          avoidedMaterials: decodeStringList(r.avoidedMaterials),
+          sizeSystem: r.sizeSystem,
+          lengthUnit: r.lengthUnit,
+          weightUnit: r.weightUnit,
+          temperatureUnit: r.temperatureUnit,
+          homeCity: r.homeCity,
+          learningEnabled: r.learningEnabled,
+          ruleStrictness: r.ruleStrictness,
         );
 
   SimpleSelectStatement<$UserPrefsTable, UserPref> _q() => db.select(db.userPrefs)
@@ -118,6 +193,16 @@ class UserPrefsRepository {
       bottomSize: Value(blank(p.bottomSize)),
       shoeSize: Value(blank(p.shoeSize)),
       currency: Value(p.currency),
+      avoidedColors: Value(encodeStringList(p.avoidedColors)),
+      favoriteMaterials: Value(encodeStringList(p.favoriteMaterials)),
+      avoidedMaterials: Value(encodeStringList(p.avoidedMaterials)),
+      sizeSystem: Value(blank(p.sizeSystem)),
+      lengthUnit: Value(p.lengthUnit),
+      weightUnit: Value(p.weightUnit),
+      temperatureUnit: Value(p.temperatureUnit),
+      homeCity: Value(blank(p.homeCity)),
+      learningEnabled: Value(p.learningEnabled),
+      ruleStrictness: Value(p.ruleStrictness),
       updatedAt: Value(utc),
     );
     await db.transaction(() async {

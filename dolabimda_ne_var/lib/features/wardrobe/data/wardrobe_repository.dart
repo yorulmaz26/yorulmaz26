@@ -205,6 +205,11 @@ class WardrobeRepository {
     wearCount: wear,
     createdAt: g.createdAt,
     updatedAt: g.updatedAt,
+    material: g.material,
+    careSymbols: decodeStringList(g.careSymbols),
+    careNote: g.careNote,
+    archiveReason: g.archiveReason,
+    sizeSystem: g.sizeSystem,
   );
 
   /// Sahibin silinmemiş tüm kıyafetleri (fotoğraf + giyilme sayısı ile).
@@ -335,6 +340,12 @@ class WardrobeRepository {
     note: Value(_nullIfBlank(g.note)),
     archived: Value(g.archived),
     noPhoto: Value(g.noPhoto),
+    material: Value(_nullIfBlank(g.material)),
+    careSymbols: Value(encodeStringList(g.careSymbols)),
+    careNote: Value(_nullIfBlank(g.careNote)),
+    archiveReason: Value(g.archived ? g.archiveReason : null),
+    sizeSystem: Value(_nullIfBlank(g.sizeSystem)),
+    wardrobeId: g.wardrobeId.isEmpty ? const Value.absent() : Value(g.wardrobeId),
   );
 
   static String? _nullIfBlank(String? s) =>
@@ -484,11 +495,15 @@ class WardrobeRepository {
         GarmentsCompanion(favorite: Value(fav), updatedAt: Value(_utc)),
       );
 
-  Future<void> setArchived(String id, bool archived) =>
+  Future<void> setArchived(String id, bool archived, {String? reason}) =>
       (db.update(
         db.garments,
       )..where((x) => x.id.equals(id) & x.ownerId.equals(ownerId))).write(
-        GarmentsCompanion(archived: Value(archived), updatedAt: Value(_utc)),
+        GarmentsCompanion(
+          archived: Value(archived),
+          archiveReason: Value(archived ? (reason ?? 'inactive') : null),
+          updatedAt: Value(_utc),
+        ),
       );
 
   /// Durum geçişi (durum makinesine göre) + bakım kaydı.

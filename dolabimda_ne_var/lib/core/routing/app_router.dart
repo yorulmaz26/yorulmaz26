@@ -220,7 +220,10 @@ class _RouterRefresh extends ChangeNotifier {
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final reg = ref.watch(featureRegistryProvider);
+  // Rota ağacı yalnız kayıt YAPISINA bağlıdır (kullanılabilirlik FeatureGate
+  // içinde izlenir); izlemek, oturum/Premium değişiminde router'ı yeniden
+  // kurup kullanıcıyı açılış ekranına atardı.
+  final reg = ref.read(featureRegistryProvider);
   final refresh = _RouterRefresh();
   ref.listen(appSettingsProvider, (_, _) => refresh.ping());
   ref.onDispose(refresh.dispose);

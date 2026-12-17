@@ -103,6 +103,150 @@ abstract class AppLocalizations {
     Locale('tr'),
   ];
 
+  /// key: acc.add_to_outfit
+  ///
+  /// In en, this message translates to:
+  /// **'Add to outfit'**
+  String get accAddToOutfit;
+
+  /// key: acc.added
+  ///
+  /// In en, this message translates to:
+  /// **'Accessory added to the outfit'**
+  String get accAdded;
+
+  /// key: acc.color_check
+  ///
+  /// In en, this message translates to:
+  /// **'Check the colour match'**
+  String get accColorCheck;
+
+  /// key: acc.color_ok
+  ///
+  /// In en, this message translates to:
+  /// **'Colours match'**
+  String get accColorOk;
+
+  /// key: acc.idea.hair
+  ///
+  /// In en, this message translates to:
+  /// **'A simple or tied-up hairstyle to suit the outfit.'**
+  String get accIdeaHair;
+
+  /// key: acc.idea.makeup
+  ///
+  /// In en, this message translates to:
+  /// **'A lip or eye shade close to the outfit\'s accent colour.'**
+  String get accIdeaMakeup;
+
+  /// key: acc.idea.nails
+  ///
+  /// In en, this message translates to:
+  /// **'Nail polish that repeats the accent colour, or a neutral one.'**
+  String get accIdeaNails;
+
+  /// key: acc.idea.with_color
+  ///
+  /// In en, this message translates to:
+  /// **'A piece in {color} could complete the outfit.'**
+  String accIdeaWithColor(Object color);
+
+  /// key: acc.ideas
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas (not in your wardrobe)'**
+  String get accIdeas;
+
+  /// key: acc.ideas_note
+  ///
+  /// In en, this message translates to:
+  /// **'These are only ideas, not shopping advice.'**
+  String get accIdeasNote;
+
+  /// key: acc.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an outfit to see matching accessories from your wardrobe and, separately, ideas you don\'t own. Accessories are for everyone.'**
+  String get accIntro;
+
+  /// key: acc.kind.bag
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get accKindBag;
+
+  /// key: acc.kind.belt
+  ///
+  /// In en, this message translates to:
+  /// **'Belt'**
+  String get accKindBelt;
+
+  /// key: acc.kind.hair
+  ///
+  /// In en, this message translates to:
+  /// **'Hair'**
+  String get accKindHair;
+
+  /// key: acc.kind.jewelry
+  ///
+  /// In en, this message translates to:
+  /// **'Jewellery'**
+  String get accKindJewelry;
+
+  /// key: acc.kind.makeup
+  ///
+  /// In en, this message translates to:
+  /// **'Make-up'**
+  String get accKindMakeup;
+
+  /// key: acc.kind.nails
+  ///
+  /// In en, this message translates to:
+  /// **'Nails'**
+  String get accKindNails;
+
+  /// key: acc.kind.other
+  ///
+  /// In en, this message translates to:
+  /// **'Other accessory'**
+  String get accKindOther;
+
+  /// key: acc.kind.scarf
+  ///
+  /// In en, this message translates to:
+  /// **'Scarf'**
+  String get accKindScarf;
+
+  /// key: acc.kind.tie
+  ///
+  /// In en, this message translates to:
+  /// **'Tie'**
+  String get accKindTie;
+
+  /// key: acc.kind.watch
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get accKindWatch;
+
+  /// key: acc.owned
+  ///
+  /// In en, this message translates to:
+  /// **'In your wardrobe'**
+  String get accOwned;
+
+  /// key: acc.owned_none
+  ///
+  /// In en, this message translates to:
+  /// **'There are no clean accessories in your wardrobe.'**
+  String get accOwnedNone;
+
+  /// key: acc.suggestion_badge
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get accSuggestionBadge;
+
   /// key: account.delete
   ///
   /// In en, this message translates to:
@@ -187,6 +331,228 @@ abstract class AppLocalizations {
   /// **'Email verified'**
   String get accountVerified;
 
+  /// key: analyze.add_to_list
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shopping list'**
+  String get analyzeAddToList;
+
+  /// key: analyze.budget_limit
+  ///
+  /// In en, this message translates to:
+  /// **'Your budget limit'**
+  String get analyzeBudgetLimit;
+
+  /// key: analyze.budget.no_price
+  ///
+  /// In en, this message translates to:
+  /// **'No price entered, so the budget was not calculated. Prices are never estimated.'**
+  String get analyzeBudgetNoPrice;
+
+  /// key: analyze.budget.over
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget: together with your list the total is {total}, which is {over} over your limit.'**
+  String analyzeBudgetOver(Object over, Object total);
+
+  /// key: analyze.budget.projected
+  ///
+  /// In en, this message translates to:
+  /// **'With this, your open shopping list totals {total}.'**
+  String analyzeBudgetProjected(Object total);
+
+  /// key: analyze.budget.within
+  ///
+  /// In en, this message translates to:
+  /// **'Together with your list the total is {total}, within your {limit} limit.'**
+  String analyzeBudgetWithin(Object limit, Object total);
+
+  /// key: analyze.category
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get analyzeCategory;
+
+  /// key: analyze.color
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get analyzeColor;
+
+  /// key: analyze.color.nothing_to_compare
+  ///
+  /// In en, this message translates to:
+  /// **'There are no clean complementary pieces with a colour to compare with.'**
+  String get analyzeColorNothingToCompare;
+
+  /// key: analyze.color.result
+  ///
+  /// In en, this message translates to:
+  /// **'By the colour rules, it goes with {ok} of {total} clean complementary pieces.'**
+  String analyzeColorResult(Object ok, Object total);
+
+  /// key: analyze.color.unknown
+  ///
+  /// In en, this message translates to:
+  /// **'No colour selected, so colour harmony was not calculated.'**
+  String get analyzeColorUnknown;
+
+  /// key: analyze.data_used
+  ///
+  /// In en, this message translates to:
+  /// **'Data used: the category, colour and season of the {count} clean, active pieces in your wardrobe, plus what you entered. The rules are the same as the outfit suggestions.'**
+  String analyzeDataUsed(Object count);
+
+  /// key: analyze.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the piece you are thinking of buying and see how it works with the real pieces in your wardrobe. We never produce a single score, only the components of the calculation.'**
+  String get analyzeIntro;
+
+  /// key: analyze.kind.need
+  ///
+  /// In en, this message translates to:
+  /// **'You marked this as a need.'**
+  String get analyzeKindNeed;
+
+  /// key: analyze.kind.want
+  ///
+  /// In en, this message translates to:
+  /// **'You marked this as a wish; there is no need to rush.'**
+  String get analyzeKindWant;
+
+  /// key: analyze.link
+  ///
+  /// In en, this message translates to:
+  /// **'Product link'**
+  String get analyzeLink;
+
+  /// key: analyze.link.invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Only a valid link starting with https:// can be entered.'**
+  String get analyzeLinkInvalid;
+
+  /// key: analyze.link.note
+  ///
+  /// In en, this message translates to:
+  /// **'The link is only stored as a note. Product details, price and stock are not fetched or verified from the link; enter the details manually.'**
+  String get analyzeLinkNote;
+
+  /// key: analyze.name_required
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name to add it to the list.'**
+  String get analyzeNameRequired;
+
+  /// key: analyze.outfits
+  ///
+  /// In en, this message translates to:
+  /// **'For {seasons}, this piece makes {count} new valid outfits possible.'**
+  String analyzeOutfits(Object count, Object seasons);
+
+  /// key: analyze.outfits.capped
+  ///
+  /// In en, this message translates to:
+  /// **'For {seasons}, this piece makes at least {count} new valid outfits possible (counting stopped here).'**
+  String analyzeOutfitsCapped(Object count, Object seasons);
+
+  /// key: analyze.pattern
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern'**
+  String get analyzePattern;
+
+  /// key: analyze.photo.add
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo (optional)'**
+  String get analyzePhotoAdd;
+
+  /// key: analyze.photo.change
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get analyzePhotoChange;
+
+  /// key: analyze.photo.note
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is only used on this device to suggest colours and is deleted when you leave the analysis. Category and colour are not detected automatically; you choose them.'**
+  String get analyzePhotoNote;
+
+  /// key: analyze.photo.suggested
+  ///
+  /// In en, this message translates to:
+  /// **'Colours suggested from the photo (tap to confirm):'**
+  String get analyzePhotoSuggested;
+
+  /// key: analyze.pick_category
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category first to see the analysis.'**
+  String get analyzePickCategory;
+
+  /// key: analyze.preview
+  ///
+  /// In en, this message translates to:
+  /// **'Example outfits with this piece'**
+  String get analyzePreview;
+
+  /// key: analyze.preview.item
+  ///
+  /// In en, this message translates to:
+  /// **'Example outfit {n}'**
+  String analyzePreviewItem(Object n);
+
+  /// key: analyze.preview.none
+  ///
+  /// In en, this message translates to:
+  /// **'No valid outfit can be made with this piece right now:'**
+  String get analyzePreviewNone;
+
+  /// key: analyze.results
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe fit'**
+  String get analyzeResults;
+
+  /// key: analyze.seasons
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get analyzeSeasons;
+
+  /// key: analyze.similar
+  ///
+  /// In en, this message translates to:
+  /// **'Similar pieces ({count})'**
+  String analyzeSimilar(Object count);
+
+  /// key: analyze.similar.note
+  ///
+  /// In en, this message translates to:
+  /// **'Similarity is a suggestion based on category, colour and pattern; it does not mean the items are identical.'**
+  String get analyzeSimilarNote;
+
+  /// key: analyze.slot.count
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {count} {slot} pieces for these seasons.'**
+  String analyzeSlotCount(Object count, Object slot);
+
+  /// key: analyze.slot.gap
+  ///
+  /// In en, this message translates to:
+  /// **'You have no {slot} pieces for these seasons; this piece fills a gap.'**
+  String analyzeSlotGap(Object slot);
+
+  /// key: analyze.update_item
+  ///
+  /// In en, this message translates to:
+  /// **'Update list item'**
+  String get analyzeUpdateItem;
+
   /// key: app.company
   ///
   /// In en, this message translates to:
@@ -210,6 +576,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Wardrobe. Your Style. Your World.'**
   String get appSlogan;
+
+  /// key: archive.add
+  ///
+  /// In en, this message translates to:
+  /// **'Archive items'**
+  String get archiveAdd;
+
+  /// key: archive.done
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items archived.'**
+  String archiveDone(Object count);
+
+  /// key: archive.empty
+  ///
+  /// In en, this message translates to:
+  /// **'No archived clothes.'**
+  String get archiveEmpty;
+
+  /// key: archive.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Move off-season or currently unused clothes to the archive. Archived items aren’t deleted; your past outfits stay intact and they’re left out of suggestions and active stats.'**
+  String get archiveIntro;
+
+  /// key: archive.note
+  ///
+  /// In en, this message translates to:
+  /// **'Items without seasons count as all-season and aren’t included in the seasonal suggestion.'**
+  String get archiveNote;
+
+  /// key: archive.reason
+  ///
+  /// In en, this message translates to:
+  /// **'Archive reason'**
+  String get archiveReason;
+
+  /// key: archive.reason.disposal
+  ///
+  /// In en, this message translates to:
+  /// **'Given away / sold'**
+  String get archiveReasonDisposal;
+
+  /// key: archive.reason.inactive
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive (not in use for now)'**
+  String get archiveReasonInactive;
+
+  /// key: archive.reason.other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get archiveReasonOther;
+
+  /// key: archive.reason.season
+  ///
+  /// In en, this message translates to:
+  /// **'Off-season'**
+  String get archiveReasonSeason;
+
+  /// key: archive.restore
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get archiveRestore;
+
+  /// key: archive.restored
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items restored.'**
+  String archiveRestored(Object count);
+
+  /// key: archive.season.body
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of your items aren’t marked for this season. You can review and archive them if you like.'**
+  String archiveSeasonBody(Object count);
+
+  /// key: archive.season.none
+  ///
+  /// In en, this message translates to:
+  /// **'No items are marked as off-season.'**
+  String get archiveSeasonNone;
+
+  /// key: archive.season.review
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get archiveSeasonReview;
+
+  /// key: archive.season.title
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal archive ({season})'**
+  String archiveSeasonTitle(Object season);
 
   /// key: auth.email
   ///
@@ -607,17 +1069,17 @@ abstract class AppLocalizations {
   /// **'Reminder set'**
   String get calendarReminderSet;
 
-  /// key: calendar.reminder.title
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s outfit'**
-  String get calendarReminderTitle;
-
   /// key: calendar.reminder_time
   ///
   /// In en, this message translates to:
   /// **'Reminder time'**
   String get calendarReminderTime;
+
+  /// key: calendar.reminder.title
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s outfit'**
+  String get calendarReminderTitle;
 
   /// key: calendar.remove_plan
   ///
@@ -678,6 +1140,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A worn plan can\'t be changed; undo the confirmation first.'**
   String get calendarWornLocked;
+
+  /// key: capsule.colors
+  ///
+  /// In en, this message translates to:
+  /// **'Colour family variety: {count}'**
+  String capsuleColors(Object count);
+
+  /// key: capsule.delete_body
+  ///
+  /// In en, this message translates to:
+  /// **'The capsule is deleted; its clothes stay in your wardrobe.'**
+  String get capsuleDeleteBody;
+
+  /// key: capsule.empty
+  ///
+  /// In en, this message translates to:
+  /// **'No capsules yet.'**
+  String get capsuleEmpty;
+
+  /// key: capsule.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Build a capsule of a few pieces; the app counts the real valid outfits those pieces can make.'**
+  String get capsuleIntro;
+
+  /// key: capsule.missing
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}'**
+  String capsuleMissing(Object list);
+
+  /// key: capsule.name
+  ///
+  /// In en, this message translates to:
+  /// **'Capsule name'**
+  String get capsuleName;
+
+  /// key: capsule.name_hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Autumn office'**
+  String get capsuleNameHint;
+
+  /// key: capsule.new
+  ///
+  /// In en, this message translates to:
+  /// **'New capsule'**
+  String get capsuleNew;
+
+  /// key: capsule.no_pieces
+  ///
+  /// In en, this message translates to:
+  /// **'No pieces selected yet.'**
+  String get capsuleNoPieces;
+
+  /// key: capsule.outfits
+  ///
+  /// In en, this message translates to:
+  /// **'{count} valid outfits'**
+  String capsuleOutfits(Object count);
+
+  /// key: capsule.outfits_capped
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} valid outfits'**
+  String capsuleOutfitsCapped(Object count);
+
+  /// key: capsule.per_piece
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits per piece: {value}'**
+  String capsulePerPiece(Object value);
+
+  /// key: capsule.pick
+  ///
+  /// In en, this message translates to:
+  /// **'Choose capsule pieces'**
+  String get capsulePick;
+
+  /// key: capsule.pieces
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces ({count})'**
+  String capsulePieces(Object count);
+
+  /// key: capsule.rule_note
+  ///
+  /// In en, this message translates to:
+  /// **'Counting follows the same rule as the suggestion engine: (top + bottom or one-piece) + shoes with matching colours. Clean/dirty status is ignored for planning.'**
+  String get capsuleRuleNote;
+
+  /// key: capsule.seasons
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons with valid outfits: {list}'**
+  String capsuleSeasons(Object list);
+
+  /// key: capsule.summary
+  ///
+  /// In en, this message translates to:
+  /// **'{pieces} pieces · {outfits} outfits · target {target}'**
+  String capsuleSummary(Object outfits, Object pieces, Object target);
+
+  /// key: capsule.target
+  ///
+  /// In en, this message translates to:
+  /// **'Target number of outfits'**
+  String get capsuleTarget;
+
+  /// key: capsule.target_met
+  ///
+  /// In en, this message translates to:
+  /// **'Target of {target} outfits reached.'**
+  String capsuleTargetMet(Object target);
+
+  /// key: capsule.target_missing
+  ///
+  /// In en, this message translates to:
+  /// **'Target {target}; {left} outfits to go.'**
+  String capsuleTargetMissing(Object left, Object target);
+
+  /// key: care2.action.done
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaned'**
+  String get care2ActionDone;
+
+  /// key: care2.action.dry_clean
+  ///
+  /// In en, this message translates to:
+  /// **'Dry cleaning'**
+  String get care2ActionDryClean;
+
+  /// key: care2.action.iron
+  ///
+  /// In en, this message translates to:
+  /// **'Ironed'**
+  String get care2ActionIron;
+
+  /// key: care2.action.repair
+  ///
+  /// In en, this message translates to:
+  /// **'Send for repair'**
+  String get care2ActionRepair;
+
+  /// key: care2.action.repaired
+  ///
+  /// In en, this message translates to:
+  /// **'Back from repair'**
+  String get care2ActionRepaired;
+
+  /// key: care2.action.wash
+  ///
+  /// In en, this message translates to:
+  /// **'Send to wash'**
+  String get care2ActionWash;
+
+  /// key: care2.applied
+  ///
+  /// In en, this message translates to:
+  /// **'Care logged.'**
+  String get care2Applied;
+
+  /// key: care2.group.bleach
+  ///
+  /// In en, this message translates to:
+  /// **'Bleaching'**
+  String get care2GroupBleach;
+
+  /// key: care2.group.dry
+  ///
+  /// In en, this message translates to:
+  /// **'Drying'**
+  String get care2GroupDry;
+
+  /// key: care2.group.iron
+  ///
+  /// In en, this message translates to:
+  /// **'Ironing'**
+  String get care2GroupIron;
+
+  /// key: care2.group.pro
+  ///
+  /// In en, this message translates to:
+  /// **'Professional cleaning'**
+  String get care2GroupPro;
+
+  /// key: care2.group.wash
+  ///
+  /// In en, this message translates to:
+  /// **'Washing'**
+  String get care2GroupWash;
+
+  /// key: care2.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Log washing, dry cleaning, ironing and repairs. Statuses follow the same rules as basic care.'**
+  String get care2Intro;
+
+  /// key: care2.label
+  ///
+  /// In en, this message translates to:
+  /// **'Care label'**
+  String get care2Label;
+
+  /// key: care2.label_note
+  ///
+  /// In en, this message translates to:
+  /// **'Care labels are not read automatically; pick the symbols exactly as on the label. The manufacturer’s instructions always take priority.'**
+  String get care2LabelNote;
+
+  /// key: care2.no_label
+  ///
+  /// In en, this message translates to:
+  /// **'No care label entered'**
+  String get care2NoLabel;
+
+  /// key: care2.not_allowed
+  ///
+  /// In en, this message translates to:
+  /// **'This action isn’t possible in the item’s current status.'**
+  String get care2NotAllowed;
+
+  /// key: care2.note
+  ///
+  /// In en, this message translates to:
+  /// **'Care note'**
+  String get care2Note;
+
+  /// key: care2.note_help
+  ///
+  /// In en, this message translates to:
+  /// **'You can add any extra instruction written on the label.'**
+  String get care2NoteHelp;
+
+  /// key: care2.symbol.bleach_ok
+  ///
+  /// In en, this message translates to:
+  /// **'Bleach allowed'**
+  String get care2SymbolBleachOk;
+
+  /// key: care2.symbol.dry_clean
+  ///
+  /// In en, this message translates to:
+  /// **'Dry clean'**
+  String get care2SymbolDryClean;
+
+  /// key: care2.symbol.flat_dry
+  ///
+  /// In en, this message translates to:
+  /// **'Dry flat'**
+  String get care2SymbolFlatDry;
+
+  /// key: care2.symbol.hand_wash
+  ///
+  /// In en, this message translates to:
+  /// **'Hand wash'**
+  String get care2SymbolHandWash;
+
+  /// key: care2.symbol.iron_high
+  ///
+  /// In en, this message translates to:
+  /// **'Iron high'**
+  String get care2SymbolIronHigh;
+
+  /// key: care2.symbol.iron_low
+  ///
+  /// In en, this message translates to:
+  /// **'Iron low'**
+  String get care2SymbolIronLow;
+
+  /// key: care2.symbol.iron_medium
+  ///
+  /// In en, this message translates to:
+  /// **'Iron medium'**
+  String get care2SymbolIronMedium;
+
+  /// key: care2.symbol.line_dry
+  ///
+  /// In en, this message translates to:
+  /// **'Line dry'**
+  String get care2SymbolLineDry;
+
+  /// key: care2.symbol.no_bleach
+  ///
+  /// In en, this message translates to:
+  /// **'Do not bleach'**
+  String get care2SymbolNoBleach;
+
+  /// key: care2.symbol.no_dry_clean
+  ///
+  /// In en, this message translates to:
+  /// **'Do not dry clean'**
+  String get care2SymbolNoDryClean;
+
+  /// key: care2.symbol.no_iron
+  ///
+  /// In en, this message translates to:
+  /// **'Do not iron'**
+  String get care2SymbolNoIron;
+
+  /// key: care2.symbol.no_tumble
+  ///
+  /// In en, this message translates to:
+  /// **'Do not tumble dry'**
+  String get care2SymbolNoTumble;
+
+  /// key: care2.symbol.no_wash
+  ///
+  /// In en, this message translates to:
+  /// **'Do not wash'**
+  String get care2SymbolNoWash;
+
+  /// key: care2.symbol.tumble_low
+  ///
+  /// In en, this message translates to:
+  /// **'Tumble dry low'**
+  String get care2SymbolTumbleLow;
+
+  /// key: care2.symbol.tumble_normal
+  ///
+  /// In en, this message translates to:
+  /// **'Tumble dry'**
+  String get care2SymbolTumbleNormal;
+
+  /// key: care2.symbol.wash_30
+  ///
+  /// In en, this message translates to:
+  /// **'Wash at 30 °C'**
+  String get care2SymbolWash30;
+
+  /// key: care2.symbol.wash_40
+  ///
+  /// In en, this message translates to:
+  /// **'Wash at 40 °C'**
+  String get care2SymbolWash40;
+
+  /// key: care2.symbol.wash_60
+  ///
+  /// In en, this message translates to:
+  /// **'Wash at 60 °C'**
+  String get care2SymbolWash60;
 
   /// key: cat.accessories
   ///
@@ -882,6 +1686,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watches'**
   String get catWatches;
+
+  /// key: challenge.abandon
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get challengeAbandon;
+
+  /// key: challenge.active
+  ///
+  /// In en, this message translates to:
+  /// **'Active challenges'**
+  String get challengeActive;
+
+  /// key: challenge.available
+  ///
+  /// In en, this message translates to:
+  /// **'Start a challenge'**
+  String get challengeAvailable;
+
+  /// key: challenge.few_pieces.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 3–10 pieces; on 5 of the next 7 days, wear only those.'**
+  String get challengeFewPiecesDesc;
+
+  /// key: challenge.few_pieces.min
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose at least 3 pieces.'**
+  String get challengeFewPiecesMin;
+
+  /// key: challenge.few_pieces.pick
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 3–10 pieces'**
+  String get challengeFewPiecesPick;
+
+  /// key: challenge.few_pieces.title
+  ///
+  /// In en, this message translates to:
+  /// **'A week with few pieces'**
+  String get challengeFewPiecesTitle;
+
+  /// key: challenge.forgotten.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Within 14 days, wear a piece you haven’t worn for 90 days.'**
+  String get challengeForgottenDesc;
+
+  /// key: challenge.forgotten.none
+  ///
+  /// In en, this message translates to:
+  /// **'No piece unworn for 90 days was found; this challenge isn’t needed right now.'**
+  String get challengeForgottenNone;
+
+  /// key: challenge.forgotten.title
+  ///
+  /// In en, this message translates to:
+  /// **'Forgotten piece'**
+  String get challengeForgottenTitle;
+
+  /// key: challenge.history
+  ///
+  /// In en, this message translates to:
+  /// **'Past challenges'**
+  String get challengeHistory;
+
+  /// key: challenge.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Optional discovery challenges help you rediscover what you own. Progress comes only from real wear records; no challenge requires shopping.'**
+  String get challengeIntro;
+
+  /// key: challenge.no_shopping.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Go 7 days without logging a new clothing purchase. An item with a purchase date or a shopping entry marked “bought” ends the challenge.'**
+  String get challengeNoShoppingDesc;
+
+  /// key: challenge.no_shopping.title
+  ///
+  /// In en, this message translates to:
+  /// **'No-shopping week'**
+  String get challengeNoShoppingTitle;
+
+  /// key: challenge.note
+  ///
+  /// In en, this message translates to:
+  /// **'Progress updates when you confirm an outfit as worn in the calendar or log a wear.'**
+  String get challengeNote;
+
+  /// key: challenge.progress
+  ///
+  /// In en, this message translates to:
+  /// **'Progress: {progress}/{target}'**
+  String challengeProgress(Object progress, Object target);
+
+  /// key: challenge.seven_days.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Within 14 days, wear a different outfit on 7 separate days.'**
+  String get challengeSevenDaysDesc;
+
+  /// key: challenge.seven_days.title
+  ///
+  /// In en, this message translates to:
+  /// **'7 different days'**
+  String get challengeSevenDaysTitle;
+
+  /// key: challenge.start
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get challengeStart;
+
+  /// key: challenge.started
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge started.'**
+  String get challengeStarted;
+
+  /// key: challenge.state.abandoned
+  ///
+  /// In en, this message translates to:
+  /// **'Given up'**
+  String get challengeStateAbandoned;
+
+  /// key: challenge.state.active
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get challengeStateActive;
+
+  /// key: challenge.state.completed
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get challengeStateCompleted;
+
+  /// key: challenge.state.expired
+  ///
+  /// In en, this message translates to:
+  /// **'Time’s up'**
+  String get challengeStateExpired;
+
+  /// key: challenge.state.failed
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get challengeStateFailed;
 
   /// key: color.beige
   ///
@@ -1122,6 +2076,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yellow'**
   String get colorYellow;
+
+  /// key: coloran.add_manual
+  ///
+  /// In en, this message translates to:
+  /// **'Choose colours'**
+  String get coloranAddManual;
+
+  /// key: coloran.added
+  ///
+  /// In en, this message translates to:
+  /// **'Added to palette.'**
+  String get coloranAdded;
+
+  /// key: coloran.already
+  ///
+  /// In en, this message translates to:
+  /// **'This colour is already in your palette.'**
+  String get coloranAlready;
+
+  /// key: coloran.decode_failed
+  ///
+  /// In en, this message translates to:
+  /// **'The photo couldn’t be opened.'**
+  String get coloranDecodeFailed;
+
+  /// key: coloran.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Build a personal palette from colours you like. It’s used as your favourite colours in suggestions and analyses.'**
+  String get coloranIntro;
+
+  /// key: coloran.nearest
+  ///
+  /// In en, this message translates to:
+  /// **'Closest colour: {name}'**
+  String coloranNearest(Object name);
+
+  /// key: coloran.no_inference
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is optional, processed only on your device and not saved. The app makes no inferences about your face, skin or background; you decide the palette.'**
+  String get coloranNoInference;
+
+  /// key: coloran.palette
+  ///
+  /// In en, this message translates to:
+  /// **'My palette'**
+  String get coloranPalette;
+
+  /// key: coloran.palette_empty
+  ///
+  /// In en, this message translates to:
+  /// **'Your palette is empty. Add colours below.'**
+  String get coloranPaletteEmpty;
+
+  /// key: coloran.photo
+  ///
+  /// In en, this message translates to:
+  /// **'Sample a colour from a photo (optional)'**
+  String get coloranPhoto;
+
+  /// key: coloran.photo_help
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo and tap the spot whose colour you want, for example a fabric you like.'**
+  String get coloranPhotoHelp;
+
+  /// key: coloran.pick
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get coloranPick;
+
+  /// key: coloran.pick_other
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another photo'**
+  String get coloranPickOther;
+
+  /// key: coloran.tap_hint
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the photo to sample a colour.'**
+  String get coloranTapHint;
+
+  /// key: coloran.uncertain
+  ///
+  /// In en, this message translates to:
+  /// **'The sample may be uneven or the light too dim/bright; please check the result.'**
+  String get coloranUncertain;
+
+  /// key: coloran.uncertainty
+  ///
+  /// In en, this message translates to:
+  /// **'Colours in photos can look different from reality depending on light, camera and white balance, so the sample is only a suggestion.'**
+  String get coloranUncertainty;
 
   /// key: colorfamily.blue
   ///
@@ -1410,6 +2460,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes'**
   String get commonYes;
+
+  /// key: daily.alternatives
+  ///
+  /// In en, this message translates to:
+  /// **'Alternatives'**
+  String get dailyAlternatives;
+
+  /// key: daily.alternatives_note
+  ///
+  /// In en, this message translates to:
+  /// **'If you pick an alternative, you\'ll be asked before the current plan is replaced.'**
+  String get dailyAlternativesNote;
+
+  /// key: daily.dirty.message
+  ///
+  /// In en, this message translates to:
+  /// **'Selected items are marked dirty and won\'t be suggested until they\'re clean. You can select none.'**
+  String get dailyDirtyMessage;
+
+  /// key: daily.dirty.title
+  ///
+  /// In en, this message translates to:
+  /// **'Which items need washing?'**
+  String get dailyDirtyTitle;
+
+  /// key: daily.no_plan
+  ///
+  /// In en, this message translates to:
+  /// **'No plan for this day; you can plan one of the suggestions below.'**
+  String get dailyNoPlan;
+
+  /// key: daily.notif.body
+  ///
+  /// In en, this message translates to:
+  /// **'Take a look at today\'s plan and suggestions.'**
+  String get dailyNotifBody;
+
+  /// key: daily.notif.title
+  ///
+  /// In en, this message translates to:
+  /// **'What should I wear today?'**
+  String get dailyNotifTitle;
+
+  /// key: daily.open_day
+  ///
+  /// In en, this message translates to:
+  /// **'Open day'**
+  String get dailyOpenDay;
+
+  /// key: daily.plan
+  ///
+  /// In en, this message translates to:
+  /// **'Plan for the day'**
+  String get dailyPlan;
+
+  /// key: daily.reminder
+  ///
+  /// In en, this message translates to:
+  /// **'Morning reminder'**
+  String get dailyReminder;
+
+  /// key: daily.reminder.at
+  ///
+  /// In en, this message translates to:
+  /// **'Around {time}'**
+  String dailyReminderAt(Object time);
+
+  /// key: daily.reminder.denied
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications aren\'t allowed; you can still see suggestions in the app.'**
+  String get dailyReminderDenied;
+
+  /// key: daily.reminder.note
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder is set again for the next morning each time you open the app. It may arrive a few minutes late due to battery and system limits.'**
+  String get dailyReminderNote;
+
+  /// key: daily.reminder.off
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get dailyReminderOff;
+
+  /// key: daily.reminder.set
+  ///
+  /// In en, this message translates to:
+  /// **'Morning reminder set'**
+  String get dailyReminderSet;
+
+  /// key: daily.reminder.time
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time'**
+  String get dailyReminderTime;
+
+  /// key: daily.reminder.toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me each morning'**
+  String get dailyReminderToggle;
+
+  /// key: daily.show_alternatives
+  ///
+  /// In en, this message translates to:
+  /// **'Show alternatives'**
+  String get dailyShowAlternatives;
+
+  /// key: daily.suggestions
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get dailySuggestions;
+
+  /// key: daily.tomorrow
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dailyTomorrow;
+
+  /// key: daily.weather_concern
+  ///
+  /// In en, this message translates to:
+  /// **'This plan may not be ideal for the weather you entered. Nothing has changed; check alternatives if you like.'**
+  String get dailyWeatherConcern;
+
+  /// key: disposal.add
+  ///
+  /// In en, this message translates to:
+  /// **'Add to a list'**
+  String get disposalAdd;
+
+  /// key: disposal.done_body
+  ///
+  /// In en, this message translates to:
+  /// **'The item is archived as “given away / sold”. Your past outfits and stats are kept.'**
+  String get disposalDoneBody;
+
+  /// key: disposal.done_repair_body
+  ///
+  /// In en, this message translates to:
+  /// **'The item is marked as back from repair and set to clean.'**
+  String get disposalDoneRepairBody;
+
+  /// key: disposal.empty
+  ///
+  /// In en, this message translates to:
+  /// **'Your lists are empty.'**
+  String get disposalEmpty;
+
+  /// key: disposal.history
+  ///
+  /// In en, this message translates to:
+  /// **'Disposal history'**
+  String get disposalHistory;
+
+  /// key: disposal.history_empty
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet.'**
+  String get disposalHistoryEmpty;
+
+  /// key: disposal.kind.discard
+  ///
+  /// In en, this message translates to:
+  /// **'Recycle / discard'**
+  String get disposalKindDiscard;
+
+  /// key: disposal.kind.donate
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get disposalKindDonate;
+
+  /// key: disposal.kind.repair
+  ///
+  /// In en, this message translates to:
+  /// **'Repair'**
+  String get disposalKindRepair;
+
+  /// key: disposal.kind.sell
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get disposalKindSell;
+
+  /// key: disposal.listed
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the list.'**
+  String get disposalListed;
+
+  /// key: disposal.lists
+  ///
+  /// In en, this message translates to:
+  /// **'Donate / sell / repair lists'**
+  String get disposalLists;
+
+  /// key: disposal.mark_done
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get disposalMarkDone;
+
+  /// key: disposal.no_platform
+  ///
+  /// In en, this message translates to:
+  /// **'There’s no marketplace, payment or shipping integration; the lists are only for your own tracking.'**
+  String get disposalNoPlatform;
+
+  /// key: disposal.status.cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get disposalStatusCancelled;
+
+  /// key: disposal.status.done
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get disposalStatusDone;
+
+  /// key: disposal.status.listed
+  ///
+  /// In en, this message translates to:
+  /// **'Listed'**
+  String get disposalStatusListed;
+
+  /// key: events.anniversary
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary'**
+  String get eventsAnniversary;
+
+  /// key: events.anniversary.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Smart and personal; your favourite items come first.'**
+  String get eventsAnniversaryHint;
+
+  /// key: events.birthday
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get eventsBirthday;
+
+  /// key: events.birthday.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Casual but put-together; a good day for colour.'**
+  String get eventsBirthdayHint;
+
+  /// key: events.dress.active
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get eventsDressActive;
+
+  /// key: events.dress.casual
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get eventsDressCasual;
+
+  /// key: events.dress.formal
+  ///
+  /// In en, this message translates to:
+  /// **'Formal'**
+  String get eventsDressFormal;
+
+  /// key: events.dress.smart
+  ///
+  /// In en, this message translates to:
+  /// **'Smart'**
+  String get eventsDressSmart;
+
+  /// key: events.engagement
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement'**
+  String get eventsEngagement;
+
+  /// key: events.engagement.hint
+  ///
+  /// In en, this message translates to:
+  /// **'A formal code like a wedding; polished, elegant pieces.'**
+  String get eventsEngagementHint;
+
+  /// key: events.graduation
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation'**
+  String get eventsGraduation;
+
+  /// key: events.graduation.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Smart but comfortable; mind your shoes as you\'ll be standing a lot.'**
+  String get eventsGraduationHint;
+
+  /// key: events.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an occasion and outfits that fit its dress code are suggested from your wardrobe. You choose the date first.'**
+  String get eventsIntro;
+
+  /// key: events.job_interview
+  ///
+  /// In en, this message translates to:
+  /// **'Job interview'**
+  String get eventsJobInterview;
+
+  /// key: events.job_interview.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Simple and smart; shirts, trousers and blazers come first.'**
+  String get eventsJobInterviewHint;
+
+  /// key: events.note
+  ///
+  /// In en, this message translates to:
+  /// **'Dress codes are general tips; the host\'s request always comes first.'**
+  String get eventsNote;
+
+  /// key: events.pick_date
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the event'**
+  String get eventsPickDate;
+
+  /// key: events.school_work
+  ///
+  /// In en, this message translates to:
+  /// **'School / work'**
+  String get eventsSchoolWork;
+
+  /// key: events.school_work.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Neat and comfortable; items marked for work come first.'**
+  String get eventsSchoolWorkHint;
+
+  /// key: events.title
+  ///
+  /// In en, this message translates to:
+  /// **'Special occasion'**
+  String get eventsTitle;
+
+  /// key: events.wedding
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding'**
+  String get eventsWedding;
+
+  /// key: events.wedding.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Formal pieces come first; sneakers, shorts and T-shirts are left out.'**
+  String get eventsWeddingHint;
 
   /// key: feature.auth_reset
   ///
@@ -1819,12 +3229,6 @@ abstract class AppLocalizations {
   /// **'Shopping list'**
   String get featureShopping;
 
-  /// key: feature.shopping.desc
-  ///
-  /// In en, this message translates to:
-  /// **'Plan your needs and wishes.'**
-  String get featureShoppingDesc;
-
   /// key: feature.shopping_add
   ///
   /// In en, this message translates to:
@@ -1842,6 +3246,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See how many outfits an item would create with your closet before you buy.'**
   String get featureShoppingAnalyzeDesc;
+
+  /// key: feature.shopping.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your needs and wishes.'**
+  String get featureShoppingDesc;
 
   /// key: feature.shopping_item
   ///
@@ -1872,12 +3282,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask by text or voice and get answers based on your closet.'**
   String get featureStyleChatDesc;
-
-  /// key: feature.style_world.desc
-  ///
-  /// In en, this message translates to:
-  /// **'Share outfits, get inspired and recreate looks with your own closet.'**
-  String get featureStyleWorldDesc;
 
   /// key: feature.style_world_advice
   ///
@@ -2010,6 +3414,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See reach and engagement of your posts.'**
   String get featureStyleWorldCreatorDesc;
+
+  /// key: feature.style_world.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Share outfits, get inspired and recreate looks with your own closet.'**
+  String get featureStyleWorldDesc;
 
   /// key: feature.style_world_following
   ///
@@ -2305,6 +3715,125 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get featureWelcomeLanguage;
 
+  /// key: garment2.location
+  ///
+  /// In en, this message translates to:
+  /// **'Location (wardrobe/home/storage)'**
+  String get garment2Location;
+
+  /// key: garment2.material
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get garment2Material;
+
+  /// key: garment2.material_hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. cotton, wool, linen'**
+  String get garment2MaterialHint;
+
+  /// key: garment2.size_system
+  ///
+  /// In en, this message translates to:
+  /// **'Size system (optional)'**
+  String get garment2SizeSystem;
+
+  /// key: health.c.outfits
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit potential'**
+  String get healthCOutfits;
+
+  /// key: health.c.unique
+  ///
+  /// In en, this message translates to:
+  /// **'Uniqueness'**
+  String get healthCUnique;
+
+  /// key: health.c.usage
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get healthCUsage;
+
+  /// key: health.c.variety
+  ///
+  /// In en, this message translates to:
+  /// **'Variety'**
+  String get healthCVariety;
+
+  /// key: health.d.outfits
+  ///
+  /// In en, this message translates to:
+  /// **'{count} valid outfits ({full} or more = full score)'**
+  String healthDOutfits(Object count, Object full);
+
+  /// key: health.d.unique
+  ///
+  /// In en, this message translates to:
+  /// **'{dupes} near-identical items (same type, colour and pattern)'**
+  String healthDUnique(Object dupes);
+
+  /// key: health.d.usage
+  ///
+  /// In en, this message translates to:
+  /// **'{worn} of {active} active items worn in the last 90 days.'**
+  String healthDUsage(Object active, Object worn);
+
+  /// key: health.d.usage_insufficient
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data: {days} days of history, {wears} records (needs at least {minDays} days and {minWears} records).'**
+  String healthDUsageInsufficient(
+    Object days,
+    Object minDays,
+    Object minWears,
+    Object wears,
+  );
+
+  /// key: health.d.variety
+  ///
+  /// In en, this message translates to:
+  /// **'Core slots: {slots}/4 · colour families: {families}'**
+  String healthDVariety(Object families, Object slots);
+
+  /// key: health.formula
+  ///
+  /// In en, this message translates to:
+  /// **'Formula: 100 × (0.40 Usage + 0.20 Variety + 0.25 Outfits + 0.15 Uniqueness). Components without enough data are left out and the weights are rescaled.'**
+  String get healthFormula;
+
+  /// key: health.not_enough
+  ///
+  /// In en, this message translates to:
+  /// **'At least {min} active items are needed for a score (currently {count}).'**
+  String healthNotEnough(Object count, Object min);
+
+  /// key: health.not_person
+  ///
+  /// In en, this message translates to:
+  /// **'This score only measures how functional your wardrobe is; it never rates you, your body or your looks.'**
+  String get healthNotPerson;
+
+  /// key: health.partial
+  ///
+  /// In en, this message translates to:
+  /// **'Usage data is insufficient, so the score uses the other components.'**
+  String get healthPartial;
+
+  /// key: health.score_label
+  ///
+  /// In en, this message translates to:
+  /// **'Health score {score} out of 100'**
+  String healthScoreLabel(Object score);
+
+  /// key: health.title
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe Health Score'**
+  String get healthTitle;
+
   /// key: home.day.none
   ///
   /// In en, this message translates to:
@@ -2430,6 +3959,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Worn'**
   String get homeWorn;
+
+  /// key: import.apply
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} records'**
+  String importApply(Object count);
+
+  /// key: import.done
+  ///
+  /// In en, this message translates to:
+  /// **'Import complete: {count} records added.'**
+  String importDone(Object count);
+
+  /// key: import.error.format
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn’t in this app’s export format.'**
+  String get importErrorFormat;
+
+  /// key: import.error.newer
+  ///
+  /// In en, this message translates to:
+  /// **'The file comes from a newer version of the app. Please update the app first.'**
+  String get importErrorNewer;
+
+  /// key: import.error.not_json
+  ///
+  /// In en, this message translates to:
+  /// **'The file isn’t valid JSON.'**
+  String get importErrorNotJson;
+
+  /// key: import.error.read
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn’t be read.'**
+  String get importErrorRead;
+
+  /// key: import.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Import an export file (JSON) created by this app. Records that already exist aren’t added twice.'**
+  String get importIntro;
+
+  /// key: import.invalid
+  ///
+  /// In en, this message translates to:
+  /// **'This file can’t be imported'**
+  String get importInvalid;
+
+  /// key: import.missing_photos
+  ///
+  /// In en, this message translates to:
+  /// **'{count} photos weren’t found on this device; those items are added without photos.'**
+  String importMissingPhotos(Object count);
+
+  /// key: import.nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No new records to add'**
+  String get importNothing;
+
+  /// key: import.on_device
+  ///
+  /// In en, this message translates to:
+  /// **'Exports on this device'**
+  String get importOnDevice;
+
+  /// key: import.photos_note
+  ///
+  /// In en, this message translates to:
+  /// **'Photos aren’t included in the export file. If a photo isn’t on this device, the item is added without one. Reminders aren’t recreated; importing from other apps or websites isn’t supported.'**
+  String get importPhotosNote;
+
+  /// key: import.pick_file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get importPickFile;
+
+  /// key: import.preview
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: {source}'**
+  String importPreview(Object source);
+
+  /// key: import.reminders_note
+  ///
+  /// In en, this message translates to:
+  /// **'Plan reminders aren’t imported; set them again in the calendar if needed.'**
+  String get importRemindersNote;
+
+  /// key: import.skipped
+  ///
+  /// In en, this message translates to:
+  /// **'{count} records already existed and were skipped.'**
+  String importSkipped(Object count);
+
+  /// key: import.t.garments
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get importTGarments;
+
+  /// key: import.t.locations
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get importTLocations;
+
+  /// key: import.t.other
+  ///
+  /// In en, this message translates to:
+  /// **'Other records'**
+  String get importTOther;
+
+  /// key: import.t.outfits
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits'**
+  String get importTOutfits;
+
+  /// key: import.t.plans
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar plans'**
+  String get importTPlans;
+
+  /// key: import.t.shopping
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping items'**
+  String get importTShopping;
+
+  /// key: import.t.wears
+  ///
+  /// In en, this message translates to:
+  /// **'Wear records'**
+  String get importTWears;
+
+  /// key: inspo.add_piece
+  ///
+  /// In en, this message translates to:
+  /// **'Add piece'**
+  String get inspoAddPiece;
+
+  /// key: inspo.category_only
+  ///
+  /// In en, this message translates to:
+  /// **'Matched by category only because no colour was given.'**
+  String get inspoCategoryOnly;
+
+  /// key: inspo.confirm_piece
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm piece'**
+  String get inspoConfirmPiece;
+
+  /// key: inspo.do_i_have
+  ///
+  /// In en, this message translates to:
+  /// **'Do I have this look in my wardrobe?'**
+  String get inspoDoIHave;
+
+  /// key: inspo.edit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit inspiration'**
+  String get inspoEdit;
+
+  /// key: inspo.empty.body
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo or screenshot of a look you like and mark the pieces in it; we will check whether your wardrobe has similar ones.'**
+  String get inspoEmptyBody;
+
+  /// key: inspo.empty_error
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo, a note or at least one piece.'**
+  String get inspoEmptyError;
+
+  /// key: inspo.empty.title
+  ///
+  /// In en, this message translates to:
+  /// **'Your inspiration board is empty'**
+  String get inspoEmptyTitle;
+
+  /// key: inspo.have_count
+  ///
+  /// In en, this message translates to:
+  /// **'Similar to {have} of {total} pieces'**
+  String inspoHaveCount(Object have, Object total);
+
+  /// key: inspo.link
+  ///
+  /// In en, this message translates to:
+  /// **'Source link'**
+  String get inspoLink;
+
+  /// key: inspo.missing
+  ///
+  /// In en, this message translates to:
+  /// **'Missing pieces ({count})'**
+  String inspoMissing(Object count);
+
+  /// key: inspo.missing.to_shopping
+  ///
+  /// In en, this message translates to:
+  /// **'Add missing pieces to the wish list'**
+  String get inspoMissingToShopping;
+
+  /// key: inspo.new
+  ///
+  /// In en, this message translates to:
+  /// **'Add inspiration'**
+  String get inspoNew;
+
+  /// key: inspo.no_pieces
+  ///
+  /// In en, this message translates to:
+  /// **'No pieces marked'**
+  String get inspoNoPieces;
+
+  /// key: inspo.no_pieces.help
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the pieces in the image first to compare.'**
+  String get inspoNoPiecesHelp;
+
+  /// key: inspo.not_found
+  ///
+  /// In en, this message translates to:
+  /// **'This inspiration could not be found or was deleted.'**
+  String get inspoNotFound;
+
+  /// key: inspo.note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get inspoNote;
+
+  /// key: inspo.photo.add
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo or screenshot'**
+  String get inspoPhotoAdd;
+
+  /// key: inspo.photo.change
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get inspoPhotoChange;
+
+  /// key: inspo.photo.note
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is stored only on this device. Save images that belong to others only for personal inspiration.'**
+  String get inspoPhotoNote;
+
+  /// key: inspo.pieces
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces in the image'**
+  String get inspoPieces;
+
+  /// key: inspo.pieces.note
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no automatic piece recognition. You mark the pieces you see with a category and colour.'**
+  String get inspoPiecesNote;
+
+  /// key: inspo.result.complete
+  ///
+  /// In en, this message translates to:
+  /// **'You have a similar piece for every item.'**
+  String get inspoResultComplete;
+
+  /// key: inspo.result.partial
+  ///
+  /// In en, this message translates to:
+  /// **'You have something similar for {have} of {total} pieces.'**
+  String inspoResultPartial(Object have, Object total);
+
+  /// key: inspo.shopping_note
+  ///
+  /// In en, this message translates to:
+  /// **'Added from the inspiration board'**
+  String get inspoShoppingNote;
+
+  /// key: inspo.untitled
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration'**
+  String get inspoUntitled;
+
+  /// key: journal.add
+  ///
+  /// In en, this message translates to:
+  /// **'Add to journal'**
+  String get journalAdd;
+
+  /// key: journal.delete.message
+  ///
+  /// In en, this message translates to:
+  /// **'The entry and its photo are deleted from this device.'**
+  String get journalDeleteMessage;
+
+  /// key: journal.delete.title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get journalDeleteTitle;
+
+  /// key: journal.empty.message
+  ///
+  /// In en, this message translates to:
+  /// **'Save the outfits you wore with photos and notes.'**
+  String get journalEmptyMessage;
+
+  /// key: journal.empty.title
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal is empty'**
+  String get journalEmptyTitle;
+
+  /// key: journal.filter.none
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match this filter.'**
+  String get journalFilterNone;
+
+  /// key: journal.filter.photo
+  ///
+  /// In en, this message translates to:
+  /// **'With photo'**
+  String get journalFilterPhoto;
+
+  /// key: journal.need_content
+  ///
+  /// In en, this message translates to:
+  /// **'Add an outfit, a photo or a note.'**
+  String get journalNeedContent;
+
+  /// key: journal.outfit_optional
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an outfit (optional)'**
+  String get journalOutfitOptional;
+
+  /// key: journal.photo.camera
+  ///
+  /// In en, this message translates to:
+  /// **'With camera'**
+  String get journalPhotoCamera;
+
+  /// key: journal.photo.confirm_message
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is stored only in your journal on this device.'**
+  String get journalPhotoConfirmMessage;
+
+  /// key: journal.photo.confirm_title
+  ///
+  /// In en, this message translates to:
+  /// **'Add this photo?'**
+  String get journalPhotoConfirmTitle;
+
+  /// key: journal.photo.failed
+  ///
+  /// In en, this message translates to:
+  /// **'The photo couldn\'t be processed. Try another one.'**
+  String get journalPhotoFailed;
+
+  /// key: journal.photo.gallery
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get journalPhotoGallery;
+
+  /// key: journal.photo.note
+  ///
+  /// In en, this message translates to:
+  /// **'Only the image you pick is used; the system photo picker is used and no gallery access is requested.'**
+  String get journalPhotoNote;
+
+  /// key: journal.private
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal is private: it stays on this device and isn\'t shared.'**
+  String get journalPrivate;
+
+  /// key: locations.add
+  ///
+  /// In en, this message translates to:
+  /// **'Add location'**
+  String get locationsAdd;
+
+  /// key: locations.all
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get locationsAll;
+
+  /// key: locations.assign
+  ///
+  /// In en, this message translates to:
+  /// **'Move clothes here'**
+  String get locationsAssign;
+
+  /// key: locations.assign.title
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {name}'**
+  String locationsAssignTitle(Object name);
+
+  /// key: locations.assigned
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items moved.'**
+  String locationsAssigned(Object count);
+
+  /// key: locations.default
+  ///
+  /// In en, this message translates to:
+  /// **'default'**
+  String get locationsDefault;
+
+  /// key: locations.delete.body
+  ///
+  /// In en, this message translates to:
+  /// **'The {count} items here will move to “{target}”.'**
+  String locationsDeleteBody(Object count, Object target);
+
+  /// key: locations.delete.title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete location?'**
+  String get locationsDeleteTitle;
+
+  /// key: locations.deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Location deleted, {count} items moved.'**
+  String locationsDeleted(Object count);
+
+  /// key: locations.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Organise your clothes by wardrobe, home and storage. If you delete a location, its items move to the default wardrobe; no clothes are deleted.'**
+  String get locationsIntro;
+
+  /// key: locations.kind.closet
+  ///
+  /// In en, this message translates to:
+  /// **'Wardrobe'**
+  String get locationsKindCloset;
+
+  /// key: locations.kind.home
+  ///
+  /// In en, this message translates to:
+  /// **'Other home'**
+  String get locationsKindHome;
+
+  /// key: locations.kind.storage
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get locationsKindStorage;
+
+  /// key: locations.move_down
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get locationsMoveDown;
+
+  /// key: locations.move_up
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get locationsMoveUp;
+
+  /// key: locations.name
+  ///
+  /// In en, this message translates to:
+  /// **'Location name'**
+  String get locationsName;
+
+  /// key: locations.show_in_wardrobe
+  ///
+  /// In en, this message translates to:
+  /// **'Show in wardrobe'**
+  String get locationsShowInWardrobe;
+
+  /// key: mood.bold
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get moodBold;
+
+  /// key: mood.bold.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Strong colours and patterns.'**
+  String get moodBoldDesc;
+
+  /// key: mood.classic
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get moodClassic;
+
+  /// key: mood.classic.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral colours and smart pieces.'**
+  String get moodClassicDesc;
+
+  /// key: mood.energetic
+  ///
+  /// In en, this message translates to:
+  /// **'Energetic'**
+  String get moodEnergetic;
+
+  /// key: mood.energetic.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Vivid, bright colours.'**
+  String get moodEnergeticDesc;
+
+  /// key: mood.intro
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to feel today? Your choice guides the suggestions; it doesn\'t label you.'**
+  String get moodIntro;
+
+  /// key: mood.minimal
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get moodMinimal;
+
+  /// key: mood.minimal.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Plain, neutral and pared back.'**
+  String get moodMinimalDesc;
+
+  /// key: mood.note
+  ///
+  /// In en, this message translates to:
+  /// **'Mood only adds points based on colours and item types.'**
+  String get moodNote;
+
+  /// key: mood.relaxed
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get moodRelaxed;
+
+  /// key: mood.relaxed.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Casual, comfortable pieces.'**
+  String get moodRelaxedDesc;
+
+  /// key: mood.romantic
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get moodRomantic;
+
+  /// key: mood.romantic.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Soft tones, florals and flowing pieces.'**
+  String get moodRomanticDesc;
+
+  /// key: mood.sporty
+  ///
+  /// In en, this message translates to:
+  /// **'Sporty'**
+  String get moodSporty;
+
+  /// key: mood.sporty.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Pieces that let you move.'**
+  String get moodSportyDesc;
+
+  /// key: mood.title
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get moodTitle;
 
   /// key: notif.clear
   ///
@@ -2628,6 +4751,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All of this is optional and stored only on this device. It is used to tailor suggestions and appearance to you.'**
   String get onbStyleIntro;
+
+  /// key: optimize.days
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get optimizeDays;
+
+  /// key: optimize.insufficient
+  ///
+  /// In en, this message translates to:
+  /// **'Your history covers {days} days, which isn’t enough yet for a {threshold}-day threshold. Results aren’t conclusive.'**
+  String optimizeInsufficient(Object days, Object threshold);
+
+  /// key: optimize.intro
+  ///
+  /// In en, this message translates to:
+  /// **'See clothes you haven’t worn in a while, based on your real wear records, and add them to a donate, sell or repair list if you want.'**
+  String get optimizeIntro;
+
+  /// key: optimize.last_worn
+  ///
+  /// In en, this message translates to:
+  /// **'Last worn: {date} ({days} days ago)'**
+  String optimizeLastWorn(Object date, Object days);
+
+  /// key: optimize.never_worn
+  ///
+  /// In en, this message translates to:
+  /// **'No wear records · in your wardrobe for {days} days'**
+  String optimizeNeverWorn(Object days);
+
+  /// key: optimize.not_an_order
+  ///
+  /// In en, this message translates to:
+  /// **'These are only suggestions; you don’t need to delete or buy anything.'**
+  String get optimizeNotAnOrder;
+
+  /// key: optimize.threshold
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String optimizeThreshold(Object days);
+
+  /// key: optimize.threshold.custom
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get optimizeThresholdCustom;
+
+  /// key: optimize.too_new
+  ///
+  /// In en, this message translates to:
+  /// **'{count} newer items aren’t evaluated yet.'**
+  String optimizeTooNew(Object count);
+
+  /// key: optimize.unused.summary
+  ///
+  /// In en, this message translates to:
+  /// **'Not worn for {days} days: {count} items.'**
+  String optimizeUnusedSummary(Object count, Object days);
+
+  /// key: optimize.unused.title
+  ///
+  /// In en, this message translates to:
+  /// **'Unused clothes'**
+  String get optimizeUnusedTitle;
 
   /// key: outfit.add_accessory
   ///
@@ -2845,6 +5034,12 @@ abstract class AppLocalizations {
   /// **'Worn today · undo'**
   String get outfitWornTodayUndo;
 
+  /// key: outfits.empty_fav.title
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite outfits'**
+  String get outfitsEmptyFavTitle;
+
   /// key: outfits.empty.message
   ///
   /// In en, this message translates to:
@@ -2856,12 +5051,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No outfits yet'**
   String get outfitsEmptyTitle;
-
-  /// key: outfits.empty_fav.title
-  ///
-  /// In en, this message translates to:
-  /// **'No favorite outfits'**
-  String get outfitsEmptyFavTitle;
 
   /// key: outfits.modes
   ///
@@ -2880,6 +5069,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved outfits'**
   String get outfitsSaved;
+
+  /// key: packing.ess.charger
+  ///
+  /// In en, this message translates to:
+  /// **'Charger'**
+  String get packingEssCharger;
+
+  /// key: packing.ess.gloves
+  ///
+  /// In en, this message translates to:
+  /// **'Gloves'**
+  String get packingEssGloves;
+
+  /// key: packing.ess.rain_layer
+  ///
+  /// In en, this message translates to:
+  /// **'Rain jacket'**
+  String get packingEssRainLayer;
+
+  /// key: packing.ess.sleepwear
+  ///
+  /// In en, this message translates to:
+  /// **'Sleepwear'**
+  String get packingEssSleepwear;
+
+  /// key: packing.ess.socks
+  ///
+  /// In en, this message translates to:
+  /// **'Socks (pairs)'**
+  String get packingEssSocks;
+
+  /// key: packing.ess.swimwear
+  ///
+  /// In en, this message translates to:
+  /// **'Swimwear'**
+  String get packingEssSwimwear;
+
+  /// key: packing.ess.thermal
+  ///
+  /// In en, this message translates to:
+  /// **'Thermal base layer'**
+  String get packingEssThermal;
+
+  /// key: packing.ess.toiletries
+  ///
+  /// In en, this message translates to:
+  /// **'Toiletries bag'**
+  String get packingEssToiletries;
+
+  /// key: packing.ess.umbrella
+  ///
+  /// In en, this message translates to:
+  /// **'Umbrella'**
+  String get packingEssUmbrella;
+
+  /// key: packing.ess.underwear
+  ///
+  /// In en, this message translates to:
+  /// **'Underwear'**
+  String get packingEssUnderwear;
 
   /// key: pattern.checked
   ///
@@ -2988,6 +5237,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The system photo picker is used; no full gallery access is requested. Only photos you select are copied into the app.'**
   String get permPhotosBody;
+
+  /// key: picker.empty
+  ///
+  /// In en, this message translates to:
+  /// **'No clothes to choose from.'**
+  String get pickerEmpty;
+
+  /// key: picker.max
+  ///
+  /// In en, this message translates to:
+  /// **'You can select up to {count} pieces.'**
+  String pickerMax(Object count);
+
+  /// key: picker.selected
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String pickerSelected(Object count);
 
   /// key: privacy.account.body
   ///
@@ -3529,6 +5796,12 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguage;
 
+  /// key: settings.language.system
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get settingsLanguageSystem;
+
   /// key: settings.look
   ///
   /// In en, this message translates to:
@@ -3787,6 +6060,168 @@ abstract class AppLocalizations {
   /// **'Moved to closet'**
   String get shopTransferred;
 
+  /// key: sizes.add_brand
+  ///
+  /// In en, this message translates to:
+  /// **'Add size'**
+  String get sizesAddBrand;
+
+  /// key: sizes.brand
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get sizesBrand;
+
+  /// key: sizes.category
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get sizesCategory;
+
+  /// key: sizes.fit
+  ///
+  /// In en, this message translates to:
+  /// **'How did it fit?'**
+  String get sizesFit;
+
+  /// key: sizes.fit.good
+  ///
+  /// In en, this message translates to:
+  /// **'Fits well'**
+  String get sizesFitGood;
+
+  /// key: sizes.fit.large
+  ///
+  /// In en, this message translates to:
+  /// **'Too large'**
+  String get sizesFitLarge;
+
+  /// key: sizes.fit.small
+  ///
+  /// In en, this message translates to:
+  /// **'Too small'**
+  String get sizesFitSmall;
+
+  /// key: sizes.history
+  ///
+  /// In en, this message translates to:
+  /// **'Brand / category size history'**
+  String get sizesHistory;
+
+  /// key: sizes.history_empty
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet.'**
+  String get sizesHistoryEmpty;
+
+  /// key: sizes.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your own size history and, if you like, your measurements. The data stays on this device.'**
+  String get sizesIntro;
+
+  /// key: sizes.invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value.'**
+  String get sizesInvalid;
+
+  /// key: sizes.m.chest
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get sizesMChest;
+
+  /// key: sizes.m.foot
+  ///
+  /// In en, this message translates to:
+  /// **'Foot length'**
+  String get sizesMFoot;
+
+  /// key: sizes.m.height
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get sizesMHeight;
+
+  /// key: sizes.m.hips
+  ///
+  /// In en, this message translates to:
+  /// **'Hips'**
+  String get sizesMHips;
+
+  /// key: sizes.m.inseam
+  ///
+  /// In en, this message translates to:
+  /// **'Inseam'**
+  String get sizesMInseam;
+
+  /// key: sizes.m.shoulder
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulder width'**
+  String get sizesMShoulder;
+
+  /// key: sizes.m.waist
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get sizesMWaist;
+
+  /// key: sizes.measurements
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get sizesMeasurements;
+
+  /// key: sizes.measurements_optional
+  ///
+  /// In en, this message translates to:
+  /// **'Completely optional; you can delete them any time.'**
+  String get sizesMeasurementsOptional;
+
+  /// key: sizes.no_guarantee
+  ///
+  /// In en, this message translates to:
+  /// **'This guide only shows your own history; it can’t guarantee the size of an item you buy. Brands fit differently.'**
+  String get sizesNoGuarantee;
+
+  /// key: sizes.not_set
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get sizesNotSet;
+
+  /// key: sizes.size
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get sizesSize;
+
+  /// key: sizes.size_hint
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. M, 38, 42'**
+  String get sizesSizeHint;
+
+  /// key: sizes.system
+  ///
+  /// In en, this message translates to:
+  /// **'Size system'**
+  String get sizesSystem;
+
+  /// key: sizes.usual
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual size'**
+  String get sizesUsual;
+
+  /// key: sizes.usual_none
+  ///
+  /// In en, this message translates to:
+  /// **'Add sizes with a category marked “fits well” to see a summary here.'**
+  String get sizesUsualNone;
+
   /// key: slot.accessory
   ///
   /// In en, this message translates to:
@@ -3882,6 +6317,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Temporarily unavailable'**
   String get stateUnavailableTitle;
+
+  /// key: stats2.by_category
+  ///
+  /// In en, this message translates to:
+  /// **'Wears by type'**
+  String get stats2ByCategory;
+
+  /// key: stats2.by_color
+  ///
+  /// In en, this message translates to:
+  /// **'Wears by colour family'**
+  String get stats2ByColor;
+
+  /// key: stats2.cost_per_wear
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per wear'**
+  String get stats2CostPerWear;
+
+  /// key: stats2.cpw_avg
+  ///
+  /// In en, this message translates to:
+  /// **'Average: {value}'**
+  String stats2CpwAvg(Object value);
+
+  /// key: stats2.cpw_none
+  ///
+  /// In en, this message translates to:
+  /// **'To calculate this you need items with a price that have been worn at least once.'**
+  String get stats2CpwNone;
+
+  /// key: stats2.cpw_note
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are known for {priced} of {total} items; only those are counted.'**
+  String stats2CpwNote(Object priced, Object total);
+
+  /// key: stats2.data_note
+  ///
+  /// In en, this message translates to:
+  /// **'All figures are calculated only from your real records on this device; no estimates or sample data are used.'**
+  String get stats2DataNote;
+
+  /// key: stats2.monthly
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly wears (last 12 months)'**
+  String get stats2Monthly;
+
+  /// key: stats2.most_used
+  ///
+  /// In en, this message translates to:
+  /// **'Most used'**
+  String get stats2MostUsed;
+
+  /// key: stats2.no_wears
+  ///
+  /// In en, this message translates to:
+  /// **'No wear records yet. They appear here once you confirm an outfit as worn in the calendar.'**
+  String get stats2NoWears;
+
+  /// key: stats2.yearly
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly wears'**
+  String get stats2Yearly;
 
   /// key: stats.avg_cpw
   ///
@@ -4020,6 +6521,696 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In repair'**
   String get statusRepair;
+
+  /// key: style2.avoided_colors
+  ///
+  /// In en, this message translates to:
+  /// **'Colours you avoid'**
+  String get style2AvoidedColors;
+
+  /// key: style2.avoided_colors.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Items in these colours aren\'t suggested with strict rules and lose points with flexible rules.'**
+  String get style2AvoidedColorsHint;
+
+  /// key: style2.avoided_materials
+  ///
+  /// In en, this message translates to:
+  /// **'Materials you avoid'**
+  String get style2AvoidedMaterials;
+
+  /// key: style2.city
+  ///
+  /// In en, this message translates to:
+  /// **'Your city'**
+  String get style2City;
+
+  /// key: style2.city.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Used as the default city for manual weather; no location permission is requested.'**
+  String get style2CityHint;
+
+  /// key: style2.edit_basic
+  ///
+  /// In en, this message translates to:
+  /// **'Edit styles and favourite colours'**
+  String get style2EditBasic;
+
+  /// key: style2.fav_materials
+  ///
+  /// In en, this message translates to:
+  /// **'Materials you like'**
+  String get style2FavMaterials;
+
+  /// key: style2.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Decide how suggestions are made. Your settings stay on this device and can be reset at any time.'**
+  String get style2Intro;
+
+  /// key: style2.learning
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get style2Learning;
+
+  /// key: style2.learning.count
+  ///
+  /// In en, this message translates to:
+  /// **'Saved feedback: {n}'**
+  String style2LearningCount(Object n);
+
+  /// key: style2.learning.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Only likes and dislikes you give explicitly are used; when off, no feedback is saved.'**
+  String get style2LearningDesc;
+
+  /// key: style2.learning.toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from my feedback'**
+  String get style2LearningToggle;
+
+  /// key: style2.length_unit
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get style2LengthUnit;
+
+  /// key: style2.material.cashmere
+  ///
+  /// In en, this message translates to:
+  /// **'Cashmere'**
+  String get style2MaterialCashmere;
+
+  /// key: style2.material.cotton
+  ///
+  /// In en, this message translates to:
+  /// **'Cotton'**
+  String get style2MaterialCotton;
+
+  /// key: style2.material.denim
+  ///
+  /// In en, this message translates to:
+  /// **'Denim'**
+  String get style2MaterialDenim;
+
+  /// key: style2.material.fleece
+  ///
+  /// In en, this message translates to:
+  /// **'Fleece'**
+  String get style2MaterialFleece;
+
+  /// key: style2.material.knit
+  ///
+  /// In en, this message translates to:
+  /// **'Knit'**
+  String get style2MaterialKnit;
+
+  /// key: style2.material.leather
+  ///
+  /// In en, this message translates to:
+  /// **'Leather'**
+  String get style2MaterialLeather;
+
+  /// key: style2.material.linen
+  ///
+  /// In en, this message translates to:
+  /// **'Linen'**
+  String get style2MaterialLinen;
+
+  /// key: style2.material.nylon
+  ///
+  /// In en, this message translates to:
+  /// **'Nylon'**
+  String get style2MaterialNylon;
+
+  /// key: style2.material.polyester
+  ///
+  /// In en, this message translates to:
+  /// **'Polyester'**
+  String get style2MaterialPolyester;
+
+  /// key: style2.material.silk
+  ///
+  /// In en, this message translates to:
+  /// **'Silk'**
+  String get style2MaterialSilk;
+
+  /// key: style2.material.suede
+  ///
+  /// In en, this message translates to:
+  /// **'Suede'**
+  String get style2MaterialSuede;
+
+  /// key: style2.material.synthetic_leather
+  ///
+  /// In en, this message translates to:
+  /// **'Faux leather'**
+  String get style2MaterialSyntheticLeather;
+
+  /// key: style2.material.viscose
+  ///
+  /// In en, this message translates to:
+  /// **'Viscose'**
+  String get style2MaterialViscose;
+
+  /// key: style2.material.wool
+  ///
+  /// In en, this message translates to:
+  /// **'Wool'**
+  String get style2MaterialWool;
+
+  /// key: style2.materials.note
+  ///
+  /// In en, this message translates to:
+  /// **'Material is used only if it was entered for the item.'**
+  String get style2MaterialsNote;
+
+  /// key: style2.reset
+  ///
+  /// In en, this message translates to:
+  /// **'Reset what was learned'**
+  String get style2Reset;
+
+  /// key: style2.reset.confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get style2ResetConfirm;
+
+  /// key: style2.reset.done
+  ///
+  /// In en, this message translates to:
+  /// **'Learning reset'**
+  String get style2ResetDone;
+
+  /// key: style2.reset.message
+  ///
+  /// In en, this message translates to:
+  /// **'All your likes and dislikes are deleted. Your preferences and outfits are kept.'**
+  String get style2ResetMessage;
+
+  /// key: style2.size_system
+  ///
+  /// In en, this message translates to:
+  /// **'Size system'**
+  String get style2SizeSystem;
+
+  /// key: style2.strictness
+  ///
+  /// In en, this message translates to:
+  /// **'Rule flexibility'**
+  String get style2Strictness;
+
+  /// key: style2.strictness.relaxed
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible'**
+  String get style2StrictnessRelaxed;
+
+  /// key: style2.strictness.relaxed.desc
+  ///
+  /// In en, this message translates to:
+  /// **'These rules only lower the score; you\'ll see more, bolder outfits.'**
+  String get style2StrictnessRelaxedDesc;
+
+  /// key: style2.strictness.strict
+  ///
+  /// In en, this message translates to:
+  /// **'Strict'**
+  String get style2StrictnessStrict;
+
+  /// key: style2.strictness.strict.desc
+  ///
+  /// In en, this message translates to:
+  /// **'Colour harmony, occasion and things you avoid are firm rules.'**
+  String get style2StrictnessStrictDesc;
+
+  /// key: style2.temp_unit
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get style2TempUnit;
+
+  /// key: style2.unit.c
+  ///
+  /// In en, this message translates to:
+  /// **'°C'**
+  String get style2UnitC;
+
+  /// key: style2.unit.cm
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get style2UnitCm;
+
+  /// key: style2.unit.f
+  ///
+  /// In en, this message translates to:
+  /// **'°F'**
+  String get style2UnitF;
+
+  /// key: style2.unit.in
+  ///
+  /// In en, this message translates to:
+  /// **'in'**
+  String get style2UnitIn;
+
+  /// key: style2.unit.kg
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get style2UnitKg;
+
+  /// key: style2.unit.lb
+  ///
+  /// In en, this message translates to:
+  /// **'lb'**
+  String get style2UnitLb;
+
+  /// key: style2.units
+  ///
+  /// In en, this message translates to:
+  /// **'Size system and units'**
+  String get style2Units;
+
+  /// key: style2.weight_unit
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get style2WeightUnit;
+
+  /// key: suggest2.disclaimer
+  ///
+  /// In en, this message translates to:
+  /// **'The score shows how well the outfit fits the rules; it never rates you or your looks. The final decision is always yours.'**
+  String get suggest2Disclaimer;
+
+  /// key: suggest2.dislike
+  ///
+  /// In en, this message translates to:
+  /// **'Not for me'**
+  String get suggest2Dislike;
+
+  /// key: suggest2.feedback.disliked
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks; this outfit won\'t be suggested again.'**
+  String get suggest2FeedbackDisliked;
+
+  /// key: suggest2.feedback.learning_off
+  ///
+  /// In en, this message translates to:
+  /// **'Learning is off; feedback wasn\'t saved. You can turn it on in your style profile.'**
+  String get suggest2FeedbackLearningOff;
+
+  /// key: suggest2.feedback.liked
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks; similar suggestions will rank higher.'**
+  String get suggest2FeedbackLiked;
+
+  /// key: suggest2.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions are made on this device from the clean items in your wardrobe and scored with clear rules for weather, occasion, mood and your preferences. You can lock items and swap a single piece.'**
+  String get suggest2Intro;
+
+  /// key: suggest2.like
+  ///
+  /// In en, this message translates to:
+  /// **'I like it'**
+  String get suggest2Like;
+
+  /// key: suggest2.lock
+  ///
+  /// In en, this message translates to:
+  /// **'Lock this item'**
+  String get suggest2Lock;
+
+  /// key: suggest2.lock_pick
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item you want to wear'**
+  String get suggest2LockPick;
+
+  /// key: suggest2.locked
+  ///
+  /// In en, this message translates to:
+  /// **'Locked items'**
+  String get suggest2Locked;
+
+  /// key: suggest2.missing.filtered
+  ///
+  /// In en, this message translates to:
+  /// **'No item is left after your preferences and rules: {slot}. You can relax the rules in your style profile.'**
+  String suggest2MissingFiltered(Object slot);
+
+  /// key: suggest2.missing.lock_body_conflict
+  ///
+  /// In en, this message translates to:
+  /// **'A one-piece can\'t be locked together with a top or bottom.'**
+  String get suggest2MissingLockBodyConflict;
+
+  /// key: suggest2.missing.lock_conflict
+  ///
+  /// In en, this message translates to:
+  /// **'Two items can\'t be locked in the same slot: {slot}.'**
+  String suggest2MissingLockConflict(Object slot);
+
+  /// key: suggest2.missing.no_more
+  ///
+  /// In en, this message translates to:
+  /// **'There are no more valid outfits to show.'**
+  String get suggest2MissingNoMore;
+
+  /// key: suggest2.more
+  ///
+  /// In en, this message translates to:
+  /// **'Show other suggestions'**
+  String get suggest2More;
+
+  /// key: suggest2.one_five.count
+  ///
+  /// In en, this message translates to:
+  /// **'{n} different outfits'**
+  String suggest2OneFiveCount(Object n);
+
+  /// key: suggest2.one_five.fewer
+  ///
+  /// In en, this message translates to:
+  /// **'This is how many valid outfits your clean, matching items allow.'**
+  String get suggest2OneFiveFewer;
+
+  /// key: suggest2.one_five.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one item and up to five different outfits are built around it. If there aren\'t enough valid outfits, fewer are shown.'**
+  String get suggest2OneFiveIntro;
+
+  /// key: suggest2.one_five.pick
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item'**
+  String get suggest2OneFivePick;
+
+  /// key: suggest2.reason.color
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get suggest2ReasonColor;
+
+  /// key: suggest2.reason.comfort
+  ///
+  /// In en, this message translates to:
+  /// **'Not comfortable'**
+  String get suggest2ReasonComfort;
+
+  /// key: suggest2.reason.occasion
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t fit the occasion'**
+  String get suggest2ReasonOccasion;
+
+  /// key: suggest2.reason.other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get suggest2ReasonOther;
+
+  /// key: suggest2.reason.style
+  ///
+  /// In en, this message translates to:
+  /// **'Not my style'**
+  String get suggest2ReasonStyle;
+
+  /// key: suggest2.reason.title
+  ///
+  /// In en, this message translates to:
+  /// **'Why not?'**
+  String get suggest2ReasonTitle;
+
+  /// key: suggest2.reason.weather
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t suit the weather'**
+  String get suggest2ReasonWeather;
+
+  /// key: suggest2.refresh.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the base of a past outfit and see alternatives for shoes, outerwear and accessories.'**
+  String get suggest2RefreshIntro;
+
+  /// key: suggest2.refresh.none
+  ///
+  /// In en, this message translates to:
+  /// **'No matching clean alternative for this slot.'**
+  String get suggest2RefreshNone;
+
+  /// key: suggest2.refresh.save_variant
+  ///
+  /// In en, this message translates to:
+  /// **'Save variant'**
+  String get suggest2RefreshSaveVariant;
+
+  /// key: suggest2.replace.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Swap a single piece in a saved outfit; the other items stay and alternatives are re-scored.'**
+  String get suggest2ReplaceIntro;
+
+  /// key: suggest2.replace_none
+  ///
+  /// In en, this message translates to:
+  /// **'No other clean option goes with the remaining items.'**
+  String get suggest2ReplaceNone;
+
+  /// key: suggest2.replace_piece
+  ///
+  /// In en, this message translates to:
+  /// **'Swap this item'**
+  String get suggest2ReplacePiece;
+
+  /// key: suggest2.replace.removed
+  ///
+  /// In en, this message translates to:
+  /// **'This outfit has an item that\'s no longer in your wardrobe; edit the outfit first.'**
+  String get suggest2ReplaceRemoved;
+
+  /// key: suggest2.replace.result
+  ///
+  /// In en, this message translates to:
+  /// **'New outfit'**
+  String get suggest2ReplaceResult;
+
+  /// key: suggest2.replace.save_new
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a new outfit'**
+  String get suggest2ReplaceSaveNew;
+
+  /// key: suggest2.replace_title
+  ///
+  /// In en, this message translates to:
+  /// **'Alternatives: {slot}'**
+  String suggest2ReplaceTitle(Object slot);
+
+  /// key: suggest2.replace.update
+  ///
+  /// In en, this message translates to:
+  /// **'Update this outfit'**
+  String get suggest2ReplaceUpdate;
+
+  /// key: suggest2.replace.update_msg
+  ///
+  /// In en, this message translates to:
+  /// **'The outfit\'s items will change. Past calendar plans keep their saved view.'**
+  String get suggest2ReplaceUpdateMsg;
+
+  /// key: suggest2.replace.which
+  ///
+  /// In en, this message translates to:
+  /// **'Which item do you want to swap?'**
+  String get suggest2ReplaceWhich;
+
+  /// key: suggest2.restart
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get suggest2Restart;
+
+  /// key: suggest2.score.avoided_color
+  ///
+  /// In en, this message translates to:
+  /// **'Contains a colour you avoid (flexible rule).'**
+  String get suggest2ScoreAvoidedColor;
+
+  /// key: suggest2.score.avoided_color_locked
+  ///
+  /// In en, this message translates to:
+  /// **'The item you locked is in a colour you avoid.'**
+  String get suggest2ScoreAvoidedColorLocked;
+
+  /// key: suggest2.score.avoided_material
+  ///
+  /// In en, this message translates to:
+  /// **'Contains a material you avoid (flexible rule).'**
+  String get suggest2ScoreAvoidedMaterial;
+
+  /// key: suggest2.score.dress_code
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · dress code: {code}.'**
+  String suggest2ScoreDressCode(Object code, Object event);
+
+  /// key: suggest2.score.fav_color
+  ///
+  /// In en, this message translates to:
+  /// **'Includes your favourite colours.'**
+  String get suggest2ScoreFavColor;
+
+  /// key: suggest2.score.fav_material
+  ///
+  /// In en, this message translates to:
+  /// **'Materials you like.'**
+  String get suggest2ScoreFavMaterial;
+
+  /// key: suggest2.score.favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Includes your favourite items.'**
+  String get suggest2ScoreFavorites;
+
+  /// key: suggest2.score_label
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score}'**
+  String suggest2ScoreLabel(Object score);
+
+  /// key: suggest2.score.learned
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted based on your earlier likes and dislikes.'**
+  String get suggest2ScoreLearned;
+
+  /// key: suggest2.score.liked_before
+  ///
+  /// In en, this message translates to:
+  /// **'You liked this outfit before.'**
+  String get suggest2ScoreLikedBefore;
+
+  /// key: suggest2.score.mood
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the mood you chose: {mood}.'**
+  String suggest2ScoreMood(Object mood);
+
+  /// key: suggest2.score_note
+  ///
+  /// In en, this message translates to:
+  /// **'The score is only the sum of the parts above; nothing is random.'**
+  String get suggest2ScoreNote;
+
+  /// key: suggest2.score.occasion_mismatch
+  ///
+  /// In en, this message translates to:
+  /// **'Some items aren\'t marked for {occasion}.'**
+  String suggest2ScoreOccasionMismatch(Object occasion);
+
+  /// key: suggest2.score.recent_repeat
+  ///
+  /// In en, this message translates to:
+  /// **'This set was suggested or saved recently.'**
+  String get suggest2ScoreRecentRepeat;
+
+  /// key: suggest2.score.rotation
+  ///
+  /// In en, this message translates to:
+  /// **'Items were worn {n} times in total; less-worn items come first.'**
+  String suggest2ScoreRotation(Object n);
+
+  /// key: suggest2.score.style
+  ///
+  /// In en, this message translates to:
+  /// **'Matches the styles in your profile.'**
+  String get suggest2ScoreStyle;
+
+  /// key: suggest2.score.weather_heavy
+  ///
+  /// In en, this message translates to:
+  /// **'Has heavy items for hot weather.'**
+  String get suggest2ScoreWeatherHeavy;
+
+  /// key: suggest2.score.weather_light
+  ///
+  /// In en, this message translates to:
+  /// **'Light items for hot weather.'**
+  String get suggest2ScoreWeatherLight;
+
+  /// key: suggest2.score.weather_no_outer
+  ///
+  /// In en, this message translates to:
+  /// **'No outerwear in cool or cold weather.'**
+  String get suggest2ScoreWeatherNoOuter;
+
+  /// key: suggest2.score.weather_outer
+  ///
+  /// In en, this message translates to:
+  /// **'Has outerwear for cool or cold weather.'**
+  String get suggest2ScoreWeatherOuter;
+
+  /// key: suggest2.score.weather_warm
+  ///
+  /// In en, this message translates to:
+  /// **'Warm items for cold weather.'**
+  String get suggest2ScoreWeatherWarm;
+
+  /// key: suggest2.score.weather_wet_bad
+  ///
+  /// In en, this message translates to:
+  /// **'Shoes not suited to wet weather.'**
+  String get suggest2ScoreWeatherWetBad;
+
+  /// key: suggest2.score.weather_wet_good
+  ///
+  /// In en, this message translates to:
+  /// **'Items suited to wet weather.'**
+  String get suggest2ScoreWeatherWetGood;
+
+  /// key: suggest2.score.weather_windy
+  ///
+  /// In en, this message translates to:
+  /// **'Items that may blow around in the wind.'**
+  String get suggest2ScoreWeatherWindy;
+
+  /// key: suggest2.unlock
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get suggest2Unlock;
+
+  /// key: suggest2.valid_count
+  ///
+  /// In en, this message translates to:
+  /// **'{n} valid outfits'**
+  String suggest2ValidCount(Object n);
+
+  /// key: suggest2.warn.no_outer
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s cold, but there\'s no suitable clean outerwear.'**
+  String get suggest2WarnNoOuter;
+
+  /// key: suggest2.why_score
+  ///
+  /// In en, this message translates to:
+  /// **'Why this score?'**
+  String get suggest2WhyScore;
 
   /// key: suggest.advanced_modes
   ///
@@ -4380,6 +7571,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Closet'**
   String get tabWardrobe;
+
+  /// key: travel.add_item
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get travelAddItem;
+
+  /// key: travel.checklist
+  ///
+  /// In en, this message translates to:
+  /// **'Packing list ({packed}/{total})'**
+  String travelChecklist(Object packed, Object total);
+
+  /// key: travel.create_plan
+  ///
+  /// In en, this message translates to:
+  /// **'Save and create plan'**
+  String get travelCreatePlan;
+
+  /// key: travel.days
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String travelDays(Object count);
+
+  /// key: travel.decrease
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get travelDecrease;
+
+  /// key: travel.destination
+  ///
+  /// In en, this message translates to:
+  /// **'Destination city'**
+  String get travelDestination;
+
+  /// key: travel.edit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit trip'**
+  String get travelEdit;
+
+  /// key: travel.empty.body
+  ///
+  /// In en, this message translates to:
+  /// **'Add a trip and we will plan day-by-day outfits and a packing list from the clean pieces in your wardrobe.'**
+  String get travelEmptyBody;
+
+  /// key: travel.empty.title
+  ///
+  /// In en, this message translates to:
+  /// **'No trips yet'**
+  String get travelEmptyTitle;
+
+  /// key: travel.events
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get travelEvents;
+
+  /// key: travel.few_pieces
+  ///
+  /// In en, this message translates to:
+  /// **'Variety with fewer pieces'**
+  String get travelFewPieces;
+
+  /// key: travel.few_pieces.help
+  ///
+  /// In en, this message translates to:
+  /// **'When on, the same pieces are reused on different days; when off, as many different pieces as possible are chosen.'**
+  String get travelFewPiecesHelp;
+
+  /// key: travel.garment_removed
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted item'**
+  String get travelGarmentRemoved;
+
+  /// key: travel.increase
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get travelIncrease;
+
+  /// key: travel.item_name
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get travelItemName;
+
+  /// key: travel.kind
+  ///
+  /// In en, this message translates to:
+  /// **'Trip type'**
+  String get travelKind;
+
+  /// key: travel.kind.beach
+  ///
+  /// In en, this message translates to:
+  /// **'Beach'**
+  String get travelKindBeach;
+
+  /// key: travel.kind.business
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get travelKindBusiness;
+
+  /// key: travel.kind.camping
+  ///
+  /// In en, this message translates to:
+  /// **'Camping'**
+  String get travelKindCamping;
+
+  /// key: travel.kind.city
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get travelKindCity;
+
+  /// key: travel.kind.ski
+  ///
+  /// In en, this message translates to:
+  /// **'Ski'**
+  String get travelKindSki;
+
+  /// key: travel.laundry
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry available'**
+  String get travelLaundry;
+
+  /// key: travel.laundry.help
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits are repeated at most every {days} days.'**
+  String travelLaundryHelp(Object days);
+
+  /// key: travel.limit_invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid weight.'**
+  String get travelLimitInvalid;
+
+  /// key: travel.luggage_limit
+  ///
+  /// In en, this message translates to:
+  /// **'Luggage limit (kg)'**
+  String get travelLuggageLimit;
+
+  /// key: travel.luggage_limit.note
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the limit yourself; airline rules are not included in the app and are never guessed.'**
+  String get travelLuggageLimitNote;
+
+  /// key: travel.max_temp
+  ///
+  /// In en, this message translates to:
+  /// **'Highest °C'**
+  String get travelMaxTemp;
+
+  /// key: travel.min_temp
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest °C'**
+  String get travelMinTemp;
+
+  /// key: travel.missing.added
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items added to the shopping list.'**
+  String travelMissingAdded(Object count);
+
+  /// key: travel.missing.title
+  ///
+  /// In en, this message translates to:
+  /// **'Missing items: no suitable clean pieces in your wardrobe'**
+  String get travelMissingTitle;
+
+  /// key: travel.missing.to_shopping
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shopping list'**
+  String get travelMissingToShopping;
+
+  /// key: travel.name
+  ///
+  /// In en, this message translates to:
+  /// **'Trip name'**
+  String get travelName;
+
+  /// key: travel.new
+  ///
+  /// In en, this message translates to:
+  /// **'New trip'**
+  String get travelNew;
+
+  /// key: travel.no_weather
+  ///
+  /// In en, this message translates to:
+  /// **'No weather conditions entered; the plan is based on the dates and trip type.'**
+  String get travelNoWeather;
+
+  /// key: travel.not_found
+  ///
+  /// In en, this message translates to:
+  /// **'This trip could not be found or was deleted.'**
+  String get travelNotFound;
+
+  /// key: travel.packed
+  ///
+  /// In en, this message translates to:
+  /// **'Packed'**
+  String get travelPacked;
+
+  /// key: travel.past
+  ///
+  /// In en, this message translates to:
+  /// **'Past trips'**
+  String get travelPast;
+
+  /// key: travel.plan
+  ///
+  /// In en, this message translates to:
+  /// **'Day-by-day outfits'**
+  String get travelPlan;
+
+  /// key: travel.plan.none
+  ///
+  /// In en, this message translates to:
+  /// **'A plan could not be created. Check the missing items or make sure your clothes are clean.'**
+  String get travelPlanNone;
+
+  /// key: travel.quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get travelQuantity;
+
+  /// key: travel.rain
+  ///
+  /// In en, this message translates to:
+  /// **'Rain expected'**
+  String get travelRain;
+
+  /// key: travel.regenerate
+  ///
+  /// In en, this message translates to:
+  /// **'Recreate plan'**
+  String get travelRegenerate;
+
+  /// key: travel.regenerated
+  ///
+  /// In en, this message translates to:
+  /// **'The plan was recreated from your current wardrobe.'**
+  String get travelRegenerated;
+
+  /// key: travel.return
+  ///
+  /// In en, this message translates to:
+  /// **'Return: mark what I wore'**
+  String get travelReturn;
+
+  /// key: travel.return.confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Complete return ({count} dirty)'**
+  String travelReturnConfirm(Object count);
+
+  /// key: travel.return.done
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pieces marked as dirty.'**
+  String travelReturnDone(Object count);
+
+  /// key: travel.return.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Select the pieces you wore on the trip. Only the ones you select are marked as dirty; the rest stay as they are.'**
+  String get travelReturnIntro;
+
+  /// key: travel.return.nothing
+  ///
+  /// In en, this message translates to:
+  /// **'There are no wardrobe pieces in the luggage.'**
+  String get travelReturnNothing;
+
+  /// key: travel.returned
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get travelReturned;
+
+  /// key: travel.returned.note
+  ///
+  /// In en, this message translates to:
+  /// **'You are back from this trip; {count} pieces were marked as worn.'**
+  String travelReturnedNote(Object count);
+
+  /// key: travel.set_weight
+  ///
+  /// In en, this message translates to:
+  /// **'Enter weight'**
+  String get travelSetWeight;
+
+  /// key: travel.share
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get travelShare;
+
+  /// key: travel.share.checklist
+  ///
+  /// In en, this message translates to:
+  /// **'Packing list:'**
+  String get travelShareChecklist;
+
+  /// key: travel.share.copy
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get travelShareCopy;
+
+  /// key: travel.share.note
+  ///
+  /// In en, this message translates to:
+  /// **'Only the text below is shared; no photos are shared.'**
+  String get travelShareNote;
+
+  /// key: travel.share.preview
+  ///
+  /// In en, this message translates to:
+  /// **'Share preview'**
+  String get travelSharePreview;
+
+  /// key: travel.temp_invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number between -50 and 60.'**
+  String get travelTempInvalid;
+
+  /// key: travel.upcoming
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get travelUpcoming;
+
+  /// key: travel.weather
+  ///
+  /// In en, this message translates to:
+  /// **'Weather conditions'**
+  String get travelWeather;
+
+  /// key: travel.weather.manual
+  ///
+  /// In en, this message translates to:
+  /// **'No weather service is connected. You can enter the conditions you expect; if you leave them empty, the dates and trip type are used.'**
+  String get travelWeatherManual;
+
+  /// key: travel.weather.summary
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions you entered: {min}…{max} °C. Planning season: {season}.'**
+  String travelWeatherSummary(Object max, Object min, Object season);
+
+  /// key: travel.weight
+  ///
+  /// In en, this message translates to:
+  /// **'Luggage weight'**
+  String get travelWeight;
+
+  /// key: travel.weight.blank_unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if you don\'t know.'**
+  String get travelWeightBlankUnknown;
+
+  /// key: travel.weight_g
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (g)'**
+  String get travelWeightG;
+
+  /// key: travel.weight.known
+  ///
+  /// In en, this message translates to:
+  /// **'Entered weights: {kg} kg'**
+  String travelWeightKnown(Object kg);
+
+  /// key: travel.weight.missing
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} items have no weight entered; the real total may be higher.'**
+  String travelWeightMissing(Object count, Object total);
+
+  /// key: travel.weight.note
+  ///
+  /// In en, this message translates to:
+  /// **'Weight is calculated only from the values you enter; you can add the suitcase itself as a separate item.'**
+  String get travelWeightNote;
+
+  /// key: travel.weight.over
+  ///
+  /// In en, this message translates to:
+  /// **'The entered weights exceed your {limit} kg limit.'**
+  String travelWeightOver(Object limit);
+
+  /// key: travel.weight.uncertain
+  ///
+  /// In en, this message translates to:
+  /// **'The entered weights are under your {limit} kg limit, but the result is uncertain because some weights are missing.'**
+  String travelWeightUncertain(Object limit);
+
+  /// key: travel.weight_unknown
+  ///
+  /// In en, this message translates to:
+  /// **'no weight entered'**
+  String get travelWeightUnknown;
+
+  /// key: travel.weight.within
+  ///
+  /// In en, this message translates to:
+  /// **'All weights entered; the total is within your {limit} kg limit.'**
+  String travelWeightWithin(Object limit);
+
+  /// key: travel.wind
+  ///
+  /// In en, this message translates to:
+  /// **'Wind expected'**
+  String get travelWind;
 
   /// key: wardrobe.add.batch_hint
   ///
@@ -5113,11 +8736,239 @@ abstract class AppLocalizations {
   /// **'Unarchive'**
   String get wardrobeUnarchive;
 
-  /// key: settings.language.system
+  /// key: weather.alt_note
   ///
   /// In en, this message translates to:
-  /// **'Device language'**
-  String get settingsLanguageSystem;
+  /// **'You\'ll be asked to confirm before the current plan is replaced.'**
+  String get weatherAltNote;
+
+  /// key: weather.alt_title
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative outfits'**
+  String get weatherAltTitle;
+
+  /// key: weather.calendar_intro
+  ///
+  /// In en, this message translates to:
+  /// **'Enter conditions for the next 7 days. If a planned outfit doesn\'t suit the weather, an alternative is suggested; your plan never changes without your approval.'**
+  String get weatherCalendarIntro;
+
+  /// key: weather.city
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get weatherCity;
+
+  /// key: weather.dialog_hint
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you enter is saved; it isn\'t a forecast. Empty fields are ignored.'**
+  String get weatherDialogHint;
+
+  /// key: weather.dialog_title
+  ///
+  /// In en, this message translates to:
+  /// **'Weather conditions'**
+  String get weatherDialogTitle;
+
+  /// key: weather.enter
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get weatherEnter;
+
+  /// key: weather.invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value.'**
+  String get weatherInvalid;
+
+  /// key: weather.no_alt
+  ///
+  /// In en, this message translates to:
+  /// **'No suitable alternative for these conditions.'**
+  String get weatherNoAlt;
+
+  /// key: weather.no_provider
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no live forecast in this version; you enter the conditions and suggestions follow them.'**
+  String get weatherNoProvider;
+
+  /// key: weather.not_set
+  ///
+  /// In en, this message translates to:
+  /// **'No weather entered'**
+  String get weatherNotSet;
+
+  /// key: weather.plan_ok
+  ///
+  /// In en, this message translates to:
+  /// **'The planned outfit looks fine for these conditions.'**
+  String get weatherPlanOk;
+
+  /// key: weather.precip
+  ///
+  /// In en, this message translates to:
+  /// **'Precipitation'**
+  String get weatherPrecip;
+
+  /// key: weather.precip.none
+  ///
+  /// In en, this message translates to:
+  /// **'No rain'**
+  String get weatherPrecipNone;
+
+  /// key: weather.precip.rain
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get weatherPrecipRain;
+
+  /// key: weather.precip.snow
+  ///
+  /// In en, this message translates to:
+  /// **'Snow'**
+  String get weatherPrecipSnow;
+
+  /// key: weather.source_manual
+  ///
+  /// In en, this message translates to:
+  /// **'Entered manually · {time}'**
+  String weatherSourceManual(Object time);
+
+  /// key: weather.source_manual_place
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · entered manually · {time}'**
+  String weatherSourceManualPlace(Object place, Object time);
+
+  /// key: weather.suggest_alt
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a weather-friendly alternative'**
+  String get weatherSuggestAlt;
+
+  /// key: weather.temp_c
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature (°C)'**
+  String get weatherTempC;
+
+  /// key: weather.temp_f
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature (°F)'**
+  String get weatherTempF;
+
+  /// key: weather.wind
+  ///
+  /// In en, this message translates to:
+  /// **'Wind (km/h)'**
+  String get weatherWind;
+
+  /// key: weather.wind_value
+  ///
+  /// In en, this message translates to:
+  /// **'Wind {v} km/h'**
+  String weatherWindValue(Object v);
+
+  /// key: week.applied
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days planned, {s} skipped.'**
+  String weekApplied(Object n, Object s);
+
+  /// key: week.apply
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the {n} selected days'**
+  String weekApply(Object n);
+
+  /// key: week.apply_note
+  ///
+  /// In en, this message translates to:
+  /// **'Only ticked empty days are planned; days that got a plan in the meantime are skipped.'**
+  String get weekApplyNote;
+
+  /// key: week.edit_day
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this day'**
+  String get weekEditDay;
+
+  /// key: week.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Get suggestions for empty days in one tap; it tries not to repeat the same items across days. Planned days are left as they are.'**
+  String get weekIntro;
+
+  /// key: week.next
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get weekNext;
+
+  /// key: week.no_proposal
+  ///
+  /// In en, this message translates to:
+  /// **'No valid outfit for this day.'**
+  String get weekNoProposal;
+
+  /// key: week.other
+  ///
+  /// In en, this message translates to:
+  /// **'Another'**
+  String get weekOther;
+
+  /// key: week.outfit_name
+  ///
+  /// In en, this message translates to:
+  /// **'Plan · {date}'**
+  String weekOutfitName(Object date);
+
+  /// key: week.past
+  ///
+  /// In en, this message translates to:
+  /// **'Past day'**
+  String get weekPast;
+
+  /// key: week.propose
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest for empty days'**
+  String get weekPropose;
+
+  /// key: week.replace.confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get weekReplaceConfirm;
+
+  /// key: week.replace.message
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s already a plan for {date}. Replace it with the new outfit?'**
+  String weekReplaceMessage(Object date);
+
+  /// key: week.replace.title
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the plan?'**
+  String get weekReplaceTitle;
+
+  /// key: week.repropose
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest again'**
+  String get weekRepropose;
+
+  /// key: week.this
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get weekThis;
 }
 
 class _AppLocalizationsDelegate

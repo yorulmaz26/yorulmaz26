@@ -169,6 +169,8 @@ class _ShoppingTile extends ConsumerWidget {
               tooltip: context.tr('shop.actions'),
               onSelected: (v) async {
                 switch (v) {
+                  case 'analyze':
+                    context.push('/shopping/analyze?item=${item.id}');
                   case 'closet':
                     context.go('/wardrobe/add?fromShopping=${item.id}');
                   case 'delete':
@@ -181,6 +183,12 @@ class _ShoppingTile extends ConsumerWidget {
                 }
               },
               itemBuilder: (ctx) => [
+                if (ref.read(featureRegistryProvider).isAvailable('shopping_analyze'))
+                  PopupMenuItem(
+                    key: Key('shop_analyze_${item.id}'),
+                    value: 'analyze',
+                    child: Text(ctx.tr('feature.shopping_analyze')),
+                  ),
                 PopupMenuItem(
                   value: 'closet',
                   enabled: !item.transferred,

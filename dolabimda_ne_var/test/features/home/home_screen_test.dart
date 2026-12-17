@@ -44,8 +44,14 @@ void main() {
 
   testWidgets('Yakında aracı ComingSoonScreen açar', (t) async {
     await pumpFeatureApp(t);
-    await tapKey(t, 'tool_travel');
+    await tapKey(t, 'tool_outfits_try_on');
     expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
+  });
+
+  testWidgets('V2 aracı gerçek ekranı açar (valiz)', (t) async {
+    await pumpFeatureApp(t);
+    await tapKey(t, 'tool_travel');
+    expect(find.byKey(const Key('coming_soon_screen')), findsNothing);
   });
 
   testWidgets('V1 aracı gerçek ekranı açar (alışveriş)', (t) async {

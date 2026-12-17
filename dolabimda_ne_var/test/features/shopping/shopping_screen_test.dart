@@ -63,9 +63,12 @@ void main() {
     expect(find.byKey(const Key('shop_save')), findsOneWidget);
   });
 
-  testWidgets('analiz kartı Yakında ekranına gider', (t) async {
+  testWidgets('analiz kartı çalışan analiz ekranını açar (V2)', (t) async {
     await pumpFeatureApp(t, location: '/shopping');
     await tapKey(t, 'shop_analyze_card');
-    expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
+    expect(find.byKey(const Key('coming_soon_screen')), findsNothing);
+    expect(find.byKey(const Key('analyze_list')), findsOneWidget);
+    await revealKey(t, 'analyze_need_category');
+    expect(find.byKey(const Key('analyze_need_category')), findsOneWidget);
   });
 }

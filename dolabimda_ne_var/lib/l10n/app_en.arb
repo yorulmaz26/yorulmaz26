@@ -1,5 +1,106 @@
 {
   "@@locale": "en",
+  "accAddToOutfit": "Add to outfit",
+  "@accAddToOutfit": {
+    "description": "key: acc.add_to_outfit"
+  },
+  "accAdded": "Accessory added to the outfit",
+  "@accAdded": {
+    "description": "key: acc.added"
+  },
+  "accColorCheck": "Check the colour match",
+  "@accColorCheck": {
+    "description": "key: acc.color_check"
+  },
+  "accColorOk": "Colours match",
+  "@accColorOk": {
+    "description": "key: acc.color_ok"
+  },
+  "accIdeaHair": "A simple or tied-up hairstyle to suit the outfit.",
+  "@accIdeaHair": {
+    "description": "key: acc.idea.hair"
+  },
+  "accIdeaMakeup": "A lip or eye shade close to the outfit's accent colour.",
+  "@accIdeaMakeup": {
+    "description": "key: acc.idea.makeup"
+  },
+  "accIdeaNails": "Nail polish that repeats the accent colour, or a neutral one.",
+  "@accIdeaNails": {
+    "description": "key: acc.idea.nails"
+  },
+  "accIdeaWithColor": "A piece in {color} could complete the outfit.",
+  "@accIdeaWithColor": {
+    "description": "key: acc.idea.with_color",
+    "placeholders": {
+      "color": {
+        "type": "Object"
+      }
+    }
+  },
+  "accIdeas": "Ideas (not in your wardrobe)",
+  "@accIdeas": {
+    "description": "key: acc.ideas"
+  },
+  "accIdeasNote": "These are only ideas, not shopping advice.",
+  "@accIdeasNote": {
+    "description": "key: acc.ideas_note"
+  },
+  "accIntro": "Pick an outfit to see matching accessories from your wardrobe and, separately, ideas you don't own. Accessories are for everyone.",
+  "@accIntro": {
+    "description": "key: acc.intro"
+  },
+  "accKindBag": "Bag",
+  "@accKindBag": {
+    "description": "key: acc.kind.bag"
+  },
+  "accKindBelt": "Belt",
+  "@accKindBelt": {
+    "description": "key: acc.kind.belt"
+  },
+  "accKindHair": "Hair",
+  "@accKindHair": {
+    "description": "key: acc.kind.hair"
+  },
+  "accKindJewelry": "Jewellery",
+  "@accKindJewelry": {
+    "description": "key: acc.kind.jewelry"
+  },
+  "accKindMakeup": "Make-up",
+  "@accKindMakeup": {
+    "description": "key: acc.kind.makeup"
+  },
+  "accKindNails": "Nails",
+  "@accKindNails": {
+    "description": "key: acc.kind.nails"
+  },
+  "accKindOther": "Other accessory",
+  "@accKindOther": {
+    "description": "key: acc.kind.other"
+  },
+  "accKindScarf": "Scarf",
+  "@accKindScarf": {
+    "description": "key: acc.kind.scarf"
+  },
+  "accKindTie": "Tie",
+  "@accKindTie": {
+    "description": "key: acc.kind.tie"
+  },
+  "accKindWatch": "Watch",
+  "@accKindWatch": {
+    "description": "key: acc.kind.watch"
+  },
+  "accOwned": "In your wardrobe",
+  "@accOwned": {
+    "description": "key: acc.owned"
+  },
+  "accOwnedNone": "There are no clean accessories in your wardrobe.",
+  "@accOwnedNone": {
+    "description": "key: acc.owned_none"
+  },
+  "accSuggestionBadge": "Idea",
+  "@accSuggestionBadge": {
+    "description": "key: acc.suggestion_badge"
+  },
   "accountDelete": "Delete account",
   "@accountDelete": {
     "description": "key: account.delete"
@@ -56,6 +157,227 @@
   "@accountVerified": {
     "description": "key: account.verified"
   },
+  "analyzeAddToList": "Add to shopping list",
+  "@analyzeAddToList": {
+    "description": "key: analyze.add_to_list"
+  },
+  "analyzeBudgetLimit": "Your budget limit",
+  "@analyzeBudgetLimit": {
+    "description": "key: analyze.budget_limit"
+  },
+  "analyzeBudgetNoPrice": "No price entered, so the budget was not calculated. Prices are never estimated.",
+  "@analyzeBudgetNoPrice": {
+    "description": "key: analyze.budget.no_price"
+  },
+  "analyzeBudgetOver": "Over budget: together with your list the total is {total}, which is {over} over your limit.",
+  "@analyzeBudgetOver": {
+    "description": "key: analyze.budget.over",
+    "placeholders": {
+      "over": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeBudgetProjected": "With this, your open shopping list totals {total}.",
+  "@analyzeBudgetProjected": {
+    "description": "key: analyze.budget.projected",
+    "placeholders": {
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeBudgetWithin": "Together with your list the total is {total}, within your {limit} limit.",
+  "@analyzeBudgetWithin": {
+    "description": "key: analyze.budget.within",
+    "placeholders": {
+      "limit": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeCategory": "Category",
+  "@analyzeCategory": {
+    "description": "key: analyze.category"
+  },
+  "analyzeColor": "Colour",
+  "@analyzeColor": {
+    "description": "key: analyze.color"
+  },
+  "analyzeColorNothingToCompare": "There are no clean complementary pieces with a colour to compare with.",
+  "@analyzeColorNothingToCompare": {
+    "description": "key: analyze.color.nothing_to_compare"
+  },
+  "analyzeColorResult": "By the colour rules, it goes with {ok} of {total} clean complementary pieces.",
+  "@analyzeColorResult": {
+    "description": "key: analyze.color.result",
+    "placeholders": {
+      "ok": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeColorUnknown": "No colour selected, so colour harmony was not calculated.",
+  "@analyzeColorUnknown": {
+    "description": "key: analyze.color.unknown"
+  },
+  "analyzeDataUsed": "Data used: the category, colour and season of the {count} clean, active pieces in your wardrobe, plus what you entered. The rules are the same as the outfit suggestions.",
+  "@analyzeDataUsed": {
+    "description": "key: analyze.data_used",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeIntro": "Describe the piece you are thinking of buying and see how it works with the real pieces in your wardrobe. We never produce a single score, only the components of the calculation.",
+  "@analyzeIntro": {
+    "description": "key: analyze.intro"
+  },
+  "analyzeKindNeed": "You marked this as a need.",
+  "@analyzeKindNeed": {
+    "description": "key: analyze.kind.need"
+  },
+  "analyzeKindWant": "You marked this as a wish; there is no need to rush.",
+  "@analyzeKindWant": {
+    "description": "key: analyze.kind.want"
+  },
+  "analyzeLink": "Product link",
+  "@analyzeLink": {
+    "description": "key: analyze.link"
+  },
+  "analyzeLinkInvalid": "Only a valid link starting with https:// can be entered.",
+  "@analyzeLinkInvalid": {
+    "description": "key: analyze.link.invalid"
+  },
+  "analyzeLinkNote": "The link is only stored as a note. Product details, price and stock are not fetched or verified from the link; enter the details manually.",
+  "@analyzeLinkNote": {
+    "description": "key: analyze.link.note"
+  },
+  "analyzeNameRequired": "Enter a name to add it to the list.",
+  "@analyzeNameRequired": {
+    "description": "key: analyze.name_required"
+  },
+  "analyzeOutfits": "For {seasons}, this piece makes {count} new valid outfits possible.",
+  "@analyzeOutfits": {
+    "description": "key: analyze.outfits",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "seasons": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeOutfitsCapped": "For {seasons}, this piece makes at least {count} new valid outfits possible (counting stopped here).",
+  "@analyzeOutfitsCapped": {
+    "description": "key: analyze.outfits.capped",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "seasons": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzePattern": "Pattern",
+  "@analyzePattern": {
+    "description": "key: analyze.pattern"
+  },
+  "analyzePhotoAdd": "Add photo (optional)",
+  "@analyzePhotoAdd": {
+    "description": "key: analyze.photo.add"
+  },
+  "analyzePhotoChange": "Change photo",
+  "@analyzePhotoChange": {
+    "description": "key: analyze.photo.change"
+  },
+  "analyzePhotoNote": "The photo is only used on this device to suggest colours and is deleted when you leave the analysis. Category and colour are not detected automatically; you choose them.",
+  "@analyzePhotoNote": {
+    "description": "key: analyze.photo.note"
+  },
+  "analyzePhotoSuggested": "Colours suggested from the photo (tap to confirm):",
+  "@analyzePhotoSuggested": {
+    "description": "key: analyze.photo.suggested"
+  },
+  "analyzePickCategory": "Choose a category first to see the analysis.",
+  "@analyzePickCategory": {
+    "description": "key: analyze.pick_category"
+  },
+  "analyzePreview": "Example outfits with this piece",
+  "@analyzePreview": {
+    "description": "key: analyze.preview"
+  },
+  "analyzePreviewItem": "Example outfit {n}",
+  "@analyzePreviewItem": {
+    "description": "key: analyze.preview.item",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzePreviewNone": "No valid outfit can be made with this piece right now:",
+  "@analyzePreviewNone": {
+    "description": "key: analyze.preview.none"
+  },
+  "analyzeResults": "Wardrobe fit",
+  "@analyzeResults": {
+    "description": "key: analyze.results"
+  },
+  "analyzeSeasons": "Seasons",
+  "@analyzeSeasons": {
+    "description": "key: analyze.seasons"
+  },
+  "analyzeSimilar": "Similar pieces ({count})",
+  "@analyzeSimilar": {
+    "description": "key: analyze.similar",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeSimilarNote": "Similarity is a suggestion based on category, colour and pattern; it does not mean the items are identical.",
+  "@analyzeSimilarNote": {
+    "description": "key: analyze.similar.note"
+  },
+  "analyzeSlotCount": "You already have {count} {slot} pieces for these seasons.",
+  "@analyzeSlotCount": {
+    "description": "key: analyze.slot.count",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "slot": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeSlotGap": "You have no {slot} pieces for these seasons; this piece fills a gap.",
+  "@analyzeSlotGap": {
+    "description": "key: analyze.slot.gap",
+    "placeholders": {
+      "slot": {
+        "type": "Object"
+      }
+    }
+  },
+  "analyzeUpdateItem": "Update list item",
+  "@analyzeUpdateItem": {
+    "description": "key: analyze.update_item"
+  },
   "appCompany": "Magic Lumos Software",
   "@appCompany": {
     "description": "key: app.company"
@@ -71,6 +393,90 @@
   "appSlogan": "Your Wardrobe. Your Style. Your World.",
   "@appSlogan": {
     "description": "key: app.slogan"
+  },
+  "archiveAdd": "Archive items",
+  "@archiveAdd": {
+    "description": "key: archive.add"
+  },
+  "archiveDone": "{count} items archived.",
+  "@archiveDone": {
+    "description": "key: archive.done",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "archiveEmpty": "No archived clothes.",
+  "@archiveEmpty": {
+    "description": "key: archive.empty"
+  },
+  "archiveIntro": "Move off-season or currently unused clothes to the archive. Archived items aren’t deleted; your past outfits stay intact and they’re left out of suggestions and active stats.",
+  "@archiveIntro": {
+    "description": "key: archive.intro"
+  },
+  "archiveNote": "Items without seasons count as all-season and aren’t included in the seasonal suggestion.",
+  "@archiveNote": {
+    "description": "key: archive.note"
+  },
+  "archiveReason": "Archive reason",
+  "@archiveReason": {
+    "description": "key: archive.reason"
+  },
+  "archiveReasonDisposal": "Given away / sold",
+  "@archiveReasonDisposal": {
+    "description": "key: archive.reason.disposal"
+  },
+  "archiveReasonInactive": "Inactive (not in use for now)",
+  "@archiveReasonInactive": {
+    "description": "key: archive.reason.inactive"
+  },
+  "archiveReasonOther": "Other",
+  "@archiveReasonOther": {
+    "description": "key: archive.reason.other"
+  },
+  "archiveReasonSeason": "Off-season",
+  "@archiveReasonSeason": {
+    "description": "key: archive.reason.season"
+  },
+  "archiveRestore": "Restore",
+  "@archiveRestore": {
+    "description": "key: archive.restore"
+  },
+  "archiveRestored": "{count} items restored.",
+  "@archiveRestored": {
+    "description": "key: archive.restored",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "archiveSeasonBody": "{count} of your items aren’t marked for this season. You can review and archive them if you like.",
+  "@archiveSeasonBody": {
+    "description": "key: archive.season.body",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "archiveSeasonNone": "No items are marked as off-season.",
+  "@archiveSeasonNone": {
+    "description": "key: archive.season.none"
+  },
+  "archiveSeasonReview": "Review",
+  "@archiveSeasonReview": {
+    "description": "key: archive.season.review"
+  },
+  "archiveSeasonTitle": "Seasonal archive ({season})",
+  "@archiveSeasonTitle": {
+    "description": "key: archive.season.title",
+    "placeholders": {
+      "season": {
+        "type": "Object"
+      }
+    }
   },
   "authEmail": "Email",
   "@authEmail": {
@@ -366,13 +772,13 @@
   "@calendarReminderSet": {
     "description": "key: calendar.reminder.set"
   },
-  "calendarReminderTitle": "Today's outfit",
-  "@calendarReminderTitle": {
-    "description": "key: calendar.reminder.title"
-  },
   "calendarReminderTime": "Reminder time",
   "@calendarReminderTime": {
     "description": "key: calendar.reminder_time"
+  },
+  "calendarReminderTitle": "Today's outfit",
+  "@calendarReminderTitle": {
+    "description": "key: calendar.reminder.title"
   },
   "calendarRemovePlan": "Remove plan",
   "@calendarRemovePlan": {
@@ -413,6 +819,293 @@
   "calendarWornLocked": "A worn plan can't be changed; undo the confirmation first.",
   "@calendarWornLocked": {
     "description": "key: calendar.worn_locked"
+  },
+  "capsuleColors": "Colour family variety: {count}",
+  "@capsuleColors": {
+    "description": "key: capsule.colors",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleDeleteBody": "The capsule is deleted; its clothes stay in your wardrobe.",
+  "@capsuleDeleteBody": {
+    "description": "key: capsule.delete_body"
+  },
+  "capsuleEmpty": "No capsules yet.",
+  "@capsuleEmpty": {
+    "description": "key: capsule.empty"
+  },
+  "capsuleIntro": "Build a capsule of a few pieces; the app counts the real valid outfits those pieces can make.",
+  "@capsuleIntro": {
+    "description": "key: capsule.intro"
+  },
+  "capsuleMissing": "Missing: {list}",
+  "@capsuleMissing": {
+    "description": "key: capsule.missing",
+    "placeholders": {
+      "list": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleName": "Capsule name",
+  "@capsuleName": {
+    "description": "key: capsule.name"
+  },
+  "capsuleNameHint": "e.g. Autumn office",
+  "@capsuleNameHint": {
+    "description": "key: capsule.name_hint"
+  },
+  "capsuleNew": "New capsule",
+  "@capsuleNew": {
+    "description": "key: capsule.new"
+  },
+  "capsuleNoPieces": "No pieces selected yet.",
+  "@capsuleNoPieces": {
+    "description": "key: capsule.no_pieces"
+  },
+  "capsuleOutfits": "{count} valid outfits",
+  "@capsuleOutfits": {
+    "description": "key: capsule.outfits",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleOutfitsCapped": "At least {count} valid outfits",
+  "@capsuleOutfitsCapped": {
+    "description": "key: capsule.outfits_capped",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsulePerPiece": "Outfits per piece: {value}",
+  "@capsulePerPiece": {
+    "description": "key: capsule.per_piece",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsulePick": "Choose capsule pieces",
+  "@capsulePick": {
+    "description": "key: capsule.pick"
+  },
+  "capsulePieces": "Pieces ({count})",
+  "@capsulePieces": {
+    "description": "key: capsule.pieces",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleRuleNote": "Counting follows the same rule as the suggestion engine: (top + bottom or one-piece) + shoes with matching colours. Clean/dirty status is ignored for planning.",
+  "@capsuleRuleNote": {
+    "description": "key: capsule.rule_note"
+  },
+  "capsuleSeasons": "Seasons with valid outfits: {list}",
+  "@capsuleSeasons": {
+    "description": "key: capsule.seasons",
+    "placeholders": {
+      "list": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleSummary": "{pieces} pieces · {outfits} outfits · target {target}",
+  "@capsuleSummary": {
+    "description": "key: capsule.summary",
+    "placeholders": {
+      "outfits": {
+        "type": "Object"
+      },
+      "pieces": {
+        "type": "Object"
+      },
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleTarget": "Target number of outfits",
+  "@capsuleTarget": {
+    "description": "key: capsule.target"
+  },
+  "capsuleTargetMet": "Target of {target} outfits reached.",
+  "@capsuleTargetMet": {
+    "description": "key: capsule.target_met",
+    "placeholders": {
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "capsuleTargetMissing": "Target {target}; {left} outfits to go.",
+  "@capsuleTargetMissing": {
+    "description": "key: capsule.target_missing",
+    "placeholders": {
+      "left": {
+        "type": "Object"
+      },
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "care2ActionDone": "Cleaned",
+  "@care2ActionDone": {
+    "description": "key: care2.action.done"
+  },
+  "care2ActionDryClean": "Dry cleaning",
+  "@care2ActionDryClean": {
+    "description": "key: care2.action.dry_clean"
+  },
+  "care2ActionIron": "Ironed",
+  "@care2ActionIron": {
+    "description": "key: care2.action.iron"
+  },
+  "care2ActionRepair": "Send for repair",
+  "@care2ActionRepair": {
+    "description": "key: care2.action.repair"
+  },
+  "care2ActionRepaired": "Back from repair",
+  "@care2ActionRepaired": {
+    "description": "key: care2.action.repaired"
+  },
+  "care2ActionWash": "Send to wash",
+  "@care2ActionWash": {
+    "description": "key: care2.action.wash"
+  },
+  "care2Applied": "Care logged.",
+  "@care2Applied": {
+    "description": "key: care2.applied"
+  },
+  "care2GroupBleach": "Bleaching",
+  "@care2GroupBleach": {
+    "description": "key: care2.group.bleach"
+  },
+  "care2GroupDry": "Drying",
+  "@care2GroupDry": {
+    "description": "key: care2.group.dry"
+  },
+  "care2GroupIron": "Ironing",
+  "@care2GroupIron": {
+    "description": "key: care2.group.iron"
+  },
+  "care2GroupPro": "Professional cleaning",
+  "@care2GroupPro": {
+    "description": "key: care2.group.pro"
+  },
+  "care2GroupWash": "Washing",
+  "@care2GroupWash": {
+    "description": "key: care2.group.wash"
+  },
+  "care2Intro": "Log washing, dry cleaning, ironing and repairs. Statuses follow the same rules as basic care.",
+  "@care2Intro": {
+    "description": "key: care2.intro"
+  },
+  "care2Label": "Care label",
+  "@care2Label": {
+    "description": "key: care2.label"
+  },
+  "care2LabelNote": "Care labels are not read automatically; pick the symbols exactly as on the label. The manufacturer’s instructions always take priority.",
+  "@care2LabelNote": {
+    "description": "key: care2.label_note"
+  },
+  "care2NoLabel": "No care label entered",
+  "@care2NoLabel": {
+    "description": "key: care2.no_label"
+  },
+  "care2NotAllowed": "This action isn’t possible in the item’s current status.",
+  "@care2NotAllowed": {
+    "description": "key: care2.not_allowed"
+  },
+  "care2Note": "Care note",
+  "@care2Note": {
+    "description": "key: care2.note"
+  },
+  "care2NoteHelp": "You can add any extra instruction written on the label.",
+  "@care2NoteHelp": {
+    "description": "key: care2.note_help"
+  },
+  "care2SymbolBleachOk": "Bleach allowed",
+  "@care2SymbolBleachOk": {
+    "description": "key: care2.symbol.bleach_ok"
+  },
+  "care2SymbolDryClean": "Dry clean",
+  "@care2SymbolDryClean": {
+    "description": "key: care2.symbol.dry_clean"
+  },
+  "care2SymbolFlatDry": "Dry flat",
+  "@care2SymbolFlatDry": {
+    "description": "key: care2.symbol.flat_dry"
+  },
+  "care2SymbolHandWash": "Hand wash",
+  "@care2SymbolHandWash": {
+    "description": "key: care2.symbol.hand_wash"
+  },
+  "care2SymbolIronHigh": "Iron high",
+  "@care2SymbolIronHigh": {
+    "description": "key: care2.symbol.iron_high"
+  },
+  "care2SymbolIronLow": "Iron low",
+  "@care2SymbolIronLow": {
+    "description": "key: care2.symbol.iron_low"
+  },
+  "care2SymbolIronMedium": "Iron medium",
+  "@care2SymbolIronMedium": {
+    "description": "key: care2.symbol.iron_medium"
+  },
+  "care2SymbolLineDry": "Line dry",
+  "@care2SymbolLineDry": {
+    "description": "key: care2.symbol.line_dry"
+  },
+  "care2SymbolNoBleach": "Do not bleach",
+  "@care2SymbolNoBleach": {
+    "description": "key: care2.symbol.no_bleach"
+  },
+  "care2SymbolNoDryClean": "Do not dry clean",
+  "@care2SymbolNoDryClean": {
+    "description": "key: care2.symbol.no_dry_clean"
+  },
+  "care2SymbolNoIron": "Do not iron",
+  "@care2SymbolNoIron": {
+    "description": "key: care2.symbol.no_iron"
+  },
+  "care2SymbolNoTumble": "Do not tumble dry",
+  "@care2SymbolNoTumble": {
+    "description": "key: care2.symbol.no_tumble"
+  },
+  "care2SymbolNoWash": "Do not wash",
+  "@care2SymbolNoWash": {
+    "description": "key: care2.symbol.no_wash"
+  },
+  "care2SymbolTumbleLow": "Tumble dry low",
+  "@care2SymbolTumbleLow": {
+    "description": "key: care2.symbol.tumble_low"
+  },
+  "care2SymbolTumbleNormal": "Tumble dry",
+  "@care2SymbolTumbleNormal": {
+    "description": "key: care2.symbol.tumble_normal"
+  },
+  "care2SymbolWash30": "Wash at 30 °C",
+  "@care2SymbolWash30": {
+    "description": "key: care2.symbol.wash_30"
+  },
+  "care2SymbolWash40": "Wash at 40 °C",
+  "@care2SymbolWash40": {
+    "description": "key: care2.symbol.wash_40"
+  },
+  "care2SymbolWash60": "Wash at 60 °C",
+  "@care2SymbolWash60": {
+    "description": "key: care2.symbol.wash_60"
   },
   "catAccessories": "Other accessories",
   "@catAccessories": {
@@ -549,6 +1242,114 @@
   "catWatches": "Watches",
   "@catWatches": {
     "description": "key: cat.watches"
+  },
+  "challengeAbandon": "Give up",
+  "@challengeAbandon": {
+    "description": "key: challenge.abandon"
+  },
+  "challengeActive": "Active challenges",
+  "@challengeActive": {
+    "description": "key: challenge.active"
+  },
+  "challengeAvailable": "Start a challenge",
+  "@challengeAvailable": {
+    "description": "key: challenge.available"
+  },
+  "challengeFewPiecesDesc": "Pick 3–10 pieces; on 5 of the next 7 days, wear only those.",
+  "@challengeFewPiecesDesc": {
+    "description": "key: challenge.few_pieces.desc"
+  },
+  "challengeFewPiecesMin": "Please choose at least 3 pieces.",
+  "@challengeFewPiecesMin": {
+    "description": "key: challenge.few_pieces.min"
+  },
+  "challengeFewPiecesPick": "Pick 3–10 pieces",
+  "@challengeFewPiecesPick": {
+    "description": "key: challenge.few_pieces.pick"
+  },
+  "challengeFewPiecesTitle": "A week with few pieces",
+  "@challengeFewPiecesTitle": {
+    "description": "key: challenge.few_pieces.title"
+  },
+  "challengeForgottenDesc": "Within 14 days, wear a piece you haven’t worn for 90 days.",
+  "@challengeForgottenDesc": {
+    "description": "key: challenge.forgotten.desc"
+  },
+  "challengeForgottenNone": "No piece unworn for 90 days was found; this challenge isn’t needed right now.",
+  "@challengeForgottenNone": {
+    "description": "key: challenge.forgotten.none"
+  },
+  "challengeForgottenTitle": "Forgotten piece",
+  "@challengeForgottenTitle": {
+    "description": "key: challenge.forgotten.title"
+  },
+  "challengeHistory": "Past challenges",
+  "@challengeHistory": {
+    "description": "key: challenge.history"
+  },
+  "challengeIntro": "Optional discovery challenges help you rediscover what you own. Progress comes only from real wear records; no challenge requires shopping.",
+  "@challengeIntro": {
+    "description": "key: challenge.intro"
+  },
+  "challengeNoShoppingDesc": "Go 7 days without logging a new clothing purchase. An item with a purchase date or a shopping entry marked “bought” ends the challenge.",
+  "@challengeNoShoppingDesc": {
+    "description": "key: challenge.no_shopping.desc"
+  },
+  "challengeNoShoppingTitle": "No-shopping week",
+  "@challengeNoShoppingTitle": {
+    "description": "key: challenge.no_shopping.title"
+  },
+  "challengeNote": "Progress updates when you confirm an outfit as worn in the calendar or log a wear.",
+  "@challengeNote": {
+    "description": "key: challenge.note"
+  },
+  "challengeProgress": "Progress: {progress}/{target}",
+  "@challengeProgress": {
+    "description": "key: challenge.progress",
+    "placeholders": {
+      "progress": {
+        "type": "Object"
+      },
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "challengeSevenDaysDesc": "Within 14 days, wear a different outfit on 7 separate days.",
+  "@challengeSevenDaysDesc": {
+    "description": "key: challenge.seven_days.desc"
+  },
+  "challengeSevenDaysTitle": "7 different days",
+  "@challengeSevenDaysTitle": {
+    "description": "key: challenge.seven_days.title"
+  },
+  "challengeStart": "Start",
+  "@challengeStart": {
+    "description": "key: challenge.start"
+  },
+  "challengeStarted": "Challenge started.",
+  "@challengeStarted": {
+    "description": "key: challenge.started"
+  },
+  "challengeStateAbandoned": "Given up",
+  "@challengeStateAbandoned": {
+    "description": "key: challenge.state.abandoned"
+  },
+  "challengeStateActive": "In progress",
+  "@challengeStateActive": {
+    "description": "key: challenge.state.active"
+  },
+  "challengeStateCompleted": "Completed",
+  "@challengeStateCompleted": {
+    "description": "key: challenge.state.completed"
+  },
+  "challengeStateExpired": "Time’s up",
+  "@challengeStateExpired": {
+    "description": "key: challenge.state.expired"
+  },
+  "challengeStateFailed": "Not completed",
+  "@challengeStateFailed": {
+    "description": "key: challenge.state.failed"
   },
   "colorBeige": "Beige",
   "@colorBeige": {
@@ -709,6 +1510,75 @@
   "colorYellow": "Yellow",
   "@colorYellow": {
     "description": "key: color.yellow"
+  },
+  "coloranAddManual": "Choose colours",
+  "@coloranAddManual": {
+    "description": "key: coloran.add_manual"
+  },
+  "coloranAdded": "Added to palette.",
+  "@coloranAdded": {
+    "description": "key: coloran.added"
+  },
+  "coloranAlready": "This colour is already in your palette.",
+  "@coloranAlready": {
+    "description": "key: coloran.already"
+  },
+  "coloranDecodeFailed": "The photo couldn’t be opened.",
+  "@coloranDecodeFailed": {
+    "description": "key: coloran.decode_failed"
+  },
+  "coloranIntro": "Build a personal palette from colours you like. It’s used as your favourite colours in suggestions and analyses.",
+  "@coloranIntro": {
+    "description": "key: coloran.intro"
+  },
+  "coloranNearest": "Closest colour: {name}",
+  "@coloranNearest": {
+    "description": "key: coloran.nearest",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "coloranNoInference": "The photo is optional, processed only on your device and not saved. The app makes no inferences about your face, skin or background; you decide the palette.",
+  "@coloranNoInference": {
+    "description": "key: coloran.no_inference"
+  },
+  "coloranPalette": "My palette",
+  "@coloranPalette": {
+    "description": "key: coloran.palette"
+  },
+  "coloranPaletteEmpty": "Your palette is empty. Add colours below.",
+  "@coloranPaletteEmpty": {
+    "description": "key: coloran.palette_empty"
+  },
+  "coloranPhoto": "Sample a colour from a photo (optional)",
+  "@coloranPhoto": {
+    "description": "key: coloran.photo"
+  },
+  "coloranPhotoHelp": "Choose a photo and tap the spot whose colour you want, for example a fabric you like.",
+  "@coloranPhotoHelp": {
+    "description": "key: coloran.photo_help"
+  },
+  "coloranPick": "Choose photo",
+  "@coloranPick": {
+    "description": "key: coloran.pick"
+  },
+  "coloranPickOther": "Choose another photo",
+  "@coloranPickOther": {
+    "description": "key: coloran.pick_other"
+  },
+  "coloranTapHint": "Tap the photo to sample a colour.",
+  "@coloranTapHint": {
+    "description": "key: coloran.tap_hint"
+  },
+  "coloranUncertain": "The sample may be uneven or the light too dim/bright; please check the result.",
+  "@coloranUncertain": {
+    "description": "key: coloran.uncertain"
+  },
+  "coloranUncertainty": "Colours in photos can look different from reality depending on light, camera and white balance, so the sample is only a suggestion.",
+  "@coloranUncertainty": {
+    "description": "key: coloran.uncertainty"
   },
   "colorfamilyBlue": "Blues",
   "@colorfamilyBlue": {
@@ -901,6 +1771,251 @@
   "commonYes": "Yes",
   "@commonYes": {
     "description": "key: common.yes"
+  },
+  "dailyAlternatives": "Alternatives",
+  "@dailyAlternatives": {
+    "description": "key: daily.alternatives"
+  },
+  "dailyAlternativesNote": "If you pick an alternative, you'll be asked before the current plan is replaced.",
+  "@dailyAlternativesNote": {
+    "description": "key: daily.alternatives_note"
+  },
+  "dailyDirtyMessage": "Selected items are marked dirty and won't be suggested until they're clean. You can select none.",
+  "@dailyDirtyMessage": {
+    "description": "key: daily.dirty.message"
+  },
+  "dailyDirtyTitle": "Which items need washing?",
+  "@dailyDirtyTitle": {
+    "description": "key: daily.dirty.title"
+  },
+  "dailyNoPlan": "No plan for this day; you can plan one of the suggestions below.",
+  "@dailyNoPlan": {
+    "description": "key: daily.no_plan"
+  },
+  "dailyNotifBody": "Take a look at today's plan and suggestions.",
+  "@dailyNotifBody": {
+    "description": "key: daily.notif.body"
+  },
+  "dailyNotifTitle": "What should I wear today?",
+  "@dailyNotifTitle": {
+    "description": "key: daily.notif.title"
+  },
+  "dailyOpenDay": "Open day",
+  "@dailyOpenDay": {
+    "description": "key: daily.open_day"
+  },
+  "dailyPlan": "Plan for the day",
+  "@dailyPlan": {
+    "description": "key: daily.plan"
+  },
+  "dailyReminder": "Morning reminder",
+  "@dailyReminder": {
+    "description": "key: daily.reminder"
+  },
+  "dailyReminderAt": "Around {time}",
+  "@dailyReminderAt": {
+    "description": "key: daily.reminder.at",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyReminderDenied": "Notifications aren't allowed; you can still see suggestions in the app.",
+  "@dailyReminderDenied": {
+    "description": "key: daily.reminder.denied"
+  },
+  "dailyReminderNote": "The reminder is set again for the next morning each time you open the app. It may arrive a few minutes late due to battery and system limits.",
+  "@dailyReminderNote": {
+    "description": "key: daily.reminder.note"
+  },
+  "dailyReminderOff": "Off",
+  "@dailyReminderOff": {
+    "description": "key: daily.reminder.off"
+  },
+  "dailyReminderSet": "Morning reminder set",
+  "@dailyReminderSet": {
+    "description": "key: daily.reminder.set"
+  },
+  "dailyReminderTime": "Reminder time",
+  "@dailyReminderTime": {
+    "description": "key: daily.reminder.time"
+  },
+  "dailyReminderToggle": "Remind me each morning",
+  "@dailyReminderToggle": {
+    "description": "key: daily.reminder.toggle"
+  },
+  "dailyShowAlternatives": "Show alternatives",
+  "@dailyShowAlternatives": {
+    "description": "key: daily.show_alternatives"
+  },
+  "dailySuggestions": "Suggestions",
+  "@dailySuggestions": {
+    "description": "key: daily.suggestions"
+  },
+  "dailyTomorrow": "Tomorrow",
+  "@dailyTomorrow": {
+    "description": "key: daily.tomorrow"
+  },
+  "dailyWeatherConcern": "This plan may not be ideal for the weather you entered. Nothing has changed; check alternatives if you like.",
+  "@dailyWeatherConcern": {
+    "description": "key: daily.weather_concern"
+  },
+  "disposalAdd": "Add to a list",
+  "@disposalAdd": {
+    "description": "key: disposal.add"
+  },
+  "disposalDoneBody": "The item is archived as “given away / sold”. Your past outfits and stats are kept.",
+  "@disposalDoneBody": {
+    "description": "key: disposal.done_body"
+  },
+  "disposalDoneRepairBody": "The item is marked as back from repair and set to clean.",
+  "@disposalDoneRepairBody": {
+    "description": "key: disposal.done_repair_body"
+  },
+  "disposalEmpty": "Your lists are empty.",
+  "@disposalEmpty": {
+    "description": "key: disposal.empty"
+  },
+  "disposalHistory": "Disposal history",
+  "@disposalHistory": {
+    "description": "key: disposal.history"
+  },
+  "disposalHistoryEmpty": "No records yet.",
+  "@disposalHistoryEmpty": {
+    "description": "key: disposal.history_empty"
+  },
+  "disposalKindDiscard": "Recycle / discard",
+  "@disposalKindDiscard": {
+    "description": "key: disposal.kind.discard"
+  },
+  "disposalKindDonate": "Donate",
+  "@disposalKindDonate": {
+    "description": "key: disposal.kind.donate"
+  },
+  "disposalKindRepair": "Repair",
+  "@disposalKindRepair": {
+    "description": "key: disposal.kind.repair"
+  },
+  "disposalKindSell": "Sell",
+  "@disposalKindSell": {
+    "description": "key: disposal.kind.sell"
+  },
+  "disposalListed": "Added to the list.",
+  "@disposalListed": {
+    "description": "key: disposal.listed"
+  },
+  "disposalLists": "Donate / sell / repair lists",
+  "@disposalLists": {
+    "description": "key: disposal.lists"
+  },
+  "disposalMarkDone": "Mark as done",
+  "@disposalMarkDone": {
+    "description": "key: disposal.mark_done"
+  },
+  "disposalNoPlatform": "There’s no marketplace, payment or shipping integration; the lists are only for your own tracking.",
+  "@disposalNoPlatform": {
+    "description": "key: disposal.no_platform"
+  },
+  "disposalStatusCancelled": "Cancelled",
+  "@disposalStatusCancelled": {
+    "description": "key: disposal.status.cancelled"
+  },
+  "disposalStatusDone": "Done",
+  "@disposalStatusDone": {
+    "description": "key: disposal.status.done"
+  },
+  "disposalStatusListed": "Listed",
+  "@disposalStatusListed": {
+    "description": "key: disposal.status.listed"
+  },
+  "eventsAnniversary": "Anniversary",
+  "@eventsAnniversary": {
+    "description": "key: events.anniversary"
+  },
+  "eventsAnniversaryHint": "Smart and personal; your favourite items come first.",
+  "@eventsAnniversaryHint": {
+    "description": "key: events.anniversary.hint"
+  },
+  "eventsBirthday": "Birthday",
+  "@eventsBirthday": {
+    "description": "key: events.birthday"
+  },
+  "eventsBirthdayHint": "Casual but put-together; a good day for colour.",
+  "@eventsBirthdayHint": {
+    "description": "key: events.birthday.hint"
+  },
+  "eventsDressActive": "Active",
+  "@eventsDressActive": {
+    "description": "key: events.dress.active"
+  },
+  "eventsDressCasual": "Casual",
+  "@eventsDressCasual": {
+    "description": "key: events.dress.casual"
+  },
+  "eventsDressFormal": "Formal",
+  "@eventsDressFormal": {
+    "description": "key: events.dress.formal"
+  },
+  "eventsDressSmart": "Smart",
+  "@eventsDressSmart": {
+    "description": "key: events.dress.smart"
+  },
+  "eventsEngagement": "Engagement",
+  "@eventsEngagement": {
+    "description": "key: events.engagement"
+  },
+  "eventsEngagementHint": "A formal code like a wedding; polished, elegant pieces.",
+  "@eventsEngagementHint": {
+    "description": "key: events.engagement.hint"
+  },
+  "eventsGraduation": "Graduation",
+  "@eventsGraduation": {
+    "description": "key: events.graduation"
+  },
+  "eventsGraduationHint": "Smart but comfortable; mind your shoes as you'll be standing a lot.",
+  "@eventsGraduationHint": {
+    "description": "key: events.graduation.hint"
+  },
+  "eventsIntro": "Pick an occasion and outfits that fit its dress code are suggested from your wardrobe. You choose the date first.",
+  "@eventsIntro": {
+    "description": "key: events.intro"
+  },
+  "eventsJobInterview": "Job interview",
+  "@eventsJobInterview": {
+    "description": "key: events.job_interview"
+  },
+  "eventsJobInterviewHint": "Simple and smart; shirts, trousers and blazers come first.",
+  "@eventsJobInterviewHint": {
+    "description": "key: events.job_interview.hint"
+  },
+  "eventsNote": "Dress codes are general tips; the host's request always comes first.",
+  "@eventsNote": {
+    "description": "key: events.note"
+  },
+  "eventsPickDate": "Date of the event",
+  "@eventsPickDate": {
+    "description": "key: events.pick_date"
+  },
+  "eventsSchoolWork": "School / work",
+  "@eventsSchoolWork": {
+    "description": "key: events.school_work"
+  },
+  "eventsSchoolWorkHint": "Neat and comfortable; items marked for work come first.",
+  "@eventsSchoolWorkHint": {
+    "description": "key: events.school_work.hint"
+  },
+  "eventsTitle": "Special occasion",
+  "@eventsTitle": {
+    "description": "key: events.title"
+  },
+  "eventsWedding": "Wedding",
+  "@eventsWedding": {
+    "description": "key: events.wedding"
+  },
+  "eventsWeddingHint": "Formal pieces come first; sneakers, shorts and T-shirts are left out.",
+  "@eventsWeddingHint": {
+    "description": "key: events.wedding.hint"
   },
   "featureAuthReset": "Reset password",
   "@featureAuthReset": {
@@ -1174,10 +2289,6 @@
   "@featureShopping": {
     "description": "key: feature.shopping"
   },
-  "featureShoppingDesc": "Plan your needs and wishes.",
-  "@featureShoppingDesc": {
-    "description": "key: feature.shopping.desc"
-  },
   "featureShoppingAdd": "Add to list",
   "@featureShoppingAdd": {
     "description": "key: feature.shopping_add"
@@ -1189,6 +2300,10 @@
   "featureShoppingAnalyzeDesc": "See how many outfits an item would create with your closet before you buy.",
   "@featureShoppingAnalyzeDesc": {
     "description": "key: feature.shopping_analyze.desc"
+  },
+  "featureShoppingDesc": "Plan your needs and wishes.",
+  "@featureShoppingDesc": {
+    "description": "key: feature.shopping.desc"
   },
   "featureShoppingItem": "List item",
   "@featureShoppingItem": {
@@ -1209,10 +2324,6 @@
   "featureStyleChatDesc": "Ask by text or voice and get answers based on your closet.",
   "@featureStyleChatDesc": {
     "description": "key: feature.style_chat.desc"
-  },
-  "featureStyleWorldDesc": "Share outfits, get inspired and recreate looks with your own closet.",
-  "@featureStyleWorldDesc": {
-    "description": "key: feature.style_world.desc"
   },
   "featureStyleWorldAdvice": "Style advice",
   "@featureStyleWorldAdvice": {
@@ -1301,6 +2412,10 @@
   "featureStyleWorldCreatorDesc": "See reach and engagement of your posts.",
   "@featureStyleWorldCreatorDesc": {
     "description": "key: feature.style_world_creator.desc"
+  },
+  "featureStyleWorldDesc": "Share outfits, get inspired and recreate looks with your own closet.",
+  "@featureStyleWorldDesc": {
+    "description": "key: feature.style_world.desc"
   },
   "featureStyleWorldFollowing": "Following",
   "@featureStyleWorldFollowing": {
@@ -1498,6 +2613,138 @@
   "@featureWelcomeLanguage": {
     "description": "key: feature.welcome_language"
   },
+  "garment2Location": "Location (wardrobe/home/storage)",
+  "@garment2Location": {
+    "description": "key: garment2.location"
+  },
+  "garment2Material": "Material",
+  "@garment2Material": {
+    "description": "key: garment2.material"
+  },
+  "garment2MaterialHint": "e.g. cotton, wool, linen",
+  "@garment2MaterialHint": {
+    "description": "key: garment2.material_hint"
+  },
+  "garment2SizeSystem": "Size system (optional)",
+  "@garment2SizeSystem": {
+    "description": "key: garment2.size_system"
+  },
+  "healthCOutfits": "Outfit potential",
+  "@healthCOutfits": {
+    "description": "key: health.c.outfits"
+  },
+  "healthCUnique": "Uniqueness",
+  "@healthCUnique": {
+    "description": "key: health.c.unique"
+  },
+  "healthCUsage": "Usage",
+  "@healthCUsage": {
+    "description": "key: health.c.usage"
+  },
+  "healthCVariety": "Variety",
+  "@healthCVariety": {
+    "description": "key: health.c.variety"
+  },
+  "healthDOutfits": "{count} valid outfits ({full} or more = full score)",
+  "@healthDOutfits": {
+    "description": "key: health.d.outfits",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "full": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthDUnique": "{dupes} near-identical items (same type, colour and pattern)",
+  "@healthDUnique": {
+    "description": "key: health.d.unique",
+    "placeholders": {
+      "dupes": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthDUsage": "{worn} of {active} active items worn in the last 90 days.",
+  "@healthDUsage": {
+    "description": "key: health.d.usage",
+    "placeholders": {
+      "active": {
+        "type": "Object"
+      },
+      "worn": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthDUsageInsufficient": "Not enough data: {days} days of history, {wears} records (needs at least {minDays} days and {minWears} records).",
+  "@healthDUsageInsufficient": {
+    "description": "key: health.d.usage_insufficient",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      },
+      "minDays": {
+        "type": "Object"
+      },
+      "minWears": {
+        "type": "Object"
+      },
+      "wears": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthDVariety": "Core slots: {slots}/4 · colour families: {families}",
+  "@healthDVariety": {
+    "description": "key: health.d.variety",
+    "placeholders": {
+      "families": {
+        "type": "Object"
+      },
+      "slots": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthFormula": "Formula: 100 × (0.40 Usage + 0.20 Variety + 0.25 Outfits + 0.15 Uniqueness). Components without enough data are left out and the weights are rescaled.",
+  "@healthFormula": {
+    "description": "key: health.formula"
+  },
+  "healthNotEnough": "At least {min} active items are needed for a score (currently {count}).",
+  "@healthNotEnough": {
+    "description": "key: health.not_enough",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "min": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthNotPerson": "This score only measures how functional your wardrobe is; it never rates you, your body or your looks.",
+  "@healthNotPerson": {
+    "description": "key: health.not_person"
+  },
+  "healthPartial": "Usage data is insufficient, so the score uses the other components.",
+  "@healthPartial": {
+    "description": "key: health.partial"
+  },
+  "healthScoreLabel": "Health score {score} out of 100",
+  "@healthScoreLabel": {
+    "description": "key: health.score_label",
+    "placeholders": {
+      "score": {
+        "type": "Object"
+      }
+    }
+  },
+  "healthTitle": "Wardrobe Health Score",
+  "@healthTitle": {
+    "description": "key: health.title"
+  },
   "homeDayNone": "No plan",
   "@homeDayNone": {
     "description": "key: home.day.none"
@@ -1594,6 +2841,471 @@
   "homeWorn": "Worn",
   "@homeWorn": {
     "description": "key: home.worn"
+  },
+  "importApply": "Import {count} records",
+  "@importApply": {
+    "description": "key: import.apply",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "importDone": "Import complete: {count} records added.",
+  "@importDone": {
+    "description": "key: import.done",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "importErrorFormat": "This file isn’t in this app’s export format.",
+  "@importErrorFormat": {
+    "description": "key: import.error.format"
+  },
+  "importErrorNewer": "The file comes from a newer version of the app. Please update the app first.",
+  "@importErrorNewer": {
+    "description": "key: import.error.newer"
+  },
+  "importErrorNotJson": "The file isn’t valid JSON.",
+  "@importErrorNotJson": {
+    "description": "key: import.error.not_json"
+  },
+  "importErrorRead": "The file couldn’t be read.",
+  "@importErrorRead": {
+    "description": "key: import.error.read"
+  },
+  "importIntro": "Import an export file (JSON) created by this app. Records that already exist aren’t added twice.",
+  "@importIntro": {
+    "description": "key: import.intro"
+  },
+  "importInvalid": "This file can’t be imported",
+  "@importInvalid": {
+    "description": "key: import.invalid"
+  },
+  "importMissingPhotos": "{count} photos weren’t found on this device; those items are added without photos.",
+  "@importMissingPhotos": {
+    "description": "key: import.missing_photos",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "importNothing": "No new records to add",
+  "@importNothing": {
+    "description": "key: import.nothing"
+  },
+  "importOnDevice": "Exports on this device",
+  "@importOnDevice": {
+    "description": "key: import.on_device"
+  },
+  "importPhotosNote": "Photos aren’t included in the export file. If a photo isn’t on this device, the item is added without one. Reminders aren’t recreated; importing from other apps or websites isn’t supported.",
+  "@importPhotosNote": {
+    "description": "key: import.photos_note"
+  },
+  "importPickFile": "Choose file",
+  "@importPickFile": {
+    "description": "key: import.pick_file"
+  },
+  "importPreview": "Preview: {source}",
+  "@importPreview": {
+    "description": "key: import.preview",
+    "placeholders": {
+      "source": {
+        "type": "Object"
+      }
+    }
+  },
+  "importRemindersNote": "Plan reminders aren’t imported; set them again in the calendar if needed.",
+  "@importRemindersNote": {
+    "description": "key: import.reminders_note"
+  },
+  "importSkipped": "{count} records already existed and were skipped.",
+  "@importSkipped": {
+    "description": "key: import.skipped",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "importTGarments": "Clothes",
+  "@importTGarments": {
+    "description": "key: import.t.garments"
+  },
+  "importTLocations": "Locations",
+  "@importTLocations": {
+    "description": "key: import.t.locations"
+  },
+  "importTOther": "Other records",
+  "@importTOther": {
+    "description": "key: import.t.other"
+  },
+  "importTOutfits": "Outfits",
+  "@importTOutfits": {
+    "description": "key: import.t.outfits"
+  },
+  "importTPlans": "Calendar plans",
+  "@importTPlans": {
+    "description": "key: import.t.plans"
+  },
+  "importTShopping": "Shopping items",
+  "@importTShopping": {
+    "description": "key: import.t.shopping"
+  },
+  "importTWears": "Wear records",
+  "@importTWears": {
+    "description": "key: import.t.wears"
+  },
+  "inspoAddPiece": "Add piece",
+  "@inspoAddPiece": {
+    "description": "key: inspo.add_piece"
+  },
+  "inspoCategoryOnly": "Matched by category only because no colour was given.",
+  "@inspoCategoryOnly": {
+    "description": "key: inspo.category_only"
+  },
+  "inspoConfirmPiece": "Confirm piece",
+  "@inspoConfirmPiece": {
+    "description": "key: inspo.confirm_piece"
+  },
+  "inspoDoIHave": "Do I have this look in my wardrobe?",
+  "@inspoDoIHave": {
+    "description": "key: inspo.do_i_have"
+  },
+  "inspoEdit": "Edit inspiration",
+  "@inspoEdit": {
+    "description": "key: inspo.edit"
+  },
+  "inspoEmptyBody": "Add a photo or screenshot of a look you like and mark the pieces in it; we will check whether your wardrobe has similar ones.",
+  "@inspoEmptyBody": {
+    "description": "key: inspo.empty.body"
+  },
+  "inspoEmptyError": "Add a photo, a note or at least one piece.",
+  "@inspoEmptyError": {
+    "description": "key: inspo.empty_error"
+  },
+  "inspoEmptyTitle": "Your inspiration board is empty",
+  "@inspoEmptyTitle": {
+    "description": "key: inspo.empty.title"
+  },
+  "inspoHaveCount": "Similar to {have} of {total} pieces",
+  "@inspoHaveCount": {
+    "description": "key: inspo.have_count",
+    "placeholders": {
+      "have": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "inspoLink": "Source link",
+  "@inspoLink": {
+    "description": "key: inspo.link"
+  },
+  "inspoMissing": "Missing pieces ({count})",
+  "@inspoMissing": {
+    "description": "key: inspo.missing",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "inspoMissingToShopping": "Add missing pieces to the wish list",
+  "@inspoMissingToShopping": {
+    "description": "key: inspo.missing.to_shopping"
+  },
+  "inspoNew": "Add inspiration",
+  "@inspoNew": {
+    "description": "key: inspo.new"
+  },
+  "inspoNoPieces": "No pieces marked",
+  "@inspoNoPieces": {
+    "description": "key: inspo.no_pieces"
+  },
+  "inspoNoPiecesHelp": "Mark the pieces in the image first to compare.",
+  "@inspoNoPiecesHelp": {
+    "description": "key: inspo.no_pieces.help"
+  },
+  "inspoNotFound": "This inspiration could not be found or was deleted.",
+  "@inspoNotFound": {
+    "description": "key: inspo.not_found"
+  },
+  "inspoNote": "Note",
+  "@inspoNote": {
+    "description": "key: inspo.note"
+  },
+  "inspoPhotoAdd": "Add photo or screenshot",
+  "@inspoPhotoAdd": {
+    "description": "key: inspo.photo.add"
+  },
+  "inspoPhotoChange": "Change photo",
+  "@inspoPhotoChange": {
+    "description": "key: inspo.photo.change"
+  },
+  "inspoPhotoNote": "The photo is stored only on this device. Save images that belong to others only for personal inspiration.",
+  "@inspoPhotoNote": {
+    "description": "key: inspo.photo.note"
+  },
+  "inspoPieces": "Pieces in the image",
+  "@inspoPieces": {
+    "description": "key: inspo.pieces"
+  },
+  "inspoPiecesNote": "The app has no automatic piece recognition. You mark the pieces you see with a category and colour.",
+  "@inspoPiecesNote": {
+    "description": "key: inspo.pieces.note"
+  },
+  "inspoResultComplete": "You have a similar piece for every item.",
+  "@inspoResultComplete": {
+    "description": "key: inspo.result.complete"
+  },
+  "inspoResultPartial": "You have something similar for {have} of {total} pieces.",
+  "@inspoResultPartial": {
+    "description": "key: inspo.result.partial",
+    "placeholders": {
+      "have": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "inspoShoppingNote": "Added from the inspiration board",
+  "@inspoShoppingNote": {
+    "description": "key: inspo.shopping_note"
+  },
+  "inspoUntitled": "Inspiration",
+  "@inspoUntitled": {
+    "description": "key: inspo.untitled"
+  },
+  "journalAdd": "Add to journal",
+  "@journalAdd": {
+    "description": "key: journal.add"
+  },
+  "journalDeleteMessage": "The entry and its photo are deleted from this device.",
+  "@journalDeleteMessage": {
+    "description": "key: journal.delete.message"
+  },
+  "journalDeleteTitle": "Delete this entry?",
+  "@journalDeleteTitle": {
+    "description": "key: journal.delete.title"
+  },
+  "journalEmptyMessage": "Save the outfits you wore with photos and notes.",
+  "@journalEmptyMessage": {
+    "description": "key: journal.empty.message"
+  },
+  "journalEmptyTitle": "Your journal is empty",
+  "@journalEmptyTitle": {
+    "description": "key: journal.empty.title"
+  },
+  "journalFilterNone": "No entries match this filter.",
+  "@journalFilterNone": {
+    "description": "key: journal.filter.none"
+  },
+  "journalFilterPhoto": "With photo",
+  "@journalFilterPhoto": {
+    "description": "key: journal.filter.photo"
+  },
+  "journalNeedContent": "Add an outfit, a photo or a note.",
+  "@journalNeedContent": {
+    "description": "key: journal.need_content"
+  },
+  "journalOutfitOptional": "Pick an outfit (optional)",
+  "@journalOutfitOptional": {
+    "description": "key: journal.outfit_optional"
+  },
+  "journalPhotoCamera": "With camera",
+  "@journalPhotoCamera": {
+    "description": "key: journal.photo.camera"
+  },
+  "journalPhotoConfirmMessage": "The photo is stored only in your journal on this device.",
+  "@journalPhotoConfirmMessage": {
+    "description": "key: journal.photo.confirm_message"
+  },
+  "journalPhotoConfirmTitle": "Add this photo?",
+  "@journalPhotoConfirmTitle": {
+    "description": "key: journal.photo.confirm_title"
+  },
+  "journalPhotoFailed": "The photo couldn't be processed. Try another one.",
+  "@journalPhotoFailed": {
+    "description": "key: journal.photo.failed"
+  },
+  "journalPhotoGallery": "From gallery",
+  "@journalPhotoGallery": {
+    "description": "key: journal.photo.gallery"
+  },
+  "journalPhotoNote": "Only the image you pick is used; the system photo picker is used and no gallery access is requested.",
+  "@journalPhotoNote": {
+    "description": "key: journal.photo.note"
+  },
+  "journalPrivate": "Your journal is private: it stays on this device and isn't shared.",
+  "@journalPrivate": {
+    "description": "key: journal.private"
+  },
+  "locationsAdd": "Add location",
+  "@locationsAdd": {
+    "description": "key: locations.add"
+  },
+  "locationsAll": "All",
+  "@locationsAll": {
+    "description": "key: locations.all"
+  },
+  "locationsAssign": "Move clothes here",
+  "@locationsAssign": {
+    "description": "key: locations.assign"
+  },
+  "locationsAssignTitle": "Move to {name}",
+  "@locationsAssignTitle": {
+    "description": "key: locations.assign.title",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "locationsAssigned": "{count} items moved.",
+  "@locationsAssigned": {
+    "description": "key: locations.assigned",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "locationsDefault": "default",
+  "@locationsDefault": {
+    "description": "key: locations.default"
+  },
+  "locationsDeleteBody": "The {count} items here will move to “{target}”.",
+  "@locationsDeleteBody": {
+    "description": "key: locations.delete.body",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "target": {
+        "type": "Object"
+      }
+    }
+  },
+  "locationsDeleteTitle": "Delete location?",
+  "@locationsDeleteTitle": {
+    "description": "key: locations.delete.title"
+  },
+  "locationsDeleted": "Location deleted, {count} items moved.",
+  "@locationsDeleted": {
+    "description": "key: locations.deleted",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "locationsIntro": "Organise your clothes by wardrobe, home and storage. If you delete a location, its items move to the default wardrobe; no clothes are deleted.",
+  "@locationsIntro": {
+    "description": "key: locations.intro"
+  },
+  "locationsKindCloset": "Wardrobe",
+  "@locationsKindCloset": {
+    "description": "key: locations.kind.closet"
+  },
+  "locationsKindHome": "Other home",
+  "@locationsKindHome": {
+    "description": "key: locations.kind.home"
+  },
+  "locationsKindStorage": "Storage",
+  "@locationsKindStorage": {
+    "description": "key: locations.kind.storage"
+  },
+  "locationsMoveDown": "Move down",
+  "@locationsMoveDown": {
+    "description": "key: locations.move_down"
+  },
+  "locationsMoveUp": "Move up",
+  "@locationsMoveUp": {
+    "description": "key: locations.move_up"
+  },
+  "locationsName": "Location name",
+  "@locationsName": {
+    "description": "key: locations.name"
+  },
+  "locationsShowInWardrobe": "Show in wardrobe",
+  "@locationsShowInWardrobe": {
+    "description": "key: locations.show_in_wardrobe"
+  },
+  "moodBold": "Bold",
+  "@moodBold": {
+    "description": "key: mood.bold"
+  },
+  "moodBoldDesc": "Strong colours and patterns.",
+  "@moodBoldDesc": {
+    "description": "key: mood.bold.desc"
+  },
+  "moodClassic": "Classic",
+  "@moodClassic": {
+    "description": "key: mood.classic"
+  },
+  "moodClassicDesc": "Neutral colours and smart pieces.",
+  "@moodClassicDesc": {
+    "description": "key: mood.classic.desc"
+  },
+  "moodEnergetic": "Energetic",
+  "@moodEnergetic": {
+    "description": "key: mood.energetic"
+  },
+  "moodEnergeticDesc": "Vivid, bright colours.",
+  "@moodEnergeticDesc": {
+    "description": "key: mood.energetic.desc"
+  },
+  "moodIntro": "How do you want to feel today? Your choice guides the suggestions; it doesn't label you.",
+  "@moodIntro": {
+    "description": "key: mood.intro"
+  },
+  "moodMinimal": "Minimal",
+  "@moodMinimal": {
+    "description": "key: mood.minimal"
+  },
+  "moodMinimalDesc": "Plain, neutral and pared back.",
+  "@moodMinimalDesc": {
+    "description": "key: mood.minimal.desc"
+  },
+  "moodNote": "Mood only adds points based on colours and item types.",
+  "@moodNote": {
+    "description": "key: mood.note"
+  },
+  "moodRelaxed": "Relaxed",
+  "@moodRelaxed": {
+    "description": "key: mood.relaxed"
+  },
+  "moodRelaxedDesc": "Casual, comfortable pieces.",
+  "@moodRelaxedDesc": {
+    "description": "key: mood.relaxed.desc"
+  },
+  "moodRomantic": "Romantic",
+  "@moodRomantic": {
+    "description": "key: mood.romantic"
+  },
+  "moodRomanticDesc": "Soft tones, florals and flowing pieces.",
+  "@moodRomanticDesc": {
+    "description": "key: mood.romantic.desc"
+  },
+  "moodSporty": "Sporty",
+  "@moodSporty": {
+    "description": "key: mood.sporty"
+  },
+  "moodSportyDesc": "Pieces that let you move.",
+  "@moodSportyDesc": {
+    "description": "key: mood.sporty.desc"
+  },
+  "moodTitle": "Mood",
+  "@moodTitle": {
+    "description": "key: mood.title"
   },
   "notifClear": "Clear all",
   "@notifClear": {
@@ -1734,6 +3446,89 @@
   "onbStyleIntro": "All of this is optional and stored only on this device. It is used to tailor suggestions and appearance to you.",
   "@onbStyleIntro": {
     "description": "key: onb.style.intro"
+  },
+  "optimizeDays": "days",
+  "@optimizeDays": {
+    "description": "key: optimize.days"
+  },
+  "optimizeInsufficient": "Your history covers {days} days, which isn’t enough yet for a {threshold}-day threshold. Results aren’t conclusive.",
+  "@optimizeInsufficient": {
+    "description": "key: optimize.insufficient",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      },
+      "threshold": {
+        "type": "Object"
+      }
+    }
+  },
+  "optimizeIntro": "See clothes you haven’t worn in a while, based on your real wear records, and add them to a donate, sell or repair list if you want.",
+  "@optimizeIntro": {
+    "description": "key: optimize.intro"
+  },
+  "optimizeLastWorn": "Last worn: {date} ({days} days ago)",
+  "@optimizeLastWorn": {
+    "description": "key: optimize.last_worn",
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "optimizeNeverWorn": "No wear records · in your wardrobe for {days} days",
+  "@optimizeNeverWorn": {
+    "description": "key: optimize.never_worn",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "optimizeNotAnOrder": "These are only suggestions; you don’t need to delete or buy anything.",
+  "@optimizeNotAnOrder": {
+    "description": "key: optimize.not_an_order"
+  },
+  "optimizeThreshold": "{days} days",
+  "@optimizeThreshold": {
+    "description": "key: optimize.threshold",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "optimizeThresholdCustom": "Custom",
+  "@optimizeThresholdCustom": {
+    "description": "key: optimize.threshold.custom"
+  },
+  "optimizeTooNew": "{count} newer items aren’t evaluated yet.",
+  "@optimizeTooNew": {
+    "description": "key: optimize.too_new",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "optimizeUnusedSummary": "Not worn for {days} days: {count} items.",
+  "@optimizeUnusedSummary": {
+    "description": "key: optimize.unused.summary",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "optimizeUnusedTitle": "Unused clothes",
+  "@optimizeUnusedTitle": {
+    "description": "key: optimize.unused.title"
   },
   "outfitAddAccessory": "Add accessory",
   "@outfitAddAccessory": {
@@ -1889,6 +3684,10 @@
   "@outfitWornTodayUndo": {
     "description": "key: outfit.worn_today_undo"
   },
+  "outfitsEmptyFavTitle": "No favorite outfits",
+  "@outfitsEmptyFavTitle": {
+    "description": "key: outfits.empty_fav.title"
+  },
   "outfitsEmptyMessage": "Create your first outfit from your closet or get a suggestion.",
   "@outfitsEmptyMessage": {
     "description": "key: outfits.empty.message"
@@ -1896,10 +3695,6 @@
   "outfitsEmptyTitle": "No outfits yet",
   "@outfitsEmptyTitle": {
     "description": "key: outfits.empty.title"
-  },
-  "outfitsEmptyFavTitle": "No favorite outfits",
-  "@outfitsEmptyFavTitle": {
-    "description": "key: outfits.empty_fav.title"
   },
   "outfitsModes": "Outfit modes",
   "@outfitsModes": {
@@ -1912,6 +3707,46 @@
   "outfitsSaved": "Saved outfits",
   "@outfitsSaved": {
     "description": "key: outfits.saved"
+  },
+  "packingEssCharger": "Charger",
+  "@packingEssCharger": {
+    "description": "key: packing.ess.charger"
+  },
+  "packingEssGloves": "Gloves",
+  "@packingEssGloves": {
+    "description": "key: packing.ess.gloves"
+  },
+  "packingEssRainLayer": "Rain jacket",
+  "@packingEssRainLayer": {
+    "description": "key: packing.ess.rain_layer"
+  },
+  "packingEssSleepwear": "Sleepwear",
+  "@packingEssSleepwear": {
+    "description": "key: packing.ess.sleepwear"
+  },
+  "packingEssSocks": "Socks (pairs)",
+  "@packingEssSocks": {
+    "description": "key: packing.ess.socks"
+  },
+  "packingEssSwimwear": "Swimwear",
+  "@packingEssSwimwear": {
+    "description": "key: packing.ess.swimwear"
+  },
+  "packingEssThermal": "Thermal base layer",
+  "@packingEssThermal": {
+    "description": "key: packing.ess.thermal"
+  },
+  "packingEssToiletries": "Toiletries bag",
+  "@packingEssToiletries": {
+    "description": "key: packing.ess.toiletries"
+  },
+  "packingEssUmbrella": "Umbrella",
+  "@packingEssUmbrella": {
+    "description": "key: packing.ess.umbrella"
+  },
+  "packingEssUnderwear": "Underwear",
+  "@packingEssUnderwear": {
+    "description": "key: packing.ess.underwear"
   },
   "patternChecked": "Checked",
   "@patternChecked": {
@@ -1984,6 +3819,28 @@
   "permPhotosBody": "The system photo picker is used; no full gallery access is requested. Only photos you select are copied into the app.",
   "@permPhotosBody": {
     "description": "key: perm.photos.body"
+  },
+  "pickerEmpty": "No clothes to choose from.",
+  "@pickerEmpty": {
+    "description": "key: picker.empty"
+  },
+  "pickerMax": "You can select up to {count} pieces.",
+  "@pickerMax": {
+    "description": "key: picker.max",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "pickerSelected": "{count} selected",
+  "@pickerSelected": {
+    "description": "key: picker.selected",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
   },
   "privacyAccountBody": "If you create an account, only identity data (email, verification status) is kept in the authentication service (Firebase Authentication). In guest mode nothing is sent to a server.",
   "@privacyAccountBody": {
@@ -2388,6 +4245,10 @@
   "@settingsLanguage": {
     "description": "key: settings.language"
   },
+  "settingsLanguageSystem": "Device language",
+  "@settingsLanguageSystem": {
+    "description": "key: settings.language.system"
+  },
   "settingsLook": "Look profile",
   "@settingsLook": {
     "description": "key: settings.look"
@@ -2575,6 +4436,114 @@
   "@shopTransferred": {
     "description": "key: shop.transferred"
   },
+  "sizesAddBrand": "Add size",
+  "@sizesAddBrand": {
+    "description": "key: sizes.add_brand"
+  },
+  "sizesBrand": "Brand",
+  "@sizesBrand": {
+    "description": "key: sizes.brand"
+  },
+  "sizesCategory": "Category",
+  "@sizesCategory": {
+    "description": "key: sizes.category"
+  },
+  "sizesFit": "How did it fit?",
+  "@sizesFit": {
+    "description": "key: sizes.fit"
+  },
+  "sizesFitGood": "Fits well",
+  "@sizesFitGood": {
+    "description": "key: sizes.fit.good"
+  },
+  "sizesFitLarge": "Too large",
+  "@sizesFitLarge": {
+    "description": "key: sizes.fit.large"
+  },
+  "sizesFitSmall": "Too small",
+  "@sizesFitSmall": {
+    "description": "key: sizes.fit.small"
+  },
+  "sizesHistory": "Brand / category size history",
+  "@sizesHistory": {
+    "description": "key: sizes.history"
+  },
+  "sizesHistoryEmpty": "No entries yet.",
+  "@sizesHistoryEmpty": {
+    "description": "key: sizes.history_empty"
+  },
+  "sizesIntro": "Keep your own size history and, if you like, your measurements. The data stays on this device.",
+  "@sizesIntro": {
+    "description": "key: sizes.intro"
+  },
+  "sizesInvalid": "Enter a valid value.",
+  "@sizesInvalid": {
+    "description": "key: sizes.invalid"
+  },
+  "sizesMChest": "Chest",
+  "@sizesMChest": {
+    "description": "key: sizes.m.chest"
+  },
+  "sizesMFoot": "Foot length",
+  "@sizesMFoot": {
+    "description": "key: sizes.m.foot"
+  },
+  "sizesMHeight": "Height",
+  "@sizesMHeight": {
+    "description": "key: sizes.m.height"
+  },
+  "sizesMHips": "Hips",
+  "@sizesMHips": {
+    "description": "key: sizes.m.hips"
+  },
+  "sizesMInseam": "Inseam",
+  "@sizesMInseam": {
+    "description": "key: sizes.m.inseam"
+  },
+  "sizesMShoulder": "Shoulder width",
+  "@sizesMShoulder": {
+    "description": "key: sizes.m.shoulder"
+  },
+  "sizesMWaist": "Waist",
+  "@sizesMWaist": {
+    "description": "key: sizes.m.waist"
+  },
+  "sizesMeasurements": "Measurements",
+  "@sizesMeasurements": {
+    "description": "key: sizes.measurements"
+  },
+  "sizesMeasurementsOptional": "Completely optional; you can delete them any time.",
+  "@sizesMeasurementsOptional": {
+    "description": "key: sizes.measurements_optional"
+  },
+  "sizesNoGuarantee": "This guide only shows your own history; it can’t guarantee the size of an item you buy. Brands fit differently.",
+  "@sizesNoGuarantee": {
+    "description": "key: sizes.no_guarantee"
+  },
+  "sizesNotSet": "Not set",
+  "@sizesNotSet": {
+    "description": "key: sizes.not_set"
+  },
+  "sizesSize": "Size",
+  "@sizesSize": {
+    "description": "key: sizes.size"
+  },
+  "sizesSizeHint": "e.g. M, 38, 42",
+  "@sizesSizeHint": {
+    "description": "key: sizes.size_hint"
+  },
+  "sizesSystem": "Size system",
+  "@sizesSystem": {
+    "description": "key: sizes.system"
+  },
+  "sizesUsual": "Your usual size",
+  "@sizesUsual": {
+    "description": "key: sizes.usual"
+  },
+  "sizesUsualNone": "Add sizes with a category marked “fits well” to see a summary here.",
+  "@sizesUsualNone": {
+    "description": "key: sizes.usual_none"
+  },
   "slotAccessory": "Accessory",
   "@slotAccessory": {
     "description": "key: slot.accessory"
@@ -2638,6 +4607,63 @@
   "stateUnavailableTitle": "Temporarily unavailable",
   "@stateUnavailableTitle": {
     "description": "key: state.unavailable.title"
+  },
+  "stats2ByCategory": "Wears by type",
+  "@stats2ByCategory": {
+    "description": "key: stats2.by_category"
+  },
+  "stats2ByColor": "Wears by colour family",
+  "@stats2ByColor": {
+    "description": "key: stats2.by_color"
+  },
+  "stats2CostPerWear": "Cost per wear",
+  "@stats2CostPerWear": {
+    "description": "key: stats2.cost_per_wear"
+  },
+  "stats2CpwAvg": "Average: {value}",
+  "@stats2CpwAvg": {
+    "description": "key: stats2.cpw_avg",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "stats2CpwNone": "To calculate this you need items with a price that have been worn at least once.",
+  "@stats2CpwNone": {
+    "description": "key: stats2.cpw_none"
+  },
+  "stats2CpwNote": "Prices are known for {priced} of {total} items; only those are counted.",
+  "@stats2CpwNote": {
+    "description": "key: stats2.cpw_note",
+    "placeholders": {
+      "priced": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "stats2DataNote": "All figures are calculated only from your real records on this device; no estimates or sample data are used.",
+  "@stats2DataNote": {
+    "description": "key: stats2.data_note"
+  },
+  "stats2Monthly": "Monthly wears (last 12 months)",
+  "@stats2Monthly": {
+    "description": "key: stats2.monthly"
+  },
+  "stats2MostUsed": "Most used",
+  "@stats2MostUsed": {
+    "description": "key: stats2.most_used"
+  },
+  "stats2NoWears": "No wear records yet. They appear here once you confirm an outfit as worn in the calendar.",
+  "@stats2NoWears": {
+    "description": "key: stats2.no_wears"
+  },
+  "stats2Yearly": "Yearly wears",
+  "@stats2Yearly": {
+    "description": "key: stats2.yearly"
   },
   "statsAvgCpw": "Average",
   "@statsAvgCpw": {
@@ -2743,6 +4769,524 @@
   "statusRepair": "In repair",
   "@statusRepair": {
     "description": "key: status.repair"
+  },
+  "style2AvoidedColors": "Colours you avoid",
+  "@style2AvoidedColors": {
+    "description": "key: style2.avoided_colors"
+  },
+  "style2AvoidedColorsHint": "Items in these colours aren't suggested with strict rules and lose points with flexible rules.",
+  "@style2AvoidedColorsHint": {
+    "description": "key: style2.avoided_colors.hint"
+  },
+  "style2AvoidedMaterials": "Materials you avoid",
+  "@style2AvoidedMaterials": {
+    "description": "key: style2.avoided_materials"
+  },
+  "style2City": "Your city",
+  "@style2City": {
+    "description": "key: style2.city"
+  },
+  "style2CityHint": "Used as the default city for manual weather; no location permission is requested.",
+  "@style2CityHint": {
+    "description": "key: style2.city.hint"
+  },
+  "style2EditBasic": "Edit styles and favourite colours",
+  "@style2EditBasic": {
+    "description": "key: style2.edit_basic"
+  },
+  "style2FavMaterials": "Materials you like",
+  "@style2FavMaterials": {
+    "description": "key: style2.fav_materials"
+  },
+  "style2Intro": "Decide how suggestions are made. Your settings stay on this device and can be reset at any time.",
+  "@style2Intro": {
+    "description": "key: style2.intro"
+  },
+  "style2Learning": "Learning",
+  "@style2Learning": {
+    "description": "key: style2.learning"
+  },
+  "style2LearningCount": "Saved feedback: {n}",
+  "@style2LearningCount": {
+    "description": "key: style2.learning.count",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "style2LearningDesc": "Only likes and dislikes you give explicitly are used; when off, no feedback is saved.",
+  "@style2LearningDesc": {
+    "description": "key: style2.learning.desc"
+  },
+  "style2LearningToggle": "Learn from my feedback",
+  "@style2LearningToggle": {
+    "description": "key: style2.learning.toggle"
+  },
+  "style2LengthUnit": "Length",
+  "@style2LengthUnit": {
+    "description": "key: style2.length_unit"
+  },
+  "style2MaterialCashmere": "Cashmere",
+  "@style2MaterialCashmere": {
+    "description": "key: style2.material.cashmere"
+  },
+  "style2MaterialCotton": "Cotton",
+  "@style2MaterialCotton": {
+    "description": "key: style2.material.cotton"
+  },
+  "style2MaterialDenim": "Denim",
+  "@style2MaterialDenim": {
+    "description": "key: style2.material.denim"
+  },
+  "style2MaterialFleece": "Fleece",
+  "@style2MaterialFleece": {
+    "description": "key: style2.material.fleece"
+  },
+  "style2MaterialKnit": "Knit",
+  "@style2MaterialKnit": {
+    "description": "key: style2.material.knit"
+  },
+  "style2MaterialLeather": "Leather",
+  "@style2MaterialLeather": {
+    "description": "key: style2.material.leather"
+  },
+  "style2MaterialLinen": "Linen",
+  "@style2MaterialLinen": {
+    "description": "key: style2.material.linen"
+  },
+  "style2MaterialNylon": "Nylon",
+  "@style2MaterialNylon": {
+    "description": "key: style2.material.nylon"
+  },
+  "style2MaterialPolyester": "Polyester",
+  "@style2MaterialPolyester": {
+    "description": "key: style2.material.polyester"
+  },
+  "style2MaterialSilk": "Silk",
+  "@style2MaterialSilk": {
+    "description": "key: style2.material.silk"
+  },
+  "style2MaterialSuede": "Suede",
+  "@style2MaterialSuede": {
+    "description": "key: style2.material.suede"
+  },
+  "style2MaterialSyntheticLeather": "Faux leather",
+  "@style2MaterialSyntheticLeather": {
+    "description": "key: style2.material.synthetic_leather"
+  },
+  "style2MaterialViscose": "Viscose",
+  "@style2MaterialViscose": {
+    "description": "key: style2.material.viscose"
+  },
+  "style2MaterialWool": "Wool",
+  "@style2MaterialWool": {
+    "description": "key: style2.material.wool"
+  },
+  "style2MaterialsNote": "Material is used only if it was entered for the item.",
+  "@style2MaterialsNote": {
+    "description": "key: style2.materials.note"
+  },
+  "style2Reset": "Reset what was learned",
+  "@style2Reset": {
+    "description": "key: style2.reset"
+  },
+  "style2ResetConfirm": "Reset",
+  "@style2ResetConfirm": {
+    "description": "key: style2.reset.confirm"
+  },
+  "style2ResetDone": "Learning reset",
+  "@style2ResetDone": {
+    "description": "key: style2.reset.done"
+  },
+  "style2ResetMessage": "All your likes and dislikes are deleted. Your preferences and outfits are kept.",
+  "@style2ResetMessage": {
+    "description": "key: style2.reset.message"
+  },
+  "style2SizeSystem": "Size system",
+  "@style2SizeSystem": {
+    "description": "key: style2.size_system"
+  },
+  "style2Strictness": "Rule flexibility",
+  "@style2Strictness": {
+    "description": "key: style2.strictness"
+  },
+  "style2StrictnessRelaxed": "Flexible",
+  "@style2StrictnessRelaxed": {
+    "description": "key: style2.strictness.relaxed"
+  },
+  "style2StrictnessRelaxedDesc": "These rules only lower the score; you'll see more, bolder outfits.",
+  "@style2StrictnessRelaxedDesc": {
+    "description": "key: style2.strictness.relaxed.desc"
+  },
+  "style2StrictnessStrict": "Strict",
+  "@style2StrictnessStrict": {
+    "description": "key: style2.strictness.strict"
+  },
+  "style2StrictnessStrictDesc": "Colour harmony, occasion and things you avoid are firm rules.",
+  "@style2StrictnessStrictDesc": {
+    "description": "key: style2.strictness.strict.desc"
+  },
+  "style2TempUnit": "Temperature",
+  "@style2TempUnit": {
+    "description": "key: style2.temp_unit"
+  },
+  "style2UnitC": "°C",
+  "@style2UnitC": {
+    "description": "key: style2.unit.c"
+  },
+  "style2UnitCm": "cm",
+  "@style2UnitCm": {
+    "description": "key: style2.unit.cm"
+  },
+  "style2UnitF": "°F",
+  "@style2UnitF": {
+    "description": "key: style2.unit.f"
+  },
+  "style2UnitIn": "in",
+  "@style2UnitIn": {
+    "description": "key: style2.unit.in"
+  },
+  "style2UnitKg": "kg",
+  "@style2UnitKg": {
+    "description": "key: style2.unit.kg"
+  },
+  "style2UnitLb": "lb",
+  "@style2UnitLb": {
+    "description": "key: style2.unit.lb"
+  },
+  "style2Units": "Size system and units",
+  "@style2Units": {
+    "description": "key: style2.units"
+  },
+  "style2WeightUnit": "Weight",
+  "@style2WeightUnit": {
+    "description": "key: style2.weight_unit"
+  },
+  "suggest2Disclaimer": "The score shows how well the outfit fits the rules; it never rates you or your looks. The final decision is always yours.",
+  "@suggest2Disclaimer": {
+    "description": "key: suggest2.disclaimer"
+  },
+  "suggest2Dislike": "Not for me",
+  "@suggest2Dislike": {
+    "description": "key: suggest2.dislike"
+  },
+  "suggest2FeedbackDisliked": "Thanks; this outfit won't be suggested again.",
+  "@suggest2FeedbackDisliked": {
+    "description": "key: suggest2.feedback.disliked"
+  },
+  "suggest2FeedbackLearningOff": "Learning is off; feedback wasn't saved. You can turn it on in your style profile.",
+  "@suggest2FeedbackLearningOff": {
+    "description": "key: suggest2.feedback.learning_off"
+  },
+  "suggest2FeedbackLiked": "Thanks; similar suggestions will rank higher.",
+  "@suggest2FeedbackLiked": {
+    "description": "key: suggest2.feedback.liked"
+  },
+  "suggest2Intro": "Suggestions are made on this device from the clean items in your wardrobe and scored with clear rules for weather, occasion, mood and your preferences. You can lock items and swap a single piece.",
+  "@suggest2Intro": {
+    "description": "key: suggest2.intro"
+  },
+  "suggest2Like": "I like it",
+  "@suggest2Like": {
+    "description": "key: suggest2.like"
+  },
+  "suggest2Lock": "Lock this item",
+  "@suggest2Lock": {
+    "description": "key: suggest2.lock"
+  },
+  "suggest2LockPick": "Pick an item you want to wear",
+  "@suggest2LockPick": {
+    "description": "key: suggest2.lock_pick"
+  },
+  "suggest2Locked": "Locked items",
+  "@suggest2Locked": {
+    "description": "key: suggest2.locked"
+  },
+  "suggest2MissingFiltered": "No item is left after your preferences and rules: {slot}. You can relax the rules in your style profile.",
+  "@suggest2MissingFiltered": {
+    "description": "key: suggest2.missing.filtered",
+    "placeholders": {
+      "slot": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2MissingLockBodyConflict": "A one-piece can't be locked together with a top or bottom.",
+  "@suggest2MissingLockBodyConflict": {
+    "description": "key: suggest2.missing.lock_body_conflict"
+  },
+  "suggest2MissingLockConflict": "Two items can't be locked in the same slot: {slot}.",
+  "@suggest2MissingLockConflict": {
+    "description": "key: suggest2.missing.lock_conflict",
+    "placeholders": {
+      "slot": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2MissingNoMore": "There are no more valid outfits to show.",
+  "@suggest2MissingNoMore": {
+    "description": "key: suggest2.missing.no_more"
+  },
+  "suggest2More": "Show other suggestions",
+  "@suggest2More": {
+    "description": "key: suggest2.more"
+  },
+  "suggest2OneFiveCount": "{n} different outfits",
+  "@suggest2OneFiveCount": {
+    "description": "key: suggest2.one_five.count",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2OneFiveFewer": "This is how many valid outfits your clean, matching items allow.",
+  "@suggest2OneFiveFewer": {
+    "description": "key: suggest2.one_five.fewer"
+  },
+  "suggest2OneFiveIntro": "Pick one item and up to five different outfits are built around it. If there aren't enough valid outfits, fewer are shown.",
+  "@suggest2OneFiveIntro": {
+    "description": "key: suggest2.one_five.intro"
+  },
+  "suggest2OneFivePick": "Pick an item",
+  "@suggest2OneFivePick": {
+    "description": "key: suggest2.one_five.pick"
+  },
+  "suggest2ReasonColor": "Colours",
+  "@suggest2ReasonColor": {
+    "description": "key: suggest2.reason.color"
+  },
+  "suggest2ReasonComfort": "Not comfortable",
+  "@suggest2ReasonComfort": {
+    "description": "key: suggest2.reason.comfort"
+  },
+  "suggest2ReasonOccasion": "Doesn't fit the occasion",
+  "@suggest2ReasonOccasion": {
+    "description": "key: suggest2.reason.occasion"
+  },
+  "suggest2ReasonOther": "Other",
+  "@suggest2ReasonOther": {
+    "description": "key: suggest2.reason.other"
+  },
+  "suggest2ReasonStyle": "Not my style",
+  "@suggest2ReasonStyle": {
+    "description": "key: suggest2.reason.style"
+  },
+  "suggest2ReasonTitle": "Why not?",
+  "@suggest2ReasonTitle": {
+    "description": "key: suggest2.reason.title"
+  },
+  "suggest2ReasonWeather": "Doesn't suit the weather",
+  "@suggest2ReasonWeather": {
+    "description": "key: suggest2.reason.weather"
+  },
+  "suggest2RefreshIntro": "Keep the base of a past outfit and see alternatives for shoes, outerwear and accessories.",
+  "@suggest2RefreshIntro": {
+    "description": "key: suggest2.refresh.intro"
+  },
+  "suggest2RefreshNone": "No matching clean alternative for this slot.",
+  "@suggest2RefreshNone": {
+    "description": "key: suggest2.refresh.none"
+  },
+  "suggest2RefreshSaveVariant": "Save variant",
+  "@suggest2RefreshSaveVariant": {
+    "description": "key: suggest2.refresh.save_variant"
+  },
+  "suggest2ReplaceIntro": "Swap a single piece in a saved outfit; the other items stay and alternatives are re-scored.",
+  "@suggest2ReplaceIntro": {
+    "description": "key: suggest2.replace.intro"
+  },
+  "suggest2ReplaceNone": "No other clean option goes with the remaining items.",
+  "@suggest2ReplaceNone": {
+    "description": "key: suggest2.replace_none"
+  },
+  "suggest2ReplacePiece": "Swap this item",
+  "@suggest2ReplacePiece": {
+    "description": "key: suggest2.replace_piece"
+  },
+  "suggest2ReplaceRemoved": "This outfit has an item that's no longer in your wardrobe; edit the outfit first.",
+  "@suggest2ReplaceRemoved": {
+    "description": "key: suggest2.replace.removed"
+  },
+  "suggest2ReplaceResult": "New outfit",
+  "@suggest2ReplaceResult": {
+    "description": "key: suggest2.replace.result"
+  },
+  "suggest2ReplaceSaveNew": "Save as a new outfit",
+  "@suggest2ReplaceSaveNew": {
+    "description": "key: suggest2.replace.save_new"
+  },
+  "suggest2ReplaceTitle": "Alternatives: {slot}",
+  "@suggest2ReplaceTitle": {
+    "description": "key: suggest2.replace_title",
+    "placeholders": {
+      "slot": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2ReplaceUpdate": "Update this outfit",
+  "@suggest2ReplaceUpdate": {
+    "description": "key: suggest2.replace.update"
+  },
+  "suggest2ReplaceUpdateMsg": "The outfit's items will change. Past calendar plans keep their saved view.",
+  "@suggest2ReplaceUpdateMsg": {
+    "description": "key: suggest2.replace.update_msg"
+  },
+  "suggest2ReplaceWhich": "Which item do you want to swap?",
+  "@suggest2ReplaceWhich": {
+    "description": "key: suggest2.replace.which"
+  },
+  "suggest2Restart": "Start over",
+  "@suggest2Restart": {
+    "description": "key: suggest2.restart"
+  },
+  "suggest2ScoreAvoidedColor": "Contains a colour you avoid (flexible rule).",
+  "@suggest2ScoreAvoidedColor": {
+    "description": "key: suggest2.score.avoided_color"
+  },
+  "suggest2ScoreAvoidedColorLocked": "The item you locked is in a colour you avoid.",
+  "@suggest2ScoreAvoidedColorLocked": {
+    "description": "key: suggest2.score.avoided_color_locked"
+  },
+  "suggest2ScoreAvoidedMaterial": "Contains a material you avoid (flexible rule).",
+  "@suggest2ScoreAvoidedMaterial": {
+    "description": "key: suggest2.score.avoided_material"
+  },
+  "suggest2ScoreDressCode": "{event} · dress code: {code}.",
+  "@suggest2ScoreDressCode": {
+    "description": "key: suggest2.score.dress_code",
+    "placeholders": {
+      "code": {
+        "type": "Object"
+      },
+      "event": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2ScoreFavColor": "Includes your favourite colours.",
+  "@suggest2ScoreFavColor": {
+    "description": "key: suggest2.score.fav_color"
+  },
+  "suggest2ScoreFavMaterial": "Materials you like.",
+  "@suggest2ScoreFavMaterial": {
+    "description": "key: suggest2.score.fav_material"
+  },
+  "suggest2ScoreFavorites": "Includes your favourite items.",
+  "@suggest2ScoreFavorites": {
+    "description": "key: suggest2.score.favorites"
+  },
+  "suggest2ScoreLabel": "Score {score}",
+  "@suggest2ScoreLabel": {
+    "description": "key: suggest2.score_label",
+    "placeholders": {
+      "score": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2ScoreLearned": "Adjusted based on your earlier likes and dislikes.",
+  "@suggest2ScoreLearned": {
+    "description": "key: suggest2.score.learned"
+  },
+  "suggest2ScoreLikedBefore": "You liked this outfit before.",
+  "@suggest2ScoreLikedBefore": {
+    "description": "key: suggest2.score.liked_before"
+  },
+  "suggest2ScoreMood": "Matches the mood you chose: {mood}.",
+  "@suggest2ScoreMood": {
+    "description": "key: suggest2.score.mood",
+    "placeholders": {
+      "mood": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2ScoreNote": "The score is only the sum of the parts above; nothing is random.",
+  "@suggest2ScoreNote": {
+    "description": "key: suggest2.score_note"
+  },
+  "suggest2ScoreOccasionMismatch": "Some items aren't marked for {occasion}.",
+  "@suggest2ScoreOccasionMismatch": {
+    "description": "key: suggest2.score.occasion_mismatch",
+    "placeholders": {
+      "occasion": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2ScoreRecentRepeat": "This set was suggested or saved recently.",
+  "@suggest2ScoreRecentRepeat": {
+    "description": "key: suggest2.score.recent_repeat"
+  },
+  "suggest2ScoreRotation": "Items were worn {n} times in total; less-worn items come first.",
+  "@suggest2ScoreRotation": {
+    "description": "key: suggest2.score.rotation",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2ScoreStyle": "Matches the styles in your profile.",
+  "@suggest2ScoreStyle": {
+    "description": "key: suggest2.score.style"
+  },
+  "suggest2ScoreWeatherHeavy": "Has heavy items for hot weather.",
+  "@suggest2ScoreWeatherHeavy": {
+    "description": "key: suggest2.score.weather_heavy"
+  },
+  "suggest2ScoreWeatherLight": "Light items for hot weather.",
+  "@suggest2ScoreWeatherLight": {
+    "description": "key: suggest2.score.weather_light"
+  },
+  "suggest2ScoreWeatherNoOuter": "No outerwear in cool or cold weather.",
+  "@suggest2ScoreWeatherNoOuter": {
+    "description": "key: suggest2.score.weather_no_outer"
+  },
+  "suggest2ScoreWeatherOuter": "Has outerwear for cool or cold weather.",
+  "@suggest2ScoreWeatherOuter": {
+    "description": "key: suggest2.score.weather_outer"
+  },
+  "suggest2ScoreWeatherWarm": "Warm items for cold weather.",
+  "@suggest2ScoreWeatherWarm": {
+    "description": "key: suggest2.score.weather_warm"
+  },
+  "suggest2ScoreWeatherWetBad": "Shoes not suited to wet weather.",
+  "@suggest2ScoreWeatherWetBad": {
+    "description": "key: suggest2.score.weather_wet_bad"
+  },
+  "suggest2ScoreWeatherWetGood": "Items suited to wet weather.",
+  "@suggest2ScoreWeatherWetGood": {
+    "description": "key: suggest2.score.weather_wet_good"
+  },
+  "suggest2ScoreWeatherWindy": "Items that may blow around in the wind.",
+  "@suggest2ScoreWeatherWindy": {
+    "description": "key: suggest2.score.weather_windy"
+  },
+  "suggest2Unlock": "Unlock",
+  "@suggest2Unlock": {
+    "description": "key: suggest2.unlock"
+  },
+  "suggest2ValidCount": "{n} valid outfits",
+  "@suggest2ValidCount": {
+    "description": "key: suggest2.valid_count",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "suggest2WarnNoOuter": "It's cold, but there's no suitable clean outerwear.",
+  "@suggest2WarnNoOuter": {
+    "description": "key: suggest2.warn.no_outer"
+  },
+  "suggest2WhyScore": "Why this score?",
+  "@suggest2WhyScore": {
+    "description": "key: suggest2.why_score"
   },
   "suggestAdvancedModes": "Advanced modes",
   "@suggestAdvancedModes": {
@@ -3003,6 +5547,371 @@
   "tabWardrobe": "My Closet",
   "@tabWardrobe": {
     "description": "key: tab.wardrobe"
+  },
+  "travelAddItem": "Add item",
+  "@travelAddItem": {
+    "description": "key: travel.add_item"
+  },
+  "travelChecklist": "Packing list ({packed}/{total})",
+  "@travelChecklist": {
+    "description": "key: travel.checklist",
+    "placeholders": {
+      "packed": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelCreatePlan": "Save and create plan",
+  "@travelCreatePlan": {
+    "description": "key: travel.create_plan"
+  },
+  "travelDays": "{count} days",
+  "@travelDays": {
+    "description": "key: travel.days",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelDecrease": "Decrease",
+  "@travelDecrease": {
+    "description": "key: travel.decrease"
+  },
+  "travelDestination": "Destination city",
+  "@travelDestination": {
+    "description": "key: travel.destination"
+  },
+  "travelEdit": "Edit trip",
+  "@travelEdit": {
+    "description": "key: travel.edit"
+  },
+  "travelEmptyBody": "Add a trip and we will plan day-by-day outfits and a packing list from the clean pieces in your wardrobe.",
+  "@travelEmptyBody": {
+    "description": "key: travel.empty.body"
+  },
+  "travelEmptyTitle": "No trips yet",
+  "@travelEmptyTitle": {
+    "description": "key: travel.empty.title"
+  },
+  "travelEvents": "Activities",
+  "@travelEvents": {
+    "description": "key: travel.events"
+  },
+  "travelFewPieces": "Variety with fewer pieces",
+  "@travelFewPieces": {
+    "description": "key: travel.few_pieces"
+  },
+  "travelFewPiecesHelp": "When on, the same pieces are reused on different days; when off, as many different pieces as possible are chosen.",
+  "@travelFewPiecesHelp": {
+    "description": "key: travel.few_pieces.help"
+  },
+  "travelGarmentRemoved": "Deleted item",
+  "@travelGarmentRemoved": {
+    "description": "key: travel.garment_removed"
+  },
+  "travelIncrease": "Increase",
+  "@travelIncrease": {
+    "description": "key: travel.increase"
+  },
+  "travelItemName": "Name",
+  "@travelItemName": {
+    "description": "key: travel.item_name"
+  },
+  "travelKind": "Trip type",
+  "@travelKind": {
+    "description": "key: travel.kind"
+  },
+  "travelKindBeach": "Beach",
+  "@travelKindBeach": {
+    "description": "key: travel.kind.beach"
+  },
+  "travelKindBusiness": "Business",
+  "@travelKindBusiness": {
+    "description": "key: travel.kind.business"
+  },
+  "travelKindCamping": "Camping",
+  "@travelKindCamping": {
+    "description": "key: travel.kind.camping"
+  },
+  "travelKindCity": "City",
+  "@travelKindCity": {
+    "description": "key: travel.kind.city"
+  },
+  "travelKindSki": "Ski",
+  "@travelKindSki": {
+    "description": "key: travel.kind.ski"
+  },
+  "travelLaundry": "Laundry available",
+  "@travelLaundry": {
+    "description": "key: travel.laundry"
+  },
+  "travelLaundryHelp": "Outfits are repeated at most every {days} days.",
+  "@travelLaundryHelp": {
+    "description": "key: travel.laundry.help",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelLimitInvalid": "Enter a valid weight.",
+  "@travelLimitInvalid": {
+    "description": "key: travel.limit_invalid"
+  },
+  "travelLuggageLimit": "Luggage limit (kg)",
+  "@travelLuggageLimit": {
+    "description": "key: travel.luggage_limit"
+  },
+  "travelLuggageLimitNote": "Enter the limit yourself; airline rules are not included in the app and are never guessed.",
+  "@travelLuggageLimitNote": {
+    "description": "key: travel.luggage_limit.note"
+  },
+  "travelMaxTemp": "Highest °C",
+  "@travelMaxTemp": {
+    "description": "key: travel.max_temp"
+  },
+  "travelMinTemp": "Lowest °C",
+  "@travelMinTemp": {
+    "description": "key: travel.min_temp"
+  },
+  "travelMissingAdded": "{count} items added to the shopping list.",
+  "@travelMissingAdded": {
+    "description": "key: travel.missing.added",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelMissingTitle": "Missing items: no suitable clean pieces in your wardrobe",
+  "@travelMissingTitle": {
+    "description": "key: travel.missing.title"
+  },
+  "travelMissingToShopping": "Add to shopping list",
+  "@travelMissingToShopping": {
+    "description": "key: travel.missing.to_shopping"
+  },
+  "travelName": "Trip name",
+  "@travelName": {
+    "description": "key: travel.name"
+  },
+  "travelNew": "New trip",
+  "@travelNew": {
+    "description": "key: travel.new"
+  },
+  "travelNoWeather": "No weather conditions entered; the plan is based on the dates and trip type.",
+  "@travelNoWeather": {
+    "description": "key: travel.no_weather"
+  },
+  "travelNotFound": "This trip could not be found or was deleted.",
+  "@travelNotFound": {
+    "description": "key: travel.not_found"
+  },
+  "travelPacked": "Packed",
+  "@travelPacked": {
+    "description": "key: travel.packed"
+  },
+  "travelPast": "Past trips",
+  "@travelPast": {
+    "description": "key: travel.past"
+  },
+  "travelPlan": "Day-by-day outfits",
+  "@travelPlan": {
+    "description": "key: travel.plan"
+  },
+  "travelPlanNone": "A plan could not be created. Check the missing items or make sure your clothes are clean.",
+  "@travelPlanNone": {
+    "description": "key: travel.plan.none"
+  },
+  "travelQuantity": "Quantity",
+  "@travelQuantity": {
+    "description": "key: travel.quantity"
+  },
+  "travelRain": "Rain expected",
+  "@travelRain": {
+    "description": "key: travel.rain"
+  },
+  "travelRegenerate": "Recreate plan",
+  "@travelRegenerate": {
+    "description": "key: travel.regenerate"
+  },
+  "travelRegenerated": "The plan was recreated from your current wardrobe.",
+  "@travelRegenerated": {
+    "description": "key: travel.regenerated"
+  },
+  "travelReturn": "Return: mark what I wore",
+  "@travelReturn": {
+    "description": "key: travel.return"
+  },
+  "travelReturnConfirm": "Complete return ({count} dirty)",
+  "@travelReturnConfirm": {
+    "description": "key: travel.return.confirm",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelReturnDone": "{count} pieces marked as dirty.",
+  "@travelReturnDone": {
+    "description": "key: travel.return.done",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelReturnIntro": "Select the pieces you wore on the trip. Only the ones you select are marked as dirty; the rest stay as they are.",
+  "@travelReturnIntro": {
+    "description": "key: travel.return.intro"
+  },
+  "travelReturnNothing": "There are no wardrobe pieces in the luggage.",
+  "@travelReturnNothing": {
+    "description": "key: travel.return.nothing"
+  },
+  "travelReturned": "Returned",
+  "@travelReturned": {
+    "description": "key: travel.returned"
+  },
+  "travelReturnedNote": "You are back from this trip; {count} pieces were marked as worn.",
+  "@travelReturnedNote": {
+    "description": "key: travel.returned.note",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelSetWeight": "Enter weight",
+  "@travelSetWeight": {
+    "description": "key: travel.set_weight"
+  },
+  "travelShare": "Share",
+  "@travelShare": {
+    "description": "key: travel.share"
+  },
+  "travelShareChecklist": "Packing list:",
+  "@travelShareChecklist": {
+    "description": "key: travel.share.checklist"
+  },
+  "travelShareCopy": "Copy",
+  "@travelShareCopy": {
+    "description": "key: travel.share.copy"
+  },
+  "travelShareNote": "Only the text below is shared; no photos are shared.",
+  "@travelShareNote": {
+    "description": "key: travel.share.note"
+  },
+  "travelSharePreview": "Share preview",
+  "@travelSharePreview": {
+    "description": "key: travel.share.preview"
+  },
+  "travelTempInvalid": "Enter a whole number between -50 and 60.",
+  "@travelTempInvalid": {
+    "description": "key: travel.temp_invalid"
+  },
+  "travelUpcoming": "Planned",
+  "@travelUpcoming": {
+    "description": "key: travel.upcoming"
+  },
+  "travelWeather": "Weather conditions",
+  "@travelWeather": {
+    "description": "key: travel.weather"
+  },
+  "travelWeatherManual": "No weather service is connected. You can enter the conditions you expect; if you leave them empty, the dates and trip type are used.",
+  "@travelWeatherManual": {
+    "description": "key: travel.weather.manual"
+  },
+  "travelWeatherSummary": "Conditions you entered: {min}…{max} °C. Planning season: {season}.",
+  "@travelWeatherSummary": {
+    "description": "key: travel.weather.summary",
+    "placeholders": {
+      "max": {
+        "type": "Object"
+      },
+      "min": {
+        "type": "Object"
+      },
+      "season": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelWeight": "Luggage weight",
+  "@travelWeight": {
+    "description": "key: travel.weight"
+  },
+  "travelWeightBlankUnknown": "Leave empty if you don't know.",
+  "@travelWeightBlankUnknown": {
+    "description": "key: travel.weight.blank_unknown"
+  },
+  "travelWeightG": "Weight (g)",
+  "@travelWeightG": {
+    "description": "key: travel.weight_g"
+  },
+  "travelWeightKnown": "Entered weights: {kg} kg",
+  "@travelWeightKnown": {
+    "description": "key: travel.weight.known",
+    "placeholders": {
+      "kg": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelWeightMissing": "{count} of {total} items have no weight entered; the real total may be higher.",
+  "@travelWeightMissing": {
+    "description": "key: travel.weight.missing",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelWeightNote": "Weight is calculated only from the values you enter; you can add the suitcase itself as a separate item.",
+  "@travelWeightNote": {
+    "description": "key: travel.weight.note"
+  },
+  "travelWeightOver": "The entered weights exceed your {limit} kg limit.",
+  "@travelWeightOver": {
+    "description": "key: travel.weight.over",
+    "placeholders": {
+      "limit": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelWeightUncertain": "The entered weights are under your {limit} kg limit, but the result is uncertain because some weights are missing.",
+  "@travelWeightUncertain": {
+    "description": "key: travel.weight.uncertain",
+    "placeholders": {
+      "limit": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelWeightUnknown": "no weight entered",
+  "@travelWeightUnknown": {
+    "description": "key: travel.weight_unknown"
+  },
+  "travelWeightWithin": "All weights entered; the total is within your {limit} kg limit.",
+  "@travelWeightWithin": {
+    "description": "key: travel.weight.within",
+    "placeholders": {
+      "limit": {
+        "type": "Object"
+      }
+    }
+  },
+  "travelWind": "Wind expected",
+  "@travelWind": {
+    "description": "key: travel.wind"
   },
   "wardrobeAddBatchHint": "Add several photos at once",
   "@wardrobeAddBatchHint": {
@@ -3543,8 +6452,201 @@
   "@wardrobeUnarchive": {
     "description": "key: wardrobe.unarchive"
   },
-  "settingsLanguageSystem": "Device language",
-  "@settingsLanguageSystem": {
-    "description": "key: settings.language.system"
+  "weatherAltNote": "You'll be asked to confirm before the current plan is replaced.",
+  "@weatherAltNote": {
+    "description": "key: weather.alt_note"
+  },
+  "weatherAltTitle": "Alternative outfits",
+  "@weatherAltTitle": {
+    "description": "key: weather.alt_title"
+  },
+  "weatherCalendarIntro": "Enter conditions for the next 7 days. If a planned outfit doesn't suit the weather, an alternative is suggested; your plan never changes without your approval.",
+  "@weatherCalendarIntro": {
+    "description": "key: weather.calendar_intro"
+  },
+  "weatherCity": "City",
+  "@weatherCity": {
+    "description": "key: weather.city"
+  },
+  "weatherDialogHint": "Only what you enter is saved; it isn't a forecast. Empty fields are ignored.",
+  "@weatherDialogHint": {
+    "description": "key: weather.dialog_hint"
+  },
+  "weatherDialogTitle": "Weather conditions",
+  "@weatherDialogTitle": {
+    "description": "key: weather.dialog_title"
+  },
+  "weatherEnter": "Enter",
+  "@weatherEnter": {
+    "description": "key: weather.enter"
+  },
+  "weatherInvalid": "Enter a valid value.",
+  "@weatherInvalid": {
+    "description": "key: weather.invalid"
+  },
+  "weatherNoAlt": "No suitable alternative for these conditions.",
+  "@weatherNoAlt": {
+    "description": "key: weather.no_alt"
+  },
+  "weatherNoProvider": "There's no live forecast in this version; you enter the conditions and suggestions follow them.",
+  "@weatherNoProvider": {
+    "description": "key: weather.no_provider"
+  },
+  "weatherNotSet": "No weather entered",
+  "@weatherNotSet": {
+    "description": "key: weather.not_set"
+  },
+  "weatherPlanOk": "The planned outfit looks fine for these conditions.",
+  "@weatherPlanOk": {
+    "description": "key: weather.plan_ok"
+  },
+  "weatherPrecip": "Precipitation",
+  "@weatherPrecip": {
+    "description": "key: weather.precip"
+  },
+  "weatherPrecipNone": "No rain",
+  "@weatherPrecipNone": {
+    "description": "key: weather.precip.none"
+  },
+  "weatherPrecipRain": "Rain",
+  "@weatherPrecipRain": {
+    "description": "key: weather.precip.rain"
+  },
+  "weatherPrecipSnow": "Snow",
+  "@weatherPrecipSnow": {
+    "description": "key: weather.precip.snow"
+  },
+  "weatherSourceManual": "Entered manually · {time}",
+  "@weatherSourceManual": {
+    "description": "key: weather.source_manual",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "weatherSourceManualPlace": "{place} · entered manually · {time}",
+  "@weatherSourceManualPlace": {
+    "description": "key: weather.source_manual_place",
+    "placeholders": {
+      "place": {
+        "type": "Object"
+      },
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "weatherSuggestAlt": "Suggest a weather-friendly alternative",
+  "@weatherSuggestAlt": {
+    "description": "key: weather.suggest_alt"
+  },
+  "weatherTempC": "Temperature (°C)",
+  "@weatherTempC": {
+    "description": "key: weather.temp_c"
+  },
+  "weatherTempF": "Temperature (°F)",
+  "@weatherTempF": {
+    "description": "key: weather.temp_f"
+  },
+  "weatherWind": "Wind (km/h)",
+  "@weatherWind": {
+    "description": "key: weather.wind"
+  },
+  "weatherWindValue": "Wind {v} km/h",
+  "@weatherWindValue": {
+    "description": "key: weather.wind_value",
+    "placeholders": {
+      "v": {
+        "type": "Object"
+      }
+    }
+  },
+  "weekApplied": "{n} days planned, {s} skipped.",
+  "@weekApplied": {
+    "description": "key: week.applied",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "s": {
+        "type": "Object"
+      }
+    }
+  },
+  "weekApply": "Plan the {n} selected days",
+  "@weekApply": {
+    "description": "key: week.apply",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "weekApplyNote": "Only ticked empty days are planned; days that got a plan in the meantime are skipped.",
+  "@weekApplyNote": {
+    "description": "key: week.apply_note"
+  },
+  "weekEditDay": "Edit this day",
+  "@weekEditDay": {
+    "description": "key: week.edit_day"
+  },
+  "weekIntro": "Get suggestions for empty days in one tap; it tries not to repeat the same items across days. Planned days are left as they are.",
+  "@weekIntro": {
+    "description": "key: week.intro"
+  },
+  "weekNext": "Next week",
+  "@weekNext": {
+    "description": "key: week.next"
+  },
+  "weekNoProposal": "No valid outfit for this day.",
+  "@weekNoProposal": {
+    "description": "key: week.no_proposal"
+  },
+  "weekOther": "Another",
+  "@weekOther": {
+    "description": "key: week.other"
+  },
+  "weekOutfitName": "Plan · {date}",
+  "@weekOutfitName": {
+    "description": "key: week.outfit_name",
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "weekPast": "Past day",
+  "@weekPast": {
+    "description": "key: week.past"
+  },
+  "weekPropose": "Suggest for empty days",
+  "@weekPropose": {
+    "description": "key: week.propose"
+  },
+  "weekReplaceConfirm": "Replace",
+  "@weekReplaceConfirm": {
+    "description": "key: week.replace.confirm"
+  },
+  "weekReplaceMessage": "There's already a plan for {date}. Replace it with the new outfit?",
+  "@weekReplaceMessage": {
+    "description": "key: week.replace.message",
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "weekReplaceTitle": "Replace the plan?",
+  "@weekReplaceTitle": {
+    "description": "key: week.replace.title"
+  },
+  "weekRepropose": "Suggest again",
+  "@weekRepropose": {
+    "description": "key: week.repropose"
+  },
+  "weekThis": "This week",
+  "@weekThis": {
+    "description": "key: week.this"
   }
 }

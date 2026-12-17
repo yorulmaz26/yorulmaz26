@@ -54,15 +54,17 @@ class GuestMigrationService {
     var mergedCats = 0;
     var moved = 0;
     await db.transaction(() async {
-      // 1) Dolaplar: hesabın varsayılan dolabı varsa misafir kıyafetleri ona.
+      // 1) Dolaplar: misafirin VARSAYILAN dolabı hesabın varsayılanına
+      //    katılır; diğer konumlar (ev, depo...) kendi kimlikleriyle taşınır.
       final accWardrobe = await _rows(
           'SELECT id FROM wardrobes WHERE owner_id = ? AND is_default = 1 AND deleted_at IS NULL LIMIT 1',
           [to]);
-      final guestWardrobes =
-          await _rows('SELECT id FROM wardrobes WHERE owner_id = ?', [from]);
+      final guestDefaults = await _rows(
+          'SELECT id FROM wardrobes WHERE owner_id = ? AND is_default = 1',
+          [from]);
       if (accWardrobe.isNotEmpty) {
         final accId = accWardrobe.first['id']! as String;
-        for (final w in guestWardrobes) {
+        for (final w in guestDefaults) {
           await _x('UPDATE garments SET wardrobe_id = ? WHERE wardrobe_id = ?',
               [accId, w['id']]);
           await _x('DELETE FROM wardrobes WHERE id = ?', [w['id']]);
@@ -106,6 +108,14 @@ class GuestMigrationService {
         await _x('DELETE FROM wear_events WHERE garment_id = ?', [g]);
         await _x('UPDATE care_events SET garment_id = ? WHERE garment_id = ?', [a, g]);
         await _x('UPDATE shopping_items SET transferred_garment_id = ? WHERE transferred_garment_id = ?', [a, g]);
+        await _x('UPDATE packing_items SET garment_id = ? WHERE garment_id = ?', [a, g]);
+        await _x('UPDATE disposal_records SET garment_id = ? WHERE garment_id = ?', [a, g]);
+        // Kapsülde aynı parça iki kez olmasın.
+        await _x(
+            'DELETE FROM capsule_items WHERE garment_id = ? AND capsule_id IN '
+            '(SELECT capsule_id FROM capsule_items WHERE garment_id = ?)',
+            [g, a]);
+        await _x('UPDATE capsule_items SET garment_id = ? WHERE garment_id = ?', [a, g]);
         await _x('DELETE FROM garment_photos WHERE garment_id = ? AND owner_id = ?', [g, from]);
         await _x('DELETE FROM garments WHERE id = ? AND owner_id = ?', [g, from]);
         dupes++;
@@ -123,12 +133,21 @@ class GuestMigrationService {
           'top_size',
           'bottom_size',
           'shoe_size',
+          'size_system',
+          'country',
+          'home_city',
         ]) {
           if (a[col] == null && gp[col] != null) {
             await _x('UPDATE user_prefs SET $col = ? WHERE id = ?', [gp[col], a['id']]);
           }
         }
-        for (final col in const ['style_tags', 'favorite_colors']) {
+        for (final col in const [
+          'style_tags',
+          'favorite_colors',
+          'avoided_colors',
+          'favorite_materials',
+          'avoided_materials',
+        ]) {
           if ((a[col] == null || a[col] == '[]') && gp[col] != null) {
             await _x('UPDATE user_prefs SET $col = ? WHERE id = ?', [gp[col], a['id']]);
           }
