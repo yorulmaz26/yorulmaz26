@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- MVP: İnternet izni yok. Tüm veriler cihazda kalır. -->
+    <!-- 3. aşama: İsteğe bağlı hesap, bulut yedekleme, AI ve satın alma doğrulaması için. Hesapsız kullanımda
+         uygulama ağ isteği yapmaz (backend adresi tanımlı değilse hiç yapmaz). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- 2. aşama: “Bu karar nasıl sonuçlandı?” hatırlatması. Android 13+ çalışma zamanında istenir. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

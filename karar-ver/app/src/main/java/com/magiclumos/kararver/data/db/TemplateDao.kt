@@ -34,6 +34,9 @@ interface TemplateDao {
     @Query("DELETE FROM templates")
     suspend fun deleteAll()
 
+    @Query("SELECT * FROM templates ORDER BY id")
+    suspend fun getAll(): List<TemplateEntity>
+
     @Transaction
     suspend fun replaceItems(id: Long, items: List<TemplateItemEntity>) {
         deleteItems(id)

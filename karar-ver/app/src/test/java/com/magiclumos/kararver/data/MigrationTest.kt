@@ -19,6 +19,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * MVP (şema 1) verisiyle dolu bir veritabanının 2. sürüme kayıpsız taşındığını doğrular.
@@ -89,6 +90,43 @@ class MigrationTest {
             val draft = repo.loadCompareDraft(1)!!
             assertEquals(mapOf((0 to 0) to 4, (0 to 1) to 3, (1 to 0) to 2), draft.scores)
             assertEquals(listOf("Pizza", "Döner"), repo.loadQuickPick(2)!!.second)
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun migrate1To3_fullUpgradePathValidatesSchema() {
+        seedV1()
+        helper.runMigrationsAndValidate(dbName, 3, true, *KararVerDatabase.MIGRATIONS).close()
+    }
+
+    @Test
+    fun migrate2To3_keepsDataAndAddsUniqueUuids(): Unit = runBlocking {
+        seedV1()
+        helper.runMigrationsAndValidate(dbName, 2, true, *KararVerDatabase.MIGRATIONS).apply {
+            execSQL("INSERT INTO templates (id,name,category,kind,createdAt,updatedAt) VALUES (1,'Menü','OTHER','QUICK_PICK',5000,5000)")
+            close()
+        }
+        helper.runMigrationsAndValidate(dbName, 3, true, *KararVerDatabase.MIGRATIONS).close()
+        val db = Room.databaseBuilder(ApplicationProvider.getApplicationContext(), KararVerDatabase::class.java, dbName)
+            .addMigrations(*KararVerDatabase.MIGRATIONS)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val decisions = db.decisionDao().getAllDecisions()
+            assertEquals(3, decisions.size)
+            val uuids = decisions.map { it.uuid }
+            assertEquals(3, uuids.toSet().size)
+            uuids.forEach { assertTrue(Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}").matches(it), it) }
+            decisions.forEach { assertEquals(0L, it.syncVersion); assertNull(it.syncedAt) }
+            // Göç edilen kayıtlar “kirli”dir: kullanıcı bulut yedeklemeyi açarsa gönderilir.
+            assertEquals(3, db.syncDao().dirtyDecisionCount())
+            assertEquals("özel not", decisions.first { it.id == 1L }.note)
+            val tpl = db.templateDao().getAll().single()
+            assertEquals("Menü", tpl.name)
+            assertTrue(tpl.uuid.isNotBlank())
+            assertEquals(0, db.syncDao().tombstoneCount())
         } finally {
             db.close()
         }

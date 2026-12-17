@@ -1,5 +1,8 @@
 package com.magiclumos.kararver.ui.compare
 
+import com.magiclumos.kararver.ai.AiTask
+import com.magiclumos.kararver.ui.cloud.AiAssistButton
+import com.magiclumos.kararver.ui.cloud.AiContext
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -185,6 +188,7 @@ private fun EditContent(state: CompareState, vm: CompareViewModel, modifier: Mod
             TextButton(onClick = vm::addOption, modifier = Modifier.testTag("cmp_add_option")) {
                 Icon(Icons.Filled.Add, null); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.cmp_add_option))
             }
+            AiAssistButton(AiTask.OPTIONS, { AiContext(state.title, state.options.map { it.label }, state.criteria.map { it.name }, state.note) }, { list -> vm.addSuggestedOptions(list.map { it.text }) })
         }
         item { SectionHeader(stringResource(R.string.cmp_step_criteria)) }
         items(state.criteria, key = { "c${it.key}" }) { c ->
@@ -240,6 +244,7 @@ private fun EditContent(state: CompareState, vm: CompareViewModel, modifier: Mod
             TextButton(onClick = vm::addCriterion, modifier = Modifier.testTag("cmp_add_criterion")) {
                 Icon(Icons.Filled.Add, null); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.cmp_add_criterion))
             }
+            AiAssistButton(AiTask.CRITERIA, { AiContext(state.title, state.options.map { it.label }, state.criteria.map { it.name }, state.note) }, { list -> vm.addSuggestedCriteria(list.map { it.text }) })
         }
         item { SectionHeader(stringResource(R.string.cmp_step_scores)) }
         item { Text(stringResource(R.string.cmp_score_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }

@@ -1,0 +1,51 @@
+# Local/staging stack: API + PostgreSQL 16. Not for production secrets management:
+# in production use a managed Postgres and a secret manager (see README.md).
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: karar
+      POSTGRES_USER: karar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karar -d karar"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Not published to the host by default.
+
+  migrate:
+    build: .
+    command: ["node", "dist/db/migrate.js"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://karar:${POSTGRES_PASSWORD:-change-me-local-only}@postgres:5432/karar
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://karar:${POSTGRES_PASSWORD:-change-me-local-only}@postgres:5432/karar
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+volumes:
+  pgdata:

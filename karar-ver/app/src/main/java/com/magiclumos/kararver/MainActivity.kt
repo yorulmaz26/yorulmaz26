@@ -1,5 +1,9 @@
 package com.magiclumos.kararver
 
+import com.magiclumos.kararver.cloud.Features
+import com.magiclumos.kararver.data.settings.WheelPalette
+import com.magiclumos.kararver.ui.cloud.CloudUiState
+import com.magiclumos.kararver.ui.cloud.LocalCloud
 import android.content.Intent
 import android.os.Bundle
 import androidx.compose.runtime.mutableStateOf
@@ -49,13 +53,17 @@ class MainActivity : ComponentActivity() {
 fun KararVerRoot(container: AppContainer, openDecisionId: Long? = null, onOpenHandled: () -> Unit = {}) {
     val settings: AppSettings? by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
     val scope = rememberCoroutineScope()
+    val cloudState by container.cloud.prefs.state.collectAsStateWithLifecycle(initialValue = com.magiclumos.kararver.cloud.CloudState())
+    val cloudUi = CloudUiState(container.cloud.enabled, cloudState)
     val s = settings
     KararVerTheme(themeMode = s?.themeMode ?: com.magiclumos.kararver.data.settings.ThemeMode.SYSTEM) {
         if (s == null) {
             // Ayarlar DataStore'dan okunana kadar (ms düzeyinde) boş arka plan.
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
         } else {
-            CompositionLocalProvider(LocalAppSettings provides s) {
+            // Premium palet yetkisi bittiyse (ör. abonelik sona erdi) klasik palete dönülür; tercih silinmez.
+            val effective = if (s.wheelPalette.premium && !cloudUi.has(Features.EXTRA_THEMES)) s.copy(wheelPalette = WheelPalette.CLASSIC) else s
+            CompositionLocalProvider(LocalAppSettings provides effective, LocalCloud provides cloudUi) {
                 AppNavigation(
                     container = container,
                     startOnboarding = !s.onboardingDone,

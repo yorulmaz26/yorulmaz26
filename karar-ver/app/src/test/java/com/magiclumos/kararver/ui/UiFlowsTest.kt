@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -29,13 +30,14 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h891dp")
+@Config(sdk = [35], qualifiers = "tr-rTR-w411dp-h891dp")
 class UiFlowsTest {
     @get:Rule val rule = createComposeRule()
 
     private fun launch(container: AppContainer) {
         rule.setContent { KararVerRoot(container) }
-        rule.waitForIdle()
+        // Ayarlar DataStore'dan eşzamansız okunur; ilk ekran (tanıtım veya ana sayfa) görünene kadar bekle.
+        awaitTrue { rule.onAllNodesWithTag("onboarding").fetchSemanticsNodes().isNotEmpty() || rule.onAllNodesWithTag("home_list").fetchSemanticsNodes().isNotEmpty() }
     }
 
     /** Robolectric'te ana döngüyü ilerleterek koşulun sağlanmasını bekler. */

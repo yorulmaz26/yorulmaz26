@@ -155,6 +155,30 @@ class CompareViewModel(
         if (i < 0 || j !in options.indices) this else copy(options = options.toMutableList().apply { add(j, removeAt(i)) })
     }
 
+    /** AI'dan seçilen seçenekleri ekler: boş satırlar önce doldurulur, aynı adlılar atlanır. */
+    fun addSuggestedOptions(labels: List<String>) = edit {
+        var opts = options
+        for (raw in labels) {
+            val l = raw.trim().take(80)
+            if (l.isEmpty() || opts.any { it.label.trim().equals(l, ignoreCase = true) }) continue
+            val empty = opts.indexOfFirst { it.label.isBlank() }
+            opts = if (empty >= 0) opts.toMutableList().apply { set(empty, get(empty).copy(label = l)) } else opts + CmpOption(nextKey++, l)
+        }
+        copy(options = opts)
+    }
+
+    /** AI'dan seçilen ölçütleri varsayılan ağırlıkla ekler. */
+    fun addSuggestedCriteria(names: List<String>) = edit {
+        var cs = criteria
+        for (raw in names) {
+            val n = raw.trim().take(60)
+            if (n.isEmpty() || cs.any { it.name.trim().equals(n, ignoreCase = true) }) continue
+            val empty = cs.indexOfFirst { it.name.isBlank() }
+            cs = if (empty >= 0) cs.toMutableList().apply { set(empty, get(empty).copy(name = n)) } else cs + CmpCriterion(nextKey++, n)
+        }
+        copy(criteria = cs)
+    }
+
     fun addCriterion() = edit { copy(criteria = criteria + CmpCriterion(nextKey++, "")) }
     fun renameCriterion(key: Long, name: String) = edit { copy(criteria = criteria.map { if (it.key == key) it.copy(name = name.take(60)) else it }) }
     fun setWeight(key: Long, weight: Int) = edit {

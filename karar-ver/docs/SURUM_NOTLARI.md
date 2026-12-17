@@ -1,5 +1,30 @@
 # Sürüm notları
 
+## 2.0.0 (versionCode 3) — Hesap, bulut, Premium, AI ve 6 dil
+
+**Yeni (hepsi isteğe bağlı; hesapsız kullanım aynen devam eder)**
+- Google ile isteğe bağlı hesap; e-posta adresi saklanmaz.
+- Onaylı, şifreli bulut yedekleme ve cihazlar arası eşitleme. Çakışmada iki sürüm de saklanır (“çakışma kopyası”);
+  silme ile düzenleme çakışırsa düzenleme korunur.
+- Karar Ver Premium aboneliği: sınırsız kendi şablonu, geçmişi CSV olarak dışa aktarma, Orman ve Lavanta çark temaları,
+  otomatik arka plan eşitleme, AI yardımcısı. Satın alma sunucuda doğrulanır; geri yükleme ve abonelik yönetimi bağlantısı.
+- AI yardımcısı: seçenek, artı/eksi ve ölçüt fikirleri, karar özeti. Yalnızca sen istediğinde ve neyin gönderileceğini
+  gördükten sonra çalışır; karar vermez, belirsizliği belirtir; sağlık/hukuk/finans/güvenlik konularında yalnızca uzmana
+  sorulacak sorular önerir.
+- Diller: Türkçe, English, Deutsch, Français, Español, Italiano (Android 13+ uygulama dili ayarı).
+- Hesap ekranı: sunucudaki verileri indirme (JSON), hesabı kalıcı silme, oturumu kapatma.
+- İsteğe bağlı anonim kullanım istatistikleri (varsayılan kapalı; içerik gönderilmez).
+
+**Değişenler**
+- Yeni izinler: `INTERNET`, `ACCESS_NETWORK_STATE` (yalnızca hesap özellikleri için kullanılır).
+- Ücretsiz sürümde yeni kendi şablonu sınırı 10 (yalnızca Premium sunulan derlemelerde; mevcut şablonlar etkilenmez).
+- Veritabanı v3: kayıtlara eşitleme kimliği eklendi; tüm veriler korunur.
+
+**Düzeltilenler**
+- (Geliştirme sırasında bulundu) Senkronizasyonda silinen kaydın eski sürümüyle geri gelmesi engellendi.
+
+**Play “Yenilikler” (≤ 500):** 6 dilde metinler: `docs/store/MAGAZA_METINLERI.md`.
+
 ## 1.1.0 (versionCode 2) — Gelişmiş karar araçları
 
 **Yeni**

@@ -1,5 +1,7 @@
 package com.magiclumos.kararver.ui.templates
 
+import com.magiclumos.kararver.cloud.Features
+import com.magiclumos.kararver.ui.cloud.LocalCloudNav
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -120,6 +122,21 @@ fun TemplatesScreen(
             onDismiss = { pendingDelete = null },
         )
     }
+    val limit by viewModel.limitReached.collectAsStateWithLifecycle()
+    if (limit) TemplateLimitDialog(viewModel::limitShown)
+}
+
+/** Ücretsiz sürüm şablon sınırı; Premium'a yönlendirir. Mevcut şablonlar etkilenmez. */
+@Composable
+fun TemplateLimitDialog(onDismiss: () -> Unit) {
+    val nav = LocalCloudNav.current
+    ConfirmDialog(
+        title = stringResource(R.string.premium_required),
+        body = stringResource(R.string.premium_template_limit, Features.FREE_TEMPLATE_LIMIT),
+        confirmLabel = stringResource(R.string.premium_see),
+        onConfirm = { onDismiss(); nav?.openPremium?.invoke() },
+        onDismiss = onDismiss,
+    )
 }
 
 @Composable
@@ -185,4 +202,5 @@ fun TemplateEditorScreen(viewModel: TemplateEditorViewModel, onDone: () -> Unit)
             item { Button(onClick = viewModel::save, modifier = Modifier.fillMaxWidth().testTag("tpl_save")) { Text(stringResource(R.string.action_save)) } }
         }
     }
+    if (s.limitReached) TemplateLimitDialog(viewModel::limitShown)
 }

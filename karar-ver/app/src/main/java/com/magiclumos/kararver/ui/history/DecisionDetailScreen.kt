@@ -1,5 +1,8 @@
 package com.magiclumos.kararver.ui.history
 
+import com.magiclumos.kararver.ai.AiTask
+import com.magiclumos.kararver.ui.cloud.AiAssistButton
+import com.magiclumos.kararver.ui.cloud.AiContext
 import android.Manifest
 import androidx.compose.ui.platform.LocalResources
 import android.os.Build
@@ -210,6 +213,15 @@ private fun DetailList(
                     c.rationale?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 16.dp)) }
                 }
             }
+        }
+        // AI özeti yalnızca görüntülenir; kayda otomatik yazılmaz.
+        item {
+            AiAssistButton(
+                AiTask.SUMMARY,
+                { AiContext(d.decision.title, d.options.map { it.label }, d.criteria.map { it.name }, d.decision.note) },
+                {},
+                Modifier.fillMaxWidth().padding(top = 8.dp),
+            )
         }
         when (d.decision.type) {
             DecisionType.QUICK_PICK -> item {

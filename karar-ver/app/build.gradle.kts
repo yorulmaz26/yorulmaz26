@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 val keystoreProps = Properties().apply {
@@ -21,8 +22,13 @@ android {
         // minSdk 26 (Android 8.0): java.time yerel desteği, adaptive icon; etkin cihazların ~%97'si.
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
+        // Bulut/hesap/AI/ödeme özellikleri yalnızca backend adresi verildiğinde etkinleşir.
+        // gradle.properties veya -P ile: kararver.apiBaseUrl=https://api.ornek.com/ , kararver.googleWebClientId=...apps.googleusercontent.com
+        buildConfigField("String", "API_BASE_URL", "\"${providers.gradleProperty("kararver.apiBaseUrl").getOrElse("")}\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${providers.gradleProperty("kararver.googleWebClientId").getOrElse("")}\"")
+        buildConfigField("String", "PREMIUM_PRODUCT_ID", "\"karar_ver_premium\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -108,6 +114,12 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.okhttp)
+    implementation(libs.billing.ktx)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play)
+    implementation(libs.googleid)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
@@ -126,6 +138,7 @@ dependencies {
     testImplementation(libs.androidx.junit)
     testImplementation(libs.androidx.room.testing)
     testImplementation(libs.androidx.work.testing)
+    testImplementation(libs.okhttp.mockwebserver)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
 }

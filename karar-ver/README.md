@@ -13,6 +13,21 @@ Android için hızlı, anlaşılır ve güvenilir karar destek uygulaması. İki
 |---|---|---|
 | 1 — MVP | Hızlı Seçim, Evet/Hayır, Karşılaştırma, Geçmiş, Ayarlar, Onboarding, çevrimdışı, Room v1 | ✅ |
 | 2 — Gelişmiş araçlar (1.1.0) | Kullanıcı şablonları, gelişmiş karşılaştırma (grup, gerekçe, grafik, tablo, hassasiyet), artı/eksi analizi, karar günlüğü + hatırlatma, geçmiş filtreleri + istatistik, onaylı paylaşım, çark paleti + emoji, Room v2 migration | ✅ |
+| 3 — Premium, bulut, AI, global (2.0.0) | İsteğe bağlı Google hesabı, onaylı şifreli bulut yedekleme/eşitleme (çakışmada veri kaybı yok), sunucu doğrulamalı Google Play aboneliği, onaylı ve önizlemeli AI yardımcısı, 6 dil (TR/EN/DE/FR/ES/IT), onaylı anonim istatistik, Room v3, **Node/TypeScript backend** (`backend/`) | ✅ kod + testler · ⏳ gerçek kimlik bilgileriyle uçtan uca test (aşağıda) |
+
+### 3. aşama belgeleri
+[Mimari](docs/MIMARI.md) · [API sözleşmesi](docs/api/API.md) · [Backend](backend/README.md) · [Güvenlik, veri akışı, KVKK, silme prosedürü](docs/GUVENLIK_VE_GIZLILIK.md) ·
+[Premium yetki matrisi + ödeme test raporu](docs/PREMIUM_VE_ODEME.md) · [AI güvenlik sınırları](docs/AI_GUVENLIK.md) ·
+[6 dilde mağaza metinleri](docs/store/MAGAZA_METINLERI.md) · [Yayın kontrol listesi](docs/RELEASE_CHECKLIST.md)
+
+### Bulut özelliklerini etkinleştirme
+Varsayılan derleme **backend'siz** çalışır (hesap/Premium/AI arayüzü gizli, ağ isteği yok). Etkinleştirmek için
+`~/.gradle/gradle.properties` veya komut satırında:
+```
+kararver.apiBaseUrl=https://api.ornek.com
+kararver.googleWebClientId=<Web OAuth istemci kimliği>.apps.googleusercontent.com
+```
+Backend: `cd backend && npm ci && npm test` (geçici PostgreSQL 16 kurar) — ayrıntı `backend/README.md`.
 
 ## Derleme ve çalıştırma
 
@@ -87,6 +102,26 @@ Tarihler epoch milisaniye. Şemalar `app/schemas/` altında (1.json, 2.json); y�
 `MIGRATION_1_2` yalnızca sütun/tablo ekler; sonucu veya son seçimi olan eski kararlar `DECIDED`, diğerleri `OPEN` olur,
 tüm eski kayıtların kategorisi `OTHER` olur. Ayrıntı: [`docs/MIGRATION_VE_REGRESYON_RAPORU.md`](docs/MIGRATION_VE_REGRESYON_RAPORU.md).
 
+## Test raporu (3. aşama sonrası, 2026-12-17)
+
+| Paket | Sonuç |
+|---|---|
+| `./gradlew :domain:test :app:testDebugUnitTest` | **121 test, 0 hata** (domain 21 + uygulama 100) |
+| `./gradlew :app:lintRelease` | 0 hata (uyarılar: daha yeni bağımlılık sürümleri, KTX önerileri, yazım) |
+| `./gradlew :app:assembleRelease` | R8'li release APK ≈ 1,9 MB |
+| `cd backend && npm run build && npm test` | tsc temiz, **99 test, 0 hata** (gerçek PostgreSQL 16) |
+| `npm audit` | 0 açık |
+
+3. aşamada eklenen istemci testleri: `CloudSyncTest` (iki cihaz push/pull, eşzamanlı düzenleme → ikisi de saklanır, silme vs
+düzenleme, silme yayılımı, bağlantı kopması ve yeniden deneme, onaysız/misafirken sıfır istek, onay geri alma, hesap değişimi,
+hesap silme, şablonlar, 230 kayıt sayfalama, sunucuda kaybolan belge), `ApiClientTest` (yenileme döndürme, `token_expired`
+tekrar deneme, reddedilen yenilemede oturum sonu, eşzamanlı tek yenileme, başlıklar ve hata eşleme),
+`PremiumAiTelemetryTest` (satın alma/bekleyen/iptal/doğrulama hatası/geri yükleme/başka hesap; AI onaysız → istek yok, notlar
+yalnız seçilince, yüksek risk, hata, uzaktan kapatma; telemetri onaysız → istek yok, izin listesi, çökme özeti içeriksiz),
+`LocalizationUiTest` (6 dil × büyük yazı ile ana ekranlar, çoğullar), `RtlLayoutTest`, `LocaleFormattingTest`,
+`MigrationTest` 1→3 ve 2→3. Sahte sunucu (`FakeBackend`) `docs/api/API.md` sözleşmesini uygular; gerçek backend ayrıca
+kendi entegrasyon testleriyle doğrulanır.
+
 ## Test raporu (2. aşama sonrası)
 
 `./gradlew :domain:test :app:testDebugUnitTest` → **63 test, 0 hata** (domain 21 + uygulama 42; JVM + Robolectric, API 35 ve 32).
@@ -111,10 +146,12 @@ Lint (release): 0 hata; uyarılar yalnızca daha yeni bağımlılık sürümleri
 - Bu ortamda KVM olmadığından Android emülatörü çalıştırılamadı; UI akışları Robolectric ile JVM'de doğrulandı.
   Yayın öncesi en az bir gerçek cihazda (ve TalkBack açıkken) elle kontrol gerekir — bkz. `docs/RELEASE_CHECKLIST.md`.
 - Çark animasyonu sırasında ekran döndürülürse animasyon baştan oynar (sonuç değişmez).
-- Yalnızca Türkçe metinler mevcut; mimari çoklu dile hazır.
+- 2.0.0 ile TR, EN, DE, FR, ES, IT dilleri eklendi; çeviriler yayından önce anadili konuşan biri tarafından gözden geçirilmeli.
+- 3. aşamanın gerçek dış hizmetlerle uçtan uca testi (Google ile giriş, Play satın alma/RTDN, Anthropic, dağıtılmış backend)
+  bu ortamda yapılamadı; kimlik bilgileri gerektirir — `docs/RELEASE_CHECKLIST.md` “Gerçek ortam” bölümü.
 - Hatırlatma bildirimleri WorkManager ile planlanır (cihaz yeniden başlasa da korunur). Bildirim izni verilmezse
   bildirim gösterilmez; zamanı gelen değerlendirmeler ana sayfada “Değerlendirme bekleyenler” bölümünde görünür.
   Gerçek cihazda bildirim zamanlaması elle doğrulanmalıdır (Robolectric'te yalnızca planlama ve izin dalları test edildi).
 - Migration testleri için şema JSON'ları yalnızca **debug** varyantının assets'ine eklenir (release APK'ye girmez).
 
-Belgeler: [`docs/KULLANIM_KILAVUZU.md`](docs/KULLANIM_KILAVUZU.md) · [`docs/SURUM_NOTLARI.md`](docs/SURUM_NOTLARI.md) · [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md) · [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)
+Belgeler: [`docs/MIMARI.md`](docs/MIMARI.md) · [`docs/KULLANIM_KILAVUZU.md`](docs/KULLANIM_KILAVUZU.md) · [`docs/SURUM_NOTLARI.md`](docs/SURUM_NOTLARI.md) · [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md) · [`docs/PRIVACY_POLICY.md`](docs/PRIVACY_POLICY.md) · [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)

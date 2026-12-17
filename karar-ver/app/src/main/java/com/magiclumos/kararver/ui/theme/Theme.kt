@@ -120,6 +120,14 @@ fun wheelColors(p: com.magiclumos.kararver.data.settings.WheelPalette): List<Pai
     com.magiclumos.kararver.data.settings.WheelPalette.HIGH_CONTRAST -> listOf(
         Color.Black to Color.White, Color(0xFFFFD500) to Color.Black, Color.White to Color.Black, Color(0xFF0047AB) to Color.White,
     )
+    com.magiclumos.kararver.data.settings.WheelPalette.FOREST -> listOf(
+        Color(0xFF1B4332) to Color.White, Color(0xFF95D5B2) to Navy, Color(0xFF40916C) to Color.White,
+        Color(0xFFD8F3DC) to Navy, Color(0xFF6B4F2A) to Color.White,
+    )
+    com.magiclumos.kararver.data.settings.WheelPalette.LAVENDER -> listOf(
+        Color(0xFF4A3B6B) to Color.White, Color(0xFFD7C9F0) to Navy, Color(0xFF7B61A8) to Color.White,
+        Color(0xFFF2EAFB) to Navy, Color(0xFF2E2440) to Color.White,
+    )
 }
 
 /** Çark dilimleri için sıralı renkler ve üzerlerindeki metin rengi (kontrast ≥ 4.5:1). */

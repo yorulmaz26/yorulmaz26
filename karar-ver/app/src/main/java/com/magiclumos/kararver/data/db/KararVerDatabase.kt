@@ -65,10 +65,36 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
+/** SQLite içinde rastgele UUID v4 üretir (mevcut kayıtlara kalıcı kimlik vermek için). */
+private const val SQL_UUID =
+    "lower(hex(randomblob(4))) || '-' || lower(hex(randomblob(2))) || '-4' || substr(lower(hex(randomblob(2))), 2) || '-' || " +
+        "substr('89ab', 1 + (abs(random()) % 4), 1) || substr(lower(hex(randomblob(2))), 2) || '-' || lower(hex(randomblob(6)))"
+
+/**
+ * v2 → v3: İsteğe bağlı bulut senkronizasyonu için meta veriler. Mevcut kayıtlar korunur; her kayda
+ * benzersiz uuid verilir, syncVersion 0 (henüz gönderilmedi) olur. Senkronizasyon kullanıcı onayı olmadan çalışmaz.
+ */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        for (table in listOf("decisions", "templates")) {
+            db.execSQL("ALTER TABLE $table ADD COLUMN uuid TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE $table ADD COLUMN syncVersion INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE $table ADD COLUMN syncedAt INTEGER")
+            db.execSQL("UPDATE $table SET uuid = ($SQL_UUID)")
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_${table}_uuid` ON `$table` (`uuid`)")
+        }
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `sync_tombstones` (`collection` TEXT NOT NULL, `uuid` TEXT NOT NULL, " +
+                "`version` INTEGER NOT NULL, PRIMARY KEY(`collection`, `uuid`))",
+        )
+    }
+}
+
 /**
  * Şema sürümleri:
  *  - 1: MVP (kararlar, seçenekler, ölçütler, puanlar, sonuçlar)
  *  - 2: Gelişmiş araçlar (karar günlüğü, kategoriler, artı/eksi, şablonlar, ölçüt grupları) — [MIGRATION_1_2]
+ *  - 3: Senkronizasyon meta verisi (uuid, syncVersion, syncedAt, sync_tombstones) — [MIGRATION_2_3]
  * Şema JSON'ları app/schemas altında dışa aktarılır; her sürüm artışı için [MIGRATIONS]'a
  * bir Migration eklenir ve MigrationTest ile doğrulanır. Yıkıcı migration KULLANILMAZ.
  */
@@ -82,19 +108,21 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         ProConEntity::class,
         TemplateEntity::class,
         TemplateItemEntity::class,
+        SyncTombstoneEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
 abstract class KararVerDatabase : RoomDatabase() {
     abstract fun decisionDao(): DecisionDao
     abstract fun templateDao(): TemplateDao
+    abstract fun syncDao(): SyncDao
 
     companion object {
         const val NAME = "karar_ver.db"
 
-        val MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2)
+        val MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 
         fun build(context: Context): KararVerDatabase =
             Room.databaseBuilder(context, KararVerDatabase::class.java, NAME)

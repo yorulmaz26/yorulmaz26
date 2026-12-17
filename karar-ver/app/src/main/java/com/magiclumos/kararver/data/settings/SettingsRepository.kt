@@ -11,7 +11,11 @@ import kotlinx.coroutines.flow.map
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 /** Çark renk temaları (2. aşama); hepsi dilim metni için ≥ 4.5:1 kontrast sağlar. */
-enum class WheelPalette { CLASSIC, OCEAN, SUNSET, HIGH_CONTRAST }
+enum class WheelPalette(val premium: Boolean = false) {
+    CLASSIC, OCEAN, SUNSET, HIGH_CONTRAST,
+    // 3. aşama: Premium ek temalar (mevcut ücretsiz temalar ücretsiz kalır)
+    FOREST(premium = true), LAVENDER(premium = true),
+}
 
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,

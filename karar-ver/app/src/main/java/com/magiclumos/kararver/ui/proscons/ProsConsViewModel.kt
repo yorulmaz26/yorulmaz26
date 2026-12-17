@@ -96,6 +96,24 @@ class ProsConsViewModel(
             },
         )
     }
+    /**
+     * AI önerilerini ekler. [forOption] eşleşen seçeneğe, yoksa ilk seçeneğe eklenir; aynı metin tekrar eklenmez.
+     */
+    fun addSuggestedItems(items: List<Triple<String?, ProConKind, String>>) = edit {
+        var opts = options
+        for ((forOption, kind, raw) in items) {
+            val text = raw.trim().take(200)
+            if (text.isEmpty() || opts.isEmpty()) continue
+            val idx = opts.indexOfFirst { forOption != null && it.label.trim().equals(forOption.trim(), ignoreCase = true) }.takeIf { it >= 0 } ?: 0
+            val o = opts[idx]
+            if (o.items.any { it.text.equals(text, ignoreCase = true) }) continue
+            val blank = o.items.indexOfFirst { it.kind == kind && it.text.isBlank() }
+            val newItems = if (blank >= 0) o.items.toMutableList().apply { set(blank, get(blank).copy(text = text)) } else o.items + PcItem(nextKey++, kind, text)
+            opts = opts.toMutableList().apply { set(idx, o.copy(items = newItems)) }
+        }
+        copy(options = opts)
+    }
+
     fun removeItem(optionKey: Long, itemKey: Long) = updateOption(optionKey) { copy(items = items.filterNot { it.key == itemKey }) }
     fun onNote(v: String) = edit { copy(note = v.take(2000)) }
     fun onFinalChoice(v: String?) = edit { copy(finalChoice = v) }

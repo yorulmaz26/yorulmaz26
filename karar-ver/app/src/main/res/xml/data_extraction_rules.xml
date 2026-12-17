@@ -9,5 +9,7 @@
     <device-transfer>
         <include domain="database" path="." />
         <include domain="file" path="datastore/" />
+        <!-- Oturum ve hesap bağlantısı yeni cihaza taşınmaz; orada yeniden oturum açılır. -->
+        <exclude domain="file" path="datastore/cloud.preferences_pb" />
     </device-transfer>
 </data-extraction-rules>

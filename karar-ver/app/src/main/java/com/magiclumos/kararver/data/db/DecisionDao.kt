@@ -97,6 +97,9 @@ interface DecisionDao {
     @Query("DELETE FROM decisions")
     suspend fun deleteAllDecisions()
 
+    @Query("SELECT * FROM decisions ORDER BY id")
+    suspend fun getAllDecisions(): List<DecisionEntity>
+
     @Query("SELECT COUNT(*) FROM decisions")
     suspend fun countDecisions(): Int
 

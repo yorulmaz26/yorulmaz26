@@ -36,7 +36,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h891dp")
+@Config(sdk = [35], qualifiers = "tr-rTR-w411dp-h891dp")
 class Phase2UiTest {
     @get:Rule val rule = createComposeRule()
 

@@ -1,5 +1,8 @@
 package com.magiclumos.kararver.ui.proscons
 
+import com.magiclumos.kararver.ai.AiTask
+import com.magiclumos.kararver.ui.cloud.AiAssistButton
+import com.magiclumos.kararver.ui.cloud.AiContext
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -145,6 +148,18 @@ private fun EditContent(state: ProsConsState, vm: ProsConsViewModel, modifier: M
             }
         }
         item { TextButton(onClick = vm::addOption) { Text(stringResource(R.string.cmp_add_option)) } }
+        item {
+            AiAssistButton(
+                AiTask.PROS_CONS,
+                { AiContext(state.title, state.options.map { it.label }, emptyList(), state.note) },
+                { list ->
+                    vm.addSuggestedItems(
+                        list.filter { it.kind == "pro" || it.kind == "con" }
+                            .map { Triple(it.forOption, if (it.kind == "pro") ProConKind.PRO else ProConKind.CON, it.text) },
+                    )
+                },
+            )
+        }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = vm::showComparison, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("pc_compare")) {

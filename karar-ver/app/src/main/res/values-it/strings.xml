@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Generale -->
+    <string name="action_back">Indietro</string>
+    <string name="action_save">Salva</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_add">Aggiungi</string>
+    <string name="action_continue_anyway">Aggiungi comunque</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_move_up">Sposta su: %1$s</string>
+    <string name="action_move_down">Sposta giù: %1$s</string>
+    <string name="action_remove_item">Rimuovi: %1$s</string>
+    <string name="saved_message">Decisione salvata.</string>
+    <string name="not_found">Questo elemento non è stato trovato. Potrebbe essere stato eliminato.</string>
+
+    <!-- Onboarding -->
+    <string name="onb_title_1">Indeciso?</string>
+    <string name="onb_body_1">Karar Ver ti aiuta sia se vuoi affidarti alla sorte sia se preferisci ragionare con dei criteri. I tuoi dati restano solo su questo dispositivo.</string>
+    <string name="onb_title_2">Affidati alla sorte</string>
+    <string name="onb_body_2">Scrivi le tue opzioni, gira la ruota o chiedi Sì/No. Ogni opzione ha la stessa probabilità.</string>
+    <string name="onb_title_3">Valuta con i criteri</string>
+    <string name="onb_body_3">Stabilisci i criteri importanti, dai un peso e assegna i punteggi. Vedrai il calcolo passo dopo passo. La decisione finale è sempre tua.</string>
+    <string name="onb_choose">Come vuoi iniziare?</string>
+    <string name="onb_start_luck">Affidati alla sorte</string>
+    <string name="onb_start_compare">Valuta con i criteri</string>
+    <string name="onb_start_explore">Vai alla home</string>
+    <string name="onb_next">Avanti</string>
+    <string name="onb_skip">Salta</string>
+    <string name="onb_page">Pagina %1$d / %2$d</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Cosa decidiamo oggi?</string>
+    <string name="home_section_luck">Affidati alla sorte</string>
+    <string name="home_section_think">Valuta con i criteri</string>
+    <string name="home_quick_pick">Scelta rapida</string>
+    <string name="home_quick_pick_desc">Scrivi le opzioni, gira la ruota</string>
+    <string name="home_yes_no">Sì / No</string>
+    <string name="home_yes_no_desc">Risposta casuale con un tocco</string>
+    <string name="home_compare">Confronta la tua decisione</string>
+    <string name="home_compare_desc">Con criteri, pesi e punteggi</string>
+    <string name="home_history">Decisioni passate</string>
+    <string name="home_history_desc">Le decisioni che hai salvato</string>
+    <string name="home_recent">Ultime decisioni</string>
+    <string name="home_templates">Avvio rapido</string>
+    <string name="home_see_all">Vedi tutto</string>
+    <string name="tpl_food">Cosa mangiamo?</string>
+    <string name="tpl_food_options">Cucina di casa\nPasta\nZuppa e insalata\nMangiare fuori</string>
+    <string name="tpl_activity">Cosa facciamo?</string>
+    <string name="tpl_activity_options">Guardare un film\nFare una passeggiata\nLeggere un libro\nVedere gli amici</string>
+    <string name="tpl_order">Chi comincia?</string>
+    <string name="tpl_order_options">Persona 1\nPersona 2\nPersona 3</string>
+    <string name="tpl_compare_purchase">Confronto acquisti</string>
+    <string name="tpl_compare_purchase_criteria">Prezzo\nQualità\nAdeguatezza alle esigenze\nDurata</string>
+
+    <!-- Tipi di decisione -->
+    <string name="type_quick_pick">Scelta rapida</string>
+    <string name="type_yes_no">Sì / No</string>
+    <string name="type_compare">Confronto</string>
+    <string name="type_random_label">Casuale</string>
+    <string name="type_criteria_label">Con criteri</string>
+
+    <!-- Scelta rapida -->
+    <string name="qp_title">Scelta rapida</string>
+    <string name="qp_decision_title">Titolo della decisione (facoltativo)</string>
+    <string name="qp_option_hint">Aggiungi opzione</string>
+    <string name="qp_add_option">Aggiungi opzione</string>
+    <string name="qp_bulk_add">Aggiungi più opzioni</string>
+    <string name="qp_bulk_title">Aggiungi più opzioni</string>
+    <string name="qp_bulk_hint">Scrivi un\'opzione per riga</string>
+    <string name="qp_min_options">Servono almeno 2 opzioni per scegliere.</string>
+    <string name="qp_spin">Gira la ruota</string>
+    <string name="qp_pick_instant">Scegli senza animazione</string>
+    <string name="qp_pick_again">Scegli di nuovo</string>
+    <string name="qp_result_label">Risultato</string>
+    <string name="qp_result_announce">Scelta: %1$s</string>
+    <string name="qp_fairness_note">Ogni opzione ha la stessa probabilità. Il risultato viene stabilito da un generatore di numeri casuali sicuro prima dell\'animazione.</string>
+    <string name="qp_duplicate_title">Questa opzione c\'è già</string>
+    <string name="qp_duplicate_body">“%1$s” è già nell\'elenco. Aggiungere due volte la stessa opzione ne aumenta le probabilità di uscire.</string>
+    <string name="qp_duplicate_bulk_body">Alcune righe sono già nell\'elenco: %1$s. Aggiungerle comunque?</string>
+    <string name="qp_edit_option">Modifica opzione</string>
+    <string name="qp_option_empty">L\'opzione non può essere vuota.</string>
+    <string name="qp_empty_state">Ancora nessuna opzione. Puoi aggiungerle qui sopra, una alla volta o più insieme.</string>
+    <string name="qp_save">Salva il risultato</string>
+    <string name="qp_spinning">La ruota sta girando…</string>
+    <string name="qp_default_title">Scelta rapida</string>
+
+    <!-- Sì / No -->
+    <string name="yn_title">Sì / No</string>
+    <string name="yn_question_hint">La tua domanda (facoltativa)</string>
+    <string name="yn_ask">Chiedi</string>
+    <string name="yn_ask_again">Chiedi ancora una volta</string>
+    <string name="yn_save">Salva la mia decisione</string>
+    <string name="yn_yes">Sì</string>
+    <string name="yn_no">No</string>
+    <string name="yn_random_note">Questo risultato è del tutto casuale (50% Sì, 50% No). Non è un consiglio.</string>
+    <string name="yn_default_title">Domanda Sì / No</string>
+    <string name="yn_tap_hint">Tocca il pulsante per chiedere</string>
+
+    <!-- Confronto -->
+    <string name="cmp_title">Confronta la tua decisione</string>
+    <string name="cmp_decision_title">Titolo della decisione</string>
+    <string name="cmp_step_options">1. Opzioni</string>
+    <string name="cmp_step_criteria">2. Criteri e importanza</string>
+    <string name="cmp_step_scores">3. Punteggi</string>
+    <string name="cmp_option_hint">Nome dell\'opzione</string>
+    <string name="cmp_criterion_hint">Nome del criterio (es. Prezzo)</string>
+    <string name="cmp_add_option">Aggiungi opzione</string>
+    <string name="cmp_add_criterion">Aggiungi criterio</string>
+    <string name="cmp_weight_label">Importanza: %1$d / 5</string>
+    <string name="cmp_weight_cd">Importanza del criterio %1$s</string>
+    <string name="cmp_score_cd">Punteggio di %2$s per %1$s: %3$s</string>
+    <string name="cmp_score_missing">nessun punteggio</string>
+    <string name="cmp_score_help">Assegna a ogni opzione, per ogni criterio, un punteggio da 1 (scarso) a 5 (ottimo).</string>
+    <string name="cmp_calculate">Calcola il risultato</string>
+    <string name="cmp_need_options">Aggiungi almeno 2 opzioni.</string>
+    <string name="cmp_need_criteria">Aggiungi almeno 1 criterio.</string>
+    <string name="cmp_blank_option">C\'è un\'opzione senza nome.</string>
+    <string name="cmp_blank_criterion">C\'è un criterio senza nome.</string>
+    <string name="cmp_invalid_weight">L\'importanza del criterio “%1$s” deve essere tra 1 e 5.</string>
+    <string name="cmp_missing_scores_title">Mancano dei punteggi</string>
+    <string name="cmp_missing_score_line">%1$s → %2$s</string>
+    <string name="cmp_missing_explain">I punteggi vuoti non vengono contati come zero. Completali prima di calcolare.</string>
+    <string name="cmp_title_required">Il titolo della decisione è obbligatorio.</string>
+    <string name="cmp_result_title">Risultato</string>
+    <string name="cmp_result_leader">Punteggio più alto: %1$s</string>
+    <string name="cmp_result_tie">Pareggio: %1$s</string>
+    <string name="cmp_result_tie_explain">Più opzioni hanno ottenuto lo stesso totale. L\'app non forza un vincitore; puoi rivedere i tuoi criteri o punteggi.</string>
+    <string name="cmp_rank">%1$d.</string>
+    <string name="cmp_breakdown_line">%1$s: %2$d × %3$d = %4$d</string>
+    <string name="cmp_how_title">Come è stato calcolato?</string>
+    <string name="cmp_how_body">Il punteggio che hai dato a ogni criterio (1–5) è stato moltiplicato per la sua importanza (1–5) e sommato per ogni opzione. Totale massimo possibile: %1$d.</string>
+    <string name="cmp_disclaimer">Questo risultato è solo il calcolo dei punteggi e dei pesi che hai inserito tu; non è una verità assoluta né un consiglio. Per questioni importanti come salute, diritto, denaro o sicurezza, rivolgiti a un professionista.</string>
+    <string name="cmp_final_choice">La mia decisione finale</string>
+    <string name="cmp_final_choice_none">Non ho ancora deciso</string>
+    <string name="cmp_note">La mia nota</string>
+    <string name="cmp_note_hint">I tuoi pensieri su questa decisione (facoltativo)</string>
+    <string name="cmp_leader_icon_cd">Punteggio più alto</string>
+    <string name="cmp_edit_inputs">Modifica i dati</string>
+    <string name="cmp_unsaved_title">Modifiche non salvate</string>
+    <string name="cmp_unsaved_body">Se esci, perderai le modifiche fatte.</string>
+    <string name="cmp_discard">Esci</string>
+
+    <!-- Cronologia -->
+    <string name="hist_title">Decisioni passate</string>
+    <string name="hist_filter_all">Tutte</string>
+    <string name="hist_empty_title">Nessuna decisione salvata</string>
+    <string name="hist_empty_body">Quando prendi una decisione, tocca “Salva” e comparirà qui.</string>
+    <string name="hist_empty_filtered">Nessuna decisione salvata di questo tipo.</string>
+    <string name="hist_delete_title">Eliminare la decisione?</string>
+    <string name="hist_delete_body">“%1$s” verrà eliminata definitivamente. Questa azione non può essere annullata.</string>
+    <string name="hist_deleted">Decisione eliminata.</string>
+    <string name="hist_updated">Aggiornata: %1$s</string>
+    <string name="hist_created">Creata: %1$s</string>
+    <string name="hist_result">Risultato: %1$s</string>
+    <string name="hist_final_choice">Decisione finale: %1$s</string>
+    <string name="hist_results_header">Cronologia dei risultati</string>
+    <string name="hist_options_header">Opzioni</string>
+    <string name="hist_criteria_header">Criteri</string>
+    <string name="hist_criterion_line">%1$s (importanza %2$d)</string>
+    <string name="hist_no_result">Ancora nessun risultato</string>
+    <string name="hist_tie">Pareggio</string>
+    <string name="hist_rename">Modifica titolo</string>
+    <string name="hist_note">Nota</string>
+    <string name="hist_open_editor">Modifica opzioni</string>
+    <string name="method_wheel">Ruota</string>
+    <string name="method_instant">Senza animazione</string>
+    <string name="method_yes_no">Sì/No</string>
+    <string name="method_weighted">Punteggio ponderato</string>
+
+    <!-- Impostazioni -->
+    <string name="set_title">Impostazioni</string>
+    <string name="set_appearance">Aspetto</string>
+    <string name="set_theme">Tema</string>
+    <string name="set_theme_system">Sistema</string>
+    <string name="set_theme_light">Chiaro</string>
+    <string name="set_theme_dark">Scuro</string>
+    <string name="set_feedback">Feedback</string>
+    <string name="set_haptics">Vibrazione</string>
+    <string name="set_haptics_desc">Breve vibrazione quando appare il risultato</string>
+    <string name="set_sound">Suono</string>
+    <string name="set_sound_desc">Breve suono quando appare il risultato</string>
+    <string name="set_reduce_motion">Riduci le animazioni</string>
+    <string name="set_reduce_motion_desc">Il risultato appare subito, senza far girare la ruota</string>
+    <string name="set_data">Dati</string>
+    <string name="set_delete_all">Elimina tutti i miei dati</string>
+    <string name="set_delete_all_desc">Elimina definitivamente da questo dispositivo tutte le decisioni e le impostazioni salvate</string>
+    <string name="set_delete_all_title">Eliminare tutti i dati?</string>
+    <string name="set_delete_all_body">Tutte le decisioni, i risultati e le impostazioni salvati verranno eliminati definitivamente da questo dispositivo. Questa azione non può essere annullata.</string>
+    <string name="set_delete_all_confirm">Sì, elimina tutto</string>
+    <string name="set_deleted_all">Tutti i dati sono stati eliminati.</string>
+    <string name="set_about">Informazioni</string>
+    <string name="set_privacy">Privacy</string>
+    <string name="set_privacy_body">Karar Ver non usa account, pubblicità, analisi o connessione a internet. Tutte le decisioni che inserisci restano solo su questo dispositivo e non sono incluse nel backup su Google.</string>
+    <string name="set_disclaimer">Karar Ver è uno strumento per organizzare le decisioni; non offre consulenza professionale medica, legale, finanziaria o di sicurezza.</string>
+    <string name="set_version">Versione %1$s</string>
+    <string name="set_show_onboarding">Rivedi l\'introduzione</string>
+
+    <!-- ===== Fase 2 ===== -->
+    <string name="type_pros_cons">Pro / Contro</string>
+    <string name="home_pros_cons">Analisi pro e contro</string>
+    <string name="home_pros_cons_desc">Vedi le opzioni con pro e contro affiancati</string>
+    <string name="home_due_reviews">Da rivedere</string>
+    <string name="home_due_item">Com\'è andata questa decisione? %1$s</string>
+
+    <string name="cat_daily">Vita quotidiana</string>
+    <string name="cat_shopping">Acquisti</string>
+    <string name="cat_education_work">Studio / Lavoro</string>
+    <string name="cat_travel">Viaggi</string>
+    <string name="cat_hobby">Hobby</string>
+    <string name="cat_other">Altro</string>
+
+    <string name="status_open">Aperta</string>
+    <string name="status_decided">Decisa</string>
+    <string name="status_postponed">Rimandata</string>
+    <string name="status_abandoned">Abbandonata</string>
+
+    <string name="emoji_pick_title">Scegli emoji</string>
+    <string name="emoji_remove">Rimuovi emoji</string>
+    <string name="emoji_button_cd">Scegli emoji: %1$s</string>
+
+    <string name="cmp_group_hint">Gruppo (facoltativo, es. Costo)</string>
+    <string name="cmp_rationale_hint">Perché questo criterio è importante? (facoltativo)</string>
+    <string name="cmp_rationale_title">Perché i criteri sono importanti?</string>
+    <string name="cmp_subjective_note">I punteggi e i pesi sono una tua valutazione soggettiva.</string>
+    <string name="chart_title">Distribuzione dei punteggi</string>
+    <string name="chart_cd">Grafico della distribuzione dei punteggi: %1$s</string>
+    <string name="table_title">Tabella dei punteggi</string>
+    <string name="table_criterion">Criterio</string>
+    <string name="table_criterion_weight">%1$s (importanza %2$d)</string>
+    <string name="table_group_total">Totale %1$s</string>
+    <string name="table_total">Totale</string>
+    <string name="sens_title">Analisi di sensibilità</string>
+    <string name="sens_assumption">Ipotesi: cambia solo l\'importanza del criterio in questione, tra 1 e 5; le altre importanze e tutti i punteggi restano invariati.</string>
+    <string name="sens_robust">Qualunque sia l\'importanza di questo criterio, l\'opzione in testa non cambia.</string>
+    <string name="sens_changes">L\'opzione in testa resta la stessa solo con questi valori di importanza: %1$s</string>
+    <string name="sens_line">Importanza %1$d → in testa: %2$s</string>
+    <string name="sens_line_tie">Importanza %1$d → pareggio: %2$s</string>
+    <string name="sens_current">(attuale)</string>
+    <string name="sens_subjective">Questa analisi non è una previsione, ma un calcolo del tipo “e se…?” basato sui punteggi che hai inserito.</string>
+
+    <string name="pc_title">Analisi pro e contro</string>
+    <string name="pc_result_title">Confronto affiancato</string>
+    <string name="pc_add_pro">Aggiungi pro</string>
+    <string name="pc_add_con">Aggiungi contro</string>
+    <string name="pc_pro">Pro</string>
+    <string name="pc_con">Contro</string>
+    <string name="pc_importance">Importanza:</string>
+    <string name="pc_show">Confronta affiancati</string>
+    <string name="pc_pros_header">Pro (%1$d · importanza %2$d)</string>
+    <string name="pc_cons_header">Contro (%1$d · importanza %2$d)</string>
+    <string name="pc_item_line_pro">+ %1$s (importanza %2$d)</string>
+    <string name="pc_item_line_con">− %1$s (importanza %2$d)</string>
+    <string name="pc_balance">Saldo netto: %1$d</string>
+    <string name="pc_leader">Saldo netto più alto: %1$s</string>
+    <string name="pc_leader_tie">Saldo netto uguale: %1$s</string>
+    <string name="pc_no_items">Non hai ancora aggiunto pro o contro.</string>
+    <string name="pc_explain">Saldo netto = somma dell\'importanza dei pro − somma dell\'importanza dei contro. I livelli di importanza li decidi tu.</string>
+
+    <string name="journal_title">Diario delle decisioni</string>
+    <string name="journal_category">Categoria</string>
+    <string name="journal_status">Stato</string>
+    <string name="journal_decided_at">Data dello stato: %1$s</string>
+    <string name="journal_outcome">Com\'è andata questa decisione?</string>
+    <string name="journal_reminder">Promemoria di revisione</string>
+    <string name="journal_reminder_at">Promemoria: %1$s</string>
+    <string name="journal_reminder_none">Nessun promemoria</string>
+    <string name="journal_in_week">Tra 1 settimana</string>
+    <string name="journal_in_month">Tra 1 mese</string>
+    <string name="journal_in_3months">Tra 3 mesi</string>
+    <string name="journal_reminder_clear">Rimuovi promemoria</string>
+    <string name="journal_permission_denied">Permesso per le notifiche non concesso. Il promemoria viene comunque salvato; quando sarà il momento comparirà in “Da rivedere” nella home.</string>
+    <string name="journal_save">Salva il diario</string>
+    <string name="journal_saved">Diario delle decisioni aggiornato.</string>
+
+    <string name="notif_channel_name">Promemoria di revisione delle decisioni</string>
+    <string name="notif_channel_desc">I promemoria “Com\'è andata questa decisione?” che hai impostato</string>
+    <string name="notif_review_title">Com\'è andata questa decisione?</string>
+    <string name="notif_review_body">Vuoi rivedere la tua decisione “%1$s”?</string>
+
+    <string name="hist_clear_filters">Cancella filtri</string>
+    <string name="range_all">Sempre</string>
+    <string name="range_week">Ultimi 7 giorni</string>
+    <string name="range_month">Ultimi 30 giorni</string>
+    <string name="range_year">Ultimo anno</string>
+
+    <string name="stats_title">Statistiche</string>
+    <string name="stats_total">Decisioni totali</string>
+    <string name="stats_completed">Segnate come decise</string>
+    <string name="stats_most_used">Metodo più usato: %1$s</string>
+    <string name="stats_by_type">Per metodo</string>
+    <string name="stats_by_status">Per stato</string>
+    <string name="stats_by_category">Per categoria</string>
+    <string name="stats_note">Questi numeri sono solo un riepilogo dei tuoi salvataggi; non contengono alcun giudizio su successo, fallimento o personalità.</string>
+
+    <string name="share_title">Condividi</string>
+    <string name="share_preview_title">Anteprima di condivisione</string>
+    <string name="share_include_notes">Includi le mie note personali</string>
+    <string name="share_privacy_note">Viene condivisa solo questa decisione. Le tue note non sono incluse per impostazione predefinita.</string>
+    <string name="share_as_text">Condividi come testo</string>
+    <string name="share_as_image">Condividi come immagine</string>
+    <string name="share_meta">%1$s · %2$s</string>
+    <string name="share_footer">Creato con Karar Ver</string>
+
+    <string name="set_wheel_palette">Colori della ruota</string>
+    <string name="palette_classic">Classico</string>
+    <string name="palette_ocean">Oceano</string>
+    <string name="palette_sunset">Tramonto</string>
+    <string name="palette_high_contrast">Alto contrasto</string>
+
+    <string name="tpl_title">Modelli</string>
+    <string name="tpl_manage">Modelli</string>
+    <string name="tpl_mine">I miei modelli</string>
+    <string name="tpl_mine_empty">Non hai ancora modelli tuoi. Creane uno con “Nuovo modello” o duplica uno predefinito.</string>
+    <string name="tpl_builtin">Modelli predefiniti</string>
+    <string name="tpl_new">Nuovo modello</string>
+    <string name="tpl_edit">Modifica modello</string>
+    <string name="tpl_use">Usa</string>
+    <string name="tpl_duplicate">Duplica</string>
+    <string name="tpl_copy_suffix">(copia)</string>
+    <string name="tpl_name">Nome del modello</string>
+    <string name="tpl_name_required">Il nome del modello è obbligatorio.</string>
+    <string name="tpl_kind">Tipo di modello</string>
+    <string name="tpl_delete_title">Eliminare il modello?</string>
+    <string name="tpl_delete_body">Il modello “%1$s” verrà eliminato. Le decisioni create con questo modello non saranno modificate.</string>
+    <string name="tpl_neutral_note">I modelli predefiniti sono solo punti di partenza generici; puoi cambiare opzioni e criteri come preferisci.</string>
+    <string name="tpl_course">Scelta di un corso / formazione</string>
+    <string name="tpl_course_criteria">Costo\nDurata\nAdeguatezza dei contenuti\nFlessibilità di orario</string>
+    <string name="tpl_trip">Piano di viaggio</string>
+    <string name="tpl_trip_criteria">Budget\nTempo di viaggio\nAttività da fare\nComfort dell\'alloggio</string>
+    <string name="tpl_pros_cons">Elenco pro / contro</string>
+    <string name="tpl_pros_cons_options">Opzione A\nOpzione B</string>
+    <string name="grp_cost">Costo</string>
+    <string name="grp_quality">Qualità</string>
+    <string name="grp_need">Esigenza</string>
+    <string name="grp_time">Tempo</string>
+    <string name="grp_experience">Esperienza</string>
+    <string name="grp_comfort">Comfort</string>
+
+    <!-- Plurali -->
+    <plurals name="qp_options_header">
+        <item quantity="one">Opzioni (%1$d)</item>
+        <item quantity="many">Opzioni (%1$d)</item>
+        <item quantity="other">Opzioni (%1$d)</item>
+    </plurals>
+    <plurals name="qp_max_options">
+        <item quantity="one">Puoi aggiungere al massimo %1$d opzione.</item>
+        <item quantity="many">Puoi aggiungere al massimo %1$d opzioni.</item>
+        <item quantity="other">Puoi aggiungere al massimo %1$d opzioni.</item>
+    </plurals>
+    <plurals name="qp_option_too_long">
+        <item quantity="one">Massimo %1$d carattere.</item>
+        <item quantity="many">Massimo %1$d caratteri.</item>
+        <item quantity="other">Massimo %1$d caratteri.</item>
+    </plurals>
+    <plurals name="qp_wheel_desc">
+        <item quantity="one">Ruota decisionale con %1$d opzione</item>
+        <item quantity="many">Ruota decisionale con %1$d opzioni</item>
+        <item quantity="other">Ruota decisionale con %1$d opzioni</item>
+    </plurals>
+    <plurals name="cmp_points">
+        <item quantity="one">%1$d / %2$d punto</item>
+        <item quantity="many">%1$d / %2$d punti</item>
+        <item quantity="other">%1$d / %2$d punti</item>
+    </plurals>
+</resources>

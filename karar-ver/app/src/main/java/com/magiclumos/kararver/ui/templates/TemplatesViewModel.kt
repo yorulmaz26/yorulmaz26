@@ -20,14 +20,26 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class TemplatesViewModel(private val repo: TemplateRepository) : ViewModel() {
+/**
+ * @param canCreate Yeni kendi şablonu oluşturulabilir mi (ücretsiz sürüm sınırı; bulut/premium yoksa her zaman true).
+ * Mevcut şablonlar sınırdan bağımsız olarak her zaman kullanılabilir ve düzenlenebilir.
+ */
+class TemplatesViewModel(private val repo: TemplateRepository, private val canCreate: suspend () -> Boolean = { true }) : ViewModel() {
     val userTemplates: StateFlow<List<TemplateEntity>?> = repo.observe()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    private val _limitReached = MutableStateFlow(false)
+    val limitReached: StateFlow<Boolean> = _limitReached.asStateFlow()
 
-    fun duplicate(id: Long, suffix: String) = viewModelScope.launch { repo.duplicate(id, suffix) }
+    fun duplicate(id: Long, suffix: String) = viewModelScope.launch {
+        if (canCreate()) repo.duplicate(id, suffix) else _limitReached.value = true
+    }
 
     /** Hazır şablonu kullanıcının düzenleyebileceği bir kopyaya dönüştürür. */
-    fun copyBuiltIn(draft: TemplateDraft) = viewModelScope.launch { repo.save(null, draft) }
+    fun copyBuiltIn(draft: TemplateDraft) = viewModelScope.launch {
+        if (canCreate()) repo.save(null, draft) else _limitReached.value = true
+    }
+
+    fun limitShown() { _limitReached.value = false }
 
     fun delete(id: Long) = viewModelScope.launch { repo.delete(id) }
 }
@@ -45,9 +57,14 @@ data class TemplateEditorState(
     val savedId: Long? = null,
     val done: Boolean = false,
     val message: UiText? = null,
+    val limitReached: Boolean = false,
 )
 
-class TemplateEditorViewModel(private val repo: TemplateRepository, savedState: SavedStateHandle) : ViewModel() {
+class TemplateEditorViewModel(
+    private val repo: TemplateRepository,
+    savedState: SavedStateHandle,
+    private val canCreate: suspend () -> Boolean = { true },
+) : ViewModel() {
     private var nextKey = 1L
     private val id: Long = savedState.get<Long>(ARG_ID) ?: -1L
     private val _state = MutableStateFlow(TemplateEditorState())
@@ -97,6 +114,10 @@ class TemplateEditorViewModel(private val repo: TemplateRepository, savedState: 
             return
         }
         viewModelScope.launch {
+            if (s.savedId == null && !canCreate()) {
+                _state.update { it.copy(limitReached = true) }
+                return@launch
+            }
             val saved = repo.save(
                 s.savedId,
                 TemplateDraft(
@@ -108,6 +129,8 @@ class TemplateEditorViewModel(private val repo: TemplateRepository, savedState: 
             _state.update { it.copy(savedId = saved, done = true) }
         }
     }
+
+    fun limitShown() = _state.update { it.copy(limitReached = false) }
 
     companion object {
         const val ARG_ID = "id"

@@ -6,6 +6,8 @@ import com.magiclumos.kararver.data.db.KararVerDatabase
 import com.magiclumos.kararver.data.db.TemplateEntity
 import com.magiclumos.kararver.data.db.TemplateItemEntity
 import com.magiclumos.kararver.data.db.TemplateKind
+import com.magiclumos.kararver.data.db.SyncCollections
+import com.magiclumos.kararver.data.db.SyncTombstoneEntity
 import kotlinx.coroutines.flow.Flow
 
 /** Şablon maddeleri: seçenekler ve ölçütler (ağırlık + grup). */
@@ -64,9 +66,18 @@ class TemplateRepository(
         return save(null, d.copy(name = "${d.name} $copySuffix"))
     }
 
-    suspend fun delete(id: Long) = dao.deleteTemplate(id)
+    suspend fun delete(id: Long) = db.withTransaction {
+        val t = dao.getTemplate(id) ?: return@withTransaction
+        if (t.syncVersion > 0) db.syncDao().insertTombstone(SyncTombstoneEntity(SyncCollections.TEMPLATES, t.uuid, t.syncVersion))
+        dao.deleteTemplate(id)
+    }
 
-    suspend fun deleteAll() = dao.deleteAll()
+    suspend fun deleteAll() = db.withTransaction {
+        dao.getAll().filter { it.syncVersion > 0 }.forEach {
+            db.syncDao().insertTombstone(SyncTombstoneEntity(SyncCollections.TEMPLATES, it.uuid, it.syncVersion))
+        }
+        dao.deleteAll()
+    }
 
     companion object {
         const val OPTION = "OPTION"

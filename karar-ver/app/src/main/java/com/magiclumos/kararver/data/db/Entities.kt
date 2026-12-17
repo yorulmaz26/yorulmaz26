@@ -22,7 +22,7 @@ enum class ResultMethod { WHEEL, INSTANT, YES_NO, WEIGHTED }
  * Bir karar kaydı. Alt kayıtlar (seçenekler, ölçütler, puanlar, sonuçlar) karar silindiğinde
  * CASCADE ile birlikte silinir. Tarihler epoch milisaniye.
  */
-@Entity(tableName = "decisions", indices = [Index("updatedAt")])
+@Entity(tableName = "decisions", indices = [Index("updatedAt"), Index(value = ["uuid"], unique = true)])
 data class DecisionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
@@ -41,6 +41,13 @@ data class DecisionEntity(
     val outcomeNote: String? = null,
     /** Değerlendirme hatırlatma zamanı (null: hatırlatma yok). */
     val reviewAt: Long? = null,
+    // --- v3: bulut senkronizasyonu (yalnızca kullanıcı onay verirse kullanılır) ---
+    /** Cihazlar arası kalıcı kimlik. */
+    val uuid: String = java.util.UUID.randomUUID().toString(),
+    /** Sunucudaki son bilinen sürüm (0: hiç gönderilmedi). */
+    @ColumnInfo(defaultValue = "0") val syncVersion: Long = 0,
+    /** Son senkronize edilen updatedAt; updatedAt farklıysa kayıt “kirli”dir. */
+    val syncedAt: Long? = null,
 )
 
 @Entity(
@@ -127,7 +134,7 @@ data class ProConEntity(
 enum class TemplateKind { QUICK_PICK, COMPARE, PROS_CONS }
 
 /** v2: Kullanıcı tanımlı şablon. Hazır şablonlar kodda tanımlıdır ve veritabanına yazılmaz. */
-@Entity(tableName = "templates")
+@Entity(tableName = "templates", indices = [Index(value = ["uuid"], unique = true)])
 data class TemplateEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
@@ -135,6 +142,10 @@ data class TemplateEntity(
     val kind: TemplateKind,
     val createdAt: Long,
     val updatedAt: Long,
+    // --- v3: senkronizasyon ---
+    val uuid: String = java.util.UUID.randomUUID().toString(),
+    @ColumnInfo(defaultValue = "0") val syncVersion: Long = 0,
+    val syncedAt: Long? = null,
 )
 
 /** v2: Şablon maddesi: OPTION (seçenek) veya CRITERION (ölçüt, ağırlık ve grup ile). */
@@ -151,4 +162,12 @@ data class TemplateItemEntity(
     @ColumnInfo(defaultValue = "3") val weight: Int = 3,
     val groupName: String? = null,
     val position: Int,
+)
+
+/** v3: Sunucuya bildirilecek silmeler (yalnızca daha önce senkronize edilmiş kayıtlar için). */
+@Entity(tableName = "sync_tombstones", primaryKeys = ["collection", "uuid"])
+data class SyncTombstoneEntity(
+    val collection: String,
+    val uuid: String,
+    val version: Long,
 )

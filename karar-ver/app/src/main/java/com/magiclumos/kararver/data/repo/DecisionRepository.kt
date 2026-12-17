@@ -17,6 +17,8 @@ import com.magiclumos.kararver.data.db.ProConRow
 import com.magiclumos.kararver.data.db.ResultMethod
 import com.magiclumos.kararver.domain.ProConItem
 import com.magiclumos.kararver.domain.ProConKind
+import com.magiclumos.kararver.data.db.SyncCollections
+import com.magiclumos.kararver.data.db.SyncTombstoneEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -70,6 +72,11 @@ class DecisionRepository(
 ) {
     private val dao = db.decisionDao()
 
+    /** Kayıt sonrası bildirim (yalnızca karar türü; içerik değil). Anonim istatistik onayı varsa kullanılır. */
+    var onSaved: (DecisionType) -> Unit = {}
+
+    private inline fun <T> saved(type: DecisionType, block: () -> T): T = block().also { runCatching { onSaved(type) } }
+
     fun observeSummaries(): Flow<List<DecisionSummaryRow>> = dao.observeSummaries()
 
     fun observeScheduledReviews(): Flow<List<DecisionEntity>> = dao.observeScheduledReviews()
@@ -94,7 +101,7 @@ class DecisionRepository(
         result: String?,
         method: ResultMethod,
         emojis: List<String?> = emptyList(),
-    ): Long = db.withTransaction {
+    ): Long = saved(DecisionType.QUICK_PICK) { db.withTransaction {
         val now = clock()
         val id = upsertDecision(existingId, title, DecisionType.QUICK_PICK, now)
         dao.replaceChildren(id, options.mapIndexed { i, l -> OptionRow(l, emojis.getOrNull(i)) }, emptyList(), emptyMap())
@@ -103,9 +110,9 @@ class DecisionRepository(
             markDecidedIfOpen(id, now)
         }
         id
-    }
+    } }
 
-    suspend fun saveYesNo(question: String, answer: String): Long = db.withTransaction {
+    suspend fun saveYesNo(question: String, answer: String): Long = saved(DecisionType.YES_NO) { db.withTransaction {
         val now = clock()
         val id = dao.insertDecision(
             DecisionEntity(
@@ -115,9 +122,9 @@ class DecisionRepository(
         )
         dao.insertResult(DecisionResultEntity(decisionId = id, method = ResultMethod.YES_NO, resultText = answer, createdAt = now))
         id
-    }
+    } }
 
-    suspend fun saveCompare(existingId: Long?, draft: CompareDraft, snapshot: ComputedSnapshot?): Long = db.withTransaction {
+    suspend fun saveCompare(existingId: Long?, draft: CompareDraft, snapshot: ComputedSnapshot?): Long = saved(DecisionType.COMPARE) { db.withTransaction {
         val now = clock()
         val id = upsertDecision(existingId, draft.title, DecisionType.COMPARE, now)
         updateCommon(id, draft.note, draft.finalChoice, draft.category, now)
@@ -136,9 +143,9 @@ class DecisionRepository(
             )
         }
         id
-    }
+    } }
 
-    suspend fun saveProsCons(existingId: Long?, draft: ProsConsDraft): Long = db.withTransaction {
+    suspend fun saveProsCons(existingId: Long?, draft: ProsConsDraft): Long = saved(DecisionType.PROS_CONS) { db.withTransaction {
         val now = clock()
         val id = upsertDecision(existingId, draft.title, DecisionType.PROS_CONS, now)
         updateCommon(id, draft.note, draft.finalChoice, draft.category, now)
@@ -151,7 +158,7 @@ class DecisionRepository(
             emptyMap(),
         )
         id
-    }
+    } }
 
     suspend fun loadCompareDraft(id: Long): CompareDraft? {
         val d = dao.getDecision(id) ?: return null
@@ -230,9 +237,21 @@ class DecisionRepository(
         dao.updateDecision(d.copy(reviewAt = null))
     }
 
-    suspend fun delete(id: Long) = dao.deleteDecision(id)
+    /** Siler; daha önce senkronize edilmişse sunucuya iletilmek üzere silme kaydı bırakır. */
+    suspend fun delete(id: Long) = db.withTransaction {
+        val d = dao.getDecision(id) ?: return@withTransaction
+        if (d.syncVersion > 0) db.syncDao().insertTombstone(SyncTombstoneEntity(SyncCollections.DECISIONS, d.uuid, d.syncVersion))
+        dao.deleteDecision(id)
+    }
 
-    suspend fun deleteAll() = dao.deleteAllDecisions()
+    suspend fun deleteAll() = db.withTransaction {
+        dao.getAllDecisions().filter { it.syncVersion > 0 }.forEach {
+            db.syncDao().insertTombstone(SyncTombstoneEntity(SyncCollections.DECISIONS, it.uuid, it.syncVersion))
+        }
+        dao.deleteAllDecisions()
+    }
+
+    suspend fun allDecisions(): List<DecisionEntity> = dao.getAllDecisions()
 
     suspend fun count(): Int = dao.countDecisions()
 

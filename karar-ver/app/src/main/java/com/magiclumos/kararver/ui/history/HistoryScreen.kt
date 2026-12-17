@@ -1,5 +1,13 @@
 package com.magiclumos.kararver.ui.history
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material.icons.outlined.FileDownload
+import com.magiclumos.kararver.cloud.Features
+import com.magiclumos.kararver.ui.cloud.LocalCloud
+import com.magiclumos.kararver.ui.cloud.LocalCloudNav
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,7 +60,16 @@ import com.magiclumos.kararver.ui.home.RecentRow
 import kotlinx.coroutines.launch
 
 @Composable
-fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long) -> Unit, onStats: () -> Unit = {}) {
+fun HistoryScreen(
+    viewModel: HistoryViewModel,
+    onBack: () -> Unit,
+    onOpen: (Long) -> Unit,
+    onStats: () -> Unit = {},
+    /** Premium CSV dışa aktarımı; bulut/premium yapılandırılmamışsa null (düğme gösterilmez). */
+    exportCsv: (suspend (includeNotes: Boolean) -> String)? = null,
+) {
+    val cloud = LocalCloud.current
+    val cloudNav = LocalCloudNav.current
     val state by viewModel.state.collectAsStateWithLifecycle()
     var pendingDelete by remember { mutableStateOf<DecisionSummaryRow?>(null) }
     val snackbar = remember { SnackbarHostState() }
@@ -64,6 +81,27 @@ fun HistoryScreen(viewModel: HistoryViewModel, onBack: () -> Unit, onOpen: (Long
             AppTopBar(stringResource(R.string.hist_title), onBack = onBack, actions = {
                 IconButton(onClick = onStats, modifier = Modifier.testTag("hist_stats")) {
                     Icon(Icons.Outlined.BarChart, stringResource(R.string.stats_title))
+                }
+                if (exportCsv != null && cloud.enabled) {
+                    val doneMsg = stringResource(R.string.export_done)
+                    val failMsg = stringResource(R.string.export_failed)
+                    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+                        if (uri != null) scope.launch {
+                            val ok = runCatching {
+                                val csv = exportCsv(false)
+                                withContext(Dispatchers.IO) {
+                                    context.contentResolver.openOutputStream(uri)?.use { it.write(csv.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
+                                }
+                            }.isSuccess
+                            snackbar.showSnackbar(if (ok) doneMsg else failMsg)
+                        }
+                    }
+                    IconButton(
+                        onClick = {
+                            if (cloud.has(Features.ADVANCED_EXPORT)) launcher.launch("karar-ver-gecmis.csv") else cloudNav?.openPremium?.invoke()
+                        },
+                        modifier = Modifier.testTag("hist_export"),
+                    ) { Icon(Icons.Outlined.FileDownload, stringResource(R.string.export_csv)) }
                 }
             })
         },

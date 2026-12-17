@@ -1,5 +1,8 @@
 package com.magiclumos.kararver.ui.quickpick
 
+import com.magiclumos.kararver.ai.AiTask
+import com.magiclumos.kararver.ui.cloud.AiAssistButton
+import com.magiclumos.kararver.ui.cloud.AiContext
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -181,6 +184,11 @@ fun QuickPickScreen(
                         Text(stringResource(R.string.qp_bulk_add))
                     }
                 }
+                AiAssistButton(
+                    AiTask.OPTIONS,
+                    { AiContext(state.title, state.options.map { it.label }) },
+                    { list -> viewModel.addBulk(list.joinToString("\n") { it.text }) },
+                )
             }
             if (state.options.isEmpty()) {
                 item {

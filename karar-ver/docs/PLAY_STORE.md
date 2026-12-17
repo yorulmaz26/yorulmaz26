@@ -51,3 +51,31 @@ kurduğunda istenir; isteğe bağlı). `INTERNET` izni yoktur. Data safety formu
 
 ## Gizlilik politikası
 Play Console zorunlu olarak bir URL ister: `docs/PRIVACY_POLICY.md` metnini bir web sayfasında yayımlayın.
+
+
+---
+# 2.0.0 güncellemesi — Veri güvenliği formu ve politikalar
+
+6 dilde mağaza metinleri ve ekran görüntüsü yazıları: [`store/MAGAZA_METINLERI.md`](store/MAGAZA_METINLERI.md).
+Ekran görüntüsü taslakları: `ScreenshotTest` → `app/build/screenshots/` (05 ayarlar, 06 hesap, 07 Premium, 08–09 AI).
+
+## Veri güvenliği (Data safety) — 2.0.0 için yeni yanıtlar
+| Soru | Yanıt |
+|---|---|
+| Veri toplanıyor/paylaşılıyor mu? | **Evet, toplanıyor** (yalnızca kullanıcı hesap özelliklerini açarsa). Üçüncü taraflarla **paylaşılmıyor**; Anthropic ve Google hizmet sağlayıcı (işleyen) olarak kullanılır — Play tanımında “paylaşım” sayılmaz |
+| Aktarımda şifreleme | Evet (TLS) |
+| Silme talebi | Evet — uygulama içi “Hesabımı sil” + web silme sayfası URL'si |
+| Kişisel bilgiler › Kullanıcı kimlikleri | Toplanıyor (takma adlı hesap kimliği) · İsteğe bağlı · Amaç: hesap yönetimi, uygulama işlevi |
+| Uygulama etkinliği › Diğer kullanıcı içeriği | Toplanıyor (bulut yedeği ve AI isteği için karar içerikleri) · İsteğe bağlı · Amaç: uygulama işlevi |
+| Uygulama etkinliği › Uygulama etkileşimleri | Toplanıyor (anonim istatistik) · İsteğe bağlı · Amaç: analiz |
+| Uygulama bilgileri ve performans › Kilitlenme günlükleri | Toplanıyor (içeriksiz özet) · İsteğe bağlı · Amaç: analiz |
+| Finansal bilgiler › Satın alma geçmişi | Toplanıyor (abonelik durumu) · Amaç: uygulama işlevi |
+| E-posta, ad, konum, kişiler, fotoğraf | **Toplanmıyor** |
+
+## Diğer Play Console gereklilikleri
+- Abonelik: ürün `karar_ver_premium`, planlar `monthly`/`yearly`; deneme/giriş teklifleri isteğe bağlı.
+- Hesap silme politikası: uygulama içi yol + web URL (zorunlu, çünkü uygulamada hesap oluşturuluyor).
+- AI tarafından üretilen içerik politikası: kullanıcıların uygunsuz AI yanıtını bildirebilmesi gerekir →
+  yayından önce AI diyaloğuna “Bildir” bağlantısı (destek e-postası) eklenmeli (kontrol listesinde).
+- İçerik derecelendirme anketi yeniden: AI içeriği ve kullanıcı içeriği (paylaşılmıyor) soruları.
+- Hedef kitle: 13+ (hesap özellikleri nedeniyle).

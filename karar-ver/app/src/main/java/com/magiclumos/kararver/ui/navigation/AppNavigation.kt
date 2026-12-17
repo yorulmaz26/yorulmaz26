@@ -1,6 +1,17 @@
 package com.magiclumos.kararver.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.magiclumos.kararver.BuildConfig
+import com.magiclumos.kararver.data.export.HistoryCsv
+import com.magiclumos.kararver.ui.cloud.AccountScreen
+import com.magiclumos.kararver.ui.cloud.AccountViewModel
+import com.magiclumos.kararver.ui.cloud.CloudNav
+import com.magiclumos.kararver.ui.cloud.LocalCloudNav
+import com.magiclumos.kararver.ui.cloud.PremiumScreen
+import com.magiclumos.kararver.ui.cloud.PremiumViewModel
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +67,8 @@ object Routes {
     const val TEMPLATES = "templates"
     const val TEMPLATE_EDIT = "template_edit?id={id}"
     const val STATS = "stats"
+    const val ACCOUNT = "account"
+    const val PREMIUM = "premium"
 
     /** Şablon parametresi: hazır şablon “b:AD”, kullanıcı şablonu “u:KİMLİK”. */
     fun builtIn(t: QuickTemplate) = "b:${t.name}"
@@ -111,6 +124,16 @@ fun AppNavigation(
             onOpenDecisionHandled()
         }
     }
+    val cloudNav = remember(container) {
+        if (container.cloud.enabled) {
+            CloudNav(
+                container.cloud,
+                openAccount = { navController.navigate(Routes.ACCOUNT) { launchSingleTop = true } },
+                openPremium = { navController.navigate(Routes.PREMIUM) { launchSingleTop = true } },
+            )
+        } else null
+    }
+    CompositionLocalProvider(LocalCloudNav provides cloudNav) {
     NavHost(navController, startDestination = start) {
         composable(Routes.ONBOARDING) {
             OnboardingScreen { choice ->
@@ -169,6 +192,7 @@ fun AppNavigation(
                 onBack = { navController.popBackStack() },
                 onOpen = { navController.navigate(Routes.detail(it)) },
                 onStats = { navController.navigate(Routes.STATS) },
+                exportCsv = { notes -> HistoryCsv.build(container.decisions, notes) },
             )
         }
         composable(Routes.STATS) {
@@ -185,16 +209,22 @@ fun AppNavigation(
         }
         composable(Routes.TEMPLATES) {
             TemplatesScreen(
-                viewModel = viewModel { TemplatesViewModel(container.templates) },
+                viewModel = viewModel { TemplatesViewModel(container.templates) { container.canCreateTemplate() } },
                 onBack = { navController.popBackStack() },
-                onUseBuiltIn = { t -> navController.navigate(Routes.forTemplate(t.kind, Routes.builtIn(t))) },
-                onUseUser = { t -> navController.navigate(Routes.forTemplate(t.kind, Routes.user(t.id))) },
+                onUseBuiltIn = { t ->
+                    container.cloud.telemetry.track("template_used", mapOf("kind" to t.kind.name))
+                    navController.navigate(Routes.forTemplate(t.kind, Routes.builtIn(t)))
+                },
+                onUseUser = { t ->
+                    container.cloud.telemetry.track("template_used", mapOf("kind" to t.kind.name))
+                    navController.navigate(Routes.forTemplate(t.kind, Routes.user(t.id)))
+                },
                 onEdit = { navController.navigate(Routes.templateEdit(it)) },
             )
         }
         composable(Routes.TEMPLATE_EDIT, arguments = listOf(navArgument("id") { type = NavType.LongType; defaultValue = -1L })) {
             TemplateEditorScreen(
-                viewModel = viewModel { TemplateEditorViewModel(container.templates, createSavedStateHandle()) },
+                viewModel = viewModel { TemplateEditorViewModel(container.templates, createSavedStateHandle()) { container.canCreateTemplate() } },
                 onDone = { navController.popBackStack() },
             )
         }
@@ -203,7 +233,25 @@ fun AppNavigation(
                 viewModel = viewModel { SettingsViewModel(container.settings, container.decisions, container.templates, container.reminders) },
                 onBack = { navController.popBackStack() },
                 onShowOnboarding = { navController.navigate(Routes.ONBOARDING) },
+                onAccount = { cloudNav?.openAccount?.invoke() },
+                onPremium = { cloudNav?.openPremium?.invoke() },
             )
         }
+        composable(Routes.ACCOUNT) {
+            val ctx = LocalContext.current.applicationContext
+            AccountScreen(
+                vm = viewModel { AccountViewModel(container.cloud, AccountViewModel.scheduler(ctx)) },
+                onBack = { navController.popBackStack() },
+                onPremium = { cloudNav?.openPremium?.invoke() },
+            )
+        }
+        composable(Routes.PREMIUM) {
+            PremiumScreen(
+                vm = viewModel { PremiumViewModel(container.cloud, BuildConfig.PREMIUM_PRODUCT_ID) },
+                onBack = { navController.popBackStack() },
+                onAccount = { cloudNav?.openAccount?.invoke() },
+            )
+        }
+    }
     }
 }

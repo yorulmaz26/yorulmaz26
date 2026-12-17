@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -30,7 +31,7 @@ import java.io.File
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [35], qualifiers = "tr-rTR-w411dp-h891dp-xxhdpi")
 class ScreenshotTest {
     @get:Rule val rule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
 
@@ -39,6 +40,19 @@ class ScreenshotTest {
         val view = rule.activity.window.decorView
         val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         rule.runOnUiThread { view.draw(android.graphics.Canvas(bmp)) }
+        val dir = File(System.getProperty("user.dir"), "build/screenshots").apply { mkdirs() }
+        File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** Diyaloglar ayrı pencerede çizildiği için düğümden yakalanır. */
+    private fun saveNode(tag: String, name: String) {
+        rule.waitForIdle()
+        rule.onNodeWithTag(tag).assertExists()
+        val view = org.robolectric.shadows.ShadowDialog.getLatestDialog().window!!.decorView
+        val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        rule.runOnUiThread {
+            android.graphics.Canvas(bmp).apply { drawColor(android.graphics.Color.WHITE); view.draw(this) }
+        }
         val dir = File(System.getProperty("user.dir"), "build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -103,5 +117,66 @@ class ScreenshotTest {
         save("03_compare_chart")
         rule.onNodeWithTag("cmp_result").performScrollToNode(hasTestTag("cmp_sensitivity"))
         save("04_compare_sensitivity")
+    }
+
+    /** Hesap, Premium ve AI ekranları (sahte backend ile; gerçek sunucu gerekmez). */
+    @Test
+    fun captureCloudScreens() {
+        val backend = com.magiclumos.kararver.cloud.FakeBackend()
+        try {
+            val c = testContainer(cloud = { db -> com.magiclumos.kararver.testCloud(db, backend.url) })
+            kotlinx.coroutines.runBlocking {
+                c.cloud.account.refreshConfig()
+                c.cloud.account.signInWithGoogle("valid:u1")
+                c.cloud.account.setCloudSyncConsent(true, "2026-12")
+            }
+            rule.setContent { KararVerRoot(c) }
+            awaitTag("home_list")
+            rule.onNodeWithContentDescription("Ayarlar").performClick()
+            rule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("set_account"))
+            save("05_settings_account")
+            rule.onNodeWithTag("set_account").performClick()
+            awaitTag("account")
+            save("06_account")
+            rule.activity.onBackPressedDispatcher.let { d -> rule.runOnUiThread { d.onBackPressed() } }
+            awaitTag("settings_list")
+            rule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("set_premium"))
+            rule.onNodeWithTag("set_premium").performClick()
+            awaitTag("premium")
+            save("07_premium")
+
+            // Premium + AI onayı → karşılaştırmada AI önizlemesi ve öneriler
+            kotlinx.coroutines.runBlocking {
+                c.cloud.account.verifyPurchase("karar_ver_premium", "tok")
+                c.cloud.account.setAiConsent(true, "2026-12")
+            }
+            backend.aiResponse = com.magiclumos.kararver.cloud.AiResponse(
+                "ok", null,
+                listOf(
+                    com.magiclumos.kararver.cloud.AiSuggestion("Toplam sahip olma maliyeti", "criterion", reason = "Fiyat dışındaki giderleri de görürsün."),
+                    com.magiclumos.kararver.cloud.AiSuggestion("Yedek parça ve servis", "criterion"),
+                    com.magiclumos.kararver.cloud.AiSuggestion("Kullanım sıklığı", "criterion"),
+                ),
+                "Bütçeni ve kullanım amacını bilmiyorum.", "Bunlar yalnızca fikirdir; kararı sen verirsin.", "test",
+            )
+            rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+            rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+            awaitTag("home_list")
+            rule.onNodeWithTag("home_compare").performClick()
+            awaitTag("cmp_title")
+            rule.onNodeWithTag("cmp_title").performTextInput("Hangi bisiklet?")
+            rule.onNodeWithTag("cmp_option_0").performTextInput("Şehir bisikleti")
+            rule.onNodeWithTag("cmp_option_1").performTextInput("Dağ bisikleti")
+            rule.onNodeWithTag("cmp_edit").performScrollToNode(hasTestTag("ai_criteria"))
+            rule.onNodeWithTag("ai_criteria").performClick()
+            awaitTag("ai_send")
+            saveNode("ai_dialog", "08_ai_preview")
+            rule.onNodeWithTag("ai_send").performClick()
+            awaitTag("ai_sug_0")
+            rule.onNodeWithTag("ai_sug_0").performClick()
+            saveNode("ai_dialog", "09_ai_suggestions")
+        } finally {
+            backend.shutdown()
+        }
     }
 }

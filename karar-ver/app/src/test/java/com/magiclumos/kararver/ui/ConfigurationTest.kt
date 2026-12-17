@@ -46,7 +46,7 @@ class RecreationTest {
 
 /** Küçük ekran + büyük yazı: ana girişlere kaydırarak ulaşılabilir. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w320dp-h480dp")
+@Config(sdk = [35], qualifiers = "tr-rTR-w320dp-h480dp")
 class SmallScreenLargeFontTest {
     @get:Rule val rule = createComposeRule()
 
@@ -63,7 +63,7 @@ class SmallScreenLargeFontTest {
 
 /** Koyu tema ile açılış. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "night")
+@Config(sdk = [35], qualifiers = "tr-rTR-night")
 class DarkThemeTest {
     @get:Rule val rule = createComposeRule()
 
