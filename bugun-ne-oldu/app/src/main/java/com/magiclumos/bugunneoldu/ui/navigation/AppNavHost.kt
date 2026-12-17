@@ -154,6 +154,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenCloud = { navController.navigate(CloudRoute) },
                     onOpenPremium = { navController.navigate(PremiumRoute) },
                     onOpenAi = { navController.navigate(AiRoute) },
+                    onOpenTheme = { navController.navigate(ThemeRoute) },
                 )
             }
             composable<EditorRoute> {
@@ -238,6 +239,12 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                 com.magiclumos.bugunneoldu.ui.cloud.CloudScreen(
                     onBack = { navController.popBackStack() },
                     onOpenConflicts = { navController.navigate(ConflictsRoute) },
+                )
+            }
+            composable<ThemeRoute> {
+                com.magiclumos.bugunneoldu.ui.theme.ThemeScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenPremium = { navController.navigate(PremiumRoute) },
                 )
             }
             composable<AiRoute> {

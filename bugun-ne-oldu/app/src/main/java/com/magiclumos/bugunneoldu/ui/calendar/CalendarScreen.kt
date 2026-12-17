@@ -278,7 +278,7 @@ private fun MonthGrid(
                                 Modifier
                                     .align(Alignment.TopEnd)
                                     .size(9.dp)
-                                    .background(BrandColors.Accent, CircleShape)
+                                    .background(MaterialTheme.colorScheme.tertiary, CircleShape)
                                     .border(1.dp, MaterialTheme.colorScheme.surface, CircleShape),
                             )
                         }

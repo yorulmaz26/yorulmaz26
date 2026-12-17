@@ -72,8 +72,13 @@ class MainActivity : FragmentActivity() {
             }
         }
 
+        val theme = kotlinx.coroutines.flow.combine(settings.settings, premium.premiumActive) { st, active ->
+            com.magiclumos.bugunneoldu.core.designsystem.AppTheme.effective(st.themeKey, active)
+        }.stateIn(lifecycleScope, SharingStarted.Eagerly, com.magiclumos.bugunneoldu.core.designsystem.AppTheme.CLASSIC)
+
         setContent {
-            BugunNeOlduTheme {
+            val appTheme by theme.collectAsStateWithLifecycle()
+            BugunNeOlduTheme(appTheme) {
                 val ready by lockManager.ready.collectAsStateWithLifecycle()
                 val locked by lockManager.locked.collectAsStateWithLifecycle()
                 val useBiometric by biometricEnabled.collectAsStateWithLifecycle()

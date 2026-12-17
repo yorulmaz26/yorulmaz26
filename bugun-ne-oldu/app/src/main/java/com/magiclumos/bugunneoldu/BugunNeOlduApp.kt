@@ -26,6 +26,7 @@ class BugunNeOlduApp : Application(), Configuration.Provider {
     @Inject lateinit var journal: JournalRepository
     @Inject lateinit var capsuleScheduler: CapsuleScheduler
     @Inject @ApplicationScope lateinit var appScope: CoroutineScope
+    @Inject lateinit var telemetry: com.magiclumos.bugunneoldu.data.telemetry.Telemetry
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
@@ -35,6 +36,7 @@ class BugunNeOlduApp : Application(), Configuration.Provider {
         ReminderNotifications.ensureChannel(this)
         CapsuleNotifications.ensureChannel(this)
         lockManager.start()
+        telemetry.start()
         appScope.launch {
             // Hatırlatma her açılışta yeniden hesaplanır (saat dilimi/yaz saati değişikliklerine karşı).
             val s = settings.current()

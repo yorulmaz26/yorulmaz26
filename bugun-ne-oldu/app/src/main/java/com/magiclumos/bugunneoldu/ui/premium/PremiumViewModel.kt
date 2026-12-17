@@ -9,16 +9,24 @@ import com.magiclumos.bugunneoldu.data.billing.PremiumState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class PremiumViewModel @Inject constructor(private val manager: PremiumManager) : ViewModel() {
+class PremiumViewModel @Inject constructor(
+    private val manager: PremiumManager,
+    private val telemetry: com.magiclumos.bugunneoldu.data.telemetry.Telemetry,
+) : ViewModel() {
     val state: StateFlow<PremiumState?> = manager.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
         manager.clearPhase()
+        viewModelScope.launch {
+            manager.state.map { it.phase }.distinctUntilChanged().collect { if (it == com.magiclumos.bugunneoldu.data.billing.PremiumPhase.Success) telemetry.event(com.magiclumos.bugunneoldu.data.telemetry.TelemetryEvent.PremiumPurchased) }
+        }
         reload()
     }
 

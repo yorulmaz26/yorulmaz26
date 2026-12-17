@@ -22,6 +22,8 @@ data class UserSettings(
     val reminderMinute: Int = 0,
     val appLockEnabled: Boolean = false,
     val biometricEnabled: Boolean = false,
+    /** Seçilen tema anahtarı (bkz. AppTheme). Premium tema seçimi Premium bitse de saklanır; yalnızca uygulanmaz. */
+    val themeKey: String = "classic",
 )
 
 /** Kilit için saklanan PIN türevi. PIN'in kendisi hiçbir yerde saklanmaz. */
@@ -44,6 +46,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         val pinIterations = intPreferencesKey("pin_iterations")
         val failedAttempts = intPreferencesKey("lock_failed_attempts")
         val lockoutUntil = longPreferencesKey("lock_lockout_until")
+        val theme = stringPreferencesKey("theme")
     }
 
     val settings: Flow<UserSettings> = store.data.map { p ->
@@ -53,10 +56,15 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
             reminderMinute = p[Keys.reminderMinute] ?: 0,
             appLockEnabled = p[Keys.appLockEnabled] ?: false,
             biometricEnabled = p[Keys.biometricEnabled] ?: false,
+            themeKey = p[Keys.theme] ?: "classic",
         )
     }
 
     suspend fun current(): UserSettings = settings.first()
+
+    suspend fun setTheme(key: String) {
+        store.edit { it[Keys.theme] = key }
+    }
 
     suspend fun setReminder(enabled: Boolean, hour: Int, minute: Int) {
         store.edit {

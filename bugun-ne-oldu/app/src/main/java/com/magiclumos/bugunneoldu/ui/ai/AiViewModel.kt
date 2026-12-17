@@ -43,6 +43,7 @@ class AiViewModel @Inject constructor(
     private val cloud: CloudSyncManager,
     private val repository: JournalRepository,
     private val clock: AppClock,
+    private val telemetry: com.magiclumos.bugunneoldu.data.telemetry.Telemetry,
 ) : ViewModel() {
     private val local = MutableStateFlow(AiUiState())
     private var job: Job? = null
@@ -84,6 +85,7 @@ class AiViewModel @Inject constructor(
         job = viewModelScope.launch {
             try {
                 val r = block()
+                if (!r.fromCache) telemetry.event(com.magiclumos.bugunneoldu.data.telemetry.TelemetryEvent.AiUsed(r.task.name))
                 local.update { it.copy(running = false, result = r) }
             } catch (e: AiException) {
                 local.update { it.copy(running = false, error = e.kind) }

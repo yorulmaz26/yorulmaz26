@@ -120,11 +120,11 @@ fun EventCard(event: LifeEvent, onClick: () -> Unit, modifier: Modifier = Modifi
         contentPadding = Spacing.md,
         modifier = modifier
             .fillMaxWidth()
-            .border(1.5.dp, BrandColors.Accent, MaterialTheme.shapes.large),
+            .border(1.5.dp, MaterialTheme.colorScheme.tertiary, MaterialTheme.shapes.large),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(44.dp).background(BrandColors.AccentSoft, CircleShape),
+                Modifier.size(44.dp).background(MaterialTheme.colorScheme.tertiaryContainer, CircleShape),
                 contentAlignment = Alignment.Center,
             ) { Text(event.category.emoji, fontSize = 22.sp) }
             Column(Modifier.weight(1f).padding(start = Spacing.md)) {

@@ -2,16 +2,24 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Yalnızca gerekli izinler. İnternet izni YOKTUR: uygulama hiçbir veriyi ağ üzerinden göndermez. -->
+    <!-- Yalnızca gerekli izinler. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Sesli günlük: yalnızca kullanıcı kayıt düğmesine bastığında istenir. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
-    <!-- WorkManager kitaplığının eklediği ama uygulamanın kullanmadığı izinler kaldırılır
-         (ağ koşullu iş ve ön plan servisi yok). RECEIVE_BOOT_COMPLETED ve WAKE_LOCK hatırlatmanın
-         yeniden başlatmadan sonra sürmesi için kalır. -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- 3. aşama: isteğe bağlı bulut yedekleme, Premium ve AI için ağ. Kullanıcı bunları açmadıkça
+         hiçbir günlük verisi ağa gönderilmez. ACCESS_NETWORK_STATE, senkronun yalnızca ağ varken çalışması içindir. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Reklam kimliği kullanılmaz (Analytics kitaplığının eklediği izin kaldırılır). -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
+    <!-- Yükleme kaynağı (reklam atfı) ve anlık bildirim (FCM) kullanılmaz. -->
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" tools:node="remove" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" tools:node="remove" />
+    <!-- Ön plan servisi kullanılmaz. RECEIVE_BOOT_COMPLETED ve WAKE_LOCK hatırlatma için kalır. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
     <application
@@ -26,6 +34,13 @@
         android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.BugunNeOldu"
         tools:targetApi="36">
+
+        <!-- Telemetri varsayılan KAPALI; yalnızca kullanıcı Gizlilik ekranında açarsa etkinleşir. -->
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+        <meta-data android:name="google_analytics_ssaid_collection_enabled" android:value="false" />
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
 
         <activity
             android:name=".MainActivity"

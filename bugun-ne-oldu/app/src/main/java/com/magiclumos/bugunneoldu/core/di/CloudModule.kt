@@ -4,6 +4,8 @@ import android.content.Context
 import com.magiclumos.bugunneoldu.data.billing.BillingGateway
 import com.magiclumos.bugunneoldu.data.billing.PlayBillingGateway
 import com.magiclumos.bugunneoldu.data.cloud.CloudServices
+import com.magiclumos.bugunneoldu.data.telemetry.FirebaseTelemetryBackend
+import com.magiclumos.bugunneoldu.data.telemetry.TelemetryBackend
 import com.magiclumos.bugunneoldu.data.cloud.FirebaseCloudServices
 import com.magiclumos.bugunneoldu.data.cloud.SyncScheduler
 import com.magiclumos.bugunneoldu.data.cloud.WorkManagerSyncScheduler
@@ -28,4 +30,5 @@ object CloudModule {
 abstract class CloudBindings {
     @Binds abstract fun syncScheduler(impl: WorkManagerSyncScheduler): SyncScheduler
     @Binds abstract fun billingGateway(impl: PlayBillingGateway): BillingGateway
+    @Binds abstract fun telemetryBackend(impl: FirebaseTelemetryBackend): TelemetryBackend
 }

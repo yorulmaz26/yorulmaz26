@@ -38,6 +38,7 @@ class DataManagementViewModel @Inject constructor(
     private val backup: BackupManager,
     private val repository: JournalRepository,
     private val cloud: com.magiclumos.bugunneoldu.data.cloud.CloudSyncManager,
+    private val telemetry: com.magiclumos.bugunneoldu.data.telemetry.Telemetry,
     @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
     private val _state = MutableStateFlow(DataUiState())
@@ -52,6 +53,7 @@ class DataManagementViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val n = backup.export(target) { p -> _state.update { it.copy(progress = p) } }
+                telemetry.event(com.magiclumos.bugunneoldu.data.telemetry.TelemetryEvent.BackupExported)
                 show(DataMessage.Res(R.string.data_export_done, listOf(n)))
             } catch (e: InsufficientStorageException) {
                 show(DataMessage.Res(R.string.error_storage_full))

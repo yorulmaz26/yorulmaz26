@@ -2,6 +2,13 @@ package com.magiclumos.bugunneoldu.ui.profile
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.Role
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -62,15 +69,70 @@ private fun Section(title: String, body: String) {
     VSpace(Spacing.lg)
 }
 
+@dagger.hilt.android.lifecycle.HiltViewModel
+class PrivacyViewModel @javax.inject.Inject constructor(
+    private val telemetry: com.magiclumos.bugunneoldu.data.telemetry.Telemetry,
+    prefs: com.magiclumos.bugunneoldu.data.cloud.CloudPrefs,
+    services: com.magiclumos.bugunneoldu.data.cloud.CloudServices,
+) : androidx.lifecycle.ViewModel() {
+    val available = services.configured
+    val prefs = prefs.state.stateIn(
+        viewModelScope, kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
+        com.magiclumos.bugunneoldu.data.cloud.CloudPrefsState(),
+    )
+
+    fun set(analytics: Boolean, crash: Boolean) {
+        viewModelScope.launch { telemetry.setPreferences(analytics, crash) }
+    }
+}
+
 @Composable
-fun PrivacyScreen(onBack: () -> Unit) {
+fun PrivacyScreen(onBack: () -> Unit, viewModel: PrivacyViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
+    val prefs by viewModel.prefs.collectAsStateWithLifecycle()
     InfoScaffold(stringResource(R.string.privacy_title), onBack) {
         Section(stringResource(R.string.privacy_h1), stringResource(R.string.privacy_p1))
         Section(stringResource(R.string.privacy_h2), stringResource(R.string.privacy_p2))
         Section(stringResource(R.string.privacy_h3), stringResource(R.string.privacy_p3))
         Section(stringResource(R.string.privacy_h4), stringResource(R.string.privacy_p4))
         Section(stringResource(R.string.privacy_h5), stringResource(R.string.privacy_p5))
+        Section(stringResource(R.string.privacy_h7), stringResource(R.string.privacy_p7))
+        Section(stringResource(R.string.privacy_h8), stringResource(R.string.privacy_p8))
+        Section(stringResource(R.string.privacy_h9), stringResource(R.string.privacy_p9))
         Section(stringResource(R.string.privacy_h6), stringResource(R.string.privacy_p6))
+
+        Text(stringResource(R.string.privacy_telemetry_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+        VSpace(Spacing.xs)
+        if (!viewModel.available) {
+            Text(stringResource(R.string.privacy_telemetry_unavailable), style = MaterialTheme.typography.bodyMedium)
+        } else {
+            ToggleRow(R.string.privacy_analytics, R.string.privacy_analytics_desc, prefs.analyticsEnabled) {
+                viewModel.set(it, prefs.crashReportsEnabled)
+            }
+            ToggleRow(R.string.privacy_crash, R.string.privacy_crash_desc, prefs.crashReportsEnabled) {
+                viewModel.set(prefs.analyticsEnabled, it)
+            }
+        }
+        VSpace(Spacing.lg)
+        Text(
+            stringResource(R.string.privacy_legal_note),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun ToggleRow(title: Int, desc: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(vertical = Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        androidx.compose.material3.Switch(checked = checked, onCheckedChange = null)
     }
 }
 

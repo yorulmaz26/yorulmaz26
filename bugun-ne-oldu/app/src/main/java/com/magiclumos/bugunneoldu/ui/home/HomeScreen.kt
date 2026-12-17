@@ -164,7 +164,7 @@ private fun Header(state: HomeUiState) {
         Modifier
             .fillMaxWidth()
             .background(
-                Brush.verticalGradient(listOf(BrandColors.PrimarySoft, MaterialTheme.colorScheme.background)),
+                Brush.verticalGradient(listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.background)),
             )
             .statusBarsPadding()
             .padding(horizontal = Spacing.screen, vertical = Spacing.lg),

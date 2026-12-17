@@ -193,8 +193,8 @@
 
     <!-- Gizlilik -->
     <string name="privacy_title">Gizlilik</string>
-    <string name="privacy_h1">Verilerin yalnızca sende</string>
-    <string name="privacy_p1">Bugün Ne Oldu? hesap, üyelik veya sunucu kullanmaz. Yazdığın günlükler, seçtiğin ruh hâlleri ve fotoğraflar yalnızca bu cihazdaki uygulama alanında saklanır. Uygulamanın internet izni yoktur; hiçbir içerik bizim veya başka birinin sunucusuna gönderilmez.</string>
+    <string name="privacy_h1">Verilerin varsayılan olarak yalnızca sende</string>
+    <string name="privacy_p1">Hesap açmadan kullanabilirsin. Yazdığın günlükler, ruh hâlleri, fotoğraf, video ve ses kayıtları bu cihazdaki uygulama alanında saklanır. Bulut yedekleme, Premium ve AI özelliklerini açıkça açmadıkça hiçbir içerik cihazından çıkmaz.</string>
     <string name="privacy_h2">Fotoğraflar</string>
     <string name="privacy_p2">Fotoğraf eklerken Android\'in fotoğraf seçicisi kullanılır; uygulama galerinin tamamına erişim istemez. Seçtiğin fotoğrafların bir kopyası uygulamanın kendi klasörüne alınır, böylece galeriden silinseler bile anın kaybolmaz.</string>
     <string name="privacy_h3">Bildirimler</string>
@@ -202,9 +202,9 @@
     <string name="privacy_h4">Uygulama kilidi</string>
     <string name="privacy_p4">PIN\'in hiçbir yerde düz metin olarak tutulmaz; Android Keystore\'daki cihaza özel bir anahtarla korunan tek yönlü bir özeti saklanır. Biyometrik doğrulamada parmak izi veya yüz verine uygulama erişmez; doğrulamayı Android yapar.</string>
     <string name="privacy_h5">Yedekleme ve silme</string>
-    <string name="privacy_p5">Günlükler otomatik bulut yedeğine dahil edilmez. Dışa aktardığın yedek dosyasının nereye kaydedileceğine sen karar verirsin. Profilim › Veri yönetimi bölümünden bütün verilerini istediğin an kalıcı olarak silebilirsin; uygulamayı kaldırmak da bütün verileri siler.</string>
-    <string name="privacy_h6">Reklam ve analiz</string>
-    <string name="privacy_p6">Bu sürümde reklam, analiz veya izleme aracı yoktur.</string>
+    <string name="privacy_p5">Günlükler Android\'in otomatik yedeğine dahil edilmez. Dışa aktardığın yedek dosyasının nereye kaydedileceğine sen karar verirsin. Profilim › Veri yönetimi bölümünden bu cihazdaki bütün verileri istediğin an kalıcı olarak silebilirsin; uygulamayı kaldırmak da cihazdaki verileri siler. Buluttaki yedeği ve hesabını Bulut yedekleme ekranından ayrıca silebilirsin.</string>
+    <string name="privacy_h6">Reklam ve kullanım verileri</string>
+    <string name="privacy_p6">Uygulamada reklam ve reklam kimliği yoktur. Anonim kullanım istatistikleri ve çökme raporları isteğe bağlıdır ve varsayılan olarak kapalıdır. Açarsan bile günlük içeriği, başlık, tarih veya medya asla gönderilmez; yalnızca hangi özelliğin kullanıldığı (ör. “yedek dışa aktarıldı”) ve çökme anındaki teknik iz gönderilir.</string>
 
     <!-- Hakkında -->
     <string name="about_title">Hakkında</string>
@@ -663,4 +663,31 @@
     <string name="ai_editor_spelling_title">Yazım önerileri</string>
     <string name="ai_editor_apply">Uygula</string>
     <string name="ai_editor_none">Öneri yok.</string>
+
+    <!-- Temalar -->
+    <string name="theme_title">Tema</string>
+    <string name="profile_theme_desc">Klasik tema ücretsiz; diğerleri Premium</string>
+    <string name="theme_note">Klasik tema her zaman ücretsizdir. Premium sona ererse seçimin saklanır ve uygulama klasik temaya döner; hiçbir verin etkilenmez.</string>
+    <string name="theme_classic">Klasik</string>
+    <string name="theme_ocean">Okyanus</string>
+    <string name="theme_forest">Orman</string>
+    <string name="theme_sunset">Gün batımı</string>
+    <string name="theme_rose">Gül</string>
+    <string name="theme_free">Ücretsiz</string>
+    <string name="theme_premium">Premium</string>
+    <string name="theme_locked_cd">Premium ile açılır</string>
+
+    <string name="privacy_h7">Bulut yedekleme (isteğe bağlı)</string>
+    <string name="privacy_p7">Açarsan Google hesabınla giriş yapılır ve kayıtların, medyanla birlikte Google Firebase üzerinde (AB bölgesi) yalnızca senin hesabına erişilebilir biçimde saklanır. Bağlantı şifrelidir. Bulutu kapatmak veya çıkış yapmak cihazdaki veriye dokunmaz. Hesabını sildiğinde buluttaki tüm verilerin de silinir.</string>
+    <string name="privacy_h8">AI özellikleri (isteğe bağlı)</string>
+    <string name="privacy_p8">AI yalnızca sen bir özelliği çalıştırdığında ve yalnızca izin verdiğin veri türleriyle (başlık, metin, ruh hâli) çalışır. Seçilen kayıtlar sunucumuz üzerinden yapay zekâ sağlayıcısı Anthropic\'e iletilir; medya gönderilmez. AI çıktısı etiketlenir, otomatik kaydedilmez ve tanı koymaz. İzni AI asistanı ekranından geri alabilirsin.</string>
+    <string name="privacy_h9">Ödemeler</string>
+    <string name="privacy_p9">Premium ödemeleri Google Play tarafından işlenir; kart bilgilerin bize ulaşmaz. Aboneliğin hesabına bağlanırken Google hesap kimliğin değil, ondan türetilmiş tek yönlü bir özet kullanılır.</string>
+    <string name="privacy_legal_note">Bu metin bilgilendirme amaçlıdır; KVKK ve GDPR kapsamındaki ayrıntılı aydınlatma metni için yayınlanan gizlilik politikasına bakın.</string>
+    <string name="privacy_telemetry_title">Kullanım verileri</string>
+    <string name="privacy_analytics">Anonim kullanım istatistikleri</string>
+    <string name="privacy_analytics_desc">Hangi özelliklerin kullanıldığını sayar; içerik göndermez.</string>
+    <string name="privacy_crash">Çökme raporları</string>
+    <string name="privacy_crash_desc">Uygulama çökerse teknik hata izini gönderir; içerik göndermez.</string>
+    <string name="privacy_telemetry_unavailable">Bu sürümde kullanım verisi toplanmaz.</string>
 </resources>

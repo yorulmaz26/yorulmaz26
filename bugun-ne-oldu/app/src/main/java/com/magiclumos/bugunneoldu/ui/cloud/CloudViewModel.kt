@@ -19,7 +19,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class CloudViewModel @Inject constructor(private val manager: CloudSyncManager) : ViewModel() {
+class CloudViewModel @Inject constructor(
+    private val manager: CloudSyncManager,
+    private val telemetry: com.magiclumos.bugunneoldu.data.telemetry.Telemetry,
+) : ViewModel() {
     val status: StateFlow<CloudStatus?> = manager.status.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val conflicts: StateFlow<List<SyncConflictEntity>> =
         manager.conflicts.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -53,7 +56,7 @@ class CloudViewModel @Inject constructor(private val manager: CloudSyncManager) 
         }
     }
 
-    fun enable(activity: Activity) = run(R.string.cloud_enabled_message) { manager.enable(activity); manager.syncNow() }
+    fun enable(activity: Activity) = run(R.string.cloud_enabled_message) { manager.enable(activity); telemetry.event(com.magiclumos.bugunneoldu.data.telemetry.TelemetryEvent.CloudEnabled); manager.syncNow() }
     fun syncNow() = run(null) { manager.syncNow() }
     fun signOut() = run(R.string.cloud_signed_out_message) { manager.signOut() }
     fun deleteAccount(activity: Activity) = run(R.string.cloud_deleted_message) { manager.deleteAccount(activity) }

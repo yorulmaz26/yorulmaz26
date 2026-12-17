@@ -15,7 +15,11 @@ plugins {
  * Yoksa uygulama 2. aşamadaki gibi tamamen yerel çalışır ve bulut ekranı "yapılandırılmadı" der.
  */
 val cloudConfigured = file("google-services.json").exists()
-if (cloudConfigured) apply(plugin = libs.plugins.google.services.get().pluginId)
+if (cloudConfigured) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+    // Crashlytics build ID'si üretir ve mapping dosyasını yükler; Firebase yapılandırması yoksa gerekmez.
+    apply(plugin = libs.plugins.firebase.crashlytics.get().pluginId)
+}
 
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
@@ -143,6 +147,8 @@ dependencies {
     implementation(libs.firebase.storage)
     implementation(libs.firebase.functions)
     implementation(libs.firebase.appcheck.playintegrity)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services)
