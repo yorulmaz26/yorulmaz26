@@ -28,6 +28,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -60,7 +61,7 @@ fun LockScreen(
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var forgotStep by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
-    val wrongTemplate = stringResource(R.string.lock_wrong_pin)
+    val res = LocalContext.current.resources
     val lockedTemplate = stringResource(R.string.lock_locked_out)
 
     LaunchedEffect(Unit) {
@@ -83,7 +84,7 @@ fun LockScreen(
         scope.launch {
             when (val r = onUnlockPin(attempt)) {
                 UnlockResult.Success -> message = null
-                is UnlockResult.Wrong -> message = String.format(wrongTemplate, r.remainingBeforeLockout)
+                is UnlockResult.Wrong -> message = res.getQuantityString(R.plurals.lock_wrong_pin, r.remainingBeforeLockout, r.remainingBeforeLockout)
                 is UnlockResult.LockedOut -> lockedUntil = r.untilMillis
             }
             pin = ""

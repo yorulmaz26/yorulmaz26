@@ -7,7 +7,7 @@
 
 1. Uygulama hesap olmadan, çevrimdışı ve ücretsiz olarak 1. ve 2. aşamadaki her şeyi yapmaya devam eder.
 2. Bulut varsayılan olarak **kapalı**; açık onayla, Google hesabıyla girişten sonra açılır.
-3. AI varsayılan olarak **kapalı**; ayrı onay; yalnızca kullanıcının seçtiği kayıtların **metni** gönderilir.
+3. AI varsayılan olarak **kapalı**; veri türü başına ayrı onay (başlık / metin / ruh hâli); yalnızca onaylanan alanlar gönderilir.
    Fotoğraf/ses/video bu sürümde AI'ya hiç gönderilmez.
 4. Premium bittiğinde yerel veriye erişim hiç kısıtlanmaz; buluttaki veri silinmez, yalnızca yeni yükleme durur.
 5. Mobil uygulamada sır yok: AI anahtarı ve Play servis hesabı yalnızca Cloud Functions'ta (Secret Manager).
@@ -20,7 +20,7 @@
 | Meta veri | Cloud Firestore (europe-west1) | Kullanıcı başına alt koleksiyon + güvenlik kuralları ile izolasyon; çevrimdışı önbellek; ekip zaten kullanıyor. |
 | Dosya | Cloud Storage for Firebase | Devam ettirilebilir yükleme (session URI), kural tabanlı erişim, Google yönetimli at-rest şifreleme (AES-256). |
 | Sunucu mantığı | Cloud Functions 2. nesil (Node 22, TypeScript) | Satın alma doğrulama, RTDN, AI vekili, hesap silme. Tek kod tabanı; mikroservis yok. |
-| Ödeme | Google Play Billing Library 8 + Play Developer API (subscriptionsv2) | Play'in zorunlu tuttuğu yol; doğrulama sunucuda. |
+| Ödeme | Google Play Billing Library 9 + Play Developer API (subscriptionsv2) | Play'in zorunlu tuttuğu yol; doğrulama sunucuda. |
 | AI | Anthropic Claude API, yalnızca Cloud Function üzerinden | Anahtar istemcide değil; kota, önbellek, zaman aşımı sunucuda. |
 
 Ortamlar: `bugun-ne-oldu-staging` ve `bugun-ne-oldu-prod` (iki ayrı Firebase projesi) **[sizde]**. Kodda proje kimliği yoktur;

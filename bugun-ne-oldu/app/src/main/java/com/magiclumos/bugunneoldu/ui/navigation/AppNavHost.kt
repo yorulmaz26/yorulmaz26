@@ -22,6 +22,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -294,7 +299,7 @@ private fun BottomBar(navController: NavHostController, destination: androidx.na
                             }
                         }
                     },
-                    label = { Text(stringResource(R.string.nav_new_entry), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = { NavLabel(stringResource(R.string.nav_new_entry)) },
                     colors = NavigationBarItemDefaults.colors(unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant),
                 )
             } else {
@@ -303,7 +308,7 @@ private fun BottomBar(navController: NavHostController, destination: androidx.na
                     selected = selected,
                     onClick = { navController.navigateTopLevel(item.route) },
                     icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
-                    label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = { NavLabel(stringResource(item.label)) },
                     colors = NavigationBarItemDefaults.colors(
                         indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                         selectedIconColor = MaterialTheme.colorScheme.primary,
@@ -315,4 +320,20 @@ private fun BottomBar(navController: NavHostController, destination: androidx.na
             }
         }
     }
+}
+
+/**
+ * Alt menü etiketi: dar ekranlarda ve uzun çevirilerde (ör. "Ana Sayfa", "Nouvelle note") kırpılmak yerine
+ * 10 sp'ye kadar küçülür; yalnızca bu da yetmezse üç nokta ile kısaltılır.
+ */
+@Composable
+private fun NavLabel(text: String) {
+    val style = LocalTextStyle.current
+    BasicText(
+        text = text,
+        style = style.copy(color = LocalContentColor.current),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
+    )
 }

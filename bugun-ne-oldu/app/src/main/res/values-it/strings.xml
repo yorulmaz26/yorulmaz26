@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bugün Ne Oldu?</string>
+    <string name="app_slogan">Quello che vivi oggi sarà il ricordo più bello di domani.</string>
+    <string name="brand_footer">Sviluppata con ♥ da Magic Lumos Software</string>
+
+    <!-- Navigazione -->
+    <string name="nav_home">Home</string>
+    <string name="nav_calendar">Calendario</string>
+    <string name="nav_new_entry">Nuova voce</string>
+    <string name="nav_memories">Ricordi</string>
+    <string name="nav_profile">Profilo</string>
+
+    <!-- Azioni generali -->
+    <string name="action_save">Salva</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_apply">Applica</string>
+    <string name="action_clear">Cancella</string>
+    <string name="action_retry">Riprova</string>
+    <string name="action_see_all">Vedi tutto</string>
+    <string name="action_not_now">Non ora</string>
+
+    <!-- Stati d'animo -->
+    <string name="mood_very_happy">Felicissimo</string>
+    <string name="mood_happy">Felice</string>
+    <string name="mood_peaceful">Sereno</string>
+    <string name="mood_normal">Normale</string>
+    <string name="mood_tired">Stanco</string>
+    <string name="mood_sad">Triste</string>
+    <string name="mood_stressed">Stressato</string>
+    <string name="mood_excited">Emozionato</string>
+    <string name="mood_grateful">Grato</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Buongiorno ☀️</string>
+    <string name="greeting_afternoon">Buon pomeriggio 🌤️</string>
+    <string name="greeting_evening">Buonasera 🌙</string>
+    <string name="greeting_night">Buonanotte ✨</string>
+    <string name="home_how_was_today">Com\'è andata oggi?</string>
+    <string name="home_today_mood">L\'umore di oggi</string>
+    <string name="home_mood_not_set">Non ancora scelto</string>
+    <string name="home_no_entry_today">Oggi non hai ancora scritto nulla.</string>
+    <plurals name="home_today_count">
+        <item quantity="one">Oggi %1$d voce</item>
+        <item quantity="other">Oggi %1$d voci</item>
+    </plurals>
+    <plurals name="entry_count">
+        <item quantity="one">%1$d voce</item>
+        <item quantity="other">%1$d voci</item>
+    </plurals>
+    <string name="home_best_moment">Il momento più bello della giornata</string>
+    <string name="home_quick_add">Racconta la tua giornata</string>
+    <string name="home_add_another">Aggiungi un altro ricordo</string>
+    <string name="home_continue_draft">Riprendi la bozza lasciata a metà</string>
+    <string name="home_recent">I tuoi ultimi ricordi</string>
+    <string name="home_empty_title">La tua memoria ti aspetta</string>
+    <string name="home_empty_message">Scrivi il tuo primo ricordo: basta una frase, una foto o l\'umore di oggi. Tutto resta solo su questo dispositivo.</string>
+    <string name="home_write_first">Scrivi il primo ricordo</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">Nuova voce</string>
+    <string name="editor_title_edit">Modifica voce</string>
+    <string name="editor_field_title">Titolo (facoltativo)</string>
+    <string name="editor_field_content">Cos\'è successo oggi?</string>
+    <string name="editor_content_placeholder">Scrivi ciò che ricordi, ciò che hai provato, i piccoli dettagli…</string>
+    <string name="editor_field_highlight">Il momento più bello della giornata (facoltativo)</string>
+    <string name="editor_field_highlight_hint">Questa frase viene messa in evidenza nella Home.</string>
+    <string name="editor_mood_title">Il tuo umore</string>
+    <string name="editor_photos_title">Foto</string>
+    <string name="editor_add_photo">Aggiungi foto</string>
+    <string name="editor_adding_photos">Aggiunta in corso…</string>
+    <string name="editor_save_button">Salva il ricordo</string>
+    <string name="editor_status_idle">Quando inizi a scrivere, la bozza viene salvata automaticamente.</string>
+    <string name="editor_status_saving">Salvataggio…</string>
+    <string name="editor_status_saved">Salvato automaticamente · %1$s</string>
+    <string name="editor_status_failed">Salvataggio automatico non riuscito. Tocca Salva per riprovare.</string>
+    <string name="editor_empty_error">Per salvare, scrivi qualcosa o aggiungi una foto.</string>
+    <string name="editor_photo_failed">Non è stato possibile aggiungere alcune foto. Il file potrebbe non essere più accessibile.</string>
+    <string name="editor_save_failed">Impossibile salvare la voce. Riprova.</string>
+    <string name="label_draft">Bozza</string>
+    <string name="entry_untitled_photo">Ricordo con foto</string>
+    <string name="entry_not_found_title">Voce non trovata</string>
+    <string name="entry_not_found_message">Questa voce potrebbe essere stata eliminata.</string>
+
+    <!-- Calendario -->
+    <string name="calendar_prev_month">Mese precedente</string>
+    <string name="calendar_next_month">Mese successivo</string>
+    <string name="calendar_go_today">Vai a oggi</string>
+    <string name="calendar_today">oggi</string>
+    <string name="calendar_add_for_day">Aggiungi</string>
+    <string name="calendar_day_empty_title">Nessuna voce per questo giorno</string>
+    <string name="calendar_day_empty_message">Se ricordi questo giorno, puoi scriverlo adesso.</string>
+
+    <!-- Ricordi -->
+    <string name="memories_search_hint">Cerca nel titolo o nel testo</string>
+    <string name="memories_clear_search">Cancella ricerca</string>
+    <string name="memories_empty_title">Ancora nessun ricordo</string>
+    <string name="memories_empty_message">Ogni voce che scrivi si raccoglie qui, in ordine di data.</string>
+    <string name="memories_no_results_title">Nessun risultato</string>
+    <string name="memories_no_results_message">Prova un\'altra parola o cancella i filtri.</string>
+    <string name="memories_clear_filters">Cancella filtri</string>
+    <string name="filter_all">Tutti</string>
+    <string name="filter_favorites">Preferiti</string>
+    <string name="filter_photos">Con foto</string>
+    <string name="filter_mood">Umore</string>
+    <string name="filter_any_mood">Tutti gli umori</string>
+    <string name="filter_date_range">Intervallo di date</string>
+
+    <!-- Dettaglio -->
+    <string name="detail_delete_title">Eliminare questo ricordo?</string>
+    <string name="detail_delete_message">La voce e le sue foto verranno eliminate definitivamente da questo dispositivo. L\'operazione non può essere annullata.</string>
+    <string name="photo_missing">Foto non trovata.</string>
+
+    <!-- Profilo -->
+    <string name="profile_local_note">Non serve un account. Finché non attivi il backup nel cloud, tutto il tuo diario resta solo su questo dispositivo.</string>
+    <string name="profile_section_reminder">Promemoria</string>
+    <string name="profile_reminder">Promemoria giornaliero</string>
+    <string name="profile_reminder_desc">Ti ricorda con gentilezza di scrivere, se quel giorno non l\'hai ancora fatto.</string>
+    <string name="profile_reminder_time">Ora del promemoria</string>
+    <string name="profile_reminder_timing_note">A causa del risparmio energetico di Android, la notifica potrebbe arrivare qualche minuto dopo l\'ora scelta.</string>
+    <string name="profile_notifications_off">Notifiche disattivate</string>
+    <string name="profile_notifications_off_desc">Per ricevere il promemoria, attiva l\'autorizzazione alle notifiche dalle impostazioni.</string>
+    <string name="profile_permission_denied_title">Serve l\'autorizzazione alle notifiche</string>
+    <string name="profile_permission_denied_message">Per inviarti promemoria serve l\'autorizzazione alle notifiche. Se vuoi, puoi attivarla dalle impostazioni del telefono; le altre funzioni dell\'app funzionano anche senza.</string>
+    <string name="profile_section_security">Privacy e sicurezza</string>
+    <string name="profile_app_lock">Blocco app</string>
+    <string name="profile_app_lock_desc">Il PIN viene chiesto all\'apertura e ogni volta che torni nell\'app.</string>
+    <string name="profile_biometric">Autenticazione biometrica</string>
+    <string name="profile_biometric_desc">Sblocca con impronta digitale o riconoscimento del volto.</string>
+    <string name="profile_section_data">Dati e app</string>
+    <string name="profile_data_desc">Esporta, ripristina o elimina</string>
+    <string name="profile_privacy_desc">Come vengono conservati i tuoi dati?</string>
+    <string name="profile_version">Versione %1$s</string>
+
+    <!-- Blocco -->
+    <string name="lock_enter_pin">Inserisci il PIN per continuare</string>
+    <string name="lock_unlock">Sblocca</string>
+    <string name="lock_wrong_pin_simple">PIN errato.</string>
+    <string name="lock_locked_out">Troppi tentativi errati. Riprova tra %1$d secondi.</string>
+    <string name="lock_use_biometric">Usa l\'autenticazione biometrica</string>
+    <string name="lock_use_pin">Usa il PIN</string>
+    <string name="lock_biometric_title">Sblocca</string>
+    <string name="lock_forgot">Ho dimenticato il PIN</string>
+    <string name="lock_forgot_title">Hai dimenticato il PIN?</string>
+    <string name="lock_forgot_message">Per la tua sicurezza, il PIN non può essere recuperato e non è salvato su nessun server. L\'unico modo per riaccedere all\'app è eliminare tutto il diario e le foto su questo dispositivo. Se in precedenza hai esportato un backup, potrai ripristinarlo dopo.</string>
+    <string name="lock_forgot_confirm_title">Eliminare tutti i dati?</string>
+    <string name="lock_forgot_confirm_message">Tutte le voci del diario e le foto verranno eliminate definitivamente e il blocco verrà rimosso. L\'operazione non può essere annullata.</string>
+    <string name="lock_setup_title">Blocco app</string>
+    <string name="lock_setup_enter">Scegli un PIN di 4–6 cifre</string>
+    <string name="lock_setup_repeat">Inserisci di nuovo il PIN</string>
+    <string name="lock_setup_note">Il PIN è conservato solo su questo dispositivo, come impronta crittografata. Se lo dimentichi, non può essere recuperato.</string>
+    <string name="lock_setup_invalid">Il PIN deve avere 4–6 cifre.</string>
+    <string name="lock_setup_mismatch">I PIN non corrispondono. Ricominciamo.</string>
+    <string name="lock_setup_enable">Attiva il blocco</string>
+    <string name="lock_pin_label">PIN attuale</string>
+    <string name="lock_disable_title">Disattivare il blocco?</string>
+    <string name="lock_disable_message">Inserisci il PIN attuale per confermare.</string>
+    <string name="lock_disable_confirm">Disattiva il blocco</string>
+
+    <!-- Gestione dati -->
+    <string name="data_title">Gestione dati</string>
+    <string name="data_intro">Il tuo diario resta solo su questo dispositivo. Puoi esportarlo quando cambi telefono o per avere una copia sicura.</string>
+    <string name="data_export">Esporta</string>
+    <string name="data_export_desc">Tutte le voci, foto/video/audio, capsule del tempo ed eventi della vita in un unico file ZIP</string>
+    <string name="data_export_done">%1$d voci esportate.</string>
+    <string name="data_export_failed">Esportazione non riuscita.</string>
+    <string name="data_import">Ripristina da backup</string>
+    <string name="data_import_desc">Scegli il file ZIP che hai esportato in precedenza</string>
+    <string name="data_import_failed">Impossibile caricare il backup. Il file potrebbe essere danneggiato o incompleto.</string>
+    <string name="data_import_done">%1$d voci ripristinate, %2$d erano già presenti.</string>
+    <string name="data_import_preview_title">Backup verificato</string>
+    <string name="data_import_preview_message">Questo backup contiene %1$d voci, %2$d file multimediali, %5$d capsule del tempo e %6$d eventi della vita.\n\n• Nuove: %3$d voci\n• Già sul dispositivo: %4$d voci\n\nUnisci: i dati attuali vengono mantenuti e si aggiungono solo voci, capsule ed eventi nuovi.\nSostituisci: tutto il diario, le capsule e gli eventi sul dispositivo vengono eliminati e al loro posto viene caricato il backup.</string>
+    <string name="data_import_merge">Unisci (consigliato)</string>
+    <string name="data_import_replace">Sostituisci i dati attuali</string>
+    <string name="data_import_replace_title">Eliminare i dati attuali?</string>
+    <string name="data_import_replace_message">Le %1$d voci sul dispositivo, i file multimediali, le capsule del tempo e gli eventi della vita verranno eliminati e sostituiti dal backup. L\'operazione non può essere annullata.</string>
+    <string name="data_backup_note">Il file di backup non è crittografato: conservalo in un posto di cui ti fidi. Anche i messaggi delle capsule del tempo non ancora aperte sono leggibili nel backup. Le impostazioni e il PIN non sono inclusi nel backup.</string>
+    <string name="data_delete_all">Elimina tutti i dati</string>
+    <string name="data_delete_all_desc">%1$d voci, tutti i contenuti multimediali, capsule ed eventi</string>
+    <string name="data_delete_step1">Le %1$d voci del diario su questo dispositivo, con tutte le foto, i video e le registrazioni audio collegati, le bozze, le capsule del tempo e gli eventi della vita verranno eliminati definitivamente. Le impostazioni di promemoria e blocco restano. Se il backup nel cloud è attivo, viene disattivato su questo dispositivo; il backup nel cloud non viene toccato.\n\nPrima potresti voler esportare.</string>
+    <string name="data_delete_step2_title">Ultima conferma</string>
+    <string name="data_delete_step2">L\'operazione non può essere annullata. Per confermare, scrivi %1$s in maiuscolo.</string>
+    <string name="data_delete_keyword">ELIMINA</string>
+    <string name="data_delete_all_confirm">Elimina definitivamente</string>
+    <string name="data_delete_done">Tutti i dati sono stati eliminati.</string>
+
+    <!-- Privacy -->
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_h1">Per impostazione predefinita, i tuoi dati restano solo con te</string>
+    <string name="privacy_p1">Puoi usare l\'app senza creare un account. Il diario, gli umori, le foto, i video e le registrazioni audio sono conservati nello spazio dell\'app su questo dispositivo. Nessun contenuto lascia il dispositivo finché non attivi esplicitamente il backup nel cloud, Premium o le funzioni di IA.</string>
+    <string name="privacy_h2">Foto</string>
+    <string name="privacy_p2">Per aggiungere foto viene usato il selettore di foto di Android; l\'app non chiede l\'accesso all\'intera galleria. Una copia delle foto scelte viene salvata nella cartella dell\'app, così il ricordo non va perso anche se le elimini dalla galleria.</string>
+    <string name="privacy_h3">Notifiche</string>
+    <string name="privacy_p3">Il promemoria giornaliero è facoltativo ed è pianificato interamente sul dispositivo. Il testo della notifica non mostra il contenuto del diario.</string>
+    <string name="privacy_h4">Blocco app</string>
+    <string name="privacy_p4">Il PIN non viene mai conservato in chiaro; viene salvata solo un\'impronta unidirezionale, protetta da una chiave specifica del dispositivo nell\'Android Keystore. Con l\'autenticazione biometrica l\'app non accede ai dati dell\'impronta digitale o del volto: la verifica la fa Android.</string>
+    <string name="privacy_h5">Backup ed eliminazione</string>
+    <string name="privacy_p5">Il diario non è incluso nel backup automatico di Android. Sei tu a decidere dove salvare il file di backup esportato. Da Profilo › Gestione dati puoi eliminare definitivamente tutti i dati su questo dispositivo in qualsiasi momento; anche disinstallare l\'app elimina i dati sul dispositivo. Il backup nel cloud e il tuo account si possono eliminare a parte dalla schermata Backup nel cloud.</string>
+    <string name="privacy_h6">Pubblicità e dati di utilizzo</string>
+    <string name="privacy_p6">Nell\'app non ci sono pubblicità né ID pubblicitari. Le statistiche di utilizzo anonime e i report sugli arresti anomali sono facoltativi e disattivati per impostazione predefinita. Anche se li attivi, contenuto del diario, titoli, date o contenuti multimediali non vengono mai inviati; vengono inviati solo quali funzioni sono state usate (ad es. «backup esportato») e la traccia tecnica al momento dell\'arresto anomalo.</string>
+
+    <!-- Informazioni -->
+    <string name="about_title">Informazioni</string>
+    <string name="about_version">Versione %1$s (%2$d)</string>
+    <string name="about_h1">Cos\'è Bugün Ne Oldu?</string>
+    <string name="about_p1">La tua memoria digitale personale, dove registrare le tue giornate con testo, foto, data e umore. Con il tempo, i piccoli momenti diventano i ricordi più preziosi.</string>
+    <string name="about_h2">Sviluppatore</string>
+    <string name="about_p2">Magic Lumos Software</string>
+    <string name="about_h3">Licenze open source</string>
+    <string name="about_p3">Questa app usa le librerie Android Jetpack (Apache 2.0), Kotlin (Apache 2.0), Coil (Apache 2.0) e il font Nunito Sans (SIL Open Font License 1.1).</string>
+
+    <!-- Notifica promemoria -->
+    <string name="reminder_channel_name">Promemoria giornaliero</string>
+    <string name="reminder_channel_description">Notifica giornaliera che ti ricorda di scrivere il diario</string>
+    <string name="reminder_notification_text">Com\'è stata la tua giornata? Non dimenticare di salvare un bel ricordo.</string>
+
+    <!-- Errori -->
+    <string name="error_generic_title">Qualcosa è andato storto</string>
+    <string name="error_load_failed">Impossibile caricare le voci.</string>
+    <string name="error_storage_full">Spazio insufficiente sul dispositivo. Libera un po\' di spazio e riprova.</string>
+
+    <!-- Accessibilità -->
+    <string name="cd_entry_photo">Foto del ricordo</string>
+    <string name="cd_add_favorite">Aggiungi ai preferiti</string>
+    <string name="cd_remove_favorite">Rimuovi dai preferiti</string>
+    <string name="cd_change_date">Data: %1$s. Tocca per modificarla.</string>
+    <string name="cd_photo_n">Foto %1$d di %2$d</string>
+    <string name="cd_open_photo">Foto %1$d di %2$d, tocca per ingrandire</string>
+    <string name="cd_remove_photo">Rimuovi la foto %1$d</string>
+    <string name="cd_move_photo_left">Sposta avanti la foto %1$d</string>
+    <string name="cd_move_photo_right">Sposta indietro la foto %1$d</string>
+    <string name="cd_pin_progress">%1$d cifre inserite</string>
+    <string name="cd_delete_digit">Cancella l\'ultima cifra</string>
+    <!-- ===== Fase 2: eventi importanti ===== -->
+    <string name="event_cat_birthday">Compleanno</string>
+    <string name="event_cat_graduation">Laurea</string>
+    <string name="event_cat_new_job">Nuovo lavoro</string>
+    <string name="event_cat_moving">Trasloco</string>
+    <string name="event_cat_travel">Viaggio</string>
+    <string name="event_cat_celebration">Festa</string>
+    <string name="event_cat_other">Altro</string>
+    <string name="event_cat_custom">Categoria personalizzata</string>
+    <!-- ===== Fase 2: diario vocale ===== -->
+    <string name="editor_voice_title">Diario vocale</string>
+    <string name="audio_record">Avvia registrazione</string>
+    <string name="audio_recording">Registrazione in corso</string>
+    <string name="audio_stop">Ferma registrazione</string>
+    <string name="audio_saving">Aggiunta della registrazione…</string>
+    <string name="audio_clip_label">Registrazione %1$d</string>
+    <string name="audio_missing">File audio non trovato.</string>
+    <string name="audio_rerecord">Registra di nuovo</string>
+    <string name="audio_replacing_hint">Al termine, questa registrazione sostituirà la precedente.</string>
+    <string name="audio_delete_title">Eliminare la registrazione?</string>
+    <string name="audio_delete_message">Questa registrazione verrà eliminata definitivamente dal dispositivo.</string>
+    <string name="audio_limit_count">Puoi aggiungere al massimo 5 registrazioni a un ricordo.</string>
+    <string name="audio_limit_reached">Raggiunta la durata massima (15 min): la registrazione è stata fermata e aggiunta.</string>
+    <string name="audio_interrupted">La registrazione si è fermata perché un\'altra app sta usando il microfono o l\'audio; la parte registrata finora è stata aggiunta.</string>
+    <string name="audio_stopped_background">La registrazione si è fermata perché sei uscito dall\'app; la parte registrata finora è stata aggiunta.</string>
+    <string name="audio_too_short">La registrazione era troppo breve e non è stata aggiunta.</string>
+    <string name="audio_start_failed">Impossibile avviare la registrazione. Il microfono potrebbe essere in uso da un\'altra app.</string>
+    <string name="audio_save_failed">Impossibile aggiungere la registrazione.</string>
+    <string name="audio_permission_title">Serve l\'autorizzazione al microfono</string>
+    <string name="audio_permission_message">Per il diario vocale serve l\'autorizzazione al microfono. Anche senza, puoi continuare a salvare ricordi con testo e foto. Puoi attivarla più tardi dalle impostazioni dell\'app.</string>
+    <string name="action_open_settings">Apri impostazioni</string>
+    <string name="cd_play_audio">Riproduci %1$s</string>
+    <string name="cd_pause_audio">Metti in pausa %1$s</string>
+    <string name="cd_audio_progress">%1$s / %2$s</string>
+    <string name="cd_audio_options">Opzioni di %1$s</string>
+    <!-- ===== Fase 2: video ===== -->
+    <string name="editor_videos_title">Video</string>
+    <string name="editor_add_video">Aggiungi video</string>
+    <string name="editor_adding_video">Aggiunta del video…</string>
+    <string name="editor_adding_video_percent">Aggiunta del video… %1$d%%</string>
+    <string name="video_large_title">Video di grandi dimensioni</string>
+    <string name="video_large_message">Questo video pesa %1$s. Per aggiungerlo al ricordo verrà creata una copia che occupa altrettanto spazio sul dispositivo, e potrebbe volerci un po\'. Continuare?</string>
+    <string name="video_large_confirm">Aggiungi comunque</string>
+    <string name="video_unsupported">Formato video non supportato. Puoi scegliere un video in formato MP4, 3GP, WebM, MKV o MOV.</string>
+    <string name="video_too_large">Questo video è troppo grande (massimo 1 GB). Puoi sceglierne uno più breve.</string>
+    <string name="video_failed">Impossibile aggiungere il video. Il file potrebbe non essere più accessibile.</string>
+    <string name="video_limit_count">Puoi aggiungere al massimo 5 video a un ricordo.</string>
+    <string name="video_remove_title">Rimuovere il video?</string>
+    <string name="video_remove_message">La copia del video in questo ricordo verrà eliminata dal dispositivo. Il video originale nella galleria non viene toccato.</string>
+    <string name="video_missing">File video non trovato.</string>
+    <string name="video_cannot_play">Questo video non può essere riprodotto su questo dispositivo.</string>
+    <string name="cd_play_video">Riproduci il video %1$d, durata %2$s</string>
+    <string name="cd_remove_video">Rimuovi il video %1$d</string>
+    <string name="cd_has_video">Contiene video</string>
+    <string name="cd_has_audio">Contiene registrazioni audio</string>
+    <string name="entry_untitled_video">Ricordo con video</string>
+    <string name="entry_untitled_audio">Ricordo vocale</string>
+    <!-- ===== Fase 2: Accadde oggi ===== -->
+    <string name="on_this_day_title">Accadde oggi</string>
+    <string name="on_this_day_subtitle">Ciò che hai scritto il %1$s negli anni passati</string>
+    <plurals name="years_ago">
+        <item quantity="one">%1$d anno fa · %2$d</item>
+        <item quantity="other">%1$d anni fa · %2$d</item>
+    </plurals>
+    <!-- ===== Fase 2: capsula del tempo ===== -->
+    <string name="capsules_title">Capsule del tempo</string>
+    <string name="capsule_title">Capsula del tempo</string>
+    <string name="capsule_new">Crea capsula</string>
+    <string name="capsules_empty_title">Non hai ancora capsule del tempo</string>
+    <string name="capsules_empty_message">Scrivi una lettera al futuro: resterà sigillata fino al giorno che scegli.</string>
+    <string name="capsules_sealed">In attesa di apertura</string>
+    <string name="capsules_opened">Aperte</string>
+    <string name="capsule_opens_on">Apertura: %1$s</string>
+    <string name="capsule_opened_on">Aperta il %1$s</string>
+    <string name="capsule_new_badge">Nuova</string>
+    <plurals name="capsule_days_left">
+        <item quantity="one">Manca %1$d giorno</item>
+        <item quantity="other">Mancano %1$d giorni</item>
+    </plurals>
+    <string name="capsule_intro">Lascia una lettera o un ricordo al te del futuro. Fino al giorno scelto nessuno potrà vederne il contenuto, nemmeno tu.</string>
+    <string name="capsule_field_title">Titolo</string>
+    <string name="capsule_field_message">La tua lettera</string>
+    <string name="capsule_message_placeholder">Caro me del futuro…</string>
+    <string name="capsule_open_date">Giorno di apertura</string>
+    <string name="capsule_in_1_month">1 mese</string>
+    <string name="capsule_in_6_months">6 mesi</string>
+    <string name="capsule_in_1_year">1 anno</string>
+    <string name="capsule_in_5_years">5 anni</string>
+    <string name="capsule_photo_optional">Foto (facoltativa)</string>
+    <string name="capsule_add_photo">Aggiungi foto</string>
+    <string name="capsule_rules_title">Come funziona?</string>
+    <string name="capsule_rules">• Una volta sigillata, testo e foto non vengono mostrati né possono essere modificati fino al giorno di apertura.\n• Puoi solo spostare il giorno di apertura più avanti oppure eliminare la capsula.\n• Quando arriva il giorno di apertura ricevi una notifica; a causa del risparmio energetico di Android potrebbe arrivare con qualche ora di ritardo. La capsula compare anche nella Home.\n• Una capsula aperta resta come ricordo: non si può modificare, ma si può eliminare.</string>
+    <string name="capsule_notifications_off">Notifiche disattivate: quando la capsula si apre, lo vedrai nella Home la prossima volta che apri l\'app.</string>
+    <string name="capsule_seal">Sigilla la capsula</string>
+    <string name="capsule_seal_confirm_title">Sigillare la capsula?</string>
+    <string name="capsule_seal_confirm_message">Non potrai vederne né modificarne il contenuto fino al %1$s.</string>
+    <string name="capsule_error_date">Il giorno di apertura deve essere a partire da domani.</string>
+    <string name="capsule_error_empty">Titolo e lettera non possono essere vuoti.</string>
+    <string name="capsule_error_save">Impossibile salvare la capsula.</string>
+    <string name="capsule_sealed_until">Si aprirà il %1$s</string>
+    <string name="capsule_sealed_explain">Questa capsula è sigillata. Il contenuto resta nascosto fino al giorno di apertura.</string>
+    <string name="capsule_change_date">Cambia giorno di apertura</string>
+    <string name="capsule_date_changed">Giorno di apertura aggiornato.</string>
+    <string name="capsule_written_on">Scritta il %1$s</string>
+    <string name="capsule_not_found">Capsula non trovata</string>
+    <string name="capsule_delete_title">Eliminare la capsula?</string>
+    <string name="capsule_delete_message">La capsula e la sua foto verranno eliminate definitivamente dal dispositivo.</string>
+    <string name="capsule_channel_name">Capsule del tempo</string>
+    <string name="capsule_channel_description">Ti avvisa quando arriva il giorno di apertura di una capsula del tempo.</string>
+    <string name="capsule_notification_title">Una tua capsula del tempo si è aperta</string>
+    <plurals name="capsule_notification_text">
+        <item quantity="one">Hai una lettera dal passato.</item>
+        <item quantity="other">Hai %1$d lettere dal passato.</item>
+    </plurals>
+    <string name="home_capsule_ready">Una tua capsula del tempo si è aperta!</string>
+    <string name="home_capsule_ready_action">Leggi</string>
+    <string name="cd_capsule_sealed">Sigillata</string>
+    <string name="cd_capsule_photo">Foto della capsula</string>
+    <string name="cd_remove_capsule_photo">Rimuovi la foto</string>
+    <string name="cd_open_capsules">Capsule del tempo</string>
+    <!-- ===== Fase 2: eventi importanti (schermate) ===== -->
+    <string name="action_add">Aggiungi</string>
+    <string name="events_title">Eventi importanti</string>
+    <string name="event_label">Evento importante</string>
+    <string name="event_new">Aggiungi evento</string>
+    <string name="event_edit">Modifica evento</string>
+    <string name="events_empty_title">Non hai ancora aggiunto eventi importanti</string>
+    <string name="events_empty_message">Compleanni, lauree, traslochi… Aggiungi le svolte della tua vita: verranno segnate a parte nel calendario e nei ricordi.</string>
+    <string name="events_upcoming">Prossimi 60 giorni</string>
+    <string name="event_field_title">Nome dell\'evento</string>
+    <string name="event_field_description">Descrizione (facoltativa)</string>
+    <string name="event_category">Categoria</string>
+    <string name="event_new_category">Nuova categoria</string>
+    <string name="event_category_name">Nome della categoria</string>
+    <string name="event_delete_category_title">Eliminare la categoria?</string>
+    <string name="event_delete_category_message">Gli eventi di questa categoria non vengono eliminati: compariranno nella categoria \"Altro\".</string>
+    <string name="event_yearly">Ripeti ogni anno</string>
+    <string name="event_yearly_hint">Negli anni successivi, lo stesso giorno comparirà nel calendario come anniversario. Gli eventi del 29 febbraio vengono mostrati il 28 febbraio negli anni non bisestili.</string>
+    <string name="event_cover_optional">Foto di copertina (facoltativa)</string>
+    <string name="event_add_cover">Aggiungi foto di copertina</string>
+    <string name="event_save">Salva evento</string>
+    <string name="event_error_title">Il nome dell\'evento non può essere vuoto.</string>
+    <string name="event_error_save">Impossibile salvare l\'evento.</string>
+    <string name="event_not_found">Evento non trovato</string>
+    <string name="event_next_anniversary">Prossimo: %1$s (%2$s)</string>
+    <plurals name="event_anniversary">
+        <item quantity="one">%1$d° anniversario</item>
+        <item quantity="other">%1$d° anniversario</item>
+    </plurals>
+    <string name="event_linked_entries">Ricordi collegati</string>
+    <string name="event_link_entries">Collega ricordi</string>
+    <string name="event_no_linked">A questo evento non è ancora collegato nessun ricordo.</string>
+    <string name="event_delete_title">Eliminare l\'evento?</string>
+    <string name="event_delete_message">L\'evento e la foto di copertina verranno eliminati. Le voci del diario collegate non vengono eliminate.</string>
+    <string name="cd_event_cover">Foto di copertina dell\'evento</string>
+    <string name="cd_remove_cover">Rimuovi la foto di copertina</string>
+    <string name="cd_delete_category">Elimina la categoria %1$s</string>
+    <string name="cd_unlink_entry">Scollega %1$s</string>
+    <string name="cd_open_events">Eventi importanti</string>
+    <string name="calendar_add_event">Aggiungi evento</string>
+    <string name="cd_day_has_event">c\'è un evento importante</string>
+    <string name="entry_linked_events">Eventi collegati</string>
+    <string name="home_today_events">Oggi</string>
+    <!-- Statistiche -->
+    <string name="stats_title">Statistiche</string>
+    <string name="profile_stats_desc">Uno sguardo tranquillo alla tua abitudine di scrivere</string>
+    <string name="stats_empty_title">Ancora nessuna statistica</string>
+    <string name="stats_empty_message">Quando salverai il tuo primo ricordo, qui vedrai un piccolo riepilogo.</string>
+    <string name="stats_total">Ricordi totali</string>
+    <string name="stats_days">Giorni scritti</string>
+    <string name="stats_photo_entries">Ricordi con foto</string>
+    <string name="stats_favorites">Preferiti</string>
+    <string name="stats_since">Il tuo primo ricordo: %1$s</string>
+    <string name="stats_streak_title">Serie</string>
+    <string name="stats_streak_current">Serie attuale</string>
+    <string name="stats_streak_longest">Serie più lunga</string>
+    <string name="stats_streak_note">Se oggi non hai ancora scritto, la serie conta ancora da ieri.</string>
+    <string name="stats_streak_zero">Non sei obbligato a mantenere una serie: puoi ricominciare quando vuoi.</string>
+    <plurals name="stats_days_count">
+        <item quantity="one">%d giorno</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <string name="stats_monthly_title">Ricordi per mese</string>
+    <string name="stats_prev_year">Anno precedente</string>
+    <string name="stats_next_year">Anno successivo</string>
+    <string name="stats_monthly_none">Nessun ricordo salvato nel %1$d.</string>
+    <string name="stats_monthly_summary">%2$d ricordi nel %1$d. Il mese in cui hai scritto di più: %3$s (%4$d).</string>
+    <string name="stats_show_table">Mostra come tabella</string>
+    <string name="stats_hide_table">Nascondi tabella</string>
+    <string name="stats_yearly_title">Ricordi per anno</string>
+    <string name="stats_yearly_desc">Numero di ricordi per anno: %1$s</string>
+    <string name="stats_mood_title">Gli umori che hai scelto</string>
+    <string name="stats_mood_insufficient">Non ci sono ancora abbastanza dati per questa sezione. La distribuzione comparirà quando avrai almeno %1$d ricordi con un umore scelto.</string>
+    <string name="stats_mood_based_on">In base a %1$d ricordi con un umore scelto</string>
+    <string name="stats_mood_disclaimer">È solo un conteggio delle tue scelte, non una valutazione né una deduzione sulla salute.</string>
+    <string name="stats_definitions_title">Come viene calcolato?</string>
+    <string name="stats_definitions">• Ricordi totali: tutti i ricordi salvati (bozze escluse).\n• Giorni scritti: giorni diversi con almeno un ricordo.\n• Serie: giorni consecutivi in cui hai scritto. La serie attuale termina oggi o ieri.\n• Ricordi con foto: ricordi con almeno una foto.\n• Tutti i calcoli vengono fatti solo su questo dispositivo.</string>
+    <!-- Libro dei ricordi PDF -->
+    <string name="book_title">Libro dei ricordi (PDF)</string>
+    <string name="profile_book_desc">Crea un PDF con i ricordi di un mese o di un anno</string>
+    <string name="cd_open_book">Crea il libro dei ricordi (PDF)</string>
+    <string name="book_period_month">Mensile</string>
+    <string name="book_period_year">Annuale</string>
+    <string name="book_previous_period">Periodo precedente</string>
+    <string name="book_next_period">Periodo successivo</string>
+    <string name="book_favorites_only">Solo preferiti</string>
+    <string name="book_include_photos">Includi foto</string>
+    <string name="book_photos_note">Per ogni ricordo vengono aggiunte al massimo %1$d foto, ridimensionate per mantenere il file leggero. Video e registrazioni audio non possono essere inseriti nel PDF; viene aggiunta solo una nota.</string>
+    <string name="book_empty_title">Nessun ricordo in questo periodo</string>
+    <string name="book_empty_message">Puoi scegliere un altro mese o anno.</string>
+    <string name="book_empty_favorites">Nessun ricordo preferito in questo periodo. Prova a disattivare l\'opzione \"Solo preferiti\".</string>
+    <string name="book_selected_count">Ricordi selezionati: %1$d di %2$d</string>
+    <string name="book_select_all">Seleziona tutto</string>
+    <string name="book_select_none">Deseleziona tutto</string>
+    <string name="book_state_included">Verrà incluso nel PDF</string>
+    <string name="book_state_excluded">Non verrà incluso nel PDF</string>
+    <plurals name="book_photo_count">
+        <item quantity="one">%d foto</item>
+        <item quantity="other">%d foto</item>
+    </plurals>
+    <plurals name="book_create">
+        <item quantity="one">Crea PDF con %d ricordo</item>
+        <item quantity="other">Crea PDF con %d ricordi</item>
+    </plurals>
+    <string name="book_generating">Preparazione del libro dei ricordi</string>
+    <string name="book_progress">%1$d di %2$d ricordi elaborati</string>
+    <string name="book_ready">Pronto: %1$s (%2$s)</string>
+    <string name="book_privacy_note">Il PDF è stato creato solo su questo dispositivo. Non viene inviato da nessuna parte, a meno che tu non scelga di salvarlo o condividerlo.</string>
+    <string name="book_save">Salva</string>
+    <string name="book_share">Condividi</string>
+    <string name="book_saved">PDF salvato.</string>
+    <string name="book_cancelled">Creazione del PDF annullata.</string>
+    <string name="book_nothing_selected">Seleziona almeno un ricordo per il PDF.</string>
+    <string name="book_error_space">Spazio insufficiente sul dispositivo. Libera un po\' di spazio e riprova.</string>
+    <string name="book_error_memory">Memoria insufficiente per le foto. Disattiva l\'opzione \"Includi foto\" oppure scegli un periodo più breve e riprova.</string>
+    <string name="book_error_generic">Impossibile creare il PDF. Riprova.</string>
+    <string name="book_error_save">Impossibile salvare il PDF nella posizione scelta.</string>
+    <string name="book_title_month">Il mio libro dei ricordi del mese</string>
+    <string name="book_title_year">Il mio libro dei ricordi dell\'anno</string>
+    <string name="pdf_page_footer">Pagina %1$d</string>
+    <plurals name="pdf_entry_count">
+        <item quantity="one">%d ricordo</item>
+        <item quantity="other">%d ricordi</item>
+    </plurals>
+    <string name="pdf_cover_footer">Creato su questo dispositivo con Bugün Ne Oldu? · Magic Lumos Software</string>
+    <string name="pdf_favorite">Preferito</string>
+    <plurals name="pdf_more_photos">
+        <item quantity="one">+%d altra foto nell\'app</item>
+        <item quantity="other">+%d altre foto nell\'app</item>
+    </plurals>
+    <plurals name="pdf_videos">
+        <item quantity="one">%d video</item>
+        <item quantity="other">%d video</item>
+    </plurals>
+    <plurals name="pdf_audios">
+        <item quantity="one">%d registrazione audio</item>
+        <item quantity="other">%d registrazioni audio</item>
+    </plurals>
+    <string name="pdf_media_note">Questo ricordo contiene anche %1$s (da guardare/ascoltare nell\'app).</string>
+    <string name="pdf_photo_missing">(Una foto non è stata trovata o non è stato possibile aprirla.)</string>
+
+    <!-- Fase 3: cloud -->
+    <string name="profile_section_cloud">Cloud e Premium</string>
+    <string name="cloud_title">Backup nel cloud</string>
+    <string name="profile_cloud_desc">Facoltativo; disattivato per impostazione predefinita</string>
+    <string name="cloud_not_configured_title">Il cloud non è attivo in questa versione</string>
+    <string name="cloud_not_configured_desc">L\'app continua a funzionare interamente sul tuo dispositivo. Per fare un backup puoi usare Gestione dati › Esporta.</string>
+    <string name="cloud_intro_title">Fai il backup dei tuoi ricordi nel cloud</string>
+    <string name="cloud_intro_body">Se lo attivi, le tue voci, foto, video e file audio, capsule del tempo ed eventi importanti vengono caricati sui server Google Firebase (regione Unione Europea). La connessione è crittografata e i dati sono conservati crittografati sul server; tuttavia non si tratta di crittografia end-to-end. Le bozze non vengono caricate. Puoi disattivarlo quando vuoi oppure eliminare il tuo account e tutti i dati nel cloud.</string>
+    <string name="cloud_consent">Accetto che i miei dati vengano caricati nel cloud come descritto sopra.</string>
+    <string name="cloud_enable">Accedi con Google e attiva il backup</string>
+    <string name="cloud_enabled_message">Backup nel cloud attivato</string>
+    <string name="cloud_signed_out_message">Sei uscito dall\'account. I ricordi sul dispositivo restano al loro posto.</string>
+    <string name="cloud_deleted_message">Il tuo account e i dati nel cloud sono stati eliminati. I ricordi sul dispositivo restano al loro posto.</string>
+    <string name="cloud_last_backup">Ultimo backup: %1$s</string>
+    <string name="cloud_last_backup_never">Nessun backup ancora</string>
+    <string name="cloud_pending_none">Nessuna modifica in attesa</string>
+    <plurals name="cloud_pending">
+        <item quantity="one">%1$d modifica in attesa di caricamento</item>
+        <item quantity="other">%1$d modifiche in attesa di caricamento</item>
+    </plurals>
+    <plurals name="cloud_conflicts_count">
+        <item quantity="one">Devi scegliere per %1$d voce</item>
+        <item quantity="other">Devi scegliere per %1$d voci</item>
+    </plurals>
+    <string name="cloud_sync_now">Esegui backup ora</string>
+    <string name="cloud_syncing">Backup in corso…</string>
+    <string name="cloud_section_account">Account</string>
+    <string name="cloud_plan_free">Piano gratuito</string>
+    <string name="cloud_plan_premium">Premium</string>
+    <string name="cloud_usage">Spazio cloud: %1$s / %2$s</string>
+    <string name="cloud_sign_out">Esci</string>
+    <string name="cloud_sign_out_message">Il backup nel cloud si disattiva. Il backup nel cloud e i ricordi sul dispositivo non vengono eliminati.</string>
+    <string name="cloud_delete_account">Elimina account</string>
+    <string name="cloud_delete_message">Tutte le tue voci, i file e l\'account nel cloud verranno eliminati definitivamente. Per sicurezza ti verrà chiesto di accedere di nuovo. I ricordi sul dispositivo non vengono eliminati. Se hai un abbonamento, devi annullarlo a parte da Google Play.</string>
+    <string name="cloud_delete_confirm">Elimina definitivamente</string>
+    <string name="cloud_auto_note_free">Con il piano gratuito il backup lo avvii tu con «Esegui backup ora». Il backup automatico e la sincronizzazione tra dispositivi sono inclusi in Premium.</string>
+    <string name="cloud_auto_note_premium">Premium: le modifiche vengono salvate automaticamente quando c\'è Wi-Fi o rete dati e la batteria non è scarica.</string>
+    <string name="cloud_error_network">Impossibile connettersi. Le modifiche non vanno perse: si riproverà quando torna la connessione.</string>
+    <string name="cloud_error_quota">Lo spazio cloud è pieno. I nuovi file non vengono caricati; non è stato eliminato nulla.</string>
+    <string name="cloud_error_recent_login">Per sicurezza devi accedere di nuovo.</string>
+    <string name="cloud_error_unknown">Qualcosa è andato storto. Riprova.</string>
+    <string name="cloud_conflicts_title">Conflitti</string>
+    <string name="cloud_conflicts_intro">Queste voci sono state modificate in modo diverso su due dispositivi. Nessuna è stata eliminata automaticamente: scegli tu quale tenere.</string>
+    <string name="cloud_conflicts_empty_title">Nessun conflitto</string>
+    <string name="cloud_conflicts_empty_desc">Tutte le tue voci sono allineate con il cloud.</string>
+    <string name="cloud_conflict_this_device">Su questo dispositivo</string>
+    <string name="cloud_conflict_other_device">Nel cloud (altro dispositivo)</string>
+    <string name="cloud_conflict_deleted">Eliminata in questa versione</string>
+    <string name="cloud_conflict_edited">Modificata: %1$s</string>
+    <string name="cloud_keep_mine">Tieni la mia</string>
+    <string name="cloud_keep_theirs">Tieni l\'altra</string>
+    <string name="cloud_keep_both">Tienile entrambe</string>
+    <string name="cloud_type_entry">Voce del diario</string>
+    <string name="cloud_type_capsule">Capsula del tempo</string>
+    <string name="cloud_type_event">Evento importante</string>
+    <string name="cloud_type_other">Categoria / collegamento</string>
+    <string name="cloud_untitled">Senza titolo</string>
+
+    <!-- Premium -->
+    <string name="premium_title">Premium</string>
+    <string name="profile_premium_desc">Backup automatico, riepiloghi IA e temi</string>
+    <string name="premium_headline">Porta i tuoi ricordi ancora più lontano</string>
+    <string name="premium_benefit_cloud">Backup automatico nel cloud e 50 GB di spazio</string>
+    <string name="premium_benefit_ai">Riepiloghi di periodi e anni con l\'IA, ricerca in linguaggio naturale, suggerimenti di titoli ed etichette (con il tuo consenso esplicito)</string>
+    <string name="premium_benefit_themes">Temi Premium</string>
+    <string name="premium_free_forever">Scrittura del diario, contenuti multimediali, calendario, ricerca, capsule, eventi, esportazione e tema classico restano sempre gratuiti.</string>
+    <string name="premium_section_plans">Piani</string>
+    <string name="premium_price_per">%1$s / %2$s</string>
+    <string name="premium_free_trial">Prova gratuita: %1$s</string>
+    <string name="premium_intro_price">%1$s per il periodo iniziale (%2$s)</string>
+    <string name="premium_renews_note">Si rinnova automaticamente a ogni periodo (%1$s). Puoi annullare quando vuoi da Google Play.</string>
+    <string name="premium_subscribe">Abbonati</string>
+    <string name="premium_restore">Ripristina acquisto</string>
+    <string name="premium_retry">Riprova</string>
+    <string name="premium_account_note">Per acquistare devi accedere con il tuo account Google, così l\'abbonamento viene riconosciuto anche su altri dispositivi. L\'accesso non attiva automaticamente il backup nel cloud.</string>
+    <string name="premium_account_signed_in">Account: %1$s</string>
+    <string name="premium_legal_note">I prezzi sono mostrati da Google Play in base al tuo paese e alla tua valuta. Pagamento e annullamento avvengono tramite Google Play.</string>
+    <string name="premium_not_configured_title">Premium non è disponibile in questa versione</string>
+    <string name="premium_not_configured_desc">Tutte le funzioni gratuite dell\'app continuano a funzionare su questo dispositivo.</string>
+    <string name="premium_no_offers_title">Al momento non è possibile offrire un abbonamento</string>
+    <string name="premium_no_offers_desc">Google Play non ha restituito alcun piano per questo account o paese. Puoi riprovare più tardi.</string>
+    <string name="premium_pending_title">Pagamento in attesa</string>
+    <string name="premium_pending_desc">Premium si attiverà da solo quando il pagamento sarà completato. Nel frattempo non viene considerato alcun addebito.</string>
+    <string name="premium_on_hold_title">Abbonamento sospeso</string>
+    <string name="premium_on_hold_desc">Premium è stato sospeso perché non è stato possibile ricevere il pagamento. Quando aggiorni il metodo di pagamento su Google Play riprende da dove si era fermato. I tuoi dati non vengono eliminati.</string>
+    <string name="premium_active_title">Premium attivo</string>
+    <string name="premium_grace">Pagamento non riuscito: aggiorna il metodo di pagamento su Google Play. Nel frattempo Premium resta attivo.</string>
+    <string name="premium_canceled_until">Annullato. Premium resta attivo fino al %1$s.</string>
+    <string name="premium_renews_on">Si rinnova il %1$s.</string>
+    <string name="premium_end_note">Anche se Premium termina, nessun ricordo viene eliminato o bloccato; si disattivano solo le funzioni Premium.</string>
+    <string name="premium_manage">Gestisci l\'abbonamento su Google Play</string>
+    <string name="premium_success">Premium attivato. Grazie!</string>
+    <string name="premium_canceled">Acquisto annullato. Non è stato addebitato nulla.</string>
+    <string name="premium_nothing_to_restore">Nessun abbonamento da ripristinare su questo account Google.</string>
+    <string name="premium_error_sign_in">Per acquistare devi accedere con un account Google.</string>
+    <string name="premium_error_billing_unavailable">Il servizio di pagamento di Google Play non è disponibile su questo dispositivo.</string>
+    <string name="premium_error_network">Impossibile connettersi. Controlla la connessione a Internet e riprova.</string>
+    <string name="premium_error_other_account">Questo abbonamento è collegato a un altro account. Puoi accedere con quell\'account.</string>
+    <string name="premium_error_not_active">L\'abbonamento non è attivo al momento (scaduto, sospeso o rimborsato).</string>
+    <string name="premium_error_unknown">Impossibile verificare l\'acquisto. Se ti è stato addebitato qualcosa, riprova con \"Ripristina acquisto\".</string>
+    <plurals name="period_days"><item quantity="one">%d giorno</item><item quantity="other">%d giorni</item></plurals>
+    <plurals name="period_weeks"><item quantity="one">%d settimana</item><item quantity="other">%d settimane</item></plurals>
+    <plurals name="period_months"><item quantity="one">%d mese</item><item quantity="other">%d mesi</item></plurals>
+    <plurals name="period_years"><item quantity="one">%d anno</item><item quantity="other">%d anni</item></plurals>
+
+    <!-- Assistente IA -->
+    <string name="ai_title">Assistente IA</string>
+    <string name="profile_ai_desc">Riepilogo del periodo, riepilogo dell\'anno, ricerca in linguaggio naturale</string>
+    <string name="ai_intro">Crea un riepilogo delle voci del periodo che scegli oppure cerca in linguaggio naturale. Ogni suggerimento rimanda alle voci su cui si basa.</string>
+    <string name="ai_disclaimer">L\'IA può sbagliare. Non fa diagnosi e non fornisce valutazioni psicologiche, mediche, legali o finanziarie. I risultati non vengono salvati automaticamente.</string>
+    <string name="ai_not_configured">Le funzioni di IA non sono disponibili in questa versione. Il resto dell\'app funziona normalmente.</string>
+    <string name="ai_need_premium">Le funzioni di IA sono disponibili con Premium e dopo l\'accesso con un account Google.</string>
+    <string name="ai_open_premium">Scopri Premium</string>
+    <string name="ai_consent_title">Scegli quali dati possono essere inviati all\'IA</string>
+    <string name="ai_consent_body">Quando usi una funzione di IA, delle voci del periodo scelto vengono inoltrati al fornitore di intelligenza artificiale (Anthropic), tramite il nostro server, solo i campi che autorizzi qui sotto. Foto, video e registrazioni audio non vengono mai inviati. Puoi revocare il consenso in qualsiasi momento. Maggiori dettagli nella sezione Privacy.</string>
+    <string name="ai_type_title">Titoli</string>
+    <string name="ai_type_text">Testi del diario</string>
+    <string name="ai_type_mood">Umori scelti</string>
+    <string name="ai_type_title_short">titolo</string>
+    <string name="ai_type_text_short">testo</string>
+    <string name="ai_type_mood_short">umore</string>
+    <string name="ai_consent_accept">Autorizzo quelli selezionati</string>
+    <string name="ai_consent_given">Inviabili all\'IA: %1$s</string>
+    <string name="ai_consent_revoke">Revoca il consenso</string>
+    <string name="ai_section_summary">Riepiloghi</string>
+    <string name="ai_period_week">Ultimi 7 giorni</string>
+    <string name="ai_period_month">Questo mese</string>
+    <string name="ai_period_quarter">Ultimi 3 mesi</string>
+    <string name="ai_year">Anno %1$d</string>
+    <string name="ai_section_search">Cerca in linguaggio naturale</string>
+    <string name="ai_search_hint">Ad es. “i giorni in cui sono andato al mare”</string>
+    <string name="ai_search_button">Cerca con l\'IA</string>
+    <string name="ai_working">Preparazione…</string>
+    <string name="ai_cancel">Annulla</string>
+    <string name="ai_generated_label">Generato dall\'IA</string>
+    <plurals name="ai_used_entries"><item quantity="one">%d voce utilizzata.</item><item quantity="other">%d voci utilizzate.</item></plurals>
+    <string name="ai_truncated">A causa dei limiti, alcune voci sono state accorciate.</string>
+    <string name="ai_remaining">Rimanenti questo mese: %1$d.</string>
+    <string name="ai_review_note">Controlla il risultato; se vedi un\'informazione che non è nelle tue voci, ignorala.</string>
+    <string name="ai_source_cd">Voce di origine: %1$s. Tocca per aprirla.</string>
+    <string name="ai_result_empty">Non è stato possibile creare un riepilogo basato sulle fonti per questo periodo.</string>
+    <string name="ai_search_empty">Nessuna voce corrisponde a questa ricerca.</string>
+    <string name="ai_copy">Copia</string>
+    <string name="ai_edit_save">Modifica e salva</string>
+    <string name="ai_discard">Chiudi</string>
+    <string name="ai_save_note">Modifica il testo come preferisci. Quando lo salvi, diventa una nuova voce con la data di oggi.</string>
+    <string name="ai_save_field_title">Titolo</string>
+    <string name="ai_save_field_text">Testo</string>
+    <string name="ai_save">Salva</string>
+    <string name="ai_saved">Salvato come voce.</string>
+    <string name="ai_save_title_period">Riepilogo del periodo</string>
+    <string name="ai_save_title_year">Riepilogo dell\'anno</string>
+    <string name="ai_no_data">Per questa selezione non ci sono voci da inviare. L\'IA non genera contenuti da dati vuoti.</string>
+    <string name="ai_quota">Hai esaurito l\'uso dell\'IA per questo mese. Si rinnova il mese prossimo.</string>
+    <string name="ai_timeout">La risposta ha richiesto troppo tempo. Riprova con un periodo più breve.</string>
+    <string name="ai_network">Impossibile connettersi. Controlla la connessione a Internet.</string>
+    <string name="ai_refused">L\'IA non ha risposto a questa richiesta. Puoi provare un altro periodo o un\'altra ricerca.</string>
+    <string name="ai_unavailable">L\'IA non è disponibile al momento. Il resto dell\'app funziona normalmente.</string>
+    <string name="ai_editor_titles">Suggerisci titolo con l\'IA</string>
+    <string name="ai_editor_spelling">Controllo ortografico con l\'IA</string>
+    <string name="ai_editor_titles_title">Titoli suggeriti</string>
+    <string name="ai_editor_spelling_title">Correzioni suggerite</string>
+    <string name="ai_editor_apply">Applica</string>
+    <string name="ai_editor_none">Nessun suggerimento.</string>
+
+    <!-- Temi -->
+    <string name="theme_title">Tema</string>
+    <string name="profile_theme_desc">Tema classico gratuito; gli altri con Premium</string>
+    <string name="theme_note">Il tema classico è sempre gratuito. Se Premium termina, la tua scelta viene conservata e l\'app torna al tema classico; nessun dato viene toccato.</string>
+    <string name="theme_classic">Classico</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_forest">Foresta</string>
+    <string name="theme_sunset">Tramonto</string>
+    <string name="theme_rose">Rosa</string>
+    <string name="theme_free">Gratis</string>
+    <string name="theme_premium">Premium</string>
+    <string name="theme_locked_cd">Si sblocca con Premium</string>
+
+    <string name="privacy_h7">Backup nel cloud (facoltativo)</string>
+    <string name="privacy_p7">Se lo attivi, accedi con il tuo account Google e le tue voci, insieme ai contenuti multimediali, vengono conservate su Google Firebase (regione UE) in modo accessibile solo al tuo account. La connessione è crittografata. Disattivare il cloud o uscire dall\'account non tocca i dati sul dispositivo. Quando elimini l\'account, vengono eliminati anche tutti i tuoi dati nel cloud.</string>
+    <string name="privacy_h8">Funzioni di IA (facoltative)</string>
+    <string name="privacy_p8">L\'IA funziona solo quando sei tu ad avviare una funzione e solo con i tipi di dati che hai autorizzato (titolo, testo, umore). Le voci selezionate vengono inoltrate tramite il nostro server al fornitore di intelligenza artificiale Anthropic; i contenuti multimediali non vengono inviati. I risultati dell\'IA sono etichettati, non vengono salvati automaticamente e non fanno diagnosi. Puoi revocare il consenso dalla schermata Assistente IA.</string>
+    <string name="privacy_h9">Pagamenti</string>
+    <string name="privacy_p9">I pagamenti Premium sono elaborati da Google Play; i dati della tua carta non arrivano a noi. Per collegare l\'abbonamento al tuo account non si usa il tuo ID dell\'account Google, ma un\'impronta unidirezionale derivata da esso.</string>
+    <string name="privacy_legal_note">Questo testo ha scopo informativo; per l\'informativa dettagliata ai sensi di KVKK e GDPR consulta l\'informativa sulla privacy pubblicata.</string>
+    <string name="privacy_telemetry_title">Dati di utilizzo</string>
+    <string name="privacy_analytics">Statistiche di utilizzo anonime</string>
+    <string name="privacy_analytics_desc">Conta quali funzioni vengono usate; non invia contenuti.</string>
+    <string name="privacy_crash">Report sugli arresti anomali</string>
+    <string name="privacy_crash_desc">Se l\'app si arresta in modo anomalo, invia la traccia tecnica dell\'errore; non invia contenuti.</string>
+    <string name="privacy_telemetry_unavailable">In questa versione non vengono raccolti dati di utilizzo.</string>
+
+    <string name="backup_err_not_backup">Questo file non è un backup di Bugün Ne Oldu?.</string>
+    <string name="backup_err_newer">Questo backup è stato creato con una versione più recente dell\'app. Aggiorna l\'app.</string>
+    <string name="backup_err_no_space">Il backup non entra nello spazio libero del dispositivo. Libera un po\' di spazio e riprova.</string>
+    <string name="backup_err_corrupt">Il file di backup è danneggiato o incompleto. I tuoi dati attuali non sono stati toccati.</string>
+
+    <plurals name="lock_wrong_pin"><item quantity="one">PIN errato. Tentativi rimasti: %d.</item><item quantity="many">PIN errato. Tentativi rimasti: %d.</item><item quantity="other">PIN errato. Tentativi rimasti: %d.</item></plurals>
+    <string name="period_unit_day">giorno</string>
+    <string name="period_unit_week">settimana</string>
+    <string name="period_unit_month">mese</string>
+    <string name="period_unit_year">anno</string>
+</resources>

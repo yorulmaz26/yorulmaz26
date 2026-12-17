@@ -12,10 +12,10 @@ object MediaFormats {
         return if (h > 0) String.format(Locale.ROOT, "%d:%02d:%02d", h, m, s) else String.format(Locale.ROOT, "%d:%02d", m, s)
     }
 
-    /** Türkçe ondalık ayırıcıyla: 1_572_864 → "1,5 MB". */
-    fun size(bytes: Long?): String {
+    /** Cihaz dilinin ondalık ayırıcısıyla: 1_572_864 → "1,5 MB" (tr) / "1.5 MB" (en). */
+    fun size(bytes: Long?, locale: Locale = Locale.getDefault()): String {
         val b = (bytes ?: 0L).coerceAtLeast(0L).toDouble()
-        val tr = Locale.forLanguageTag("tr-TR")
+        val tr = locale
         return when {
             b >= 1024.0 * 1024 * 1024 -> String.format(tr, "%.1f GB", b / (1024.0 * 1024 * 1024))
             b >= 1024.0 * 1024 -> String.format(tr, "%.1f MB", b / (1024.0 * 1024))

@@ -187,7 +187,7 @@ private fun InfoCard(title: Int, desc: Int) {
 private fun OfferCard(offer: PremiumOffer, busy: Boolean, onBuy: () -> Unit) {
     AppCard {
         Text(
-            stringResource(R.string.premium_price_per, offer.formattedPrice, periodLabel(offer.billingPeriod)),
+            stringResource(R.string.premium_price_per, offer.formattedPrice, periodLabel(offer.billingPeriod, bareWhenOne = true)),
             style = MaterialTheme.typography.titleMedium,
         )
         offer.freeTrialPeriod?.let {
@@ -237,16 +237,20 @@ private fun ActiveCard(s: PremiumState, onManage: () -> Unit) {
     }
 }
 
-/** ISO-8601 süreyi ("P1M", "P1Y", "P1W", "P3D") yerelleştirilmiş metne çevirir. */
+/**
+ * ISO-8601 süreyi ("P1M", "P1Y", "P1W", "P3D") yerelleştirilmiş metne çevirir.
+ * [bareWhenOne] true ise tek birimlik süre sayısız yazılır ("₺49,99 / ay"); aksi halde sayıyla ("1 ay").
+ */
 @Composable
-private fun periodLabel(iso: String): String {
+private fun periodLabel(iso: String, bareWhenOne: Boolean = false): String {
     val p = runCatching { Period.parse(iso) }.getOrNull() ?: return iso
-    return when {
-        p.years > 0 -> pluralStringResource(R.plurals.period_years, p.years, p.years)
-        p.months > 0 -> pluralStringResource(R.plurals.period_months, p.months, p.months)
-        p.days % 7 == 0 && p.days > 0 -> pluralStringResource(R.plurals.period_weeks, p.days / 7, p.days / 7)
-        else -> pluralStringResource(R.plurals.period_days, p.days, p.days)
+    val (count, plural, unit) = when {
+        p.years > 0 -> Triple(p.years, R.plurals.period_years, R.string.period_unit_year)
+        p.months > 0 -> Triple(p.months, R.plurals.period_months, R.string.period_unit_month)
+        p.days % 7 == 0 && p.days > 0 -> Triple(p.days / 7, R.plurals.period_weeks, R.string.period_unit_week)
+        else -> Triple(p.days, R.plurals.period_days, R.string.period_unit_day)
     }
+    return if (bareWhenOne && count == 1) stringResource(unit) else pluralStringResource(plural, count, count)
 }
 
 private fun phaseMessage(p: PremiumPhase): Int? = when (p) {

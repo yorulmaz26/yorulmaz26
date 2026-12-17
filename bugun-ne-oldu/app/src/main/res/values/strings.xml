@@ -141,7 +141,6 @@
     <!-- Kilit -->
     <string name="lock_enter_pin">Devam etmek için PIN\'ini gir</string>
     <string name="lock_unlock">Kilidi aç</string>
-    <string name="lock_wrong_pin">Hatalı PIN. %1$d deneme hakkın kaldı.</string>
     <string name="lock_wrong_pin_simple">PIN hatalı.</string>
     <string name="lock_locked_out">Çok fazla hatalı deneme. %1$d saniye sonra tekrar dene.</string>
     <string name="lock_use_biometric">Biyometrik doğrulama kullan</string>
@@ -569,7 +568,7 @@
     <string name="premium_price_per">%1$s / %2$s</string>
     <string name="premium_free_trial">%1$s ücretsiz deneme</string>
     <string name="premium_intro_price">İlk %2$s için %1$s</string>
-    <string name="premium_renews_note">Her %1$s otomatik yenilenir. İstediğin zaman Google Play\'den iptal edebilirsin.</string>
+    <string name="premium_renews_note">Dönem süresi %1$s; otomatik yenilenir. İstediğin zaman Google Play\'den iptal edebilirsin.</string>
     <string name="premium_subscribe">Abone ol</string>
     <string name="premium_restore">Satın alımı geri yükle</string>
     <string name="premium_retry">Tekrar dene</string>
@@ -600,9 +599,9 @@
     <string name="premium_error_not_active">Abonelik şu anda etkin değil (süresi dolmuş, askıda veya iade edilmiş).</string>
     <string name="premium_error_unknown">Satın alma doğrulanamadı. Bir ücret alındıysa \"Satın alımı geri yükle\" ile tekrar dene.</string>
     <plurals name="period_days"><item quantity="one">%d gün</item><item quantity="other">%d gün</item></plurals>
-    <plurals name="period_weeks"><item quantity="one">hafta</item><item quantity="other">%d hafta</item></plurals>
-    <plurals name="period_months"><item quantity="one">ay</item><item quantity="other">%d ay</item></plurals>
-    <plurals name="period_years"><item quantity="one">yıl</item><item quantity="other">%d yıl</item></plurals>
+    <plurals name="period_weeks"><item quantity="one">%d hafta</item><item quantity="other">%d hafta</item></plurals>
+    <plurals name="period_months"><item quantity="one">%d ay</item><item quantity="other">%d ay</item></plurals>
+    <plurals name="period_years"><item quantity="one">%d yıl</item><item quantity="other">%d yıl</item></plurals>
 
     <!-- AI asistanı -->
     <string name="ai_title">AI asistanı</string>
@@ -695,4 +694,10 @@
     <string name="backup_err_newer">Bu yedek uygulamanın daha yeni bir sürümüyle oluşturulmuş. Lütfen uygulamayı güncelle.</string>
     <string name="backup_err_no_space">Yedek, cihazdaki boş alana sığmıyor. Biraz yer açıp tekrar dene.</string>
     <string name="backup_err_corrupt">Yedek dosyası bozuk veya eksik. Mevcut verilerine dokunulmadı.</string>
+
+    <plurals name="lock_wrong_pin"><item quantity="one">Hatalı PIN. %d deneme hakkın kaldı.</item><item quantity="other">Hatalı PIN. %d deneme hakkın kaldı.</item></plurals>
+    <string name="period_unit_day">gün</string>
+    <string name="period_unit_week">hafta</string>
+    <string name="period_unit_month">ay</string>
+    <string name="period_unit_year">yıl</string>
 </resources>
