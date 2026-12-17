@@ -1,6 +1,7 @@
 # Sürümler: aynı repodaki Kuaförüm Cepte projesinde CI'da birlikte derlendiği doğrulanmış araç zinciri
 # (AGP 8.13 · Kotlin 2.2 · KSP 2.3 · Hilt 2.57 · Compose BOM 2025.10) + Google Maven'daki kararlı AndroidX sürümleri.
 [versions]
+exifinterface = "1.4.1"
 agp = "8.13.0"
 kotlin = "2.2.21"
 ksp = "2.3.2"
@@ -30,6 +31,7 @@ espresso = "3.7.0"
 workTesting = "2.10.5"
 
 [libraries]
+androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "exifinterface" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "splashscreen" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }

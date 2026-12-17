@@ -54,6 +54,7 @@ import com.magiclumos.bugunneoldu.ui.home.HomeScreen
 import com.magiclumos.bugunneoldu.ui.lock.LockSetupScreen
 import com.magiclumos.bugunneoldu.ui.memories.MemoriesScreen
 import com.magiclumos.bugunneoldu.ui.stats.StatsScreen
+import com.magiclumos.bugunneoldu.ui.book.MemoryBookScreen
 import com.magiclumos.bugunneoldu.ui.profile.AboutScreen
 import com.magiclumos.bugunneoldu.ui.profile.DataManagementScreen
 import com.magiclumos.bugunneoldu.ui.profile.PrivacyScreen
@@ -139,6 +140,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onNewEntry = { navController.navigate(EditorRoute()) },
                     onOpenCapsules = { navController.navigate(CapsulesRoute) },
                     onOpenEvent = { navController.navigate(EventDetailRoute(it)) },
+                    onOpenBook = { navController.navigate(MemoryBookRoute) },
                 )
             }
             composable<ProfileRoute> {
@@ -148,6 +150,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenPrivacy = { navController.navigate(PrivacyRoute) },
                     onOpenAbout = { navController.navigate(AboutRoute) },
                     onOpenStats = { navController.navigate(StatsRoute) },
+                    onOpenBook = { navController.navigate(MemoryBookRoute) },
                 )
             }
             composable<EditorRoute> {
@@ -227,6 +230,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
             composable<PrivacyRoute> { PrivacyScreen(onBack = { navController.popBackStack() }) }
             composable<AboutRoute> { AboutScreen(onBack = { navController.popBackStack() }) }
             composable<StatsRoute> { StatsScreen(onBack = { navController.popBackStack() }) }
+            composable<MemoryBookRoute> { MemoryBookScreen(onBack = { navController.popBackStack() }) }
         }
     }
 }

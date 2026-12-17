@@ -52,6 +52,14 @@ class MediaFileStore @Inject constructor(
     val tempDir: File
         get() = File(context.cacheDir, TEMP_DIR).apply { mkdirs() }
 
+    /** Paylaşım/kaydetme için üretilen PDF'lerin geçici klasörü (yalnızca bu klasör FileProvider ile açılır). */
+    val exportsDir: File
+        get() = File(context.cacheDir, EXPORTS_DIR).apply { mkdirs() }
+
+    fun clearExports() {
+        exportsDir.listFiles()?.forEach { it.delete() }
+    }
+
     fun fileFor(localPath: String): File = File(mediaDir, File(localPath).name)
 
     /** Seçilen içeriği kopyalar. Yer yoksa veya resim değilse hata fırlatır. */
@@ -220,7 +228,8 @@ class MediaFileStore @Inject constructor(
 
     companion object {
         const val DIR = "media"
-        private const val TEMP_DIR = "media-temp"
+        const val EXPORTS_DIR = "exports"
+        const val TEMP_DIR = "media-temp"
         private const val SAFETY_MARGIN = 50L * 1024 * 1024
         private const val THUMB_SIZE = 512
 

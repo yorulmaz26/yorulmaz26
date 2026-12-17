@@ -15,6 +15,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object PrivacyRoute
 @Serializable data object AboutRoute
 @Serializable data object StatsRoute
+@Serializable data object MemoryBookRoute
 @Serializable data object DataManagementRoute
 @Serializable data object LockSetupRoute
 

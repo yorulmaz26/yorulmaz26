@@ -24,6 +24,7 @@ import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Shield
@@ -84,6 +85,7 @@ fun ProfileScreen(
     onOpenPrivacy: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenBook: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
@@ -209,6 +211,8 @@ fun ProfileScreen(
             item {
                 AppCard(contentPadding = 0.dp) {
                     NavRow(Icons.Outlined.BarChart, stringResource(R.string.stats_title), stringResource(R.string.profile_stats_desc), onOpenStats)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    NavRow(Icons.Outlined.PictureAsPdf, stringResource(R.string.book_title), stringResource(R.string.profile_book_desc), onOpenBook)
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     NavRow(Icons.Outlined.Storage, stringResource(R.string.data_title), stringResource(R.string.profile_data_desc), onOpenData)
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

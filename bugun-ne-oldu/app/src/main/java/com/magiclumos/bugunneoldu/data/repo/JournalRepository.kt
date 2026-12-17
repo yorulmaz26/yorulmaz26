@@ -295,6 +295,7 @@ class JournalRepository @Inject constructor(
         }
         mediaStore.deleteAll()
         mediaStore.clearTemp()
+        mediaStore.clearExports()
         preMigrationBackup.deleteAll()
     }
 

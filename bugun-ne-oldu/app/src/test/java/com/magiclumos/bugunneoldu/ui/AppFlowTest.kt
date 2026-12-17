@@ -196,6 +196,14 @@ class AppFlowTest {
         node("Kahvaltı").assertExists()
         node("Fotoğraflı").performClick()
 
+        // 5b) Anı kitabı (PDF): dönem seçimi ve anı listesi. (PDF yazımı cihaz testinde doğrulanır.)
+        compose.onNodeWithContentDescription("Anı kitabı oluştur (PDF)").performClick()
+        waitForText("Seçilen anılar")
+        waitForText("anı ile PDF oluştur")
+        shot("05b_memory_book")
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
+        waitForText("Kahvaltı")
+
         // 6) Takvim: bugün seçili, kayıt listeleniyor.
         node("Takvim").performClick()
         waitForText("Deniz kenarında yürüyüş")

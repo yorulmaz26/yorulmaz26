@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material.icons.outlined.HourglassTop
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
@@ -74,6 +75,7 @@ fun MemoriesScreen(
     onOpenEntry: (String) -> Unit,
     onNewEntry: () -> Unit,
     onOpenCapsules: () -> Unit,
+    onOpenBook: () -> Unit,
     onOpenEvent: (String) -> Unit,
     viewModel: MemoriesViewModel = hiltViewModel(),
 ) {
@@ -88,6 +90,9 @@ fun MemoriesScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.nav_memories)) },
                 actions = {
+                    IconButton(onClick = onOpenBook) {
+                        Icon(Icons.Outlined.PictureAsPdf, contentDescription = stringResource(R.string.cd_open_book))
+                    }
                     IconButton(onClick = onOpenCapsules) {
                         Icon(Icons.Outlined.HourglassTop, contentDescription = stringResource(R.string.cd_open_capsules))
                     }

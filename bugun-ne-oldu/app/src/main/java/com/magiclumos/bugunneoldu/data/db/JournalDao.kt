@@ -80,7 +80,7 @@ interface JournalDao {
     @Query(
         """
         SELECT * FROM journal_entries WHERE entryDate BETWEEN :from AND :to
-          AND (:favoritesOnly = 0 OR isFavorite = 1)
+          AND isDraft = 0 AND (:favoritesOnly = 0 OR isFavorite = 1)
         ORDER BY entryDate ASC, createdAt ASC
         """,
     )
