@@ -291,6 +291,8 @@ class FirebaseCloudServices(private val context: Context) : CloudServices {
                     when (e.message) {
                         "requires_recent_login" -> CloudException.Kind.RECENT_LOGIN
                         "token_owned_by_other_account" -> CloudException.Kind.OWNED_BY_OTHER_ACCOUNT
+                        "refused" -> CloudException.Kind.REFUSED
+                        "no_data" -> CloudException.Kind.NO_DATA
                         else -> CloudException.Kind.INVALID
                     }
                 else -> CloudException.Kind.UNKNOWN

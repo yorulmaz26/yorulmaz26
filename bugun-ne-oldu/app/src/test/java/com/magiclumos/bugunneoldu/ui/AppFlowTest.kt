@@ -244,6 +244,14 @@ class AppFlowTest {
         shot("07e_premium_not_configured")
         compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
         waitForText("Veri yönetimi")
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst()
+            .performScrollToNode(androidx.compose.ui.test.hasText("AI asistanı"))
+        node("AI asistanı").performClick()
+        waitForText("AI özellikleri bu sürümde kullanılamıyor", 5_000)
+        compose.onAllNodes(androidx.compose.ui.test.hasText("Tanı koymaz", substring = true)).onFirst().assertExists()
+        shot("07f_ai_not_configured")
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
+        waitForText("Veri yönetimi")
 
         // 8) Kilit: etkinleştir, arka plana geçince kilitlenir, PIN ile açılır.
         runBlocking { lock.enable("2468") }
@@ -256,6 +264,8 @@ class AppFlowTest {
         waitForText("Hatalı PIN", 10_000)
         "2468".forEach { node(it.toString()).performClick() }
         node("Kilidi aç").performClick()
-        waitForText("Günlük hatırlatma", 10_000)
+        // Kilitliyken içerik gizlenir; profil içeriğinin geri gelmesi kilidin açıldığını gösterir.
+        waitForText("Veri yönetimi", 10_000)
+        check(compose.onAllNodesWithText("Kilidi aç").fetchSemanticsNodes().isEmpty()) { "kilit ekranı kapanmalı" }
     }
 }

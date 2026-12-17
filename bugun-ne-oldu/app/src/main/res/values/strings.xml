@@ -603,4 +603,64 @@
     <plurals name="period_weeks"><item quantity="one">hafta</item><item quantity="other">%d hafta</item></plurals>
     <plurals name="period_months"><item quantity="one">ay</item><item quantity="other">%d ay</item></plurals>
     <plurals name="period_years"><item quantity="one">yıl</item><item quantity="other">%d yıl</item></plurals>
+
+    <!-- AI asistanı -->
+    <string name="ai_title">AI asistanı</string>
+    <string name="profile_ai_desc">Dönem özeti, yıl özeti, doğal dille arama</string>
+    <string name="ai_intro">Seçtiğin dönemdeki kayıtlarından özet çıkarır ya da doğal dille arama yapar. Her öneri, dayandığı kayıtlara bağlantı verir.</string>
+    <string name="ai_disclaimer">AI hata yapabilir. Tanı koymaz; ruh sağlığı, tıbbi, hukuki veya mali değerlendirme yapmaz. Sonuçlar otomatik kaydedilmez.</string>
+    <string name="ai_not_configured">AI özellikleri bu sürümde kullanılamıyor. Uygulamanın geri kalanı normal çalışır.</string>
+    <string name="ai_need_premium">AI özellikleri Premium ile ve Google hesabıyla giriş yapınca kullanılabilir.</string>
+    <string name="ai_open_premium">Premium\'u incele</string>
+    <string name="ai_consent_title">Hangi verilerin AI\'a gönderilebileceğini seç</string>
+    <string name="ai_consent_body">Bir AI özelliğini çalıştırdığında, seçtiğin dönemdeki kayıtların yalnızca aşağıda izin verdiğin alanları, sunucumuz üzerinden yapay zekâ sağlayıcısına (Anthropic) iletilir. Fotoğraf, video ve ses kayıtları asla gönderilmez. İzni dilediğin an geri alabilirsin. Ayrıntılar Gizlilik bölümünde.</string>
+    <string name="ai_type_title">Başlıklar</string>
+    <string name="ai_type_text">Günlük metinleri</string>
+    <string name="ai_type_mood">Ruh hâli seçimleri</string>
+    <string name="ai_type_title_short">başlık</string>
+    <string name="ai_type_text_short">metin</string>
+    <string name="ai_type_mood_short">ruh hâli</string>
+    <string name="ai_consent_accept">Seçtiklerime izin veriyorum</string>
+    <string name="ai_consent_given">AI\'a gönderilebilenler: %1$s</string>
+    <string name="ai_consent_revoke">İzni geri al</string>
+    <string name="ai_section_summary">Özetler</string>
+    <string name="ai_period_week">Son 7 gün</string>
+    <string name="ai_period_month">Bu ay</string>
+    <string name="ai_period_quarter">Son 3 ay</string>
+    <string name="ai_year">%1$d yılı</string>
+    <string name="ai_section_search">Doğal dille ara</string>
+    <string name="ai_search_hint">Ör. “denize gittiğim günler”</string>
+    <string name="ai_search_button">AI ile ara</string>
+    <string name="ai_working">Hazırlanıyor…</string>
+    <string name="ai_cancel">İptal</string>
+    <string name="ai_generated_label">AI tarafından oluşturuldu</string>
+    <plurals name="ai_used_entries"><item quantity="one">%d kayıt kullanıldı.</item><item quantity="other">%d kayıt kullanıldı.</item></plurals>
+    <string name="ai_truncated">Sınırlar nedeniyle bazı kayıtlar kısaltıldı.</string>
+    <string name="ai_remaining">Bu ay kalan: %1$d.</string>
+    <string name="ai_review_note">Lütfen gözden geçir; kayıtlarında olmayan bir bilgi görürsen dikkate alma.</string>
+    <string name="ai_source_cd">Kaynak kayıt: %1$s. Açmak için dokun.</string>
+    <string name="ai_result_empty">Bu dönem için kaynağa dayalı bir özet çıkarılamadı.</string>
+    <string name="ai_search_empty">Bu aramaya uyan kayıt bulunamadı.</string>
+    <string name="ai_copy">Kopyala</string>
+    <string name="ai_edit_save">Düzenle ve kaydet</string>
+    <string name="ai_discard">Kapat</string>
+    <string name="ai_save_note">Metni dilediğin gibi düzenle. Kaydettiğinde bugünün tarihiyle yeni bir kayıt olur.</string>
+    <string name="ai_save_field_title">Başlık</string>
+    <string name="ai_save_field_text">Metin</string>
+    <string name="ai_save">Kaydet</string>
+    <string name="ai_saved">Kayıt olarak kaydedildi.</string>
+    <string name="ai_save_title_period">Dönem özeti</string>
+    <string name="ai_save_title_year">Yıl özeti</string>
+    <string name="ai_no_data">Bu seçim için gönderilebilecek kayıt yok. AI boş veriden içerik üretmez.</string>
+    <string name="ai_quota">Bu ayki AI kullanım hakkın doldu. Gelecek ay yenilenir.</string>
+    <string name="ai_timeout">Yanıt çok uzun sürdü. Daha kısa bir dönemle tekrar dene.</string>
+    <string name="ai_network">Bağlantı kurulamadı. İnternetini kontrol et.</string>
+    <string name="ai_refused">AI bu isteği yanıtlamadı. Farklı bir dönem veya arama deneyebilirsin.</string>
+    <string name="ai_unavailable">AI şu anda kullanılamıyor. Uygulamanın geri kalanı normal çalışır.</string>
+    <string name="ai_editor_titles">AI ile başlık öner</string>
+    <string name="ai_editor_spelling">AI ile yazım denetimi</string>
+    <string name="ai_editor_titles_title">Başlık önerileri</string>
+    <string name="ai_editor_spelling_title">Yazım önerileri</string>
+    <string name="ai_editor_apply">Uygula</string>
+    <string name="ai_editor_none">Öneri yok.</string>
 </resources>

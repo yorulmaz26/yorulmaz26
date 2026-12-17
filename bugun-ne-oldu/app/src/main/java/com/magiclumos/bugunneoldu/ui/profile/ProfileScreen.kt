@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.WorkspacePremium
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
@@ -90,6 +91,7 @@ fun ProfileScreen(
     onOpenBook: () -> Unit,
     onOpenCloud: () -> Unit = {},
     onOpenPremium: () -> Unit = {},
+    onOpenAi: () -> Unit = {},
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
@@ -217,6 +219,8 @@ fun ProfileScreen(
                     NavRow(Icons.Outlined.Cloud, stringResource(R.string.cloud_title), stringResource(R.string.profile_cloud_desc), onOpenCloud)
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     NavRow(Icons.Outlined.WorkspacePremium, stringResource(R.string.premium_title), stringResource(R.string.profile_premium_desc), onOpenPremium)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    NavRow(Icons.Outlined.AutoAwesome, stringResource(R.string.ai_title), stringResource(R.string.profile_ai_desc), onOpenAi)
                 }
             }
             item { SectionTitle(stringResource(R.string.profile_section_data)) }

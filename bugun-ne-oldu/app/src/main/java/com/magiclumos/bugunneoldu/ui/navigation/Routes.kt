@@ -32,3 +32,4 @@ import kotlinx.serialization.Serializable
 @Serializable data object CloudRoute
 @Serializable data object ConflictsRoute
 @Serializable data object PremiumRoute
+@Serializable data object AiRoute

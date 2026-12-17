@@ -12,6 +12,7 @@ import com.magiclumos.bugunneoldu.domain.AudioClip
 import com.magiclumos.bugunneoldu.domain.VideoClip
 import com.magiclumos.bugunneoldu.core.text.MediaFormats
 import com.magiclumos.bugunneoldu.ui.media.VideoThumb
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.ui.text.style.TextAlign
 import com.magiclumos.bugunneoldu.ui.media.rememberAudioPlayback
@@ -116,8 +117,12 @@ fun EditorScreen(
     onSaved: (String) -> Unit,
     onOpenVideo: (String) -> Unit,
     viewModel: EditorViewModel = hiltViewModel(),
+    aiViewModel: com.magiclumos.bugunneoldu.ui.ai.EditorAiViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val aiAvailable by aiViewModel.available.collectAsStateWithLifecycle()
+    val aiState by aiViewModel.state.collectAsStateWithLifecycle()
+    var aiMenu by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
     val suppressLock = LocalLockSuppressor.current
@@ -162,6 +167,22 @@ fun EditorScreen(
         viewModel.addVideo(uri)
     }
 
+    if (aiState.task != null) {
+        EditorAiDialog(
+            state = aiState,
+            onApply = { suggestion ->
+                when (aiState.task) {
+                    com.magiclumos.bugunneoldu.data.ai.AiTask.TITLES ->
+                        com.magiclumos.bugunneoldu.ui.ai.EditorAiViewModel.titleOf(suggestion)?.let(viewModel::onTitleChange)
+                    else ->
+                        com.magiclumos.bugunneoldu.ui.ai.EditorAiViewModel.applySpelling(state.content, suggestion)?.let(viewModel::onContentChange)
+                }
+                aiViewModel.consumed(suggestion)
+            },
+            onDismiss = aiViewModel::dismiss,
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -174,6 +195,27 @@ fun EditorScreen(
                     }
                 },
                 actions = {
+                    if (aiAvailable && !state.loading && !state.notFound) {
+                        androidx.compose.foundation.layout.Box {
+                            IconButton(onClick = { aiMenu = true }) {
+                                Icon(Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.ai_title))
+                            }
+                            androidx.compose.material3.DropdownMenu(expanded = aiMenu, onDismissRequest = { aiMenu = false }) {
+                                listOf(
+                                    com.magiclumos.bugunneoldu.data.ai.AiTask.TITLES to R.string.ai_editor_titles,
+                                    com.magiclumos.bugunneoldu.data.ai.AiTask.SPELLING to R.string.ai_editor_spelling,
+                                ).forEach { (task, label) ->
+                                    androidx.compose.material3.DropdownMenuItem(
+                                        text = { Text(stringResource(label)) },
+                                        onClick = {
+                                            aiMenu = false
+                                            aiViewModel.suggest(task, state.entryId, state.date, state.title, state.content, state.mood)
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
                     TextButton(onClick = viewModel::save, enabled = !state.loading && !state.notFound) {
                         Text(stringResource(R.string.action_save))
                     }
@@ -525,3 +567,46 @@ private fun VideoStrip(
 }
 
 private const val MAX_PICK = 10
+
+@Composable
+private fun EditorAiDialog(
+    state: com.magiclumos.bugunneoldu.ui.ai.EditorAiState,
+    onApply: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                stringResource(
+                    if (state.task == com.magiclumos.bugunneoldu.data.ai.AiTask.TITLES) R.string.ai_editor_titles_title
+                    else R.string.ai_editor_spelling_title,
+                ),
+            )
+        },
+        text = {
+            androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                Text(
+                    stringResource(R.string.ai_generated_label),
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
+                )
+                when {
+                    state.loading -> androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
+                    state.error != null -> Text(stringResource(com.magiclumos.bugunneoldu.ui.ai.errorText(state.error)))
+                    state.suggestions.isEmpty() -> Text(stringResource(R.string.ai_editor_none))
+                    else -> state.suggestions.forEach { s ->
+                        androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(s, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                            TextButton(onClick = { onApply(s) }) { Text(stringResource(R.string.ai_editor_apply)) }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(if (state.loading) R.string.ai_cancel else R.string.action_close))
+            }
+        },
+    )
+}
