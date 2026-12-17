@@ -5,6 +5,9 @@
     <!-- Yalnızca gerekli izinler. İnternet izni YOKTUR: uygulama hiçbir veriyi ağ üzerinden göndermez. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Sesli günlük: yalnızca kullanıcı kayıt düğmesine bastığında istenir. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- WorkManager kitaplığının eklediği ama uygulamanın kullanmadığı izinler kaldırılır
          (ağ koşullu iş ve ön plan servisi yok). RECEIVE_BOOT_COMPLETED ve WAKE_LOCK hatırlatmanın
          yeniden başlatmadan sonra sürmesi için kalır. -->

@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.magiclumos.bugunneoldu.core.time.FixedAppClock
 import com.magiclumos.bugunneoldu.data.db.AppDatabase
 import com.magiclumos.bugunneoldu.data.db.PreMigrationBackup
+import com.magiclumos.bugunneoldu.data.media.AudioRecorderEngine
 import com.magiclumos.bugunneoldu.data.media.MediaFileStore
 import com.magiclumos.bugunneoldu.data.media.MediaInspector
 import com.magiclumos.bugunneoldu.data.media.VideoInfo
@@ -64,6 +65,31 @@ class FakeMediaInspector : MediaInspector {
         return true
     }
     override fun audioDurationMs(file: File): Long? = audioDuration
+}
+
+/** Sahte kayıt motoru: başlatıldığında çıktı dosyasına veri yazar; geri çağrılar testten tetiklenir. */
+class FakeAudioRecorderEngine : AudioRecorderEngine {
+    var failOnStart = false
+    var stopResult = true
+    var started = 0
+    var released = 0
+    var output: File? = null
+    var onLimit: (() -> Unit)? = null
+    var onInterrupt: (() -> Unit)? = null
+
+    override fun start(output: File, maxDurationMs: Int, maxBytes: Long, onLimitReached: () -> Unit, onInterrupted: () -> Unit) {
+        if (failOnStart) throw IllegalStateException("mikrofon meşgul")
+        started++
+        this.output = output
+        output.writeBytes(ByteArray(4096) { (it % 127).toByte() })
+        onLimit = onLimitReached
+        onInterrupt = onInterrupted
+    }
+    override fun stop(): Boolean = stopResult.also { output = null }
+    override fun maxAmplitude(): Int = 16000
+    override fun release() {
+        released++
+    }
 }
 
 class MutableClock(var instant: Instant, private val zoneId: ZoneId) : Clock() {

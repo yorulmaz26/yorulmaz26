@@ -12,6 +12,8 @@ import com.magiclumos.bugunneoldu.data.db.PreMigrationBackup
 import com.magiclumos.bugunneoldu.data.db.StatsDao
 import com.magiclumos.bugunneoldu.data.db.Migrations
 import com.magiclumos.bugunneoldu.data.media.AndroidMediaInspector
+import com.magiclumos.bugunneoldu.data.media.AudioRecorderEngine
+import com.magiclumos.bugunneoldu.data.media.MediaRecorderEngine
 import com.magiclumos.bugunneoldu.data.media.MediaInspector
 import com.magiclumos.bugunneoldu.security.DeviceSecret
 import com.magiclumos.bugunneoldu.security.KeystoreDeviceSecret
@@ -77,4 +79,8 @@ abstract class BindingsModule {
 abstract class MediaModule {
     @Binds
     abstract fun mediaInspector(impl: AndroidMediaInspector): MediaInspector
+
+    /** Kapsamsız: her editör kendi kayıt motorunu alır. */
+    @Binds
+    abstract fun audioRecorderEngine(impl: MediaRecorderEngine): AudioRecorderEngine
 }

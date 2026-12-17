@@ -24,7 +24,6 @@
     <string name="action_clear">Temizle</string>
     <string name="action_retry">Tekrar dene</string>
     <string name="action_see_all">Tümünü gör</string>
-    <string name="action_open_settings">Ayarları aç</string>
     <string name="action_not_now">Şimdi değil</string>
 
     <!-- Ruh hâlleri -->
@@ -248,4 +247,30 @@
     <string name="event_cat_celebration">Kutlama</string>
     <string name="event_cat_other">Diğer</string>
     <string name="event_cat_custom">Özel kategori</string>
+    <!-- ===== 2. aşama: sesli günlük ===== -->
+    <string name="editor_voice_title">Sesli günlük</string>
+    <string name="audio_record">Ses kaydı başlat</string>
+    <string name="audio_recording">Kaydediliyor</string>
+    <string name="audio_stop">Kaydı durdur</string>
+    <string name="audio_saving">Ses kaydı ekleniyor…</string>
+    <string name="audio_clip_label">Ses kaydı %1$d</string>
+    <string name="audio_missing">Ses dosyası bulunamadı.</string>
+    <string name="audio_rerecord">Yeniden kaydet</string>
+    <string name="audio_replacing_hint">Bu kayıt bitince önceki kaydın yerini alacak.</string>
+    <string name="audio_delete_title">Ses kaydı silinsin mi?</string>
+    <string name="audio_delete_message">Bu ses kaydı cihazından kalıcı olarak silinecek.</string>
+    <string name="audio_limit_count">Bir anıya en fazla 5 ses kaydı eklenebilir.</string>
+    <string name="audio_limit_reached">En uzun kayıt süresine (15 dk) ulaşıldı; kayıt durduruldu ve eklendi.</string>
+    <string name="audio_interrupted">Başka bir uygulama mikrofonu ya da sesi kullandığı için kayıt durduruldu; o ana kadarki kısım eklendi.</string>
+    <string name="audio_stopped_background">Uygulamadan çıkıldığı için kayıt durduruldu; o ana kadarki kısım eklendi.</string>
+    <string name="audio_too_short">Kayıt çok kısa olduğu için eklenmedi.</string>
+    <string name="audio_start_failed">Ses kaydı başlatılamadı. Mikrofon başka bir uygulama tarafından kullanılıyor olabilir.</string>
+    <string name="audio_save_failed">Ses kaydı eklenemedi.</string>
+    <string name="audio_permission_title">Mikrofon izni gerekli</string>
+    <string name="audio_permission_message">Sesli günlük için mikrofon izni gerekir. İzin vermesen de yazı ve fotoğrafla anı kaydetmeye devam edebilirsin. İzni daha sonra uygulama ayarlarından açabilirsin.</string>
+    <string name="action_open_settings">Ayarları aç</string>
+    <string name="cd_play_audio">%1$s oynat</string>
+    <string name="cd_pause_audio">%1$s duraklat</string>
+    <string name="cd_audio_progress">%1$s / %2$s</string>
+    <string name="cd_audio_options">%1$s seçenekleri</string>
 </resources>

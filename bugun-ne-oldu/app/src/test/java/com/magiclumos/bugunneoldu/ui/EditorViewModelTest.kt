@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.navigation.testing.invoke
 import com.magiclumos.bugunneoldu.R
+import com.magiclumos.bugunneoldu.FakeAudioRecorderEngine
 import com.magiclumos.bugunneoldu.TestEnv
 import com.magiclumos.bugunneoldu.data.repo.EntryDraft
 import com.magiclumos.bugunneoldu.domain.Mood
@@ -57,7 +58,7 @@ class EditorViewModelTest {
     }
 
     private fun vm(route: EditorRoute = EditorRoute()): EditorViewModel {
-        val created = EditorViewModel(SavedStateHandle(route = route), env.repo, env.appClock, scope)
+        val created = EditorViewModel(SavedStateHandle(route = route), env.repo, env.media, FakeAudioRecorderEngine(), env.appClock, scope)
         return ViewModelProvider.create(store, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: KClass<T>, extras: CreationExtras): T = created as T

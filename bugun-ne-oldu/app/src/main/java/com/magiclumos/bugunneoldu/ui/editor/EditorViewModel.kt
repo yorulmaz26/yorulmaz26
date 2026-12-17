@@ -14,6 +14,13 @@ import com.magiclumos.bugunneoldu.data.repo.EntryDraft
 import com.magiclumos.bugunneoldu.data.repo.JournalRepository
 import com.magiclumos.bugunneoldu.domain.Mood
 import com.magiclumos.bugunneoldu.domain.Photo
+import com.magiclumos.bugunneoldu.domain.AudioClip
+import com.magiclumos.bugunneoldu.domain.VideoClip
+import com.magiclumos.bugunneoldu.data.media.AudioRecorderEngine
+import com.magiclumos.bugunneoldu.data.media.MediaFileStore
+import java.io.File
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import com.magiclumos.bugunneoldu.ui.navigation.EditorRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
@@ -30,6 +37,15 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+
+/** Ses kaydı durumu. Kayıt durdurulduğu anda kayda eklenir (fotoğraflar gibi); ayrıca "ekle" adımı yoktur. */
+sealed interface RecorderState {
+    data object Idle : RecorderState
+    data class Recording(val elapsedMs: Long, val level: Float, val replacing: Boolean) : RecorderState
+    data object Saving : RecorderState
+}
+
+enum class StopReason { USER, LIMIT, INTERRUPTED, BACKGROUND }
 
 sealed interface SaveStatus {
     data object Idle : SaveStatus
@@ -52,14 +68,20 @@ data class EditorUiState(
     val highlight: String = "",
     val mood: Mood? = null,
     val photos: List<Photo> = emptyList(),
+    val videos: List<VideoClip> = emptyList(),
+    val audios: List<AudioClip> = emptyList(),
     val addingPhotos: Boolean = false,
+    val recorder: RecorderState = RecorderState.Idle,
     val saveStatus: SaveStatus = SaveStatus.Idle,
     @StringRes val message: Int? = null,
     /** Kaydet'e basıldı ve kayıt tamamlandı: ekran bu kimlikle kapanır. */
     val savedEntryId: String? = null,
 ) {
     val hasMeaningfulContent: Boolean
-        get() = title.isNotBlank() || content.isNotBlank() || highlight.isNotBlank() || photos.isNotEmpty()
+        get() = title.isNotBlank() || content.isNotBlank() || highlight.isNotBlank() ||
+            photos.isNotEmpty() || videos.isNotEmpty() || audios.isNotEmpty()
+
+    val isRecording: Boolean get() = recorder is RecorderState.Recording
 
     fun toDraft() = EntryDraft(title = title, content = content, highlight = highlight, entryDate = date, mood = mood)
 }
@@ -74,6 +96,8 @@ data class EditorUiState(
 class EditorViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: JournalRepository,
+    private val mediaStore: MediaFileStore,
+    private val recorderEngine: AudioRecorderEngine,
     private val clock: AppClock,
     @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
@@ -121,6 +145,8 @@ class EditorViewModel @Inject constructor(
                             highlight = e.highlight,
                             mood = e.mood,
                             photos = e.photos,
+                            videos = e.videos,
+                            audios = e.audios,
                             saveStatus = SaveStatus.Saved(e.updatedAt),
                         )
                     }
@@ -154,7 +180,7 @@ class EditorViewModel @Inject constructor(
             try {
                 val id = mutex.withLock { ensureEntry() }
                 val result = repository.addPhotos(id, uris)
-                refreshPhotos(id)
+                refreshMedia(id)
                 if (result.failed > 0) {
                     _state.update {
                         it.copy(
@@ -174,7 +200,126 @@ class EditorViewModel @Inject constructor(
     fun removePhoto(photo: Photo) {
         viewModelScope.launch {
             mutex.withLock { repository.removePhoto(photo.id) }
-            persistedId?.let { refreshPhotos(it) }
+            persistedId?.let { refreshMedia(it) }
+        }
+    }
+
+    // ---------- Ses kaydı ----------
+
+    private var recordingFile: File? = null
+    private var recordStartedAt = 0L
+    private var replacingClipId: String? = null
+    private var tickerJob: Job? = null
+
+    /** Mikrofon izni verildikten sonra çağrılır. [replacing] verilirse yeni kayıt başarıyla eklenince eskisi silinir. */
+    fun startRecording(replacing: AudioClip? = null) {
+        val s = _state.value
+        if (s.recorder != RecorderState.Idle) return
+        if (replacing == null && s.audios.size >= MAX_AUDIO) {
+            _state.update { it.copy(message = R.string.audio_limit_count) }
+            return
+        }
+        val file = try {
+            mediaStore.newRecordingFile()
+        } catch (e: InsufficientStorageException) {
+            _state.update { it.copy(message = R.string.error_storage_full) }
+            return
+        }
+        try {
+            recorderEngine.start(
+                output = file,
+                maxDurationMs = MediaFileStore.MAX_AUDIO_DURATION_MS,
+                maxBytes = MediaFileStore.MAX_AUDIO_BYTES,
+                onLimitReached = { finishRecording(StopReason.LIMIT) },
+                onInterrupted = { finishRecording(StopReason.INTERRUPTED) },
+            )
+        } catch (e: Exception) {
+            file.delete()
+            _state.update { it.copy(message = R.string.audio_start_failed) }
+            return
+        }
+        recordingFile = file
+        replacingClipId = replacing?.id
+        recordStartedAt = clock.nowMillis()
+        _state.update { it.copy(recorder = RecorderState.Recording(0, 0f, replacing != null)) }
+        tickerJob = viewModelScope.launch {
+            while (true) {
+                delay(200)
+                val current = _state.value.recorder as? RecorderState.Recording ?: break
+                _state.update {
+                    it.copy(
+                        recorder = current.copy(
+                            elapsedMs = clock.nowMillis() - recordStartedAt,
+                            level = (recorderEngine.maxAmplitude() / 32767f).coerceIn(0f, 1f),
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    fun stopRecording() = finishRecording(StopReason.USER)
+
+    /** Ekran/uygulama görünmez olduğunda: kayıt durdurulur ve o ana kadarki kısım kayda eklenir. */
+    fun onBackgrounded() {
+        if (_state.value.isRecording) finishRecording(StopReason.BACKGROUND)
+        flushNow()
+    }
+
+    private fun finishRecording(reason: StopReason) {
+        val pending = stopEngine() ?: return
+        // Ekran kapanmış olsa bile kayıt kaybolmasın diye uygulama kapsamında tamamlanır.
+        appScope.launch { saveRecording(pending, reason) }
+    }
+
+    private class PendingRecording(val file: File, val elapsedMs: Long, val ok: Boolean, val replacingId: String?)
+
+    private fun stopEngine(): PendingRecording? {
+        if (_state.value.recorder !is RecorderState.Recording) return null
+        tickerJob?.cancel()
+        val file = recordingFile ?: return null
+        recordingFile = null
+        val ok = recorderEngine.stop()
+        _state.update { it.copy(recorder = RecorderState.Saving) }
+        return PendingRecording(file, clock.nowMillis() - recordStartedAt, ok, replacingClipId).also { replacingClipId = null }
+    }
+
+    private suspend fun saveRecording(p: PendingRecording, reason: StopReason) {
+        try {
+            if (!p.ok || !p.file.exists() || p.file.length() == 0L || p.elapsedMs < MIN_AUDIO_MS) {
+                p.file.delete()
+                _state.update { it.copy(message = R.string.audio_too_short) }
+                return
+            }
+            val duration = mediaStore.audioDurationMs(p.file) ?: p.elapsedMs
+            val size = p.file.length()
+            val entryId = mutex.withLock {
+                val id = ensureEntry()
+                val name = mediaStore.adoptRecording(p.file)
+                repository.attachAudio(id, name, duration, size, AUDIO_MIME)
+                p.replacingId?.let { repository.removeMedia(it) }
+                id
+            }
+            refreshMedia(entryId)
+            val msg = when (reason) {
+                StopReason.LIMIT -> R.string.audio_limit_reached
+                StopReason.INTERRUPTED -> R.string.audio_interrupted
+                StopReason.BACKGROUND -> R.string.audio_stopped_background
+                StopReason.USER -> null
+            }
+            if (msg != null) _state.update { it.copy(message = msg) }
+        } catch (e: Exception) {
+            p.file.delete()
+            _state.update { it.copy(message = if (e is InsufficientStorageException) R.string.error_storage_full else R.string.audio_save_failed) }
+        } finally {
+            _state.update { it.copy(recorder = RecorderState.Idle) }
+        }
+    }
+
+    fun removeAudio(clip: AudioClip) {
+        viewModelScope.launch {
+            mutex.withLock { repository.removeMedia(clip.id) }
+            persistedId?.let { refreshMedia(it) }
         }
     }
 
@@ -222,8 +367,11 @@ class EditorViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        // Ekran kapandı: son değişiklikleri yaz; içi tamamen boşaltılmış taslağı sil.
+        // Ekran kapandı: süren ses kaydını ekle, son değişiklikleri yaz; içi tamamen boşaltılmış taslağı sil.
+        val pending = stopEngine()
+        recorderEngine.release()
         appScope.launch {
+            pending?.let { saveRecording(it, StopReason.USER) }
             persist()
             mutex.withLock {
                 val s = _state.value
@@ -274,9 +422,9 @@ class EditorViewModel @Inject constructor(
         return id
     }
 
-    private suspend fun refreshPhotos(id: String) {
+    private suspend fun refreshMedia(id: String) {
         val e = repository.getEntry(id) ?: return
-        _state.update { it.copy(photos = e.photos) }
+        _state.update { it.copy(photos = e.photos, videos = e.videos, audios = e.audios) }
     }
 
     companion object {
@@ -284,5 +432,8 @@ class EditorViewModel @Inject constructor(
         const val MAX_TITLE = 120
         const val MAX_HIGHLIGHT = 280
         const val MAX_CONTENT = 50_000
+        const val MAX_AUDIO = 5
+        const val MIN_AUDIO_MS = 1_000L
+        const val AUDIO_MIME = "audio/mp4"
     }
 }

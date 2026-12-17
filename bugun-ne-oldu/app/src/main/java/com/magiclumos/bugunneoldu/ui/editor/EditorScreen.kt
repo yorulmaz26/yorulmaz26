@@ -1,6 +1,15 @@
 package com.magiclumos.bugunneoldu.ui.editor
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.material3.AlertDialog
+import androidx.core.content.ContextCompat
+import com.magiclumos.bugunneoldu.domain.AudioClip
+import com.magiclumos.bugunneoldu.ui.media.rememberAudioPlayback
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -108,7 +117,26 @@ fun EditorScreen(
     val suppressLock = LocalLockSuppressor.current
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.flushNow() }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onBackgrounded() }
+
+    val playback = rememberAudioPlayback()
+    var pendingReplace by remember { mutableStateOf<AudioClip?>(null) }
+    var showMicDenied by rememberSaveable { mutableStateOf(false) }
+    val micLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) viewModel.startRecording(pendingReplace) else showMicDenied = true
+        pendingReplace = null
+    }
+    fun requestRecording(replacing: AudioClip?) {
+        playback.pause()
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            viewModel.startRecording(replacing)
+        } else {
+            // İzin yalnızca kullanıcı kayıt düğmesine bastığında istenir.
+            pendingReplace = replacing
+            suppressLock()
+            micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
 
     LaunchedEffect(state.message) {
         state.message?.let {
@@ -220,6 +248,17 @@ fun EditorScreen(
                     onRemove = viewModel::removePhoto,
                     onMove = viewModel::movePhoto,
                 )
+                VSpace(Spacing.lg)
+                SectionTitle(stringResource(R.string.editor_voice_title))
+                VSpace(Spacing.sm)
+                VoiceSection(
+                    audios = state.audios,
+                    recorder = state.recorder,
+                    playback = playback,
+                    onRecord = ::requestRecording,
+                    onStop = viewModel::stopRecording,
+                    onDelete = viewModel::removeAudio,
+                )
                 VSpace(Spacing.xl)
                 Button(
                     onClick = viewModel::save,
@@ -232,6 +271,23 @@ fun EditorScreen(
                 VSpace(Spacing.xxl)
             }
         }
+    }
+
+    if (showMicDenied) {
+        AlertDialog(
+            onDismissRequest = { showMicDenied = false },
+            title = { Text(stringResource(R.string.audio_permission_title)) },
+            text = { Text(stringResource(R.string.audio_permission_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showMicDenied = false
+                    suppressLock()
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                    runCatching { context.startActivity(intent) }
+                }) { Text(stringResource(R.string.action_open_settings)) }
+            },
+            dismissButton = { TextButton(onClick = { showMicDenied = false }) { Text(stringResource(R.string.action_ok)) } },
+        )
     }
 
     if (showDatePicker) {
