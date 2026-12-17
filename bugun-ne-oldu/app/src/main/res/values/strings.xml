@@ -273,4 +273,26 @@
     <string name="cd_pause_audio">%1$s duraklat</string>
     <string name="cd_audio_progress">%1$s / %2$s</string>
     <string name="cd_audio_options">%1$s seçenekleri</string>
+    <!-- ===== 2. aşama: video ===== -->
+    <string name="editor_videos_title">Videolar</string>
+    <string name="editor_add_video">Video ekle</string>
+    <string name="editor_adding_video">Video ekleniyor…</string>
+    <string name="editor_adding_video_percent">Video ekleniyor… %%%1$d</string>
+    <string name="video_large_title">Büyük video</string>
+    <string name="video_large_message">Bu video %1$s. Anına eklemek için cihazında aynı kadar yer kaplayan bir kopyası oluşturulacak ve eklemek biraz sürebilir. Devam edilsin mi?</string>
+    <string name="video_large_confirm">Yine de ekle</string>
+    <string name="video_unsupported">Bu video biçimi desteklenmiyor. MP4, 3GP, WebM, MKV veya MOV biçiminde bir video seçebilirsin.</string>
+    <string name="video_too_large">Bu video çok büyük (en fazla 1 GB). Daha kısa bir video seçebilirsin.</string>
+    <string name="video_failed">Video eklenemedi. Dosya artık erişilebilir olmayabilir.</string>
+    <string name="video_limit_count">Bir anıya en fazla 5 video eklenebilir.</string>
+    <string name="video_remove_title">Video kaldırılsın mı?</string>
+    <string name="video_remove_message">Videonun bu anıdaki kopyası cihazından silinecek. Galerindeki asıl video etkilenmez.</string>
+    <string name="video_missing">Video dosyası bulunamadı.</string>
+    <string name="video_cannot_play">Bu video bu cihazda oynatılamıyor.</string>
+    <string name="cd_play_video">%1$d. videoyu oynat, süre %2$s</string>
+    <string name="cd_remove_video">%1$d. videoyu kaldır</string>
+    <string name="cd_has_video">Video var</string>
+    <string name="cd_has_audio">Ses kaydı var</string>
+    <string name="entry_untitled_video">Videolu anı</string>
+    <string name="entry_untitled_audio">Sesli anı</string>
 </resources>

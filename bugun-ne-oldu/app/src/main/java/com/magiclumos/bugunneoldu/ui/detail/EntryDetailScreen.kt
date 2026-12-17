@@ -59,6 +59,9 @@ import com.magiclumos.bugunneoldu.core.designsystem.VSpace
 import com.magiclumos.bugunneoldu.core.designsystem.AppCard
 import com.magiclumos.bugunneoldu.core.time.DateFormats
 import com.magiclumos.bugunneoldu.domain.JournalEntry
+import com.magiclumos.bugunneoldu.ui.media.AudioClipRow
+import com.magiclumos.bugunneoldu.ui.media.VideoThumb
+import com.magiclumos.bugunneoldu.ui.media.rememberAudioPlayback
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,6 +69,7 @@ fun EntryDetailScreen(
     onBack: () -> Unit,
     onEdit: (String) -> Unit,
     onOpenPhoto: (String, Int) -> Unit,
+    onOpenVideo: (String) -> Unit,
     viewModel: EntryDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -114,7 +118,7 @@ fun EntryDetailScreen(
                     modifier = Modifier.padding(padding),
                 )
             }
-            is DetailState.Loaded -> DetailContent(s.entry, onOpenPhoto, Modifier.padding(padding))
+            is DetailState.Loaded -> DetailContent(s.entry, onOpenPhoto, onOpenVideo, Modifier.padding(padding))
         }
     }
 
@@ -134,7 +138,8 @@ fun EntryDetailScreen(
 }
 
 @Composable
-private fun DetailContent(entry: JournalEntry, onOpenPhoto: (String, Int) -> Unit, modifier: Modifier) {
+private fun DetailContent(entry: JournalEntry, onOpenPhoto: (String, Int) -> Unit, onOpenVideo: (String) -> Unit, modifier: Modifier) {
+    val playback = rememberAudioPlayback()
     Column(
         modifier
             .fillMaxSize()
@@ -172,7 +177,31 @@ private fun DetailContent(entry: JournalEntry, onOpenPhoto: (String, Int) -> Uni
                 }
             }
         }
+        if (entry.videos.isNotEmpty()) {
+            VSpace(Spacing.lg)
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = Spacing.screen),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
+                itemsIndexed(entry.videos, key = { _, v -> v.id }) { index, clip ->
+                    VideoThumb(
+                        clip = clip,
+                        index = index,
+                        onClick = { onOpenVideo(clip.id) },
+                        modifier = Modifier
+                            .fillParentMaxWidth(if (entry.videos.size == 1) 1f else 0.82f)
+                            .aspectRatio(16f / 9f),
+                    )
+                }
+            }
+        }
         Column(Modifier.padding(horizontal = Spacing.screen)) {
+            if (entry.audios.isNotEmpty()) {
+                VSpace(Spacing.lg)
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    entry.audios.forEachIndexed { index, clip -> AudioClipRow(clip, index, playback) }
+                }
+            }
             if (entry.highlight.isNotBlank()) {
                 VSpace(Spacing.lg)
                 AppCard(contentPadding = Spacing.md, modifier = Modifier.fillMaxWidth()) {

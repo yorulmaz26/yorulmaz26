@@ -57,6 +57,7 @@ import com.magiclumos.bugunneoldu.ui.profile.AboutScreen
 import com.magiclumos.bugunneoldu.ui.profile.DataManagementScreen
 import com.magiclumos.bugunneoldu.ui.profile.PrivacyScreen
 import com.magiclumos.bugunneoldu.ui.profile.ProfileScreen
+import com.magiclumos.bugunneoldu.ui.media.VideoPlayerScreen
 import kotlin.reflect.KClass
 
 private data class TopLevel(
@@ -132,6 +133,7 @@ fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) 
             composable<EditorRoute> {
                 EditorScreen(
                     onClose = { navController.popBackStack() },
+                    onOpenVideo = { navController.navigate(VideoPlayerRoute(it)) },
                     onSaved = { id ->
                         val prev = navController.previousBackStackEntry?.destination
                         if (prev?.hasRoute(EntryDetailRoute::class) == true) {
@@ -149,8 +151,10 @@ fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) 
                     onBack = { navController.popBackStack() },
                     onEdit = { navController.navigate(EditorRoute(entryId = it)) },
                     onOpenPhoto = { id, index -> navController.navigate(PhotoViewerRoute(id, index)) },
+                    onOpenVideo = { navController.navigate(VideoPlayerRoute(it)) },
                 )
             }
+            composable<VideoPlayerRoute> { VideoPlayerScreen(onBack = { navController.popBackStack() }) }
             composable<PhotoViewerRoute> { PhotoViewerScreen(onClose = { navController.popBackStack() }) }
             composable<LockSetupRoute> { LockSetupScreen(onDone = { navController.popBackStack() }) }
             composable<DataManagementRoute> { DataManagementScreen(onBack = { navController.popBackStack() }) }

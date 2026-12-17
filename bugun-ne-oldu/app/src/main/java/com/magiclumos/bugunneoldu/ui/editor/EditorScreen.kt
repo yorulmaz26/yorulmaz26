@@ -9,6 +9,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.material3.AlertDialog
 import androidx.core.content.ContextCompat
 import com.magiclumos.bugunneoldu.domain.AudioClip
+import com.magiclumos.bugunneoldu.domain.VideoClip
+import com.magiclumos.bugunneoldu.core.text.MediaFormats
+import com.magiclumos.bugunneoldu.ui.media.VideoThumb
+import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.ui.text.style.TextAlign
 import com.magiclumos.bugunneoldu.ui.media.rememberAudioPlayback
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -109,6 +114,7 @@ import java.time.ZoneId
 fun EditorScreen(
     onClose: () -> Unit,
     onSaved: (String) -> Unit,
+    onOpenVideo: (String) -> Unit,
     viewModel: EditorViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -150,6 +156,10 @@ fun EditorScreen(
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PICK)) { uris ->
         viewModel.addPhotos(uris)
+    }
+    // Android Photo Picker: galeri izni gerektirmez; kullanıcı yalnızca seçtiği videoya erişim verir.
+    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        viewModel.addVideo(uri)
     }
 
     Scaffold(
@@ -249,6 +259,19 @@ fun EditorScreen(
                     onMove = viewModel::movePhoto,
                 )
                 VSpace(Spacing.lg)
+                SectionTitle(stringResource(R.string.editor_videos_title))
+                VSpace(Spacing.sm)
+                VideoStrip(
+                    videos = state.videos,
+                    progress = state.videoProgress,
+                    onAdd = {
+                        suppressLock()
+                        videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                    },
+                    onOpen = { onOpenVideo(it.id) },
+                    onRemove = viewModel::removeVideo,
+                )
+                VSpace(Spacing.lg)
                 SectionTitle(stringResource(R.string.editor_voice_title))
                 VSpace(Spacing.sm)
                 VoiceSection(
@@ -271,6 +294,16 @@ fun EditorScreen(
                 VSpace(Spacing.xxl)
             }
         }
+    }
+
+    state.pendingLargeVideo?.let { pending ->
+        AlertDialog(
+            onDismissRequest = viewModel::dismissLargeVideo,
+            title = { Text(stringResource(R.string.video_large_title)) },
+            text = { Text(stringResource(R.string.video_large_message, MediaFormats.size(pending.sizeBytes))) },
+            confirmButton = { TextButton(onClick = viewModel::confirmLargeVideo) { Text(stringResource(R.string.video_large_confirm)) } },
+            dismissButton = { TextButton(onClick = viewModel::dismissLargeVideo) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 
     if (showMicDenied) {
@@ -419,6 +452,75 @@ private fun PhotoStrip(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun VideoStrip(
+    videos: List<VideoClip>,
+    progress: Float?,
+    onAdd: () -> Unit,
+    onOpen: (VideoClip) -> Unit,
+    onRemove: (VideoClip) -> Unit,
+) {
+    var confirmRemove by remember { mutableStateOf<VideoClip?>(null) }
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        itemsIndexed(videos, key = { _, v -> v.id }) { index, clip ->
+            VideoThumb(
+                clip = clip,
+                index = index,
+                onClick = { onOpen(clip) },
+                onRemove = { confirmRemove = clip },
+                modifier = Modifier.size(width = 150.dp, height = 112.dp).animateItem(),
+            )
+        }
+        if (videos.size < EditorViewModel.MAX_VIDEO || progress != null) {
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary),
+                    modifier = Modifier
+                        .size(112.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .clickable(enabled = progress == null, role = Role.Button, onClick = onAdd),
+                ) {
+                    Column(
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(Spacing.sm),
+                    ) {
+                        when {
+                            progress == null -> Icon(Icons.Outlined.VideoLibrary, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            progress < 0f -> CircularProgressIndicator(Modifier.size(28.dp))
+                            else -> CircularProgressIndicator(progress = { progress }, modifier = Modifier.size(28.dp))
+                        }
+                        Text(
+                            if (progress == null) stringResource(R.string.editor_add_video)
+                            else if (progress < 0f) stringResource(R.string.editor_adding_video)
+                            else stringResource(R.string.editor_adding_video_percent, (progress * 100).toInt()),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+        }
+    }
+    confirmRemove?.let { clip ->
+        AlertDialog(
+            onDismissRequest = { confirmRemove = null },
+            title = { Text(stringResource(R.string.video_remove_title)) },
+            text = { Text(stringResource(R.string.video_remove_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRemove = null
+                    onRemove(clip)
+                }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { confirmRemove = null }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 }
 

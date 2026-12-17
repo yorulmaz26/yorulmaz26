@@ -11,7 +11,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Photo
+import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,17 +48,18 @@ fun EntryCard(
 ) {
     AppCard(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = Spacing.md) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            entry.photos.firstOrNull()?.let { photo ->
+            entry.coverImage?.let { cover ->
                 Box {
                     AsyncImage(
-                        model = photo.file,
+                        model = cover,
                         contentDescription = stringResource(R.string.cd_entry_photo),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.size(84.dp).clip(RoundedCornerShape(16.dp)),
                     )
-                    if (entry.photos.size > 1) {
+                    val extra = entry.photos.size + entry.videos.size - 1
+                    if (extra > 0) {
                         Text(
-                            "+${entry.photos.size - 1}",
+                            "+$extra",
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.White,
                             modifier = Modifier
@@ -121,6 +124,22 @@ fun EntryCard(
                             modifier = Modifier.size(16.dp),
                         )
                     }
+                    if (entry.videos.isNotEmpty()) {
+                        Icon(
+                            Icons.Outlined.Videocam,
+                            contentDescription = stringResource(R.string.cd_has_video),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                    if (entry.audios.isNotEmpty()) {
+                        Icon(
+                            Icons.Outlined.Mic,
+                            contentDescription = stringResource(R.string.cd_has_audio),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
                     if (entry.isDraft) Pill(stringResource(R.string.label_draft))
                 }
             }
@@ -134,5 +153,7 @@ fun entryHeadline(entry: JournalEntry): String = when {
     entry.title.isNotBlank() -> entry.title
     entry.highlight.isNotBlank() -> entry.highlight
     entry.content.isNotBlank() -> entry.content.trim().lineSequence().first().take(80)
+    entry.photos.isEmpty() && entry.videos.isNotEmpty() -> stringResource(R.string.entry_untitled_video)
+    entry.photos.isEmpty() && entry.audios.isNotEmpty() -> stringResource(R.string.entry_untitled_audio)
     else -> stringResource(R.string.entry_untitled_photo)
 }

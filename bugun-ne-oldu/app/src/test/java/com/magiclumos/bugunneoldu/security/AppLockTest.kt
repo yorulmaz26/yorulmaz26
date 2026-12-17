@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.Before
 import org.junit.Test
@@ -62,7 +63,8 @@ class AppLockTest {
 
     @Test fun lockFlow_enable_unlock_wrongAttempts_lockout() = runTest {
         manager.start()
-        withTimeout(5_000) { manager.ready.first { it } }
+        // DataStore gerçek G/Ç iş parçacığında okunur: zaman aşımı sanal değil gerçek zamanla ölçülmeli.
+        withContext(Dispatchers.Default.limitedParallelism(1)) { withTimeout(5_000) { manager.ready.first { it } } }
         manager.enable("2468")
         assertTrue(settings.current().appLockEnabled)
         assertFalse(manager.locked.value, "kilit yeni açıldığında kullanıcı içeride kalır")
@@ -86,7 +88,8 @@ class AppLockTest {
 
     @Test fun suppressedLockSurvivesSystemPicker() = runTest {
         manager.start()
-        withTimeout(5_000) { manager.ready.first { it } }
+        // DataStore gerçek G/Ç iş parçacığında okunur: zaman aşımı sanal değil gerçek zamanla ölçülmeli.
+        withContext(Dispatchers.Default.limitedParallelism(1)) { withTimeout(5_000) { manager.ready.first { it } } }
         manager.enable("2468")
         manager.suppressNextLock()
         manager.onStop(androidx.lifecycle.ProcessLifecycleOwner.get())

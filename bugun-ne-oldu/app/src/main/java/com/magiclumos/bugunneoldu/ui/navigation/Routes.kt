@@ -11,6 +11,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class EditorRoute(val entryId: String? = null, val dateEpochDay: Long? = null)
 @Serializable data class EntryDetailRoute(val entryId: String)
 @Serializable data class PhotoViewerRoute(val entryId: String, val index: Int)
+@Serializable data class VideoPlayerRoute(val mediaId: String)
 @Serializable data object PrivacyRoute
 @Serializable data object AboutRoute
 @Serializable data object DataManagementRoute

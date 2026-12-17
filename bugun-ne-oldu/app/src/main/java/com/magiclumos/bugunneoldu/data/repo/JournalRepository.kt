@@ -209,6 +209,22 @@ class JournalRepository @Inject constructor(
         touch(entryId)
     }
 
+    /** Oynatıcı ekranı için tek video. */
+    suspend fun getVideo(mediaId: String): VideoClip? {
+        val m = dao.getMedia(mediaId) ?: return null
+        if (m.mediaType != MediaTypes.VIDEO) return null
+        return VideoClip(
+            id = m.id,
+            entryId = m.entryId,
+            file = mediaStore.fileFor(m.localPath),
+            thumbnail = m.thumbnailPath?.let(mediaStore::fileFor),
+            mimeType = m.mimeType,
+            durationMs = m.durationMs,
+            sizeBytes = m.sizeBytes,
+            displayOrder = m.displayOrder,
+        )
+    }
+
     suspend fun mediaCount(entryId: String, type: MediaType): Int = dao.mediaCountOfType(entryId, type.name)
 
     private suspend fun attach(

@@ -18,6 +18,8 @@ import com.magiclumos.bugunneoldu.domain.AudioClip
 import com.magiclumos.bugunneoldu.domain.VideoClip
 import com.magiclumos.bugunneoldu.data.media.AudioRecorderEngine
 import com.magiclumos.bugunneoldu.data.media.MediaFileStore
+import com.magiclumos.bugunneoldu.data.media.MediaTooLargeException
+import com.magiclumos.bugunneoldu.data.media.UnsupportedMediaException
 import java.io.File
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -47,6 +49,8 @@ sealed interface RecorderState {
 
 enum class StopReason { USER, LIMIT, INTERRUPTED, BACKGROUND }
 
+data class PendingVideo(val uri: Uri, val sizeBytes: Long)
+
 sealed interface SaveStatus {
     data object Idle : SaveStatus
     data object Pending : SaveStatus
@@ -71,6 +75,10 @@ data class EditorUiState(
     val videos: List<VideoClip> = emptyList(),
     val audios: List<AudioClip> = emptyList(),
     val addingPhotos: Boolean = false,
+    /** Video kopyalanırken ilerleme (0..1); boyut bilinmiyorsa -1; işlem yoksa null. */
+    val videoProgress: Float? = null,
+    /** Büyük video için kullanıcı onayı bekleniyor. */
+    val pendingLargeVideo: PendingVideo? = null,
     val recorder: RecorderState = RecorderState.Idle,
     val saveStatus: SaveStatus = SaveStatus.Idle,
     @StringRes val message: Int? = null,
@@ -200,6 +208,69 @@ class EditorViewModel @Inject constructor(
     fun removePhoto(photo: Photo) {
         viewModelScope.launch {
             mutex.withLock { repository.removePhoto(photo.id) }
+            persistedId?.let { refreshMedia(it) }
+        }
+    }
+
+    // ---------- Video ----------
+
+    /** Galeriden seçilen video. Büyükse önce onay istenir; değilse hemen kopyalanır. */
+    fun addVideo(uri: Uri?) {
+        if (uri == null) return
+        val s = _state.value
+        if (s.videoProgress != null) return
+        if (s.videos.size >= MAX_VIDEO) {
+            _state.update { it.copy(message = R.string.video_limit_count) }
+            return
+        }
+        viewModelScope.launch {
+            val info = runCatching { mediaStore.sourceInfo(uri) }.getOrNull()
+            when {
+                info == null -> _state.update { it.copy(message = R.string.video_failed) }
+                info.mimeType == null || info.mimeType !in MediaFileStore.SUPPORTED_VIDEO_MIMES ->
+                    _state.update { it.copy(message = R.string.video_unsupported) }
+                info.sizeBytes > MediaFileStore.MAX_VIDEO_BYTES -> _state.update { it.copy(message = R.string.video_too_large) }
+                info.sizeBytes > MediaFileStore.LARGE_VIDEO_BYTES ->
+                    _state.update { it.copy(pendingLargeVideo = PendingVideo(uri, info.sizeBytes)) }
+                else -> importVideo(uri)
+            }
+        }
+    }
+
+    fun confirmLargeVideo() {
+        val p = _state.value.pendingLargeVideo ?: return
+        _state.update { it.copy(pendingLargeVideo = null) }
+        viewModelScope.launch { importVideo(p.uri) }
+    }
+
+    fun dismissLargeVideo() = _state.update { it.copy(pendingLargeVideo = null) }
+
+    private suspend fun importVideo(uri: Uri) {
+        _state.update { it.copy(videoProgress = -1f) }
+        try {
+            val video = mediaStore.importVideo(uri) { p -> _state.update { it.copy(videoProgress = p) } }
+            val id = mutex.withLock {
+                val id = ensureEntry()
+                repository.attachVideo(id, video)
+                id
+            }
+            refreshMedia(id)
+        } catch (e: Exception) {
+            val msg = when (e) {
+                is UnsupportedMediaException -> R.string.video_unsupported
+                is MediaTooLargeException -> R.string.video_too_large
+                is InsufficientStorageException -> R.string.error_storage_full
+                else -> R.string.video_failed
+            }
+            _state.update { it.copy(message = msg) }
+        } finally {
+            _state.update { it.copy(videoProgress = null) }
+        }
+    }
+
+    fun removeVideo(clip: VideoClip) {
+        viewModelScope.launch {
+            mutex.withLock { repository.removeMedia(clip.id) }
             persistedId?.let { refreshMedia(it) }
         }
     }
@@ -433,6 +504,7 @@ class EditorViewModel @Inject constructor(
         const val MAX_HIGHLIGHT = 280
         const val MAX_CONTENT = 50_000
         const val MAX_AUDIO = 5
+        const val MAX_VIDEO = 5
         const val MIN_AUDIO_MS = 1_000L
         const val AUDIO_MIME = "audio/mp4"
     }
