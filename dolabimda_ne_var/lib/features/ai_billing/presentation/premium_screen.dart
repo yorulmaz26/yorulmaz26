@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/app_providers.dart';
 import '../../../core/cloud/cloud_backend.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/entitlements/entitlements.dart';
 import '../../../core/localization/l10n.dart';
@@ -68,6 +69,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
       title: context.tr('feature.profile_premium'),
       body: ListView(
         children: [
+          const BrandPhoto(BrandPhotos.profilePremium,
+              aspectRatio: 2.2, maxHeightFactor: 0.22),
+          const SizedBox(height: AppSpacing.m),
           AppCard(
             key: const Key('premium_status'),
             child: Row(

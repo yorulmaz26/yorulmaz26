@@ -225,6 +225,7 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen> {
                     padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
                     child: EmptyState(
                       icon: Icons.search_off_rounded,
+                      photo: BrandPhotos.emptySearch,
                       title: context.tr('wardrobe.no_match.title'),
                       message: context.tr('wardrobe.no_match.message'),
                       actionLabel: context.tr('wardrobe.filter.clear_all'),
@@ -508,12 +509,11 @@ class _StarterGuide extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.checkroom_outlined,
-              size: AppSizes.iconXl,
-              color: p.primary,
-            ),
-            const SizedBox(height: AppSpacing.s),
+            // Boş dolap: yalnızca boş askılar (kullanıcı verisi gibi
+            // görünen kıyafet yok).
+            const BrandPhoto(BrandPhotos.emptyWardrobe,
+                aspectRatio: 2.2, maxHeightFactor: 0.2),
+            const SizedBox(height: AppSpacing.m),
             Semantics(
               header: true,
               child: Text(

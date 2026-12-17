@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -481,8 +482,8 @@ class CalendarDayScreen extends ConsumerWidget {
               key: const Key('day_empty'),
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
               children: [
-                Icon(Icons.event_available_outlined,
-                    size: AppSizes.iconXl, color: pal.textSecondary),
+                const BrandPhoto(BrandPhotos.emptyCalendar,
+                    aspectRatio: 1, maxHeightFactor: 0.22),
                 const SizedBox(height: AppSpacing.m),
                 Text(context.tr('calendar.day_empty'),
                     style: t.titleMedium, textAlign: TextAlign.center),

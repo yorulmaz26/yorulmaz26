@@ -45,6 +45,15 @@ void main() {
     'profile': (onboardedPrefs(), '/profile', 0),
     'stats': (onboardedPrefs(), '/profile/stats/basic', 0),
     'care_basic': (onboardedPrefs(), '/wardrobe/care/basic', 0),
+    // Paket 08/09/10 – boş durumlar, durumlar, Premium, Stil Dünyası
+    'empty_wardrobe': (onboardedPrefs(), '/wardrobe', 0),
+    'empty_outfits_suggest': (onboardedPrefs(), '/outfits/suggest/basic', 0),
+    'empty_calendar_day': (onboardedPrefs(), '/calendar/day/2026-12-17', 0),
+    'premium': (onboardedPrefs(), '/profile/premium', 0),
+    'permissions': (onboardedPrefs(), '/profile/permissions', 0),
+    'style_world': (onboardedPrefs(), '/style-world', 0),
+    'style_world_trends': (onboardedPrefs(), '/style-world/trends', 0),
+    'unavailable': (onboardedPrefs(), '/outfits/try-on', 0),
   };
   for (final theme in ['light', 'dark']) {
     for (final sc in screens.entries) {

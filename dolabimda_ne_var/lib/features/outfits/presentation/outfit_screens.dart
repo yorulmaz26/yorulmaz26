@@ -93,6 +93,7 @@ class OutfitsScreen extends ConsumerWidget {
                 return EmptyState(
                   key: const Key('outfits_empty'),
                   icon: Icons.style_outlined,
+                  photo: BrandPhotos.emptyOutfits,
                   title: context.tr(favOnly
                       ? 'outfits.empty_fav.title'
                       : 'outfits.empty.title'),

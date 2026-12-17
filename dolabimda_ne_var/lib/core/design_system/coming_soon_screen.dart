@@ -7,6 +7,7 @@ import '../flags/capabilities.dart';
 import '../flags/feature_registry.dart';
 import '../localization/l10n.dart';
 import '../persistence/device_prefs.dart';
+import 'brand.dart';
 import 'components.dart';
 
 /// Henüz kullanıma açılmamış modüller için ortak ekran. Aynı uygulama
@@ -56,18 +57,12 @@ class _ComingSoonScreenState extends ConsumerState<ComingSoonScreen> {
             key: const Key('coming_soon_screen'),
             mainAxisSize: MainAxisSize.min,
             children: [
-              Semantics(
-                excludeSemantics: true,
-                child: Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    color: p.surfaceVariant,
-                    borderRadius: AppRadius.lgAll,
-                  ),
-                  child: Icon(AppIcon.of(f.iconToken),
-                      size: AppSizes.iconXl, color: p.primary),
-                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+                child: BrandPhoto(
+                    BrandPhotos.byFeature[f.featureId] ?? BrandPhotos.stateComingSoon,
+                    aspectRatio: 1,
+                    maxHeightFactor: 0.28),
               ),
               const SizedBox(height: AppSpacing.l),
               Semantics(

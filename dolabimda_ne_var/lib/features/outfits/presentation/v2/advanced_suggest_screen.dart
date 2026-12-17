@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/app_providers.dart';
+import '../../../../core/design_system/brand.dart';
 import '../../../../core/design_system/components.dart';
 import '../../../../core/localization/l10n.dart';
 import '../../../../core/network/weather/weather_provider.dart';
@@ -110,6 +111,7 @@ class _AdvancedSuggestState extends ConsumerState<AdvancedSuggestScreen> {
             return EmptyState(
               key: const Key('adv_empty_wardrobe'),
               icon: Icons.checkroom_outlined,
+              photo: BrandPhotos.emptyWardrobe,
               title: context.tr('suggest.empty.title'),
               message: context.tr('suggest.empty.message'),
               actionLabel: context.tr('feature.wardrobe_add'),

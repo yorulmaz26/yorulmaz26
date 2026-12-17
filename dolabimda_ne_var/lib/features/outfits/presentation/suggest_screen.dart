@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -91,6 +92,7 @@ class _SuggestBasicState extends ConsumerState<SuggestBasicScreen> {
             return EmptyState(
               key: const Key('suggest_empty_wardrobe'),
               icon: Icons.checkroom_outlined,
+              photo: BrandPhotos.emptyWardrobe,
               title: context.tr('suggest.empty.title'),
               message: context.tr('suggest.empty.message'),
               actionLabel: context.tr('feature.wardrobe_add'),

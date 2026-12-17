@@ -43,6 +43,18 @@ abstract final class BrandPhotos {
   /// Kaynak dosya kesik geldi; sağlam üst kısmı geniş şerit olarak kırpıldı.
   static const profileStatsBasic = 'assets/photos/profile_stats_basic.jpg';
 
+  // Paket 08/09 – boş durumlar ve durum ekranları (kıyafet içermez)
+  static const emptyWardrobe = 'assets/photos/empty_wardrobe.jpg';
+  static const emptyOutfits = 'assets/photos/empty_outfits.jpg';
+  static const emptyCalendar = 'assets/photos/empty_calendar.jpg';
+  static const emptySearch = 'assets/photos/empty_search.jpg';
+  static const stateError = 'assets/photos/state_error.jpg';
+  static const stateOffline = 'assets/photos/state_offline.jpg';
+  static const stateUnavailable = 'assets/photos/state_unavailable.jpg';
+  static const stateComingSoon = 'assets/photos/state_coming_soon.jpg';
+  static const statePermission = 'assets/photos/state_permission.jpg';
+  static const profilePremium = 'assets/photos/profile_premium.jpg';
+
   // Paket 03/04 – kategoriler (üst kategori kimliği → fotoğraf). Yalnızca
   // kategori seçiminde/çiplerinde kullanılır; kullanıcının fotoğrafsız
   // kıyafeti için yer tutucu olarak KULLANILMAZ (kendi kıyafeti sanılmasın).
@@ -91,6 +103,30 @@ abstract final class BrandPhotos {
     'profile_sizes': 'assets/photos/profile_sizes.jpg',
     'profile_family': 'assets/photos/profile_family.jpg',
     'profile_stats_basic': 'assets/photos/profile_stats_basic.jpg',
+    // Paket 08 – profil
+    'profile_stats_advanced': 'assets/photos/profile_health.jpg',
+    'profile_sync': 'assets/photos/profile_sync.jpg',
+    'profile_premium': 'assets/photos/profile_premium.jpg',
+    'profile_appearance': 'assets/photos/profile_appearance.jpg',
+    'profile_privacy': 'assets/photos/profile_privacy.jpg',
+    'profile_support': 'assets/photos/profile_support.jpg',
+    'profile_permissions': 'assets/photos/state_permission.jpg',
+    // Paket 09/10 – Stil Dünyası (yakında ekranlarında; kartlarda simge kalır)
+    'style_world': 'assets/photos/sw_explore.jpg',
+    'style_world_trends': 'assets/photos/sw_trends.jpg',
+    'style_world_collections': 'assets/photos/sw_collections.jpg',
+    'style_world_challenges': 'assets/photos/sw_challenges.jpg',
+    'style_world_clubs': 'assets/photos/sw_clubs.jpg',
+    'style_world_advice': 'assets/photos/sw_advice.jpg',
+    'style_world_collab': 'assets/photos/sw_collab.jpg',
+    'style_world_badges': 'assets/photos/sw_badges.jpg',
+    'style_world_wardrobe_match': 'assets/photos/sw_wardrobe_match.jpg',
+    'style_world_lineage': 'assets/photos/sw_lineage.jpg',
+    'style_world_budget': 'assets/photos/sw_budget.jpg',
+    'style_world_brands': 'assets/photos/sw_brands.jpg',
+    'style_world_global': 'assets/photos/sw_global.jpg',
+    'style_world_privacy': 'assets/photos/sw_privacy.jpg',
+    'style_world_report': 'assets/photos/sw_report.jpg',
   };
 }
 

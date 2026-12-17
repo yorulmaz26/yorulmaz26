@@ -512,6 +512,7 @@ class ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _StateView(
+        photo: BrandPhotos.stateError,
         icon: Icons.error_outline_rounded,
         title: context.tr('state.error.title'),
         message: message ?? context.tr('state.error.message'),
@@ -527,6 +528,7 @@ class OfflineState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _StateView(
+        photo: BrandPhotos.stateOffline,
         icon: Icons.cloud_off_rounded,
         title: context.tr('state.offline.title'),
         message: context.tr('state.offline.message'),
@@ -561,6 +563,7 @@ class TemporarilyUnavailableState extends StatelessWidget {
   const TemporarilyUnavailableState({super.key});
   @override
   Widget build(BuildContext context) => _StateView(
+        photo: BrandPhotos.stateUnavailable,
         icon: Icons.build_circle_outlined,
         title: context.tr('state.unavailable.title'),
         message: context.tr('state.unavailable.message'),

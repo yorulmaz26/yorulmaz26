@@ -828,6 +828,9 @@ class PermissionsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
         children: [
+          const BrandPhoto(BrandPhotos.statePermission,
+              aspectRatio: 2.6, maxHeightFactor: 0.18),
+          const SizedBox(height: AppSpacing.m),
           Text(context.tr('perm.intro')),
           const SizedBox(height: AppSpacing.m),
           item(Icons.photo_camera_outlined, 'perm.camera', 'perm.camera.body'),
