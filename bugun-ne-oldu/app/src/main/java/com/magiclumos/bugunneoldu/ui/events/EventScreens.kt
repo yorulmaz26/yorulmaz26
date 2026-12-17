@@ -68,6 +68,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -164,8 +165,11 @@ fun EventListScreen(
     Scaffold(
         topBar = { BackTopBar(stringResource(R.string.events_title), onBack) },
         floatingActionButton = {
+            val fabLabel = stringResource(R.string.event_new)
             ExtendedFloatingActionButton(
                 onClick = onNew,
+                // M3 ExtendedFAB metni clearAndSetSemantics altında tutuyor; TalkBack etiketi okusun diye açıkça verilir.
+                modifier = Modifier.semantics { contentDescription = fabLabel },
                 icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
                 text = { Text(stringResource(R.string.event_new)) },
             )

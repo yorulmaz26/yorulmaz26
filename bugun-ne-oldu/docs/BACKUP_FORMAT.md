@@ -18,7 +18,7 @@ capsules.json   [ { "id", "title", "message", "photo": "media/<ad>.jpg" | null, 
                     "createdAt", "updatedAt", "notifiedAt": null, "openedAt": null } ]          // v2
 events.json     { "categories": [ { "id", "name", "createdAt" } ],
                   "events": [ { "id", "title", "description", "eventDate": "2020-03-10",
-                                "category": "birth" | ..., "customCategoryId": "<id>" | null,
+                                "category": "BIRTHDAY" | "TRAVEL" | ..., "customCategoryId": "<id>" | null,
                                 "recurrence": "NONE" | "YEARLY", "cover": "media/<ad>.jpg" | null,
                                 "createdAt", "updatedAt" } ],
                   "links": [ { "eventId", "entryId", "createdAt" } ] }                            // v2
@@ -35,7 +35,7 @@ media/<ad>.<uzantı>   fotoğraf, video, ses, video küçük resmi, kapsül foto
 - Kullanıcıya sorulur: **Birleştir** (aynı kimlikli kayıt/kapsül/olay atlanır, cihazdaki korunur; aynı adlı özel
   kategoriler büyük/küçük harf duyarsız birleştirilir) veya **Değiştir** (ikinci onayla cihazdaki tüm günlükler, medya,
   kapsüller ve olaylar silinir). Veritabanı yazımı tek işlemde; hata olursa kopyalanan dosyalar geri silinir.
-- Olay↔kayıt bağlantısı yalnızca iki ucu da veritabanında varsa eklenir. Tanınmayan kategori anahtarı `other`'a,
+- Olay↔kayıt bağlantısı yalnızca iki ucu da veritabanında varsa eklenir. Tanınmayan kategori anahtarı `OTHER`'a,
   tanınmayan tekrar değeri `NONE`'a, bulunamayan özel kategori `null`'a çevrilir.
 - İçe aktarmadan sonra zaman kapsülü bildirimleri yeniden planlanır.
 
