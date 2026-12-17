@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -45,6 +46,7 @@ class TravelScreen extends ConsumerWidget {
           if (list.isEmpty) {
             return EmptyState(
               key: const Key('travel_empty'),
+              photo: BrandPhotos.homeTravel,
               icon: Icons.luggage_outlined,
               title: context.tr('travel.empty.title'),
               message: context.tr('travel.empty.body'),

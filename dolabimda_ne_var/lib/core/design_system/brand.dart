@@ -24,6 +24,32 @@ abstract final class BrandPhotos {
   static const authSignUp = 'assets/photos/auth_sign_up.jpg';
   static const authVerify = 'assets/photos/auth_verify.jpg';
   static const authReset = 'assets/photos/auth_reset.jpg';
+
+  // Paket 02 – ana sayfa araçları
+  static const homeDailyStyle = 'assets/photos/home_daily_style.jpg';
+  static const homeStyleChat = 'assets/photos/home_style_chat.jpg';
+  static const homeShopping = 'assets/photos/home_shopping.jpg';
+  static const homeShoppingAnalyze = 'assets/photos/home_shopping_analyze.jpg';
+  static const homeTravel = 'assets/photos/home_travel.jpg';
+  static const homeInspiration = 'assets/photos/home_inspiration.jpg';
+  static const homeSpecialEvents = 'assets/photos/home_special_events.jpg';
+  static const homeNotifications = 'assets/photos/home_notifications.jpg';
+  static const homeSmartOutfit = 'assets/photos/home_smart_outfit.jpg';
+  static const homeWeekSummary = 'assets/photos/home_week_summary.jpg';
+
+  /// Araç kartlarında simge yerine gösterilen küçük fotoğraf (özellik kimliği).
+  /// Yakında olan özellikler fotoğrafla tanıtılmaz; simgeleri kalır.
+  static const byFeature = <String, String>{
+    'outfits_suggest_basic': homeSmartOutfit,
+    'daily_style': homeDailyStyle,
+    'style_chat': homeStyleChat,
+    'shopping': homeShopping,
+    'shopping_analyze': homeShoppingAnalyze,
+    'travel': homeTravel,
+    'inspiration': homeInspiration,
+    'special_events': homeSpecialEvents,
+    'notifications': homeNotifications,
+  };
 }
 
 /// Dekoratif fotoğraf: oranı korunur, yüksekliği ekranın [maxHeightFactor]

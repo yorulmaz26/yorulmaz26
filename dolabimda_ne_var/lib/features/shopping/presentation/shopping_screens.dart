@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/coming_soon_screen.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -50,6 +51,7 @@ class ShoppingScreen extends ConsumerWidget {
                 label: context.tr(analyze.labelKey),
                 description: context.tr(analyze.descKey!),
                 comingSoon: !reg.isAvailable(analyze.featureId),
+                photo: BrandPhotos.homeShoppingAnalyze,
                 onTap: () => context.push(analyze.route),
               ),
               if (list.isEmpty)
@@ -58,6 +60,7 @@ class ShoppingScreen extends ConsumerWidget {
                   child: EmptyState(
                     key: const Key('shop_empty'),
                     icon: Icons.shopping_bag_outlined,
+                    photo: BrandPhotos.homeShopping,
                     title: context.tr('shop.empty.title'),
                     message: context.tr('shop.empty.body'),
                   ),

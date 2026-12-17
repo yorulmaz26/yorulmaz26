@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -50,6 +51,7 @@ class NotificationsScreen extends ConsumerWidget {
           if (list.isEmpty) {
             return EmptyState(
               key: const Key('notif_empty'),
+              photo: BrandPhotos.homeNotifications,
               icon: Icons.notifications_none_rounded,
               title: context.tr('notif.empty.title'),
               message: context.tr('notif.empty.body'),

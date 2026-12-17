@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../outfits/data/outfit_repository.dart';
@@ -54,6 +55,7 @@ class InspirationScreen extends ConsumerWidget {
           if (items.isEmpty) {
             return EmptyState(
               key: const Key('inspo_empty'),
+              photo: BrandPhotos.homeInspiration,
               icon: Icons.auto_awesome_outlined,
               title: context.tr('inspo.empty.title'),
               message: context.tr('inspo.empty.body'),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/app_providers.dart';
+import '../../../../core/design_system/brand.dart';
 import '../../../../core/design_system/components.dart';
 import '../../../../core/localization/l10n.dart';
 import '../../../../core/network/weather/weather_provider.dart';
@@ -82,6 +83,9 @@ class _DailyStyleState extends ConsumerState<DailyStyleScreen> {
             key: const Key('daily_list'),
             padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
             children: [
+              const BrandPhoto(BrandPhotos.homeDailyStyle,
+                  aspectRatio: 16 / 9, maxHeightFactor: 0.2),
+              const SizedBox(height: AppSpacing.m),
               SegmentedButton<bool>(
                 key: const Key('daily_day'),
                 segments: [

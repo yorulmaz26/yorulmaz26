@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../localization/l10n.dart';
 import 'app_tokens.dart';
+import 'brand.dart';
 
 export 'app_icon.dart';
 export 'app_tokens.dart';
@@ -293,11 +294,15 @@ class FeatureCard extends StatelessWidget {
     required this.onTap,
     this.comingSoon = false,
     this.description,
+    this.photo,
   });
 
   final IconData icon;
   final String label;
   final String? description;
+
+  /// Dekoratif küçük fotoğraf (simge kutusunun yerine; yakında ise kullanılmaz).
+  final String? photo;
   final bool comingSoon;
   final VoidCallback onTap;
 
@@ -324,16 +329,19 @@ class FeatureCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: comingSoon ? p.surfaceVariant : p.primaryContainer,
-                    borderRadius: AppRadius.smAll,
+                if (photo != null && !comingSoon)
+                  _Thumb(photo!, size: 40)
+                else
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: comingSoon ? p.surfaceVariant : p.primaryContainer,
+                      borderRadius: AppRadius.smAll,
+                    ),
+                    child: Icon(icon,
+                        color: comingSoon ? p.textSecondary : p.onPrimaryContainer),
                   ),
-                  child: Icon(icon,
-                      color: comingSoon ? p.textSecondary : p.onPrimaryContainer),
-                ),
                 const Spacer(),
                 if (comingSoon) const ComingSoonBadge(),
               ],
@@ -386,8 +394,31 @@ bool _wraps(BuildContext context, String text, TextStyle? style, double maxW) {
 
 // ───────────────────────── Durum görünümleri ─────────────────────────
 
+/// Küçük, dekoratif kare fotoğraf (ekran okuyucudan gizli).
+class _Thumb extends StatelessWidget {
+  const _Thumb(this.asset, {required this.size});
+  final String asset;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: ClipRRect(
+          borderRadius: AppRadius.smAll,
+          child: Image.asset(
+            asset,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).ceil(),
+            errorBuilder: (_, _, _) => SizedBox(width: size, height: size),
+          ),
+        ),
+      );
+}
+
 class _StateView extends StatelessWidget {
   const _StateView({
+    this.photo,
     required this.icon,
     required this.title,
     this.message,
@@ -396,6 +427,7 @@ class _StateView extends StatelessWidget {
     this.liveRegion = false,
   });
 
+  final String? photo;
   final IconData icon;
   final String title;
   final String? message;
@@ -415,7 +447,10 @@ class _StateView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: AppSizes.iconXl, color: p.textSecondary),
+              if (photo != null)
+                BrandPhoto(photo!, aspectRatio: 1, maxHeightFactor: 0.24)
+              else
+                Icon(icon, size: AppSizes.iconXl, color: p.textSecondary),
               const SizedBox(height: AppSpacing.m),
               Text(title, style: t.titleMedium, textAlign: TextAlign.center),
               if (message != null) ...[
@@ -469,15 +504,21 @@ class EmptyState extends StatelessWidget {
     this.icon = Icons.inbox_outlined,
     this.actionLabel,
     this.onAction,
+    this.photo,
   });
   final String title;
   final String? message;
   final IconData icon;
+
+  /// Dekoratif fotoğraf (simgenin yerine). Boş durumda kullanıcı verisi
+  /// gibi görünen dolu dolap/kıyafet içermemeli.
+  final String? photo;
   final String? actionLabel;
   final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) => _StateView(
+        photo: photo,
         icon: icon,
         title: title,
         message: message,

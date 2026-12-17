@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
 import '../../../core/design_system/coming_soon_screen.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/flags/feature_registry.dart';
 import '../../../core/localization/l10n.dart';
@@ -65,6 +66,7 @@ class ToolGrid extends ConsumerWidget {
               label: context.tr(d.labelKey),
               description: d.descKey == null ? null : context.tr(d.descKey!),
               comingSoon: !reg.isAvailable(d.featureId),
+              photo: BrandPhotos.byFeature[d.featureId],
               onTap: () => openFeature(context, d, from: from),
             );
           },
@@ -386,6 +388,9 @@ class _WeekSummary extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const BrandPhoto(BrandPhotos.homeWeekSummary,
+              aspectRatio: 3.2, maxHeightFactor: 0.14),
+          const SizedBox(height: AppSpacing.s),
           Text(
             context.tr('home.week_summary', {'planned': planned, 'worn': worn}),
           ),

@@ -1,7 +1,8 @@
 // Açılış/tanıtım/hesap ekranlarındaki marka fotoğrafları (paket 01):
 // 360dp küçük ekranda taşma olmadan, açık ve koyu temada.
 // Güncelleme: flutter test test/goldens/photos_golden_test.dart --update-goldens
-import 'package:dolabimda_ne_var/core/design_system/brand.dart';
+import 'package:dolabimda_ne_var/core/flags/capabilities.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +27,16 @@ void main() {
     ),
     'sign_up': (onboardedPrefs(), '/auth/sign-up', 0),
     'reset': (onboardedPrefs(), '/auth/reset', 0),
+    // Paket 02 – ana sayfa araçları
+    'home': (onboardedPrefs(), '/home', 0),
+    'daily_style': (onboardedPrefs(), '/daily-style', 0),
+    'shopping': (onboardedPrefs(), '/shopping', 0),
+    'shopping_analyze': (onboardedPrefs(), '/shopping/analyze', 0),
+    'travel': (onboardedPrefs(), '/travel', 0),
+    'inspiration': (onboardedPrefs(), '/inspiration', 0),
+    'special_events': (onboardedPrefs(), '/special-events', 0),
+    'notifications': (onboardedPrefs(), '/notifications', 0),
+    'style_chat': (onboardedPrefs(), '/style-chat', 0),
   };
   for (final theme in ['light', 'dark']) {
     for (final sc in screens.entries) {
@@ -36,6 +47,12 @@ void main() {
             auth: FakeAuthService(),
             size: const Size(360, 740));
         await settle(t);
+        if (sc.key == 'style_chat') {
+          // Yalnızca yetenek açıkken (sunucu yapılandırılmışsa) ekran görünür.
+          ProviderScope.containerOf(t.element(find.byType(Navigator).first))
+              .read(capabilitiesProvider.notifier)
+              .set(Capability.all.toSet());
+        }
         if (route != null) await goTo(t, route);
         for (var i = 0; i < swipes; i++) {
           await t.tap(find.byKey(const Key('onb_next')));
@@ -43,7 +60,12 @@ void main() {
         }
         await decodeImages(t);
         expect(t.takeException(), isNull);
-        expect(find.byType(BrandPhoto), findsOneWidget);
+        expect(
+            find.byWidgetPredicate((w) =>
+                w is Image &&
+                w.image is ResizeImage &&
+                '${(w.image as ResizeImage).imageProvider}'.contains('assets/photos/')),
+            findsWidgets);
         await expectLater(find.byType(MaterialApp),
             matchesGoldenFile('photos/${sc.key}__$theme.png'));
       });

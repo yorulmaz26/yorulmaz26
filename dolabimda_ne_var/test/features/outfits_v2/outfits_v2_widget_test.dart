@@ -197,6 +197,9 @@ void main() {
     await navigate(t, '/daily-style');
     await t.scrollUntilVisible(find.byKey(const Key('adv_plan_0')), 200,
         scrollable: find.byType(Scrollable).first);
+    // Alt gezinme çubuğunun altında kalmasın: tamamen görünür yap.
+    await t.ensureVisible(find.byKey(const Key('adv_plan_0')));
+    await settle(t);
     await t.tap(find.byKey(const Key('adv_plan_0')));
     await settle(t);
     final today = localDateKey(DateTime.now());

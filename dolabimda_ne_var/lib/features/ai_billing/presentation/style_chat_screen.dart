@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/database.dart';
@@ -158,6 +159,9 @@ class _StyleChatScreenState extends ConsumerState<StyleChatScreen> {
             child: ListView(
               key: const Key('chat_list'),
               children: [
+                const BrandPhoto(BrandPhotos.homeStyleChat,
+                    aspectRatio: 16 / 9, maxHeightFactor: 0.18),
+                const SizedBox(height: AppSpacing.m),
                 if (session.isGuest)
                   const SignInRequired(messageKey: 'chat.sign_in')
                 else

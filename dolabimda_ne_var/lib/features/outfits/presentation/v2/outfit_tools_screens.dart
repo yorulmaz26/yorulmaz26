@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/app_providers.dart';
+import '../../../../core/design_system/brand.dart';
 import '../../../../core/design_system/components.dart';
 import '../../../../core/localization/l10n.dart';
 import '../../../../core/util/ids_and_dates.dart';
@@ -595,6 +596,9 @@ class SpecialEventsScreen extends ConsumerWidget {
         key: const Key('events_list'),
         padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
         children: [
+          const BrandPhoto(BrandPhotos.homeSpecialEvents,
+              aspectRatio: 16 / 9, maxHeightFactor: 0.2),
+          const SizedBox(height: AppSpacing.m),
           Text(context.tr('events.intro'), style: t.bodyMedium),
           const SizedBox(height: AppSpacing.s),
           for (final e in SpecialEvent.values)

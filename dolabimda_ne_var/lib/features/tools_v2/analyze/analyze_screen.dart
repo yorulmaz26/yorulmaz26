@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/app_providers.dart';
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/util/ids_and_dates.dart';
@@ -210,6 +211,9 @@ class _AnalyzeState extends ConsumerState<PurchaseAnalyzeScreen> {
         key: const Key('analyze_list'),
         padding: const EdgeInsets.only(top: AppSpacing.s, bottom: AppSpacing.xxl),
         children: [
+          const BrandPhoto(BrandPhotos.homeShoppingAnalyze,
+              aspectRatio: 16 / 9, maxHeightFactor: 0.2),
+          const SizedBox(height: AppSpacing.m),
           Text(context.tr('analyze.intro'), style: t.bodyMedium),
           const SizedBox(height: AppSpacing.m),
           AppTextField(
