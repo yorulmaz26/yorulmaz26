@@ -168,7 +168,7 @@
     <string name="data_title">Veri yönetimi</string>
     <string name="data_intro">Günlüklerin yalnızca bu cihazda durur. Telefon değiştirirken veya güvenli bir kopya almak için dışa aktarabilirsin.</string>
     <string name="data_export">Dışa aktar</string>
-    <string name="data_export_desc">Bütün kayıtlar ve fotoğraflar tek bir ZIP dosyasına</string>
+    <string name="data_export_desc">Bütün kayıtlar, fotoğraf/video/ses dosyaları, zaman kapsülleri ve yaşam olayları tek bir ZIP dosyasına</string>
     <string name="data_export_done">%1$d kayıt dışa aktarıldı.</string>
     <string name="data_export_failed">Dışa aktarma başarısız oldu.</string>
     <string name="data_import">Yedekten geri yükle</string>
@@ -176,20 +176,20 @@
     <string name="data_import_failed">Yedek yüklenemedi. Dosya bozuk veya eksik olabilir.</string>
     <string name="data_import_done">%1$d kayıt geri yüklendi, %2$d kayıt zaten vardı.</string>
     <string name="data_import_preview_title">Yedek doğrulandı</string>
-    <string name="data_import_preview_message">Bu yedekte %1$d kayıt ve %2$d fotoğraf var.\n\n• Yeni: %3$d kayıt\n• Cihazda zaten olan: %4$d kayıt\n\nBirleştir: mevcut kayıtların korunur, yalnızca yeni kayıtlar eklenir.\nDeğiştir: cihazdaki bütün günlükler silinir ve yerine yedek yüklenir.</string>
+    <string name="data_import_preview_message">Bu yedekte %1$d kayıt, %2$d medya dosyası, %5$d zaman kapsülü ve %6$d yaşam olayı var.\n\n• Yeni: %3$d kayıt\n• Cihazda zaten olan: %4$d kayıt\n\nBirleştir: mevcut verilerin korunur, yalnızca yeni kayıt, kapsül ve olaylar eklenir.\nDeğiştir: cihazdaki bütün günlükler, kapsüller ve olaylar silinir, yerine yedek yüklenir.</string>
     <string name="data_import_merge">Birleştir (önerilen)</string>
     <string name="data_import_replace">Mevcut verileri değiştir</string>
     <string name="data_import_replace_title">Mevcut veriler silinsin mi?</string>
-    <string name="data_import_replace_message">Cihazdaki %1$d kayıt ve fotoğrafları silinecek, yerine yedek yüklenecek. Bu işlem geri alınamaz.</string>
-    <string name="data_backup_note">Yedek dosyası şifrelenmez; güvendiğin bir yerde sakla. Ayarların ve PIN\'in yedeğe dahil edilmez.</string>
+    <string name="data_import_replace_message">Cihazdaki %1$d kayıt, medya dosyaları, zaman kapsülleri ve yaşam olayları silinecek, yerine yedek yüklenecek. Bu işlem geri alınamaz.</string>
+    <string name="data_backup_note">Yedek dosyası şifrelenmez; güvendiğin bir yerde sakla. Henüz açılmamış zaman kapsüllerinin mesajları da yedekte okunabilir hâldedir. Ayarların ve PIN\'in yedeğe dahil edilmez.</string>
     <string name="data_delete_all">Bütün verileri sil</string>
-    <string name="data_delete_all_desc">%1$d kayıt ve bütün fotoğraflar</string>
-    <string name="data_delete_step1">Bu cihazdaki %1$d günlük kaydı, bunlara bağlı bütün fotoğraflar ve taslaklar kalıcı olarak silinecek. Hatırlatma ve kilit ayarların korunur.\n\nÖnce dışa aktarmak isteyebilirsin.</string>
+    <string name="data_delete_all_desc">%1$d kayıt, bütün medya, kapsüller ve olaylar</string>
+    <string name="data_delete_step1">Bu cihazdaki %1$d günlük kaydı, bunlara bağlı bütün fotoğraf, video ve ses kayıtları, taslaklar, zaman kapsülleri ve yaşam olayları kalıcı olarak silinecek. Hatırlatma ve kilit ayarların korunur.\n\nÖnce dışa aktarmak isteyebilirsin.</string>
     <string name="data_delete_step2_title">Son onay</string>
     <string name="data_delete_step2">Bu işlem geri alınamaz. Onaylamak için büyük harflerle %1$s yaz.</string>
     <string name="data_delete_keyword">SİL</string>
     <string name="data_delete_all_confirm">Kalıcı olarak sil</string>
-    <string name="data_delete_done">Bütün günlükler silindi.</string>
+    <string name="data_delete_done">Bütün veriler silindi.</string>
 
     <!-- Gizlilik -->
     <string name="privacy_title">Gizlilik</string>

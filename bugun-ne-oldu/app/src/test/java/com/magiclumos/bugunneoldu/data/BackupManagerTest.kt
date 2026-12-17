@@ -27,7 +27,10 @@ import org.robolectric.RobolectricTestRunner
 class BackupManagerTest {
     private val env = TestEnv()
     private val repo = env.repo
-    private val backup = BackupManager(env.context, env.db, env.dao, env.media, env.appClock, Dispatchers.IO)
+    private val backup = BackupManager(
+        env.context, env.db, env.dao, env.db.capsuleDao(), env.db.eventDao(), env.media,
+        { env.capsuleReschedules++ }, env.appClock, Dispatchers.IO,
+    )
 
     @After fun tearDown() = env.close()
 

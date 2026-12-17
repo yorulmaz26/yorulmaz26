@@ -147,6 +147,8 @@ fun DataManagementScreen(onBack: () -> Unit, viewModel: DataManagementViewModel 
                         preview.mediaCount,
                         preview.newCount,
                         preview.duplicateCount,
+                        preview.capsuleCount,
+                        preview.eventCount,
                     ),
                 )
             },
