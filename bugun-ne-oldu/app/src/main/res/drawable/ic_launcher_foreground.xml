@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- sol sayfa -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M54,44 C47,39 38,38 31,40 L31,70 C38,68 47,69 54,74 Z" />
+    <!-- sağ sayfa -->
+    <path android:fillColor="#F3EEFA"
+        android:pathData="M54,44 C61,39 70,38 77,40 L77,70 C70,68 61,69 54,74 Z" />
+    <!-- satırlar -->
+    <path android:strokeColor="#B9A8D8" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M36,49 C41,48 45,48.5 49,50 M36,55 C41,54 45,54.5 49,56 M36,61 C41,60 45,60.5 49,62" />
+    <!-- güneş / anı ışığı -->
+    <path android:fillColor="#E9B982"
+        android:pathData="M66,47 m-6,0 a6,6 0,1 1,12 0 a6,6 0,1 1,-12 0" />
+    <path android:strokeColor="#E9B982" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M66,36.5 L66,38.5 M66,55.5 L66,57.5 M55.5,47 L57.5,47 M74.5,47 L76.5,47 M58.6,39.6 L60,41 M72,53 L73.4,54.4 M73.4,39.6 L72,41 M60,53 L58.6,54.4" />
+</vector>

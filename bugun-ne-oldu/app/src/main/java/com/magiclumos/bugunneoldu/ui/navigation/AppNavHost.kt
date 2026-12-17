@@ -1,0 +1,218 @@
+package com.magiclumos.bugunneoldu.ui.navigation
+
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.magiclumos.bugunneoldu.R
+import com.magiclumos.bugunneoldu.ui.calendar.CalendarScreen
+import com.magiclumos.bugunneoldu.ui.detail.EntryDetailScreen
+import com.magiclumos.bugunneoldu.ui.detail.PhotoViewerScreen
+import com.magiclumos.bugunneoldu.ui.editor.EditorScreen
+import com.magiclumos.bugunneoldu.ui.home.HomeScreen
+import com.magiclumos.bugunneoldu.ui.lock.LockSetupScreen
+import com.magiclumos.bugunneoldu.ui.memories.MemoriesScreen
+import com.magiclumos.bugunneoldu.ui.profile.AboutScreen
+import com.magiclumos.bugunneoldu.ui.profile.DataManagementScreen
+import com.magiclumos.bugunneoldu.ui.profile.PrivacyScreen
+import com.magiclumos.bugunneoldu.ui.profile.ProfileScreen
+import kotlin.reflect.KClass
+
+private data class TopLevel(
+    val route: Any,
+    val routeClass: KClass<*>,
+    val label: Int,
+    val icon: ImageVector,
+    val selectedIcon: ImageVector,
+)
+
+private val topLevels = listOf(
+    TopLevel(HomeRoute, HomeRoute::class, R.string.nav_home, Icons.Outlined.Home, Icons.Filled.Home),
+    TopLevel(CalendarRoute, CalendarRoute::class, R.string.nav_calendar, Icons.Outlined.CalendarMonth, Icons.Filled.CalendarMonth),
+    TopLevel(MemoriesRoute, MemoriesRoute::class, R.string.nav_memories, Icons.Outlined.AutoStories, Icons.Filled.AutoStories),
+    TopLevel(ProfileRoute, ProfileRoute::class, R.string.nav_profile, Icons.Outlined.Person, Icons.Filled.Person),
+)
+
+@Composable
+fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) {
+    val navController = rememberNavController()
+    val backStack by navController.currentBackStackEntryAsState()
+    val destination = backStack?.destination
+    val showBottomBar = destination == null || topLevels.any { t -> destination.hierarchy.any { it.hasRoute(t.routeClass) } }
+
+    LaunchedEffect(openNewEntryRequest) {
+        if (openNewEntryRequest) {
+            navController.navigate(EditorRoute())
+            onNewEntryRequestHandled()
+        }
+    }
+
+    Scaffold(
+        contentWindowInsets = WindowInsets(0),
+        bottomBar = {
+            if (showBottomBar) BottomBar(navController, destination)
+        },
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = HomeRoute,
+            modifier = Modifier.fillMaxSize().padding(padding),
+            enterTransition = { fadeIn() },
+            exitTransition = { fadeOut() },
+        ) {
+            composable<HomeRoute> {
+                HomeScreen(
+                    onNewEntry = { navController.navigate(EditorRoute()) },
+                    onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
+                    onEditEntry = { navController.navigate(EditorRoute(entryId = it)) },
+                    onSeeAll = { navController.navigateTopLevel(MemoriesRoute) },
+                )
+            }
+            composable<CalendarRoute> {
+                CalendarScreen(
+                    onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
+                    onNewEntryForDay = { navController.navigate(EditorRoute(dateEpochDay = it.toEpochDay())) },
+                )
+            }
+            composable<MemoriesRoute> {
+                MemoriesScreen(
+                    onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
+                    onNewEntry = { navController.navigate(EditorRoute()) },
+                )
+            }
+            composable<ProfileRoute> {
+                ProfileScreen(
+                    onOpenLockSetup = { navController.navigate(LockSetupRoute) },
+                    onOpenData = { navController.navigate(DataManagementRoute) },
+                    onOpenPrivacy = { navController.navigate(PrivacyRoute) },
+                    onOpenAbout = { navController.navigate(AboutRoute) },
+                )
+            }
+            composable<EditorRoute> {
+                EditorScreen(
+                    onClose = { navController.popBackStack() },
+                    onSaved = { id ->
+                        val prev = navController.previousBackStackEntry?.destination
+                        if (prev?.hasRoute(EntryDetailRoute::class) == true) {
+                            navController.popBackStack()
+                        } else {
+                            navController.navigate(EntryDetailRoute(id)) {
+                                popUpTo<EditorRoute> { inclusive = true }
+                            }
+                        }
+                    },
+                )
+            }
+            composable<EntryDetailRoute> {
+                EntryDetailScreen(
+                    onBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(EditorRoute(entryId = it)) },
+                    onOpenPhoto = { id, index -> navController.navigate(PhotoViewerRoute(id, index)) },
+                )
+            }
+            composable<PhotoViewerRoute> { PhotoViewerScreen(onClose = { navController.popBackStack() }) }
+            composable<LockSetupRoute> { LockSetupScreen(onDone = { navController.popBackStack() }) }
+            composable<DataManagementRoute> { DataManagementScreen(onBack = { navController.popBackStack() }) }
+            composable<PrivacyRoute> { PrivacyScreen(onBack = { navController.popBackStack() }) }
+            composable<AboutRoute> { AboutScreen(onBack = { navController.popBackStack() }) }
+        }
+    }
+}
+
+private fun NavHostController.navigateTopLevel(route: Any) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+@Composable
+private fun BottomBar(navController: NavHostController, destination: androidx.navigation.NavDestination?) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest, tonalElevation = 0.dp) {
+        val items = topLevels.take(2) + listOf(null) + topLevels.drop(2)
+        items.forEach { item ->
+            if (item == null) {
+                NavigationBarItem(
+                    selected = false,
+                    onClick = { navController.navigate(EditorRoute()) },
+                    icon = {
+                        // 40 dp daire çizilir ama yerleşimde diğer simgeler gibi 24 dp yer kaplar; etiketler aynı hizada kalır.
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.layout { measurable, _ ->
+                                val big = 40.dp.roundToPx()
+                                val slot = 24.dp.roundToPx()
+                                val p = measurable.measure(Constraints.fixed(big, big))
+                                layout(slot, slot) { p.place((slot - big) / 2, (slot - big) / 2) }
+                            },
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
+                            }
+                        }
+                    },
+                    label = { Text(stringResource(R.string.nav_new_entry), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    colors = NavigationBarItemDefaults.colors(unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant),
+                )
+            } else {
+                val selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { navController.navigateTopLevel(item.route) },
+                    icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
+                    label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    colors = NavigationBarItemDefaults.colors(
+                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    ),
+                )
+            }
+        }
+    }
+}

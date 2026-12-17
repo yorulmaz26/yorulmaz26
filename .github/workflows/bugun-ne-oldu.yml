@@ -1,0 +1,82 @@
+name: Bugün Ne Oldu? (Android)
+
+on:
+  push:
+    paths:
+      - "bugun-ne-oldu/**"
+      - ".github/workflows/bugun-ne-oldu.yml"
+  pull_request:
+    paths:
+      - "bugun-ne-oldu/**"
+  workflow_dispatch:
+
+concurrency:
+  group: bno-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: bugun-ne-oldu
+
+jobs:
+  build-test:
+    name: Derleme, birim/arayüz testleri, release AAB
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Birim testleri (Room, yedek, kilit, editör, hatırlatma) + Robolectric uçtan uca akış
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+      - name: Debug APK, test APK, release AAB (imzasız)
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:bundleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bno-test-raporlari-ve-ekran-goruntuleri
+          path: |
+            bugun-ne-oldu/app/build/reports/tests
+            bugun-ne-oldu/app/build/ui-screenshots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bno-debug-apk
+          path: bugun-ne-oldu/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+
+  emulator:
+    name: Emülatörde uçtan uca test (API 34)
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: KVM erişimi
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          working-directory: bugun-ne-oldu
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: ./gradlew :app:connectedDebugAndroidTest --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bno-emulator-raporu
+          path: bugun-ne-oldu/app/build/reports/androidTests
+          if-no-files-found: ignore

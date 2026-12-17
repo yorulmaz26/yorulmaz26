@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bugün Ne Oldu?</string>
+    <string name="app_slogan">Bugün yaşadıkların, yarının en güzel anıları.</string>
+    <string name="brand_footer">Magic Lumos Software ile ♥ geliştirildi</string>
+
+    <!-- Gezinme -->
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_calendar">Takvim</string>
+    <string name="nav_new_entry">Yeni Kayıt</string>
+    <string name="nav_memories">Anılarım</string>
+    <string name="nav_profile">Profilim</string>
+
+    <!-- Genel eylemler -->
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_ok">Tamam</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_back">Geri</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_continue">Devam</string>
+    <string name="action_apply">Uygula</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_retry">Tekrar dene</string>
+    <string name="action_see_all">Tümünü gör</string>
+    <string name="action_open_settings">Ayarları aç</string>
+    <string name="action_not_now">Şimdi değil</string>
+
+    <!-- Ruh hâlleri -->
+    <string name="mood_very_happy">Çok mutluyum</string>
+    <string name="mood_happy">Mutluyum</string>
+    <string name="mood_peaceful">Huzurluyum</string>
+    <string name="mood_normal">Normal</string>
+    <string name="mood_tired">Yorgunum</string>
+    <string name="mood_sad">Üzgünüm</string>
+    <string name="mood_stressed">Stresliyim</string>
+    <string name="mood_excited">Heyecanlıyım</string>
+    <string name="mood_grateful">Minnettarım</string>
+
+    <!-- Ana sayfa -->
+    <string name="greeting_morning">Günaydın ☀️</string>
+    <string name="greeting_afternoon">İyi günler 🌤️</string>
+    <string name="greeting_evening">İyi akşamlar 🌙</string>
+    <string name="greeting_night">İyi geceler ✨</string>
+    <string name="home_how_was_today">Bugün nasıl geçti?</string>
+    <string name="home_today_mood">Bugünün ruh hâli</string>
+    <string name="home_mood_not_set">Henüz seçilmedi</string>
+    <string name="home_no_entry_today">Bugün henüz bir şey yazmadın.</string>
+    <plurals name="home_today_count">
+        <item quantity="one">Bugün %1$d kayıt</item>
+        <item quantity="other">Bugün %1$d kayıt</item>
+    </plurals>
+    <plurals name="entry_count">
+        <item quantity="one">%1$d kayıt</item>
+        <item quantity="other">%1$d kayıt</item>
+    </plurals>
+    <string name="home_best_moment">Günün en güzel anı</string>
+    <string name="home_quick_add">Bugünü kaydet</string>
+    <string name="home_add_another">Bir anı daha ekle</string>
+    <string name="home_continue_draft">Yarım kalan taslağına devam et</string>
+    <string name="home_recent">Son anıların</string>
+    <string name="home_empty_title">Hafızan seni bekliyor</string>
+    <string name="home_empty_message">İlk anını yaz; bir cümle, bir fotoğraf ya da bugünün ruh hâli yeterli. Hepsi yalnızca bu cihazda saklanır.</string>
+    <string name="home_write_first">İlk anını yaz</string>
+
+    <!-- Editör -->
+    <string name="editor_title_new">Yeni kayıt</string>
+    <string name="editor_title_edit">Kaydı düzenle</string>
+    <string name="editor_field_title">Başlık (isteğe bağlı)</string>
+    <string name="editor_field_content">Bugün neler oldu?</string>
+    <string name="editor_content_placeholder">Aklında kalanları, hissettiklerini, küçük ayrıntıları yaz…</string>
+    <string name="editor_field_highlight">Günün en güzel anı (isteğe bağlı)</string>
+    <string name="editor_field_highlight_hint">Ana sayfada bu cümle öne çıkar.</string>
+    <string name="editor_mood_title">Ruh hâlin</string>
+    <string name="editor_photos_title">Fotoğraflar</string>
+    <string name="editor_add_photo">Fotoğraf ekle</string>
+    <string name="editor_adding_photos">Ekleniyor…</string>
+    <string name="editor_save_button">Anıyı kaydet</string>
+    <string name="editor_status_idle">Yazmaya başladığında taslağın otomatik kaydedilir.</string>
+    <string name="editor_status_saving">Kaydediliyor…</string>
+    <string name="editor_status_saved">Otomatik kaydedildi · %1$s</string>
+    <string name="editor_status_failed">Otomatik kayıt başarısız. Kaydet\'e basarak tekrar dene.</string>
+    <string name="editor_empty_error">Kaydetmek için bir şey yaz ya da fotoğraf ekle.</string>
+    <string name="editor_photo_failed">Bazı fotoğraflar eklenemedi. Dosya artık erişilebilir olmayabilir.</string>
+    <string name="editor_save_failed">Kayıt kaydedilemedi. Lütfen tekrar dene.</string>
+    <string name="label_draft">Taslak</string>
+    <string name="entry_untitled_photo">Fotoğraflı anı</string>
+    <string name="entry_not_found_title">Kayıt bulunamadı</string>
+    <string name="entry_not_found_message">Bu kayıt silinmiş olabilir.</string>
+
+    <!-- Takvim -->
+    <string name="calendar_prev_month">Önceki ay</string>
+    <string name="calendar_next_month">Sonraki ay</string>
+    <string name="calendar_go_today">Bugüne git</string>
+    <string name="calendar_today">bugün</string>
+    <string name="calendar_add_for_day">Ekle</string>
+    <string name="calendar_day_empty_title">Bu güne ait kayıt yok</string>
+    <string name="calendar_day_empty_message">Bu günü hatırlıyorsan şimdi yazabilirsin.</string>
+
+    <!-- Anılarım -->
+    <string name="memories_search_hint">Başlık veya metinde ara</string>
+    <string name="memories_clear_search">Aramayı temizle</string>
+    <string name="memories_empty_title">Henüz anı yok</string>
+    <string name="memories_empty_message">Yazdığın her kayıt burada tarih sırasıyla birikir.</string>
+    <string name="memories_no_results_title">Sonuç bulunamadı</string>
+    <string name="memories_no_results_message">Farklı bir kelime dene ya da filtreleri temizle.</string>
+    <string name="memories_clear_filters">Filtreleri temizle</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_favorites">Favoriler</string>
+    <string name="filter_photos">Fotoğraflı</string>
+    <string name="filter_mood">Ruh hâli</string>
+    <string name="filter_any_mood">Tüm ruh hâlleri</string>
+    <string name="filter_date_range">Tarih aralığı</string>
+
+    <!-- Detay -->
+    <string name="detail_delete_title">Bu anı silinsin mi?</string>
+    <string name="detail_delete_message">Kayıt ve içindeki fotoğraflar bu cihazdan kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="photo_missing">Fotoğraf bulunamadı.</string>
+
+    <!-- Profil -->
+    <string name="profile_local_note">Hesap gerekmez. Bütün günlüklerin yalnızca bu cihazda saklanır.</string>
+    <string name="profile_section_reminder">Hatırlatma</string>
+    <string name="profile_reminder">Günlük hatırlatma</string>
+    <string name="profile_reminder_desc">O gün henüz kayıt yazmadıysan nazikçe hatırlatır.</string>
+    <string name="profile_reminder_time">Hatırlatma saati</string>
+    <string name="profile_reminder_timing_note">Android pil tasarrufu nedeniyle bildirim seçtiğin saatten birkaç dakika sonra gelebilir.</string>
+    <string name="profile_notifications_off">Bildirimler kapalı</string>
+    <string name="profile_notifications_off_desc">Hatırlatma gelmesi için bildirim iznini ayarlardan açabilirsin.</string>
+    <string name="profile_permission_denied_title">Bildirim izni gerekli</string>
+    <string name="profile_permission_denied_message">Hatırlatma gönderebilmemiz için bildirim izni gerekiyor. İstersen telefonunun ayarlarından açabilirsin; uygulamanın diğer özellikleri izin olmadan da çalışır.</string>
+    <string name="profile_section_security">Gizlilik ve güvenlik</string>
+    <string name="profile_app_lock">Uygulama kilidi</string>
+    <string name="profile_app_lock_desc">Açılışta ve uygulamaya her dönüşte PIN sorulur.</string>
+    <string name="profile_biometric">Biyometrik doğrulama</string>
+    <string name="profile_biometric_desc">Parmak izi veya yüz tanıma ile kilidi aç.</string>
+    <string name="profile_section_data">Veri ve uygulama</string>
+    <string name="profile_data_desc">Dışa aktar, geri yükle veya sil</string>
+    <string name="profile_privacy_desc">Verilerin nasıl saklanır?</string>
+    <string name="profile_version">Sürüm %1$s</string>
+
+    <!-- Kilit -->
+    <string name="lock_enter_pin">Devam etmek için PIN\'ini gir</string>
+    <string name="lock_unlock">Kilidi aç</string>
+    <string name="lock_wrong_pin">Hatalı PIN. %1$d deneme hakkın kaldı.</string>
+    <string name="lock_wrong_pin_simple">PIN hatalı.</string>
+    <string name="lock_locked_out">Çok fazla hatalı deneme. %1$d saniye sonra tekrar dene.</string>
+    <string name="lock_use_biometric">Biyometrik doğrulama kullan</string>
+    <string name="lock_use_pin">PIN kullan</string>
+    <string name="lock_biometric_title">Kilidi aç</string>
+    <string name="lock_forgot">PIN\'imi unuttum</string>
+    <string name="lock_forgot_title">PIN\'ini mi unuttun?</string>
+    <string name="lock_forgot_message">Güvenliğin için PIN kurtarılamaz ve hiçbir sunucuda saklanmaz. Uygulamaya yeniden erişmenin tek yolu bu cihazdaki bütün günlükleri ve fotoğrafları silmektir. Daha önce dışa aktardığın bir yedek varsa sonra geri yükleyebilirsin.</string>
+    <string name="lock_forgot_confirm_title">Bütün veriler silinsin mi?</string>
+    <string name="lock_forgot_confirm_message">Bütün günlüklerin ve fotoğrafların kalıcı olarak silinecek ve kilit kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="lock_setup_title">Uygulama kilidi</string>
+    <string name="lock_setup_enter">4–6 haneli bir PIN belirle</string>
+    <string name="lock_setup_repeat">PIN\'i tekrar gir</string>
+    <string name="lock_setup_note">PIN yalnızca bu cihazda, şifrelenmiş bir özet olarak saklanır. Unutursan kurtarılamaz.</string>
+    <string name="lock_setup_invalid">PIN 4–6 rakamdan oluşmalı.</string>
+    <string name="lock_setup_mismatch">PIN\'ler eşleşmedi. Baştan başlayalım.</string>
+    <string name="lock_setup_enable">Kilidi etkinleştir</string>
+    <string name="lock_pin_label">Mevcut PIN</string>
+    <string name="lock_disable_title">Kilit kapatılsın mı?</string>
+    <string name="lock_disable_message">Onaylamak için mevcut PIN\'ini gir.</string>
+    <string name="lock_disable_confirm">Kilidi kapat</string>
+
+    <!-- Veri yönetimi -->
+    <string name="data_title">Veri yönetimi</string>
+    <string name="data_intro">Günlüklerin yalnızca bu cihazda durur. Telefon değiştirirken veya güvenli bir kopya almak için dışa aktarabilirsin.</string>
+    <string name="data_export">Dışa aktar</string>
+    <string name="data_export_desc">Bütün kayıtlar ve fotoğraflar tek bir ZIP dosyasına</string>
+    <string name="data_export_done">%1$d kayıt dışa aktarıldı.</string>
+    <string name="data_export_failed">Dışa aktarma başarısız oldu.</string>
+    <string name="data_import">Yedekten geri yükle</string>
+    <string name="data_import_desc">Daha önce dışa aktardığın ZIP dosyasını seç</string>
+    <string name="data_import_failed">Yedek yüklenemedi. Dosya bozuk veya eksik olabilir.</string>
+    <string name="data_import_done">%1$d kayıt geri yüklendi, %2$d kayıt zaten vardı.</string>
+    <string name="data_import_preview_title">Yedek doğrulandı</string>
+    <string name="data_import_preview_message">Bu yedekte %1$d kayıt ve %2$d fotoğraf var.\n\n• Yeni: %3$d kayıt\n• Cihazda zaten olan: %4$d kayıt\n\nBirleştir: mevcut kayıtların korunur, yalnızca yeni kayıtlar eklenir.\nDeğiştir: cihazdaki bütün günlükler silinir ve yerine yedek yüklenir.</string>
+    <string name="data_import_merge">Birleştir (önerilen)</string>
+    <string name="data_import_replace">Mevcut verileri değiştir</string>
+    <string name="data_import_replace_title">Mevcut veriler silinsin mi?</string>
+    <string name="data_import_replace_message">Cihazdaki %1$d kayıt ve fotoğrafları silinecek, yerine yedek yüklenecek. Bu işlem geri alınamaz.</string>
+    <string name="data_backup_note">Yedek dosyası şifrelenmez; güvendiğin bir yerde sakla. Ayarların ve PIN\'in yedeğe dahil edilmez.</string>
+    <string name="data_delete_all">Bütün verileri sil</string>
+    <string name="data_delete_all_desc">%1$d kayıt ve bütün fotoğraflar</string>
+    <string name="data_delete_step1">Bu cihazdaki %1$d günlük kaydı, bunlara bağlı bütün fotoğraflar ve taslaklar kalıcı olarak silinecek. Hatırlatma ve kilit ayarların korunur.\n\nÖnce dışa aktarmak isteyebilirsin.</string>
+    <string name="data_delete_step2_title">Son onay</string>
+    <string name="data_delete_step2">Bu işlem geri alınamaz. Onaylamak için büyük harflerle %1$s yaz.</string>
+    <string name="data_delete_keyword">SİL</string>
+    <string name="data_delete_all_confirm">Kalıcı olarak sil</string>
+    <string name="data_delete_done">Bütün günlükler silindi.</string>
+
+    <!-- Gizlilik -->
+    <string name="privacy_title">Gizlilik</string>
+    <string name="privacy_h1">Verilerin yalnızca sende</string>
+    <string name="privacy_p1">Bugün Ne Oldu? hesap, üyelik veya sunucu kullanmaz. Yazdığın günlükler, seçtiğin ruh hâlleri ve fotoğraflar yalnızca bu cihazdaki uygulama alanında saklanır. Uygulamanın internet izni yoktur; hiçbir içerik bizim veya başka birinin sunucusuna gönderilmez.</string>
+    <string name="privacy_h2">Fotoğraflar</string>
+    <string name="privacy_p2">Fotoğraf eklerken Android\'in fotoğraf seçicisi kullanılır; uygulama galerinin tamamına erişim istemez. Seçtiğin fotoğrafların bir kopyası uygulamanın kendi klasörüne alınır, böylece galeriden silinseler bile anın kaybolmaz.</string>
+    <string name="privacy_h3">Bildirimler</string>
+    <string name="privacy_p3">Günlük hatırlatma isteğe bağlıdır ve tamamen cihazda planlanır. Bildirim metni günlük içeriğini göstermez.</string>
+    <string name="privacy_h4">Uygulama kilidi</string>
+    <string name="privacy_p4">PIN\'in hiçbir yerde düz metin olarak tutulmaz; Android Keystore\'daki cihaza özel bir anahtarla korunan tek yönlü bir özeti saklanır. Biyometrik doğrulamada parmak izi veya yüz verine uygulama erişmez; doğrulamayı Android yapar.</string>
+    <string name="privacy_h5">Yedekleme ve silme</string>
+    <string name="privacy_p5">Günlükler otomatik bulut yedeğine dahil edilmez. Dışa aktardığın yedek dosyasının nereye kaydedileceğine sen karar verirsin. Profilim › Veri yönetimi bölümünden bütün verilerini istediğin an kalıcı olarak silebilirsin; uygulamayı kaldırmak da bütün verileri siler.</string>
+    <string name="privacy_h6">Reklam ve analiz</string>
+    <string name="privacy_p6">Bu sürümde reklam, analiz veya izleme aracı yoktur.</string>
+
+    <!-- Hakkında -->
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm %1$s (%2$d)</string>
+    <string name="about_h1">Bugün Ne Oldu? nedir?</string>
+    <string name="about_p1">Günlük yaşantını yazı, fotoğraf, tarih ve ruh hâliyle kaydedebildiğin kişisel dijital hafızan. Küçük anlar zamanla en değerli hatıralara dönüşür.</string>
+    <string name="about_h2">Geliştirici</string>
+    <string name="about_p2">Magic Lumos Software</string>
+    <string name="about_h3">Açık kaynak lisansları</string>
+    <string name="about_p3">Bu uygulama Android Jetpack (Apache 2.0), Kotlin (Apache 2.0), Coil (Apache 2.0) kütüphanelerini ve Nunito Sans yazı tipini (SIL Open Font License 1.1) kullanır.</string>
+
+    <!-- Hatırlatma bildirimi -->
+    <string name="reminder_channel_name">Günlük hatırlatma</string>
+    <string name="reminder_channel_description">Günlüğünü yazmayı hatırlatan günlük bildirim</string>
+    <string name="reminder_notification_text">Bugün senin için nasıldı? Güzel bir anını kaydetmeyi unutma.</string>
+
+    <!-- Hatalar -->
+    <string name="error_generic_title">Bir şeyler ters gitti</string>
+    <string name="error_load_failed">Kayıtlar yüklenemedi.</string>
+    <string name="error_storage_full">Cihazda yeterli boş alan yok. Biraz yer açıp tekrar dene.</string>
+
+    <!-- Erişilebilirlik açıklamaları -->
+    <string name="cd_entry_photo">Anının fotoğrafı</string>
+    <string name="cd_add_favorite">Favorilere ekle</string>
+    <string name="cd_remove_favorite">Favorilerden çıkar</string>
+    <string name="cd_change_date">Tarih: %1$s. Değiştirmek için dokun.</string>
+    <string name="cd_photo_n">Fotoğraf %1$d / %2$d</string>
+    <string name="cd_open_photo">Fotoğraf %1$d / %2$d, büyütmek için dokun</string>
+    <string name="cd_remove_photo">%1$d. fotoğrafı kaldır</string>
+    <string name="cd_move_photo_left">%1$d. fotoğrafı öne al</string>
+    <string name="cd_move_photo_right">%1$d. fotoğrafı arkaya al</string>
+    <string name="cd_pin_progress">%1$d rakam girildi</string>
+    <string name="cd_delete_digit">Son rakamı sil</string>
+</resources>
