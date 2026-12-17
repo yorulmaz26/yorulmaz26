@@ -19,7 +19,8 @@ if (hasReleaseKey) {
 android {
     // Paket adı ve uygulama kimliği kalıcıdır; sonraki sürümlerde DEĞİŞTİRİLMEZ.
     namespace = "com.magiclumos.dolabimda_ne_var"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications ve androidx.core 1.19 en az 37 ister.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
