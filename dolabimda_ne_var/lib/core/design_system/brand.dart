@@ -42,6 +42,7 @@ abstract final class BrandPhotos {
   static const profile = 'assets/photos/profile.jpg';
   /// Kaynak dosya kesik geldi; sağlam üst kısmı geniş şerit olarak kırpıldı.
   static const profileStatsBasic = 'assets/photos/profile_stats_basic.jpg';
+  static const calendarTab = 'assets/photos/calendar.jpg';
 
   // Paket 08/09 – boş durumlar ve durum ekranları (kıyafet içermez)
   static const emptyWardrobe = 'assets/photos/empty_wardrobe.jpg';
@@ -69,6 +70,11 @@ abstract final class BrandPhotos {
     'cat.shoes': 'assets/photos/cat_shoes.jpg',
     'cat.bags': 'assets/photos/cat_bags.jpg',
     'cat.belts': 'assets/photos/cat_belts.jpg',
+    'cat.jewelry': 'assets/photos/cat_jewelry.jpg',
+    'cat.watches': 'assets/photos/cat_watches.jpg',
+    'cat.scarves': 'assets/photos/cat_scarves.jpg',
+    'cat.ties': 'assets/photos/cat_ties.jpg',
+    'cat.accessories': 'assets/photos/cat_accessories.jpg',
   };
 
   /// Araç kartlarında simge yerine gösterilen küçük fotoğraf (özellik kimliği).
@@ -83,6 +89,21 @@ abstract final class BrandPhotos {
     'inspiration': homeInspiration,
     'special_events': homeSpecialEvents,
     'notifications': homeNotifications,
+    // Paket 04 – dolap araçları
+    'wardrobe_add': 'assets/photos/wardrobe_add.jpg',
+    'wardrobe_batch': 'assets/photos/wardrobe_batch.jpg',
+    'wardrobe_care_basic': 'assets/photos/wardrobe_care_basic.jpg',
+    'wardrobe_filter': 'assets/photos/wardrobe_filter.jpg',
+    'wardrobe_locations': 'assets/photos/wardrobe_locations.jpg',
+    // Paket 06 – kombin araçları
+    'outfits_one_five': 'assets/photos/outfits_one_five.jpg',
+    'outfits_replace': 'assets/photos/outfits_replace.jpg',
+    'outfits_mood': 'assets/photos/outfits_mood.jpg',
+    'outfits_recreate': 'assets/photos/outfits_recreate.jpg',
+    'outfits_refresh': 'assets/photos/outfits_refresh.jpg',
+    'outfits_poll': 'assets/photos/outfits_poll.jpg',
+    'outfits_couple': 'assets/photos/outfits_couple.jpg',
+    'outfits_accessories': 'assets/photos/outfits_accessories.jpg',
     // Paket 05 – dolap modülleri ve kombinler
     'wardrobe_care_advanced': 'assets/photos/wardrobe_care_advanced.jpg',
     'wardrobe_archive': 'assets/photos/wardrobe_archive.jpg',

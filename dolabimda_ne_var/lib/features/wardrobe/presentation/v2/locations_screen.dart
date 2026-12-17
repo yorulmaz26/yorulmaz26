@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/design_system/brand.dart';
 import '../../../../core/design_system/components.dart';
 import '../../../../core/localization/l10n.dart';
 import '../../data/wardrobe_repository.dart';
@@ -53,6 +54,9 @@ class LocationsScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.xxl * 2),
           children: [
             const SizedBox(height: AppSpacing.s),
+            BrandPhoto(BrandPhotos.byFeature['wardrobe_locations']!,
+                aspectRatio: 2.6, maxHeightFactor: 0.16),
+            const SizedBox(height: AppSpacing.m),
             Text(context.tr('locations.intro'), style: t.bodyMedium),
             const SizedBox(height: AppSpacing.s),
             for (var i = 0; i < list.length; i++)

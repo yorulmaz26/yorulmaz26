@@ -54,6 +54,9 @@ void main() {
     'style_world': (onboardedPrefs(), '/style-world', 0),
     'style_world_trends': (onboardedPrefs(), '/style-world/trends', 0),
     'unavailable': (onboardedPrefs(), '/outfits/try-on', 0),
+    // Paket 04/06 – dolap araçları, kombin araçları, takvim
+    'wardrobe_filter': (onboardedPrefs(), '/wardrobe/filter', 0),
+    'wardrobe_locations': (onboardedPrefs(), '/wardrobe/locations', 0),
   };
   for (final theme in ['light', 'dark']) {
     for (final sc in screens.entries) {

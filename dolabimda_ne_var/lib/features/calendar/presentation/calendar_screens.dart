@@ -97,6 +97,10 @@ class CalendarScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
         children: [
           const OutfitsCalendarSwitch(calendarSelected: true),
+          const SizedBox(height: AppSpacing.s),
+          const BrandPhoto(BrandPhotos.calendarTab,
+              aspectRatio: 3.2, maxHeightFactor: 0.14),
+          const SizedBox(height: AppSpacing.s),
           SizedBox(
             width: double.infinity,
             child: SegmentedButton<bool>(

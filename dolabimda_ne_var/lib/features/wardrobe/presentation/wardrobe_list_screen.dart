@@ -270,7 +270,8 @@ class _WardrobeSelector extends ConsumerWidget {
         const LocationFilterChip(),
         ActionChip(
           key: const Key('wardrobe_locations'),
-          avatar: const Icon(Icons.place_outlined),
+          avatar: BrandThumb(BrandPhotos.byFeature['wardrobe_locations']!,
+              size: 24, circle: true),
           label: Text(context.tr('feature.wardrobe_locations')),
           onPressed: () => context.push('/wardrobe/locations'),
         ),

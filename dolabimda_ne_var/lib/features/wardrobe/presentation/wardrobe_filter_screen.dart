@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/design_system/brand.dart';
 import '../../../core/design_system/components.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/persistence/device_prefs.dart';
@@ -56,6 +57,9 @@ class _WardrobeFilterScreenState extends ConsumerState<WardrobeFilterScreen> {
             child: ListView(
               padding: const EdgeInsets.only(bottom: AppSpacing.m),
               children: [
+                const SizedBox(height: AppSpacing.s),
+                BrandPhoto(BrandPhotos.byFeature['wardrobe_filter']!,
+                    aspectRatio: 2.6, maxHeightFactor: 0.16),
                 SectionHeader(context.tr('wardrobe.form.category')),
                 DropdownButtonFormField<String?>(
                   key: const Key('filter_category'),
