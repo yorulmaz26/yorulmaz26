@@ -99,15 +99,17 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: dolabimda-v1.0.0-test
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/dolabimda-ne-var-1.0.0-test.apk"
+          VER=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
+          TAG="closetnexa-v${VER}-test"
+          APK="$RUNNER_TEMP/closetnexa-${VER}-test.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$APK"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --prerelease --target "$GITHUB_SHA" \
-              --title "Dolabımda Ne Var? 1.0.0 (test APK)" \
+              --title "ClosetNexa ${VER} (test APK)" \
               --notes "Test amaçlı APK (imza: ${SIGNED}). Play Console'a yüklenecek sürüm değildir."
           fi
-          gh release upload "$TAG" "$RUNNER_TEMP/dolabimda-ne-var-1.0.0-test.apk" --clobber
+          gh release upload "$TAG" "$APK" --clobber
 
   backend:
     name: Sunucu fonksiyonları + güvenlik kuralları
