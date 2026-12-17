@@ -1,13 +1,14 @@
-# Mağaza metinleri (6 dil) ve ekran görüntüsü gereksinimleri
+# Mağaza metinleri (6 dil: tr, en, it, de, fr, es) ve ekran görüntüsü gereksinimleri
 
 Metinler yalnızca V1'de **gerçekten çalışan** özellikleri anlatır; Yakında modüller "yakında" olarak belirtilir, tarih verilmez.
 
 ## Türkçe (tr-TR)
 
-**Uygulama adı:** Dolabımda Ne Var?
+**Uygulama adı:** Dolabımda Ne Var? – ClosetNexa
+**Slogan:** Senin Dolabın. Senin Tarzın. Senin Dünyan.
 **Kısa açıklama (≤80):** Dolabını cebinde taşı: kıyafet ekle, kombin oluştur, haftanı planla.
 **Tam açıklama:**
-Dolabımda Ne Var? kıyafetlerini düzenlemenin ve her gün ne giyeceğine kolayca karar vermenin yolu.
+Dolabımda Ne Var? – ClosetNexa, kıyafetlerini düzenlemenin ve her gün ne giyeceğine kolayca karar vermenin yolu.
 
 • Fotoğrafla hızlı ekleme: kamerayla çek veya galeriden seç; tek tek ya da toplu ekle. Kırp, döndür, istersen arka planı kaldır.
 • Akıllı öneriler: renk ve kategori önerilerini cihazında alır, sen onaylarsın.
@@ -24,10 +25,11 @@ Stil Dünyası, sanal deneme, hava durumuna göre öneriler, valiz ve daha fazla
 
 ## English (en-US)
 
-**Name:** What's in My Closet?
+**Name:** ClosetNexa
+**Slogan:** Your Wardrobe. Your Style. Your World.
 **Short:** Your closet in your pocket: add clothes, build outfits, plan your week.
 **Full:**
-What's in My Closet? helps you organize your clothes and decide what to wear every day.
+ClosetNexa helps you organize your clothes and decide what to wear every day.
 
 • Quick photo add: shoot or pick from your gallery, one by one or in batches. Crop, rotate and optionally remove the background.
 • On-device suggestions for color and category — you confirm.
@@ -44,10 +46,10 @@ Style World, virtual try-on, weather-based ideas, packing lists and more are com
 
 ## Deutsch (de-DE)
 
-**Name:** Was ist in meinem Schrank?
+**Name:** ClosetNexa
 **Kurz:** Dein Kleiderschrank in der Tasche: Teile erfassen, Outfits erstellen, Woche planen.
 **Beschreibung:**
-Mit „Was ist in meinem Schrank?“ ordnest du deine Kleidung und entscheidest jeden Tag leichter, was du trägst.
+Mit ClosetNexa ordnest du deine Kleidung und entscheidest jeden Tag leichter, was du trägst.
 
 • Schnell per Foto: aufnehmen oder aus der Galerie wählen, einzeln oder mehrere. Zuschneiden, drehen, Hintergrund optional entfernen.
 • Farb- und Kategorievorschläge direkt auf dem Gerät – du bestätigst.
@@ -64,10 +66,10 @@ Stilwelt, virtuelle Anprobe, wetterbasierte Ideen, Packlisten und mehr folgen ba
 
 ## Français (fr-FR)
 
-**Nom :** Qu'y a-t-il dans mon placard ?
+**Nom :** ClosetNexa
 **Court :** Votre placard dans la poche : ajoutez vos vêtements, créez des tenues, planifiez la semaine.
 **Description :**
-Qu'y a-t-il dans mon placard ? vous aide à organiser vos vêtements et à choisir facilement quoi porter.
+ClosetNexa vous aide à organiser vos vêtements et à choisir facilement quoi porter.
 
 • Ajout rapide par photo : prenez une photo ou choisissez-la dans la galerie, une à une ou en lot. Recadrez, pivotez, retirez le fond si vous le souhaitez.
 • Suggestions de couleur et de catégorie sur l'appareil — vous validez.
@@ -84,10 +86,10 @@ Univers Style, essayage virtuel, idées selon la météo, valise et plus encore 
 
 ## Español (es-ES)
 
-**Nombre:** ¿Qué hay en mi armario?
+**Nombre:** ClosetNexa
 **Corta:** Tu armario en el bolsillo: añade prendas, crea conjuntos y planifica tu semana.
 **Completa:**
-¿Qué hay en mi armario? te ayuda a organizar tu ropa y decidir qué ponerte cada día.
+ClosetNexa te ayuda a organizar tu ropa y decidir qué ponerte cada día.
 
 • Añadir con foto: haz una foto o elígela de la galería, de una en una o en lote. Recorta, gira y, si quieres, quita el fondo.
 • Sugerencias de color y categoría en el dispositivo; tú confirmas.
@@ -102,33 +104,39 @@ Univers Style, essayage virtuel, idées selon la météo, valise et plus encore 
 
 Mundo de Estilo, prueba virtual, ideas según el clima, maleta y más muy pronto.
 
-## العربية (ar)
+## Italiano (it-IT)
 
-**الاسم:** ماذا في خزانتي؟
-**وصف قصير:** خزانتك في جيبك: أضف ملابسك، كوّن إطلالاتك، وخطّط لأسبوعك.
-**الوصف الكامل:**
-يساعدك تطبيق «ماذا في خزانتي؟» على تنظيم ملابسك واختيار ما ترتديه كل يوم بسهولة.
+**Nome:** ClosetNexa
+**Breve (≤80):** Il tuo armadio in tasca: aggiungi capi, crea outfit, pianifica la settimana.
+**Descrizione completa:**
+ClosetNexa ti aiuta a organizzare i tuoi vestiti e a decidere ogni giorno cosa indossare.
+Il tuo armadio. Il tuo stile. Il tuo mondo.
 
-• إضافة سريعة بالصور: التقط صورة أو اخترها من المعرض، واحدة تلو الأخرى أو دفعة واحدة. قصّ، دوّر، وأزل الخلفية إن شئت.
-• اقتراحات للون والفئة على جهازك، وأنت من يؤكدها.
-• تنظيم كامل: بحث وتصفية حسب الفئة واللون والموسم والحالة والمفضلة؛ نظيف/متسخ/في الغسيل/في الإصلاح.
-• كوّن إطلالات من القطع العلوية والسفلية والقطع الواحدة والمعاطف والأحذية والإكسسوارات؛ احفظها وانسخها وأضفها للمفضلة.
-• أفكار إطلالات أساسية: حتى 5 اقتراحات صالحة بحسب الموسم وتناسق الألوان والنظافة، مع الأسباب ودون اتصال.
-• التقويم: خطّط في عرض الشهر والأسبوع، أكّد «تم ارتداؤها» لتحديث عدد الاستخدام، مع تذكيرات اختيارية.
-• قائمة تسوق مع إجمالي الميزانية؛ انقل ما اشتريته إلى خزانتك بلمسة.
-• تحليل الخزانة: توزيع الفئات، الأكثر والأقل ارتداءً، تكلفة كل استخدام.
-• ابدأ كضيف وأنشئ حسابًا لاحقًا؛ تُنقل خزانتك بأمان.
-• الخصوصية أولًا: تبقى خزانتك وصورك على جهازك، وتُحذف بيانات الموقع من الصور، بلا إعلانات.
+• Aggiunta rapida con foto: scatta o scegli dalla galleria, uno alla volta o in serie. Ritaglia, ruota e, se vuoi, rimuovi lo sfondo.
+• Suggerimenti di colore e categoria direttamente sul dispositivo: decidi tu.
+• Armadio in ordine: cerca e filtra per categoria, colore, stagione, stato e preferiti. Pulito/sporco/in lavaggio/in riparazione.
+• Crea outfit con top, pantaloni e gonne, capi interi, capispalla, scarpe e accessori; salva, copia, aggiungi ai preferiti.
+• Idee outfit di base: fino a 5 proposte valide in base a stagione, armonia dei colori e pulizia, con le motivazioni e senza internet.
+• Calendario: pianifica gli outfit in vista mensile e settimanale, conferma "indossato" e ricevi promemoria facoltativi.
+• Lista acquisti con totale del budget; sposta gli acquisti nell'armadio con un tocco.
+• Analisi dell'armadio: categorie, capi più e meno indossati, costo per utilizzo.
+• Inizia come ospite e crea un account quando vuoi: il tuo armadio viene trasferito in sicurezza.
+• Privacy prima di tutto: armadio e foto restano sul tuo dispositivo, i dati di posizione vengono rimossi dalle foto, nessuna pubblicità.
 
-عالم الأناقة والتجربة الافتراضية والاقتراحات حسب الطقس وحقيبة السفر وغيرها قريبًا.
+Style World, prova virtuale, idee in base al meteo, valigia e altro ancora: in arrivo.
 
 ## Ekran görüntüsü gereksinimleri
 
 - **Kaynak:** yalnızca gerçek uygulamadan, gerçek cihaz veya emülatörde çekilmiş ekranlar. Uydurma/mock görsel kullanılmaz.
 - **Veri:** ekran görüntüleri için ayrı bir test cihazında, telif ve kullanım hakkı uygun (kendi çekilmiş) kıyafet fotoğraflarıyla oluşturulmuş demo dolabı. Bu demo veri üretim başlangıcında **gösterilmez**.
 - **Telefon:** en az 4, önerilen 8 ekran; 1080×1920 (9:16) veya 1080×2400; PNG/JPEG, ≤8 MB. Sıra: Ana sayfa → Dolabım ızgarası → Kıyafet ekle (önizleme) → Kombin oluştur → Kombin önerisi (nedenleriyle) → Takvim ay görünümü → Alışveriş listesi → Gardırop analizi.
-- **Diller:** altı dil için ayrı set (uygulama dili değiştirilerek çekilir; Arapça sağdan sola).
+- **Diller:** altı dil için ayrı set (uygulama dili değiştirilerek çekilir: tr, en, it, de, fr, es).
 - **Görünümler:** en az bir set kadın/detaylı, bir set erkek/sade; açık tema; bir adet koyu tema görseli önerilir.
 - **Tablet (isteğe bağlı):** 7" ve 10" için 1200×1920 / 1600×2560.
 - **Özellik grafiği:** 1024×500, metin içermeyen marka görseli.
 - Yakında olan özellikler mağaza görsellerinde **aktif gibi gösterilmez**.
+
+## Marka notu
+
+Global marka **ClosetNexa**; Türkçe görünen ad **Dolabımda Ne Var? – ClosetNexa**. Paket/bundle kimliği ve imza değişmez.
+Ön web aramasında tam ad eşleşmesi görülmedi, ancak resmi marka sicilleri ve mağaza uygunluğu yayın öncesi ayrıca doğrulanmalıdır.

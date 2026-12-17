@@ -1,0 +1,5 @@
+/* Yerelleştirilmiş uygulama adı ve izin açıklamaları */
+"CFBundleDisplayName" = "Dolabımda Ne Var? – ClosetNexa";
+"CFBundleName" = "ClosetNexa";
+"NSCameraUsageDescription" = "Kıyafetlerinin fotoğrafını çekip dolabına eklemek için kamera kullanılır. Fotoğraflar yalnızca cihazında saklanır.";
+"NSPhotoLibraryUsageDescription" = "Seçtiğin fotoğrafları dolabına eklemek için kullanılır. Yalnızca seçtiğin fotoğraflara erişilir.";

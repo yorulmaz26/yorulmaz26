@@ -1,7 +1,7 @@
 import 'package:dolabimda_ne_var/app/screen_map.dart';
 import 'package:dolabimda_ne_var/core/design_system/app_icon.dart';
 import 'package:dolabimda_ne_var/core/flags/feature_registry.dart';
-import 'package:dolabimda_ne_var/core/localization/strings/all_strings.dart';
+import 'package:dolabimda_ne_var/core/localization/l10n.dart';
 import 'package:dolabimda_ne_var/core/routing/app_router.dart';
 import 'package:dolabimda_ne_var/core/persistence/device_prefs.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,9 +21,9 @@ void main() {
 
   test('etiket/açıklama anahtarları i18n kaynaklarında, ikonlar tanımlı', () {
     for (final d in reg.defs) {
-      expect(allStrings.containsKey(d.labelKey), isTrue, reason: d.labelKey);
+      expect(L10n.hasKey(d.labelKey), isTrue, reason: d.labelKey);
       if (d.descKey != null) {
-        expect(allStrings.containsKey(d.descKey), isTrue, reason: d.descKey);
+        expect(L10n.hasKey(d.descKey!), isTrue, reason: d.descKey);
       }
       expect(AppIcon.has(d.iconToken), isTrue, reason: d.iconToken);
     }

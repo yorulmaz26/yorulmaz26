@@ -45,15 +45,13 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    color: pal.primaryContainer,
-                    borderRadius: AppRadius.lgAll,
-                  ),
-                  child: Icon(Icons.checkroom_rounded,
-                      size: AppSizes.iconXl, color: pal.onPrimaryContainer),
+                ClipRRect(
+                  borderRadius: AppRadius.lgAll,
+                  child: Image.asset('assets/brand/logo.png',
+                      key: const Key('brand_logo'),
+                      width: 96,
+                      height: 96,
+                      excludeFromSemantics: true),
                 ),
                 const SizedBox(height: AppSpacing.l),
                 Semantics(
@@ -61,6 +59,9 @@ class _SplashScreenState extends State<SplashScreen> {
                   child: Text(context.tr('app.name'),
                       style: t.headlineSmall, textAlign: TextAlign.center),
                 ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(context.tr('app.slogan'),
+                    style: t.bodyMedium, textAlign: TextAlign.center),
                 const SizedBox(height: AppSpacing.s),
                 Text(context.tr('app.company'),
                     style: t.bodySmall, textAlign: TextAlign.center),

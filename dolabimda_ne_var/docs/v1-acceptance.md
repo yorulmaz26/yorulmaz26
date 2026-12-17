@@ -41,7 +41,7 @@ auth, home, notifications, shopping, stats, profile), `test/goldens`.
 - [ ] Hesap silme (yakın tarihli giriş ister) ve "yerel verileri sil"
 - [ ] Bildirim izni reddedildiğinde hatırlatma kapalı kalır; izin verilince planlı hatırlatma gelir
 - [ ] Android Photo Picker (genel galeri izni istenmez), kamera, kırpma, arka plan kaldırma
-- [ ] 6 dil + Arapça RTL göz kontrolü
+- [ ] 6 dil (tr, en, it, de, fr, es) göz kontrolü; uzun Almanca/Fransızca metinlerde kesilme yok
 - [ ] Play veri güvenliği formu `privacy-and-play-console.md`'ye göre dolduruldu
 - [ ] Mağaza metinleri ve ekran görüntüleri `store-listing.md`'ye göre
 

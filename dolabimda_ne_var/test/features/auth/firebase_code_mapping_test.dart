@@ -1,6 +1,6 @@
 import 'package:dolabimda_ne_var/core/auth/auth_service.dart';
 import 'package:dolabimda_ne_var/core/auth/firebase_auth_service.dart';
-import 'package:dolabimda_ne_var/core/localization/strings/all_strings.dart';
+import 'package:dolabimda_ne_var/core/localization/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -28,7 +28,7 @@ void main() {
   test('her hata kodunun altı dilde mesajı var', () {
     for (final c in AuthErrorCode.values) {
       final key = AuthFailure(c).messageKey;
-      expect(allStrings.containsKey(key), isTrue, reason: key);
+      expect(L10n.hasKey(key), isTrue, reason: key);
     }
   });
 }

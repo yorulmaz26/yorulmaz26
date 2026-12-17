@@ -1,8 +1,22 @@
-# Dolabımda Ne Var? — V1 (ilk yayın)
+# ClosetNexa — Dolabımda Ne Var?
+
+*Your Wardrobe. Your Style. Your World.* · *Senin Dolabın. Senin Tarzın. Senin Dünyan.*
+
+Görünen ad: Türkçede **Dolabımda Ne Var? – ClosetNexa**, diğer dillerde **ClosetNexa**. Paket kimliği (`com.magiclumos.dolabimda_ne_var`) ve imza değişmez.
 
 **Magic Lumos Software** · Flutter (Android öncelikli, iOS uyumlu) · Material 3 · Riverpod · GoRouter · Drift/SQLite · Firebase Authentication
 
 Kişisel gardırop uygulaması: fotoğrafla kıyafet ekleme (tekli/toplu), dolap düzeni ve filtreleme, kombin oluşturma, kurallara dayalı temel kombin önerisi, takvim ve giyilme takibi, alışveriş listesi ve gardırop analizi. Üyelik (e-posta/parola + Google) ve çevrimdışı misafir modu.
+
+## Çeviriler
+
+Altı dil: tr, en, it, de, fr, es. Kaynak `lib/l10n/app_<dil>.arb` (şablon `app_en.arb`). Metin ekleyip değiştirdikten sonra:
+
+```bash
+flutter gen-l10n && dart run tool/gen_l10n_lookup.dart
+```
+
+Ekranlar sabit anahtarlarla (`context.tr('home.today_outfit')`) çalışır; her ARB girdisinin açıklaması `key: <anahtar>` biçimindedir. CI, üretilen dosyaların güncel olduğunu, bütün dillerin aynı anahtarlara ve yer tutuculara sahip olduğunu denetler. Cihaz dili desteklenmiyorsa İngilizce kullanılır; Ayarlar'da "Cihaz dili" seçeneği vardır.
 
 V1 kapsamı ve kabul kapısı: [`docs/v1-acceptance.md`](docs/v1-acceptance.md)
 
@@ -49,7 +63,7 @@ lib/
     flags/                FeatureRegistry: tek merkezi özellik/rota kaydı
     auth/                 AuthService sözleşmesi, Firebase uygulaması
     persistence/          Drift veritabanı (şema 1), cihaz tercihleri
-    localization/         6 dil (tr, en, de, fr, es, ar), özellik başına metin tabloları
+    localization/         6 dil (tr, en, it, de, fr, es); kaynak lib/l10n/*.arb (gen-l10n)
     notifications/        Yerel bildirimler (izin yalnızca ihtiyaç anında)
     config/               Derleme zamanı ortam (dev/staging/prod)
   features/<featureId>/{presentation,domain,data}

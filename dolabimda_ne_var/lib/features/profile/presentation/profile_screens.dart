@@ -223,12 +223,14 @@ class SettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: AppSpacing.xl),
         children: [
           SectionHeader(context.tr('settings.language')),
-          for (final code in supportedLanguageCodes)
+          for (final code in [systemLanguageCode, ...supportedLanguageCodes])
             ChoiceTile<String>(
               key: Key('settings_lang_$code'),
               value: code,
-              group: s.languageCode,
-              label: languageNativeNames[code]!,
+              group: s.languagePref,
+              label: code == systemLanguageCode
+                  ? context.tr('settings.language.system')
+                  : languageNativeNames[code]!,
               onSelected: n.setLanguage,
             ),
           SectionHeader(context.tr('settings.theme')),

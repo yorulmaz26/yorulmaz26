@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">ClosetNexa</string>
     <string name="shortcut_add_short">Añadir ropa</string>
     <string name="shortcut_add_long">Añadir ropa al armario</string>
     <string name="shortcut_suggest_short">¿Qué me pongo?</string>

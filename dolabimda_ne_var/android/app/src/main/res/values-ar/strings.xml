@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="shortcut_add_short">إضافة ملابس</string>
-    <string name="shortcut_add_long">أضف ملابس إلى خزانتك</string>
-    <string name="shortcut_suggest_short">ماذا أرتدي؟</string>
-    <string name="shortcut_suggest_long">ماذا أرتدي اليوم؟</string>
-    <string name="shortcut_calendar_short">التقويم</string>
-    <string name="shortcut_calendar_long">تقويم الإطلالات</string>
-</resources>

@@ -10,13 +10,13 @@
 	<array>
 		<string>tr</string>
 		<string>en</string>
+		<string>it</string>
 		<string>de</string>
 		<string>fr</string>
 		<string>es</string>
-		<string>ar</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>tr</string>
+	<string>en</string>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
 	<key>CFBundleURLTypes</key>
@@ -33,7 +33,7 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDisplayName</key>
-	<string>Dolabımda Ne Var?</string>
+	<string>ClosetNexa</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

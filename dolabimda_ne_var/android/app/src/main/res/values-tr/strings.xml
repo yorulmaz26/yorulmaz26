@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Dolabımda Ne Var? – ClosetNexa</string>
     <string name="shortcut_add_short">Kıyafet ekle</string>
     <string name="shortcut_add_long">Dolabına kıyafet ekle</string>
     <string name="shortcut_suggest_short">Ne giysem?</string>

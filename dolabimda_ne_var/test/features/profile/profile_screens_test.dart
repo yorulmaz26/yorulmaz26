@@ -1,3 +1,4 @@
+import 'package:dolabimda_ne_var/core/localization/languages.dart';
 import 'package:dolabimda_ne_var/core/persistence/device_prefs.dart';
 import 'package:dolabimda_ne_var/features/profile/data/notification_prefs_repository.dart';
 import 'package:dolabimda_ne_var/features/wardrobe/data/wardrobe_repository.dart';
@@ -45,10 +46,16 @@ void main() {
     await tapKey(t, 'settings_lang_en');
     expect(find.text('Theme'), findsWidgets);
     expect(containerOf(t).read(appSettingsProvider).languageCode, 'en');
-    await tapKey(t, 'settings_lang_ar');
-    expect(find.text('السمة'), findsWidgets);
-    final dir = Directionality.of(t.element(find.byKey(const Key('settings_list'))));
-    expect(dir, TextDirection.rtl);
+    await tapKey(t, 'settings_lang_it');
+    expect(find.text('Tema'), findsWidgets);
+    expect(containerOf(t).read(appSettingsProvider).languagePref, 'it');
+    // Cihaz dili: test ortamında İngilizce; seçim 'system' olarak saklanır.
+    await t.drag(find.byKey(const Key('settings_list')), const Offset(0, 3000));
+    await t.pumpAndSettle();
+    await tapKey(t, 'settings_lang_system');
+    final s = containerOf(t).read(appSettingsProvider);
+    expect(s.languagePref, 'system');
+    expect(supportedLanguageCodes, contains(s.languageCode));
   });
 
   testWidgets('ayarlar: izin yoksa hatırlatma açılmaz', (t) async {

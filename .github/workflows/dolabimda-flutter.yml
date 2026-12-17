@@ -39,6 +39,11 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
+      - name: Çeviri kaynakları güncel mi (ARB → gen-l10n → anahtar tablosu)
+        run: |
+          flutter gen-l10n
+          dart run tool/gen_l10n_lookup.dart
+          git diff --exit-code -- lib/l10n lib/core/localization/generated
       - run: flutter analyze
       - name: Testler (birim + widget + golden + akış)
         run: flutter test --reporter expanded

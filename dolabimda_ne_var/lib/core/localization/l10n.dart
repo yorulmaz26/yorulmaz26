@@ -1,56 +1,46 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'strings/all_strings.dart';
+import '../../l10n/app_localizations.dart';
+import 'generated/l10n_lookup.dart';
+import 'languages.dart';
 
-/// Desteklenen altı dil. Sıra, her çeviri listesindeki sütun sırasıdır:
-/// [tr, en, de, fr, es, ar].
-const supportedLanguageCodes = ['tr', 'en', 'de', 'fr', 'es', 'ar'];
+export 'languages.dart';
 
-const supportedLocales = [
-  Locale('tr'),
-  Locale('en'),
-  Locale('de'),
-  Locale('fr'),
-  Locale('es'),
-  Locale('ar'),
-];
+/// Desteklenen yerel ayarlar (sıra: dil seçim listesi).
+final supportedLocales = [for (final c in supportedLanguageCodes) Locale(c)];
 
-/// Dilin kendi adıyla gösterimi (dil seçim ekranı için; çevrilmez).
-const languageNativeNames = {
-  'tr': 'Türkçe',
-  'en': 'English',
-  'de': 'Deutsch',
-  'fr': 'Français',
-  'es': 'Español',
-  'ar': 'العربية',
-};
-
-/// Basit, kod tabanlı i18n. Anahtarlar sabittir (FeatureRegistry labelKey'leri
-/// dahil); her anahtar altı dilde zorunludur ve test ile doğrulanır.
+/// Uygulama metinleri. Kaynak: `lib/l10n/app_<dil>.arb` (gen-l10n).
+///
+/// Ekranlar sabit (noktalı) anahtarlarla çalışır; anahtar → tipli
+/// [AppLocalizations] erişimcisi eşlemesi `tool/gen_l10n_lookup.dart` ile
+/// üretilir. Böylece FeatureRegistry'deki gibi veriye bağlı anahtarlar da
+/// derleme zamanında üretilmiş çevirilere gider; eksik çeviri CI'da yakalanır.
 class L10n {
-  L10n(this.languageCode)
-      : _index = supportedLanguageCodes.indexOf(languageCode).clamp(0, 5);
+  L10n(String languageCode)
+      : languageCode = resolveLanguage(languageCode, fallbackSystem: 'en'),
+        _l = lookupAppLocalizations(
+            Locale(resolveLanguage(languageCode, fallbackSystem: 'en')));
 
   final String languageCode;
-  final int _index;
-
-  static const _fallbackIndex = 1; // en
+  final AppLocalizations _l;
 
   static L10n of(BuildContext context) =>
-      Localizations.of<L10n>(context, L10n) ?? L10n('tr');
+      Localizations.of<L10n>(context, L10n) ?? L10n('en');
 
-  bool has(String key) => allStrings.containsKey(key);
+  /// Bu anahtar tanımlı mı?
+  static bool hasKey(String key) => l10nLookup.containsKey(key);
 
-  /// Anahtarı çevirir; `{ad}` biçimindeki yer tutucuları [args] ile doldurur.
+  /// Tanımlı bütün sabit anahtarlar.
+  static Iterable<String> get keys => l10nLookup.keys;
+
+  bool has(String key) => hasKey(key);
+
+  /// Anahtarı çevirir; `{ad}` yer tutucuları [args] ile doldurulur.
+  /// Bilinmeyen anahtar, hata ayıklamayı kolaylaştırmak için anahtarın
+  /// kendisi olarak döner (testler tüm anahtarların tanımlı olduğunu denetler).
   String t(String key, [Map<String, Object?> args = const {}]) {
-    final row = allStrings[key];
-    var value = row == null
-        ? key
-        : (row[_index].isNotEmpty ? row[_index] : row[_fallbackIndex]);
-    if (args.isNotEmpty) {
-      args.forEach((k, v) => value = value.replaceAll('{$k}', '${v ?? ''}'));
-    }
-    return value;
+    final f = l10nLookup[key];
+    return f == null ? key : f(_l, args);
   }
 
   static const LocalizationsDelegate<L10n> delegate = _L10nDelegate();

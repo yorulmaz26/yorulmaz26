@@ -1,0 +1,5 @@
+/* Yerelleştirilmiş uygulama adı ve izin açıklamaları */
+"CFBundleDisplayName" = "ClosetNexa";
+"CFBundleName" = "ClosetNexa";
+"NSCameraUsageDescription" = "La cámara se usa para fotografiar tu ropa y añadirla a tu armario. Las fotos se quedan en tu dispositivo.";
+"NSPhotoLibraryUsageDescription" = "Se usa para añadir a tu armario las fotos que elijas. Solo se accede a las fotos seleccionadas.";

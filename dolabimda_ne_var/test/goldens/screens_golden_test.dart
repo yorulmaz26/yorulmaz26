@@ -15,6 +15,8 @@ import 'package:dolabimda_ne_var/core/notifications/local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:dolabimda_ne_var/core/localization/languages.dart';
+
 import '../helpers/fake_auth.dart';
 import '../helpers/test_app.dart';
 
@@ -159,6 +161,32 @@ void main() {
         }
       });
     }
+  }
+
+  // Altı dilde ana ekran ve alt menü (uzun Almanca/Fransızca metinler dahil).
+  for (final lang in supportedLanguageCodes) {
+    testWidgets('home – $lang', (t) async {
+      debugDisableShadows = false;
+      try {
+        await pumpApp(
+          t,
+          prefs: onboardedPrefs(lang: lang, look: 'feminine'),
+          auth: FakeAuthService(),
+          clock: clock,
+          seed: seed,
+        );
+        await goTo(t, '/home');
+        await t.pump(const Duration(milliseconds: 500));
+        await settle(t);
+        expect(t.takeException(), isNull);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('locales/home__$lang.png'),
+        );
+      } finally {
+        debugDisableShadows = true;
+      }
+    });
   }
 
   testWidgets('dar ekran (320 dp) ve 2.0 yazı ölçeğinde taşma yok', (t) async {

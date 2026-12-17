@@ -93,7 +93,7 @@ class HomeScreen extends ConsumerWidget {
         title: Semantics(
           header: true,
           child: Text(
-            context.tr('app.name'),
+            context.tr('app.name_short'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

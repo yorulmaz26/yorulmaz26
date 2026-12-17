@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import '../design_system/app_tokens.dart';
+import '../localization/languages.dart';
 
 /// Cihaz düzeyindeki tercihler (hesaptan bağımsız): dil, tema, görünüm,
 /// onboarding durumu, misafir kimliği, Yakında ilgi kayıtları.
@@ -84,6 +85,7 @@ final devicePrefsProvider = Provider<DevicePrefs>(
 class AppSettings {
   const AppSettings({
     required this.languageCode,
+    this.languagePref = systemLanguageCode,
     required this.languageChosen,
     required this.themeMode,
     required this.look,
@@ -95,7 +97,11 @@ class AppSettings {
     required this.genderPref,
   });
 
+  /// Etkin dil (her zaman desteklenen bir kod).
   final String languageCode;
+
+  /// Kullanıcının seçimi: bir dil kodu veya [systemLanguageCode].
+  final String languagePref;
   final bool languageChosen;
   final ThemeMode themeMode;
   final LookProfile look;
@@ -108,6 +114,7 @@ class AppSettings {
 
   AppSettings copyWith({
     String? languageCode,
+    String? languagePref,
     bool? languageChosen,
     ThemeMode? themeMode,
     LookProfile? look,
@@ -121,6 +128,7 @@ class AppSettings {
   }) =>
       AppSettings(
         languageCode: languageCode ?? this.languageCode,
+        languagePref: languagePref ?? this.languagePref,
         languageChosen: languageChosen ?? this.languageChosen,
         themeMode: themeMode ?? this.themeMode,
         look: look ?? this.look,
@@ -140,7 +148,11 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
   AppSettings build() {
     final p = ref.watch(devicePrefsProvider);
     return AppSettings(
-      languageCode: p.languageCode ?? _systemLanguage(),
+      languageCode:
+          resolveLanguage(p.languageCode, fallbackSystem: _systemLanguage()),
+      languagePref: supportedLanguageCodes.contains(p.languageCode)
+          ? p.languageCode!
+          : systemLanguageCode,
       languageChosen: p.languageChosen,
       themeMode: p.themeMode,
       look: p.look,
@@ -153,15 +165,18 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
     );
   }
 
-  static String _systemLanguage() {
-    final sys = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
-    const supported = ['tr', 'en', 'de', 'fr', 'es', 'ar'];
-    return supported.contains(sys) ? sys : 'tr';
-  }
+  static String _systemLanguage() =>
+      WidgetsBinding.instance.platformDispatcher.locale.languageCode;
 
+  /// [code]: desteklenen bir dil veya [systemLanguageCode] (cihaz dilini izle;
+  /// desteklenmiyorsa İngilizce).
   Future<void> setLanguage(String code) async {
     await _prefs.setLanguage(code);
-    state = state.copyWith(languageCode: code, languageChosen: true);
+    state = state.copyWith(
+      languageCode: resolveLanguage(code, fallbackSystem: _systemLanguage()),
+      languagePref: code,
+      languageChosen: true,
+    );
   }
 
   Future<void> setThemeMode(ThemeMode m) async {
