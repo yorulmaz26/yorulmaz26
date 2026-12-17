@@ -152,6 +152,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenStats = { navController.navigate(StatsRoute) },
                     onOpenBook = { navController.navigate(MemoryBookRoute) },
                     onOpenCloud = { navController.navigate(CloudRoute) },
+                    onOpenPremium = { navController.navigate(PremiumRoute) },
                 )
             }
             composable<EditorRoute> {
@@ -238,6 +239,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenConflicts = { navController.navigate(ConflictsRoute) },
                 )
             }
+            composable<PremiumRoute> { com.magiclumos.bugunneoldu.ui.premium.PremiumScreen(onBack = { navController.popBackStack() }) }
             composable<ConflictsRoute> { com.magiclumos.bugunneoldu.ui.cloud.ConflictsScreen(onBack = { navController.popBackStack() }) }
         }
     }

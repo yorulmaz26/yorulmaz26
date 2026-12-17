@@ -1,6 +1,8 @@
 package com.magiclumos.bugunneoldu.core.di
 
 import android.content.Context
+import com.magiclumos.bugunneoldu.data.billing.BillingGateway
+import com.magiclumos.bugunneoldu.data.billing.PlayBillingGateway
 import com.magiclumos.bugunneoldu.data.cloud.CloudServices
 import com.magiclumos.bugunneoldu.data.cloud.FirebaseCloudServices
 import com.magiclumos.bugunneoldu.data.cloud.SyncScheduler
@@ -25,4 +27,5 @@ object CloudModule {
 @InstallIn(SingletonComponent::class)
 abstract class CloudBindings {
     @Binds abstract fun syncScheduler(impl: WorkManagerSyncScheduler): SyncScheduler
+    @Binds abstract fun billingGateway(impl: PlayBillingGateway): BillingGateway
 }

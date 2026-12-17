@@ -288,7 +288,11 @@ class FirebaseCloudServices(private val context: Context) : CloudServices {
                 FirebaseFunctionsException.Code.INVALID_ARGUMENT -> CloudException.Kind.INVALID
                 FirebaseFunctionsException.Code.UNAVAILABLE -> CloudException.Kind.UNAVAILABLE
                 FirebaseFunctionsException.Code.FAILED_PRECONDITION ->
-                    if (e.message == "requires_recent_login") CloudException.Kind.RECENT_LOGIN else CloudException.Kind.INVALID
+                    when (e.message) {
+                        "requires_recent_login" -> CloudException.Kind.RECENT_LOGIN
+                        "token_owned_by_other_account" -> CloudException.Kind.OWNED_BY_OTHER_ACCOUNT
+                        else -> CloudException.Kind.INVALID
+                    }
                 else -> CloudException.Kind.UNKNOWN
             },
             e.message, e,

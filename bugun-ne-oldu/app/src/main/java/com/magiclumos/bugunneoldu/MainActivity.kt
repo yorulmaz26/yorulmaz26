@@ -46,6 +46,7 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var lockManager: AppLockManager
     @Inject lateinit var settings: SettingsRepository
     @Inject lateinit var journal: JournalRepository
+    @Inject lateinit var premium: com.magiclumos.bugunneoldu.data.billing.PremiumManager
 
     /** Bildirimden açılışta gidilecek ekran. */
     private val launchTarget = MutableStateFlow<LaunchTarget?>(null)
@@ -57,6 +58,8 @@ class MainActivity : FragmentActivity() {
         splash.setKeepOnScreenCondition { !lockManager.ready.value }
         enableEdgeToEdge()
         handleIntent(intent)
+        // Giriş yapılmışsa sunucu yetkisini tazele, onaylanmamış satın almaları yeniden doğrulat (bulut yoksa hiçbir şey yapmaz).
+        lifecycleScope.launch { runCatching { premium.syncOnStart() } }
 
         val biometricEnabled = settings.settings.map { it.appLockEnabled && it.biometricEnabled }
             .stateIn(lifecycleScope, SharingStarted.Eagerly, false)

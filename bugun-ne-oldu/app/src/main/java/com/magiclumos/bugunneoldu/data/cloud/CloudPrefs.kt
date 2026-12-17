@@ -28,6 +28,11 @@ data class CloudPrefsState(
     val aiDataTypes: Set<String> = emptySet(),
     val analyticsEnabled: Boolean = false,
     val crashReportsEnabled: Boolean = false,
+    /**
+     * Sunucunun son doğruladığı Premium bitiş anı (çevrimdışıyken yalnızca görünüm özellikleri için kullanılır).
+     * Bulut ve AI gibi sunucu tarafı özellikler bu değere değil, her istekte sunucudaki yetkiye bakar.
+     */
+    val premiumUntil: Long? = null,
 )
 
 private val Context.cloudStore: DataStore<Preferences> by preferencesDataStore(name = "cloud_prefs")
@@ -43,6 +48,7 @@ class CloudPrefs @Inject constructor(@ApplicationContext context: Context) {
         val aiDataTypes = stringSetPreferencesKey("ai_data_types")
         val analytics = booleanPreferencesKey("analytics_enabled")
         val crash = booleanPreferencesKey("crash_reports_enabled")
+        val premiumUntil = longPreferencesKey("premium_until")
     }
 
     val state: Flow<CloudPrefsState> = store.data.map { p ->
@@ -53,6 +59,7 @@ class CloudPrefs @Inject constructor(@ApplicationContext context: Context) {
             aiDataTypes = p[K.aiDataTypes] ?: emptySet(),
             analyticsEnabled = p[K.analytics] ?: false,
             crashReportsEnabled = p[K.crash] ?: false,
+            premiumUntil = p[K.premiumUntil],
         )
     }
 
@@ -76,6 +83,10 @@ class CloudPrefs @Inject constructor(@ApplicationContext context: Context) {
     suspend fun setTelemetry(analytics: Boolean, crashReports: Boolean) = store.edit {
         it[K.analytics] = analytics
         it[K.crash] = crashReports
+    }
+
+    suspend fun setPremiumUntil(until: Long?) = store.edit {
+        if (until == null) it.remove(K.premiumUntil) else it[K.premiumUntil] = until
     }
 
     suspend fun clear() = store.edit { it.clear() }

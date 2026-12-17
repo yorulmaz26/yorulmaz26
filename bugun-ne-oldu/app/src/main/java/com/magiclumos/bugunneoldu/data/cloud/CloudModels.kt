@@ -25,7 +25,7 @@ data class CloudUsage(val storageBytes: Long, val aiMonth: String?, val aiCount:
 
 /** Bulut çağrılarının kullanıcıya gösterilebilir hata türleri. */
 class CloudException(val kind: Kind, message: String? = null, cause: Throwable? = null) : Exception(message ?: kind.name, cause) {
-    enum class Kind { NOT_CONFIGURED, CANCELLED, NETWORK, PERMISSION, QUOTA, RECENT_LOGIN, INVALID, UNAVAILABLE, TIMEOUT, UNKNOWN }
+    enum class Kind { NOT_CONFIGURED, CANCELLED, NETWORK, PERMISSION, QUOTA, RECENT_LOGIN, OWNED_BY_OTHER_ACCOUNT, INVALID, UNAVAILABLE, TIMEOUT, UNKNOWN }
 }
 
 /** Hesap girişi (Google). */

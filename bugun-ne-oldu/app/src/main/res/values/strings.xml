@@ -556,4 +556,51 @@
     <string name="cloud_type_event">Önemli olay</string>
     <string name="cloud_type_other">Kategori / bağlantı</string>
     <string name="cloud_untitled">Başlıksız</string>
+
+    <!-- Premium -->
+    <string name="premium_title">Premium</string>
+    <string name="profile_premium_desc">Otomatik yedekleme, AI özetleri ve temalar</string>
+    <string name="premium_headline">Anılarını daha da ileri taşı</string>
+    <string name="premium_benefit_cloud">Otomatik bulut yedekleme ve 50 GB alan</string>
+    <string name="premium_benefit_ai">AI ile dönem ve yıl özetleri, doğal dille arama, başlık ve etiket önerileri (açık izninle)</string>
+    <string name="premium_benefit_themes">Premium temalar</string>
+    <string name="premium_free_forever">Günlük yazma, medya, takvim, arama, kapsüller, olaylar, dışa aktarma ve klasik tema her zaman ücretsiz.</string>
+    <string name="premium_section_plans">Planlar</string>
+    <string name="premium_price_per">%1$s / %2$s</string>
+    <string name="premium_free_trial">%1$s ücretsiz deneme</string>
+    <string name="premium_intro_price">İlk %2$s için %1$s</string>
+    <string name="premium_renews_note">Her %1$s otomatik yenilenir. İstediğin zaman Google Play\'den iptal edebilirsin.</string>
+    <string name="premium_subscribe">Abone ol</string>
+    <string name="premium_restore">Satın alımı geri yükle</string>
+    <string name="premium_retry">Tekrar dene</string>
+    <string name="premium_account_note">Satın alma, Google hesabınla giriş yapmanı gerektirir; böylece aboneliğin farklı cihazlarda da tanınır. Giriş, bulut yedeklemeyi kendiliğinden açmaz.</string>
+    <string name="premium_account_signed_in">Hesap: %1$s</string>
+    <string name="premium_legal_note">Fiyatlar Google Play tarafından, ülkene ve para birimine göre gösterilir. Ödeme ve iptal Google Play üzerinden yapılır.</string>
+    <string name="premium_not_configured_title">Premium bu sürümde kullanılamıyor</string>
+    <string name="premium_not_configured_desc">Uygulamanın tüm ücretsiz özellikleri bu cihazda çalışmaya devam eder.</string>
+    <string name="premium_no_offers_title">Şu anda abonelik sunulamıyor</string>
+    <string name="premium_no_offers_desc">Google Play bu hesap veya ülke için bir plan döndürmedi. Daha sonra tekrar deneyebilirsin.</string>
+    <string name="premium_pending_title">Ödemen bekleniyor</string>
+    <string name="premium_pending_desc">Ödeme tamamlandığında Premium kendiliğinden açılır. Bu sürede hiçbir ücret alınmış sayılmaz.</string>
+    <string name="premium_on_hold_title">Abonelik askıda</string>
+    <string name="premium_on_hold_desc">Ödeme alınamadığı için Premium duraklatıldı. Google Play\'de ödeme yöntemini güncellediğinde kaldığın yerden devam eder. Verilerin silinmez.</string>
+    <string name="premium_active_title">Premium etkin</string>
+    <string name="premium_grace">Ödeme alınamadı; Google Play\'de ödeme yöntemini güncelle. Bu sürede Premium açık kalır.</string>
+    <string name="premium_canceled_until">İptal edildi. Premium %1$s tarihine kadar sürer.</string>
+    <string name="premium_renews_on">%1$s tarihinde yenilenir.</string>
+    <string name="premium_end_note">Premium sona erse bile hiçbir anın silinmez ve kilitlenmez; yalnızca Premium özellikler kapanır.</string>
+    <string name="premium_manage">Aboneliği Google Play\'de yönet</string>
+    <string name="premium_success">Premium etkinleştirildi. Teşekkürler!</string>
+    <string name="premium_canceled">Satın alma iptal edildi. Bir ücret alınmadı.</string>
+    <string name="premium_nothing_to_restore">Bu Google hesabında geri yüklenecek bir abonelik bulunamadı.</string>
+    <string name="premium_error_sign_in">Satın alma için Google hesabıyla giriş gerekli.</string>
+    <string name="premium_error_billing_unavailable">Google Play ödeme hizmeti bu cihazda kullanılamıyor.</string>
+    <string name="premium_error_network">Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.</string>
+    <string name="premium_error_other_account">Bu abonelik başka bir hesaba bağlı. O hesapla giriş yapabilirsin.</string>
+    <string name="premium_error_not_active">Abonelik şu anda etkin değil (süresi dolmuş, askıda veya iade edilmiş).</string>
+    <string name="premium_error_unknown">Satın alma doğrulanamadı. Bir ücret alındıysa \"Satın alımı geri yükle\" ile tekrar dene.</string>
+    <plurals name="period_days"><item quantity="one">%d gün</item><item quantity="other">%d gün</item></plurals>
+    <plurals name="period_weeks"><item quantity="one">hafta</item><item quantity="other">%d hafta</item></plurals>
+    <plurals name="period_months"><item quantity="one">ay</item><item quantity="other">%d ay</item></plurals>
+    <plurals name="period_years"><item quantity="one">yıl</item><item quantity="other">%d yıl</item></plurals>
 </resources>

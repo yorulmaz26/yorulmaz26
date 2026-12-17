@@ -235,6 +235,15 @@ class AppFlowTest {
         shot("07d_cloud_not_configured")
         compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
         waitForText("Veri yönetimi")
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst()
+            .performScrollToNode(androidx.compose.ui.test.hasText("Premium"))
+        node("Premium").performClick()
+        waitForText("Premium bu sürümde kullanılamıyor")
+        // Ücretsiz özelliklerin kalıcı olarak ücretsiz olduğu açıkça yazılı; sabit fiyat yok.
+        compose.onAllNodes(androidx.compose.ui.test.hasText("klasik tema her zaman ücretsiz", substring = true)).onFirst().assertExists()
+        shot("07e_premium_not_configured")
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
+        waitForText("Veri yönetimi")
 
         // 8) Kilit: etkinleştir, arka plana geçince kilitlenir, PIN ile açılır.
         runBlocking { lock.enable("2468") }

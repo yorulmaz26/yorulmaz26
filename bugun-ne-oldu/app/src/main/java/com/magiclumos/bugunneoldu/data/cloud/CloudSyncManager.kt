@@ -129,12 +129,24 @@ class CloudSyncManager @Inject constructor(
     suspend fun refreshAccount() {
         val user = services.auth.user.value ?: return
         val ent = runCatching { services.backend.entitlement(user.uid) }.getOrNull() ?: return
-        entitlementState.value = ent
+        applyEntitlement(ent)
         usageState.value = runCatching { services.backend.usage(user.uid) }.getOrNull()
-        scheduler.setPeriodic(ent.premium && prefs.current().cloudEnabled)
     }
 
-    fun setEntitlement(e: Entitlement) = entitlementState.update { e }
+    /**
+     * Sunucudan gelen yetkiyi uygular (doğrulama yanıtı veya okunan belge). İstemci kendi başına yetki üretmez.
+     * Çevrimdışı görünüm için bitiş anı saklanır; Premium değilse önbellek silinir (iade/askı hemen yansır).
+     */
+    suspend fun applyEntitlement(e: Entitlement) {
+        entitlementState.update { e }
+        prefs.setPremiumUntil(if (e.premium) (e.expiryTime ?: (clock.nowMillis() + OFFLINE_GRACE_MS)) else null)
+        scheduler.setPeriodic(e.premium && prefs.current().cloudEnabled)
+    }
+
+    /** Görünüm özellikleri (temalar) için Premium: sunucu yetkisi ya da son doğrulanan sürenin içinde olmak. */
+    val premiumActive: Flow<Boolean> = combine(entitlementState, prefs.state) { e, p ->
+        e.premium || (p.premiumUntil?.let { it > clock.nowMillis() } ?: false)
+    }
 
     suspend fun resolve(type: String, id: String, choice: ConflictChoice) {
         val user = services.auth.user.value ?: return
@@ -149,6 +161,7 @@ class CloudSyncManager @Inject constructor(
         engine = null
         prefs.setCloudEnabled(false, clock.nowMillis())
         services.auth.signOut()
+        prefs.setPremiumUntil(null)
         entitlementState.value = Entitlement.FREE
         usageState.value = null
     }
@@ -169,5 +182,6 @@ class CloudSyncManager @Inject constructor(
 
     private companion object {
         const val META_UID = "uid"
+        const val OFFLINE_GRACE_MS = 24L * 60 * 60 * 1000
     }
 }

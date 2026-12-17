@@ -31,3 +31,4 @@ import kotlinx.serialization.Serializable
 // ---- 3. aşama ----
 @Serializable data object CloudRoute
 @Serializable data object ConflictsRoute
+@Serializable data object PremiumRoute
