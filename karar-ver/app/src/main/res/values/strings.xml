@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Karar Ver</string>
+    <string name="publisher" translatable="false">Magic Lumos Software</string>
+
+    <!-- Genel -->
+    <string name="action_back">Geri</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_edit">Düzenle</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_continue_anyway">Yine de ekle</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_move_up">Yukarı taşı: %1$s</string>
+    <string name="action_move_down">Aşağı taşı: %1$s</string>
+    <string name="action_remove_item">Kaldır: %1$s</string>
+    <string name="saved_message">Karar kaydedildi.</string>
+    <string name="not_found">Bu kayıt bulunamadı. Silinmiş olabilir.</string>
+
+    <!-- Onboarding -->
+    <string name="onb_title_1">Kararsız mı kaldın?</string>
+    <string name="onb_body_1">Karar Ver, ister şansa bırakmak ister ölçütlerle düşünmek için yanında. Verilerin yalnızca bu cihazda saklanır.</string>
+    <string name="onb_title_2">Şansa bırak</string>
+    <string name="onb_body_2">Seçeneklerini yaz, çarkı çevir ya da Evet/Hayır sor. Her seçenek eşit şansa sahiptir.</string>
+    <string name="onb_title_3">Ölçütlerle değerlendir</string>
+    <string name="onb_body_3">Önemli ölçütleri belirle, ağırlık ver, puanla. Hesabın nasıl yapıldığını adım adım görürsün. Son karar her zaman senin.</string>
+    <string name="onb_choose">Nasıl başlamak istersin?</string>
+    <string name="onb_start_luck">Şansa bırak</string>
+    <string name="onb_start_compare">Ölçütlerle değerlendir</string>
+    <string name="onb_start_explore">Ana sayfaya geç</string>
+    <string name="onb_next">İleri</string>
+    <string name="onb_skip">Atla</string>
+    <string name="onb_page">Sayfa %1$d / %2$d</string>
+
+    <!-- Ana sayfa -->
+    <string name="home_greeting">Bugün neye karar veriyoruz?</string>
+    <string name="home_section_luck">Şansa bırak</string>
+    <string name="home_section_think">Ölçütlerle değerlendir</string>
+    <string name="home_quick_pick">Hızlı Seçim</string>
+    <string name="home_quick_pick_desc">Seçenekleri yaz, çarkı çevir</string>
+    <string name="home_yes_no">Evet / Hayır</string>
+    <string name="home_yes_no_desc">Tek dokunuşla rastgele cevap</string>
+    <string name="home_compare">Kararını Karşılaştır</string>
+    <string name="home_compare_desc">Ölçüt, ağırlık ve puanla</string>
+    <string name="home_history">Geçmiş Kararlar</string>
+    <string name="home_history_desc">Kaydettiğin kararlar</string>
+    <string name="home_recent">Son kararlar</string>
+    <string name="home_templates">Hızlı başlangıç</string>
+    <string name="home_see_all">Tümü</string>
+    <string name="tpl_food">Ne yesek?</string>
+    <string name="tpl_food_options">Ev yemeği\nMakarna\nÇorba ve salata\nDışarıda yemek</string>
+    <string name="tpl_activity">Ne yapsak?</string>
+    <string name="tpl_activity_options">Film izle\nYürüyüşe çık\nKitap oku\nArkadaşlarla buluş</string>
+    <string name="tpl_order">Kim başlasın?</string>
+    <string name="tpl_order_options">1. kişi\n2. kişi\n3. kişi</string>
+    <string name="tpl_compare_purchase">Alışveriş karşılaştırması</string>
+    <string name="tpl_compare_purchase_criteria">Fiyat\nKalite\nİhtiyaca uygunluk</string>
+
+    <!-- Karar türleri -->
+    <string name="type_quick_pick">Hızlı Seçim</string>
+    <string name="type_yes_no">Evet / Hayır</string>
+    <string name="type_compare">Karşılaştırma</string>
+    <string name="type_random_label">Rastgele</string>
+    <string name="type_criteria_label">Ölçütlü</string>
+
+    <!-- Hızlı seçim -->
+    <string name="qp_title">Hızlı Seçim</string>
+    <string name="qp_decision_title">Karar başlığı (isteğe bağlı)</string>
+    <string name="qp_option_hint">Seçenek ekle</string>
+    <string name="qp_add_option">Seçeneği ekle</string>
+    <string name="qp_bulk_add">Çoklu ekle</string>
+    <string name="qp_bulk_title">Birden fazla seçenek ekle</string>
+    <string name="qp_bulk_hint">Her satıra bir seçenek yaz</string>
+    <string name="qp_min_options">Seçim için en az 2 seçenek gerekli.</string>
+    <string name="qp_spin">Çarkı çevir</string>
+    <string name="qp_pick_instant">Animasyonsuz seç</string>
+    <string name="qp_pick_again">Tekrar seç</string>
+    <string name="qp_result_label">Sonuç</string>
+    <string name="qp_result_announce">Seçilen: %1$s</string>
+    <string name="qp_fairness_note">Her seçenek eşit şansa sahiptir. Sonuç, animasyondan önce güvenli rastgele sayı üretecinden belirlenir.</string>
+    <string name="qp_duplicate_title">Bu seçenek zaten var</string>
+    <string name="qp_duplicate_body">“%1$s” listede zaten bulunuyor. Aynı seçeneği iki kez eklemek onun seçilme şansını artırır.</string>
+    <string name="qp_duplicate_bulk_body">Bazı satırlar listede zaten var: %1$s. Yine de eklensin mi?</string>
+    <string name="qp_edit_option">Seçeneği düzenle</string>
+    <string name="qp_option_empty">Seçenek boş olamaz.</string>
+    <string name="qp_empty_state">Henüz seçenek yok. Yukarıdan ekleyebilir veya çoklu ekleyebilirsin.</string>
+    <string name="qp_save">Sonucu kaydet</string>
+    <string name="qp_spinning">Çark dönüyor…</string>
+    <string name="qp_default_title">Hızlı seçim</string>
+
+    <!-- Evet / Hayır -->
+    <string name="yn_title">Evet / Hayır</string>
+    <string name="yn_question_hint">Sorun (isteğe bağlı)</string>
+    <string name="yn_ask">Sor</string>
+    <string name="yn_ask_again">Bir kez daha sor</string>
+    <string name="yn_save">Kararımı kaydet</string>
+    <string name="yn_yes">Evet</string>
+    <string name="yn_no">Hayır</string>
+    <string name="yn_random_note">Bu sonuç tamamen rastgeledir (%50 Evet, %50 Hayır). Bir tavsiye değildir.</string>
+    <string name="yn_default_title">Evet / Hayır sorusu</string>
+    <string name="yn_tap_hint">Sormak için düğmeye dokun</string>
+
+    <!-- Karşılaştırma -->
+    <string name="cmp_title">Kararını Karşılaştır</string>
+    <string name="cmp_decision_title">Karar başlığı</string>
+    <string name="cmp_step_options">1. Seçenekler</string>
+    <string name="cmp_step_criteria">2. Ölçütler ve önem</string>
+    <string name="cmp_step_scores">3. Puanlar</string>
+    <string name="cmp_option_hint">Seçenek adı</string>
+    <string name="cmp_criterion_hint">Ölçüt adı (ör. Fiyat)</string>
+    <string name="cmp_add_option">Seçenek ekle</string>
+    <string name="cmp_add_criterion">Ölçüt ekle</string>
+    <string name="cmp_weight_label">Önem: %1$d / 5</string>
+    <string name="cmp_weight_cd">%1$s ölçütünün önemi</string>
+    <string name="cmp_score_cd">%1$s için %2$s puanı: %3$s</string>
+    <string name="cmp_score_missing">puan yok</string>
+    <string name="cmp_score_help">Her seçeneğe her ölçüt için 1 (zayıf) ile 5 (çok iyi) arasında puan ver.</string>
+    <string name="cmp_calculate">Sonucu hesapla</string>
+    <string name="cmp_need_options">En az 2 seçenek ekle.</string>
+    <string name="cmp_need_criteria">En az 1 ölçüt ekle.</string>
+    <string name="cmp_blank_option">Adı boş bir seçenek var.</string>
+    <string name="cmp_blank_criterion">Adı boş bir ölçüt var.</string>
+    <string name="cmp_invalid_weight">“%1$s” ölçütünün önemi 1 ile 5 arasında olmalı.</string>
+    <string name="cmp_missing_scores_title">Eksik puanlar var</string>
+    <string name="cmp_missing_score_line">%1$s → %2$s</string>
+    <string name="cmp_missing_explain">Boş puanlar sıfır sayılmaz. Hesaplamadan önce lütfen tamamla.</string>
+    <string name="cmp_title_required">Karar başlığı gerekli.</string>
+    <string name="cmp_result_title">Sonuç</string>
+    <string name="cmp_result_leader">En yüksek puan: %1$s</string>
+    <string name="cmp_result_tie">Berabere: %1$s</string>
+    <string name="cmp_result_tie_explain">Birden fazla seçenek aynı toplamı aldı. Uygulama zorla bir kazanan seçmez; ölçütlerini veya puanlarını gözden geçirebilirsin.</string>
+    <string name="cmp_rank">%1$d.</string>
+    <string name="cmp_breakdown_line">%1$s: %2$d × %3$d = %4$d</string>
+    <string name="cmp_how_title">Hesap nasıl yapıldı?</string>
+    <string name="cmp_how_body">Her ölçüt için verdiğin puan (1–5), o ölçütün önemiyle (1–5) çarpıldı ve seçenek başına toplandı. En yüksek olası toplam: %1$d.</string>
+    <string name="cmp_disclaimer">Bu sonuç yalnızca senin girdiğin puan ve ağırlıkların hesabıdır; kesin doğru ya da bir tavsiye değildir. Sağlık, hukuk, para veya güvenlik gibi önemli konularda bir uzmana danış.</string>
+    <string name="cmp_final_choice">Nihai kararım</string>
+    <string name="cmp_final_choice_none">Henüz karar vermedim</string>
+    <string name="cmp_note">Notum</string>
+    <string name="cmp_note_hint">Bu karar hakkında düşüncelerin (isteğe bağlı)</string>
+    <string name="cmp_leader_icon_cd">En yüksek puan</string>
+    <string name="cmp_edit_inputs">Girdileri düzenle</string>
+    <string name="cmp_unsaved_title">Kaydedilmemiş değişiklikler</string>
+    <string name="cmp_unsaved_body">Çıkarsan yaptığın değişiklikler kaybolacak.</string>
+    <string name="cmp_discard">Çık</string>
+
+    <!-- Geçmiş -->
+    <string name="hist_title">Geçmiş Kararlar</string>
+    <string name="hist_filter_all">Tümü</string>
+    <string name="hist_empty_title">Henüz kayıtlı karar yok</string>
+    <string name="hist_empty_body">Bir karar verdiğinde “Kaydet”e dokun; burada listelenir.</string>
+    <string name="hist_empty_filtered">Bu türde kayıtlı karar yok.</string>
+    <string name="hist_delete_title">Kararı sil?</string>
+    <string name="hist_delete_body">“%1$s” kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="hist_deleted">Karar silindi.</string>
+    <string name="hist_updated">Güncellendi: %1$s</string>
+    <string name="hist_created">Oluşturuldu: %1$s</string>
+    <string name="hist_result">Sonuç: %1$s</string>
+    <string name="hist_final_choice">Nihai karar: %1$s</string>
+    <string name="hist_results_header">Sonuç geçmişi</string>
+    <string name="hist_options_header">Seçenekler</string>
+    <string name="hist_criteria_header">Ölçütler</string>
+    <string name="hist_criterion_line">%1$s (önem %2$d)</string>
+    <string name="hist_no_result">Henüz sonuç yok</string>
+    <string name="hist_tie">Berabere</string>
+    <string name="hist_rename">Başlığı düzenle</string>
+    <string name="hist_note">Not</string>
+    <string name="hist_open_editor">Seçenekleri düzenle</string>
+    <string name="method_wheel">Çark</string>
+    <string name="method_instant">Animasyonsuz</string>
+    <string name="method_yes_no">Evet/Hayır</string>
+    <string name="method_weighted">Ağırlıklı puan</string>
+
+    <!-- Ayarlar -->
+    <string name="set_title">Ayarlar</string>
+    <string name="set_appearance">Görünüm</string>
+    <string name="set_theme">Tema</string>
+    <string name="set_theme_system">Sistem</string>
+    <string name="set_theme_light">Açık</string>
+    <string name="set_theme_dark">Koyu</string>
+    <string name="set_feedback">Geri bildirim</string>
+    <string name="set_haptics">Titreşim</string>
+    <string name="set_haptics_desc">Sonuç gösterildiğinde kısa titreşim</string>
+    <string name="set_sound">Ses</string>
+    <string name="set_sound_desc">Sonuç gösterildiğinde kısa ses</string>
+    <string name="set_reduce_motion">Animasyonu azalt</string>
+    <string name="set_reduce_motion_desc">Çark dönmeden sonuç hemen gösterilir</string>
+    <string name="set_data">Veriler</string>
+    <string name="set_delete_all">Tüm verilerimi sil</string>
+    <string name="set_delete_all_desc">Kayıtlı tüm kararları ve ayarları bu cihazdan kalıcı olarak siler</string>
+    <string name="set_delete_all_title">Tüm veriler silinsin mi?</string>
+    <string name="set_delete_all_body">Kayıtlı tüm kararlar, sonuçlar ve ayarlar bu cihazdan kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="set_delete_all_confirm">Evet, hepsini sil</string>
+    <string name="set_deleted_all">Tüm veriler silindi.</string>
+    <string name="set_about">Hakkında</string>
+    <string name="set_privacy">Gizlilik</string>
+    <string name="set_privacy_body">Karar Ver; hesap, reklam, analitik veya internet bağlantısı kullanmaz. Girdiğin tüm kararlar yalnızca bu cihazda saklanır ve Google bulut yedeğine dahil edilmez.</string>
+    <string name="set_disclaimer">Karar Ver bir karar düzenleme aracıdır; tıbbi, hukuki, finansal veya güvenlik konularında profesyonel tavsiye vermez.</string>
+    <string name="set_version">Sürüm %1$s</string>
+    <string name="set_show_onboarding">Tanıtımı yeniden göster</string>
+
+    <!-- Çoğul biçimler (çeviriler için one/other) -->
+    <plurals name="qp_options_header">
+        <item quantity="one">Seçenekler (%1$d)</item>
+        <item quantity="other">Seçenekler (%1$d)</item>
+    </plurals>
+    <plurals name="qp_max_options">
+        <item quantity="one">En fazla %1$d seçenek ekleyebilirsin.</item>
+        <item quantity="other">En fazla %1$d seçenek ekleyebilirsin.</item>
+    </plurals>
+    <plurals name="qp_option_too_long">
+        <item quantity="one">En fazla %1$d karakter.</item>
+        <item quantity="other">En fazla %1$d karakter.</item>
+    </plurals>
+    <plurals name="qp_wheel_desc">
+        <item quantity="one">%1$d seçenekli karar çarkı</item>
+        <item quantity="other">%1$d seçenekli karar çarkı</item>
+    </plurals>
+    <plurals name="cmp_points">
+        <item quantity="one">%1$d / %2$d puan</item>
+        <item quantity="other">%1$d / %2$d puan</item>
+    </plurals>
+</resources>
