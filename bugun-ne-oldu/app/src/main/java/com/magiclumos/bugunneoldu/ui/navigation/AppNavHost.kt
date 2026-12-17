@@ -57,6 +57,9 @@ import com.magiclumos.bugunneoldu.ui.profile.AboutScreen
 import com.magiclumos.bugunneoldu.ui.profile.DataManagementScreen
 import com.magiclumos.bugunneoldu.ui.profile.PrivacyScreen
 import com.magiclumos.bugunneoldu.ui.profile.ProfileScreen
+import com.magiclumos.bugunneoldu.ui.capsule.CapsuleDetailScreen
+import com.magiclumos.bugunneoldu.ui.capsule.CapsuleListScreen
+import com.magiclumos.bugunneoldu.ui.capsule.NewCapsuleScreen
 import com.magiclumos.bugunneoldu.ui.media.VideoPlayerScreen
 import kotlin.reflect.KClass
 
@@ -75,18 +78,22 @@ private val topLevels = listOf(
     TopLevel(ProfileRoute, ProfileRoute::class, R.string.nav_profile, Icons.Outlined.Person, Icons.Filled.Person),
 )
 
+enum class LaunchTarget { NEW_ENTRY, CAPSULES }
+
 @Composable
-fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) {
+fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val destination = backStack?.destination
     val showBottomBar = destination == null || topLevels.any { t -> destination.hierarchy.any { it.hasRoute(t.routeClass) } }
 
-    LaunchedEffect(openNewEntryRequest) {
-        if (openNewEntryRequest) {
-            navController.navigate(EditorRoute())
-            onNewEntryRequestHandled()
+    LaunchedEffect(launchTarget) {
+        when (launchTarget) {
+            LaunchTarget.NEW_ENTRY -> navController.navigate(EditorRoute())
+            LaunchTarget.CAPSULES -> navController.navigate(CapsulesRoute) { launchSingleTop = true }
+            null -> return@LaunchedEffect
         }
+        onLaunchTargetHandled()
     }
 
     Scaffold(
@@ -108,6 +115,7 @@ fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) 
                     onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
                     onEditEntry = { navController.navigate(EditorRoute(entryId = it)) },
                     onSeeAll = { navController.navigateTopLevel(MemoriesRoute) },
+                    onOpenCapsules = { navController.navigate(CapsulesRoute) },
                 )
             }
             composable<CalendarRoute> {
@@ -120,6 +128,7 @@ fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) 
                 MemoriesScreen(
                     onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
                     onNewEntry = { navController.navigate(EditorRoute()) },
+                    onOpenCapsules = { navController.navigate(CapsulesRoute) },
                 )
             }
             composable<ProfileRoute> {
@@ -154,6 +163,22 @@ fun AppRoot(openNewEntryRequest: Boolean, onNewEntryRequestHandled: () -> Unit) 
                     onOpenVideo = { navController.navigate(VideoPlayerRoute(it)) },
                 )
             }
+            composable<CapsulesRoute> {
+                CapsuleListScreen(
+                    onBack = { navController.popBackStack() },
+                    onNew = { navController.navigate(NewCapsuleRoute) },
+                    onOpen = { navController.navigate(CapsuleDetailRoute(it)) },
+                )
+            }
+            composable<NewCapsuleRoute> {
+                NewCapsuleScreen(
+                    onClose = { navController.popBackStack() },
+                    onSealed = { id ->
+                        navController.navigate(CapsuleDetailRoute(id)) { popUpTo<NewCapsuleRoute> { inclusive = true } }
+                    },
+                )
+            }
+            composable<CapsuleDetailRoute> { CapsuleDetailScreen(onBack = { navController.popBackStack() }) }
             composable<VideoPlayerRoute> { VideoPlayerScreen(onBack = { navController.popBackStack() }) }
             composable<PhotoViewerRoute> { PhotoViewerScreen(onClose = { navController.popBackStack() }) }
             composable<LockSetupRoute> { LockSetupScreen(onDone = { navController.popBackStack() }) }

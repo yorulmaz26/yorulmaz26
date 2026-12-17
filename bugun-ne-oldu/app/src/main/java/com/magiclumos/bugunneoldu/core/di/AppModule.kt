@@ -11,7 +11,9 @@ import com.magiclumos.bugunneoldu.data.db.JournalDao
 import com.magiclumos.bugunneoldu.data.db.PreMigrationBackup
 import com.magiclumos.bugunneoldu.data.db.StatsDao
 import com.magiclumos.bugunneoldu.data.db.Migrations
+import com.magiclumos.bugunneoldu.capsule.CapsuleScheduler
 import com.magiclumos.bugunneoldu.data.media.AndroidMediaInspector
+import com.magiclumos.bugunneoldu.data.repo.CapsuleScheduleHook
 import com.magiclumos.bugunneoldu.data.media.AudioRecorderEngine
 import com.magiclumos.bugunneoldu.data.media.MediaRecorderEngine
 import com.magiclumos.bugunneoldu.data.media.MediaInspector
@@ -79,6 +81,9 @@ abstract class BindingsModule {
 abstract class MediaModule {
     @Binds
     abstract fun mediaInspector(impl: AndroidMediaInspector): MediaInspector
+
+    @Binds
+    abstract fun capsuleScheduleHook(impl: CapsuleScheduler): CapsuleScheduleHook
 
     /** Kapsamsız: her editör kendi kayıt motorunu alır. */
     @Binds

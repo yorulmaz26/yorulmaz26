@@ -3,6 +3,7 @@ package com.magiclumos.bugunneoldu.ui.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.magiclumos.bugunneoldu.core.time.AppClock
+import com.magiclumos.bugunneoldu.data.repo.CapsuleRepository
 import com.magiclumos.bugunneoldu.data.repo.JournalRepository
 import com.magiclumos.bugunneoldu.domain.JournalEntry
 import com.magiclumos.bugunneoldu.domain.Mood
@@ -31,6 +32,8 @@ data class HomeUiState(
     val totalCount: Int = 0,
     /** Geçmişte Bugün: önceki yıllarda aynı ay-günde yazılmış kayıtlar (yoksa bölüm gizlenir). */
     val onThisDay: List<JournalEntry> = emptyList(),
+    /** Açılış günü gelmiş, henüz okunmamış zaman kapsülü sayısı (uygulama içi bildirim). */
+    val readyCapsules: Int = 0,
 ) {
     /** Bugünün en son seçilen ruh hâli; yoksa null (uydurulmaz). */
     val todayMood: Mood? get() = todayEntries.firstOrNull { it.mood != null }?.mood
@@ -52,6 +55,7 @@ data class HomeUiState(
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val repository: JournalRepository,
+    private val capsules: CapsuleRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -69,7 +73,8 @@ class HomeViewModel @Inject constructor(
             repository.observeRecent(6),
             repository.observeEntryCount(),
             repository.observeOnThisDay(today),
-        ) { todays, recent, count, past ->
+            capsules.observeReadyUnread(today),
+        ) { todays, recent, count, past, ready ->
             HomeUiState(
                 loading = false,
                 today = today,
@@ -78,6 +83,7 @@ class HomeViewModel @Inject constructor(
                 recent = recent,
                 totalCount = count,
                 onThisDay = past,
+                readyCapsules = ready.size,
             )
         }
     }.stateIn(

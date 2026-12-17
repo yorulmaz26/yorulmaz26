@@ -16,3 +16,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object AboutRoute
 @Serializable data object DataManagementRoute
 @Serializable data object LockSetupRoute
+
+// ---- 2. aşama ----
+@Serializable data object CapsulesRoute
+@Serializable data object NewCapsuleRoute
+@Serializable data class CapsuleDetailRoute(val capsuleId: String)

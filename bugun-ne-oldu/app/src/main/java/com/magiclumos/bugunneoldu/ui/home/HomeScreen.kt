@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.MarkEmailUnread
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +57,7 @@ fun HomeScreen(
     onOpenEntry: (String) -> Unit,
     onEditEntry: (String) -> Unit,
     onSeeAll: () -> Unit,
+    onOpenCapsules: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -68,6 +70,24 @@ fun HomeScreen(
         if (state.loading) {
             item { LoadingBox() }
             return@LazyColumn
+        }
+        if (state.readyCapsules > 0) {
+            item {
+                AppCard(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+                    onClick = onOpenCapsules,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Outlined.MarkEmailUnread, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(
+                            stringResource(R.string.home_capsule_ready),
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.weight(1f).padding(start = Spacing.md),
+                        )
+                        TextButton(onClick = onOpenCapsules) { Text(stringResource(R.string.home_capsule_ready_action)) }
+                    }
+                }
+            }
         }
         item { TodayCard(state, onNewEntry, onOpenEntry, Modifier.padding(horizontal = Spacing.screen)) }
         if (state.onThisDay.isNotEmpty()) {

@@ -26,7 +26,9 @@ import com.magiclumos.bugunneoldu.data.settings.SettingsRepository
 import com.magiclumos.bugunneoldu.reminder.ReminderNotifications
 import com.magiclumos.bugunneoldu.security.AppLockManager
 import com.magiclumos.bugunneoldu.ui.lock.LockScreen
+import com.magiclumos.bugunneoldu.capsule.CapsuleNotifications
 import com.magiclumos.bugunneoldu.ui.navigation.AppRoot
+import com.magiclumos.bugunneoldu.ui.navigation.LaunchTarget
 import com.magiclumos.bugunneoldu.ui.navigation.LocalLockSuppressor
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -45,7 +47,8 @@ class MainActivity : FragmentActivity() {
     @Inject lateinit var settings: SettingsRepository
     @Inject lateinit var journal: JournalRepository
 
-    private val openNewEntry = MutableStateFlow(false)
+    /** Bildirimden açılışta gidilecek ekran. */
+    private val launchTarget = MutableStateFlow<LaunchTarget?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
@@ -71,7 +74,7 @@ class MainActivity : FragmentActivity() {
                 val ready by lockManager.ready.collectAsStateWithLifecycle()
                 val locked by lockManager.locked.collectAsStateWithLifecycle()
                 val useBiometric by biometricEnabled.collectAsStateWithLifecycle()
-                val newEntry by openNewEntry.collectAsStateWithLifecycle()
+                val target by launchTarget.collectAsStateWithLifecycle()
                 val stateHolder = rememberSaveableStateHolder()
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                     when {
@@ -89,7 +92,7 @@ class MainActivity : FragmentActivity() {
                         else -> CompositionLocalProvider(LocalLockSuppressor provides lockManager::suppressNextLock) {
                             // Kilitlenip açıldığında gezinme durumu (açık ekranlar) korunur.
                             stateHolder.SaveableStateProvider("app") {
-                                AppRoot(openNewEntryRequest = newEntry, onNewEntryRequestHandled = { openNewEntry.value = false })
+                                AppRoot(launchTarget = target, onLaunchTargetHandled = { launchTarget.value = null })
                             }
                         }
                     }
@@ -105,8 +108,12 @@ class MainActivity : FragmentActivity() {
 
     private fun handleIntent(intent: Intent?) {
         if (intent?.getBooleanExtra(ReminderNotifications.EXTRA_OPEN_NEW_ENTRY, false) == true) {
-            openNewEntry.value = true
+            launchTarget.value = LaunchTarget.NEW_ENTRY
             intent.removeExtra(ReminderNotifications.EXTRA_OPEN_NEW_ENTRY)
+        }
+        if (intent?.getBooleanExtra(CapsuleNotifications.EXTRA_OPEN_CAPSULES, false) == true) {
+            launchTarget.value = LaunchTarget.CAPSULES
+            intent.removeExtra(CapsuleNotifications.EXTRA_OPEN_CAPSULES)
         }
     }
 

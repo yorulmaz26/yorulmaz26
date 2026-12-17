@@ -302,4 +302,60 @@
         <item quantity="one">%1$d yıl önce · %2$d</item>
         <item quantity="other">%1$d yıl önce · %2$d</item>
     </plurals>
+    <!-- ===== 2. aşama: zaman kapsülü ===== -->
+    <string name="capsules_title">Zaman kapsülleri</string>
+    <string name="capsule_title">Zaman kapsülü</string>
+    <string name="capsule_new">Kapsül oluştur</string>
+    <string name="capsules_empty_title">Henüz zaman kapsülün yok</string>
+    <string name="capsules_empty_message">Geleceğe bir mektup yaz; seçtiğin gün gelene kadar mühürlü kalsın.</string>
+    <string name="capsules_sealed">Açılmayı bekleyenler</string>
+    <string name="capsules_opened">Açılanlar</string>
+    <string name="capsule_opens_on">Açılış: %1$s</string>
+    <string name="capsule_opened_on">%1$s tarihinde açıldı</string>
+    <string name="capsule_new_badge">Yeni</string>
+    <plurals name="capsule_days_left">
+        <item quantity="one">%1$d gün kaldı</item>
+        <item quantity="other">%1$d gün kaldı</item>
+    </plurals>
+    <string name="capsule_intro">Gelecekteki kendine bir mektup ya da anı bırak. Seçtiğin gün gelene kadar içeriğini kimse, sen bile göremezsin.</string>
+    <string name="capsule_field_title">Başlık</string>
+    <string name="capsule_field_message">Mektubun</string>
+    <string name="capsule_message_placeholder">Sevgili gelecekteki ben…</string>
+    <string name="capsule_open_date">Açılacağı gün</string>
+    <string name="capsule_in_1_month">1 ay</string>
+    <string name="capsule_in_6_months">6 ay</string>
+    <string name="capsule_in_1_year">1 yıl</string>
+    <string name="capsule_in_5_years">5 yıl</string>
+    <string name="capsule_photo_optional">Fotoğraf (isteğe bağlı)</string>
+    <string name="capsule_add_photo">Fotoğraf ekle</string>
+    <string name="capsule_rules_title">Nasıl çalışır?</string>
+    <string name="capsule_rules">• Mühürlendikten sonra metin ve fotoğraf açılış gününe kadar gösterilmez ve değiştirilemez.\n• Açılış gününü yalnızca ileri bir tarihe değiştirebilir ya da kapsülü silebilirsin.\n• Açılış günü geldiğinde bildirim alırsın; Android pil tasarrufu nedeniyle bildirim birkaç saat gecikebilir. Kapsül ayrıca ana sayfada görünür.\n• Açılan kapsül bir anı olarak korunur; düzenlenemez ama silinebilir.</string>
+    <string name="capsule_notifications_off">Bildirimler kapalı: kapsül açıldığında bunu uygulamayı açtığında ana sayfada göreceksin.</string>
+    <string name="capsule_seal">Kapsülü mühürle</string>
+    <string name="capsule_seal_confirm_title">Kapsül mühürlensin mi?</string>
+    <string name="capsule_seal_confirm_message">İçeriği %1$s tarihine kadar göremeyecek ve değiştiremeyeceksin.</string>
+    <string name="capsule_error_date">Açılış günü yarından itibaren bir tarih olmalı.</string>
+    <string name="capsule_error_empty">Başlık ve mektup boş olamaz.</string>
+    <string name="capsule_error_save">Kapsül kaydedilemedi.</string>
+    <string name="capsule_sealed_until">%1$s tarihinde açılacak</string>
+    <string name="capsule_sealed_explain">Bu kapsül mühürlü. İçeriği açılış gününe kadar gizli kalır.</string>
+    <string name="capsule_change_date">Açılış gününü değiştir</string>
+    <string name="capsule_date_changed">Açılış günü güncellendi.</string>
+    <string name="capsule_written_on">%1$s tarihinde yazdın</string>
+    <string name="capsule_not_found">Kapsül bulunamadı</string>
+    <string name="capsule_delete_title">Kapsül silinsin mi?</string>
+    <string name="capsule_delete_message">Kapsül ve fotoğrafı cihazından kalıcı olarak silinecek.</string>
+    <string name="capsule_channel_name">Zaman kapsülleri</string>
+    <string name="capsule_channel_description">Bir zaman kapsülünün açılış günü geldiğinde haber verir.</string>
+    <string name="capsule_notification_title">Bir zaman kapsülün açıldı</string>
+    <plurals name="capsule_notification_text">
+        <item quantity="one">Geçmişten sana bir mektup var.</item>
+        <item quantity="other">Geçmişten sana %1$d mektup var.</item>
+    </plurals>
+    <string name="home_capsule_ready">Bir zaman kapsülün açıldı!</string>
+    <string name="home_capsule_ready_action">Oku</string>
+    <string name="cd_capsule_sealed">Mühürlü</string>
+    <string name="cd_capsule_photo">Kapsül fotoğrafı</string>
+    <string name="cd_remove_capsule_photo">Fotoğrafı kaldır</string>
+    <string name="cd_open_capsules">Zaman kapsülleri</string>
 </resources>

@@ -10,6 +10,7 @@ import com.magiclumos.bugunneoldu.data.media.AudioRecorderEngine
 import com.magiclumos.bugunneoldu.data.media.MediaFileStore
 import com.magiclumos.bugunneoldu.data.media.MediaInspector
 import com.magiclumos.bugunneoldu.data.media.VideoInfo
+import com.magiclumos.bugunneoldu.data.repo.CapsuleRepository
 import com.magiclumos.bugunneoldu.data.repo.JournalRepository
 import java.io.File
 import java.time.Clock
@@ -40,6 +41,8 @@ class TestEnv(
     val media = MediaFileStore(context, dispatcher, inspector)
     val preMigrationBackup = PreMigrationBackup(context, "unused-test.db", AppDatabase.VERSION)
     val repo = JournalRepository(db, dao, db.capsuleDao(), db.eventDao(), media, preMigrationBackup, appClock)
+    var capsuleReschedules = 0
+    val capsules = CapsuleRepository(db.capsuleDao(), media, appClock) { capsuleReschedules++ }
 
     init {
         media.mediaDir.listFiles()?.forEach { it.delete() }

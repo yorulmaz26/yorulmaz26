@@ -38,6 +38,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.outlined.HourglassTop
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
@@ -72,6 +73,7 @@ import com.magiclumos.bugunneoldu.ui.components.EntryCard
 fun MemoriesScreen(
     onOpenEntry: (String) -> Unit,
     onNewEntry: () -> Unit,
+    onOpenCapsules: () -> Unit,
     viewModel: MemoriesViewModel = hiltViewModel(),
 ) {
     val filter by viewModel.filter.collectAsStateWithLifecycle()
@@ -84,6 +86,11 @@ fun MemoriesScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.nav_memories)) },
+                actions = {
+                    IconButton(onClick = onOpenCapsules) {
+                        Icon(Icons.Outlined.HourglassTop, contentDescription = stringResource(R.string.cd_open_capsules))
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
         },
