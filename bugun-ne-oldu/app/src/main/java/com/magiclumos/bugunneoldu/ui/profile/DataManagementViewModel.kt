@@ -37,6 +37,7 @@ data class DataUiState(
 class DataManagementViewModel @Inject constructor(
     private val backup: BackupManager,
     private val repository: JournalRepository,
+    private val cloud: com.magiclumos.bugunneoldu.data.cloud.CloudSyncManager,
     @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
     private val _state = MutableStateFlow(DataUiState())
@@ -106,6 +107,8 @@ class DataManagementViewModel @Inject constructor(
         appScope.launch {
             try {
                 repository.deleteAll()
+                // Bulut açıksa kapatılır: buluttaki yedek silinmez ama silinen veriler geri de inmez.
+                cloud.disableAfterLocalWipe()
                 show(DataMessage.Res(R.string.data_delete_done))
             } finally {
                 _state.update { it.copy(busy = false) }

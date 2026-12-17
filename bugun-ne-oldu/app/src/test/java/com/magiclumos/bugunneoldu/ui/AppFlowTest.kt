@@ -227,6 +227,15 @@ class AppFlowTest {
         compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
         waitForText("Veri yönetimi")
 
+        // 7d) Bulut: yapılandırma yoksa uygulama yerel çalışır, hiçbir ağ/hesap adımı gösterilmez.
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst()
+            .performScrollToNode(androidx.compose.ui.test.hasText("Bulut yedekleme"))
+        node("Bulut yedekleme").performClick()
+        waitForText("Bulut bu sürümde etkin değil")
+        shot("07d_cloud_not_configured")
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
+        waitForText("Veri yönetimi")
+
         // 8) Kilit: etkinleştir, arka plana geçince kilitlenir, PIN ile açılır.
         runBlocking { lock.enable("2468") }
         compose.runOnUiThread { lock.onStop(ProcessLifecycleOwner.get()) }

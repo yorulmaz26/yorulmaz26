@@ -27,3 +27,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class EventEditorRoute(val eventId: String? = null, val dateEpochDay: Long? = null)
 @Serializable data class EventDetailRoute(val eventId: String)
 @Serializable data class LinkEntriesRoute(val eventId: String)
+
+// ---- 3. aşama ----
+@Serializable data object CloudRoute
+@Serializable data object ConflictsRoute

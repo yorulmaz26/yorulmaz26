@@ -21,6 +21,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
@@ -86,6 +87,7 @@ fun ProfileScreen(
     onOpenAbout: () -> Unit,
     onOpenStats: () -> Unit,
     onOpenBook: () -> Unit,
+    onOpenCloud: () -> Unit = {},
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
@@ -205,6 +207,12 @@ fun ProfileScreen(
                             onCheckedChange = viewModel::setBiometric,
                         )
                     }
+                }
+            }
+            item { SectionTitle(stringResource(R.string.profile_section_cloud)) }
+            item {
+                AppCard(contentPadding = 0.dp) {
+                    NavRow(Icons.Outlined.Cloud, stringResource(R.string.cloud_title), stringResource(R.string.profile_cloud_desc), onOpenCloud)
                 }
             }
             item { SectionTitle(stringResource(R.string.profile_section_data)) }

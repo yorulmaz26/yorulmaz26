@@ -151,6 +151,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenAbout = { navController.navigate(AboutRoute) },
                     onOpenStats = { navController.navigate(StatsRoute) },
                     onOpenBook = { navController.navigate(MemoryBookRoute) },
+                    onOpenCloud = { navController.navigate(CloudRoute) },
                 )
             }
             composable<EditorRoute> {
@@ -231,6 +232,13 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
             composable<AboutRoute> { AboutScreen(onBack = { navController.popBackStack() }) }
             composable<StatsRoute> { StatsScreen(onBack = { navController.popBackStack() }) }
             composable<MemoryBookRoute> { MemoryBookScreen(onBack = { navController.popBackStack() }) }
+            composable<CloudRoute> {
+                com.magiclumos.bugunneoldu.ui.cloud.CloudScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenConflicts = { navController.navigate(ConflictsRoute) },
+                )
+            }
+            composable<ConflictsRoute> { com.magiclumos.bugunneoldu.ui.cloud.ConflictsScreen(onBack = { navController.popBackStack() }) }
         }
     }
 }

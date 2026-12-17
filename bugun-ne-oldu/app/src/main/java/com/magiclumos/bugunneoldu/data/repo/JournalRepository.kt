@@ -292,6 +292,10 @@ class JournalRepository @Inject constructor(
             eventDao.deleteAllCategories()
             capsuleDao.deleteAll()
             dao.deleteAllEntries()
+            // Silme tetikleyicilerinin ürettiği satırlar buluta "sil" olarak GİTMEZ: yerel sıfırlama buluttaki
+            // yedeğe dokunmaz (bulutu silmek için hesap silme kullanılır). Senkron durumu da sıfırlanır.
+            val sync = db.syncDao()
+            sync.clearOutbox(); sync.clearState(); sync.clearConflicts(); sync.clearUploads(); sync.clearMeta()
         }
         mediaStore.deleteAll()
         mediaStore.clearTemp()

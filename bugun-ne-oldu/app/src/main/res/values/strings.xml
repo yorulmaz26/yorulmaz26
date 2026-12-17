@@ -118,7 +118,7 @@
     <string name="photo_missing">Fotoğraf bulunamadı.</string>
 
     <!-- Profil -->
-    <string name="profile_local_note">Hesap gerekmez. Bütün günlüklerin yalnızca bu cihazda saklanır.</string>
+    <string name="profile_local_note">Hesap gerekmez. Bulut yedeklemeyi açmadıkça bütün günlüklerin yalnızca bu cihazda saklanır.</string>
     <string name="profile_section_reminder">Hatırlatma</string>
     <string name="profile_reminder">Günlük hatırlatma</string>
     <string name="profile_reminder_desc">O gün henüz kayıt yazmadıysan nazikçe hatırlatır.</string>
@@ -184,7 +184,7 @@
     <string name="data_backup_note">Yedek dosyası şifrelenmez; güvendiğin bir yerde sakla. Henüz açılmamış zaman kapsüllerinin mesajları da yedekte okunabilir hâldedir. Ayarların ve PIN\'in yedeğe dahil edilmez.</string>
     <string name="data_delete_all">Bütün verileri sil</string>
     <string name="data_delete_all_desc">%1$d kayıt, bütün medya, kapsüller ve olaylar</string>
-    <string name="data_delete_step1">Bu cihazdaki %1$d günlük kaydı, bunlara bağlı bütün fotoğraf, video ve ses kayıtları, taslaklar, zaman kapsülleri ve yaşam olayları kalıcı olarak silinecek. Hatırlatma ve kilit ayarların korunur.\n\nÖnce dışa aktarmak isteyebilirsin.</string>
+    <string name="data_delete_step1">Bu cihazdaki %1$d günlük kaydı, bunlara bağlı bütün fotoğraf, video ve ses kayıtları, taslaklar, zaman kapsülleri ve yaşam olayları kalıcı olarak silinecek. Hatırlatma ve kilit ayarların korunur. Bulut yedeklemesi açıksa bu cihazda kapatılır; buluttaki yedeğe dokunulmaz.\n\nÖnce dışa aktarmak isteyebilirsin.</string>
     <string name="data_delete_step2_title">Son onay</string>
     <string name="data_delete_step2">Bu işlem geri alınamaz. Onaylamak için büyük harflerle %1$s yaz.</string>
     <string name="data_delete_keyword">SİL</string>
@@ -498,4 +498,62 @@
     </plurals>
     <string name="pdf_media_note">Bu anıda ayrıca %1$s var (uygulamada izlenebilir/dinlenebilir).</string>
     <string name="pdf_photo_missing">(Bir fotoğraf bulunamadı ya da açılamadı.)</string>
+
+    <!-- 3. aşama: bulut -->
+    <string name="profile_section_cloud">Bulut ve Premium</string>
+    <string name="cloud_title">Bulut yedekleme</string>
+    <string name="profile_cloud_desc">İsteğe bağlı; varsayılan kapalı</string>
+    <string name="cloud_not_configured_title">Bulut bu sürümde etkin değil</string>
+    <string name="cloud_not_configured_desc">Uygulama tamamen cihazında çalışmaya devam eder. Yedek almak için Veri yönetimi › Yedek dışa aktar seçeneğini kullanabilirsin.</string>
+    <string name="cloud_intro_title">Anılarını buluta yedekle</string>
+    <string name="cloud_intro_body">Açarsan kayıtların, fotoğraf, video ve ses dosyaların, zaman kapsüllerin ve önemli olayların Google Firebase sunucularına (Avrupa Birliği bölgesi) yüklenir. Bağlantı şifrelidir ve veriler sunucuda şifreli saklanır; ancak uçtan uca şifreleme değildir. Taslaklar yüklenmez. İstediğin zaman kapatabilir ya da hesabını ve buluttaki tüm verini silebilirsin.</string>
+    <string name="cloud_consent">Verilerimin yukarıda anlatıldığı gibi buluta yüklenmesini kabul ediyorum.</string>
+    <string name="cloud_enable">Google ile giriş yap ve yedeklemeyi aç</string>
+    <string name="cloud_enabled_message">Bulut yedekleme açıldı</string>
+    <string name="cloud_signed_out_message">Oturum kapatıldı. Cihazındaki anılar yerinde duruyor.</string>
+    <string name="cloud_deleted_message">Hesabın ve buluttaki verilerin silindi. Cihazındaki anılar yerinde duruyor.</string>
+    <string name="cloud_last_backup">Son yedek: %1$s</string>
+    <string name="cloud_last_backup_never">Henüz yedeklenmedi</string>
+    <string name="cloud_pending_none">Bekleyen değişiklik yok</string>
+    <plurals name="cloud_pending">
+        <item quantity="one">%1$d değişiklik yüklenmeyi bekliyor</item>
+        <item quantity="other">%1$d değişiklik yüklenmeyi bekliyor</item>
+    </plurals>
+    <plurals name="cloud_conflicts_count">
+        <item quantity="one">%1$d kayıt için seçim yapman gerekiyor</item>
+        <item quantity="other">%1$d kayıt için seçim yapman gerekiyor</item>
+    </plurals>
+    <string name="cloud_sync_now">Şimdi yedekle</string>
+    <string name="cloud_syncing">Yedekleniyor…</string>
+    <string name="cloud_section_account">Hesap</string>
+    <string name="cloud_plan_free">Ücretsiz plan</string>
+    <string name="cloud_plan_premium">Premium</string>
+    <string name="cloud_usage">Bulut alanı: %1$s / %2$s</string>
+    <string name="cloud_sign_out">Oturumu kapat</string>
+    <string name="cloud_sign_out_message">Bulut yedekleme kapanır. Buluttaki yedeğin ve cihazındaki anıların silinmez.</string>
+    <string name="cloud_delete_account">Hesabı sil</string>
+    <string name="cloud_delete_message">Buluttaki tüm kayıtların, dosyaların ve hesabın kalıcı olarak silinir. Güvenlik için yeniden giriş yapman istenir. Cihazındaki anılar silinmez. Aboneliğin varsa Google Play\'den ayrıca iptal etmelisin.</string>
+    <string name="cloud_delete_confirm">Kalıcı olarak sil</string>
+    <string name="cloud_auto_note_free">Ücretsiz planda yedeği “Şimdi yedekle” ile sen başlatırsın. Otomatik ve cihazlar arası senkron Premium\'dadır.</string>
+    <string name="cloud_auto_note_premium">Premium: değişiklikler Wi-Fi veya mobil veri varken ve pil düşük değilken otomatik yedeklenir.</string>
+    <string name="cloud_error_network">Bağlantı kurulamadı. Değişiklikler kaybolmaz; bağlantı gelince yeniden denenecek.</string>
+    <string name="cloud_error_quota">Bulut alanın doldu. Yeni dosyalar yüklenmiyor; hiçbir şey silinmedi.</string>
+    <string name="cloud_error_recent_login">Güvenlik için yeniden giriş yapman gerekiyor.</string>
+    <string name="cloud_error_unknown">Bir şeyler ters gitti. Lütfen tekrar dene.</string>
+    <string name="cloud_conflicts_title">Çakışmalar</string>
+    <string name="cloud_conflicts_intro">Bu kayıtlar iki cihazda farklı değiştirildi. Hiçbiri kendiliğinden silinmedi; hangisini tutacağını sen seç.</string>
+    <string name="cloud_conflicts_empty_title">Çakışma yok</string>
+    <string name="cloud_conflicts_empty_desc">Tüm kayıtların bulutla uyumlu.</string>
+    <string name="cloud_conflict_this_device">Bu cihazdaki</string>
+    <string name="cloud_conflict_other_device">Buluttaki (diğer cihaz)</string>
+    <string name="cloud_conflict_deleted">Bu sürümde silinmiş</string>
+    <string name="cloud_conflict_edited">Düzenlendi: %1$s</string>
+    <string name="cloud_keep_mine">Bendekini tut</string>
+    <string name="cloud_keep_theirs">Diğerini tut</string>
+    <string name="cloud_keep_both">İkisini de tut</string>
+    <string name="cloud_type_entry">Günlük kaydı</string>
+    <string name="cloud_type_capsule">Zaman kapsülü</string>
+    <string name="cloud_type_event">Önemli olay</string>
+    <string name="cloud_type_other">Kategori / bağlantı</string>
+    <string name="cloud_untitled">Başlıksız</string>
 </resources>

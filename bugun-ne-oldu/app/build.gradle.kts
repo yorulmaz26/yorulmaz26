@@ -10,6 +10,13 @@ plugins {
     alias(libs.plugins.room)
 }
 
+/**
+ * Bulut isteğe bağlıdır: app/google-services.json (depoya eklenmez) varsa Firebase etkinleşir.
+ * Yoksa uygulama 2. aşamadaki gibi tamamen yerel çalışır ve bulut ekranı "yapılandırılmadı" der.
+ */
+val cloudConfigured = file("google-services.json").exists()
+if (cloudConfigured) apply(plugin = libs.plugins.google.services.get().pluginId)
+
 val keystoreProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -23,10 +30,11 @@ android {
         applicationId = "com.magiclumos.bugunneoldu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
         testInstrumentationRunner = "com.magiclumos.bugunneoldu.HiltTestRunner"
         vectorDrawables.useSupportLibrary = true
+        buildConfigField("boolean", "CLOUD_CONFIGURED", cloudConfigured.toString())
     }
 
     signingConfigs {
@@ -127,6 +135,19 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+
+    // Bulut (isteğe bağlı), giriş, abonelik
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.storage)
+    implementation(libs.firebase.functions)
+    implementation(libs.firebase.appcheck.playintegrity)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
+    implementation(libs.billing.ktx)
     implementation(libs.coil.compose)
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
