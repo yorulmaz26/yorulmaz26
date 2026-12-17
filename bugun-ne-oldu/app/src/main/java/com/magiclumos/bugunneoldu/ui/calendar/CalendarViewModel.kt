@@ -4,7 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.magiclumos.bugunneoldu.core.time.AppClock
+import com.magiclumos.bugunneoldu.data.repo.EventRepository
 import com.magiclumos.bugunneoldu.data.repo.JournalRepository
+import com.magiclumos.bugunneoldu.domain.EventOccurrence
 import com.magiclumos.bugunneoldu.domain.DaySummary
 import com.magiclumos.bugunneoldu.domain.JournalEntry
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,6 +27,9 @@ data class CalendarUiState(
     val selected: LocalDate,
     val days: Map<LocalDate, DaySummary> = emptyMap(),
     val selectedEntries: List<JournalEntry> = emptyList(),
+    /** Ayda önemli olay (veya yıl dönümü) olan günler. */
+    val eventDays: Set<LocalDate> = emptySet(),
+    val selectedEvents: List<EventOccurrence> = emptyList(),
     val loading: Boolean = true,
 )
 
@@ -32,6 +37,7 @@ data class CalendarUiState(
 class CalendarViewModel @Inject constructor(
     private val savedState: SavedStateHandle,
     private val repository: JournalRepository,
+    private val events: EventRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -40,8 +46,21 @@ class CalendarViewModel @Inject constructor(
 
     val state: StateFlow<CalendarUiState> = combine(monthFlow, selectedFlow) { m, s -> YearMonth.parse(m) to LocalDate.ofEpochDay(s) }
         .flatMapLatest { (month, selected) ->
-            combine(repository.observeMonth(month), repository.observeEntriesForDay(selected)) { days, entries ->
-                CalendarUiState(month, clock.today(), selected, days, entries, loading = false)
+            combine(
+                repository.observeMonth(month),
+                repository.observeEntriesForDay(selected),
+                events.observeOccurrences(minOf(month.atDay(1), selected), maxOf(month.atEndOfMonth(), selected)),
+            ) { days, entries, occ ->
+                CalendarUiState(
+                    month = month,
+                    today = clock.today(),
+                    selected = selected,
+                    days = days,
+                    selectedEntries = entries,
+                    eventDays = occ.map { it.date }.toSet(),
+                    selectedEvents = occ.filter { it.date == selected },
+                    loading = false,
+                )
             }
         }
         .stateIn(

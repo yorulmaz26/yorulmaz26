@@ -21,3 +21,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object CapsulesRoute
 @Serializable data object NewCapsuleRoute
 @Serializable data class CapsuleDetailRoute(val capsuleId: String)
+@Serializable data object EventsRoute
+@Serializable data class EventEditorRoute(val eventId: String? = null, val dateEpochDay: Long? = null)
+@Serializable data class EventDetailRoute(val eventId: String)
+@Serializable data class LinkEntriesRoute(val eventId: String)

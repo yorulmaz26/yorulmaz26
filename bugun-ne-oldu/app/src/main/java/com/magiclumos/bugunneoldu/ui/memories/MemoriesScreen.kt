@@ -74,6 +74,7 @@ fun MemoriesScreen(
     onOpenEntry: (String) -> Unit,
     onNewEntry: () -> Unit,
     onOpenCapsules: () -> Unit,
+    onOpenEvent: (String) -> Unit,
     viewModel: MemoriesViewModel = hiltViewModel(),
 ) {
     val filter by viewModel.filter.collectAsStateWithLifecycle()
@@ -156,23 +157,18 @@ fun MemoriesScreen(
                             when (it) {
                                 is MemoryItem.MonthHeader -> "h-${it.month}"
                                 is MemoryItem.Entry -> it.entry.id
+                                is MemoryItem.Event -> "e-${it.event.id}"
+                                is MemoryItem.Separator -> it.key
                             }
                         },
-                        contentType = { i -> if (items.peek(i) is MemoryItem.MonthHeader) 0 else 1 },
+                        contentType = { i -> if (items.peek(i) is MemoryItem.Entry) 1 else 0 },
                     ) { index ->
                         when (val item = items[index]) {
-                            is MemoryItem.MonthHeader -> Text(
-                                DateFormats.monthYear(item.month),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(top = Spacing.sm).semantics { heading() },
-                            )
-                            is MemoryItem.Entry -> EntryCard(
-                                entry = item.entry,
-                                onClick = { onOpenEntry(item.entry.id) },
-                                onToggleFavorite = { viewModel.toggleFavorite(item.entry) },
-                            )
                             null -> Box(Modifier.fillMaxWidth().padding(40.dp))
+                            is MemoryItem.Separator -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                                item.parts.forEach { TimelineItem(it, onOpenEntry, onOpenEvent, viewModel::toggleFavorite) }
+                            }
+                            else -> TimelineItem(item, onOpenEntry, onOpenEvent, viewModel::toggleFavorite)
                         }
                     }
                 }
@@ -282,5 +278,29 @@ private fun FilterRow(filter: EntryFilter, viewModel: MemoriesViewModel, onPickR
                 leadingIcon = { Icon(Icons.Outlined.DateRange, contentDescription = null) },
             )
         }
+    }
+}
+
+@Composable
+private fun TimelineItem(
+    item: MemoryItem,
+    onOpenEntry: (String) -> Unit,
+    onOpenEvent: (String) -> Unit,
+    onToggleFavorite: (com.magiclumos.bugunneoldu.domain.JournalEntry) -> Unit,
+) {
+    when (item) {
+        is MemoryItem.MonthHeader -> Text(
+            DateFormats.monthYear(item.month),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = Spacing.sm).semantics { heading() },
+        )
+        is MemoryItem.Entry -> EntryCard(
+            entry = item.entry,
+            onClick = { onOpenEntry(item.entry.id) },
+            onToggleFavorite = { onToggleFavorite(item.entry) },
+        )
+        is MemoryItem.Event -> com.magiclumos.bugunneoldu.ui.events.EventCard(item.event, { onOpenEvent(item.event.id) })
+        is MemoryItem.Separator -> Unit
     }
 }

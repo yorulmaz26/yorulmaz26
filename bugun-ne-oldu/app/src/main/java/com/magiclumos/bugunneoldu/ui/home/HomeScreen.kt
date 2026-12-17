@@ -50,6 +50,7 @@ import com.magiclumos.bugunneoldu.core.designsystem.Spacing
 import com.magiclumos.bugunneoldu.core.designsystem.VSpace
 import com.magiclumos.bugunneoldu.core.time.DateFormats
 import com.magiclumos.bugunneoldu.ui.components.EntryCard
+import com.magiclumos.bugunneoldu.ui.events.EventCard
 
 @Composable
 fun HomeScreen(
@@ -58,6 +59,7 @@ fun HomeScreen(
     onEditEntry: (String) -> Unit,
     onSeeAll: () -> Unit,
     onOpenCapsules: () -> Unit,
+    onOpenEvent: (String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -88,6 +90,9 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+        items(state.todayEvents, key = { "ev-" + it.event.id }) { o ->
+            EventCard(o.event, { onOpenEvent(o.event.id) }, Modifier.padding(horizontal = Spacing.screen), occurrence = o, showDate = false)
         }
         item { TodayCard(state, onNewEntry, onOpenEntry, Modifier.padding(horizontal = Spacing.screen)) }
         if (state.onThisDay.isNotEmpty()) {

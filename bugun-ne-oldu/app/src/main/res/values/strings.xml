@@ -358,4 +358,47 @@
     <string name="cd_capsule_photo">Kapsül fotoğrafı</string>
     <string name="cd_remove_capsule_photo">Fotoğrafı kaldır</string>
     <string name="cd_open_capsules">Zaman kapsülleri</string>
+    <!-- ===== 2. aşama: önemli olaylar (ekranlar) ===== -->
+    <string name="action_add">Ekle</string>
+    <string name="events_title">Önemli olaylar</string>
+    <string name="event_label">Önemli olay</string>
+    <string name="event_new">Olay ekle</string>
+    <string name="event_edit">Olayı düzenle</string>
+    <string name="events_empty_title">Henüz önemli bir olay eklemedin</string>
+    <string name="events_empty_message">Doğum günleri, mezuniyetler, taşınmalar… Hayatının dönüm noktalarını ekle; takvimde ve anılarında ayrı işaretlensin.</string>
+    <string name="events_upcoming">Önümüzdeki 60 gün</string>
+    <string name="event_field_title">Olayın adı</string>
+    <string name="event_field_description">Açıklama (isteğe bağlı)</string>
+    <string name="event_category">Kategori</string>
+    <string name="event_new_category">Yeni kategori</string>
+    <string name="event_category_name">Kategori adı</string>
+    <string name="event_delete_category_title">Kategori silinsin mi?</string>
+    <string name="event_delete_category_message">Bu kategorideki olaylar silinmez; "Diğer" kategorisinde görünür.</string>
+    <string name="event_yearly">Her yıl tekrarla</string>
+    <string name="event_yearly_hint">Sonraki yıllarda aynı gün takvimde yıl dönümü olarak görünür. 29 Şubat olayları artık yıl olmayan yıllarda 28 Şubat\'ta gösterilir.</string>
+    <string name="event_cover_optional">Kapak fotoğrafı (isteğe bağlı)</string>
+    <string name="event_add_cover">Kapak fotoğrafı ekle</string>
+    <string name="event_save">Olayı kaydet</string>
+    <string name="event_error_title">Olayın adı boş olamaz.</string>
+    <string name="event_error_save">Olay kaydedilemedi.</string>
+    <string name="event_not_found">Olay bulunamadı</string>
+    <string name="event_next_anniversary">Bir sonraki: %1$s (%2$s)</string>
+    <plurals name="event_anniversary">
+        <item quantity="one">%1$d. yıl dönümü</item>
+        <item quantity="other">%1$d. yıl dönümü</item>
+    </plurals>
+    <string name="event_linked_entries">Bağlı anılar</string>
+    <string name="event_link_entries">Anı bağla</string>
+    <string name="event_no_linked">Bu olaya henüz bir anı bağlanmadı.</string>
+    <string name="event_delete_title">Olay silinsin mi?</string>
+    <string name="event_delete_message">Olay ve kapak fotoğrafı silinecek. Bağlı günlük kayıtların silinmez.</string>
+    <string name="cd_event_cover">Olay kapak fotoğrafı</string>
+    <string name="cd_remove_cover">Kapak fotoğrafını kaldır</string>
+    <string name="cd_delete_category">%1$s kategorisini sil</string>
+    <string name="cd_unlink_entry">%1$s bağlantısını kaldır</string>
+    <string name="cd_open_events">Önemli olaylar</string>
+    <string name="calendar_add_event">Olay ekle</string>
+    <string name="cd_day_has_event">önemli olay var</string>
+    <string name="entry_linked_events">Bağlı olaylar</string>
+    <string name="home_today_events">Bugün</string>
 </resources>

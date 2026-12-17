@@ -60,6 +60,10 @@ import com.magiclumos.bugunneoldu.ui.profile.ProfileScreen
 import com.magiclumos.bugunneoldu.ui.capsule.CapsuleDetailScreen
 import com.magiclumos.bugunneoldu.ui.capsule.CapsuleListScreen
 import com.magiclumos.bugunneoldu.ui.capsule.NewCapsuleScreen
+import com.magiclumos.bugunneoldu.ui.events.EventDetailScreen
+import com.magiclumos.bugunneoldu.ui.events.EventEditorScreen
+import com.magiclumos.bugunneoldu.ui.events.EventListScreen
+import com.magiclumos.bugunneoldu.ui.events.LinkEntriesScreen
 import com.magiclumos.bugunneoldu.ui.media.VideoPlayerScreen
 import kotlin.reflect.KClass
 
@@ -116,12 +120,16 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onEditEntry = { navController.navigate(EditorRoute(entryId = it)) },
                     onSeeAll = { navController.navigateTopLevel(MemoriesRoute) },
                     onOpenCapsules = { navController.navigate(CapsulesRoute) },
+                    onOpenEvent = { navController.navigate(EventDetailRoute(it)) },
                 )
             }
             composable<CalendarRoute> {
                 CalendarScreen(
                     onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
                     onNewEntryForDay = { navController.navigate(EditorRoute(dateEpochDay = it.toEpochDay())) },
+                    onOpenEvents = { navController.navigate(EventsRoute) },
+                    onOpenEvent = { navController.navigate(EventDetailRoute(it)) },
+                    onNewEventForDay = { navController.navigate(EventEditorRoute(dateEpochDay = it.toEpochDay())) },
                 )
             }
             composable<MemoriesRoute> {
@@ -129,6 +137,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
                     onNewEntry = { navController.navigate(EditorRoute()) },
                     onOpenCapsules = { navController.navigate(CapsulesRoute) },
+                    onOpenEvent = { navController.navigate(EventDetailRoute(it)) },
                 )
             }
             composable<ProfileRoute> {
@@ -161,6 +170,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onEdit = { navController.navigate(EditorRoute(entryId = it)) },
                     onOpenPhoto = { id, index -> navController.navigate(PhotoViewerRoute(id, index)) },
                     onOpenVideo = { navController.navigate(VideoPlayerRoute(it)) },
+                    onOpenEvent = { navController.navigate(EventDetailRoute(it)) },
                 )
             }
             composable<CapsulesRoute> {
@@ -178,6 +188,35 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     },
                 )
             }
+            composable<EventsRoute> {
+                EventListScreen(
+                    onBack = { navController.popBackStack() },
+                    onNew = { navController.navigate(EventEditorRoute()) },
+                    onOpen = { navController.navigate(EventDetailRoute(it)) },
+                )
+            }
+            composable<EventEditorRoute> {
+                EventEditorScreen(
+                    onClose = { navController.popBackStack() },
+                    onSaved = { id ->
+                        val prev = navController.previousBackStackEntry?.destination
+                        if (prev?.hasRoute(EventDetailRoute::class) == true) {
+                            navController.popBackStack()
+                        } else {
+                            navController.navigate(EventDetailRoute(id)) { popUpTo<EventEditorRoute> { inclusive = true } }
+                        }
+                    },
+                )
+            }
+            composable<EventDetailRoute> {
+                EventDetailScreen(
+                    onBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(EventEditorRoute(eventId = it)) },
+                    onOpenEntry = { navController.navigate(EntryDetailRoute(it)) },
+                    onLinkEntries = { navController.navigate(LinkEntriesRoute(it)) },
+                )
+            }
+            composable<LinkEntriesRoute> { LinkEntriesScreen(onBack = { navController.popBackStack() }) }
             composable<CapsuleDetailRoute> { CapsuleDetailScreen(onBack = { navController.popBackStack() }) }
             composable<VideoPlayerRoute> { VideoPlayerScreen(onBack = { navController.popBackStack() }) }
             composable<PhotoViewerRoute> { PhotoViewerScreen(onClose = { navController.popBackStack() }) }

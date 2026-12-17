@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.magiclumos.bugunneoldu.core.time.AppClock
 import com.magiclumos.bugunneoldu.data.repo.CapsuleRepository
+import com.magiclumos.bugunneoldu.data.repo.EventRepository
 import com.magiclumos.bugunneoldu.data.repo.JournalRepository
+import com.magiclumos.bugunneoldu.domain.EventOccurrence
 import com.magiclumos.bugunneoldu.domain.JournalEntry
 import com.magiclumos.bugunneoldu.domain.Mood
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,6 +36,8 @@ data class HomeUiState(
     val onThisDay: List<JournalEntry> = emptyList(),
     /** Açılış günü gelmiş, henüz okunmamış zaman kapsülü sayısı (uygulama içi bildirim). */
     val readyCapsules: Int = 0,
+    /** Bugüne denk gelen önemli olaylar ve yıl dönümleri. */
+    val todayEvents: List<EventOccurrence> = emptyList(),
 ) {
     /** Bugünün en son seçilen ruh hâli; yoksa null (uydurulmaz). */
     val todayMood: Mood? get() = todayEntries.firstOrNull { it.mood != null }?.mood
@@ -56,6 +60,7 @@ data class HomeUiState(
 class HomeViewModel @Inject constructor(
     private val repository: JournalRepository,
     private val capsules: CapsuleRepository,
+    private val events: EventRepository,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -85,7 +90,7 @@ class HomeViewModel @Inject constructor(
                 onThisDay = past,
                 readyCapsules = ready.size,
             )
-        }
+        }.combine(events.observeOccurrences(today, today)) { s, ev -> s.copy(todayEvents = ev) }
     }.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),

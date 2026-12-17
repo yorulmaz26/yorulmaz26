@@ -58,6 +58,10 @@ import com.magiclumos.bugunneoldu.core.designsystem.Spacing
 import com.magiclumos.bugunneoldu.core.time.DateFormats
 import com.magiclumos.bugunneoldu.domain.DaySummary
 import com.magiclumos.bugunneoldu.ui.components.EntryCard
+import com.magiclumos.bugunneoldu.ui.events.EventCard
+import com.magiclumos.bugunneoldu.core.designsystem.BrandColors
+import androidx.compose.material.icons.outlined.Celebration
+import androidx.compose.material3.TextButton
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -70,6 +74,9 @@ import java.util.Locale
 fun CalendarScreen(
     onOpenEntry: (String) -> Unit,
     onNewEntryForDay: (LocalDate) -> Unit,
+    onOpenEvents: () -> Unit,
+    onOpenEvent: (String) -> Unit,
+    onNewEventForDay: (LocalDate) -> Unit,
     viewModel: CalendarViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -79,6 +86,9 @@ fun CalendarScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.nav_calendar)) },
                 actions = {
+                    IconButton(onClick = onOpenEvents) {
+                        Icon(Icons.Outlined.Celebration, contentDescription = stringResource(R.string.cd_open_events))
+                    }
                     IconButton(onClick = viewModel::goToToday) {
                         Icon(Icons.Outlined.Today, contentDescription = stringResource(R.string.calendar_go_today))
                     }
@@ -100,6 +110,7 @@ fun CalendarScreen(
                         today = state.today,
                         selected = state.selected,
                         days = state.days,
+                        eventDays = state.eventDays,
                         onSelect = viewModel::select,
                     )
                 }
@@ -116,6 +127,15 @@ fun CalendarScreen(
                         }
                     },
                 )
+            }
+            items(state.selectedEvents, key = { "ev-" + it.event.id }) { o ->
+                EventCard(o.event, { onOpenEvent(o.event.id) }, occurrence = o, showDate = false)
+            }
+            item {
+                TextButton(onClick = { onNewEventForDay(state.selected) }) {
+                    Icon(Icons.Outlined.Celebration, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(stringResource(R.string.calendar_add_event), modifier = Modifier.padding(start = 4.dp))
+                }
             }
             if (!state.loading && state.selectedEntries.isEmpty()) {
                 item {
@@ -162,6 +182,7 @@ private fun MonthGrid(
     today: LocalDate,
     selected: LocalDate,
     days: Map<LocalDate, DaySummary>,
+    eventDays: Set<LocalDate>,
     onSelect: (LocalDate) -> Unit,
 ) {
     val locale = Locale.getDefault()
@@ -192,6 +213,7 @@ private fun MonthGrid(
                         val summary = days[date]
                         val isSelected = date == selected
                         val isToday = date == today
+                        val hasEvent = date in eventDays
                         val description = buildString {
                             append(DateFormats.fullDate(date))
                             if (isToday) append(", ").append(context.getString(R.string.calendar_today))
@@ -199,6 +221,7 @@ private fun MonthGrid(
                                 append(", ").append(context.resources.getQuantityString(R.plurals.entry_count, summary.count, summary.count))
                                 summary.mood?.let { append(", ").append(context.getString(it.labelRes)) }
                             }
+                            if (hasEvent) append(", ").append(context.getString(R.string.cd_day_has_event))
                         }
                         Column(
                             Modifier
@@ -248,6 +271,16 @@ private fun MonthGrid(
                                     )
                                 }
                             }
+                        }
+                        if (hasEvent) {
+                            // Önemli olay işareti: günlük kayıtlarından ayrı, sıcak vurgu renginde köşe rozeti.
+                            Box(
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .size(9.dp)
+                                    .background(BrandColors.Accent, CircleShape)
+                                    .border(1.dp, MaterialTheme.colorScheme.surface, CircleShape),
+                            )
                         }
                     }
                 }

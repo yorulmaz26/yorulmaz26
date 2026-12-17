@@ -59,6 +59,9 @@ import com.magiclumos.bugunneoldu.core.designsystem.VSpace
 import com.magiclumos.bugunneoldu.core.designsystem.AppCard
 import com.magiclumos.bugunneoldu.core.time.DateFormats
 import com.magiclumos.bugunneoldu.domain.JournalEntry
+import com.magiclumos.bugunneoldu.domain.LifeEvent
+import com.magiclumos.bugunneoldu.ui.events.EventCard
+import com.magiclumos.bugunneoldu.core.designsystem.SectionTitle
 import com.magiclumos.bugunneoldu.ui.media.AudioClipRow
 import com.magiclumos.bugunneoldu.ui.media.VideoThumb
 import com.magiclumos.bugunneoldu.ui.media.rememberAudioPlayback
@@ -70,6 +73,7 @@ fun EntryDetailScreen(
     onEdit: (String) -> Unit,
     onOpenPhoto: (String, Int) -> Unit,
     onOpenVideo: (String) -> Unit,
+    onOpenEvent: (String) -> Unit,
     viewModel: EntryDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -118,7 +122,7 @@ fun EntryDetailScreen(
                     modifier = Modifier.padding(padding),
                 )
             }
-            is DetailState.Loaded -> DetailContent(s.entry, onOpenPhoto, onOpenVideo, Modifier.padding(padding))
+            is DetailState.Loaded -> DetailContent(s.entry, s.events, onOpenPhoto, onOpenVideo, onOpenEvent, Modifier.padding(padding))
         }
     }
 
@@ -138,7 +142,14 @@ fun EntryDetailScreen(
 }
 
 @Composable
-private fun DetailContent(entry: JournalEntry, onOpenPhoto: (String, Int) -> Unit, onOpenVideo: (String) -> Unit, modifier: Modifier) {
+private fun DetailContent(
+    entry: JournalEntry,
+    events: List<LifeEvent>,
+    onOpenPhoto: (String, Int) -> Unit,
+    onOpenVideo: (String) -> Unit,
+    onOpenEvent: (String) -> Unit,
+    modifier: Modifier,
+) {
     val playback = rememberAudioPlayback()
     Column(
         modifier
@@ -213,6 +224,14 @@ private fun DetailContent(entry: JournalEntry, onOpenPhoto: (String, Int) -> Uni
                 VSpace(Spacing.lg)
                 SelectionContainer {
                     Text(entry.content, style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            if (events.isNotEmpty()) {
+                VSpace(Spacing.lg)
+                SectionTitle(stringResource(R.string.entry_linked_events))
+                VSpace(Spacing.sm)
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    events.forEach { ev -> EventCard(ev, { onOpenEvent(ev.id) }) }
                 }
             }
         }
