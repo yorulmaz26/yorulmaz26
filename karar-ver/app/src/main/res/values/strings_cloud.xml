@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 3. aşama: hesap, bulut, premium, AI, gizlilik -->
+    <string name="sync_conflict_suffix">(çakışma kopyası)</string>
+
+    <!-- Ayarlar bölümleri -->
+    <string name="settings_account_section">Hesap ve premium</string>
+    <string name="settings_account">Hesap ve bulut yedekleme</string>
+    <string name="settings_account_desc_guest">İsteğe bağlı. Hesapsız kullanım aynen devam eder.</string>
+    <string name="settings_account_desc_signed">Oturum açık</string>
+    <string name="settings_premium">Karar Ver Premium</string>
+    <string name="settings_premium_active">Etkin</string>
+    <string name="settings_premium_inactive">Ücretsiz sürüm</string>
+    <string name="settings_analytics">Anonim kullanım istatistikleri</string>
+    <string name="settings_analytics_desc">Kapalıyken hiçbir istatistik gönderilmez. Açıkken yalnızca hangi özelliklerin kullanıldığı (ör. “karşılaştırma kaydedildi”) ve çökme özetleri gönderilir; karar başlıkların, seçeneklerin ve notların asla gönderilmez.</string>
+    <string name="settings_language">Uygulama dili</string>
+    <string name="settings_language_desc">Türkçe, English, Deutsch, Français, Español, Italiano</string>
+    <string name="settings_language_system">Dili Android ayarlarından seçebilirsin: Ayarlar › Sistem › Diller › Uygulama dilleri.</string>
+
+    <!-- Hesap -->
+    <string name="account_title">Hesap</string>
+    <string name="account_not_configured">Bu sürümde bulut özellikleri etkin değil. Uygulamanın tüm temel özellikleri cihazında çalışmaya devam eder.</string>
+    <string name="account_guest_intro">Hesap tamamen isteğe bağlıdır. Hesap açarsan, istersen kararlarını şifreli olarak yedekleyip cihazların arasında eşitleyebilir ve Premium kullanabilirsin. Hesap açmasan da hiçbir temel özellik kısıtlanmaz.</string>
+    <string name="account_sign_in_google">Google ile oturum aç</string>
+    <string name="account_sign_in_note">Sunucuda e-posta adresin saklanmaz; yalnızca Google hesabına özel, geri çözülemeyen bir kimlik özeti tutulur.</string>
+    <string name="account_signed_in_as">Oturum açık · kimlik %1$s</string>
+    <string name="account_sign_out">Oturumu kapat</string>
+    <string name="account_sign_out_note">Oturumu kapatınca kararların bu cihazda kalır.</string>
+    <string name="account_sign_in_canceled">Oturum açma iptal edildi.</string>
+    <string name="account_sign_in_no_account">Bu cihazda Google hesabı bulunamadı.</string>
+    <string name="account_sign_in_failed">Oturum açılamadı. Daha sonra tekrar dene.</string>
+    <string name="account_upgrade_required">Bulut özelliklerini kullanmak için uygulamayı güncellemen gerekiyor. Cihazındaki veriler etkilenmez.</string>
+    <string name="account_network_error">Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.</string>
+    <string name="account_generic_error">İşlem tamamlanamadı (%1$s).</string>
+
+    <string name="cloud_title">Bulut yedekleme ve eşitleme</string>
+    <string name="cloud_switch">Kararlarımı buluta yedekle</string>
+    <string name="cloud_consent_title">Bulut yedeklemeyi açmak istiyor musun?</string>
+    <string name="cloud_consent_body">Açarsan kararların, notların ve şablonların sunucumuza gönderilir ve orada şifrelenerek saklanır (aktarım TLS ile korunur). Yalnızca senin hesabın erişebilir. İstediğin an kapatabilirsin; kapatınca sunucudaki kopya kalıcı olarak silinir, cihazındaki veriler kalır.</string>
+    <string name="cloud_consent_accept">Kabul ediyorum, aç</string>
+    <string name="cloud_off_title">Bulut yedekleme kapatılsın mı?</string>
+    <string name="cloud_off_body">Sunucudaki tüm yedeklerin kalıcı olarak silinir. Bu cihazdaki kararların etkilenmez.</string>
+    <string name="cloud_off_confirm">Kapat ve sunucudan sil</string>
+    <string name="cloud_sync_now">Şimdi eşitle</string>
+    <string name="cloud_syncing">Eşitleniyor…</string>
+    <string name="cloud_last_sync">Son eşitleme: %1$s</string>
+    <string name="cloud_never_synced">Henüz eşitlenmedi.</string>
+    <string name="cloud_sync_done">Eşitleme tamamlandı.</string>
+    <plurals name="cloud_conflicts">
+        <item quantity="one">%d kayıt iki cihazda da değişmişti; ikisi de saklandı (“çakışma kopyası”).</item>
+        <item quantity="other">%d kayıt iki cihazda da değişmişti; ikisi de saklandı (“çakışma kopyası”).</item>
+    </plurals>
+    <string name="cloud_sync_failed">Eşitleme tamamlanamadı (%1$s). Verilerin cihazında güvende; daha sonra tekrar denenecek.</string>
+    <string name="cloud_auto_sync_premium">Otomatik arka plan eşitlemesi Premium ile gelir. Elle eşitleme herkes için ücretsizdir.</string>
+    <string name="cloud_auto_sync_on">Otomatik eşitleme açık (yaklaşık 6 saatte bir, internet varken).</string>
+
+    <string name="ai_section">AI yardımcısı</string>
+    <string name="ai_switch">AI yardımcısını kullan</string>
+    <string name="ai_consent_title">AI yardımcısını açmak istiyor musun?</string>
+    <string name="ai_consent_body">AI yardımcısı yalnızca sen bir düğmeye bastığında çalışır. Göndermeden önce tam olarak hangi metnin gönderileceğini görürsün. Metin sunucumuz üzerinden bir AI hizmet sağlayıcısına (Anthropic) iletilir, öneri üretmek için kullanılır; sunucumuzda saklanmaz ve modellerin eğitiminde kullanılmaz. Sağlayıcı, kötüye kullanımı önlemek için içeriği sınırlı bir süre tutabilir. Öneriler yanlış olabilir; kararı her zaman sen verirsin.</string>
+    <string name="ai_consent_accept">Anladım, aç</string>
+
+    <string name="account_data_section">Verilerim</string>
+    <string name="account_export">Sunucudaki verilerimi indir (JSON)</string>
+    <string name="account_export_done">Veriler kaydedildi.</string>
+    <string name="account_delete">Hesabımı sil</string>
+    <string name="account_delete_title">Hesap kalıcı olarak silinsin mi?</string>
+    <string name="account_delete_body">Hesabın, bulut yedeklerin, onay kayıtların ve satın alma bağlantıların sunucudan kalıcı olarak silinir. Bu cihazdaki kararların kalır. Google Play aboneliğin otomatik olarak iptal edilmez; iptal etmek için Play abonelik yönetimini kullan.</string>
+    <string name="account_delete_confirm">Evet, hesabımı sil</string>
+    <string name="account_deleted">Hesabın silindi.</string>
+    <string name="manage_subscription">Google Play abonelik yönetimi</string>
+
+    <!-- Premium -->
+    <string name="premium_title">Karar Ver Premium</string>
+    <string name="premium_intro">Premium ekstra araçlar sunar. Ücretsiz sürümdeki hiçbir temel özellik kısıtlanmaz.</string>
+    <string name="premium_free_header">Ücretsiz (her zaman)</string>
+    <string name="premium_free_list">• Hızlı Seçim, Evet/Hayır, Karşılaştırma, Artı/Eksi\n• Geçmiş, karar günlüğü, hatırlatmalar, istatistikler\n• 10 kendi şablonun ve tüm hazır şablonlar\n• Elle bulut yedekleme ve eşitleme (hesapla)</string>
+    <string name="premium_paid_header">Premium</string>
+    <string name="premium_paid_list">• Sınırsız kendi şablonu\n• Geçmişi CSV olarak dışa aktarma\n• Ek çark temaları (Orman, Lavanta)\n• Otomatik arka plan eşitlemesi\n• AI yardımcısı (seçenek, artı/eksi, ölçüt fikirleri ve özet)</string>
+    <string name="premium_active">Premium etkin.</string>
+    <string name="premium_active_until">Premium etkin · yenileme/bitiş: %1$s</string>
+    <string name="premium_canceled_until">Abonelik iptal edildi · %1$s tarihine kadar Premium kullanabilirsin.</string>
+    <string name="premium_grace">Ödeme alınamadı; Google Play ödeme yöntemini güncellemen için kısa bir süre Premium açık kalır.</string>
+    <string name="premium_on_hold">Ödeme alınamadığı için Premium askıda. Google Play\'de ödeme yöntemini güncelleyebilirsin.</string>
+    <string name="premium_pending">Ödemen beklemede. Ödeme tamamlanınca Premium otomatik açılır.</string>
+    <string name="premium_sign_in_needed">Satın alımı güvenle doğrulamak ve diğer cihazlarında geri yükleyebilmek için Premium bir hesap gerektirir.</string>
+    <string name="premium_loading">Fiyatlar yükleniyor…</string>
+    <string name="premium_unavailable">Şu anda Google Play\'e ulaşılamıyor. Daha sonra tekrar dene.</string>
+    <string name="premium_period_month">aylık</string>
+    <string name="premium_period_year">yıllık</string>
+    <string name="premium_price">%1$s / %2$s</string>
+    <string name="premium_trial">%1$s ücretsiz deneme, sonra %2$s</string>
+    <string name="premium_intro_price">İlk dönem %1$s</string>
+    <string name="premium_subscribe">Abone ol</string>
+    <string name="premium_terms">Abonelik, iptal etmediğin sürece her dönem sonunda Google Play hesabından otomatik yenilenir. Ücretsiz deneme varsa deneme bitmeden iptal edersen ücret alınmaz. İstediğin an Google Play › Abonelikler bölümünden iptal edebilirsin; iptal ettiğinde dönem sonuna kadar Premium kullanmaya devam edersin. Fiyatlar ve vergiler Google Play tarafından gösterilir.</string>
+    <string name="premium_restore">Satın alımları geri yükle</string>
+    <string name="premium_restored">Satın alımlar kontrol edildi.</string>
+    <string name="premium_nothing_to_restore">Bu Google hesabında etkin bir abonelik bulunamadı.</string>
+    <string name="premium_verify_failed">Satın alım doğrulanamadı. İnternet bağlantını kontrol edip “Satın alımları geri yükle”yi dene; ödemen kaybolmaz.</string>
+    <string name="premium_purchase_error">Satın alma tamamlanamadı (kod %1$d).</string>
+    <string name="premium_linked_other">Bu abonelik başka bir Karar Ver hesabına bağlı.</string>
+    <string name="premium_required">Bu özellik Premium ile kullanılabilir.</string>
+    <string name="premium_see">Premium\'u incele</string>
+    <string name="premium_template_limit">Ücretsiz sürümde en fazla %1$d kendi şablonu oluşturabilirsin. Mevcut şablonların her zaman kullanılabilir.</string>
+
+    <!-- Dışa aktarma -->
+    <string name="export_csv">CSV olarak dışa aktar</string>
+    <string name="export_done">Dışa aktarıldı.</string>
+    <string name="export_failed">Dışa aktarılamadı.</string>
+
+    <!-- Çark temaları (premium) -->
+    <string name="palette_forest">Orman</string>
+    <string name="palette_lavender">Lavanta</string>
+    <string name="palette_premium_badge">Premium</string>
+
+    <!-- AI -->
+    <string name="ai_button">AI ile fikir al</string>
+    <string name="ai_summary_button">AI ile özetle</string>
+    <string name="ai_title">AI yardımcısı</string>
+    <string name="ai_task_options">Seçenek fikirleri</string>
+    <string name="ai_task_pros_cons">Artı ve eksi fikirleri</string>
+    <string name="ai_task_criteria">Ölçüt fikirleri</string>
+    <string name="ai_task_summary">Kararın özeti</string>
+    <string name="ai_preview_header">Gönderilecek bilgiler</string>
+    <string name="ai_preview_title">Başlık: %1$s</string>
+    <string name="ai_preview_options">Seçenekler: %1$s</string>
+    <string name="ai_preview_criteria">Ölçütler: %1$s</string>
+    <string name="ai_preview_notes">Not: %1$s</string>
+    <string name="ai_preview_include_notes">Notumu da gönder</string>
+    <string name="ai_preview_footer">Bu bilgiler yalnızca öneri üretmek için AI sağlayıcısına iletilir; sunucumuzda saklanmaz. Kişisel bilgileri (ad, adres, sağlık bilgisi vb.) yazmamanı öneririz.</string>
+    <string name="ai_send">Gönder</string>
+    <string name="ai_loading">Öneriler hazırlanıyor…</string>
+    <string name="ai_add_selected">Seçilenleri ekle</string>
+    <string name="ai_uncertainty">Belirsizlik: %1$s</string>
+    <string name="ai_disclaimer_default">Bunlar yalnızca fikirdir ve yanlış ya da eksik olabilir. Kararı sen verirsin.</string>
+    <string name="ai_high_risk">Bu konu sağlık, hukuk, finans veya güvenlikle ilgili görünüyor. AI yardımcısı bu tür kararlarda seçim önermez; aşağıdakiler yalnızca bir uzmana sorabileceğin genel sorulardır. Lütfen yetkin bir uzmana danış.</string>
+    <string name="ai_empty">Öneri üretilemedi.</string>
+    <string name="ai_block_sign_in">AI yardımcısı için hesapla oturum açman gerekir.</string>
+    <string name="ai_block_premium">AI yardımcısı Premium özelliğidir.</string>
+    <string name="ai_block_consent">AI yardımcısı kapalı. Hesap ekranından açabilirsin.</string>
+    <string name="ai_block_disabled">AI yardımcısı şu anda kullanılamıyor.</string>
+    <string name="ai_rate_limited">Kısa sürede çok fazla istek gönderildi. Biraz sonra tekrar dene.</string>
+    <string name="ai_error">AI yanıt veremedi (%1$s). Uygulamanın geri kalanı normal çalışır.</string>
+    <string name="ai_go_account">Hesaba git</string>
+    <plurals name="period_days"><item quantity="one">%d gün</item><item quantity="other">%d gün</item></plurals>
+    <plurals name="period_weeks"><item quantity="one">%d hafta</item><item quantity="other">%d hafta</item></plurals>
+    <plurals name="period_months"><item quantity="one">%d ay</item><item quantity="other">%d ay</item></plurals>
+    <plurals name="period_years"><item quantity="one">%d yıl</item><item quantity="other">%d yıl</item></plurals>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Karar verileri buluta (Google yedeği) gönderilmez; yalnızca kullanıcının başlattığı cihazdan cihaza aktarımda taşınır. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="file" path="datastore/" />
+        <!-- Oturum ve hesap bağlantısı yeni cihaza taşınmaz; orada yeniden oturum açılır. -->
+        <exclude domain="file" path="datastore/cloud.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>
