@@ -1,4 +1,4 @@
-# Mimari — 1. aşama
+# Mimari (1. ve 2. aşama)
 
 ## Katmanlar ve veri akışı
 
@@ -74,3 +74,46 @@ O gün kayıt varsa bildirim gösterilmez. Bildirim metni içerik göstermez. Ta
 ## Gelecek aşamalara hazırlık (kodlanmadı)
 
 UUID kimlikler, `updatedAt`, sürümlü yedek biçimi ve migration altyapısı; medya modeli yeni sütunlarla genişletilebilir.
+
+---
+
+## 2. aşama eklemeleri (1.1.0)
+
+### Veri modeli (Room şema v2, `Migrations.MIGRATION_1_2`)
+
+| Değişiklik | Ayrıntı |
+|---|---|
+| `media_attachments` + 5 sütun | `mediaType` (IMAGE/AUDIO/VIDEO, varsayılan IMAGE → eski satırlar fotoğraf kalır), `mimeType`, `durationMs`, `sizeBytes`, `thumbnailPath`; `mediaType` indeksi |
+| `time_capsules` | başlık, mesaj, isteğe bağlı fotoğraf, `openDate`, `notifiedAt`, `openedAt` |
+| `event_categories` | kullanıcının özel kategorileri |
+| `life_events` | tarih, kategori (sabit anahtar veya özel kategori FK, SET NULL), `recurrence` (NONE/YEARLY), kapak |
+| `event_entry_links` | olay↔kayıt çoktan çoğa (iki FK de CASCADE) |
+
+Migration öncesi `PreMigrationBackup`, veritabanı dosyasını (WAL/SHM dahil) `noBackupFilesDir/db-backups`'a kopyalar
+(`BackupBeforeOpenFactory` ile ilk açılıştan önce). "Bütün verileri sil" bu yedeği de siler.
+
+### Yeni paketler ve sınıflar
+
+| Paket | İçerik |
+|---|---|
+| `data/media` | `MediaInspector` (süre/boyut/küçük resim), `AudioRecorderEngine` (MediaRecorder, AAC 64 kbps mono, ses odağı), video akışlı kopyalama, `exports/` |
+| `data/repo` | `CapsuleRepository`, `EventRepository`; `JournalRepository` video/ses ekleme, Geçmişte Bugün, dönem sorgusu |
+| `capsule` | `CapsuleScheduler` + `CapsuleWorker` (açılış günü 09:00, tek bildirim, sonrakini planlar) |
+| `pdf` | `MemoryBookGenerator` (A4, Nunito Sans, satır bazında sayfa bölme, `PageSink` soyutlaması) |
+| `domain` | `Capsule`, `LifeEvent` (yıl dönümü, 29 Şubat kuralı), `Stats` (saf hesaplama) |
+| `ui` | `capsule`, `events`, `stats`, `book`, `media` (ExoPlayer ses satırı, video oynatıcı), `home/OnThisDaySection` |
+
+### Tanımlar
+
+- **Geçmişte Bugün**: bugünün ay-gününe denk gelen, önceki yıllardaki taslak olmayan kayıtlar; artık olmayan yılda 28 Şubat, 29 Şubat kayıtlarını da gösterir.
+- **Seri**: art arda kayıtlı takvim günleri; güncel seri bugün ya da dün biter. Ruh hâli dağılımı ≥ 3 ruh hâli seçilmiş kayıtla gösterilir.
+- **Zaman kapsülü**: açılış günü en erken yarın; mühürlüyken içerik arayüze hiç verilmez (`toDomain` gizler), yalnızca ileri tarihe ertelenebilir.
+
+### Ağ ve izinler
+
+INTERNET izni yine yok. Yeni izin yalnızca `RECORD_AUDIO` (çalışma zamanında, kayıt başlatılırken). PDF paylaşımı
+dışa kapalı `FileProvider` (`${applicationId}.exports`, yalnızca `cache/exports/`) ile; kaydetme SAF `CreateDocument` ile.
+
+### Yedek
+
+Biçim v2 (`docs/BACKUP_FORMAT.md`): yeni tablolar ve medya alanları; v1 yedekleri okunur.

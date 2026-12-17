@@ -35,3 +35,48 @@ Kayıt oluştur → detay → favori → ana sayfa → Anılarım arama ("SEMSIY
 - Release (R8) APK'nın temiz kurulum ve sonraki sürümden güncelleme senaryosu.
 
 Bilinen sınırlamalar: Robolectric `ImageDecoder` desteklemediği için testte Coil BitmapFactory'ye yönlendirildi (uygulama kodu değişmedi).
+
+## 2. aşama (1.1.0)
+
+### Otomatik testler — `./gradlew :app:testDebugUnitTest` → **126/126 geçti** (Robolectric, JVM)
+
+| Test sınıfı | Sayı | Kapsam |
+|---|---|---|
+| `MigrationTest` | 3 | v1 → v2 migration şema doğrulaması (Room `MigrationTestHelper`), gerçek açılış yolunda otomatik DB yedeği, temiz kurulumda yedek alınmaması |
+| `VoiceNoteTest` | 11 | Kayıt başlat/durdur, en kısa süre, süre/boyut sınırı, ses odağı kaybı, arka plana geçişte kaydın korunması, yeniden kaydetme, silme, izin reddi akışı (sahte kayıt motoru) |
+| `VideoAttachmentTest` | 10 | Desteklenen/desteklenmeyen MIME, 1 GB sınırı, büyük video onayı, ilerleme, küçük resim hatası, silme/temizlik, en çok 5 video |
+| `OnThisDayTest` | 5 | Aynı ay-gün eşleşmesi, bu yılın hariç tutulması, 1970 öncesi tarih, 29 Şubat'ın artık olmayan yılda 28 Şubat'ta gösterilmesi |
+| `TimeCapsuleTest` | 10 | Mühürlü içeriğin gizlenmesi, tarih kuralları, açılış günü değiştirme, açılma, bildirim bir kez, yeniden planlama |
+| `LifeEventTest` | 11 | Yıl dönümü hesabı (29 Şubat dahil), özel kategori, kapak değiştirme/silme, kayıt bağlama, takvim olayları |
+| `StatsTest` | 8 | Boş veri, seri (ay/yıl/artık gün sınırları, dün biten seri), ruh hâli eşiği, aylık/yıllık sayım, taslak hariç, yalnızca IMAGE fotoğraf sayılır |
+| `MemoryBookTest` | 7 | Kapak + sayfalara bölünen uzun metin, fotoğraf küçültme (inSampleSize, en uzun kenar ≤ 1000 px), kayıp/bozuk fotoğraf, ilerleme, iptalde yarım dosyanın silinmesi, seçim/dönem/favori filtresi, SAF ile kaydetme |
+| `BackupV2Test` | 6 | v2 gidiş-dönüş (foto, video + küçük resim, ses, kapsül, olay, kategori, bağlantı), değiştirmede eski dosyaların silinmesi, birleştirmede kategori adı eşleştirme, **v1 yedeğinin içe aktarılması**, bilinmeyen medya türü / eksik küçük resim / hatalı tarih reddi |
+| `Stage2ScreensTest` | 1 | Gerçek MainActivity ve gezinmeyle 12 ekran görüntüsü (`app/build/ui-screenshots/stage2_*`) + erişilebilirlik: buton etiketleri birleştirilmiş semantik ağaçta |
+| `AppFlowTest` (güncellendi) | 1 | İstatistik ve PDF anı kitabı ekranları akışa eklendi |
+| 1. aşama testleri | 54 | Gerilemesiz geçti (yedek v1 davranışı, DAO, kilit, editör, hatırlatma, arama) |
+
+Ekran görüntüleriyle bulunan ve düzeltilen sorun: kapsül/olay ekleme butonlarının (Material 3 ExtendedFAB) metni ekran
+okuyucuya kapalıydı → açık etiket verildi.
+
+### CI'da (emülatör, API 34)
+
+- `JournalEndToEndTest` ve **`MemoryBookPdfTest`** (gerçek `PdfDocument` çıktısı, `PdfRenderer` ile sayfa sayısı ve A4 boyutu):
+  953bd9e commit'inde **geçti**. Robolectric `PdfDocument`'in yerel kodunu çalıştıramadığı için gerçek PDF yazımı yalnızca burada doğrulanır.
+- Aynı koşuda birim testi işi Maven Central'ın 429 (Too Many Requests) yanıtı yüzünden bağımlılık indirirken düştü (kod hatası değil).
+- Release AAB: yerelde `bundleRelease` (R8 + kaynak daraltma) başarılı, imzasız.
+
+### Elle doğrulanacaklar (gerçek cihaz gerektirir — burada çalıştırılmadı)
+
+1. **1.0.0 → 1.1.0 güncellemesi**: 1.0.0 kurulu cihaza 1.1.0 yükleyin; kayıtlar ve fotoğraflar korunmalı, `db-backups` klasöründe yedek oluşmalı.
+2. **Mikrofon**: gerçek kayıt kalitesi, izin reddi/kalıcı ret → Ayarlar yönlendirmesi, kayıt sırasında arama gelmesi (ses odağı), 15 dk sınırı.
+3. **Video**: farklı üreticilerin MP4/HEVC/WebM dosyaları, 200 MB üstü uyarı, 1 GB sınırı, küçük resim üretimi (`MediaMetadataRetriever` cihaza bağlı), ExoPlayer ile oynatma.
+4. **Zaman kapsülü bildirimi**: açılış günü 09:00'dan sonra bildirim (WorkManager; Doze nedeniyle gecikebilir), cihaz yeniden başlatıldıktan sonra.
+5. **PDF**: yüzlerce kayıt ve fotoğraflı bir yılın bellek/süre davranışı (düşük RAM'li cihaz), Google Drive / Dosyalar / farklı PDF okuyucularda görünüm ve Türkçe karakterler, Sharesheet ile paylaşım.
+6. **Yedek**: büyük (GB düzeyinde) videolu yedeğin dışa/içe aktarılması ve boş alan yetersizliği mesajı.
+7. **TalkBack**: yeni ekranlarda (istatistik grafikleri, ses oynatıcı kaydırıcısı, kapsül geri sayımı) gerçek ekran okuyucu ile gezinme.
+
+### Bilinen sınırlamalar
+
+- PDF'te video ve ses gömülemez; yalnızca "bu anıda video/ses var" notu düşülür. Fotoğraflar Android PDF motorunda kayıpsız
+  sıkıştırıldığından fotoğraflı PDF'ler büyük olabilir (her anıdan en çok 2 fotoğraf, en uzun kenar 1000 px).
+- Uygulama arayüzü şu an yalnızca Türkçedir; PDF tarihleri cihaz diline göre biçimlenir (çoklu dil 3. aşamada).

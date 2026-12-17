@@ -20,3 +20,36 @@
 
 İlk sürüm! Günlerini yazı, fotoğraf ve ruh hâliyle kaydet; takvimde gez, anılarında ara, favorilerini işaretle.
 Hesap gerekmez, her şey yalnızca telefonunda kalır. İsteğe bağlı günlük hatırlatma ve PIN/biyometrik kilit.
+
+---
+
+# 2. aşama güncellemesi (1.1.0 / versionCode 2)
+
+| Madde | Durum |
+|---|---|
+| versionCode 2, versionName 1.1.0 | ✅ |
+| Room şema v1 → v2 migration (5 sütun + 4 tablo), açılıştan önce otomatik DB yedeği (`noBackupFilesDir/db-backups`) | ✅ testli (`MigrationTest`); gerçek cihazda 1.0.0 → 1.1.0 güncellemesi ⏳ |
+| Yeni izin yalnızca `RECORD_AUDIO` (+ `uses-feature microphone required=false`); INTERNET yok | ✅ birleşik release manifesti kontrol edildi |
+| FileProvider (`.exports`) dışa kapalı, yalnızca `cache/exports/` | ✅ |
+| R8 + kaynak daraltma ile `bundleRelease` (Media3, ExifInterface dahil) | ✅ yerelde başarılı (8,9 MB AAB, imzasız — `keystore.properties` sizde) |
+| Yedek biçimi v2; 1.0.0 yedekleri okunur | ✅ testli (`BackupV2Test`) |
+| Veri güvenliği formu: mikrofon notu | ⏳ PLAY_DATA_SAFETY.md'ye göre güncellenmeli |
+| Gizlilik politikası (mikrofon, video, kapsül, PDF) | ⏳ PRIVACY_POLICY.md güncellendi, yayınlanmalı |
+| Gerçek cihaz maddeleri | ⏳ TEST_REPORT.md › 2. aşama › elle doğrulanacaklar |
+
+## Sürüm notu (tr-TR, Play için — 1.1.0, 500 karakter sınırına uygun)
+
+Anıların artık daha canlı!
+• Sesli günlük: anını sesinle kaydet.
+• Video ekle: kısa videolarını kayıtlarına iliştir.
+• Geçmişte Bugün: önceki yıllarda bugün neler yazdığını gör.
+• Zaman kapsülü: geleceğe mektup bırak, günü gelince açılsın.
+• Önemli olaylar: doğum günü, mezuniyet, taşınma… yıl dönümleriyle takvimde.
+• İstatistikler: yazma alışkanlığına sakin bir bakış.
+• PDF anı kitabı: bir ayın ya da yılın anılarını PDF yap, kaydet ya da paylaş.
+Her şey yine yalnızca telefonunda.
+
+## Mağaza açıklamasına eklenecek kısa metin (öneri)
+
+Sesli günlük ve video ekleme isteğe bağlıdır; mikrofon yalnızca kayıt başlattığında kullanılır. Zaman kapsülleri açılış
+gününe kadar kilitli kalır. PDF anı kitabı cihazında hazırlanır, yalnızca sen istersen paylaşılır. Hesap gerekmez, internet izni yoktur.
