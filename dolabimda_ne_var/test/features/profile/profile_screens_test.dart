@@ -145,9 +145,10 @@ void main() {
     expect(find.byKey(const Key('profile_sign_in')), findsOneWidget);
   });
 
-  testWidgets('profil: tüm V2 kayıtları Yakında açılır (ör. aile)', (t) async {
+  testWidgets('profil: sağlayıcısı kurulu olmayan bulut özelliği dürüstçe geçici kapalı (aile)', (t) async {
     await pumpFeatureApp(t, location: '/profile');
     await tapKey(t, 'tile_profile_family');
-    expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
+    expect(find.byKey(const Key('temporarily_unavailable')), findsOneWidget);
+    expect(find.byKey(const Key('coming_soon_screen')), findsNothing);
   });
 }

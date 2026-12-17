@@ -12,7 +12,7 @@ export async function finalizePoll(pollId: string): Promise<void> {
   if (!poll.exists) return;
   const options = (poll.get('options') as unknown[] | undefined) ?? [];
   const votes = await pollRef.collection('votes').get();
-  const r = aggregateVotes(votes.docs.map((v) => v.get('optionIndex')), options.length);
+  const r = aggregateVotes(votes.docs.map((v) => v.get('option')), options.length);
   await pollRef.collection('results').doc('summary').set({
     ...r, finalizedAt: FieldValue.serverTimestamp(),
   });

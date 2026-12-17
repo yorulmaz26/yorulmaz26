@@ -3,3 +3,5 @@
 "CFBundleName" = "ClosetNexa";
 "NSCameraUsageDescription" = "Kıyafetlerinin fotoğrafını çekip dolabına eklemek için kamera kullanılır. Fotoğraflar yalnızca cihazında saklanır.";
 "NSPhotoLibraryUsageDescription" = "Seçtiğin fotoğrafları dolabına eklemek için kullanılır. Yalnızca seçtiğin fotoğraflara erişilir.";
+"NSMicrophoneUsageDescription" = "Stil asistanına sesli istek vermek için mikrofon kullanılır. Kayıt saklanmaz.";
+"NSSpeechRecognitionUsageDescription" = "Sesli isteğin metne çevrilir; göndermeden önce metni görür ve düzenleyebilirsin.";

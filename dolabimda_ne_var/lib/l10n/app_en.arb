@@ -1351,6 +1351,204 @@
   "@challengeStateFailed": {
     "description": "key: challenge.state.failed"
   },
+  "chatBubbleLocal": "Local suggestion",
+  "@chatBubbleLocal": {
+    "description": "key: chat.bubble.local"
+  },
+  "chatClearBody": "All chat history on this device is permanently deleted.",
+  "@chatClearBody": {
+    "description": "key: chat.clear.body"
+  },
+  "chatClearConfirm": "Delete",
+  "@chatClearConfirm": {
+    "description": "key: chat.clear.confirm"
+  },
+  "chatClearTitle": "Delete chat",
+  "@chatClearTitle": {
+    "description": "key: chat.clear.title"
+  },
+  "chatConsentNotSent": "Not sent: photos, notes, prices, location.",
+  "@chatConsentNotSent": {
+    "description": "key: chat.consent.not_sent"
+  },
+  "chatConsentSent": "Sent: your request and your clothes' ID, category, colour, season, pattern and material.",
+  "@chatConsentSent": {
+    "description": "key: chat.consent.sent"
+  },
+  "chatConsentTitle": "Allow the AI style assistant",
+  "@chatConsentTitle": {
+    "description": "key: chat.consent.title"
+  },
+  "chatConsentTraining": "Your data is not used for model training or analytics.",
+  "@chatConsentTraining": {
+    "description": "key: chat.consent.training"
+  },
+  "chatConsentVoice": "For voice requests only the text you confirm is sent; no audio is sent.",
+  "@chatConsentVoice": {
+    "description": "key: chat.consent.voice"
+  },
+  "chatDropped": "{n} suggested items not in your wardrobe were hidden.",
+  "@chatDropped": {
+    "description": "key: chat.dropped",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "chatFallbackInvalid": "The AI couldn't give a valid answer; no quota was used. Below are suggestions from the on-device engine.",
+  "@chatFallbackInvalid": {
+    "description": "key: chat.fallback.invalid"
+  },
+  "chatFallbackNoConsent": "AI permission is off. The on-device engine was used; nothing was sent.",
+  "@chatFallbackNoConsent": {
+    "description": "key: chat.fallback.no_consent"
+  },
+  "chatFallbackNotConfigured": "The AI style assistant isn't set up on the server in this version. The on-device engine was used.",
+  "@chatFallbackNotConfigured": {
+    "description": "key: chat.fallback.not_configured"
+  },
+  "chatFallbackOffline": "No connection. The on-device engine was used.",
+  "@chatFallbackOffline": {
+    "description": "key: chat.fallback.offline"
+  },
+  "chatFallbackQuota": "Your AI quota is used up. Until it renews, the on-device engine is used.",
+  "@chatFallbackQuota": {
+    "description": "key: chat.fallback.quota"
+  },
+  "chatFallbackRate": "Too many requests; try again shortly. Local suggestions for now:",
+  "@chatFallbackRate": {
+    "description": "key: chat.fallback.rate"
+  },
+  "chatFallbackSignedOut": "The AI assistant needs you to sign in. The on-device engine was used.",
+  "@chatFallbackSignedOut": {
+    "description": "key: chat.fallback.signed_out"
+  },
+  "chatFallbackUnavailable": "The AI is temporarily unavailable. The on-device engine was used.",
+  "@chatFallbackUnavailable": {
+    "description": "key: chat.fallback.unavailable"
+  },
+  "chatHint": "E.g. what should I wear to school tomorrow with my black trousers?",
+  "@chatHint": {
+    "description": "key: chat.hint"
+  },
+  "chatListening": "Listening… you can edit the text before sending",
+  "@chatListening": {
+    "description": "key: chat.listening"
+  },
+  "chatLocalEmpty": "Not enough clean items in your wardrobe for a suggestion.",
+  "@chatLocalEmpty": {
+    "description": "key: chat.local.empty"
+  },
+  "chatLocalMore": "Open in advanced suggestions",
+  "@chatLocalMore": {
+    "description": "key: chat.local.more"
+  },
+  "chatLocalNote": "The AI can only suggest real items from your wardrobe. Suggestions you don't own are shown separately as \"not in your wardrobe\".",
+  "@chatLocalNote": {
+    "description": "key: chat.local_note"
+  },
+  "chatLocalTitle": "From the on-device engine",
+  "@chatLocalTitle": {
+    "description": "key: chat.local.title"
+  },
+  "chatMicStart": "Voice request",
+  "@chatMicStart": {
+    "description": "key: chat.mic.start"
+  },
+  "chatMicStop": "Stop listening",
+  "@chatMicStop": {
+    "description": "key: chat.mic.stop"
+  },
+  "chatMicUnavailable": "Microphone permission was denied or speech recognition isn't available. You can keep typing.",
+  "@chatMicUnavailable": {
+    "description": "key: chat.mic.unavailable"
+  },
+  "chatMissingBadge": "Not owned",
+  "@chatMissingBadge": {
+    "description": "key: chat.missing.badge"
+  },
+  "chatMissingNote": "These are only ideas; they aren't in your wardrobe.",
+  "@chatMissingNote": {
+    "description": "key: chat.missing.note"
+  },
+  "chatMissingTitle": "Ideas not in your wardrobe",
+  "@chatMissingTitle": {
+    "description": "key: chat.missing.title"
+  },
+  "chatOutfit": "Outfit {n}",
+  "@chatOutfit": {
+    "description": "key: chat.outfit",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "key: chat.send"
+  },
+  "chatSignIn": "The AI style assistant needs an account. Without signing in you can still use the on-device engine.",
+  "@chatSignIn": {
+    "description": "key: chat.sign_in"
+  },
+  "cloudErrorAlreadyMember": "You are already a member of this family.",
+  "@cloudErrorAlreadyMember": {
+    "description": "key: cloud.error.already_member"
+  },
+  "cloudErrorFamilyFull": "This group is full; no more members can join.",
+  "@cloudErrorFamilyFull": {
+    "description": "key: cloud.error.family_full"
+  },
+  "cloudErrorGeneric": "Something went wrong. Please try again later.",
+  "@cloudErrorGeneric": {
+    "description": "key: cloud.error.generic"
+  },
+  "cloudErrorInvitationExpired": "This invitation has expired. Ask for a new one.",
+  "@cloudErrorInvitationExpired": {
+    "description": "key: cloud.error.invitation_expired"
+  },
+  "cloudErrorInvitationInvalid": "The invitation is invalid or was revoked.",
+  "@cloudErrorInvitationInvalid": {
+    "description": "key: cloud.error.invitation_invalid"
+  },
+  "cloudErrorNotAllowed": "You don’t have permission for this.",
+  "@cloudErrorNotAllowed": {
+    "description": "key: cloud.error.not_allowed"
+  },
+  "cloudErrorNotConfigured": "This cloud service is unavailable right now: it isn’t set up on the server yet.",
+  "@cloudErrorNotConfigured": {
+    "description": "key: cloud.error.not_configured"
+  },
+  "cloudErrorOffline": "Couldn’t connect. Check your internet and try again.",
+  "@cloudErrorOffline": {
+    "description": "key: cloud.error.offline"
+  },
+  "cloudErrorQuota": "Usage limit reached. Try again later.",
+  "@cloudErrorQuota": {
+    "description": "key: cloud.error.quota"
+  },
+  "cloudErrorSignIn": "You need to sign in with your account for this.",
+  "@cloudErrorSignIn": {
+    "description": "key: cloud.error.sign_in"
+  },
+  "cloudErrorTooManyFamilies": "You can create up to 3 groups.",
+  "@cloudErrorTooManyFamilies": {
+    "description": "key: cloud.error.too_many_families"
+  },
+  "cloudErrorTransferFirst": "Transfer ownership to another member before leaving.",
+  "@cloudErrorTransferFirst": {
+    "description": "key: cloud.error.transfer_first"
+  },
+  "cloudNeedAccount": "Sign in with your account to use this. As a guest, your data stays on this device only.",
+  "@cloudNeedAccount": {
+    "description": "key: cloud.need_account"
+  },
+  "cloudUnavailableTitle": "Not available right now",
+  "@cloudUnavailableTitle": {
+    "description": "key: cloud.unavailable.title"
+  },
   "colorBeige": "Beige",
   "@colorBeige": {
     "description": "key: color.beige"
@@ -1772,6 +1970,145 @@
   "@commonYes": {
     "description": "key: common.yes"
   },
+  "consentOff": "Off — nothing is sent",
+  "@consentOff": {
+    "description": "key: consent.off"
+  },
+  "consentOn": "On",
+  "@consentOn": {
+    "description": "key: consent.on"
+  },
+  "consentRevokeNote": "You can turn this off any time; no new request starts after that.",
+  "@consentRevokeNote": {
+    "description": "key: consent.revoke_note"
+  },
+  "consentSignInAction": "Sign in",
+  "@consentSignInAction": {
+    "description": "key: consent.sign_in.action"
+  },
+  "consentSignInTitle": "Account required",
+  "@consentSignInTitle": {
+    "description": "key: consent.sign_in.title"
+  },
+  "coupleCreate": "Create couple group",
+  "@coupleCreate": {
+    "description": "key: couple.create"
+  },
+  "coupleCreated": "Couple group created. Now invite your partner.",
+  "@coupleCreated": {
+    "description": "key: couple.created"
+  },
+  "coupleIntro": "Two adults can see colour- and style-matched outfits by sharing the items they choose. Each of you must consent separately.",
+  "@coupleIntro": {
+    "description": "key: couple.intro"
+  },
+  "coupleInviteAction": "Invite your partner",
+  "@coupleInviteAction": {
+    "description": "key: couple.invite.action"
+  },
+  "coupleInviteTitle": "Partner invitation",
+  "@coupleInviteTitle": {
+    "description": "key: couple.invite.title"
+  },
+  "coupleLeave": "Leave couple group",
+  "@coupleLeave": {
+    "description": "key: couple.leave"
+  },
+  "coupleLeaveBody": "If you leave, sharing closes immediately and your shared items are deleted.",
+  "@coupleLeaveBody": {
+    "description": "key: couple.leave.body"
+  },
+  "coupleMyConsent": "I consent to couple sharing",
+  "@coupleMyConsent": {
+    "description": "key: couple.my_consent"
+  },
+  "coupleMyConsentHelp": "If you withdraw consent, sharing closes immediately and your shared items are deleted.",
+  "@coupleMyConsentHelp": {
+    "description": "key: couple.my_consent.help"
+  },
+  "coupleNoteAdults": "Couple sharing is for two adults only.",
+  "@coupleNoteAdults": {
+    "description": "key: couple.note.adults"
+  },
+  "coupleNoteRevoke": "Access closes immediately when either of you withdraws consent or leaves.",
+  "@coupleNoteRevoke": {
+    "description": "key: couple.note.revoke"
+  },
+  "couplePairMine": "You: {items}",
+  "@couplePairMine": {
+    "description": "key: couple.pair.mine",
+    "placeholders": {
+      "items": {
+        "type": "Object"
+      }
+    }
+  },
+  "couplePairPartner": "Your partner: {items}",
+  "@couplePairPartner": {
+    "description": "key: couple.pair.partner",
+    "placeholders": {
+      "items": {
+        "type": "Object"
+      }
+    }
+  },
+  "couplePartnerConsentNo": "Your partner hasn’t consented yet.",
+  "@couplePartnerConsentNo": {
+    "description": "key: couple.partner_consent.no"
+  },
+  "couplePartnerConsentYes": "Your partner has consented.",
+  "@couplePartnerConsentYes": {
+    "description": "key: couple.partner_consent.yes"
+  },
+  "couplePartnerShared": "Items shared by your partner: {n}",
+  "@couplePartnerShared": {
+    "description": "key: couple.partner_shared",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "coupleShareEmpty": "There are no items in your wardrobe to share.",
+  "@coupleShareEmpty": {
+    "description": "key: couple.share.empty"
+  },
+  "coupleShareTitle": "Items you share",
+  "@coupleShareTitle": {
+    "description": "key: couple.share.title"
+  },
+  "coupleShareWhat": "Only name, type, colour, season and occasion are shared. Photos, prices, brands and notes are not.",
+  "@coupleShareWhat": {
+    "description": "key: couple.share.what"
+  },
+  "coupleStatusClosed": "Sharing is closed: both consents are needed.",
+  "@coupleStatusClosed": {
+    "description": "key: couple.status.closed"
+  },
+  "coupleStatusOpen": "Sharing is open",
+  "@coupleStatusOpen": {
+    "description": "key: couple.status.open"
+  },
+  "coupleSuggestAction": "Suggest matching outfits",
+  "@coupleSuggestAction": {
+    "description": "key: couple.suggest.action"
+  },
+  "coupleSuggestNone": "No valid matching outfit pair can be made from the shared items right now.",
+  "@coupleSuggestNone": {
+    "description": "key: couple.suggest.none"
+  },
+  "coupleSuggestTitle": "Outfits that match together",
+  "@coupleSuggestTitle": {
+    "description": "key: couple.suggest.title"
+  },
+  "coupleUnnamed": "Unnamed item",
+  "@coupleUnnamed": {
+    "description": "key: couple.unnamed"
+  },
+  "coupleWaitingPartner": "Waiting for your partner to join",
+  "@coupleWaitingPartner": {
+    "description": "key: couple.waiting_partner"
+  },
   "dailyAlternatives": "Alternatives",
   "@dailyAlternatives": {
     "description": "key: daily.alternatives"
@@ -2016,6 +2353,195 @@
   "eventsWeddingHint": "Formal pieces come first; sneakers, shorts and T-shirts are left out.",
   "@eventsWeddingHint": {
     "description": "key: events.wedding.hint"
+  },
+  "familyCardTitle": "Family wardrobe · {n} members",
+  "@familyCardTitle": {
+    "description": "key: family.card.title",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyChildren": "Child profiles aren’t available in this version. Social sharing, body photos and virtual try-on are never enabled for children.",
+  "@familyChildren": {
+    "description": "key: family.children"
+  },
+  "familyCreate": "Create family group",
+  "@familyCreate": {
+    "description": "key: family.create"
+  },
+  "familyCreated": "Family group created.",
+  "@familyCreated": {
+    "description": "key: family.created"
+  },
+  "familyEmpty": "You’re not in a family group yet.",
+  "@familyEmpty": {
+    "description": "key: family.empty"
+  },
+  "familyInviteAction": "Invite member",
+  "@familyInviteAction": {
+    "description": "key: family.invite.action"
+  },
+  "familyInviteBody": "Share this link only with the person you want to invite. It is valid for 7 days and can be used once.",
+  "@familyInviteBody": {
+    "description": "key: family.invite.body"
+  },
+  "familyInviteCopy": "Copy",
+  "@familyInviteCopy": {
+    "description": "key: family.invite.copy"
+  },
+  "familyInviteExpires": "Expires: {time}",
+  "@familyInviteExpires": {
+    "description": "key: family.invite.expires",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyInviteRevoke": "Revoke invitation",
+  "@familyInviteRevoke": {
+    "description": "key: family.invite.revoke"
+  },
+  "familyInviteRevoked": "Invitation revoked.",
+  "@familyInviteRevoked": {
+    "description": "key: family.invite.revoked"
+  },
+  "familyInviteShare": "Share",
+  "@familyInviteShare": {
+    "description": "key: family.invite.share"
+  },
+  "familyInviteShareText": "My ClosetNexa invitation: {link}",
+  "@familyInviteShareText": {
+    "description": "key: family.invite.share_text",
+    "placeholders": {
+      "link": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyInviteTitle": "Invitation link",
+  "@familyInviteTitle": {
+    "description": "key: family.invite.title"
+  },
+  "familyInviteViewer": "Invite viewer",
+  "@familyInviteViewer": {
+    "description": "key: family.invite.viewer"
+  },
+  "familyJoinAction": "Join",
+  "@familyJoinAction": {
+    "description": "key: family.join.action"
+  },
+  "familyJoinField": "Invitation link or code",
+  "@familyJoinField": {
+    "description": "key: family.join.field"
+  },
+  "familyJoinHint": "Paste the link you were sent",
+  "@familyJoinHint": {
+    "description": "key: family.join.hint"
+  },
+  "familyJoinTitle": "Join with an invitation",
+  "@familyJoinTitle": {
+    "description": "key: family.join.title"
+  },
+  "familyJoined": "You joined the group.",
+  "@familyJoined": {
+    "description": "key: family.joined"
+  },
+  "familyLabelTitle": "Name shown on this device",
+  "@familyLabelTitle": {
+    "description": "key: family.label.title"
+  },
+  "familyLeave": "Leave group",
+  "@familyLeave": {
+    "description": "key: family.leave"
+  },
+  "familyLeaveBody": "If you leave, the items you shared are removed from the group. Your own wardrobe stays with you.",
+  "@familyLeaveBody": {
+    "description": "key: family.leave.body"
+  },
+  "familyLeaveDeleteBody": "You’re the only member; if you leave, the group and its shares are deleted.",
+  "@familyLeaveDeleteBody": {
+    "description": "key: family.leave.delete_body"
+  },
+  "familyLeft": "You left the group.",
+  "@familyLeft": {
+    "description": "key: family.left"
+  },
+  "familyMemberAnon": "Member {id}",
+  "@familyMemberAnon": {
+    "description": "key: family.member_anon",
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyMyRole": "Your role: {role}",
+  "@familyMyRole": {
+    "description": "key: family.my_role",
+    "placeholders": {
+      "role": {
+        "type": "Object"
+      }
+    }
+  },
+  "familyNoContacts": "Your contacts are never accessed; invitations work only through a link you share.",
+  "@familyNoContacts": {
+    "description": "key: family.no_contacts"
+  },
+  "familyOwnership": "Each member owns their own wardrobe. Only the items you choose are shared with the group; shares are deleted when access is removed.",
+  "@familyOwnership": {
+    "description": "key: family.ownership"
+  },
+  "familyRemoveAction": "Remove from group",
+  "@familyRemoveAction": {
+    "description": "key: family.remove.action"
+  },
+  "familyRemoveBody": "This member loses access and the items they shared are removed from the group.",
+  "@familyRemoveBody": {
+    "description": "key: family.remove.body"
+  },
+  "familyRemoveTitle": "Remove member?",
+  "@familyRemoveTitle": {
+    "description": "key: family.remove.title"
+  },
+  "familyRemoved": "Member removed.",
+  "@familyRemoved": {
+    "description": "key: family.removed"
+  },
+  "familyRoleAdmin": "Admin",
+  "@familyRoleAdmin": {
+    "description": "key: family.role.admin"
+  },
+  "familyRoleMember": "Member",
+  "@familyRoleMember": {
+    "description": "key: family.role.member"
+  },
+  "familyRoleOwner": "Owner",
+  "@familyRoleOwner": {
+    "description": "key: family.role.owner"
+  },
+  "familyRoleViewer": "Viewer",
+  "@familyRoleViewer": {
+    "description": "key: family.role.viewer"
+  },
+  "familyTransferAction": "Transfer ownership",
+  "@familyTransferAction": {
+    "description": "key: family.transfer.action"
+  },
+  "familyTransferBody": "This member becomes the group owner; you become an admin.",
+  "@familyTransferBody": {
+    "description": "key: family.transfer.body"
+  },
+  "familyTransferTitle": "Transfer ownership?",
+  "@familyTransferTitle": {
+    "description": "key: family.transfer.title"
+  },
+  "familyYou": "You",
+  "@familyYou": {
+    "description": "key: family.you"
   },
   "featureAuthReset": "Reset password",
   "@featureAuthReset": {
@@ -3842,6 +4368,298 @@
       }
     }
   },
+  "pollAnonymous": "Anonymous voting",
+  "@pollAnonymous": {
+    "description": "key: poll.anonymous"
+  },
+  "pollAnonymousHelp": "When on, not even you can see who voted for what; only totals are shown.",
+  "@pollAnonymousHelp": {
+    "description": "key: poll.anonymous.help"
+  },
+  "pollAnonymousOn": "This poll is anonymous.",
+  "@pollAnonymousOn": {
+    "description": "key: poll.anonymous.on"
+  },
+  "pollClose": "End poll now",
+  "@pollClose": {
+    "description": "key: poll.close"
+  },
+  "pollClosed": "Poll ended",
+  "@pollClosed": {
+    "description": "key: poll.closed"
+  },
+  "pollCreate": "Start poll",
+  "@pollCreate": {
+    "description": "key: poll.create"
+  },
+  "pollCreated": "Poll started.",
+  "@pollCreated": {
+    "description": "key: poll.created"
+  },
+  "pollDays": "{n} days",
+  "@pollDays": {
+    "description": "key: poll.days",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "pollDelete": "Delete poll",
+  "@pollDelete": {
+    "description": "key: poll.delete"
+  },
+  "pollDeleteBody": "The poll and its results are permanently deleted.",
+  "@pollDeleteBody": {
+    "description": "key: poll.delete.body"
+  },
+  "pollDuration": "Duration",
+  "@pollDuration": {
+    "description": "key: poll.duration"
+  },
+  "pollErrorDuration": "Duration must be shorter than 14 days.",
+  "@pollErrorDuration": {
+    "description": "key: poll.error.duration"
+  },
+  "pollErrorInvitees": "Invite at least one person (up to 50).",
+  "@pollErrorInvitees": {
+    "description": "key: poll.error.invitees"
+  },
+  "pollErrorOptions": "Choose between 2 and 4 outfits.",
+  "@pollErrorOptions": {
+    "description": "key: poll.error.options"
+  },
+  "pollErrorTitle": "Enter a title (up to 120 characters).",
+  "@pollErrorTitle": {
+    "description": "key: poll.error.title"
+  },
+  "pollIntro": "Pick 2–4 of your outfits and let family members vote on which one to wear. Each person votes once.",
+  "@pollIntro": {
+    "description": "key: poll.intro"
+  },
+  "pollInvited": "Polls you’re invited to",
+  "@pollInvited": {
+    "description": "key: poll.invited"
+  },
+  "pollInvitedEmpty": "No polls have invited you.",
+  "@pollInvitedEmpty": {
+    "description": "key: poll.invited.empty"
+  },
+  "pollInvitees": "Who should vote?",
+  "@pollInvitees": {
+    "description": "key: poll.invitees"
+  },
+  "pollMine": "Your polls",
+  "@pollMine": {
+    "description": "key: poll.mine"
+  },
+  "pollMineEmpty": "You haven’t started a poll yet.",
+  "@pollMineEmpty": {
+    "description": "key: poll.mine.empty"
+  },
+  "pollNeedOutfits": "You need at least 2 saved outfits for a poll.",
+  "@pollNeedOutfits": {
+    "description": "key: poll.need_outfits"
+  },
+  "pollNew": "New poll",
+  "@pollNew": {
+    "description": "key: poll.new"
+  },
+  "pollNoPeople": "No family members to invite. Add someone first in Profile > Family.",
+  "@pollNoPeople": {
+    "description": "key: poll.no_people"
+  },
+  "pollNoPhotos": "No photos are added to the poll; only the outfit and item names are shared.",
+  "@pollNoPhotos": {
+    "description": "key: poll.no_photos"
+  },
+  "pollOpenUntil": "Open until {time}",
+  "@pollOpenUntil": {
+    "description": "key: poll.open_until",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "pollPickOutfits": "Choose outfits (2–4)",
+  "@pollPickOutfits": {
+    "description": "key: poll.pick_outfits"
+  },
+  "pollResultsPending": "Results are calculated by the server when the poll ends.",
+  "@pollResultsPending": {
+    "description": "key: poll.results.pending"
+  },
+  "pollResultsTotal": "Total votes: {n}",
+  "@pollResultsTotal": {
+    "description": "key: poll.results.total",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "pollTitle": "Question",
+  "@pollTitle": {
+    "description": "key: poll.title"
+  },
+  "pollVote": "Vote for this",
+  "@pollVote": {
+    "description": "key: poll.vote"
+  },
+  "pollVoted": "Your vote was recorded.",
+  "@pollVoted": {
+    "description": "key: poll.voted"
+  },
+  "pollVotes": "{n} votes",
+  "@pollVotes": {
+    "description": "key: poll.votes",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "pollYourVote": "Your vote",
+  "@pollYourVote": {
+    "description": "key: poll.your_vote"
+  },
+  "premiumActivated": "Premium was verified by the server and is active.",
+  "@premiumActivated": {
+    "description": "key: premium.activated"
+  },
+  "premiumBuy": "Subscribe",
+  "@premiumBuy": {
+    "description": "key: premium.buy"
+  },
+  "premiumErrNetwork": "No connection; the purchase will be verified later.",
+  "@premiumErrNetwork": {
+    "description": "key: premium.err.network"
+  },
+  "premiumErrNotConfigured": "Subscription verification isn't set up on the server in this version.",
+  "@premiumErrNotConfigured": {
+    "description": "key: premium.err.not_configured"
+  },
+  "premiumErrOtherAccount": "This purchase is linked to another account.",
+  "@premiumErrOtherAccount": {
+    "description": "key: premium.err.other_account"
+  },
+  "premiumErrSignIn": "Sign in to purchase or restore.",
+  "@premiumErrSignIn": {
+    "description": "key: premium.err.sign_in"
+  },
+  "premiumErrStore": "The store transaction couldn't be completed.",
+  "@premiumErrStore": {
+    "description": "key: premium.err.store"
+  },
+  "premiumErrUnknownProduct": "This product isn't recognised.",
+  "@premiumErrUnknownProduct": {
+    "description": "key: premium.err.unknown_product"
+  },
+  "premiumErrVerify": "The purchase couldn't be verified; Premium wasn't turned on. The store will resend it.",
+  "@premiumErrVerify": {
+    "description": "key: premium.err.verify"
+  },
+  "premiumFreeForever": "Adding clothes and outfits, the calendar, basic stats, the shopping list and every on-device feature are free and unlimited.",
+  "@premiumFreeForever": {
+    "description": "key: premium.free_forever"
+  },
+  "premiumManage": "Manage / cancel subscription",
+  "@premiumManage": {
+    "description": "key: premium.manage"
+  },
+  "premiumNotActive": "The purchase was recorded but the subscription isn't active right now.",
+  "@premiumNotActive": {
+    "description": "key: premium.not_active"
+  },
+  "premiumNoteAdult": "Purchases are made only through an adult's account.",
+  "@premiumNoteAdult": {
+    "description": "key: premium.note.adult"
+  },
+  "premiumNoteData": "If Premium ends your data isn't deleted; you can still view and export it, only new paid actions stop.",
+  "@premiumNoteData": {
+    "description": "key: premium.note.data"
+  },
+  "premiumNoteNoAds": "There are no ads in the app.",
+  "@premiumNoteNoAds": {
+    "description": "key: premium.note.no_ads"
+  },
+  "premiumPending": "Your payment is pending. Premium won't turn on until the store confirms it.",
+  "@premiumPending": {
+    "description": "key: premium.pending"
+  },
+  "premiumRestore": "Restore purchases",
+  "@premiumRestore": {
+    "description": "key: premium.restore"
+  },
+  "premiumRestored": "Your subscription status was refreshed from the server.",
+  "@premiumRestored": {
+    "description": "key: premium.restored"
+  },
+  "premiumSignIn": "Subscribing needs an account. As a guest you can keep using every free feature.",
+  "@premiumSignIn": {
+    "description": "key: premium.sign_in"
+  },
+  "premiumStatusActive": "Premium is active",
+  "@premiumStatusActive": {
+    "description": "key: premium.status.active"
+  },
+  "premiumStatusFree": "Free plan",
+  "@premiumStatusFree": {
+    "description": "key: premium.status.free"
+  },
+  "premiumStoreTerms": "Price, trial period and renewal terms are shown by the store on the payment screen. You can cancel any time in the store.",
+  "@premiumStoreTerms": {
+    "description": "key: premium.store_terms"
+  },
+  "premiumStoreUnavailable": "Subscription products can't be loaded from the store right now or aren't configured in this version. No price is shown and nothing can be bought.",
+  "@premiumStoreUnavailable": {
+    "description": "key: premium.store_unavailable"
+  },
+  "premiumTableChat": "AI style chat",
+  "@premiumTableChat": {
+    "description": "key: premium.table.chat"
+  },
+  "premiumTableFree": "Free",
+  "@premiumTableFree": {
+    "description": "key: premium.table.free"
+  },
+  "premiumTableLimits": "{d}/day · {m}/month",
+  "@premiumTableLimits": {
+    "description": "key: premium.table.limits",
+    "placeholders": {
+      "d": {
+        "type": "Object"
+      },
+      "m": {
+        "type": "Object"
+      }
+    }
+  },
+  "premiumTableLocal": "On-device features",
+  "@premiumTableLocal": {
+    "description": "key: premium.table.local"
+  },
+  "premiumTableNote": "Server limits come from the server configuration and may change; your current remaining quota is shown in each feature.",
+  "@premiumTableNote": {
+    "description": "key: premium.table.note"
+  },
+  "premiumTablePremium": "Premium",
+  "@premiumTablePremium": {
+    "description": "key: premium.table.premium"
+  },
+  "premiumTableRecognition": "Server clothing recognition",
+  "@premiumTableRecognition": {
+    "description": "key: premium.table.recognition"
+  },
+  "premiumTableTryOn": "Virtual try-on",
+  "@premiumTableTryOn": {
+    "description": "key: premium.table.try_on"
+  },
+  "premiumTableUnlimitedLocal": "Free",
+  "@premiumTableUnlimitedLocal": {
+    "description": "key: premium.table.unlimited_local"
+  },
   "privacyAccountBody": "If you create an account, only identity data (email, verification status) is kept in the authentication service (Firebase Authentication). In guest mode nothing is sent to a server.",
   "@privacyAccountBody": {
     "description": "key: privacy.account.body"
@@ -4061,6 +4879,37 @@
   "profileTagVintage": "Vintage",
   "@profileTagVintage": {
     "description": "key: profile.tag.vintage"
+  },
+  "quotaDay": "{n} left today",
+  "@quotaDay": {
+    "description": "key: quota.day",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "quotaMonth": "{n} left this month",
+  "@quotaMonth": {
+    "description": "key: quota.month",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "quotaReset": "Renews: {date}",
+  "@quotaReset": {
+    "description": "key: quota.reset",
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "quotaUnknown": "Remaining quota not known yet",
+  "@quotaUnknown": {
+    "description": "key: quota.unknown"
   },
   "ruleAccessoryAdded": "An accessory that keeps the color harmony was added.",
   "@ruleAccessoryAdded": {
@@ -5528,6 +6377,137 @@
   "@swTotalPrice": {
     "description": "key: sw.total_price"
   },
+  "syncBytes": "Data sent from this device: {size}",
+  "@syncBytes": {
+    "description": "key: sync.bytes",
+    "placeholders": {
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncConflictApply": "Apply choices",
+  "@syncConflictApply": {
+    "description": "key: sync.conflict.apply"
+  },
+  "syncConflictCloud": "Cloud: {v}",
+  "@syncConflictCloud": {
+    "description": "key: sync.conflict.cloud",
+    "placeholders": {
+      "v": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncConflictDeleted": "Deletion (deleted on one device, changed on another)",
+  "@syncConflictDeleted": {
+    "description": "key: sync.conflict.deleted"
+  },
+  "syncConflictDevice": "This device: {v}",
+  "@syncConflictDevice": {
+    "description": "key: sync.conflict.device",
+    "placeholders": {
+      "v": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncConflictItem": "Conflict: {name}",
+  "@syncConflictItem": {
+    "description": "key: sync.conflict.item",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncConflictsTitle": "Conflicts waiting for your decision",
+  "@syncConflictsTitle": {
+    "description": "key: sync.conflicts.title"
+  },
+  "syncConsentBody": "If you turn this on, your clothing, outfit, calendar, list and preference data is backed up to your account and synced with your other devices. This data is not sent to AI or analytics. You can turn it off any time.",
+  "@syncConsentBody": {
+    "description": "key: sync.consent.body"
+  },
+  "syncConsentTitle": "Cloud backup",
+  "@syncConsentTitle": {
+    "description": "key: sync.consent.title"
+  },
+  "syncConsentToggle": "Back up and sync to my account",
+  "@syncConsentToggle": {
+    "description": "key: sync.consent.toggle"
+  },
+  "syncErrorWifiRequired": "Wi-Fi only is on and there’s no Wi-Fi connection right now.",
+  "@syncErrorWifiRequired": {
+    "description": "key: sync.error.wifi_required"
+  },
+  "syncGateNoConsent": "Turn on cloud backup consent first to sync.",
+  "@syncGateNoConsent": {
+    "description": "key: sync.gate.no_consent"
+  },
+  "syncLast": "Last sync: {time}",
+  "@syncLast": {
+    "description": "key: sync.last",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncNever": "Not synced yet.",
+  "@syncNever": {
+    "description": "key: sync.never"
+  },
+  "syncNoteFairUse": "Basic backup is free. If the fair-use limit is exceeded, your local data is not deleted; only new uploads stop.",
+  "@syncNoteFairUse": {
+    "description": "key: sync.note.fair_use"
+  },
+  "syncNoteOffKeepsLocal": "If you turn backup off, no new sync starts; the data on this device stays as it is.",
+  "@syncNoteOffKeepsLocal": {
+    "description": "key: sync.note.off_keeps_local"
+  },
+  "syncNotePhotos": "In this version, clothing photos stay on this device only; item details are backed up to the cloud.",
+  "@syncNotePhotos": {
+    "description": "key: sync.note.photos"
+  },
+  "syncNow": "Sync now",
+  "@syncNow": {
+    "description": "key: sync.now"
+  },
+  "syncQueue": "Pending: {pending} · Failed: {failed}",
+  "@syncQueue": {
+    "description": "key: sync.queue",
+    "placeholders": {
+      "failed": {
+        "type": "Object"
+      },
+      "pending": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncReport": "Last run: {pushed} sent, {pulled} received, {merged} merged, {conflicts} conflicts",
+  "@syncReport": {
+    "description": "key: sync.report",
+    "placeholders": {
+      "conflicts": {
+        "type": "Object"
+      },
+      "merged": {
+        "type": "Object"
+      },
+      "pulled": {
+        "type": "Object"
+      },
+      "pushed": {
+        "type": "Object"
+      }
+    }
+  },
+  "syncWifiOnly": "Sync on Wi-Fi only",
+  "@syncWifiOnly": {
+    "description": "key: sync.wifi_only"
+  },
   "tabHome": "Home",
   "@tabHome": {
     "description": "key: tab.home"
@@ -5912,6 +6892,167 @@
   "travelWind": "Wind expected",
   "@travelWind": {
     "description": "key: travel.wind"
+  },
+  "tryonCancel": "Cancel",
+  "@tryonCancel": {
+    "description": "key: tryon.cancel"
+  },
+  "tryonConsentDelete": "You can delete the input photo and the result at any time.",
+  "@tryonConsentDelete": {
+    "description": "key: tryon.consent.delete"
+  },
+  "tryonConsentTitle": "Allow photo upload for virtual try-on",
+  "@tryonConsentTitle": {
+    "description": "key: tryon.consent.title"
+  },
+  "tryonConsentTraining": "Your photo isn't used for model training or analytics.",
+  "@tryonConsentTraining": {
+    "description": "key: tryon.consent.training"
+  },
+  "tryonConsentUpload": "The photo you pick is uploaded only to your account's secure area and sent to the try-on provider.",
+  "@tryonConsentUpload": {
+    "description": "key: tryon.consent.upload"
+  },
+  "tryonCost": "Each try-on uses 1 try-on credit. If the job fails, times out or is cancelled, the credit is refunded.",
+  "@tryonCost": {
+    "description": "key: tryon.cost"
+  },
+  "tryonDelete": "Delete result",
+  "@tryonDelete": {
+    "description": "key: tryon.delete"
+  },
+  "tryonErrChild": "Virtual try-on is off for child profiles.",
+  "@tryonErrChild": {
+    "description": "key: tryon.err.child"
+  },
+  "tryonErrConsent": "Turn on the try-on permission first.",
+  "@tryonErrConsent": {
+    "description": "key: tryon.err.consent"
+  },
+  "tryonErrGarment": "This item wasn't found in your cloud backup. Turn on cloud backup and sync first.",
+  "@tryonErrGarment": {
+    "description": "key: tryon.err.garment"
+  },
+  "tryonErrGeneric": "The try-on couldn't start. No credit was used.",
+  "@tryonErrGeneric": {
+    "description": "key: tryon.err.generic"
+  },
+  "tryonErrNetwork": "No connection. No credit was used.",
+  "@tryonErrNetwork": {
+    "description": "key: tryon.err.network"
+  },
+  "tryonErrNotConfigured": "No try-on provider is set up in this version. No job was created, no credit was used and the uploaded photo was deleted.",
+  "@tryonErrNotConfigured": {
+    "description": "key: tryon.err.not_configured"
+  },
+  "tryonErrQuota": "Your try-on credits are used up.",
+  "@tryonErrQuota": {
+    "description": "key: tryon.err.quota"
+  },
+  "tryonErrSignIn": "Sign in to use virtual try-on.",
+  "@tryonErrSignIn": {
+    "description": "key: tryon.err.sign_in"
+  },
+  "tryonErrUpload": "The photo couldn't be uploaded. No credit was used.",
+  "@tryonErrUpload": {
+    "description": "key: tryon.err.upload"
+  },
+  "tryonFailedNote": "The job failed; your credit is refunded.",
+  "@tryonFailedNote": {
+    "description": "key: tryon.failed_note"
+  },
+  "tryonGarmentCloudNote": "The server only accepts your own items from your cloud backup.",
+  "@tryonGarmentCloudNote": {
+    "description": "key: tryon.garment.cloud_note"
+  },
+  "tryonGarmentPick": "Pick an item",
+  "@tryonGarmentPick": {
+    "description": "key: tryon.garment.pick"
+  },
+  "tryonGarmentTitle": "Item to try on",
+  "@tryonGarmentTitle": {
+    "description": "key: tryon.garment.title"
+  },
+  "tryonPhotoChange": "Change photo",
+  "@tryonPhotoChange": {
+    "description": "key: tryon.photo.change"
+  },
+  "tryonPhotoOwnConfirm": "This photo is of me; I'm not using someone else's photo without permission.",
+  "@tryonPhotoOwnConfirm": {
+    "description": "key: tryon.photo.own_confirm"
+  },
+  "tryonPhotoPick": "Pick your own photo",
+  "@tryonPhotoPick": {
+    "description": "key: tryon.photo.pick"
+  },
+  "tryonPhotoTitle": "Your photo",
+  "@tryonPhotoTitle": {
+    "description": "key: tryon.photo.title"
+  },
+  "tryonRefunded": "Your credit was refunded.",
+  "@tryonRefunded": {
+    "description": "key: tryon.refunded"
+  },
+  "tryonRetentionDays": "The photo and result are deleted automatically after {n} days.",
+  "@tryonRetentionDays": {
+    "description": "key: tryon.retention_days",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "tryonSignIn": "Virtual try-on needs an account.",
+  "@tryonSignIn": {
+    "description": "key: tryon.sign_in"
+  },
+  "tryonStart": "Start try-on",
+  "@tryonStart": {
+    "description": "key: tryon.start"
+  },
+  "tryonStatusCancelled": "Cancelled",
+  "@tryonStatusCancelled": {
+    "description": "key: tryon.status.cancelled"
+  },
+  "tryonStatusDone": "Ready",
+  "@tryonStatusDone": {
+    "description": "key: tryon.status.done"
+  },
+  "tryonStatusFailed": "Failed",
+  "@tryonStatusFailed": {
+    "description": "key: tryon.status.failed"
+  },
+  "tryonStatusQueued": "Queued",
+  "@tryonStatusQueued": {
+    "description": "key: tryon.status.queued"
+  },
+  "tryonStatusRunning": "Processing",
+  "@tryonStatusRunning": {
+    "description": "key: tryon.status.running"
+  },
+  "tryonStatusUnknown": "Status unknown",
+  "@tryonStatusUnknown": {
+    "description": "key: tryon.status.unknown"
+  },
+  "tryonWarnChild": "Body photos and virtual try-on are off for child profiles.",
+  "@tryonWarnChild": {
+    "description": "key: tryon.warn.child"
+  },
+  "tryonWarnNoScore": "No body, appearance or attractiveness score is produced.",
+  "@tryonWarnNoScore": {
+    "description": "key: tryon.warn.no_score"
+  },
+  "tryonWarnOwnPhoto": "Only use your own photo; don't upload someone else's photo without permission.",
+  "@tryonWarnOwnPhoto": {
+    "description": "key: tryon.warn.own_photo"
+  },
+  "tryonWarnRetention": "The uploaded photo and result are kept for a limited time, then deleted automatically; you can delete them earlier yourself.",
+  "@tryonWarnRetention": {
+    "description": "key: tryon.warn.retention"
+  },
+  "tryonWarnSimulation": "The result is a visual simulation, not a guarantee of real size or fit.",
+  "@tryonWarnSimulation": {
+    "description": "key: tryon.warn.simulation"
   },
   "wardrobeAddBatchHint": "Add several photos at once",
   "@wardrobeAddBatchHint": {

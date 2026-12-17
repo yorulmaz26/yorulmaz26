@@ -17,7 +17,7 @@ Play doğrulaması fonksiyonun varsayılan servis hesabıyla (ADC) yapılır.
 | `createTryOnJob`, `cancelTryOnJob`, `deleteTryOnResult` | callable | `unavailable: tryon_not_configured` (iş ve kota oluşmaz) |
 | `processTryOnJob` | Firestore tetikleyici | — |
 | `sweepTryOnJobs` | 15 dk zamanlanmış: takılan işler → `failed` + kota iadesi; süresi dolan sonuçlar silinir | — |
-| `weatherForecast` | callable, Open-Meteo (anahtarsız) | çalışır (bkz. lisans notu) |
+| `weatherForecast` | callable, Open-Meteo (anahtarsız) | `WEATHER_PROVIDER` varsayılan boş → `weather_not_configured`; ticari lisans alınınca `open-meteo` yapılır |
 | `createFamily`, `inviteMember`, `acceptInvitation`, `revokeInvitation`, `removeMember`, `transferOwnership`, `leaveFamily`, `setCoupleConsent` | callable | çalışır |
 | `closeExpiredPolls` (10 dk), `onPollClosed` | zamanlanmış / tetikleyici | çalışır |
 | `deleteAccount` | callable, son 5 dk içinde giriş zorunlu | çalışır |

@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'core/app_providers.dart';
 import 'core/auth/firebase_auth_service.dart';
+import 'core/cloud/cloud_backend.dart';
 import 'core/notifications/local_notifications.dart';
 import 'core/persistence/database_open.dart';
 import 'core/persistence/device_prefs.dart';
@@ -36,6 +37,7 @@ Future<void> main() async {
         appFilesDirProvider.overrideWithValue(filesDir),
         authServiceProvider.overrideWithValue(auth),
         localNotificationsProvider.overrideWithValue(notifications),
+        cloudBackendProvider.overrideWithValue(FirebaseCloudBackend.createIfInitialized()),
       ],
       child: const DolabimdaNeVarApp(),
     ),

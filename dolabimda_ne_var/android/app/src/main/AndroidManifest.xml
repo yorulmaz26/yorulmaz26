@@ -10,6 +10,16 @@
     <!-- Galeri erişimi İSTENMEZ: Android Photo Picker kullanılır.
          Kamera, sistem kamera uygulaması (intent) ile açılır; CAMERA izni gerekmez. -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Stil sohbetinde sesli istek: yalnız kullanıcı mikrofon düğmesine dokunduğunda
+         çalışma anında istenir; metin her zaman alternatiftir. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- speech_to_text: cihazdaki konuşma tanıma servisini bulmak için (Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:label="@string/app_name"

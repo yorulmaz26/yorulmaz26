@@ -42,10 +42,10 @@ void main() {
     expect(keys, homeToolOrder);
   });
 
-  testWidgets('Yakında aracı ComingSoonScreen açar', (t) async {
+  testWidgets('sağlayıcısı olmayan araç geçici kapalı durumunu açar (sanal deneme)', (t) async {
     await pumpFeatureApp(t);
     await tapKey(t, 'tool_outfits_try_on');
-    expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
+    expect(find.byKey(const Key('temporarily_unavailable')), findsOneWidget);
   });
 
   testWidgets('V2 aracı gerçek ekranı açar (valiz)', (t) async {

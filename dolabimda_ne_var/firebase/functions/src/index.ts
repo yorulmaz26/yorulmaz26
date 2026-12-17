@@ -7,6 +7,7 @@ export { weatherForecast } from './weather';
 export {
   createFamily, inviteMember, acceptInvitation, revokeInvitation, removeMember,
   transferOwnership, leaveFamily, setCoupleConsent,
+  listMyFamilies,
 } from './family';
 export { closeExpiredPolls, onPollClosed } from './polls';
 export { deleteAccount } from './account';

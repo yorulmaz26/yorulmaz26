@@ -23,7 +23,7 @@ test('all functions load and export', async () => {
   for (const name of ['verifyPurchase', 'restorePurchases', 'playRtdn', 'styleChat', 'createTryOnJob',
     'cancelTryOnJob', 'deleteTryOnResult', 'processTryOnJob', 'sweepTryOnJobs', 'weatherForecast',
     'createFamily', 'inviteMember', 'acceptInvitation', 'revokeInvitation', 'removeMember',
-    'transferOwnership', 'leaveFamily', 'setCoupleConsent', 'closeExpiredPolls', 'onPollClosed',
+    'transferOwnership', 'leaveFamily', 'setCoupleConsent', 'listMyFamilies', 'closeExpiredPolls', 'onPollClosed',
     'deleteAccount', 'refreshCapabilities', 'refreshCapabilitiesDaily']) {
     assert.ok((idx as Record<string, unknown>)[name], name);
   }

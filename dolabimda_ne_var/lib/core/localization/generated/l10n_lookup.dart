@@ -297,6 +297,53 @@ const Map<String, L10nGetter> l10nLookup = {
   'challenge.state.completed': _challengeStateCompleted,
   'challenge.state.expired': _challengeStateExpired,
   'challenge.state.failed': _challengeStateFailed,
+  'chat.bubble.local': _chatBubbleLocal,
+  'chat.clear.body': _chatClearBody,
+  'chat.clear.confirm': _chatClearConfirm,
+  'chat.clear.title': _chatClearTitle,
+  'chat.consent.not_sent': _chatConsentNotSent,
+  'chat.consent.sent': _chatConsentSent,
+  'chat.consent.title': _chatConsentTitle,
+  'chat.consent.training': _chatConsentTraining,
+  'chat.consent.voice': _chatConsentVoice,
+  'chat.dropped': _chatDropped,
+  'chat.fallback.invalid': _chatFallbackInvalid,
+  'chat.fallback.no_consent': _chatFallbackNoConsent,
+  'chat.fallback.not_configured': _chatFallbackNotConfigured,
+  'chat.fallback.offline': _chatFallbackOffline,
+  'chat.fallback.quota': _chatFallbackQuota,
+  'chat.fallback.rate': _chatFallbackRate,
+  'chat.fallback.signed_out': _chatFallbackSignedOut,
+  'chat.fallback.unavailable': _chatFallbackUnavailable,
+  'chat.hint': _chatHint,
+  'chat.listening': _chatListening,
+  'chat.local.empty': _chatLocalEmpty,
+  'chat.local.more': _chatLocalMore,
+  'chat.local_note': _chatLocalNote,
+  'chat.local.title': _chatLocalTitle,
+  'chat.mic.start': _chatMicStart,
+  'chat.mic.stop': _chatMicStop,
+  'chat.mic.unavailable': _chatMicUnavailable,
+  'chat.missing.badge': _chatMissingBadge,
+  'chat.missing.note': _chatMissingNote,
+  'chat.missing.title': _chatMissingTitle,
+  'chat.outfit': _chatOutfit,
+  'chat.send': _chatSend,
+  'chat.sign_in': _chatSignIn,
+  'cloud.error.already_member': _cloudErrorAlreadyMember,
+  'cloud.error.family_full': _cloudErrorFamilyFull,
+  'cloud.error.generic': _cloudErrorGeneric,
+  'cloud.error.invitation_expired': _cloudErrorInvitationExpired,
+  'cloud.error.invitation_invalid': _cloudErrorInvitationInvalid,
+  'cloud.error.not_allowed': _cloudErrorNotAllowed,
+  'cloud.error.not_configured': _cloudErrorNotConfigured,
+  'cloud.error.offline': _cloudErrorOffline,
+  'cloud.error.quota': _cloudErrorQuota,
+  'cloud.error.sign_in': _cloudErrorSignIn,
+  'cloud.error.too_many_families': _cloudErrorTooManyFamilies,
+  'cloud.error.transfer_first': _cloudErrorTransferFirst,
+  'cloud.need_account': _cloudNeedAccount,
+  'cloud.unavailable.title': _cloudUnavailableTitle,
   'color.beige': _colorBeige,
   'color.black': _colorBlack,
   'color.blue': _colorBlue,
@@ -401,6 +448,37 @@ const Map<String, L10nGetter> l10nLookup = {
   'common.undo': _commonUndo,
   'common.unknown': _commonUnknown,
   'common.yes': _commonYes,
+  'consent.off': _consentOff,
+  'consent.on': _consentOn,
+  'consent.revoke_note': _consentRevokeNote,
+  'consent.sign_in.action': _consentSignInAction,
+  'consent.sign_in.title': _consentSignInTitle,
+  'couple.create': _coupleCreate,
+  'couple.created': _coupleCreated,
+  'couple.intro': _coupleIntro,
+  'couple.invite.action': _coupleInviteAction,
+  'couple.invite.title': _coupleInviteTitle,
+  'couple.leave': _coupleLeave,
+  'couple.leave.body': _coupleLeaveBody,
+  'couple.my_consent': _coupleMyConsent,
+  'couple.my_consent.help': _coupleMyConsentHelp,
+  'couple.note.adults': _coupleNoteAdults,
+  'couple.note.revoke': _coupleNoteRevoke,
+  'couple.pair.mine': _couplePairMine,
+  'couple.pair.partner': _couplePairPartner,
+  'couple.partner_consent.no': _couplePartnerConsentNo,
+  'couple.partner_consent.yes': _couplePartnerConsentYes,
+  'couple.partner_shared': _couplePartnerShared,
+  'couple.share.empty': _coupleShareEmpty,
+  'couple.share.title': _coupleShareTitle,
+  'couple.share.what': _coupleShareWhat,
+  'couple.status.closed': _coupleStatusClosed,
+  'couple.status.open': _coupleStatusOpen,
+  'couple.suggest.action': _coupleSuggestAction,
+  'couple.suggest.none': _coupleSuggestNone,
+  'couple.suggest.title': _coupleSuggestTitle,
+  'couple.unnamed': _coupleUnnamed,
+  'couple.waiting_partner': _coupleWaitingPartner,
   'daily.alternatives': _dailyAlternatives,
   'daily.alternatives_note': _dailyAlternativesNote,
   'daily.dirty.message': _dailyDirtyMessage,
@@ -461,6 +539,47 @@ const Map<String, L10nGetter> l10nLookup = {
   'events.title': _eventsTitle,
   'events.wedding': _eventsWedding,
   'events.wedding.hint': _eventsWeddingHint,
+  'family.card.title': _familyCardTitle,
+  'family.children': _familyChildren,
+  'family.create': _familyCreate,
+  'family.created': _familyCreated,
+  'family.empty': _familyEmpty,
+  'family.invite.action': _familyInviteAction,
+  'family.invite.body': _familyInviteBody,
+  'family.invite.copy': _familyInviteCopy,
+  'family.invite.expires': _familyInviteExpires,
+  'family.invite.revoke': _familyInviteRevoke,
+  'family.invite.revoked': _familyInviteRevoked,
+  'family.invite.share': _familyInviteShare,
+  'family.invite.share_text': _familyInviteShareText,
+  'family.invite.title': _familyInviteTitle,
+  'family.invite.viewer': _familyInviteViewer,
+  'family.join.action': _familyJoinAction,
+  'family.join.field': _familyJoinField,
+  'family.join.hint': _familyJoinHint,
+  'family.join.title': _familyJoinTitle,
+  'family.joined': _familyJoined,
+  'family.label.title': _familyLabelTitle,
+  'family.leave': _familyLeave,
+  'family.leave.body': _familyLeaveBody,
+  'family.leave.delete_body': _familyLeaveDeleteBody,
+  'family.left': _familyLeft,
+  'family.member_anon': _familyMemberAnon,
+  'family.my_role': _familyMyRole,
+  'family.no_contacts': _familyNoContacts,
+  'family.ownership': _familyOwnership,
+  'family.remove.action': _familyRemoveAction,
+  'family.remove.body': _familyRemoveBody,
+  'family.remove.title': _familyRemoveTitle,
+  'family.removed': _familyRemoved,
+  'family.role.admin': _familyRoleAdmin,
+  'family.role.member': _familyRoleMember,
+  'family.role.owner': _familyRoleOwner,
+  'family.role.viewer': _familyRoleViewer,
+  'family.transfer.action': _familyTransferAction,
+  'family.transfer.body': _familyTransferBody,
+  'family.transfer.title': _familyTransferTitle,
+  'family.you': _familyYou,
   'feature.auth_reset': _featureAuthReset,
   'feature.auth_sign_in': _featureAuthSignIn,
   'feature.auth_sign_up': _featureAuthSignUp,
@@ -866,6 +985,72 @@ const Map<String, L10nGetter> l10nLookup = {
   'picker.empty': _pickerEmpty,
   'picker.max': _pickerMax,
   'picker.selected': _pickerSelected,
+  'poll.anonymous': _pollAnonymous,
+  'poll.anonymous.help': _pollAnonymousHelp,
+  'poll.anonymous.on': _pollAnonymousOn,
+  'poll.close': _pollClose,
+  'poll.closed': _pollClosed,
+  'poll.create': _pollCreate,
+  'poll.created': _pollCreated,
+  'poll.days': _pollDays,
+  'poll.delete': _pollDelete,
+  'poll.delete.body': _pollDeleteBody,
+  'poll.duration': _pollDuration,
+  'poll.error.duration': _pollErrorDuration,
+  'poll.error.invitees': _pollErrorInvitees,
+  'poll.error.options': _pollErrorOptions,
+  'poll.error.title': _pollErrorTitle,
+  'poll.intro': _pollIntro,
+  'poll.invited': _pollInvited,
+  'poll.invited.empty': _pollInvitedEmpty,
+  'poll.invitees': _pollInvitees,
+  'poll.mine': _pollMine,
+  'poll.mine.empty': _pollMineEmpty,
+  'poll.need_outfits': _pollNeedOutfits,
+  'poll.new': _pollNew,
+  'poll.no_people': _pollNoPeople,
+  'poll.no_photos': _pollNoPhotos,
+  'poll.open_until': _pollOpenUntil,
+  'poll.pick_outfits': _pollPickOutfits,
+  'poll.results.pending': _pollResultsPending,
+  'poll.results.total': _pollResultsTotal,
+  'poll.title': _pollTitle,
+  'poll.vote': _pollVote,
+  'poll.voted': _pollVoted,
+  'poll.votes': _pollVotes,
+  'poll.your_vote': _pollYourVote,
+  'premium.activated': _premiumActivated,
+  'premium.buy': _premiumBuy,
+  'premium.err.network': _premiumErrNetwork,
+  'premium.err.not_configured': _premiumErrNotConfigured,
+  'premium.err.other_account': _premiumErrOtherAccount,
+  'premium.err.sign_in': _premiumErrSignIn,
+  'premium.err.store': _premiumErrStore,
+  'premium.err.unknown_product': _premiumErrUnknownProduct,
+  'premium.err.verify': _premiumErrVerify,
+  'premium.free_forever': _premiumFreeForever,
+  'premium.manage': _premiumManage,
+  'premium.not_active': _premiumNotActive,
+  'premium.note.adult': _premiumNoteAdult,
+  'premium.note.data': _premiumNoteData,
+  'premium.note.no_ads': _premiumNoteNoAds,
+  'premium.pending': _premiumPending,
+  'premium.restore': _premiumRestore,
+  'premium.restored': _premiumRestored,
+  'premium.sign_in': _premiumSignIn,
+  'premium.status.active': _premiumStatusActive,
+  'premium.status.free': _premiumStatusFree,
+  'premium.store_terms': _premiumStoreTerms,
+  'premium.store_unavailable': _premiumStoreUnavailable,
+  'premium.table.chat': _premiumTableChat,
+  'premium.table.free': _premiumTableFree,
+  'premium.table.limits': _premiumTableLimits,
+  'premium.table.local': _premiumTableLocal,
+  'premium.table.note': _premiumTableNote,
+  'premium.table.premium': _premiumTablePremium,
+  'premium.table.recognition': _premiumTableRecognition,
+  'premium.table.try_on': _premiumTableTryOn,
+  'premium.table.unlimited_local': _premiumTableUnlimitedLocal,
   'privacy.account.body': _privacyAccountBody,
   'privacy.account.title': _privacyAccountTitle,
   'privacy.ai.body': _privacyAiBody,
@@ -921,6 +1106,10 @@ const Map<String, L10nGetter> l10nLookup = {
   'profile.tag.sporty': _profileTagSporty,
   'profile.tag.streetwear': _profileTagStreetwear,
   'profile.tag.vintage': _profileTagVintage,
+  'quota.day': _quotaDay,
+  'quota.month': _quotaMonth,
+  'quota.reset': _quotaReset,
+  'quota.unknown': _quotaUnknown,
   'rule.accessory.added': _ruleAccessoryAdded,
   'rule.already_saved': _ruleAlreadySaved,
   'rule.anchor': _ruleAnchor,
@@ -1247,6 +1436,27 @@ const Map<String, L10nGetter> l10nLookup = {
   'sw.size_unknown': _swSizeUnknown,
   'sw.tab.explore': _swTabExplore,
   'sw.total_price': _swTotalPrice,
+  'sync.bytes': _syncBytes,
+  'sync.conflict.apply': _syncConflictApply,
+  'sync.conflict.cloud': _syncConflictCloud,
+  'sync.conflict.deleted': _syncConflictDeleted,
+  'sync.conflict.device': _syncConflictDevice,
+  'sync.conflict.item': _syncConflictItem,
+  'sync.conflicts.title': _syncConflictsTitle,
+  'sync.consent.body': _syncConsentBody,
+  'sync.consent.title': _syncConsentTitle,
+  'sync.consent.toggle': _syncConsentToggle,
+  'sync.error.wifi_required': _syncErrorWifiRequired,
+  'sync.gate.no_consent': _syncGateNoConsent,
+  'sync.last': _syncLast,
+  'sync.never': _syncNever,
+  'sync.note.fair_use': _syncNoteFairUse,
+  'sync.note.off_keeps_local': _syncNoteOffKeepsLocal,
+  'sync.note.photos': _syncNotePhotos,
+  'sync.now': _syncNow,
+  'sync.queue': _syncQueue,
+  'sync.report': _syncReport,
+  'sync.wifi_only': _syncWifiOnly,
   'tab.home': _tabHome,
   'tab.outfits': _tabOutfits,
   'tab.profile': _tabProfile,
@@ -1324,6 +1534,45 @@ const Map<String, L10nGetter> l10nLookup = {
   'travel.weight_unknown': _travelWeightUnknown,
   'travel.weight.within': _travelWeightWithin,
   'travel.wind': _travelWind,
+  'tryon.cancel': _tryonCancel,
+  'tryon.consent.delete': _tryonConsentDelete,
+  'tryon.consent.title': _tryonConsentTitle,
+  'tryon.consent.training': _tryonConsentTraining,
+  'tryon.consent.upload': _tryonConsentUpload,
+  'tryon.cost': _tryonCost,
+  'tryon.delete': _tryonDelete,
+  'tryon.err.child': _tryonErrChild,
+  'tryon.err.consent': _tryonErrConsent,
+  'tryon.err.garment': _tryonErrGarment,
+  'tryon.err.generic': _tryonErrGeneric,
+  'tryon.err.network': _tryonErrNetwork,
+  'tryon.err.not_configured': _tryonErrNotConfigured,
+  'tryon.err.quota': _tryonErrQuota,
+  'tryon.err.sign_in': _tryonErrSignIn,
+  'tryon.err.upload': _tryonErrUpload,
+  'tryon.failed_note': _tryonFailedNote,
+  'tryon.garment.cloud_note': _tryonGarmentCloudNote,
+  'tryon.garment.pick': _tryonGarmentPick,
+  'tryon.garment.title': _tryonGarmentTitle,
+  'tryon.photo.change': _tryonPhotoChange,
+  'tryon.photo.own_confirm': _tryonPhotoOwnConfirm,
+  'tryon.photo.pick': _tryonPhotoPick,
+  'tryon.photo.title': _tryonPhotoTitle,
+  'tryon.refunded': _tryonRefunded,
+  'tryon.retention_days': _tryonRetentionDays,
+  'tryon.sign_in': _tryonSignIn,
+  'tryon.start': _tryonStart,
+  'tryon.status.cancelled': _tryonStatusCancelled,
+  'tryon.status.done': _tryonStatusDone,
+  'tryon.status.failed': _tryonStatusFailed,
+  'tryon.status.queued': _tryonStatusQueued,
+  'tryon.status.running': _tryonStatusRunning,
+  'tryon.status.unknown': _tryonStatusUnknown,
+  'tryon.warn.child': _tryonWarnChild,
+  'tryon.warn.no_score': _tryonWarnNoScore,
+  'tryon.warn.own_photo': _tryonWarnOwnPhoto,
+  'tryon.warn.retention': _tryonWarnRetention,
+  'tryon.warn.simulation': _tryonWarnSimulation,
   'wardrobe.add.batch_hint': _wardrobeAddBatchHint,
   'wardrobe.add.camera': _wardrobeAddCamera,
   'wardrobe.add.choose_source': _wardrobeAddChooseSource,
@@ -1776,6 +2025,53 @@ String _challengeStateActive(AppLocalizations l, Map<String, Object?> a) => l.ch
 String _challengeStateCompleted(AppLocalizations l, Map<String, Object?> a) => l.challengeStateCompleted;
 String _challengeStateExpired(AppLocalizations l, Map<String, Object?> a) => l.challengeStateExpired;
 String _challengeStateFailed(AppLocalizations l, Map<String, Object?> a) => l.challengeStateFailed;
+String _chatBubbleLocal(AppLocalizations l, Map<String, Object?> a) => l.chatBubbleLocal;
+String _chatClearBody(AppLocalizations l, Map<String, Object?> a) => l.chatClearBody;
+String _chatClearConfirm(AppLocalizations l, Map<String, Object?> a) => l.chatClearConfirm;
+String _chatClearTitle(AppLocalizations l, Map<String, Object?> a) => l.chatClearTitle;
+String _chatConsentNotSent(AppLocalizations l, Map<String, Object?> a) => l.chatConsentNotSent;
+String _chatConsentSent(AppLocalizations l, Map<String, Object?> a) => l.chatConsentSent;
+String _chatConsentTitle(AppLocalizations l, Map<String, Object?> a) => l.chatConsentTitle;
+String _chatConsentTraining(AppLocalizations l, Map<String, Object?> a) => l.chatConsentTraining;
+String _chatConsentVoice(AppLocalizations l, Map<String, Object?> a) => l.chatConsentVoice;
+String _chatDropped(AppLocalizations l, Map<String, Object?> a) => l.chatDropped(a['n'] ?? '');
+String _chatFallbackInvalid(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackInvalid;
+String _chatFallbackNoConsent(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackNoConsent;
+String _chatFallbackNotConfigured(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackNotConfigured;
+String _chatFallbackOffline(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackOffline;
+String _chatFallbackQuota(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackQuota;
+String _chatFallbackRate(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackRate;
+String _chatFallbackSignedOut(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackSignedOut;
+String _chatFallbackUnavailable(AppLocalizations l, Map<String, Object?> a) => l.chatFallbackUnavailable;
+String _chatHint(AppLocalizations l, Map<String, Object?> a) => l.chatHint;
+String _chatListening(AppLocalizations l, Map<String, Object?> a) => l.chatListening;
+String _chatLocalEmpty(AppLocalizations l, Map<String, Object?> a) => l.chatLocalEmpty;
+String _chatLocalMore(AppLocalizations l, Map<String, Object?> a) => l.chatLocalMore;
+String _chatLocalNote(AppLocalizations l, Map<String, Object?> a) => l.chatLocalNote;
+String _chatLocalTitle(AppLocalizations l, Map<String, Object?> a) => l.chatLocalTitle;
+String _chatMicStart(AppLocalizations l, Map<String, Object?> a) => l.chatMicStart;
+String _chatMicStop(AppLocalizations l, Map<String, Object?> a) => l.chatMicStop;
+String _chatMicUnavailable(AppLocalizations l, Map<String, Object?> a) => l.chatMicUnavailable;
+String _chatMissingBadge(AppLocalizations l, Map<String, Object?> a) => l.chatMissingBadge;
+String _chatMissingNote(AppLocalizations l, Map<String, Object?> a) => l.chatMissingNote;
+String _chatMissingTitle(AppLocalizations l, Map<String, Object?> a) => l.chatMissingTitle;
+String _chatOutfit(AppLocalizations l, Map<String, Object?> a) => l.chatOutfit(a['n'] ?? '');
+String _chatSend(AppLocalizations l, Map<String, Object?> a) => l.chatSend;
+String _chatSignIn(AppLocalizations l, Map<String, Object?> a) => l.chatSignIn;
+String _cloudErrorAlreadyMember(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorAlreadyMember;
+String _cloudErrorFamilyFull(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorFamilyFull;
+String _cloudErrorGeneric(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorGeneric;
+String _cloudErrorInvitationExpired(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorInvitationExpired;
+String _cloudErrorInvitationInvalid(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorInvitationInvalid;
+String _cloudErrorNotAllowed(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorNotAllowed;
+String _cloudErrorNotConfigured(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorNotConfigured;
+String _cloudErrorOffline(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorOffline;
+String _cloudErrorQuota(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorQuota;
+String _cloudErrorSignIn(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorSignIn;
+String _cloudErrorTooManyFamilies(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorTooManyFamilies;
+String _cloudErrorTransferFirst(AppLocalizations l, Map<String, Object?> a) => l.cloudErrorTransferFirst;
+String _cloudNeedAccount(AppLocalizations l, Map<String, Object?> a) => l.cloudNeedAccount;
+String _cloudUnavailableTitle(AppLocalizations l, Map<String, Object?> a) => l.cloudUnavailableTitle;
 String _colorBeige(AppLocalizations l, Map<String, Object?> a) => l.colorBeige;
 String _colorBlack(AppLocalizations l, Map<String, Object?> a) => l.colorBlack;
 String _colorBlue(AppLocalizations l, Map<String, Object?> a) => l.colorBlue;
@@ -1880,6 +2176,37 @@ String _commonToday(AppLocalizations l, Map<String, Object?> a) => l.commonToday
 String _commonUndo(AppLocalizations l, Map<String, Object?> a) => l.commonUndo;
 String _commonUnknown(AppLocalizations l, Map<String, Object?> a) => l.commonUnknown;
 String _commonYes(AppLocalizations l, Map<String, Object?> a) => l.commonYes;
+String _consentOff(AppLocalizations l, Map<String, Object?> a) => l.consentOff;
+String _consentOn(AppLocalizations l, Map<String, Object?> a) => l.consentOn;
+String _consentRevokeNote(AppLocalizations l, Map<String, Object?> a) => l.consentRevokeNote;
+String _consentSignInAction(AppLocalizations l, Map<String, Object?> a) => l.consentSignInAction;
+String _consentSignInTitle(AppLocalizations l, Map<String, Object?> a) => l.consentSignInTitle;
+String _coupleCreate(AppLocalizations l, Map<String, Object?> a) => l.coupleCreate;
+String _coupleCreated(AppLocalizations l, Map<String, Object?> a) => l.coupleCreated;
+String _coupleIntro(AppLocalizations l, Map<String, Object?> a) => l.coupleIntro;
+String _coupleInviteAction(AppLocalizations l, Map<String, Object?> a) => l.coupleInviteAction;
+String _coupleInviteTitle(AppLocalizations l, Map<String, Object?> a) => l.coupleInviteTitle;
+String _coupleLeave(AppLocalizations l, Map<String, Object?> a) => l.coupleLeave;
+String _coupleLeaveBody(AppLocalizations l, Map<String, Object?> a) => l.coupleLeaveBody;
+String _coupleMyConsent(AppLocalizations l, Map<String, Object?> a) => l.coupleMyConsent;
+String _coupleMyConsentHelp(AppLocalizations l, Map<String, Object?> a) => l.coupleMyConsentHelp;
+String _coupleNoteAdults(AppLocalizations l, Map<String, Object?> a) => l.coupleNoteAdults;
+String _coupleNoteRevoke(AppLocalizations l, Map<String, Object?> a) => l.coupleNoteRevoke;
+String _couplePairMine(AppLocalizations l, Map<String, Object?> a) => l.couplePairMine(a['items'] ?? '');
+String _couplePairPartner(AppLocalizations l, Map<String, Object?> a) => l.couplePairPartner(a['items'] ?? '');
+String _couplePartnerConsentNo(AppLocalizations l, Map<String, Object?> a) => l.couplePartnerConsentNo;
+String _couplePartnerConsentYes(AppLocalizations l, Map<String, Object?> a) => l.couplePartnerConsentYes;
+String _couplePartnerShared(AppLocalizations l, Map<String, Object?> a) => l.couplePartnerShared(a['n'] ?? '');
+String _coupleShareEmpty(AppLocalizations l, Map<String, Object?> a) => l.coupleShareEmpty;
+String _coupleShareTitle(AppLocalizations l, Map<String, Object?> a) => l.coupleShareTitle;
+String _coupleShareWhat(AppLocalizations l, Map<String, Object?> a) => l.coupleShareWhat;
+String _coupleStatusClosed(AppLocalizations l, Map<String, Object?> a) => l.coupleStatusClosed;
+String _coupleStatusOpen(AppLocalizations l, Map<String, Object?> a) => l.coupleStatusOpen;
+String _coupleSuggestAction(AppLocalizations l, Map<String, Object?> a) => l.coupleSuggestAction;
+String _coupleSuggestNone(AppLocalizations l, Map<String, Object?> a) => l.coupleSuggestNone;
+String _coupleSuggestTitle(AppLocalizations l, Map<String, Object?> a) => l.coupleSuggestTitle;
+String _coupleUnnamed(AppLocalizations l, Map<String, Object?> a) => l.coupleUnnamed;
+String _coupleWaitingPartner(AppLocalizations l, Map<String, Object?> a) => l.coupleWaitingPartner;
 String _dailyAlternatives(AppLocalizations l, Map<String, Object?> a) => l.dailyAlternatives;
 String _dailyAlternativesNote(AppLocalizations l, Map<String, Object?> a) => l.dailyAlternativesNote;
 String _dailyDirtyMessage(AppLocalizations l, Map<String, Object?> a) => l.dailyDirtyMessage;
@@ -1940,6 +2267,47 @@ String _eventsSchoolWorkHint(AppLocalizations l, Map<String, Object?> a) => l.ev
 String _eventsTitle(AppLocalizations l, Map<String, Object?> a) => l.eventsTitle;
 String _eventsWedding(AppLocalizations l, Map<String, Object?> a) => l.eventsWedding;
 String _eventsWeddingHint(AppLocalizations l, Map<String, Object?> a) => l.eventsWeddingHint;
+String _familyCardTitle(AppLocalizations l, Map<String, Object?> a) => l.familyCardTitle(a['n'] ?? '');
+String _familyChildren(AppLocalizations l, Map<String, Object?> a) => l.familyChildren;
+String _familyCreate(AppLocalizations l, Map<String, Object?> a) => l.familyCreate;
+String _familyCreated(AppLocalizations l, Map<String, Object?> a) => l.familyCreated;
+String _familyEmpty(AppLocalizations l, Map<String, Object?> a) => l.familyEmpty;
+String _familyInviteAction(AppLocalizations l, Map<String, Object?> a) => l.familyInviteAction;
+String _familyInviteBody(AppLocalizations l, Map<String, Object?> a) => l.familyInviteBody;
+String _familyInviteCopy(AppLocalizations l, Map<String, Object?> a) => l.familyInviteCopy;
+String _familyInviteExpires(AppLocalizations l, Map<String, Object?> a) => l.familyInviteExpires(a['time'] ?? '');
+String _familyInviteRevoke(AppLocalizations l, Map<String, Object?> a) => l.familyInviteRevoke;
+String _familyInviteRevoked(AppLocalizations l, Map<String, Object?> a) => l.familyInviteRevoked;
+String _familyInviteShare(AppLocalizations l, Map<String, Object?> a) => l.familyInviteShare;
+String _familyInviteShareText(AppLocalizations l, Map<String, Object?> a) => l.familyInviteShareText(a['link'] ?? '');
+String _familyInviteTitle(AppLocalizations l, Map<String, Object?> a) => l.familyInviteTitle;
+String _familyInviteViewer(AppLocalizations l, Map<String, Object?> a) => l.familyInviteViewer;
+String _familyJoinAction(AppLocalizations l, Map<String, Object?> a) => l.familyJoinAction;
+String _familyJoinField(AppLocalizations l, Map<String, Object?> a) => l.familyJoinField;
+String _familyJoinHint(AppLocalizations l, Map<String, Object?> a) => l.familyJoinHint;
+String _familyJoinTitle(AppLocalizations l, Map<String, Object?> a) => l.familyJoinTitle;
+String _familyJoined(AppLocalizations l, Map<String, Object?> a) => l.familyJoined;
+String _familyLabelTitle(AppLocalizations l, Map<String, Object?> a) => l.familyLabelTitle;
+String _familyLeave(AppLocalizations l, Map<String, Object?> a) => l.familyLeave;
+String _familyLeaveBody(AppLocalizations l, Map<String, Object?> a) => l.familyLeaveBody;
+String _familyLeaveDeleteBody(AppLocalizations l, Map<String, Object?> a) => l.familyLeaveDeleteBody;
+String _familyLeft(AppLocalizations l, Map<String, Object?> a) => l.familyLeft;
+String _familyMemberAnon(AppLocalizations l, Map<String, Object?> a) => l.familyMemberAnon(a['id'] ?? '');
+String _familyMyRole(AppLocalizations l, Map<String, Object?> a) => l.familyMyRole(a['role'] ?? '');
+String _familyNoContacts(AppLocalizations l, Map<String, Object?> a) => l.familyNoContacts;
+String _familyOwnership(AppLocalizations l, Map<String, Object?> a) => l.familyOwnership;
+String _familyRemoveAction(AppLocalizations l, Map<String, Object?> a) => l.familyRemoveAction;
+String _familyRemoveBody(AppLocalizations l, Map<String, Object?> a) => l.familyRemoveBody;
+String _familyRemoveTitle(AppLocalizations l, Map<String, Object?> a) => l.familyRemoveTitle;
+String _familyRemoved(AppLocalizations l, Map<String, Object?> a) => l.familyRemoved;
+String _familyRoleAdmin(AppLocalizations l, Map<String, Object?> a) => l.familyRoleAdmin;
+String _familyRoleMember(AppLocalizations l, Map<String, Object?> a) => l.familyRoleMember;
+String _familyRoleOwner(AppLocalizations l, Map<String, Object?> a) => l.familyRoleOwner;
+String _familyRoleViewer(AppLocalizations l, Map<String, Object?> a) => l.familyRoleViewer;
+String _familyTransferAction(AppLocalizations l, Map<String, Object?> a) => l.familyTransferAction;
+String _familyTransferBody(AppLocalizations l, Map<String, Object?> a) => l.familyTransferBody;
+String _familyTransferTitle(AppLocalizations l, Map<String, Object?> a) => l.familyTransferTitle;
+String _familyYou(AppLocalizations l, Map<String, Object?> a) => l.familyYou;
 String _featureAuthReset(AppLocalizations l, Map<String, Object?> a) => l.featureAuthReset;
 String _featureAuthSignIn(AppLocalizations l, Map<String, Object?> a) => l.featureAuthSignIn;
 String _featureAuthSignUp(AppLocalizations l, Map<String, Object?> a) => l.featureAuthSignUp;
@@ -2345,6 +2713,72 @@ String _permPhotosBody(AppLocalizations l, Map<String, Object?> a) => l.permPhot
 String _pickerEmpty(AppLocalizations l, Map<String, Object?> a) => l.pickerEmpty;
 String _pickerMax(AppLocalizations l, Map<String, Object?> a) => l.pickerMax(a['count'] ?? '');
 String _pickerSelected(AppLocalizations l, Map<String, Object?> a) => l.pickerSelected(a['count'] ?? '');
+String _pollAnonymous(AppLocalizations l, Map<String, Object?> a) => l.pollAnonymous;
+String _pollAnonymousHelp(AppLocalizations l, Map<String, Object?> a) => l.pollAnonymousHelp;
+String _pollAnonymousOn(AppLocalizations l, Map<String, Object?> a) => l.pollAnonymousOn;
+String _pollClose(AppLocalizations l, Map<String, Object?> a) => l.pollClose;
+String _pollClosed(AppLocalizations l, Map<String, Object?> a) => l.pollClosed;
+String _pollCreate(AppLocalizations l, Map<String, Object?> a) => l.pollCreate;
+String _pollCreated(AppLocalizations l, Map<String, Object?> a) => l.pollCreated;
+String _pollDays(AppLocalizations l, Map<String, Object?> a) => l.pollDays(a['n'] ?? '');
+String _pollDelete(AppLocalizations l, Map<String, Object?> a) => l.pollDelete;
+String _pollDeleteBody(AppLocalizations l, Map<String, Object?> a) => l.pollDeleteBody;
+String _pollDuration(AppLocalizations l, Map<String, Object?> a) => l.pollDuration;
+String _pollErrorDuration(AppLocalizations l, Map<String, Object?> a) => l.pollErrorDuration;
+String _pollErrorInvitees(AppLocalizations l, Map<String, Object?> a) => l.pollErrorInvitees;
+String _pollErrorOptions(AppLocalizations l, Map<String, Object?> a) => l.pollErrorOptions;
+String _pollErrorTitle(AppLocalizations l, Map<String, Object?> a) => l.pollErrorTitle;
+String _pollIntro(AppLocalizations l, Map<String, Object?> a) => l.pollIntro;
+String _pollInvited(AppLocalizations l, Map<String, Object?> a) => l.pollInvited;
+String _pollInvitedEmpty(AppLocalizations l, Map<String, Object?> a) => l.pollInvitedEmpty;
+String _pollInvitees(AppLocalizations l, Map<String, Object?> a) => l.pollInvitees;
+String _pollMine(AppLocalizations l, Map<String, Object?> a) => l.pollMine;
+String _pollMineEmpty(AppLocalizations l, Map<String, Object?> a) => l.pollMineEmpty;
+String _pollNeedOutfits(AppLocalizations l, Map<String, Object?> a) => l.pollNeedOutfits;
+String _pollNew(AppLocalizations l, Map<String, Object?> a) => l.pollNew;
+String _pollNoPeople(AppLocalizations l, Map<String, Object?> a) => l.pollNoPeople;
+String _pollNoPhotos(AppLocalizations l, Map<String, Object?> a) => l.pollNoPhotos;
+String _pollOpenUntil(AppLocalizations l, Map<String, Object?> a) => l.pollOpenUntil(a['time'] ?? '');
+String _pollPickOutfits(AppLocalizations l, Map<String, Object?> a) => l.pollPickOutfits;
+String _pollResultsPending(AppLocalizations l, Map<String, Object?> a) => l.pollResultsPending;
+String _pollResultsTotal(AppLocalizations l, Map<String, Object?> a) => l.pollResultsTotal(a['n'] ?? '');
+String _pollTitle(AppLocalizations l, Map<String, Object?> a) => l.pollTitle;
+String _pollVote(AppLocalizations l, Map<String, Object?> a) => l.pollVote;
+String _pollVoted(AppLocalizations l, Map<String, Object?> a) => l.pollVoted;
+String _pollVotes(AppLocalizations l, Map<String, Object?> a) => l.pollVotes(a['n'] ?? '');
+String _pollYourVote(AppLocalizations l, Map<String, Object?> a) => l.pollYourVote;
+String _premiumActivated(AppLocalizations l, Map<String, Object?> a) => l.premiumActivated;
+String _premiumBuy(AppLocalizations l, Map<String, Object?> a) => l.premiumBuy;
+String _premiumErrNetwork(AppLocalizations l, Map<String, Object?> a) => l.premiumErrNetwork;
+String _premiumErrNotConfigured(AppLocalizations l, Map<String, Object?> a) => l.premiumErrNotConfigured;
+String _premiumErrOtherAccount(AppLocalizations l, Map<String, Object?> a) => l.premiumErrOtherAccount;
+String _premiumErrSignIn(AppLocalizations l, Map<String, Object?> a) => l.premiumErrSignIn;
+String _premiumErrStore(AppLocalizations l, Map<String, Object?> a) => l.premiumErrStore;
+String _premiumErrUnknownProduct(AppLocalizations l, Map<String, Object?> a) => l.premiumErrUnknownProduct;
+String _premiumErrVerify(AppLocalizations l, Map<String, Object?> a) => l.premiumErrVerify;
+String _premiumFreeForever(AppLocalizations l, Map<String, Object?> a) => l.premiumFreeForever;
+String _premiumManage(AppLocalizations l, Map<String, Object?> a) => l.premiumManage;
+String _premiumNotActive(AppLocalizations l, Map<String, Object?> a) => l.premiumNotActive;
+String _premiumNoteAdult(AppLocalizations l, Map<String, Object?> a) => l.premiumNoteAdult;
+String _premiumNoteData(AppLocalizations l, Map<String, Object?> a) => l.premiumNoteData;
+String _premiumNoteNoAds(AppLocalizations l, Map<String, Object?> a) => l.premiumNoteNoAds;
+String _premiumPending(AppLocalizations l, Map<String, Object?> a) => l.premiumPending;
+String _premiumRestore(AppLocalizations l, Map<String, Object?> a) => l.premiumRestore;
+String _premiumRestored(AppLocalizations l, Map<String, Object?> a) => l.premiumRestored;
+String _premiumSignIn(AppLocalizations l, Map<String, Object?> a) => l.premiumSignIn;
+String _premiumStatusActive(AppLocalizations l, Map<String, Object?> a) => l.premiumStatusActive;
+String _premiumStatusFree(AppLocalizations l, Map<String, Object?> a) => l.premiumStatusFree;
+String _premiumStoreTerms(AppLocalizations l, Map<String, Object?> a) => l.premiumStoreTerms;
+String _premiumStoreUnavailable(AppLocalizations l, Map<String, Object?> a) => l.premiumStoreUnavailable;
+String _premiumTableChat(AppLocalizations l, Map<String, Object?> a) => l.premiumTableChat;
+String _premiumTableFree(AppLocalizations l, Map<String, Object?> a) => l.premiumTableFree;
+String _premiumTableLimits(AppLocalizations l, Map<String, Object?> a) => l.premiumTableLimits(a['d'] ?? '', a['m'] ?? '');
+String _premiumTableLocal(AppLocalizations l, Map<String, Object?> a) => l.premiumTableLocal;
+String _premiumTableNote(AppLocalizations l, Map<String, Object?> a) => l.premiumTableNote;
+String _premiumTablePremium(AppLocalizations l, Map<String, Object?> a) => l.premiumTablePremium;
+String _premiumTableRecognition(AppLocalizations l, Map<String, Object?> a) => l.premiumTableRecognition;
+String _premiumTableTryOn(AppLocalizations l, Map<String, Object?> a) => l.premiumTableTryOn;
+String _premiumTableUnlimitedLocal(AppLocalizations l, Map<String, Object?> a) => l.premiumTableUnlimitedLocal;
 String _privacyAccountBody(AppLocalizations l, Map<String, Object?> a) => l.privacyAccountBody;
 String _privacyAccountTitle(AppLocalizations l, Map<String, Object?> a) => l.privacyAccountTitle;
 String _privacyAiBody(AppLocalizations l, Map<String, Object?> a) => l.privacyAiBody;
@@ -2400,6 +2834,10 @@ String _profileTagRomantic(AppLocalizations l, Map<String, Object?> a) => l.prof
 String _profileTagSporty(AppLocalizations l, Map<String, Object?> a) => l.profileTagSporty;
 String _profileTagStreetwear(AppLocalizations l, Map<String, Object?> a) => l.profileTagStreetwear;
 String _profileTagVintage(AppLocalizations l, Map<String, Object?> a) => l.profileTagVintage;
+String _quotaDay(AppLocalizations l, Map<String, Object?> a) => l.quotaDay(a['n'] ?? '');
+String _quotaMonth(AppLocalizations l, Map<String, Object?> a) => l.quotaMonth(a['n'] ?? '');
+String _quotaReset(AppLocalizations l, Map<String, Object?> a) => l.quotaReset(a['date'] ?? '');
+String _quotaUnknown(AppLocalizations l, Map<String, Object?> a) => l.quotaUnknown;
 String _ruleAccessoryAdded(AppLocalizations l, Map<String, Object?> a) => l.ruleAccessoryAdded;
 String _ruleAlreadySaved(AppLocalizations l, Map<String, Object?> a) => l.ruleAlreadySaved;
 String _ruleAnchor(AppLocalizations l, Map<String, Object?> a) => l.ruleAnchor;
@@ -2726,6 +3164,27 @@ String _swShare(AppLocalizations l, Map<String, Object?> a) => l.swShare;
 String _swSizeUnknown(AppLocalizations l, Map<String, Object?> a) => l.swSizeUnknown;
 String _swTabExplore(AppLocalizations l, Map<String, Object?> a) => l.swTabExplore;
 String _swTotalPrice(AppLocalizations l, Map<String, Object?> a) => l.swTotalPrice;
+String _syncBytes(AppLocalizations l, Map<String, Object?> a) => l.syncBytes(a['size'] ?? '');
+String _syncConflictApply(AppLocalizations l, Map<String, Object?> a) => l.syncConflictApply;
+String _syncConflictCloud(AppLocalizations l, Map<String, Object?> a) => l.syncConflictCloud(a['v'] ?? '');
+String _syncConflictDeleted(AppLocalizations l, Map<String, Object?> a) => l.syncConflictDeleted;
+String _syncConflictDevice(AppLocalizations l, Map<String, Object?> a) => l.syncConflictDevice(a['v'] ?? '');
+String _syncConflictItem(AppLocalizations l, Map<String, Object?> a) => l.syncConflictItem(a['name'] ?? '');
+String _syncConflictsTitle(AppLocalizations l, Map<String, Object?> a) => l.syncConflictsTitle;
+String _syncConsentBody(AppLocalizations l, Map<String, Object?> a) => l.syncConsentBody;
+String _syncConsentTitle(AppLocalizations l, Map<String, Object?> a) => l.syncConsentTitle;
+String _syncConsentToggle(AppLocalizations l, Map<String, Object?> a) => l.syncConsentToggle;
+String _syncErrorWifiRequired(AppLocalizations l, Map<String, Object?> a) => l.syncErrorWifiRequired;
+String _syncGateNoConsent(AppLocalizations l, Map<String, Object?> a) => l.syncGateNoConsent;
+String _syncLast(AppLocalizations l, Map<String, Object?> a) => l.syncLast(a['time'] ?? '');
+String _syncNever(AppLocalizations l, Map<String, Object?> a) => l.syncNever;
+String _syncNoteFairUse(AppLocalizations l, Map<String, Object?> a) => l.syncNoteFairUse;
+String _syncNoteOffKeepsLocal(AppLocalizations l, Map<String, Object?> a) => l.syncNoteOffKeepsLocal;
+String _syncNotePhotos(AppLocalizations l, Map<String, Object?> a) => l.syncNotePhotos;
+String _syncNow(AppLocalizations l, Map<String, Object?> a) => l.syncNow;
+String _syncQueue(AppLocalizations l, Map<String, Object?> a) => l.syncQueue(a['failed'] ?? '', a['pending'] ?? '');
+String _syncReport(AppLocalizations l, Map<String, Object?> a) => l.syncReport(a['conflicts'] ?? '', a['merged'] ?? '', a['pulled'] ?? '', a['pushed'] ?? '');
+String _syncWifiOnly(AppLocalizations l, Map<String, Object?> a) => l.syncWifiOnly;
 String _tabHome(AppLocalizations l, Map<String, Object?> a) => l.tabHome;
 String _tabOutfits(AppLocalizations l, Map<String, Object?> a) => l.tabOutfits;
 String _tabProfile(AppLocalizations l, Map<String, Object?> a) => l.tabProfile;
@@ -2803,6 +3262,45 @@ String _travelWeightUncertain(AppLocalizations l, Map<String, Object?> a) => l.t
 String _travelWeightUnknown(AppLocalizations l, Map<String, Object?> a) => l.travelWeightUnknown;
 String _travelWeightWithin(AppLocalizations l, Map<String, Object?> a) => l.travelWeightWithin(a['limit'] ?? '');
 String _travelWind(AppLocalizations l, Map<String, Object?> a) => l.travelWind;
+String _tryonCancel(AppLocalizations l, Map<String, Object?> a) => l.tryonCancel;
+String _tryonConsentDelete(AppLocalizations l, Map<String, Object?> a) => l.tryonConsentDelete;
+String _tryonConsentTitle(AppLocalizations l, Map<String, Object?> a) => l.tryonConsentTitle;
+String _tryonConsentTraining(AppLocalizations l, Map<String, Object?> a) => l.tryonConsentTraining;
+String _tryonConsentUpload(AppLocalizations l, Map<String, Object?> a) => l.tryonConsentUpload;
+String _tryonCost(AppLocalizations l, Map<String, Object?> a) => l.tryonCost;
+String _tryonDelete(AppLocalizations l, Map<String, Object?> a) => l.tryonDelete;
+String _tryonErrChild(AppLocalizations l, Map<String, Object?> a) => l.tryonErrChild;
+String _tryonErrConsent(AppLocalizations l, Map<String, Object?> a) => l.tryonErrConsent;
+String _tryonErrGarment(AppLocalizations l, Map<String, Object?> a) => l.tryonErrGarment;
+String _tryonErrGeneric(AppLocalizations l, Map<String, Object?> a) => l.tryonErrGeneric;
+String _tryonErrNetwork(AppLocalizations l, Map<String, Object?> a) => l.tryonErrNetwork;
+String _tryonErrNotConfigured(AppLocalizations l, Map<String, Object?> a) => l.tryonErrNotConfigured;
+String _tryonErrQuota(AppLocalizations l, Map<String, Object?> a) => l.tryonErrQuota;
+String _tryonErrSignIn(AppLocalizations l, Map<String, Object?> a) => l.tryonErrSignIn;
+String _tryonErrUpload(AppLocalizations l, Map<String, Object?> a) => l.tryonErrUpload;
+String _tryonFailedNote(AppLocalizations l, Map<String, Object?> a) => l.tryonFailedNote;
+String _tryonGarmentCloudNote(AppLocalizations l, Map<String, Object?> a) => l.tryonGarmentCloudNote;
+String _tryonGarmentPick(AppLocalizations l, Map<String, Object?> a) => l.tryonGarmentPick;
+String _tryonGarmentTitle(AppLocalizations l, Map<String, Object?> a) => l.tryonGarmentTitle;
+String _tryonPhotoChange(AppLocalizations l, Map<String, Object?> a) => l.tryonPhotoChange;
+String _tryonPhotoOwnConfirm(AppLocalizations l, Map<String, Object?> a) => l.tryonPhotoOwnConfirm;
+String _tryonPhotoPick(AppLocalizations l, Map<String, Object?> a) => l.tryonPhotoPick;
+String _tryonPhotoTitle(AppLocalizations l, Map<String, Object?> a) => l.tryonPhotoTitle;
+String _tryonRefunded(AppLocalizations l, Map<String, Object?> a) => l.tryonRefunded;
+String _tryonRetentionDays(AppLocalizations l, Map<String, Object?> a) => l.tryonRetentionDays(a['n'] ?? '');
+String _tryonSignIn(AppLocalizations l, Map<String, Object?> a) => l.tryonSignIn;
+String _tryonStart(AppLocalizations l, Map<String, Object?> a) => l.tryonStart;
+String _tryonStatusCancelled(AppLocalizations l, Map<String, Object?> a) => l.tryonStatusCancelled;
+String _tryonStatusDone(AppLocalizations l, Map<String, Object?> a) => l.tryonStatusDone;
+String _tryonStatusFailed(AppLocalizations l, Map<String, Object?> a) => l.tryonStatusFailed;
+String _tryonStatusQueued(AppLocalizations l, Map<String, Object?> a) => l.tryonStatusQueued;
+String _tryonStatusRunning(AppLocalizations l, Map<String, Object?> a) => l.tryonStatusRunning;
+String _tryonStatusUnknown(AppLocalizations l, Map<String, Object?> a) => l.tryonStatusUnknown;
+String _tryonWarnChild(AppLocalizations l, Map<String, Object?> a) => l.tryonWarnChild;
+String _tryonWarnNoScore(AppLocalizations l, Map<String, Object?> a) => l.tryonWarnNoScore;
+String _tryonWarnOwnPhoto(AppLocalizations l, Map<String, Object?> a) => l.tryonWarnOwnPhoto;
+String _tryonWarnRetention(AppLocalizations l, Map<String, Object?> a) => l.tryonWarnRetention;
+String _tryonWarnSimulation(AppLocalizations l, Map<String, Object?> a) => l.tryonWarnSimulation;
 String _wardrobeAddBatchHint(AppLocalizations l, Map<String, Object?> a) => l.wardrobeAddBatchHint;
 String _wardrobeAddCamera(AppLocalizations l, Map<String, Object?> a) => l.wardrobeAddCamera;
 String _wardrobeAddChooseSource(AppLocalizations l, Map<String, Object?> a) => l.wardrobeAddChooseSource;

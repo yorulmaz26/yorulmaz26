@@ -65,14 +65,14 @@ void main() {
   testWidgets('kombinler ekranı: Yakında kartları ve boş durum', (t) async {
     final env = await startApp(t, location: '/outfits');
     expect(find.byKey(const Key('outfits_empty')), findsOneWidget);
-    // V2: Hissiyat artık çalışan ekran; Sanal Deneme sağlayıcı olmadan Yakında.
+    // V2: Hissiyat çalışan ekran; Sanal Deneme sağlayıcı olmadan geçici kapalı.
     await t.ensureVisible(find.byKey(const Key('feature_card_outfits_mood')));
     await settle(t);
     await t.tap(find.byKey(const Key('feature_card_outfits_mood')));
     await settle(t);
     expect(find.byKey(const Key('mood_list')), findsOneWidget);
     await navigate(t, '/outfits/try-on');
-    expect(find.byKey(const Key('coming_soon_screen')), findsOneWidget);
+    expect(find.byKey(const Key('temporarily_unavailable')), findsOneWidget);
     await stopApp(t, env);
   });
 

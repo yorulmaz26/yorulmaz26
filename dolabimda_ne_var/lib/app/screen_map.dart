@@ -1,8 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/ai_billing/presentation/ai_billing_screens.dart';
 import '../features/auth/presentation/auth_screens.dart';
 import '../features/calendar/presentation/calendar_screens.dart';
+import '../features/cloud/presentation/cloud_screens.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/notifications/presentation/notifications_screen.dart';
 import '../features/onboarding/presentation/onboarding_screens.dart';
@@ -79,4 +81,6 @@ final Map<String, ScreenBuilder> screenBuilders = {
   ...outfitsV2Screens,
   ...wardrobeV2Screens,
   ...toolsV2Screens,
+  ...cloudScreens,
+  ...aiBillingScreens,
 };

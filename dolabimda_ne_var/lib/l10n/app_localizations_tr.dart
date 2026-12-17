@@ -1002,6 +1002,176 @@ class AppLocalizationsTr extends AppLocalizations {
   String get challengeStateFailed => 'Tamamlanamadı';
 
   @override
+  String get chatBubbleLocal => 'Yerel öneri';
+
+  @override
+  String get chatClearBody =>
+      'Bu cihazdaki tüm sohbet geçmişi kalıcı olarak silinir.';
+
+  @override
+  String get chatClearConfirm => 'Sil';
+
+  @override
+  String get chatClearTitle => 'Sohbeti sil';
+
+  @override
+  String get chatConsentNotSent =>
+      'Gönderilmeyenler: fotoğraflar, notlar, fiyatlar, konum.';
+
+  @override
+  String get chatConsentSent =>
+      'Gönderilenler: isteğin ve kıyafetlerinin kimliği, kategorisi, rengi, mevsimi, deseni ve malzemesi.';
+
+  @override
+  String get chatConsentTitle => 'AI stil asistanına izin ver';
+
+  @override
+  String get chatConsentTraining =>
+      'Verilerin model eğitimi veya analitik için kullanılmaz.';
+
+  @override
+  String get chatConsentVoice =>
+      'Sesli istekte yalnız metne çevrilen ve senin onayladığın metin gönderilir; ses kaydı gönderilmez.';
+
+  @override
+  String chatDropped(Object n) {
+    return 'Dolabında bulunmayan $n parça önerisi gösterilmedi.';
+  }
+
+  @override
+  String get chatFallbackInvalid =>
+      'AI geçerli bir yanıt veremedi; hakkın kullanılmadı. Aşağıda cihazındaki öneri motorunun önerileri var.';
+
+  @override
+  String get chatFallbackNoConsent =>
+      'AI izni kapalı. Cihazındaki öneri motoru kullanıldı; hiçbir veri gönderilmedi.';
+
+  @override
+  String get chatFallbackNotConfigured =>
+      'AI stil asistanı bu sürümde sunucuda kurulu değil. Cihazındaki öneri motoru kullanıldı.';
+
+  @override
+  String get chatFallbackOffline =>
+      'Bağlantı yok. Cihazındaki öneri motoru kullanıldı.';
+
+  @override
+  String get chatFallbackQuota =>
+      'AI hakkın doldu. Yenilenme tarihine kadar cihazındaki öneri motoru kullanılır.';
+
+  @override
+  String get chatFallbackRate =>
+      'Çok hızlı istek gönderildi; biraz sonra tekrar dene. Şimdilik yerel öneriler:';
+
+  @override
+  String get chatFallbackSignedOut =>
+      'AI asistanı için hesapla giriş yapman gerekir. Cihazındaki öneri motoru kullanıldı.';
+
+  @override
+  String get chatFallbackUnavailable =>
+      'AI şu anda geçici olarak kullanılamıyor. Cihazındaki öneri motoru kullanıldı.';
+
+  @override
+  String get chatHint => 'Örn. yarın okulda siyah pantolonumla ne giysem?';
+
+  @override
+  String get chatListening =>
+      'Dinleniyor… Metni göndermeden önce düzenleyebilirsin';
+
+  @override
+  String get chatLocalEmpty => 'Öneri için dolabında yeterli temiz parça yok.';
+
+  @override
+  String get chatLocalMore => 'Gelişmiş öneride aç';
+
+  @override
+  String get chatLocalNote =>
+      'AI yalnız dolabındaki gerçek parçaları önerebilir. Dolabında olmayan öneriler ayrıca \"dolabında yok\" olarak gösterilir.';
+
+  @override
+  String get chatLocalTitle => 'Cihazındaki öneri motorundan';
+
+  @override
+  String get chatMicStart => 'Sesli istek';
+
+  @override
+  String get chatMicStop => 'Dinlemeyi durdur';
+
+  @override
+  String get chatMicUnavailable =>
+      'Mikrofon izni verilmedi veya cihazda konuşma tanıma yok. Yazarak devam edebilirsin.';
+
+  @override
+  String get chatMissingBadge => 'Dolabında yok';
+
+  @override
+  String get chatMissingNote => 'Bunlar yalnız öneridir; dolabında bulunmuyor.';
+
+  @override
+  String get chatMissingTitle => 'Dolabında olmayan öneriler';
+
+  @override
+  String chatOutfit(Object n) {
+    return 'Kombin $n';
+  }
+
+  @override
+  String get chatSend => 'Gönder';
+
+  @override
+  String get chatSignIn =>
+      'AI stil asistanı hesap gerektirir. Giriş yapmadan da cihazındaki öneri motorunu kullanabilirsin.';
+
+  @override
+  String get cloudErrorAlreadyMember => 'Bu ailede zaten üyesin.';
+
+  @override
+  String get cloudErrorFamilyFull => 'Bu grup dolu; yeni üye eklenemiyor.';
+
+  @override
+  String get cloudErrorGeneric =>
+      'Bir sorun oluştu. Lütfen daha sonra tekrar dene.';
+
+  @override
+  String get cloudErrorInvitationExpired =>
+      'Davetin süresi dolmuş. Yeni bir davet iste.';
+
+  @override
+  String get cloudErrorInvitationInvalid =>
+      'Davet geçersiz veya iptal edilmiş.';
+
+  @override
+  String get cloudErrorNotAllowed => 'Bu işlem için yetkin yok.';
+
+  @override
+  String get cloudErrorNotConfigured =>
+      'Bu bulut hizmeti şu anda kullanılamıyor: sunucu tarafında henüz kurulu değil.';
+
+  @override
+  String get cloudErrorOffline =>
+      'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.';
+
+  @override
+  String get cloudErrorQuota =>
+      'Kullanım sınırına ulaşıldı. Daha sonra tekrar dene.';
+
+  @override
+  String get cloudErrorSignIn => 'Bunun için hesabınla giriş yapmalısın.';
+
+  @override
+  String get cloudErrorTooManyFamilies => 'En fazla 3 grup oluşturabilirsin.';
+
+  @override
+  String get cloudErrorTransferFirst =>
+      'Ayrılmadan önce sahipliği başka bir üyeye devret.';
+
+  @override
+  String get cloudNeedAccount =>
+      'Bu özellik için hesabınla giriş yapmalısın. Misafir kullanımda verilerin yalnızca bu cihazda kalır.';
+
+  @override
+  String get cloudUnavailableTitle => 'Şu anda kullanılamıyor';
+
+  @override
   String get colorBeige => 'Bej';
 
   @override
@@ -1324,6 +1494,114 @@ class AppLocalizationsTr extends AppLocalizations {
   String get commonYes => 'Evet';
 
   @override
+  String get consentOff => 'Kapalı — hiçbir veri gönderilmez';
+
+  @override
+  String get consentOn => 'Açık';
+
+  @override
+  String get consentRevokeNote =>
+      'İznini istediğin zaman kapatabilirsin; kapatınca yeni işlem başlatılmaz.';
+
+  @override
+  String get consentSignInAction => 'Giriş yap';
+
+  @override
+  String get consentSignInTitle => 'Hesap gerekli';
+
+  @override
+  String get coupleCreate => 'Çift grubu oluştur';
+
+  @override
+  String get coupleCreated =>
+      'Çift grubu oluşturuldu. Şimdi partnerini davet et.';
+
+  @override
+  String get coupleIntro =>
+      'İki yetişkin, kendi seçtikleri parçaları paylaşarak renk ve tarz olarak uyumlu kombinler görebilir. Her ikinizin de ayrı onayı gerekir.';
+
+  @override
+  String get coupleInviteAction => 'Partnerini davet et';
+
+  @override
+  String get coupleInviteTitle => 'Partner daveti';
+
+  @override
+  String get coupleLeave => 'Çift grubundan ayrıl';
+
+  @override
+  String get coupleLeaveBody =>
+      'Ayrılırsan paylaşımın hemen kapanır ve paylaştığın parçalar silinir.';
+
+  @override
+  String get coupleMyConsent => 'Çift paylaşımına onay veriyorum';
+
+  @override
+  String get coupleMyConsentHelp =>
+      'Onayını geri çekersen paylaşım hemen kapanır ve paylaştığın parçalar silinir.';
+
+  @override
+  String get coupleNoteAdults =>
+      'Çift paylaşımı yalnızca iki yetişkin içindir.';
+
+  @override
+  String get coupleNoteRevoke =>
+      'Taraflardan biri onayını geri çekince ya da ayrılınca erişim anında kapanır.';
+
+  @override
+  String couplePairMine(Object items) {
+    return 'Sen: $items';
+  }
+
+  @override
+  String couplePairPartner(Object items) {
+    return 'Partnerin: $items';
+  }
+
+  @override
+  String get couplePartnerConsentNo => 'Partnerin henüz onay vermedi.';
+
+  @override
+  String get couplePartnerConsentYes => 'Partnerin onay verdi.';
+
+  @override
+  String couplePartnerShared(Object n) {
+    return 'Partnerinin paylaştığı parça: $n';
+  }
+
+  @override
+  String get coupleShareEmpty => 'Dolabında paylaşılabilecek parça yok.';
+
+  @override
+  String get coupleShareTitle => 'Paylaştığın parçalar';
+
+  @override
+  String get coupleShareWhat =>
+      'Yalnızca ad, tür, renk, mevsim ve kullanım alanı paylaşılır. Fotoğraf, fiyat, marka ve notlar paylaşılmaz.';
+
+  @override
+  String get coupleStatusClosed => 'Paylaşım kapalı: iki onay gerekiyor.';
+
+  @override
+  String get coupleStatusOpen => 'Paylaşım açık';
+
+  @override
+  String get coupleSuggestAction => 'Uyumlu kombin öner';
+
+  @override
+  String get coupleSuggestNone =>
+      'Paylaşılan parçalarla şu an uyumlu geçerli kombin çifti bulunamadı.';
+
+  @override
+  String get coupleSuggestTitle => 'Birlikte uyumlu kombinler';
+
+  @override
+  String get coupleUnnamed => 'Adsız parça';
+
+  @override
+  String get coupleWaitingPartner => 'Partnerinin katılması bekleniyor';
+
+  @override
   String get dailyAlternatives => 'Alternatifler';
 
   @override
@@ -1522,6 +1800,147 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get eventsWeddingHint =>
       'Resmi parçalar öne çıkar; spor ayakkabı, şort ve tişört elenir.';
+
+  @override
+  String familyCardTitle(Object n) {
+    return 'Aile gardırobu · $n üye';
+  }
+
+  @override
+  String get familyChildren =>
+      'Çocuk profilleri bu sürümde yok. Çocuklar için sosyal paylaşım, beden fotoğrafı ve sanal deneme hiçbir zaman açılmaz.';
+
+  @override
+  String get familyCreate => 'Aile grubu oluştur';
+
+  @override
+  String get familyCreated => 'Aile grubu oluşturuldu.';
+
+  @override
+  String get familyEmpty => 'Henüz bir aile grubunda değilsin.';
+
+  @override
+  String get familyInviteAction => 'Üye davet et';
+
+  @override
+  String get familyInviteBody =>
+      'Bu bağlantıyı yalnızca davet etmek istediğin kişiyle paylaş. Bağlantı 7 gün geçerlidir ve bir kez kullanılabilir.';
+
+  @override
+  String get familyInviteCopy => 'Kopyala';
+
+  @override
+  String familyInviteExpires(Object time) {
+    return 'Son geçerlilik: $time';
+  }
+
+  @override
+  String get familyInviteRevoke => 'Daveti iptal et';
+
+  @override
+  String get familyInviteRevoked => 'Davet iptal edildi.';
+
+  @override
+  String get familyInviteShare => 'Paylaş';
+
+  @override
+  String familyInviteShareText(Object link) {
+    return 'ClosetNexa davetim: $link';
+  }
+
+  @override
+  String get familyInviteTitle => 'Davet bağlantısı';
+
+  @override
+  String get familyInviteViewer => 'Görüntüleyici davet et';
+
+  @override
+  String get familyJoinAction => 'Katıl';
+
+  @override
+  String get familyJoinField => 'Davet bağlantısı veya kodu';
+
+  @override
+  String get familyJoinHint => 'Sana gönderilen bağlantıyı yapıştır';
+
+  @override
+  String get familyJoinTitle => 'Davetle katıl';
+
+  @override
+  String get familyJoined => 'Gruba katıldın.';
+
+  @override
+  String get familyLabelTitle => 'Bu cihazda gösterilecek ad';
+
+  @override
+  String get familyLeave => 'Gruptan ayrıl';
+
+  @override
+  String get familyLeaveBody =>
+      'Gruptan ayrılırsan paylaştığın parçalar gruptan kaldırılır. Kendi dolabın sende kalır.';
+
+  @override
+  String get familyLeaveDeleteBody =>
+      'Gruptaki tek kişi sensin; ayrılırsan grup ve paylaşımları silinir.';
+
+  @override
+  String get familyLeft => 'Gruptan ayrıldın.';
+
+  @override
+  String familyMemberAnon(Object id) {
+    return 'Üye $id';
+  }
+
+  @override
+  String familyMyRole(Object role) {
+    return 'Rolün: $role';
+  }
+
+  @override
+  String get familyNoContacts =>
+      'Rehberine erişilmez; davet yalnızca senin paylaştığın bağlantıyla yapılır.';
+
+  @override
+  String get familyOwnership =>
+      'Her üyenin dolabı kendisine aittir. Gruba yalnızca senin seçtiğin parçalar paylaşılır; erişim kaldırıldığında paylaşımlar silinir.';
+
+  @override
+  String get familyRemoveAction => 'Gruptan çıkar';
+
+  @override
+  String get familyRemoveBody =>
+      'Bu üyenin erişimi kaldırılır ve paylaştığı parçalar gruptan silinir.';
+
+  @override
+  String get familyRemoveTitle => 'Üyeyi çıkar?';
+
+  @override
+  String get familyRemoved => 'Üye çıkarıldı.';
+
+  @override
+  String get familyRoleAdmin => 'Yönetici';
+
+  @override
+  String get familyRoleMember => 'Üye';
+
+  @override
+  String get familyRoleOwner => 'Sahip';
+
+  @override
+  String get familyRoleViewer => 'Görüntüleyici';
+
+  @override
+  String get familyTransferAction => 'Sahipliği devret';
+
+  @override
+  String get familyTransferBody =>
+      'Bu üye grubun sahibi olur; sen yönetici olursun.';
+
+  @override
+  String get familyTransferTitle => 'Sahipliği devret?';
+
+  @override
+  String get familyYou => 'Sen';
 
   @override
   String get featureAuthReset => 'Parola sıfırlama';
@@ -2906,6 +3325,233 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get pollAnonymous => 'Anonim oylama';
+
+  @override
+  String get pollAnonymousHelp =>
+      'Açıksa kimin neye oy verdiğini sen de göremezsin; yalnızca toplamlar görünür.';
+
+  @override
+  String get pollAnonymousOn => 'Bu oylama anonimdir.';
+
+  @override
+  String get pollClose => 'Oylamayı şimdi bitir';
+
+  @override
+  String get pollClosed => 'Oylama bitti';
+
+  @override
+  String get pollCreate => 'Oylamayı başlat';
+
+  @override
+  String get pollCreated => 'Oylama başlatıldı.';
+
+  @override
+  String pollDays(Object n) {
+    return '$n gün';
+  }
+
+  @override
+  String get pollDelete => 'Oylamayı sil';
+
+  @override
+  String get pollDeleteBody => 'Oylama ve sonuçları kalıcı olarak silinir.';
+
+  @override
+  String get pollDuration => 'Süre';
+
+  @override
+  String get pollErrorDuration => 'Süre 14 günden kısa olmalı.';
+
+  @override
+  String get pollErrorInvitees => 'En az bir kişi davet et (en fazla 50).';
+
+  @override
+  String get pollErrorOptions => '2 ile 4 arasında kombin seç.';
+
+  @override
+  String get pollErrorTitle => 'Bir başlık yaz (en fazla 120 karakter).';
+
+  @override
+  String get pollIntro =>
+      'Kombinlerinden 2–4 tanesini seç, aile üyelerin hangisini giymen gerektiğine oy versin. Her kişi bir kez oy verir.';
+
+  @override
+  String get pollInvited => 'Davet edildiğin oylamalar';
+
+  @override
+  String get pollInvitedEmpty => 'Seni davet eden bir oylama yok.';
+
+  @override
+  String get pollInvitees => 'Kimler oy versin?';
+
+  @override
+  String get pollMine => 'Oylamaların';
+
+  @override
+  String get pollMineEmpty => 'Henüz oylama başlatmadın.';
+
+  @override
+  String get pollNeedOutfits => 'Oylama için en az 2 kayıtlı kombinin olmalı.';
+
+  @override
+  String get pollNew => 'Yeni oylama';
+
+  @override
+  String get pollNoPeople =>
+      'Davet edebileceğin aile üyesi yok. Önce Profil > Aile bölümünden birini ekle.';
+
+  @override
+  String get pollNoPhotos =>
+      'Oylamaya fotoğraf eklenmez; yalnızca kombin adı ve parça adları paylaşılır.';
+
+  @override
+  String pollOpenUntil(Object time) {
+    return '$time tarihine kadar açık';
+  }
+
+  @override
+  String get pollPickOutfits => 'Kombinleri seç (2–4)';
+
+  @override
+  String get pollResultsPending =>
+      'Sonuçlar oylama bitince sunucu tarafından hesaplanır.';
+
+  @override
+  String pollResultsTotal(Object n) {
+    return 'Toplam oy: $n';
+  }
+
+  @override
+  String get pollTitle => 'Soru';
+
+  @override
+  String get pollVote => 'Buna oy ver';
+
+  @override
+  String get pollVoted => 'Oyun kaydedildi.';
+
+  @override
+  String pollVotes(Object n) {
+    return '$n oy';
+  }
+
+  @override
+  String get pollYourVote => 'Senin oyun';
+
+  @override
+  String get premiumActivated =>
+      'Premium sunucu tarafından doğrulandı ve etkin.';
+
+  @override
+  String get premiumBuy => 'Abone ol';
+
+  @override
+  String get premiumErrNetwork =>
+      'Bağlantı yok; satın alma daha sonra doğrulanacak.';
+
+  @override
+  String get premiumErrNotConfigured =>
+      'Abonelik doğrulaması bu sürümde sunucuda kurulu değil.';
+
+  @override
+  String get premiumErrOtherAccount => 'Bu satın alma başka bir hesaba bağlı.';
+
+  @override
+  String get premiumErrSignIn =>
+      'Satın alma ve geri yükleme için hesapla giriş yap.';
+
+  @override
+  String get premiumErrStore => 'Mağaza işlemi tamamlanamadı.';
+
+  @override
+  String get premiumErrUnknownProduct => 'Bu ürün tanınmıyor.';
+
+  @override
+  String get premiumErrVerify =>
+      'Satın alma doğrulanamadı; Premium açılmadı. Mağaza işlemi tekrar iletecek.';
+
+  @override
+  String get premiumFreeForever =>
+      'Kıyafet ve kombin ekleme, takvim, temel istatistik, alışveriş listesi ve cihazda çalışan tüm özellikler ücretsizdir ve sınırsızdır.';
+
+  @override
+  String get premiumManage => 'Aboneliği yönet / iptal et';
+
+  @override
+  String get premiumNotActive =>
+      'Satın alma kaydedildi ancak abonelik şu anda etkin değil.';
+
+  @override
+  String get premiumNoteAdult =>
+      'Satın alma yalnız yetişkin hesabı üzerinden yapılır.';
+
+  @override
+  String get premiumNoteData =>
+      'Premium biterse verilerin silinmez; görüntüleyebilir ve dışa aktarabilirsin, yalnız yeni ücretli işlemler durur.';
+
+  @override
+  String get premiumNoteNoAds => 'Uygulamada reklam yoktur.';
+
+  @override
+  String get premiumPending =>
+      'Ödemen beklemede. Mağaza onaylayana kadar Premium açılmaz.';
+
+  @override
+  String get premiumRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get premiumRestored => 'Sunucudaki abonelik durumun yenilendi.';
+
+  @override
+  String get premiumSignIn =>
+      'Abone olmak için hesap gerekir. Misafir olarak tüm ücretsiz özellikleri kullanmaya devam edebilirsin.';
+
+  @override
+  String get premiumStatusActive => 'Premium etkin';
+
+  @override
+  String get premiumStatusFree => 'Ücretsiz plan';
+
+  @override
+  String get premiumStoreTerms =>
+      'Fiyat, deneme süresi ve yenileme koşulları mağaza tarafından ödeme ekranında gösterilir. İstediğin zaman mağazadan iptal edebilirsin.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Abonelik ürünleri şu anda mağazadan alınamıyor veya bu sürümde yapılandırılmadı. Fiyat gösterilmez ve satın alma yapılamaz.';
+
+  @override
+  String get premiumTableChat => 'AI stil sohbeti';
+
+  @override
+  String get premiumTableFree => 'Ücretsiz';
+
+  @override
+  String premiumTableLimits(Object d, Object m) {
+    return 'Günde $d · ayda $m';
+  }
+
+  @override
+  String get premiumTableLocal => 'Cihazdaki özellikler';
+
+  @override
+  String get premiumTableNote =>
+      'Sunucu hakları sunucu yapılandırmasından gelir ve değişebilir; güncel kalan hakkın her özellikte gösterilir.';
+
+  @override
+  String get premiumTablePremium => 'Premium';
+
+  @override
+  String get premiumTableRecognition => 'Sunucu kıyafet tanıma';
+
+  @override
+  String get premiumTableTryOn => 'Sanal deneme';
+
+  @override
+  String get premiumTableUnlimitedLocal => 'Ücretsiz';
+
+  @override
   String get privacyAccountBody =>
       'Hesap açarsan yalnızca kimlik bilgilerin (e-posta, doğrulama durumu) kimlik doğrulama servisinde (Firebase Authentication) tutulur. Misafir modunda hiçbir veri sunucuya gönderilmez.';
 
@@ -3079,6 +3725,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileTagVintage => 'Vintage';
+
+  @override
+  String quotaDay(Object n) {
+    return 'Bugün $n hak';
+  }
+
+  @override
+  String quotaMonth(Object n) {
+    return 'Bu ay $n hak';
+  }
+
+  @override
+  String quotaReset(Object date) {
+    return 'Yenilenme: $date';
+  }
+
+  @override
+  String get quotaUnknown => 'Kalan hak bilgisi henüz yok';
 
   @override
   String get ruleAccessoryAdded =>
@@ -4185,6 +4849,95 @@ class AppLocalizationsTr extends AppLocalizations {
   String get swTotalPrice => 'Toplam fiyat';
 
   @override
+  String syncBytes(Object size) {
+    return 'Bu cihazdan gönderilen veri: $size';
+  }
+
+  @override
+  String get syncConflictApply => 'Seçimleri uygula';
+
+  @override
+  String syncConflictCloud(Object v) {
+    return 'Bulut: $v';
+  }
+
+  @override
+  String get syncConflictDeleted =>
+      'Silme durumu (bir cihazda silindi, diğerinde değişti)';
+
+  @override
+  String syncConflictDevice(Object v) {
+    return 'Bu cihaz: $v';
+  }
+
+  @override
+  String syncConflictItem(Object name) {
+    return 'Çakışma: $name';
+  }
+
+  @override
+  String get syncConflictsTitle => 'Senin kararını bekleyen çakışmalar';
+
+  @override
+  String get syncConsentBody =>
+      'Açarsan kıyafet, kombin, takvim, liste ve tercih bilgilerin hesabına yedeklenir ve diğer cihazlarınla eşitlenir. Bu veriler yapay zekâya veya analitiğe gönderilmez. İstediğin zaman kapatabilirsin.';
+
+  @override
+  String get syncConsentTitle => 'Bulut yedekleme';
+
+  @override
+  String get syncConsentToggle => 'Hesabıma yedekle ve eşitle';
+
+  @override
+  String get syncErrorWifiRequired =>
+      'Yalnızca Wi-Fi seçili ve şu anda Wi-Fi bağlantısı yok.';
+
+  @override
+  String get syncGateNoConsent =>
+      'Senkron için önce bulut yedekleme onayını açmalısın.';
+
+  @override
+  String syncLast(Object time) {
+    return 'Son senkron: $time';
+  }
+
+  @override
+  String get syncNever => 'Henüz senkron yapılmadı.';
+
+  @override
+  String get syncNoteFairUse =>
+      'Temel yedekleme ücretsizdir. Adil kullanım sınırı aşılırsa yerel verin silinmez; yalnızca yeni yükleme durur.';
+
+  @override
+  String get syncNoteOffKeepsLocal =>
+      'Yedeklemeyi kapatırsan yeni senkron başlamaz; bu cihazdaki verilerin olduğu gibi kalır.';
+
+  @override
+  String get syncNotePhotos =>
+      'Bu sürümde kıyafet fotoğrafları yalnızca bu cihazda kalır; buluta parça bilgileri yedeklenir.';
+
+  @override
+  String get syncNow => 'Şimdi eşitle';
+
+  @override
+  String syncQueue(Object failed, Object pending) {
+    return 'Bekleyen: $pending · Başarısız: $failed';
+  }
+
+  @override
+  String syncReport(
+    Object conflicts,
+    Object merged,
+    Object pulled,
+    Object pushed,
+  ) {
+    return 'Son tur: $pushed gönderildi, $pulled alındı, $merged birleştirildi, $conflicts çakışma';
+  }
+
+  @override
+  String get syncWifiOnly => 'Yalnızca Wi-Fi ile eşitle';
+
+  @override
   String get tabHome => 'Ana Sayfa';
 
   @override
@@ -4451,6 +5204,139 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get travelWind => 'Rüzgâr bekleniyor';
+
+  @override
+  String get tryonCancel => 'İptal et';
+
+  @override
+  String get tryonConsentDelete =>
+      'Girdi fotoğrafını ve sonucu istediğin an silebilirsin.';
+
+  @override
+  String get tryonConsentTitle =>
+      'Sanal deneme için fotoğraf yüklemeye izin ver';
+
+  @override
+  String get tryonConsentTraining =>
+      'Fotoğrafın model eğitimi veya analitik için kullanılmaz.';
+
+  @override
+  String get tryonConsentUpload =>
+      'Seçtiğin fotoğraf yalnız senin hesabına ait güvenli alana yüklenir ve deneme sağlayıcısına gönderilir.';
+
+  @override
+  String get tryonCost =>
+      'Her deneme 1 sanal deneme hakkı kullanır. İş başarısız olur, zaman aşımına uğrar veya iptal edilirse hak iade edilir.';
+
+  @override
+  String get tryonDelete => 'Sonucu sil';
+
+  @override
+  String get tryonErrChild => 'Çocuk profillerinde sanal deneme kapalıdır.';
+
+  @override
+  String get tryonErrConsent => 'Önce sanal deneme iznini aç.';
+
+  @override
+  String get tryonErrGarment =>
+      'Bu kıyafet bulut yedeğinde bulunamadı. Önce bulut yedeklemeyi açıp senkronize et.';
+
+  @override
+  String get tryonErrGeneric => 'Deneme başlatılamadı. Hakkın kullanılmadı.';
+
+  @override
+  String get tryonErrNetwork => 'Bağlantı yok. Hakkın kullanılmadı.';
+
+  @override
+  String get tryonErrNotConfigured =>
+      'Sanal deneme sağlayıcısı bu sürümde kurulu değil. İş oluşturulmadı, hakkın kullanılmadı ve yüklenen fotoğraf silindi.';
+
+  @override
+  String get tryonErrQuota => 'Sanal deneme hakkın doldu.';
+
+  @override
+  String get tryonErrSignIn => 'Sanal deneme için hesapla giriş yap.';
+
+  @override
+  String get tryonErrUpload => 'Fotoğraf yüklenemedi. Hakkın kullanılmadı.';
+
+  @override
+  String get tryonFailedNote => 'İş başarısız oldu; hakkın iade edilir.';
+
+  @override
+  String get tryonGarmentCloudNote =>
+      'Sunucu yalnız bulut yedeğindeki kendi kıyafetlerini kabul eder.';
+
+  @override
+  String get tryonGarmentPick => 'Kıyafet seç';
+
+  @override
+  String get tryonGarmentTitle => 'Denenecek kıyafet';
+
+  @override
+  String get tryonPhotoChange => 'Fotoğrafı değiştir';
+
+  @override
+  String get tryonPhotoOwnConfirm =>
+      'Bu fotoğraf bana ait; başka birinin fotoğrafını izni olmadan kullanmıyorum.';
+
+  @override
+  String get tryonPhotoPick => 'Kendi fotoğrafını seç';
+
+  @override
+  String get tryonPhotoTitle => 'Fotoğrafın';
+
+  @override
+  String get tryonRefunded => 'Hakkın iade edildi.';
+
+  @override
+  String tryonRetentionDays(Object n) {
+    return 'Fotoğraf ve sonuç $n gün sonra otomatik silinir.';
+  }
+
+  @override
+  String get tryonSignIn => 'Sanal deneme hesap gerektirir.';
+
+  @override
+  String get tryonStart => 'Denemeyi başlat';
+
+  @override
+  String get tryonStatusCancelled => 'İptal edildi';
+
+  @override
+  String get tryonStatusDone => 'Hazır';
+
+  @override
+  String get tryonStatusFailed => 'Başarısız';
+
+  @override
+  String get tryonStatusQueued => 'Sırada';
+
+  @override
+  String get tryonStatusRunning => 'Hazırlanıyor';
+
+  @override
+  String get tryonStatusUnknown => 'Durum bilinmiyor';
+
+  @override
+  String get tryonWarnChild =>
+      'Çocuk profillerinde beden fotoğrafı ve sanal deneme kapalıdır.';
+
+  @override
+  String get tryonWarnNoScore =>
+      'Beden, görünüş veya çekicilik puanı üretilmez.';
+
+  @override
+  String get tryonWarnOwnPhoto =>
+      'Yalnız kendi fotoğrafını kullan; başkasının fotoğrafını izni olmadan yükleme.';
+
+  @override
+  String get tryonWarnRetention =>
+      'Yüklenen fotoğraf ve sonuç sınırlı süre saklanır, sonra otomatik silinir; daha önce kendin de silebilirsin.';
+
+  @override
+  String get tryonWarnSimulation =>
+      'Sonuç görsel bir simülasyondur; gerçek beden veya kalıp garantisi değildir.';
 
   @override
   String get wardrobeAddBatchHint => 'Birden fazla fotoğrafı tek seferde ekle';

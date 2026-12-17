@@ -74,7 +74,7 @@ void main() {
           reason: d.featureId);
     }
     expect(reg.availabilityOf('style_world'), FeatureAvailability.comingSoon);
-    expect(reg.availabilityOf('profile_premium'), FeatureAvailability.comingSoon);
+    expect(reg.availabilityOf('profile_premium'), FeatureAvailability.temporarilyUnavailable);
   });
 
   test('her aktif V1 özelliğinin gerçek ekranı var; V2 için ekran yok', () {

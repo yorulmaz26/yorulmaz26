@@ -34,11 +34,26 @@ Mevcut tablolara eklemeler (hepsi nullable veya varsayılanlı; veri kaybı yok)
 - `calendar_plans.weather_snapshot` (JSON, varsayılan `{}`).
 - `outfits.mood`, `outfits.occasion` (nullable).
 
-Adımlar:
-1. `schemaVersion = 2`; `onUpgrade` içinde `if (from < 2) { createTable(...); addColumn(...); }`.
-2. `dart run drift_dev make-migrations` → `drift_schemas/app/drift_schema_v2.json` ve adım adım doğrulama testleri.
-3. Migration testleri: v1 dökümünden örnek verilerle açılış → v2'ye geçiş → kayıt sayıları, giyilme sayıları ve fotoğraf yolları korunur.
-4. Senkron ilk yükleme: yerel `owner_id = uid` satırları `revision` ile buluta; misafir verisi aktarılmadan buluta gönderilmez.
+Adımlar (uygulandı):
+1. `schemaVersion = 2`; `onUpgrade` içinde `_v1ToV2`: yeni sütunlar `addColumn`, 22 yeni tablo `createTable`, ardından indeksler.
+2. Şema anlık görüntüsü: `drift_schemas/app/schema_v2.sql` (canlı `sqlite_master` ile birebir karşılaştırılır; güncellemek için `UPDATE_SCHEMA=1 flutter test test/drift/schema_migration_test.dart`). `drift_dev make-migrations` bu ortamda takıldığı için SQL anlık görüntüsü kullanılır.
+3. `test/drift/v1_to_v2_migration_test.dart`: `drift_schema_v1.json` içindeki gerçek V1 SQL'iyle ham bir V1 veritabanı kurulur ve V1 verisi eklenir. Ardından V2 ile açılır ve şunlar doğrulanır:
+   - kayıtlar, giyilme sayıları ve fotoğraf yolları korunur;
+   - varsayılanlar uygulanır;
+   - geçirilen şema, sıfırdan kurulan şemayla aynıdır;
+   - geçiş tekrar çalışmaz;
+   - tek oy kısıtı uygulanır.
+4. Senkron ilk yükleme: yerel `owner_id = uid` satırları yalnız `cloud_backup` rızasıyla buluta gider. Misafir verisi aktarılmadan buluta gönderilmez.
+5. Geri dönüş / yedek planı:
+   - Geçiş yalnız ekleme yapar (sütun ve tablo ekler, silmez).
+   - V1 istemcisi V2 veritabanını açmaz (sürüm düşürme desteklenmez).
+   - Kullanıcı güncellemeden önce Profil › Gizlilik › dışa aktarma ile yedek alabilir; V2'de bu dosya `/wardrobe/import` ile geri yüklenir.
+
+Gerçekleşen tablo listesi `database.dart` içindedir. Plandaki `style_profiles`
+ve `garment_locations` ayrı tablolar yerine şu şekilde uygulandı:
+
+- `user_prefs` V2 sütunları;
+- `wardrobes` (`kind`: dolap, ev veya saklama).
 
 ## Bulut veri modeli (V2, özet)
 

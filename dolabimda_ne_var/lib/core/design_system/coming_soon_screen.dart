@@ -159,7 +159,7 @@ class FeatureGate extends ConsumerWidget {
       case FeatureAvailability.temporarilyUnavailable:
         return AppScaffold(
           title: context.tr(def.labelKey),
-          body: const TemporarilyUnavailableState(),
+          body: const TemporarilyUnavailableState(key: Key('temporarily_unavailable')),
         );
       case FeatureAvailability.premiumRequired:
         // V1'de Premium kapalıdır; abonelik SATILMAZ. Bu durum V2'de aktifleşir.

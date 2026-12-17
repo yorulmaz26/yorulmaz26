@@ -13,5 +13,6 @@
   "EMULATOR_HOST": "10.0.2.2",
   "AUTH_EMULATOR_PORT": 9099,
   "SUPPORT_EMAIL": "destek@magiclumos.com",
-  "PRIVACY_URL": ""
+  "PRIVACY_URL": "",
+  "PREMIUM_PRODUCT_IDS": ""
 }

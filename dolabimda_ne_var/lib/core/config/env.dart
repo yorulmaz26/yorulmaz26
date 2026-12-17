@@ -39,6 +39,14 @@ abstract final class Env {
       defaultValue: 'destek@magiclumos.com');
   static const privacyUrl = String.fromEnvironment('PRIVACY_URL');
 
+  /// Mağaza abonelik ürün kimlikleri (virgülle ayrılmış). Fiyat/deneme/
+  /// yenileme bilgisi kodda tutulmaz; mağazadan okunur.
+  static const premiumProductIdsRaw = String.fromEnvironment('PREMIUM_PRODUCT_IDS');
+  static List<String> get premiumProductIds => [
+        for (final s in premiumProductIdsRaw.split(','))
+          if (s.trim().isNotEmpty) s.trim(),
+      ];
+
   static bool get firebaseConfigured =>
       firebaseApiKey.isNotEmpty &&
       firebaseProjectId.isNotEmpty &&

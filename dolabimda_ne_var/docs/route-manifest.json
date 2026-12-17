@@ -150,7 +150,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": true,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     },
     {
       "featureId": "shopping",
@@ -514,7 +514,7 @@
       "entitlement": "premium",
       "inShell": true,
       "isTool": true,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     },
     {
       "featureId": "outfits_one_five",
@@ -598,7 +598,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     },
     {
       "featureId": "outfits_couple",
@@ -612,7 +612,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     },
     {
       "featureId": "outfits_accessories",
@@ -1298,7 +1298,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     },
     {
       "featureId": "profile_stats_advanced",
@@ -1326,7 +1326,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     },
     {
       "featureId": "profile_premium",
@@ -1340,7 +1340,7 @@
       "entitlement": "free",
       "inShell": true,
       "isTool": false,
-      "availabilityV1": "comingSoon"
+      "availabilityV1": "temporarilyUnavailable"
     }
   ]
 }

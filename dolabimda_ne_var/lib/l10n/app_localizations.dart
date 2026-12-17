@@ -1837,6 +1837,288 @@ abstract class AppLocalizations {
   /// **'Not completed'**
   String get challengeStateFailed;
 
+  /// key: chat.bubble.local
+  ///
+  /// In en, this message translates to:
+  /// **'Local suggestion'**
+  String get chatBubbleLocal;
+
+  /// key: chat.clear.body
+  ///
+  /// In en, this message translates to:
+  /// **'All chat history on this device is permanently deleted.'**
+  String get chatClearBody;
+
+  /// key: chat.clear.confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatClearConfirm;
+
+  /// key: chat.clear.title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat'**
+  String get chatClearTitle;
+
+  /// key: chat.consent.not_sent
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent: photos, notes, prices, location.'**
+  String get chatConsentNotSent;
+
+  /// key: chat.consent.sent
+  ///
+  /// In en, this message translates to:
+  /// **'Sent: your request and your clothes\' ID, category, colour, season, pattern and material.'**
+  String get chatConsentSent;
+
+  /// key: chat.consent.title
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the AI style assistant'**
+  String get chatConsentTitle;
+
+  /// key: chat.consent.training
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is not used for model training or analytics.'**
+  String get chatConsentTraining;
+
+  /// key: chat.consent.voice
+  ///
+  /// In en, this message translates to:
+  /// **'For voice requests only the text you confirm is sent; no audio is sent.'**
+  String get chatConsentVoice;
+
+  /// key: chat.dropped
+  ///
+  /// In en, this message translates to:
+  /// **'{n} suggested items not in your wardrobe were hidden.'**
+  String chatDropped(Object n);
+
+  /// key: chat.fallback.invalid
+  ///
+  /// In en, this message translates to:
+  /// **'The AI couldn\'t give a valid answer; no quota was used. Below are suggestions from the on-device engine.'**
+  String get chatFallbackInvalid;
+
+  /// key: chat.fallback.no_consent
+  ///
+  /// In en, this message translates to:
+  /// **'AI permission is off. The on-device engine was used; nothing was sent.'**
+  String get chatFallbackNoConsent;
+
+  /// key: chat.fallback.not_configured
+  ///
+  /// In en, this message translates to:
+  /// **'The AI style assistant isn\'t set up on the server in this version. The on-device engine was used.'**
+  String get chatFallbackNotConfigured;
+
+  /// key: chat.fallback.offline
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. The on-device engine was used.'**
+  String get chatFallbackOffline;
+
+  /// key: chat.fallback.quota
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI quota is used up. Until it renews, the on-device engine is used.'**
+  String get chatFallbackQuota;
+
+  /// key: chat.fallback.rate
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests; try again shortly. Local suggestions for now:'**
+  String get chatFallbackRate;
+
+  /// key: chat.fallback.signed_out
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant needs you to sign in. The on-device engine was used.'**
+  String get chatFallbackSignedOut;
+
+  /// key: chat.fallback.unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is temporarily unavailable. The on-device engine was used.'**
+  String get chatFallbackUnavailable;
+
+  /// key: chat.hint
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. what should I wear to school tomorrow with my black trousers?'**
+  String get chatHint;
+
+  /// key: chat.listening
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… you can edit the text before sending'**
+  String get chatListening;
+
+  /// key: chat.local.empty
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough clean items in your wardrobe for a suggestion.'**
+  String get chatLocalEmpty;
+
+  /// key: chat.local.more
+  ///
+  /// In en, this message translates to:
+  /// **'Open in advanced suggestions'**
+  String get chatLocalMore;
+
+  /// key: chat.local_note
+  ///
+  /// In en, this message translates to:
+  /// **'The AI can only suggest real items from your wardrobe. Suggestions you don\'t own are shown separately as \"not in your wardrobe\".'**
+  String get chatLocalNote;
+
+  /// key: chat.local.title
+  ///
+  /// In en, this message translates to:
+  /// **'From the on-device engine'**
+  String get chatLocalTitle;
+
+  /// key: chat.mic.start
+  ///
+  /// In en, this message translates to:
+  /// **'Voice request'**
+  String get chatMicStart;
+
+  /// key: chat.mic.stop
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get chatMicStop;
+
+  /// key: chat.mic.unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission was denied or speech recognition isn\'t available. You can keep typing.'**
+  String get chatMicUnavailable;
+
+  /// key: chat.missing.badge
+  ///
+  /// In en, this message translates to:
+  /// **'Not owned'**
+  String get chatMissingBadge;
+
+  /// key: chat.missing.note
+  ///
+  /// In en, this message translates to:
+  /// **'These are only ideas; they aren\'t in your wardrobe.'**
+  String get chatMissingNote;
+
+  /// key: chat.missing.title
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas not in your wardrobe'**
+  String get chatMissingTitle;
+
+  /// key: chat.outfit
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit {n}'**
+  String chatOutfit(Object n);
+
+  /// key: chat.send
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// key: chat.sign_in
+  ///
+  /// In en, this message translates to:
+  /// **'The AI style assistant needs an account. Without signing in you can still use the on-device engine.'**
+  String get chatSignIn;
+
+  /// key: cloud.error.already_member
+  ///
+  /// In en, this message translates to:
+  /// **'You are already a member of this family.'**
+  String get cloudErrorAlreadyMember;
+
+  /// key: cloud.error.family_full
+  ///
+  /// In en, this message translates to:
+  /// **'This group is full; no more members can join.'**
+  String get cloudErrorFamilyFull;
+
+  /// key: cloud.error.generic
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again later.'**
+  String get cloudErrorGeneric;
+
+  /// key: cloud.error.invitation_expired
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has expired. Ask for a new one.'**
+  String get cloudErrorInvitationExpired;
+
+  /// key: cloud.error.invitation_invalid
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is invalid or was revoked.'**
+  String get cloudErrorInvitationInvalid;
+
+  /// key: cloud.error.not_allowed
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t have permission for this.'**
+  String get cloudErrorNotAllowed;
+
+  /// key: cloud.error.not_configured
+  ///
+  /// In en, this message translates to:
+  /// **'This cloud service is unavailable right now: it isn’t set up on the server yet.'**
+  String get cloudErrorNotConfigured;
+
+  /// key: cloud.error.offline
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t connect. Check your internet and try again.'**
+  String get cloudErrorOffline;
+
+  /// key: cloud.error.quota
+  ///
+  /// In en, this message translates to:
+  /// **'Usage limit reached. Try again later.'**
+  String get cloudErrorQuota;
+
+  /// key: cloud.error.sign_in
+  ///
+  /// In en, this message translates to:
+  /// **'You need to sign in with your account for this.'**
+  String get cloudErrorSignIn;
+
+  /// key: cloud.error.too_many_families
+  ///
+  /// In en, this message translates to:
+  /// **'You can create up to 3 groups.'**
+  String get cloudErrorTooManyFamilies;
+
+  /// key: cloud.error.transfer_first
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership to another member before leaving.'**
+  String get cloudErrorTransferFirst;
+
+  /// key: cloud.need_account
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your account to use this. As a guest, your data stays on this device only.'**
+  String get cloudNeedAccount;
+
+  /// key: cloud.unavailable.title
+  ///
+  /// In en, this message translates to:
+  /// **'Not available right now'**
+  String get cloudUnavailableTitle;
+
   /// key: color.beige
   ///
   /// In en, this message translates to:
@@ -2461,6 +2743,192 @@ abstract class AppLocalizations {
   /// **'Yes'**
   String get commonYes;
 
+  /// key: consent.off
+  ///
+  /// In en, this message translates to:
+  /// **'Off — nothing is sent'**
+  String get consentOff;
+
+  /// key: consent.on
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get consentOn;
+
+  /// key: consent.revoke_note
+  ///
+  /// In en, this message translates to:
+  /// **'You can turn this off any time; no new request starts after that.'**
+  String get consentRevokeNote;
+
+  /// key: consent.sign_in.action
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get consentSignInAction;
+
+  /// key: consent.sign_in.title
+  ///
+  /// In en, this message translates to:
+  /// **'Account required'**
+  String get consentSignInTitle;
+
+  /// key: couple.create
+  ///
+  /// In en, this message translates to:
+  /// **'Create couple group'**
+  String get coupleCreate;
+
+  /// key: couple.created
+  ///
+  /// In en, this message translates to:
+  /// **'Couple group created. Now invite your partner.'**
+  String get coupleCreated;
+
+  /// key: couple.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Two adults can see colour- and style-matched outfits by sharing the items they choose. Each of you must consent separately.'**
+  String get coupleIntro;
+
+  /// key: couple.invite.action
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your partner'**
+  String get coupleInviteAction;
+
+  /// key: couple.invite.title
+  ///
+  /// In en, this message translates to:
+  /// **'Partner invitation'**
+  String get coupleInviteTitle;
+
+  /// key: couple.leave
+  ///
+  /// In en, this message translates to:
+  /// **'Leave couple group'**
+  String get coupleLeave;
+
+  /// key: couple.leave.body
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave, sharing closes immediately and your shared items are deleted.'**
+  String get coupleLeaveBody;
+
+  /// key: couple.my_consent
+  ///
+  /// In en, this message translates to:
+  /// **'I consent to couple sharing'**
+  String get coupleMyConsent;
+
+  /// key: couple.my_consent.help
+  ///
+  /// In en, this message translates to:
+  /// **'If you withdraw consent, sharing closes immediately and your shared items are deleted.'**
+  String get coupleMyConsentHelp;
+
+  /// key: couple.note.adults
+  ///
+  /// In en, this message translates to:
+  /// **'Couple sharing is for two adults only.'**
+  String get coupleNoteAdults;
+
+  /// key: couple.note.revoke
+  ///
+  /// In en, this message translates to:
+  /// **'Access closes immediately when either of you withdraws consent or leaves.'**
+  String get coupleNoteRevoke;
+
+  /// key: couple.pair.mine
+  ///
+  /// In en, this message translates to:
+  /// **'You: {items}'**
+  String couplePairMine(Object items);
+
+  /// key: couple.pair.partner
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner: {items}'**
+  String couplePairPartner(Object items);
+
+  /// key: couple.partner_consent.no
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner hasn’t consented yet.'**
+  String get couplePartnerConsentNo;
+
+  /// key: couple.partner_consent.yes
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner has consented.'**
+  String get couplePartnerConsentYes;
+
+  /// key: couple.partner_shared
+  ///
+  /// In en, this message translates to:
+  /// **'Items shared by your partner: {n}'**
+  String couplePartnerShared(Object n);
+
+  /// key: couple.share.empty
+  ///
+  /// In en, this message translates to:
+  /// **'There are no items in your wardrobe to share.'**
+  String get coupleShareEmpty;
+
+  /// key: couple.share.title
+  ///
+  /// In en, this message translates to:
+  /// **'Items you share'**
+  String get coupleShareTitle;
+
+  /// key: couple.share.what
+  ///
+  /// In en, this message translates to:
+  /// **'Only name, type, colour, season and occasion are shared. Photos, prices, brands and notes are not.'**
+  String get coupleShareWhat;
+
+  /// key: couple.status.closed
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is closed: both consents are needed.'**
+  String get coupleStatusClosed;
+
+  /// key: couple.status.open
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is open'**
+  String get coupleStatusOpen;
+
+  /// key: couple.suggest.action
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest matching outfits'**
+  String get coupleSuggestAction;
+
+  /// key: couple.suggest.none
+  ///
+  /// In en, this message translates to:
+  /// **'No valid matching outfit pair can be made from the shared items right now.'**
+  String get coupleSuggestNone;
+
+  /// key: couple.suggest.title
+  ///
+  /// In en, this message translates to:
+  /// **'Outfits that match together'**
+  String get coupleSuggestTitle;
+
+  /// key: couple.unnamed
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed item'**
+  String get coupleUnnamed;
+
+  /// key: couple.waiting_partner
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to join'**
+  String get coupleWaitingPartner;
+
   /// key: daily.alternatives
   ///
   /// In en, this message translates to:
@@ -2820,6 +3288,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Formal pieces come first; sneakers, shorts and T-shirts are left out.'**
   String get eventsWeddingHint;
+
+  /// key: family.card.title
+  ///
+  /// In en, this message translates to:
+  /// **'Family wardrobe · {n} members'**
+  String familyCardTitle(Object n);
+
+  /// key: family.children
+  ///
+  /// In en, this message translates to:
+  /// **'Child profiles aren’t available in this version. Social sharing, body photos and virtual try-on are never enabled for children.'**
+  String get familyChildren;
+
+  /// key: family.create
+  ///
+  /// In en, this message translates to:
+  /// **'Create family group'**
+  String get familyCreate;
+
+  /// key: family.created
+  ///
+  /// In en, this message translates to:
+  /// **'Family group created.'**
+  String get familyCreated;
+
+  /// key: family.empty
+  ///
+  /// In en, this message translates to:
+  /// **'You’re not in a family group yet.'**
+  String get familyEmpty;
+
+  /// key: family.invite.action
+  ///
+  /// In en, this message translates to:
+  /// **'Invite member'**
+  String get familyInviteAction;
+
+  /// key: family.invite.body
+  ///
+  /// In en, this message translates to:
+  /// **'Share this link only with the person you want to invite. It is valid for 7 days and can be used once.'**
+  String get familyInviteBody;
+
+  /// key: family.invite.copy
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get familyInviteCopy;
+
+  /// key: family.invite.expires
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {time}'**
+  String familyInviteExpires(Object time);
+
+  /// key: family.invite.revoke
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke invitation'**
+  String get familyInviteRevoke;
+
+  /// key: family.invite.revoked
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation revoked.'**
+  String get familyInviteRevoked;
+
+  /// key: family.invite.share
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get familyInviteShare;
+
+  /// key: family.invite.share_text
+  ///
+  /// In en, this message translates to:
+  /// **'My ClosetNexa invitation: {link}'**
+  String familyInviteShareText(Object link);
+
+  /// key: family.invite.title
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link'**
+  String get familyInviteTitle;
+
+  /// key: family.invite.viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Invite viewer'**
+  String get familyInviteViewer;
+
+  /// key: family.join.action
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get familyJoinAction;
+
+  /// key: family.join.field
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link or code'**
+  String get familyJoinField;
+
+  /// key: family.join.hint
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the link you were sent'**
+  String get familyJoinHint;
+
+  /// key: family.join.title
+  ///
+  /// In en, this message translates to:
+  /// **'Join with an invitation'**
+  String get familyJoinTitle;
+
+  /// key: family.joined
+  ///
+  /// In en, this message translates to:
+  /// **'You joined the group.'**
+  String get familyJoined;
+
+  /// key: family.label.title
+  ///
+  /// In en, this message translates to:
+  /// **'Name shown on this device'**
+  String get familyLabelTitle;
+
+  /// key: family.leave
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get familyLeave;
+
+  /// key: family.leave.body
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave, the items you shared are removed from the group. Your own wardrobe stays with you.'**
+  String get familyLeaveBody;
+
+  /// key: family.leave.delete_body
+  ///
+  /// In en, this message translates to:
+  /// **'You’re the only member; if you leave, the group and its shares are deleted.'**
+  String get familyLeaveDeleteBody;
+
+  /// key: family.left
+  ///
+  /// In en, this message translates to:
+  /// **'You left the group.'**
+  String get familyLeft;
+
+  /// key: family.member_anon
+  ///
+  /// In en, this message translates to:
+  /// **'Member {id}'**
+  String familyMemberAnon(Object id);
+
+  /// key: family.my_role
+  ///
+  /// In en, this message translates to:
+  /// **'Your role: {role}'**
+  String familyMyRole(Object role);
+
+  /// key: family.no_contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Your contacts are never accessed; invitations work only through a link you share.'**
+  String get familyNoContacts;
+
+  /// key: family.ownership
+  ///
+  /// In en, this message translates to:
+  /// **'Each member owns their own wardrobe. Only the items you choose are shared with the group; shares are deleted when access is removed.'**
+  String get familyOwnership;
+
+  /// key: family.remove.action
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from group'**
+  String get familyRemoveAction;
+
+  /// key: family.remove.body
+  ///
+  /// In en, this message translates to:
+  /// **'This member loses access and the items they shared are removed from the group.'**
+  String get familyRemoveBody;
+
+  /// key: family.remove.title
+  ///
+  /// In en, this message translates to:
+  /// **'Remove member?'**
+  String get familyRemoveTitle;
+
+  /// key: family.removed
+  ///
+  /// In en, this message translates to:
+  /// **'Member removed.'**
+  String get familyRemoved;
+
+  /// key: family.role.admin
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get familyRoleAdmin;
+
+  /// key: family.role.member
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get familyRoleMember;
+
+  /// key: family.role.owner
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get familyRoleOwner;
+
+  /// key: family.role.viewer
+  ///
+  /// In en, this message translates to:
+  /// **'Viewer'**
+  String get familyRoleViewer;
+
+  /// key: family.transfer.action
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership'**
+  String get familyTransferAction;
+
+  /// key: family.transfer.body
+  ///
+  /// In en, this message translates to:
+  /// **'This member becomes the group owner; you become an admin.'**
+  String get familyTransferBody;
+
+  /// key: family.transfer.title
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership?'**
+  String get familyTransferTitle;
+
+  /// key: family.you
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get familyYou;
 
   /// key: feature.auth_reset
   ///
@@ -5256,6 +5970,402 @@ abstract class AppLocalizations {
   /// **'{count} selected'**
   String pickerSelected(Object count);
 
+  /// key: poll.anonymous
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous voting'**
+  String get pollAnonymous;
+
+  /// key: poll.anonymous.help
+  ///
+  /// In en, this message translates to:
+  /// **'When on, not even you can see who voted for what; only totals are shown.'**
+  String get pollAnonymousHelp;
+
+  /// key: poll.anonymous.on
+  ///
+  /// In en, this message translates to:
+  /// **'This poll is anonymous.'**
+  String get pollAnonymousOn;
+
+  /// key: poll.close
+  ///
+  /// In en, this message translates to:
+  /// **'End poll now'**
+  String get pollClose;
+
+  /// key: poll.closed
+  ///
+  /// In en, this message translates to:
+  /// **'Poll ended'**
+  String get pollClosed;
+
+  /// key: poll.create
+  ///
+  /// In en, this message translates to:
+  /// **'Start poll'**
+  String get pollCreate;
+
+  /// key: poll.created
+  ///
+  /// In en, this message translates to:
+  /// **'Poll started.'**
+  String get pollCreated;
+
+  /// key: poll.days
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String pollDays(Object n);
+
+  /// key: poll.delete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete poll'**
+  String get pollDelete;
+
+  /// key: poll.delete.body
+  ///
+  /// In en, this message translates to:
+  /// **'The poll and its results are permanently deleted.'**
+  String get pollDeleteBody;
+
+  /// key: poll.duration
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get pollDuration;
+
+  /// key: poll.error.duration
+  ///
+  /// In en, this message translates to:
+  /// **'Duration must be shorter than 14 days.'**
+  String get pollErrorDuration;
+
+  /// key: poll.error.invitees
+  ///
+  /// In en, this message translates to:
+  /// **'Invite at least one person (up to 50).'**
+  String get pollErrorInvitees;
+
+  /// key: poll.error.options
+  ///
+  /// In en, this message translates to:
+  /// **'Choose between 2 and 4 outfits.'**
+  String get pollErrorOptions;
+
+  /// key: poll.error.title
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title (up to 120 characters).'**
+  String get pollErrorTitle;
+
+  /// key: poll.intro
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 2–4 of your outfits and let family members vote on which one to wear. Each person votes once.'**
+  String get pollIntro;
+
+  /// key: poll.invited
+  ///
+  /// In en, this message translates to:
+  /// **'Polls you’re invited to'**
+  String get pollInvited;
+
+  /// key: poll.invited.empty
+  ///
+  /// In en, this message translates to:
+  /// **'No polls have invited you.'**
+  String get pollInvitedEmpty;
+
+  /// key: poll.invitees
+  ///
+  /// In en, this message translates to:
+  /// **'Who should vote?'**
+  String get pollInvitees;
+
+  /// key: poll.mine
+  ///
+  /// In en, this message translates to:
+  /// **'Your polls'**
+  String get pollMine;
+
+  /// key: poll.mine.empty
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t started a poll yet.'**
+  String get pollMineEmpty;
+
+  /// key: poll.need_outfits
+  ///
+  /// In en, this message translates to:
+  /// **'You need at least 2 saved outfits for a poll.'**
+  String get pollNeedOutfits;
+
+  /// key: poll.new
+  ///
+  /// In en, this message translates to:
+  /// **'New poll'**
+  String get pollNew;
+
+  /// key: poll.no_people
+  ///
+  /// In en, this message translates to:
+  /// **'No family members to invite. Add someone first in Profile > Family.'**
+  String get pollNoPeople;
+
+  /// key: poll.no_photos
+  ///
+  /// In en, this message translates to:
+  /// **'No photos are added to the poll; only the outfit and item names are shared.'**
+  String get pollNoPhotos;
+
+  /// key: poll.open_until
+  ///
+  /// In en, this message translates to:
+  /// **'Open until {time}'**
+  String pollOpenUntil(Object time);
+
+  /// key: poll.pick_outfits
+  ///
+  /// In en, this message translates to:
+  /// **'Choose outfits (2–4)'**
+  String get pollPickOutfits;
+
+  /// key: poll.results.pending
+  ///
+  /// In en, this message translates to:
+  /// **'Results are calculated by the server when the poll ends.'**
+  String get pollResultsPending;
+
+  /// key: poll.results.total
+  ///
+  /// In en, this message translates to:
+  /// **'Total votes: {n}'**
+  String pollResultsTotal(Object n);
+
+  /// key: poll.title
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get pollTitle;
+
+  /// key: poll.vote
+  ///
+  /// In en, this message translates to:
+  /// **'Vote for this'**
+  String get pollVote;
+
+  /// key: poll.voted
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote was recorded.'**
+  String get pollVoted;
+
+  /// key: poll.votes
+  ///
+  /// In en, this message translates to:
+  /// **'{n} votes'**
+  String pollVotes(Object n);
+
+  /// key: poll.your_vote
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote'**
+  String get pollYourVote;
+
+  /// key: premium.activated
+  ///
+  /// In en, this message translates to:
+  /// **'Premium was verified by the server and is active.'**
+  String get premiumActivated;
+
+  /// key: premium.buy
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get premiumBuy;
+
+  /// key: premium.err.network
+  ///
+  /// In en, this message translates to:
+  /// **'No connection; the purchase will be verified later.'**
+  String get premiumErrNetwork;
+
+  /// key: premium.err.not_configured
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription verification isn\'t set up on the server in this version.'**
+  String get premiumErrNotConfigured;
+
+  /// key: premium.err.other_account
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase is linked to another account.'**
+  String get premiumErrOtherAccount;
+
+  /// key: premium.err.sign_in
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to purchase or restore.'**
+  String get premiumErrSignIn;
+
+  /// key: premium.err.store
+  ///
+  /// In en, this message translates to:
+  /// **'The store transaction couldn\'t be completed.'**
+  String get premiumErrStore;
+
+  /// key: premium.err.unknown_product
+  ///
+  /// In en, this message translates to:
+  /// **'This product isn\'t recognised.'**
+  String get premiumErrUnknownProduct;
+
+  /// key: premium.err.verify
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase couldn\'t be verified; Premium wasn\'t turned on. The store will resend it.'**
+  String get premiumErrVerify;
+
+  /// key: premium.free_forever
+  ///
+  /// In en, this message translates to:
+  /// **'Adding clothes and outfits, the calendar, basic stats, the shopping list and every on-device feature are free and unlimited.'**
+  String get premiumFreeForever;
+
+  /// key: premium.manage
+  ///
+  /// In en, this message translates to:
+  /// **'Manage / cancel subscription'**
+  String get premiumManage;
+
+  /// key: premium.not_active
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase was recorded but the subscription isn\'t active right now.'**
+  String get premiumNotActive;
+
+  /// key: premium.note.adult
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are made only through an adult\'s account.'**
+  String get premiumNoteAdult;
+
+  /// key: premium.note.data
+  ///
+  /// In en, this message translates to:
+  /// **'If Premium ends your data isn\'t deleted; you can still view and export it, only new paid actions stop.'**
+  String get premiumNoteData;
+
+  /// key: premium.note.no_ads
+  ///
+  /// In en, this message translates to:
+  /// **'There are no ads in the app.'**
+  String get premiumNoteNoAds;
+
+  /// key: premium.pending
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is pending. Premium won\'t turn on until the store confirms it.'**
+  String get premiumPending;
+
+  /// key: premium.restore
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get premiumRestore;
+
+  /// key: premium.restored
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription status was refreshed from the server.'**
+  String get premiumRestored;
+
+  /// key: premium.sign_in
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribing needs an account. As a guest you can keep using every free feature.'**
+  String get premiumSignIn;
+
+  /// key: premium.status.active
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is active'**
+  String get premiumStatusActive;
+
+  /// key: premium.status.free
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan'**
+  String get premiumStatusFree;
+
+  /// key: premium.store_terms
+  ///
+  /// In en, this message translates to:
+  /// **'Price, trial period and renewal terms are shown by the store on the payment screen. You can cancel any time in the store.'**
+  String get premiumStoreTerms;
+
+  /// key: premium.store_unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription products can\'t be loaded from the store right now or aren\'t configured in this version. No price is shown and nothing can be bought.'**
+  String get premiumStoreUnavailable;
+
+  /// key: premium.table.chat
+  ///
+  /// In en, this message translates to:
+  /// **'AI style chat'**
+  String get premiumTableChat;
+
+  /// key: premium.table.free
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get premiumTableFree;
+
+  /// key: premium.table.limits
+  ///
+  /// In en, this message translates to:
+  /// **'{d}/day · {m}/month'**
+  String premiumTableLimits(Object d, Object m);
+
+  /// key: premium.table.local
+  ///
+  /// In en, this message translates to:
+  /// **'On-device features'**
+  String get premiumTableLocal;
+
+  /// key: premium.table.note
+  ///
+  /// In en, this message translates to:
+  /// **'Server limits come from the server configuration and may change; your current remaining quota is shown in each feature.'**
+  String get premiumTableNote;
+
+  /// key: premium.table.premium
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumTablePremium;
+
+  /// key: premium.table.recognition
+  ///
+  /// In en, this message translates to:
+  /// **'Server clothing recognition'**
+  String get premiumTableRecognition;
+
+  /// key: premium.table.try_on
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual try-on'**
+  String get premiumTableTryOn;
+
+  /// key: premium.table.unlimited_local
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get premiumTableUnlimitedLocal;
+
   /// key: privacy.account.body
   ///
   /// In en, this message translates to:
@@ -5585,6 +6695,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vintage'**
   String get profileTagVintage;
+
+  /// key: quota.day
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left today'**
+  String quotaDay(Object n);
+
+  /// key: quota.month
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left this month'**
+  String quotaMonth(Object n);
+
+  /// key: quota.reset
+  ///
+  /// In en, this message translates to:
+  /// **'Renews: {date}'**
+  String quotaReset(Object date);
+
+  /// key: quota.unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining quota not known yet'**
+  String get quotaUnknown;
 
   /// key: rule.accessory.added
   ///
@@ -7542,6 +8676,137 @@ abstract class AppLocalizations {
   /// **'Total price'**
   String get swTotalPrice;
 
+  /// key: sync.bytes
+  ///
+  /// In en, this message translates to:
+  /// **'Data sent from this device: {size}'**
+  String syncBytes(Object size);
+
+  /// key: sync.conflict.apply
+  ///
+  /// In en, this message translates to:
+  /// **'Apply choices'**
+  String get syncConflictApply;
+
+  /// key: sync.conflict.cloud
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud: {v}'**
+  String syncConflictCloud(Object v);
+
+  /// key: sync.conflict.deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion (deleted on one device, changed on another)'**
+  String get syncConflictDeleted;
+
+  /// key: sync.conflict.device
+  ///
+  /// In en, this message translates to:
+  /// **'This device: {v}'**
+  String syncConflictDevice(Object v);
+
+  /// key: sync.conflict.item
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict: {name}'**
+  String syncConflictItem(Object name);
+
+  /// key: sync.conflicts.title
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts waiting for your decision'**
+  String get syncConflictsTitle;
+
+  /// key: sync.consent.body
+  ///
+  /// In en, this message translates to:
+  /// **'If you turn this on, your clothing, outfit, calendar, list and preference data is backed up to your account and synced with your other devices. This data is not sent to AI or analytics. You can turn it off any time.'**
+  String get syncConsentBody;
+
+  /// key: sync.consent.title
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud backup'**
+  String get syncConsentTitle;
+
+  /// key: sync.consent.toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Back up and sync to my account'**
+  String get syncConsentToggle;
+
+  /// key: sync.error.wifi_required
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi only is on and there’s no Wi-Fi connection right now.'**
+  String get syncErrorWifiRequired;
+
+  /// key: sync.gate.no_consent
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on cloud backup consent first to sync.'**
+  String get syncGateNoConsent;
+
+  /// key: sync.last
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {time}'**
+  String syncLast(Object time);
+
+  /// key: sync.never
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet.'**
+  String get syncNever;
+
+  /// key: sync.note.fair_use
+  ///
+  /// In en, this message translates to:
+  /// **'Basic backup is free. If the fair-use limit is exceeded, your local data is not deleted; only new uploads stop.'**
+  String get syncNoteFairUse;
+
+  /// key: sync.note.off_keeps_local
+  ///
+  /// In en, this message translates to:
+  /// **'If you turn backup off, no new sync starts; the data on this device stays as it is.'**
+  String get syncNoteOffKeepsLocal;
+
+  /// key: sync.note.photos
+  ///
+  /// In en, this message translates to:
+  /// **'In this version, clothing photos stay on this device only; item details are backed up to the cloud.'**
+  String get syncNotePhotos;
+
+  /// key: sync.now
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// key: sync.queue
+  ///
+  /// In en, this message translates to:
+  /// **'Pending: {pending} · Failed: {failed}'**
+  String syncQueue(Object failed, Object pending);
+
+  /// key: sync.report
+  ///
+  /// In en, this message translates to:
+  /// **'Last run: {pushed} sent, {pulled} received, {merged} merged, {conflicts} conflicts'**
+  String syncReport(
+    Object conflicts,
+    Object merged,
+    Object pulled,
+    Object pushed,
+  );
+
+  /// key: sync.wifi_only
+  ///
+  /// In en, this message translates to:
+  /// **'Sync on Wi-Fi only'**
+  String get syncWifiOnly;
+
   /// key: tab.home
   ///
   /// In en, this message translates to:
@@ -8003,6 +9268,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wind expected'**
   String get travelWind;
+
+  /// key: tryon.cancel
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get tryonCancel;
+
+  /// key: tryon.consent.delete
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete the input photo and the result at any time.'**
+  String get tryonConsentDelete;
+
+  /// key: tryon.consent.title
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo upload for virtual try-on'**
+  String get tryonConsentTitle;
+
+  /// key: tryon.consent.training
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo isn\'t used for model training or analytics.'**
+  String get tryonConsentTraining;
+
+  /// key: tryon.consent.upload
+  ///
+  /// In en, this message translates to:
+  /// **'The photo you pick is uploaded only to your account\'s secure area and sent to the try-on provider.'**
+  String get tryonConsentUpload;
+
+  /// key: tryon.cost
+  ///
+  /// In en, this message translates to:
+  /// **'Each try-on uses 1 try-on credit. If the job fails, times out or is cancelled, the credit is refunded.'**
+  String get tryonCost;
+
+  /// key: tryon.delete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete result'**
+  String get tryonDelete;
+
+  /// key: tryon.err.child
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual try-on is off for child profiles.'**
+  String get tryonErrChild;
+
+  /// key: tryon.err.consent
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the try-on permission first.'**
+  String get tryonErrConsent;
+
+  /// key: tryon.err.garment
+  ///
+  /// In en, this message translates to:
+  /// **'This item wasn\'t found in your cloud backup. Turn on cloud backup and sync first.'**
+  String get tryonErrGarment;
+
+  /// key: tryon.err.generic
+  ///
+  /// In en, this message translates to:
+  /// **'The try-on couldn\'t start. No credit was used.'**
+  String get tryonErrGeneric;
+
+  /// key: tryon.err.network
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. No credit was used.'**
+  String get tryonErrNetwork;
+
+  /// key: tryon.err.not_configured
+  ///
+  /// In en, this message translates to:
+  /// **'No try-on provider is set up in this version. No job was created, no credit was used and the uploaded photo was deleted.'**
+  String get tryonErrNotConfigured;
+
+  /// key: tryon.err.quota
+  ///
+  /// In en, this message translates to:
+  /// **'Your try-on credits are used up.'**
+  String get tryonErrQuota;
+
+  /// key: tryon.err.sign_in
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use virtual try-on.'**
+  String get tryonErrSignIn;
+
+  /// key: tryon.err.upload
+  ///
+  /// In en, this message translates to:
+  /// **'The photo couldn\'t be uploaded. No credit was used.'**
+  String get tryonErrUpload;
+
+  /// key: tryon.failed_note
+  ///
+  /// In en, this message translates to:
+  /// **'The job failed; your credit is refunded.'**
+  String get tryonFailedNote;
+
+  /// key: tryon.garment.cloud_note
+  ///
+  /// In en, this message translates to:
+  /// **'The server only accepts your own items from your cloud backup.'**
+  String get tryonGarmentCloudNote;
+
+  /// key: tryon.garment.pick
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item'**
+  String get tryonGarmentPick;
+
+  /// key: tryon.garment.title
+  ///
+  /// In en, this message translates to:
+  /// **'Item to try on'**
+  String get tryonGarmentTitle;
+
+  /// key: tryon.photo.change
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get tryonPhotoChange;
+
+  /// key: tryon.photo.own_confirm
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is of me; I\'m not using someone else\'s photo without permission.'**
+  String get tryonPhotoOwnConfirm;
+
+  /// key: tryon.photo.pick
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your own photo'**
+  String get tryonPhotoPick;
+
+  /// key: tryon.photo.title
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo'**
+  String get tryonPhotoTitle;
+
+  /// key: tryon.refunded
+  ///
+  /// In en, this message translates to:
+  /// **'Your credit was refunded.'**
+  String get tryonRefunded;
+
+  /// key: tryon.retention_days
+  ///
+  /// In en, this message translates to:
+  /// **'The photo and result are deleted automatically after {n} days.'**
+  String tryonRetentionDays(Object n);
+
+  /// key: tryon.sign_in
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual try-on needs an account.'**
+  String get tryonSignIn;
+
+  /// key: tryon.start
+  ///
+  /// In en, this message translates to:
+  /// **'Start try-on'**
+  String get tryonStart;
+
+  /// key: tryon.status.cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get tryonStatusCancelled;
+
+  /// key: tryon.status.done
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get tryonStatusDone;
+
+  /// key: tryon.status.failed
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get tryonStatusFailed;
+
+  /// key: tryon.status.queued
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get tryonStatusQueued;
+
+  /// key: tryon.status.running
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get tryonStatusRunning;
+
+  /// key: tryon.status.unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Status unknown'**
+  String get tryonStatusUnknown;
+
+  /// key: tryon.warn.child
+  ///
+  /// In en, this message translates to:
+  /// **'Body photos and virtual try-on are off for child profiles.'**
+  String get tryonWarnChild;
+
+  /// key: tryon.warn.no_score
+  ///
+  /// In en, this message translates to:
+  /// **'No body, appearance or attractiveness score is produced.'**
+  String get tryonWarnNoScore;
+
+  /// key: tryon.warn.own_photo
+  ///
+  /// In en, this message translates to:
+  /// **'Only use your own photo; don\'t upload someone else\'s photo without permission.'**
+  String get tryonWarnOwnPhoto;
+
+  /// key: tryon.warn.retention
+  ///
+  /// In en, this message translates to:
+  /// **'The uploaded photo and result are kept for a limited time, then deleted automatically; you can delete them earlier yourself.'**
+  String get tryonWarnRetention;
+
+  /// key: tryon.warn.simulation
+  ///
+  /// In en, this message translates to:
+  /// **'The result is a visual simulation, not a guarantee of real size or fit.'**
+  String get tryonWarnSimulation;
 
   /// key: wardrobe.add.batch_hint
   ///

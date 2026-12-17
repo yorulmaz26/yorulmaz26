@@ -3,3 +3,5 @@
 "CFBundleName" = "ClosetNexa";
 "NSCameraUsageDescription" = "La cámara se usa para fotografiar tu ropa y añadirla a tu armario. Las fotos se quedan en tu dispositivo.";
 "NSPhotoLibraryUsageDescription" = "Se usa para añadir a tu armario las fotos que elijas. Solo se accede a las fotos seleccionadas.";
+"NSMicrophoneUsageDescription" = "El micrófono se usa para hacer peticiones de voz al asistente de estilo. Las grabaciones no se guardan.";
+"NSSpeechRecognitionUsageDescription" = "Tu petición de voz se convierte en texto; puedes verlo y editarlo antes de enviarlo.";

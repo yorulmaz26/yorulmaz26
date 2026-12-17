@@ -1009,6 +1009,181 @@ class AppLocalizationsFr extends AppLocalizations {
   String get challengeStateFailed => 'Non réussi';
 
   @override
+  String get chatBubbleLocal => 'Suggestion locale';
+
+  @override
+  String get chatClearBody =>
+      'Tout l\'historique de discussion sur cet appareil est définitivement supprimé.';
+
+  @override
+  String get chatClearConfirm => 'Supprimer';
+
+  @override
+  String get chatClearTitle => 'Supprimer la discussion';
+
+  @override
+  String get chatConsentNotSent =>
+      'Non envoyés : photos, notes, prix, position.';
+
+  @override
+  String get chatConsentSent =>
+      'Envoyés : ta demande et l\'identifiant, la catégorie, la couleur, la saison, le motif et la matière de tes vêtements.';
+
+  @override
+  String get chatConsentTitle => 'Autoriser l\'assistant de style IA';
+
+  @override
+  String get chatConsentTraining =>
+      'Tes données ne servent ni à entraîner des modèles ni à l\'analyse.';
+
+  @override
+  String get chatConsentVoice =>
+      'Pour les demandes vocales, seul le texte que tu confirmes est envoyé ; aucun audio.';
+
+  @override
+  String chatDropped(Object n) {
+    return '$n articles suggérés absents de ta garde-robe ont été masqués.';
+  }
+
+  @override
+  String get chatFallbackInvalid =>
+      'L\'IA n\'a pas pu donner de réponse valide ; aucun quota utilisé. Voici les suggestions du moteur de l\'appareil.';
+
+  @override
+  String get chatFallbackNoConsent =>
+      'L\'autorisation IA est désactivée. Le moteur de l\'appareil a été utilisé ; rien n\'a été envoyé.';
+
+  @override
+  String get chatFallbackNotConfigured =>
+      'L\'assistant de style IA n\'est pas configuré sur le serveur dans cette version. Le moteur de l\'appareil a été utilisé.';
+
+  @override
+  String get chatFallbackOffline =>
+      'Pas de connexion. Le moteur de l\'appareil a été utilisé.';
+
+  @override
+  String get chatFallbackQuota =>
+      'Ton quota IA est épuisé. Jusqu\'au renouvellement, le moteur de l\'appareil est utilisé.';
+
+  @override
+  String get chatFallbackRate =>
+      'Trop de demandes ; réessaie dans un instant. Suggestions locales pour l\'instant :';
+
+  @override
+  String get chatFallbackSignedOut =>
+      'L\'assistant IA nécessite une connexion. Le moteur de l\'appareil a été utilisé.';
+
+  @override
+  String get chatFallbackUnavailable =>
+      'L\'IA est temporairement indisponible. Le moteur de l\'appareil a été utilisé.';
+
+  @override
+  String get chatHint =>
+      'Ex. que mettre demain à l\'école avec mon pantalon noir ?';
+
+  @override
+  String get chatListening =>
+      'Écoute… tu peux modifier le texte avant l\'envoi';
+
+  @override
+  String get chatLocalEmpty =>
+      'Pas assez de vêtements propres dans ta garde-robe pour une suggestion.';
+
+  @override
+  String get chatLocalMore => 'Ouvrir dans les suggestions avancées';
+
+  @override
+  String get chatLocalNote =>
+      'L\'IA ne peut suggérer que des vêtements réels de ta garde-robe. Ce que tu ne possèdes pas est affiché à part comme \"pas dans ta garde-robe\".';
+
+  @override
+  String get chatLocalTitle => 'Depuis le moteur de l\'appareil';
+
+  @override
+  String get chatMicStart => 'Demande vocale';
+
+  @override
+  String get chatMicStop => 'Arrêter l\'écoute';
+
+  @override
+  String get chatMicUnavailable =>
+      'Autorisation du micro refusée ou reconnaissance vocale indisponible. Tu peux continuer à écrire.';
+
+  @override
+  String get chatMissingBadge => 'Non possédé';
+
+  @override
+  String get chatMissingNote =>
+      'Ce ne sont que des idées ; elles ne sont pas dans ta garde-robe.';
+
+  @override
+  String get chatMissingTitle => 'Idées absentes de ta garde-robe';
+
+  @override
+  String chatOutfit(Object n) {
+    return 'Tenue $n';
+  }
+
+  @override
+  String get chatSend => 'Envoyer';
+
+  @override
+  String get chatSignIn =>
+      'L\'assistant de style IA nécessite un compte. Sans connexion, tu peux utiliser le moteur de l\'appareil.';
+
+  @override
+  String get cloudErrorAlreadyMember => 'Tu fais déjà partie de cette famille.';
+
+  @override
+  String get cloudErrorFamilyFull =>
+      'Ce groupe est complet ; aucun membre ne peut s’ajouter.';
+
+  @override
+  String get cloudErrorGeneric =>
+      'Un problème est survenu. Réessaie plus tard.';
+
+  @override
+  String get cloudErrorInvitationExpired =>
+      'Cette invitation a expiré. Demande-en une nouvelle.';
+
+  @override
+  String get cloudErrorInvitationInvalid =>
+      'L’invitation est invalide ou a été révoquée.';
+
+  @override
+  String get cloudErrorNotAllowed => 'Tu n’as pas l’autorisation pour cela.';
+
+  @override
+  String get cloudErrorNotConfigured =>
+      'Ce service cloud est indisponible : il n’est pas encore configuré sur le serveur.';
+
+  @override
+  String get cloudErrorOffline =>
+      'Connexion impossible. Vérifie ta connexion et réessaie.';
+
+  @override
+  String get cloudErrorQuota =>
+      'Limite d’utilisation atteinte. Réessaie plus tard.';
+
+  @override
+  String get cloudErrorSignIn =>
+      'Pour cela, tu dois te connecter à ton compte.';
+
+  @override
+  String get cloudErrorTooManyFamilies => 'Tu peux créer 3 groupes au maximum.';
+
+  @override
+  String get cloudErrorTransferFirst =>
+      'Transfère la propriété à un autre membre avant de partir.';
+
+  @override
+  String get cloudNeedAccount =>
+      'Connecte-toi à ton compte pour utiliser cette fonction. En invité, tes données restent sur cet appareil.';
+
+  @override
+  String get cloudUnavailableTitle => 'Indisponible pour le moment';
+
+  @override
   String get colorBeige => 'Beige';
 
   @override
@@ -1332,6 +1507,117 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonYes => 'Oui';
 
   @override
+  String get consentOff => 'Désactivé — rien n\'est envoyé';
+
+  @override
+  String get consentOn => 'Activé';
+
+  @override
+  String get consentRevokeNote =>
+      'Tu peux le désactiver à tout moment ; aucune nouvelle demande ne démarre ensuite.';
+
+  @override
+  String get consentSignInAction => 'Se connecter';
+
+  @override
+  String get consentSignInTitle => 'Compte requis';
+
+  @override
+  String get coupleCreate => 'Créer un groupe couple';
+
+  @override
+  String get coupleCreated =>
+      'Groupe couple créé. Invite maintenant ton/ta partenaire.';
+
+  @override
+  String get coupleIntro =>
+      'Deux adultes peuvent voir des tenues assorties en couleur et en style en partageant les articles de leur choix. Chacun doit donner son accord.';
+
+  @override
+  String get coupleInviteAction => 'Inviter ton/ta partenaire';
+
+  @override
+  String get coupleInviteTitle => 'Invitation du/de la partenaire';
+
+  @override
+  String get coupleLeave => 'Quitter le groupe couple';
+
+  @override
+  String get coupleLeaveBody =>
+      'Si tu pars, le partage se ferme immédiatement et tes articles partagés sont supprimés.';
+
+  @override
+  String get coupleMyConsent => 'J’accepte le partage en couple';
+
+  @override
+  String get coupleMyConsentHelp =>
+      'Si tu retires ton accord, le partage se ferme et tes articles partagés sont supprimés.';
+
+  @override
+  String get coupleNoteAdults =>
+      'Le partage en couple est réservé à deux adultes.';
+
+  @override
+  String get coupleNoteRevoke =>
+      'L’accès se ferme dès que l’un de vous retire son accord ou part.';
+
+  @override
+  String couplePairMine(Object items) {
+    return 'Toi : $items';
+  }
+
+  @override
+  String couplePairPartner(Object items) {
+    return 'Ton/ta partenaire : $items';
+  }
+
+  @override
+  String get couplePartnerConsentNo =>
+      'Ton/ta partenaire n’a pas encore donné son accord.';
+
+  @override
+  String get couplePartnerConsentYes => 'Ton/ta partenaire a donné son accord.';
+
+  @override
+  String couplePartnerShared(Object n) {
+    return 'Articles partagés par ton/ta partenaire : $n';
+  }
+
+  @override
+  String get coupleShareEmpty =>
+      'Ta garde-robe ne contient aucun article à partager.';
+
+  @override
+  String get coupleShareTitle => 'Articles que tu partages';
+
+  @override
+  String get coupleShareWhat =>
+      'Seuls le nom, le type, la couleur, la saison et l’occasion sont partagés. Pas les photos, prix, marques ni notes.';
+
+  @override
+  String get coupleStatusClosed =>
+      'Partage fermé : les deux accords sont nécessaires.';
+
+  @override
+  String get coupleStatusOpen => 'Partage ouvert';
+
+  @override
+  String get coupleSuggestAction => 'Suggérer des tenues assorties';
+
+  @override
+  String get coupleSuggestNone =>
+      'Aucune paire de tenues assorties valide n’est possible avec les articles partagés pour le moment.';
+
+  @override
+  String get coupleSuggestTitle => 'Tenues assorties ensemble';
+
+  @override
+  String get coupleUnnamed => 'Article sans nom';
+
+  @override
+  String get coupleWaitingPartner => 'En attente de ton/ta partenaire';
+
+  @override
   String get dailyAlternatives => 'Alternatives';
 
   @override
@@ -1531,6 +1817,147 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get eventsWeddingHint =>
       'Les pièces habillées passent en premier ; baskets, shorts et t-shirts sont exclus.';
+
+  @override
+  String familyCardTitle(Object n) {
+    return 'Garde-robe familiale · $n membres';
+  }
+
+  @override
+  String get familyChildren =>
+      'Les profils enfants ne sont pas disponibles dans cette version. Le partage social, les photos du corps et l’essayage virtuel ne sont jamais activés pour les enfants.';
+
+  @override
+  String get familyCreate => 'Créer un groupe famille';
+
+  @override
+  String get familyCreated => 'Groupe famille créé.';
+
+  @override
+  String get familyEmpty => 'Tu ne fais encore partie d’aucun groupe famille.';
+
+  @override
+  String get familyInviteAction => 'Inviter un membre';
+
+  @override
+  String get familyInviteBody =>
+      'Partage ce lien uniquement avec la personne que tu veux inviter. Il est valable 7 jours et utilisable une seule fois.';
+
+  @override
+  String get familyInviteCopy => 'Copier';
+
+  @override
+  String familyInviteExpires(Object time) {
+    return 'Expire le : $time';
+  }
+
+  @override
+  String get familyInviteRevoke => 'Révoquer l’invitation';
+
+  @override
+  String get familyInviteRevoked => 'Invitation révoquée.';
+
+  @override
+  String get familyInviteShare => 'Partager';
+
+  @override
+  String familyInviteShareText(Object link) {
+    return 'Mon invitation ClosetNexa : $link';
+  }
+
+  @override
+  String get familyInviteTitle => 'Lien d’invitation';
+
+  @override
+  String get familyInviteViewer => 'Inviter un lecteur';
+
+  @override
+  String get familyJoinAction => 'Rejoindre';
+
+  @override
+  String get familyJoinField => 'Lien ou code d’invitation';
+
+  @override
+  String get familyJoinHint => 'Colle le lien que tu as reçu';
+
+  @override
+  String get familyJoinTitle => 'Rejoindre avec une invitation';
+
+  @override
+  String get familyJoined => 'Tu as rejoint le groupe.';
+
+  @override
+  String get familyLabelTitle => 'Nom affiché sur cet appareil';
+
+  @override
+  String get familyLeave => 'Quitter le groupe';
+
+  @override
+  String get familyLeaveBody =>
+      'Si tu pars, les articles que tu as partagés sont retirés du groupe. Ta propre garde-robe reste à toi.';
+
+  @override
+  String get familyLeaveDeleteBody =>
+      'Tu es le seul membre ; si tu pars, le groupe et ses partages sont supprimés.';
+
+  @override
+  String get familyLeft => 'Tu as quitté le groupe.';
+
+  @override
+  String familyMemberAnon(Object id) {
+    return 'Membre $id';
+  }
+
+  @override
+  String familyMyRole(Object role) {
+    return 'Ton rôle : $role';
+  }
+
+  @override
+  String get familyNoContacts =>
+      'Tes contacts ne sont jamais consultés ; les invitations passent uniquement par un lien que tu partages.';
+
+  @override
+  String get familyOwnership =>
+      'Chaque membre possède sa propre garde-robe. Seuls les articles que tu choisis sont partagés ; les partages sont supprimés quand l’accès est retiré.';
+
+  @override
+  String get familyRemoveAction => 'Retirer du groupe';
+
+  @override
+  String get familyRemoveBody =>
+      'Ce membre perd l’accès et les articles qu’il a partagés sont retirés du groupe.';
+
+  @override
+  String get familyRemoveTitle => 'Retirer le membre ?';
+
+  @override
+  String get familyRemoved => 'Membre retiré.';
+
+  @override
+  String get familyRoleAdmin => 'Administrateur';
+
+  @override
+  String get familyRoleMember => 'Membre';
+
+  @override
+  String get familyRoleOwner => 'Propriétaire';
+
+  @override
+  String get familyRoleViewer => 'Lecteur';
+
+  @override
+  String get familyTransferAction => 'Transférer la propriété';
+
+  @override
+  String get familyTransferBody =>
+      'Ce membre devient propriétaire du groupe ; tu deviens administrateur.';
+
+  @override
+  String get familyTransferTitle => 'Transférer la propriété ?';
+
+  @override
+  String get familyYou => 'Toi';
 
   @override
   String get featureAuthReset => 'Réinitialiser le mot de passe';
@@ -2921,6 +3348,236 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get pollAnonymous => 'Vote anonyme';
+
+  @override
+  String get pollAnonymousHelp =>
+      'Si activé, même toi ne vois pas qui a voté quoi ; seuls les totaux s’affichent.';
+
+  @override
+  String get pollAnonymousOn => 'Ce sondage est anonyme.';
+
+  @override
+  String get pollClose => 'Terminer le sondage maintenant';
+
+  @override
+  String get pollClosed => 'Sondage terminé';
+
+  @override
+  String get pollCreate => 'Lancer le sondage';
+
+  @override
+  String get pollCreated => 'Sondage lancé.';
+
+  @override
+  String pollDays(Object n) {
+    return '$n jours';
+  }
+
+  @override
+  String get pollDelete => 'Supprimer le sondage';
+
+  @override
+  String get pollDeleteBody =>
+      'Le sondage et ses résultats sont supprimés définitivement.';
+
+  @override
+  String get pollDuration => 'Durée';
+
+  @override
+  String get pollErrorDuration => 'La durée doit être inférieure à 14 jours.';
+
+  @override
+  String get pollErrorInvitees => 'Invite au moins une personne (50 maximum).';
+
+  @override
+  String get pollErrorOptions => 'Choisis entre 2 et 4 tenues.';
+
+  @override
+  String get pollErrorTitle => 'Saisis un titre (120 caractères maximum).';
+
+  @override
+  String get pollIntro =>
+      'Choisis 2 à 4 tenues et laisse les membres de ta famille voter pour celle à porter. Chacun vote une fois.';
+
+  @override
+  String get pollInvited => 'Sondages auxquels tu es invité';
+
+  @override
+  String get pollInvitedEmpty => 'Aucun sondage ne t’a invité.';
+
+  @override
+  String get pollInvitees => 'Qui doit voter ?';
+
+  @override
+  String get pollMine => 'Tes sondages';
+
+  @override
+  String get pollMineEmpty => 'Tu n’as pas encore lancé de sondage.';
+
+  @override
+  String get pollNeedOutfits =>
+      'Il te faut au moins 2 tenues enregistrées pour un sondage.';
+
+  @override
+  String get pollNew => 'Nouveau sondage';
+
+  @override
+  String get pollNoPeople =>
+      'Aucun membre de la famille à inviter. Ajoute d’abord quelqu’un dans Profil > Famille.';
+
+  @override
+  String get pollNoPhotos =>
+      'Aucune photo n’est ajoutée au sondage ; seuls les noms des tenues et des articles sont partagés.';
+
+  @override
+  String pollOpenUntil(Object time) {
+    return 'Ouvert jusqu’au $time';
+  }
+
+  @override
+  String get pollPickOutfits => 'Choisis les tenues (2–4)';
+
+  @override
+  String get pollResultsPending =>
+      'Les résultats sont calculés par le serveur à la fin du sondage.';
+
+  @override
+  String pollResultsTotal(Object n) {
+    return 'Total des votes : $n';
+  }
+
+  @override
+  String get pollTitle => 'Question';
+
+  @override
+  String get pollVote => 'Voter pour celle-ci';
+
+  @override
+  String get pollVoted => 'Ton vote a été enregistré.';
+
+  @override
+  String pollVotes(Object n) {
+    return '$n votes';
+  }
+
+  @override
+  String get pollYourVote => 'Ton vote';
+
+  @override
+  String get premiumActivated =>
+      'Premium a été vérifié par le serveur et est actif.';
+
+  @override
+  String get premiumBuy => 'S\'abonner';
+
+  @override
+  String get premiumErrNetwork =>
+      'Pas de connexion ; l\'achat sera vérifié plus tard.';
+
+  @override
+  String get premiumErrNotConfigured =>
+      'La vérification d\'abonnement n\'est pas configurée sur le serveur dans cette version.';
+
+  @override
+  String get premiumErrOtherAccount => 'Cet achat est lié à un autre compte.';
+
+  @override
+  String get premiumErrSignIn => 'Connecte-toi pour acheter ou restaurer.';
+
+  @override
+  String get premiumErrStore => 'La transaction du store n\'a pas pu aboutir.';
+
+  @override
+  String get premiumErrUnknownProduct => 'Ce produit n\'est pas reconnu.';
+
+  @override
+  String get premiumErrVerify =>
+      'L\'achat n\'a pas pu être vérifié ; Premium n\'est pas activé. Le store le renverra.';
+
+  @override
+  String get premiumFreeForever =>
+      'Ajouter vêtements et tenues, le calendrier, les statistiques de base, la liste d\'achats et toutes les fonctions sur l\'appareil sont gratuits et illimités.';
+
+  @override
+  String get premiumManage => 'Gérer / résilier l\'abonnement';
+
+  @override
+  String get premiumNotActive =>
+      'L\'achat est enregistré mais l\'abonnement n\'est pas actif pour le moment.';
+
+  @override
+  String get premiumNoteAdult =>
+      'Les achats se font uniquement via le compte d\'un adulte.';
+
+  @override
+  String get premiumNoteData =>
+      'Si Premium se termine, tes données ne sont pas supprimées ; tu peux les voir et les exporter, seules les nouvelles actions payantes s\'arrêtent.';
+
+  @override
+  String get premiumNoteNoAds => 'L\'application ne contient pas de publicité.';
+
+  @override
+  String get premiumPending =>
+      'Ton paiement est en attente. Premium ne s\'activera pas avant la confirmation du store.';
+
+  @override
+  String get premiumRestore => 'Restaurer les achats';
+
+  @override
+  String get premiumRestored =>
+      'Ton statut d\'abonnement a été actualisé depuis le serveur.';
+
+  @override
+  String get premiumSignIn =>
+      'S\'abonner nécessite un compte. En invité, tu peux continuer à utiliser toutes les fonctions gratuites.';
+
+  @override
+  String get premiumStatusActive => 'Premium actif';
+
+  @override
+  String get premiumStatusFree => 'Offre gratuite';
+
+  @override
+  String get premiumStoreTerms =>
+      'Le prix, la période d\'essai et le renouvellement sont affichés par le store à l\'écran de paiement. Tu peux résilier à tout moment dans le store.';
+
+  @override
+  String get premiumStoreUnavailable =>
+      'Les abonnements ne peuvent pas être chargés depuis le store pour le moment ou ne sont pas configurés dans cette version. Aucun prix affiché, aucun achat possible.';
+
+  @override
+  String get premiumTableChat => 'Discussion de style IA';
+
+  @override
+  String get premiumTableFree => 'Gratuit';
+
+  @override
+  String premiumTableLimits(Object d, Object m) {
+    return '$d/jour · $m/mois';
+  }
+
+  @override
+  String get premiumTableLocal => 'Fonctions sur l\'appareil';
+
+  @override
+  String get premiumTableNote =>
+      'Les limites serveur viennent de sa configuration et peuvent changer ; ton quota restant est affiché dans chaque fonction.';
+
+  @override
+  String get premiumTablePremium => 'Premium';
+
+  @override
+  String get premiumTableRecognition =>
+      'Reconnaissance des vêtements sur le serveur';
+
+  @override
+  String get premiumTableTryOn => 'Essayage virtuel';
+
+  @override
+  String get premiumTableUnlimitedLocal => 'Gratuit';
+
+  @override
   String get privacyAccountBody =>
       'Avec un compte, seules les données d\'identité (e-mail, statut de vérification) sont conservées par le service d\'authentification (Firebase Authentication). En invité, rien n\'est envoyé.';
 
@@ -3096,6 +3753,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileTagVintage => 'Vintage';
+
+  @override
+  String quotaDay(Object n) {
+    return '$n restants aujourd\'hui';
+  }
+
+  @override
+  String quotaMonth(Object n) {
+    return '$n restants ce mois-ci';
+  }
+
+  @override
+  String quotaReset(Object date) {
+    return 'Renouvellement : $date';
+  }
+
+  @override
+  String get quotaUnknown => 'Quota restant encore inconnu';
 
   @override
   String get ruleAccessoryAdded => 'Un accessoire assorti a été ajouté.';
@@ -4209,6 +4884,95 @@ class AppLocalizationsFr extends AppLocalizations {
   String get swTotalPrice => 'Prix total';
 
   @override
+  String syncBytes(Object size) {
+    return 'Données envoyées depuis cet appareil : $size';
+  }
+
+  @override
+  String get syncConflictApply => 'Appliquer les choix';
+
+  @override
+  String syncConflictCloud(Object v) {
+    return 'Cloud : $v';
+  }
+
+  @override
+  String get syncConflictDeleted =>
+      'Suppression (supprimé sur un appareil, modifié sur un autre)';
+
+  @override
+  String syncConflictDevice(Object v) {
+    return 'Cet appareil : $v';
+  }
+
+  @override
+  String syncConflictItem(Object name) {
+    return 'Conflit : $name';
+  }
+
+  @override
+  String get syncConflictsTitle => 'Conflits en attente de ta décision';
+
+  @override
+  String get syncConsentBody =>
+      'Si tu l’actives, tes données de vêtements, tenues, calendrier, listes et préférences sont sauvegardées sur ton compte et synchronisées avec tes autres appareils. Elles ne sont pas envoyées à l’IA ni aux statistiques. Tu peux désactiver quand tu veux.';
+
+  @override
+  String get syncConsentTitle => 'Sauvegarde cloud';
+
+  @override
+  String get syncConsentToggle => 'Sauvegarder et synchroniser sur mon compte';
+
+  @override
+  String get syncErrorWifiRequired =>
+      '« Wi-Fi uniquement » est activé et il n’y a pas de Wi-Fi pour le moment.';
+
+  @override
+  String get syncGateNoConsent =>
+      'Active d’abord le consentement à la sauvegarde cloud pour synchroniser.';
+
+  @override
+  String syncLast(Object time) {
+    return 'Dernière synchronisation : $time';
+  }
+
+  @override
+  String get syncNever => 'Pas encore synchronisé.';
+
+  @override
+  String get syncNoteFairUse =>
+      'La sauvegarde de base est gratuite. Si la limite d’usage raisonnable est dépassée, tes données locales ne sont pas supprimées ; seuls les nouveaux envois s’arrêtent.';
+
+  @override
+  String get syncNoteOffKeepsLocal =>
+      'Si tu désactives la sauvegarde, aucune nouvelle synchronisation ne démarre ; les données de cet appareil restent intactes.';
+
+  @override
+  String get syncNotePhotos =>
+      'Dans cette version, les photos des vêtements restent sur cet appareil ; seules les informations des articles sont sauvegardées.';
+
+  @override
+  String get syncNow => 'Synchroniser maintenant';
+
+  @override
+  String syncQueue(Object failed, Object pending) {
+    return 'En attente : $pending · Échecs : $failed';
+  }
+
+  @override
+  String syncReport(
+    Object conflicts,
+    Object merged,
+    Object pulled,
+    Object pushed,
+  ) {
+    return 'Dernier passage : $pushed envoyés, $pulled reçus, $merged fusionnés, $conflicts conflits';
+  }
+
+  @override
+  String get syncWifiOnly => 'Synchroniser uniquement en Wi-Fi';
+
+  @override
   String get tabHome => 'Accueil';
 
   @override
@@ -4476,6 +5240,142 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get travelWind => 'Vent prévu';
+
+  @override
+  String get tryonCancel => 'Annuler';
+
+  @override
+  String get tryonConsentDelete =>
+      'Tu peux supprimer la photo et le résultat à tout moment.';
+
+  @override
+  String get tryonConsentTitle =>
+      'Autoriser l\'envoi de photo pour l\'essayage virtuel';
+
+  @override
+  String get tryonConsentTraining =>
+      'Ta photo ne sert ni à entraîner des modèles ni à l\'analyse.';
+
+  @override
+  String get tryonConsentUpload =>
+      'La photo choisie est envoyée uniquement dans l\'espace sécurisé de ton compte puis au fournisseur d\'essayage.';
+
+  @override
+  String get tryonCost =>
+      'Chaque essayage utilise 1 crédit. Si la tâche échoue, expire ou est annulée, le crédit est rendu.';
+
+  @override
+  String get tryonDelete => 'Supprimer le résultat';
+
+  @override
+  String get tryonErrChild =>
+      'L\'essayage virtuel est désactivé pour les profils enfant.';
+
+  @override
+  String get tryonErrConsent => 'Active d\'abord l\'autorisation d\'essayage.';
+
+  @override
+  String get tryonErrGarment =>
+      'Ce vêtement est absent de ta sauvegarde cloud. Active d\'abord la sauvegarde et synchronise.';
+
+  @override
+  String get tryonErrGeneric =>
+      'L\'essayage n\'a pas pu démarrer. Aucun crédit utilisé.';
+
+  @override
+  String get tryonErrNetwork => 'Pas de connexion. Aucun crédit utilisé.';
+
+  @override
+  String get tryonErrNotConfigured =>
+      'Aucun fournisseur d\'essayage n\'est configuré dans cette version. Aucune tâche créée, aucun crédit utilisé et la photo envoyée a été supprimée.';
+
+  @override
+  String get tryonErrQuota => 'Tes crédits d\'essayage sont épuisés.';
+
+  @override
+  String get tryonErrSignIn => 'Connecte-toi pour l\'essayage virtuel.';
+
+  @override
+  String get tryonErrUpload =>
+      'La photo n\'a pas pu être envoyée. Aucun crédit utilisé.';
+
+  @override
+  String get tryonFailedNote => 'La tâche a échoué ; ton crédit est rendu.';
+
+  @override
+  String get tryonGarmentCloudNote =>
+      'Le serveur n\'accepte que tes propres vêtements sauvegardés dans le cloud.';
+
+  @override
+  String get tryonGarmentPick => 'Choisir un vêtement';
+
+  @override
+  String get tryonGarmentTitle => 'Vêtement à essayer';
+
+  @override
+  String get tryonPhotoChange => 'Changer de photo';
+
+  @override
+  String get tryonPhotoOwnConfirm =>
+      'Cette photo me représente ; je n\'utilise pas la photo de quelqu\'un d\'autre sans autorisation.';
+
+  @override
+  String get tryonPhotoPick => 'Choisir ta propre photo';
+
+  @override
+  String get tryonPhotoTitle => 'Ta photo';
+
+  @override
+  String get tryonRefunded => 'Ton crédit a été rendu.';
+
+  @override
+  String tryonRetentionDays(Object n) {
+    return 'La photo et le résultat sont supprimés automatiquement après $n jours.';
+  }
+
+  @override
+  String get tryonSignIn => 'L\'essayage virtuel nécessite un compte.';
+
+  @override
+  String get tryonStart => 'Lancer l\'essayage';
+
+  @override
+  String get tryonStatusCancelled => 'Annulé';
+
+  @override
+  String get tryonStatusDone => 'Prêt';
+
+  @override
+  String get tryonStatusFailed => 'Échec';
+
+  @override
+  String get tryonStatusQueued => 'En file d\'attente';
+
+  @override
+  String get tryonStatusRunning => 'En cours';
+
+  @override
+  String get tryonStatusUnknown => 'Statut inconnu';
+
+  @override
+  String get tryonWarnChild =>
+      'Les photos du corps et l\'essayage virtuel sont désactivés pour les profils enfant.';
+
+  @override
+  String get tryonWarnNoScore =>
+      'Aucun score de corps, d\'apparence ou d\'attrait n\'est produit.';
+
+  @override
+  String get tryonWarnOwnPhoto =>
+      'Utilise uniquement ta propre photo ; n\'envoie pas celle de quelqu\'un d\'autre sans autorisation.';
+
+  @override
+  String get tryonWarnRetention =>
+      'La photo envoyée et le résultat sont conservés un temps limité puis supprimés automatiquement ; tu peux les supprimer avant.';
+
+  @override
+  String get tryonWarnSimulation =>
+      'Le résultat est une simulation visuelle, pas une garantie de taille ou de coupe.';
 
   @override
   String get wardrobeAddBatchHint => 'Ajouter plusieurs photos à la fois';

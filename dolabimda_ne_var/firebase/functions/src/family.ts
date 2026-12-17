@@ -27,6 +27,15 @@ export async function deleteFamilyCascade(fid: string): Promise<void> {
   await b.commit();
 }
 
+/** Kullanıcının üye olduğu aileler (cihazlar arası keşif; kurallar istemcinin
+ * üyeliğe göre sorgulamasına izin vermez). */
+export const listMyFamilies = onCall({ enforceAppCheck: ENFORCE_APP_CHECK }, async (req) => {
+  const uid = requireAuth(req);
+  const snap = await db().collection('families')
+    .where(`members.${uid}`, 'in', ['owner', 'admin', 'member', 'viewer']).limit(20).get();
+  return { familyIds: snap.docs.map((d) => d.id) };
+});
+
 export const createFamily = onCall({ enforceAppCheck: ENFORCE_APP_CHECK }, async (req) => {
   const uid = requireAuth(req);
   const kind = reqString(obj(req.data), 'kind', 10) as FamilyKind;
