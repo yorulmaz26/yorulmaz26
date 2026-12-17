@@ -16,6 +16,12 @@ import androidx.room.TypeConverters
         EventCategoryEntity::class,
         LifeEventEntity::class,
         EventEntryLinkEntity::class,
+        SyncOutboxEntity::class,
+        SyncControlEntity::class,
+        SyncStateEntity::class,
+        SyncConflictEntity::class,
+        MediaUploadEntity::class,
+        SyncMetaEntity::class,
     ],
     version = AppDatabase.VERSION,
     exportSchema = true,
@@ -26,11 +32,12 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun capsuleDao(): CapsuleDao
     abstract fun eventDao(): EventDao
     abstract fun statsDao(): StatsDao
+    abstract fun syncDao(): SyncDao
 
     companion object {
         const val NAME = "bugun_ne_oldu.db"
 
-        /** 1: 1.0.0 (MVP) · 2: 1.1.0 (ses/video, zaman kapsülü, önemli olaylar) */
-        const val VERSION = 2
+        /** 1: 1.0.0 (MVP) · 2: 1.1.0 (ses/video, zaman kapsülü, önemli olaylar) · 3: 2.0.0 (bulut senkronu) */
+        const val VERSION = 3
     }
 }

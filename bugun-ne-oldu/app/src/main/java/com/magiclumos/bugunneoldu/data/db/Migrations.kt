@@ -54,5 +54,36 @@ object Migrations {
         }
     }
 
-    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2)
+    /**
+     * 2 → 3 (uygulama 1.1.0 → 2.0.0)
+     *  - Yalnızca YENİ tablolar ve tetikleyiciler eklenir: sync_outbox, sync_control, sync_state, sync_conflicts,
+     *    media_uploads, sync_meta. Var olan tablolara ve verilere dokunulmaz.
+     *  - Tetikleyiciler bulut kapalıyken de giden kutusunu tutar; bulut ilk açıldığında tüm kayıtlar ayrıca sıraya alınır.
+     */
+    val MIGRATION_2_3 = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `sync_outbox` (`entityType` TEXT NOT NULL, `entityId` TEXT NOT NULL, " +
+                    "`changedAt` INTEGER NOT NULL, PRIMARY KEY(`entityType`, `entityId`))",
+            )
+            db.execSQL("CREATE TABLE IF NOT EXISTS `sync_control` (`id` INTEGER NOT NULL, `applying` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `sync_state` (`entityType` TEXT NOT NULL, `entityId` TEXT NOT NULL, " +
+                    "`baseRev` INTEGER NOT NULL, PRIMARY KEY(`entityType`, `entityId`))",
+            )
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `sync_conflicts` (`entityType` TEXT NOT NULL, `entityId` TEXT NOT NULL, " +
+                    "`localJson` TEXT, `remoteJson` TEXT, `remoteRev` INTEGER NOT NULL, `detectedAt` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`entityType`, `entityId`))",
+            )
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `media_uploads` (`fileName` TEXT NOT NULL, `sessionUri` TEXT, " +
+                    "`uploadedAt` INTEGER, PRIMARY KEY(`fileName`))",
+            )
+            db.execSQL("CREATE TABLE IF NOT EXISTS `sync_meta` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))")
+            SyncTriggers.install(db)
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 }

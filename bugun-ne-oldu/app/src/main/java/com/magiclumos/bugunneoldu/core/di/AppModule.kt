@@ -11,6 +11,7 @@ import com.magiclumos.bugunneoldu.data.db.JournalDao
 import com.magiclumos.bugunneoldu.data.db.PreMigrationBackup
 import com.magiclumos.bugunneoldu.data.db.StatsDao
 import com.magiclumos.bugunneoldu.data.db.Migrations
+import com.magiclumos.bugunneoldu.data.db.SyncTriggers
 import com.magiclumos.bugunneoldu.capsule.CapsuleScheduler
 import com.magiclumos.bugunneoldu.data.media.AndroidMediaInspector
 import com.magiclumos.bugunneoldu.data.repo.CapsuleScheduleHook
@@ -40,6 +41,7 @@ object AppModule {
     fun database(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
             .addMigrations(*Migrations.ALL)
+            .addCallback(SyncTriggers.callback)
             .openHelperFactory(BackupBeforeOpenFactory(FrameworkSQLiteOpenHelperFactory(), preMigrationBackup(context)))
             .build()
 

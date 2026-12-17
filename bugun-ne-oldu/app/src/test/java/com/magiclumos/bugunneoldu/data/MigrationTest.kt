@@ -91,6 +91,30 @@ class MigrationTest {
         }
     }
 
+    @Test fun migrate2To3_addsSyncTablesAndTriggers_keepsData() {
+        writeV1Data()
+        helper.runMigrationsAndValidate(dbName, 2, true, Migrations.MIGRATION_1_2).close()
+        helper.runMigrationsAndValidate(dbName, 3, true, Migrations.MIGRATION_2_3).use { db ->
+            db.query("SELECT COUNT(*) FROM journal_entries").use { c -> c.moveToFirst(); assertEquals(2, c.getInt(0)) }
+            db.query("SELECT COUNT(*) FROM media_attachments").use { c -> c.moveToFirst(); assertEquals(2, c.getInt(0)) }
+            // Migration mevcut kayıtları giden kutusuna yazmaz (bulut açılınca ayrıca sıraya alınır).
+            db.query("SELECT COUNT(*) FROM sync_outbox").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+            db.query("SELECT applying FROM sync_control WHERE id = 1").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+            // Tetikleyiciler: taslak olmayan kayıt değişince giden kutusu dolar; taslak değişince dolmaz.
+            db.execSQL("UPDATE journal_entries SET title = 'yeni' WHERE id = 'e1'")
+            db.execSQL("UPDATE journal_entries SET title = 'taslak' WHERE id = 'e2'")
+            db.query("SELECT entityType, entityId FROM sync_outbox").use { c ->
+                assertEquals(1, c.count); c.moveToFirst()
+                assertEquals("entry", c.getString(0)); assertEquals("e1", c.getString(1))
+            }
+            // Uzaktan uygulama sırasında (applying = 1) tetikleyici susar.
+            db.execSQL("DELETE FROM sync_outbox")
+            db.execSQL("UPDATE sync_control SET applying = 1 WHERE id = 1")
+            db.execSQL("UPDATE journal_entries SET title = 'uzak' WHERE id = 'e1'")
+            db.query("SELECT COUNT(*) FROM sync_outbox").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+        }
+    }
+
     /** Uygulamanın gerçek açılış yolu: Room + Migrations.ALL + migration öncesi kopya. Sonra veri, uygulama katmanından okunur. */
     @Test fun realOpenPath_backsUpThenMigrates_andAppReadsOldData() = runBlocking {
         writeV1Data()

@@ -27,14 +27,23 @@ class TestEnv(
     instant: Instant = Instant.parse("2026-12-17T10:00:00Z"),
     dispatcher: CoroutineDispatcher = Dispatchers.IO,
     queryContext: CoroutineContext? = null,
+    /** İkinci bir "cihaz" için ayrı dosya klasörü (ör. senkron testleri). */
+    deviceName: String? = null,
 ) {
-    val context: Context = ApplicationProvider.getApplicationContext()
+    val context: Context = ApplicationProvider.getApplicationContext<Context>().let { base ->
+        if (deviceName == null) base else object : android.content.ContextWrapper(base) {
+            override fun getFilesDir() = File(base.filesDir, deviceName).apply { mkdirs() }
+            override fun getCacheDir() = File(base.cacheDir, deviceName).apply { mkdirs() }
+            override fun getApplicationContext(): Context = this
+        }
+    }
     val clock = MutableClock(instant, zone)
     val appClock = object : com.magiclumos.bugunneoldu.core.time.AppClock() {
         override fun clock(): Clock = clock
     }
     val db: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
         .allowMainThreadQueries()
+        .addCallback(com.magiclumos.bugunneoldu.data.db.SyncTriggers.callback)
         .apply { if (queryContext != null) setQueryCoroutineContext(queryContext) }
         .build()
     val dao = db.journalDao()
