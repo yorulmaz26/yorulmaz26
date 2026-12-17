@@ -28,12 +28,14 @@ void main() {
       await t.pump();
       expect(find.byKey(const Key('splash_screen')), findsOneWidget);
       await decodeImages(t);
+      // Giriş animasyonu (1,5 sn) bittikten sonraki son hâl.
+      await t.pump(const Duration(milliseconds: 1600));
       final img = t.widget<Image>(find.byKey(const Key('brand_logo')));
       expect(img.fit, BoxFit.contain);
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('brand/splash__$theme.png'));
       // Marka ekranı ~2,2 sn gösterilir, sonra ana ekrana geçer.
-      await t.pump(const Duration(seconds: 3));
+      await t.pump(const Duration(seconds: 2));
       await settle(t);
       expect(find.byKey(const Key('splash_screen')), findsNothing);
     });

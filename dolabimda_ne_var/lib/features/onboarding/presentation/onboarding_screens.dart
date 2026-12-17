@@ -20,9 +20,25 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   bool _scheduled = false;
   Timer? _timer;
+
+  /// Logo girişi: yumuşak belirme + hafif büyüme (oran korunur), ardından
+  /// logo üzerinde tek bir altın ışık süpürmesi; slogan en son belirir.
+  late final AnimationController _intro = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1500));
+  late final Animation<double> _fade = CurvedAnimation(
+      parent: _intro, curve: const Interval(0, 0.45, curve: Curves.easeOut));
+  late final Animation<double> _scale = Tween(begin: 0.92, end: 1.0).animate(
+      CurvedAnimation(
+          parent: _intro,
+          curve: const Interval(0, 0.6, curve: Curves.easeOutCubic)));
+  late final Animation<double> _sweep = CurvedAnimation(
+      parent: _intro, curve: const Interval(0.45, 1, curve: Curves.easeInOut));
+  late final Animation<double> _text = CurvedAnimation(
+      parent: _intro, curve: const Interval(0.55, 0.9, curve: Curves.easeOut));
 
   @override
   void didChangeDependencies() {
@@ -30,6 +46,11 @@ class _SplashScreenState extends State<SplashScreen> {
     if (_scheduled) return;
     _scheduled = true;
     final reduced = AppTokens.of(context).reducedMotion;
+    if (reduced) {
+      _intro.value = 1;
+    } else {
+      _intro.forward();
+    }
     // Marka ekranı ~2,2 sn görünür; azaltılmış harekette beklenmez.
     _timer = Timer(
         reduced ? Duration.zero : const Duration(milliseconds: 2200), () {
@@ -40,6 +61,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _intro.dispose();
     super.dispose();
   }
 
@@ -70,16 +92,54 @@ class _SplashScreenState extends State<SplashScreen> {
                     header: true,
                     label: context.tr('app.name'),
                     image: true,
-                    child: Image.asset(BrandAssets.splash,
-                        key: const Key('brand_logo'),
-                        fit: BoxFit.contain,
-                        excludeFromSemantics: true),
+                    child: FadeTransition(
+                      opacity: _fade,
+                      child: ScaleTransition(
+                        scale: _scale,
+                        child: AnimatedBuilder(
+                          animation: _sweep,
+                          builder: (context, child) {
+                            final v = _sweep.value;
+                            // Işık yalnızca süpürme sırasında; başta ve sonda yok.
+                            if (v <= 0 || v >= 1) return child!;
+                            return ShaderMask(
+                              blendMode: BlendMode.srcATop,
+                              shaderCallback: (r) => LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: const [
+                                  Color(0x00FFF4DC),
+                                  Color(0x59FFF4DC),
+                                  Color(0x00FFF4DC),
+                                ],
+                                stops: [
+                                  (v * 1.6 - 0.45).clamp(0.0, 1.0),
+                                  (v * 1.6 - 0.3).clamp(0.0, 1.0),
+                                  (v * 1.6 - 0.15).clamp(0.0, 1.0),
+                                ],
+                              ).createShader(r),
+                              child: child,
+                            );
+                          },
+                          child: Image.asset(BrandAssets.splash,
+                              key: const Key('brand_logo'),
+                              fit: BoxFit.contain,
+                              excludeFromSemantics: true),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                       AppSpacing.l, AppSpacing.s, AppSpacing.l, AppSpacing.l),
-                  child: Column(
+                  child: FadeTransition(
+                    opacity: _text,
+                    child: SlideTransition(
+                      position: Tween(
+                              begin: const Offset(0, 0.25), end: Offset.zero)
+                          .animate(_text),
+                      child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(context.tr('app.slogan'),
@@ -90,6 +150,8 @@ class _SplashScreenState extends State<SplashScreen> {
                           style: t.bodySmall?.copyWith(color: ink),
                           textAlign: TextAlign.center),
                     ],
+                  ),
+                    ),
                   ),
                 ),
               ],
