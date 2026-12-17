@@ -29,6 +29,8 @@ data class HomeUiState(
     val todayEntries: List<JournalEntry> = emptyList(),
     val recent: List<JournalEntry> = emptyList(),
     val totalCount: Int = 0,
+    /** Geçmişte Bugün: önceki yıllarda aynı ay-günde yazılmış kayıtlar (yoksa bölüm gizlenir). */
+    val onThisDay: List<JournalEntry> = emptyList(),
 ) {
     /** Bugünün en son seçilen ruh hâli; yoksa null (uydurulmaz). */
     val todayMood: Mood? get() = todayEntries.firstOrNull { it.mood != null }?.mood
@@ -66,7 +68,8 @@ class HomeViewModel @Inject constructor(
             repository.observeEntriesForDay(today),
             repository.observeRecent(6),
             repository.observeEntryCount(),
-        ) { todays, recent, count ->
+            repository.observeOnThisDay(today),
+        ) { todays, recent, count, past ->
             HomeUiState(
                 loading = false,
                 today = today,
@@ -74,6 +77,7 @@ class HomeViewModel @Inject constructor(
                 todayEntries = todays,
                 recent = recent,
                 totalCount = count,
+                onThisDay = past,
             )
         }
     }.stateIn(

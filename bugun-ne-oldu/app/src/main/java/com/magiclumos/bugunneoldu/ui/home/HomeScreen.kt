@@ -70,6 +70,9 @@ fun HomeScreen(
             return@LazyColumn
         }
         item { TodayCard(state, onNewEntry, onOpenEntry, Modifier.padding(horizontal = Spacing.screen)) }
+        if (state.onThisDay.isNotEmpty()) {
+            item { OnThisDaySection(state.today, state.onThisDay, onOpenEntry) }
+        }
         state.latestDraft?.let { draft ->
             item {
                 AppCard(

@@ -295,4 +295,11 @@
     <string name="cd_has_audio">Ses kaydı var</string>
     <string name="entry_untitled_video">Videolu anı</string>
     <string name="entry_untitled_audio">Sesli anı</string>
+    <!-- ===== 2. aşama: Geçmişte Bugün ===== -->
+    <string name="on_this_day_title">Geçmişte Bugün</string>
+    <string name="on_this_day_subtitle">Önceki yıllarda %1$s günü yazdıkların</string>
+    <plurals name="years_ago">
+        <item quantity="one">%1$d yıl önce · %2$d</item>
+        <item quantity="other">%1$d yıl önce · %2$d</item>
+    </plurals>
 </resources>
