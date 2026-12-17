@@ -3,23 +3,51 @@ import 'dart:math' as math;
 /// Seçilebilir adlandırılmış renkler (renk seçici ve filtre için).
 /// Anahtar → hex. Etiketler i18n'de `color.<anahtar>`.
 const namedColors = <String, String>{
+  // Nötrler
   'black': '#1B1B1B',
-  'white': '#F5F5F2',
+  'charcoal': '#3A3D42',
   'grey': '#8E8E8E',
-  'navy': '#1F2A44',
+  'lightgrey': '#D3D3D0',
+  'white': '#F5F5F2',
+  'cream': '#F3E9D2',
   'beige': '#D8C3A5',
-  'brown': '#6B4A2F',
+  'taupe': '#8B7D6B',
   'camel': '#B98A54',
-  'red': '#C0392B',
+  'brown': '#6B4A2F',
+  'navy': '#1F2A44',
+  // Kırmızı / pembe
   'burgundy': '#7B1E2B',
+  'red': '#C0392B',
+  'coral': '#F27C6B',
+  'salmon': '#F4A08A',
+  'powderpink': '#EBC7C4',
   'pink': '#E8A0B4',
+  'fuchsia': '#C2185B',
+  // Turuncu / sarı
+  'terracotta': '#B5573A',
+  'copper': '#B87333',
   'orange': '#E67E22',
+  'mustard': '#D4A017',
   'yellow': '#F1C40F',
-  'green': '#2E8B57',
+  // Yeşil
   'khaki': '#8A8A55',
-  'blue': '#2F6DB5',
+  'olive': '#5F6B2F',
+  'green': '#2E8B57',
+  'emerald': '#1E7F5C',
+  'mint': '#A8DCC4',
+  // Mavi
+  'turquoise': '#30B5B0',
+  'teal': '#1D5C6B',
   'lightblue': '#9CC7E8',
+  'denim': '#4A6A8F',
+  'blue': '#2F6DB5',
+  'cobalt': '#2850A8',
+  'indigo': '#34306E',
+  // Mor
   'purple': '#7D4E9F',
+  'lilac': '#C3A6D6',
+  'lavender': '#B5B3E0',
+  // Metalik
   'gold': '#C9A645',
   'silver': '#BFC3C7',
 };

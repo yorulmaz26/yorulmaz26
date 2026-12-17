@@ -455,9 +455,9 @@ class _StyleBasicScreenState extends ConsumerState<StyleBasicScreen> {
                         _p = p.copyWith(genderPref: v, clearGender: v == null)),
                   ),
                 SectionHeader(context.tr('profile.sizes')),
-                AppTextField(label: context.tr('profile.size.top'), controller: _top),
-                AppTextField(label: context.tr('profile.size.bottom'), controller: _bottom),
-                AppTextField(label: context.tr('profile.size.shoe'), controller: _shoe),
+                AppTextField(label: context.tr('profile.size.top'), hint: context.tr('profile.size.top.hint'), helper: context.tr('profile.size.top.help'), controller: _top),
+                AppTextField(label: context.tr('profile.size.bottom'), hint: context.tr('profile.size.bottom.hint'), helper: context.tr('profile.size.bottom.help'), controller: _bottom),
+                AppTextField(label: context.tr('profile.size.shoe'), hint: context.tr('profile.size.shoe.hint'), helper: context.tr('profile.size.shoe.help'), controller: _shoe),
                 SectionHeader(context.tr('profile.style_tags')),
                 StyleTagWrap(
                     selected: p.styleTags,

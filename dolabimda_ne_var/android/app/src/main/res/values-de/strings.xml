@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add_short">Kleidung +</string>
+    <string name="shortcut_add_long">Kleidung hinzufügen</string>
+    <string name="shortcut_suggest_short">Was anziehen?</string>
+    <string name="shortcut_suggest_long">Was ziehe ich heute an?</string>
+    <string name="shortcut_calendar_short">Kalender</string>
+    <string name="shortcut_calendar_long">Outfit-Kalender</string>
+</resources>

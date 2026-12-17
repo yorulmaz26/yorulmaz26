@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add_short">Kıyafet ekle</string>
+    <string name="shortcut_add_long">Dolabına kıyafet ekle</string>
+    <string name="shortcut_suggest_short">Ne giysem?</string>
+    <string name="shortcut_suggest_long">Bugün ne giysem? Kombin önerisi</string>
+    <string name="shortcut_calendar_short">Takvim</string>
+    <string name="shortcut_calendar_long">Kombin takvimi</string>
+</resources>

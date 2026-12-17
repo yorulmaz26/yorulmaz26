@@ -497,6 +497,13 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
 
   // ───────────────────────── Arayüz ─────────────────────────
 
+  /// Beden alanı için: üst beden, alt beden veya ayakkabı numarası.
+  String _sizeKind() => switch (_categoryId) {
+        'cat.bottoms' || 'cat.skirts' => 'bottom',
+        'cat.shoes' => 'shoe',
+        _ => 'top',
+      };
+
   @override
   Widget build(BuildContext context) {
     final cats = ref.watch(categoriesProvider).value ?? const <CategoryInfo>[];
@@ -600,6 +607,9 @@ class _GarmentEditorState extends ConsumerState<GarmentEditor> {
                   ),
                   AppTextField(
                     label: context.tr('wardrobe.form.size'),
+                    // Kategoriye göre hangi bedenin yazılacağı açıklanır.
+                    hint: context.tr('profile.size.${_sizeKind()}.hint'),
+                    helper: context.tr('profile.size.${_sizeKind()}.help'),
                     controller: _size,
                     textInputAction: TextInputAction.next,
                   ),

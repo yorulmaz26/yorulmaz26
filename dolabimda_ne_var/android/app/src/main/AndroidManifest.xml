@@ -36,6 +36,8 @@
               />
             <!-- GoRouter derin bağlantıları için. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="true" />
+            <!-- Ana ekran simgesi kısayolları -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

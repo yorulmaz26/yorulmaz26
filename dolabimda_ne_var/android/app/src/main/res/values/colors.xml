@@ -2,4 +2,6 @@
 <resources>
     <!-- Açılış arka planı: tasarım tokenı neutral.light.background (#F8F7F5) -->
     <color name="launch_background">#F8F7F5</color>
+    <!-- Uygulama simgesi arka planı (uyarlanabilir simge) -->
+    <color name="ic_launcher_background">#86454F</color>
 </resources>

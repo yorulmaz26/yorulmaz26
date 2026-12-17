@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekran simgesine uzun basınca çıkan kısayollar (uygulamanın amacını gösterir). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/shortcut_add_short"
+        android:shortcutLongLabel="@string/shortcut_add_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.magiclumos.dolabimda_ne_var"
+            android:targetClass="com.magiclumos.dolabimda_ne_var.MainActivity"
+            android:data="dolabimda://app/wardrobe/add" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="suggest"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_suggest"
+        android:shortcutShortLabel="@string/shortcut_suggest_short"
+        android:shortcutLongLabel="@string/shortcut_suggest_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.magiclumos.dolabimda_ne_var"
+            android:targetClass="com.magiclumos.dolabimda_ne_var.MainActivity"
+            android:data="dolabimda://app/outfits/suggest/basic" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="calendar"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_calendar"
+        android:shortcutShortLabel="@string/shortcut_calendar_short"
+        android:shortcutLongLabel="@string/shortcut_calendar_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.magiclumos.dolabimda_ne_var"
+            android:targetClass="com.magiclumos.dolabimda_ne_var.MainActivity"
+            android:data="dolabimda://app/calendar" />
+    </shortcut>
+</shortcuts>
