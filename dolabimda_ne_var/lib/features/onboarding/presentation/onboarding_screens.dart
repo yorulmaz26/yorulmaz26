@@ -1,3 +1,4 @@
+import 'dart:async' show Timer;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   bool _scheduled = false;
+  Timer? _timer;
 
   @override
   void didChangeDependencies() {
@@ -28,10 +30,17 @@ class _SplashScreenState extends State<SplashScreen> {
     if (_scheduled) return;
     _scheduled = true;
     final reduced = AppTokens.of(context).reducedMotion;
-    Future.delayed(
-        reduced ? Duration.zero : const Duration(milliseconds: 900), () {
+    // Marka ekranı ~2,2 sn görünür; azaltılmış harekette beklenmez.
+    _timer = Timer(
+        reduced ? Duration.zero : const Duration(milliseconds: 2200), () {
       if (mounted) context.go('/home');
     });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override

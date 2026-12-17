@@ -34,7 +34,7 @@ void main() {
         overrides: env.overrides, child: const DolabimdaNeVarApp()));
     await t.pump();
     var ms = 0;
-    while (ms < 3000 &&
+    while (ms < 5000 &&
         find.byKey(const Key('splash_screen')).evaluate().isNotEmpty) {
       await t.pump(const Duration(milliseconds: 20));
       ms += 20;
@@ -42,12 +42,12 @@ void main() {
     return ms;
   }
 
-  // Normal modda marka ekranı ~900 ms görünür; azaltılmış harekette bu
+  // Normal modda marka ekranı ~2,2 sn görünür; azaltılmış harekette bu
   // bekleme yoktur (kalan süre ilk veri yüklemesidir).
   testWidgets('azaltılmış harekette açılış beklemesi yok', (t) async {
     expect(await splashMs(t, true), lessThan(600));
   });
   testWidgets('normal modda açılış kısa marka gösterimi', (t) async {
-    expect(await splashMs(t, false), greaterThanOrEqualTo(900));
+    expect(await splashMs(t, false), greaterThanOrEqualTo(2200));
   });
 }

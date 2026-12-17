@@ -117,7 +117,7 @@ void main() {
         ],
         child: const DolabimdaNeVarApp(),
       ));
-      await t.pump(const Duration(seconds: 2));
+      await t.pump(const Duration(seconds: 3));
       await settle(t);
       final c = ProviderScope.containerOf(
           t.element(find.byType(Navigator).first));

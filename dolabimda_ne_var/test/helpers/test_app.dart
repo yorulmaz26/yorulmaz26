@@ -124,7 +124,7 @@ Future<TestEnv> pumpApp(
   );
   await tester.pump();
   // Marka ekranından geçiş.
-  await tester.pump(const Duration(seconds: 2));
+  await tester.pump(const Duration(seconds: 3));
   await settle(tester);
   if (initialLocation != null) {
     await goTo(tester, initialLocation);

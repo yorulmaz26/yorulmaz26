@@ -39,7 +39,7 @@ Future<(TestEnv, FakeCloudBackend, ProviderContainer)> pumpCloud(
     child: const DolabimdaNeVarApp(),
   ));
   await tester.pump();
-  await tester.pump(const Duration(seconds: 2));
+  await tester.pump(const Duration(seconds: 3));
   await settle(tester);
   await goTo(tester, location);
   final c = ProviderScope.containerOf(tester.element(find.byType(Navigator).first));

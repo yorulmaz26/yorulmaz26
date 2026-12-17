@@ -32,8 +32,8 @@ void main() {
       expect(img.fit, BoxFit.contain);
       await expectLater(find.byType(MaterialApp),
           matchesGoldenFile('brand/splash__$theme.png'));
-      // Yapay bekleme eklenmedi: mevcut kısa gösterimden sonra ana ekrana geçer.
-      await t.pump(const Duration(seconds: 2));
+      // Marka ekranı ~2,2 sn gösterilir, sonra ana ekrana geçer.
+      await t.pump(const Duration(seconds: 3));
       await settle(t);
       expect(find.byKey(const Key('splash_screen')), findsNothing);
     });
