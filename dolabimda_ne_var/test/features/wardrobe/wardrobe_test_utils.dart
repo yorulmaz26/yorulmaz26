@@ -116,7 +116,8 @@ Future<TestEnv> pumpWardrobeApp(
     ),
   );
   await tester.pump();
-  await tester.pump(const Duration(seconds: 3));
+  await tester.pump(const Duration(seconds: 4));
+  await passSplash(tester);
   await tester.pumpAndSettle();
   if (location != null) {
     final ctx = tester.element(find.byType(Navigator).first);

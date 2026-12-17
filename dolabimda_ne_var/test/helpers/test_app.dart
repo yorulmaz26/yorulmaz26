@@ -124,7 +124,8 @@ Future<TestEnv> pumpApp(
   );
   await tester.pump();
   // Marka ekranından geçiş.
-  await tester.pump(const Duration(seconds: 3));
+  await tester.pump(const Duration(seconds: 4));
+  await passSplash(tester);
   await settle(tester);
   if (initialLocation != null) {
     await goTo(tester, initialLocation);
@@ -159,4 +160,14 @@ Future<void> decodeImages(WidgetTester t) async {
     }
   });
   await t.pump();
+}
+
+/// Marka (açılış) ekranı kendiliğinden kapanana kadar zamanı ilerletir;
+/// aksi hâlde geç tetiklenen geçiş testin gittiği rotayı ezebilir.
+Future<void> passSplash(WidgetTester t) async {
+  for (var i = 0;
+      i < 100 && find.byKey(const Key('splash_screen')).evaluate().isNotEmpty;
+      i++) {
+    await t.pump(const Duration(milliseconds: 100));
+  }
 }

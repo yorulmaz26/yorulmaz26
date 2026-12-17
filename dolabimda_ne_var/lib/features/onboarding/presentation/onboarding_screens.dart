@@ -23,44 +23,66 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   bool _scheduled = false;
+  bool _started = false;
   Timer? _timer;
+  Timer? _fallback;
 
-  /// Logo girişi: yumuşak belirme + hafif büyüme (oran korunur), ardından
-  /// logo üzerinde tek bir altın ışık süpürmesi; slogan en son belirir.
-  late final AnimationController _intro = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1500));
+  /// Giriş animasyonu süresi ve sonrasında logonun durgun gösterimi.
+  static const introDuration = Duration(milliseconds: 1800);
+  static const holdAfterIntro = Duration(milliseconds: 700);
+
+  /// Logo krem zeminden belirip belirgin biçimde büyüyerek yerine oturur
+  /// (oran korunur, görsel değiştirilmez), üzerinden altın ışık geçer,
+  /// slogan en son belirir. Görsel çözülmeden başlamaz; yoksa ilk kareler
+  /// boş ekranda harcanır ve animasyon fark edilmez.
+  late final AnimationController _intro =
+      AnimationController(vsync: this, duration: introDuration);
+  late final Animation<double> _bg = CurvedAnimation(
+      parent: _intro, curve: const Interval(0, 0.35, curve: Curves.easeOut));
   late final Animation<double> _fade = CurvedAnimation(
-      parent: _intro, curve: const Interval(0, 0.45, curve: Curves.easeOut));
-  late final Animation<double> _scale = Tween(begin: 0.92, end: 1.0).animate(
+      parent: _intro, curve: const Interval(0.05, 0.4, curve: Curves.easeOut));
+  late final Animation<double> _scale = Tween(begin: 0.78, end: 1.0).animate(
       CurvedAnimation(
           parent: _intro,
-          curve: const Interval(0, 0.6, curve: Curves.easeOutCubic)));
+          curve: const Interval(0.05, 0.6, curve: Curves.easeOutBack)));
   late final Animation<double> _sweep = CurvedAnimation(
-      parent: _intro, curve: const Interval(0.45, 1, curve: Curves.easeInOut));
+      parent: _intro, curve: const Interval(0.5, 0.88, curve: Curves.easeInOut));
   late final Animation<double> _text = CurvedAnimation(
-      parent: _intro, curve: const Interval(0.55, 0.9, curve: Curves.easeOut));
+      parent: _intro, curve: const Interval(0.68, 1, curve: Curves.easeOut));
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_scheduled) return;
     _scheduled = true;
-    final reduced = AppTokens.of(context).reducedMotion;
-    if (reduced) {
+    if (AppTokens.of(context).reducedMotion) {
+      // Azaltılmış harekette animasyon ve bekleme yok.
       _intro.value = 1;
-    } else {
-      _intro.forward();
+      _timer = Timer(Duration.zero, _leave);
+      return;
     }
-    // Marka ekranı ~2,2 sn görünür; azaltılmış harekette beklenmez.
-    _timer = Timer(
-        reduced ? Duration.zero : const Duration(milliseconds: 2200), () {
-      if (mounted) context.go('/home');
-    });
+    precacheImage(const AssetImage(BrandAssets.splash), context)
+        .whenComplete(_start);
+    // Görsel çözülmesi gecikirse yine de başla.
+    _fallback = Timer(const Duration(milliseconds: 400), _start);
+  }
+
+  void _start() {
+    if (_started || !mounted) return;
+    _started = true;
+    _fallback?.cancel();
+    _intro.forward();
+    _timer = Timer(introDuration + holdAfterIntro, _leave);
+  }
+
+  void _leave() {
+    if (mounted) context.go('/home');
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _fallback?.cancel();
     _intro.dispose();
     super.dispose();
   }
@@ -79,9 +101,12 @@ class _SplashScreenState extends State<SplashScreen>
           // Ekran oranı görselden farklıysa boşluklar aynı görselin bulanık
           // kopyasıyla dolar; asıl görsel hiçbir zaman esnetilmez/kırpılmaz.
           ExcludeSemantics(
-            child: ImageFiltered(
+            child: FadeTransition(
+              opacity: _bg,
+              child: ImageFiltered(
               imageFilter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
               child: Image.asset(BrandAssets.splash, fit: BoxFit.cover),
+              ),
             ),
           ),
           SafeArea(
@@ -109,13 +134,13 @@ class _SplashScreenState extends State<SplashScreen>
                                 end: Alignment.bottomRight,
                                 colors: const [
                                   Color(0x00FFF4DC),
-                                  Color(0x59FFF4DC),
+                                  Color(0x99FFF4DC),
                                   Color(0x00FFF4DC),
                                 ],
                                 stops: [
-                                  (v * 1.6 - 0.45).clamp(0.0, 1.0),
-                                  (v * 1.6 - 0.3).clamp(0.0, 1.0),
-                                  (v * 1.6 - 0.15).clamp(0.0, 1.0),
+                                  (v * 1.7 - 0.55).clamp(0.0, 1.0),
+                                  (v * 1.7 - 0.35).clamp(0.0, 1.0),
+                                  (v * 1.7 - 0.15).clamp(0.0, 1.0),
                                 ],
                               ).createShader(r),
                               child: child,

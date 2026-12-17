@@ -42,7 +42,7 @@ void main() {
     return ms;
   }
 
-  // Normal modda marka ekranı ~2,2 sn görünür; azaltılmış harekette bu
+  // Normal modda marka ekranı ~2,5 sn görünür (animasyon + kısa bekleme); azaltılmış harekette bu
   // bekleme yoktur (kalan süre ilk veri yüklemesidir).
   testWidgets('azaltılmış harekette açılış beklemesi yok', (t) async {
     expect(await splashMs(t, true), lessThan(600));

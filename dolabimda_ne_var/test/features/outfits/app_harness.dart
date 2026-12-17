@@ -27,7 +27,8 @@ Future<TestEnv> startApp(
     overrides: env.overrides,
     child: const DolabimdaNeVarApp(),
   ));
-  await t.pump(const Duration(seconds: 3));
+  await t.pump(const Duration(seconds: 4));
+  await passSplash(t);
   await settle(t);
   if (location != null) await navigate(t, location);
   return env;

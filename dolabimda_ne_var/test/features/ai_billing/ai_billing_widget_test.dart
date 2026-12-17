@@ -57,7 +57,8 @@ Future<(TestEnv, ProviderContainer)> _start(
     ],
     child: const DolabimdaNeVarApp(),
   ));
-  await t.pump(const Duration(seconds: 3));
+  await t.pump(const Duration(seconds: 4));
+  await passSplash(t);
   await settle(t);
   final c = ProviderScope.containerOf(t.element(find.byType(Navigator).first));
   c.read(capabilitiesProvider.notifier).set(Capability.all.toSet());
