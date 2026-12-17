@@ -10,7 +10,7 @@ import 'app/app.dart';
 import 'core/app_providers.dart';
 import 'core/auth/firebase_auth_service.dart';
 import 'core/notifications/local_notifications.dart';
-import 'core/persistence/database.dart';
+import 'core/persistence/database_open.dart';
 import 'core/persistence/device_prefs.dart';
 
 Future<void> main() async {
@@ -23,7 +23,7 @@ Future<void> main() async {
 
   final prefs = await SharedPreferences.getInstance();
   final filesDir = (await getApplicationDocumentsDirectory()).path;
-  final db = AppDatabase.open();
+  final db = openAppDatabase();
   final auth = await createAuthService();
   final notifications = PluginLocalNotifications();
   unawaited(notifications.init());

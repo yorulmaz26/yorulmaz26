@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dolabimda_ne_var/core/persistence/database.dart';
@@ -6,58 +5,82 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Şema sözleşmesi: kod şeması, drift_schemas/ altındaki kayıtlı dökümle aynı
-/// olmalı. Şema değiştiğinde schemaVersion artırılır, `dart run drift_dev
-/// make-migrations` ile yeni döküm ve adım adım migration testleri üretilir
-/// (bkz. docs/v2-interfaces-and-migration.md).
+/// Şema sözleşmesi: her yayınlanmış şema sürümü drift_schemas/app/ altında
+/// kayıtlıdır (v1: drift_dev JSON dökümü, v2+: SQLite şema SQL'i). Kod şeması
+/// en son kayıtla aynı olmalıdır. Şema değiştiğinde schemaVersion artırılır,
+/// bir geçiş adımı ve geçiş testi eklenir, ardından yeni kayıt şöyle üretilir:
+///
+///   UPDATE_SCHEMA=1 flutter test test/drift/schema_migration_test.dart
+///
+/// (bkz. docs/v2-interfaces-and-migration.md, test/drift/v1_to_v2_migration_test.dart)
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
-  Map<String, dynamic> latestDump() {
-    final files = Directory('drift_schemas/app')
-        .listSync()
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.json'))
-        .toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
-    return jsonDecode(files.last.readAsStringSync()) as Map<String, dynamic>;
-  }
-
-  int dumpVersionCount() => Directory('drift_schemas/app')
+  int recordedVersions() => Directory('drift_schemas/app')
       .listSync()
-      .where((f) => f.path.endsWith('.json'))
+      .whereType<File>()
+      .where((f) => RegExp(r'(drift_schema_v\d+\.json|schema_v\d+\.sql)$')
+          .hasMatch(f.path))
       .length;
 
-  test('schemaVersion, kayıtlı şema dökümü sayısıyla eşleşir', () {
+  Future<String> liveSchemaSql() async {
+    final db = AppDatabase(NativeDatabase.memory());
+    try {
+      final rows = await db
+          .customSelect("SELECT type, name, sql FROM sqlite_master "
+              "WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' "
+              "ORDER BY type DESC, name")
+          .get();
+      return '${rows.map((r) => '${r.read<String>('sql')};').join('\n')}\n';
+    } finally {
+      await db.close();
+    }
+  }
+
+  test('schemaVersion, kayıtlı şema sürümü sayısıyla eşleşir', () {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    expect(db.schemaVersion, dumpVersionCount());
+    expect(db.schemaVersion, recordedVersions());
   });
 
-  test('V1 temel tabloları ve indeksler oluşur', () async {
+  test('kod şeması, kayıtlı en son şemayla (v2) birebir aynı', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    final v = db.schemaVersion;
+    await db.close();
+    final file = File('drift_schemas/app/schema_v$v.sql');
+    final live = await liveSchemaSql();
+    if (Platform.environment['UPDATE_SCHEMA'] == '1') {
+      file.writeAsStringSync(live);
+    }
+    expect(file.existsSync(), isTrue,
+        reason: 'UPDATE_SCHEMA=1 ile schema_v$v.sql üretin');
+    expect(live, file.readAsStringSync(),
+        reason: 'Şema değişti: schemaVersion artırın, geçiş ve test ekleyin');
+  });
+
+  test('V1 temel ve V2 tabloları ile indeksler oluşur', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     final rows = await db
-        .customSelect("SELECT name, type FROM sqlite_master WHERE type IN ('table','index')")
+        .customSelect("SELECT name FROM sqlite_master WHERE type IN ('table','index')")
         .get();
     final names = rows.map((r) => r.read<String>('name')).toSet();
     for (final t in [
       'user_prefs', 'wardrobes', 'categories', 'garments', 'garment_photos',
       'outfits', 'outfit_items', 'calendar_plans', 'wear_events',
       'shopping_items', 'care_events', 'notification_preferences',
+      // V2
+      'suggestion_feedbacks', 'trips', 'packing_items', 'inspirations',
+      'journal_entries', 'body_sizes', 'challenges', 'disposal_records',
+      'capsules', 'capsule_items', 'family_members', 'invitations', 'polls',
+      'votes', 'subscription_entitlements', 'ai_usages', 'sync_queue',
+      'sync_conflicts', 'consent_records', 'try_on_jobs', 'ai_chat_messages',
+      'weather_cache',
     ]) {
       expect(names, contains(t));
     }
-    expect(names, contains('idx_garments_owner'));
-    expect(names, contains('idx_plans_owner_date'));
-
-    final dumped = (latestDump()['entities'] as List)
-        .where((e) => e['type'] == 'table')
-        .map((e) => e['data']['name'] as String)
-        .toSet();
-    final codeTables = db.allTables.map((t) => t.actualTableName).toSet();
-    expect(codeTables, dumped,
-        reason: 'Şema değişti: schemaVersion artırın ve make-migrations çalıştırın');
+    expect(names, containsAll(['idx_garments_owner', 'idx_plans_owner_date',
+        'uq_vote_once', 'idx_sync_status']));
   });
 
   test('giyilme kaydı dedupeKey benzersizdir (idempotency)', () async {
