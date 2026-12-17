@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_tokens.dart';
+import 'luxe.dart';
 
 /// Sistem yazı ölçeğine uyumlu tipografi (sp tabanlı, sabit ölçek yok).
 abstract final class AppTypography {
@@ -68,7 +69,8 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: p.background,
+      // Zemin her sayfada AppBackdrop ile boyanır (geçiş oluşturucusu).
+      scaffoldBackgroundColor: const Color(0x00000000),
       textTheme: text,
       visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -80,14 +82,20 @@ abstract final class AppTheme {
           reducedMotion: reducedMotion,
         ),
       ],
-      pageTransitionsTheme: reducedMotion
-          ? const PageTransitionsTheme(builders: {
-              TargetPlatform.android: _NoTransitionBuilder(),
-              TargetPlatform.iOS: _NoTransitionBuilder(),
-            })
-          : const PageTransitionsTheme(),
+      pageTransitionsTheme: PageTransitionsTheme(builders: {
+        for (final pl in TargetPlatform.values)
+          pl: BackdropPageTransitionsBuilder(reducedMotion
+              ? const _NoTransitionBuilder()
+              : const PageTransitionsTheme().builders[pl] ??
+                  const ZoomPageTransitionsBuilder()),
+      }),
       appBarTheme: AppBarTheme(
-        backgroundColor: p.background,
+        // Üstte zemin görünür; içerik altına kayınca opak olur.
+        backgroundColor: WidgetStateColor.resolveWith((s) =>
+            s.contains(WidgetState.scrolledUnder)
+                ? p.background
+                : p.background.withValues(alpha: 0)),
+        surfaceTintColor: const Color(0x00000000),
         foregroundColor: p.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 1,

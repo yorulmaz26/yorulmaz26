@@ -8,6 +8,7 @@ import '../flags/feature_registry.dart';
 import '../localization/l10n.dart';
 import '../persistence/device_prefs.dart';
 import '../design_system/components.dart';
+import '../design_system/luxe.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
@@ -256,26 +257,11 @@ class AppShell extends StatelessWidget {
   final StatefulNavigationShell shell;
 
   static const tabs = [
-    (AppTab.home, 'tab.home', Icons.home_outlined, Icons.home_rounded),
-    (
-      AppTab.wardrobe,
-      'tab.wardrobe',
-      Icons.checkroom_outlined,
-      Icons.checkroom_rounded,
-    ),
-    (AppTab.outfits, 'tab.outfits', Icons.style_outlined, Icons.style_rounded),
-    (
-      AppTab.styleWorld,
-      'tab.style_world',
-      Icons.explore_outlined,
-      Icons.explore_rounded,
-    ),
-    (
-      AppTab.profile,
-      'tab.profile',
-      Icons.person_outline_rounded,
-      Icons.person_rounded,
-    ),
+    (AppTab.home, 'tab.home', TabGlyph.home),
+    (AppTab.wardrobe, 'tab.wardrobe', TabGlyph.wardrobe),
+    (AppTab.outfits, 'tab.outfits', TabGlyph.outfits),
+    (AppTab.styleWorld, 'tab.style_world', TabGlyph.styleWorld),
+    (AppTab.profile, 'tab.profile', TabGlyph.profile),
   ];
 
   @override
@@ -290,19 +276,17 @@ class AppShell extends StatelessWidget {
           < 400 => 1.0,
           _ => 1.3,
         },
-        child: NavigationBar(
+        child: AppBottomBar(
           key: const Key('bottom_nav'),
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
+          onSelected: (i) =>
               shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
+          items: [
             for (final t in tabs)
-              NavigationDestination(
+              (
                 key: Key('tab_${appTabIds[t.$1]}'),
-                icon: Icon(t.$3),
-                selectedIcon: Icon(t.$4),
+                glyph: t.$3,
                 label: context.tr(t.$2),
-                tooltip: context.tr(t.$2),
               ),
           ],
         ),
