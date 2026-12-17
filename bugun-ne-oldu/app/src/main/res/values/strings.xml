@@ -690,4 +690,9 @@
     <string name="privacy_crash">Çökme raporları</string>
     <string name="privacy_crash_desc">Uygulama çökerse teknik hata izini gönderir; içerik göndermez.</string>
     <string name="privacy_telemetry_unavailable">Bu sürümde kullanım verisi toplanmaz.</string>
+
+    <string name="backup_err_not_backup">Bu dosya bir Bugün Ne Oldu? yedeği değil.</string>
+    <string name="backup_err_newer">Bu yedek uygulamanın daha yeni bir sürümüyle oluşturulmuş. Lütfen uygulamayı güncelle.</string>
+    <string name="backup_err_no_space">Yedek, cihazdaki boş alana sığmıyor. Biraz yer açıp tekrar dene.</string>
+    <string name="backup_err_corrupt">Yedek dosyası bozuk veya eksik. Mevcut verilerine dokunulmadı.</string>
 </resources>

@@ -32,7 +32,7 @@ data class EventDraft(
     val coverName: String? = null,
 )
 
-class EventValidationException : IllegalArgumentException("Olay adı boş olamaz")
+class EventValidationException : IllegalArgumentException("event title is blank")
 
 /** Önemli yaşam olayları, özel kategoriler ve olay↔kayıt bağlantıları. */
 @Singleton
@@ -93,7 +93,7 @@ class EventRepository @Inject constructor(
             )
             return newId
         }
-        val current = dao.get(id) ?: throw IllegalStateException("Olay bulunamadı")
+        val current = dao.get(id) ?: throw IllegalStateException("event not found")
         dao.update(
             current.copy(
                 title = draft.title.trim(),

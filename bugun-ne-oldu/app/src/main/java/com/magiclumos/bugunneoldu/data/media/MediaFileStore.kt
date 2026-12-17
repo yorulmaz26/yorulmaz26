@@ -15,9 +15,9 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
-class InsufficientStorageException : IOException("Yetersiz depolama alanı")
-class UnsupportedMediaException : IOException("Desteklenmeyen dosya türü")
-class MediaTooLargeException(val limitBytes: Long) : IOException("Dosya çok büyük")
+class InsufficientStorageException : IOException("insufficient storage")
+class UnsupportedMediaException : IOException("unsupported media")
+class MediaTooLargeException(val limitBytes: Long) : IOException("file too large")
 
 /** Medya klasörüne kopyalanmış dosya. */
 data class ImportedFile(val name: String, val mimeType: String?, val sizeBytes: Long)
@@ -73,7 +73,7 @@ class MediaFileStore @Inject constructor(
         val name = "${UUID.randomUUID()}.$ext"
         val target = File(mediaDir, name)
         try {
-            val input = resolver.openInputStream(uri) ?: throw IOException("Dosya açılamadı")
+            val input = resolver.openInputStream(uri) ?: throw IOException("cannot open input")
             input.use { copyTo(it, target) }
         } catch (e: Exception) {
             target.delete()
@@ -102,7 +102,7 @@ class MediaFileStore @Inject constructor(
         val target = File(mediaDir, name)
         var thumbName: String? = null
         try {
-            val input = resolver.openInputStream(uri) ?: throw IOException("Dosya açılamadı")
+            val input = resolver.openInputStream(uri) ?: throw IOException("cannot open input")
             input.use { inp ->
                 target.outputStream().use { out ->
                     val buf = ByteArray(256 * 1024)

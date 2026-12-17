@@ -115,7 +115,7 @@ class BackupManagerTest {
         val e = assertFailsWith<BackupFormatException> {
             backup.prepareImport(ByteArrayInputStream(zip("manifest.json" to manifest, "entries.json" to "[]")))
         }
-        assertTrue(e.message!!.contains("daha yeni"))
+        assertEquals(BackupFormatException.Reason.NEWER_VERSION, e.reason)
     }
 
     @Test fun rejectsMissingMediaReference() = runTest {

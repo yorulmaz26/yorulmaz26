@@ -22,7 +22,6 @@ import kotlinx.coroutines.launch
 
 sealed interface DataMessage {
     data class Res(val res: Int, val args: List<Any> = emptyList()) : DataMessage
-    data class Text(val text: String) : DataMessage
 }
 
 data class DataUiState(
@@ -72,7 +71,16 @@ class DataManagementViewModel @Inject constructor(
                 val preview = backup.prepareImport(source)
                 _state.update { it.copy(preview = preview) }
             } catch (e: BackupFormatException) {
-                show(DataMessage.Text(e.message ?: ""))
+                show(
+                    DataMessage.Res(
+                        when (e.reason) {
+                            BackupFormatException.Reason.NOT_A_BACKUP -> R.string.backup_err_not_backup
+                            BackupFormatException.Reason.NEWER_VERSION -> R.string.backup_err_newer
+                            BackupFormatException.Reason.NO_SPACE -> R.string.backup_err_no_space
+                            BackupFormatException.Reason.CORRUPT -> R.string.backup_err_corrupt
+                        },
+                    ),
+                )
             } catch (e: Exception) {
                 show(DataMessage.Res(R.string.data_import_failed))
             } finally {

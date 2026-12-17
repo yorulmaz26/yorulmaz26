@@ -71,7 +71,6 @@ fun DataManagementScreen(onBack: () -> Unit, viewModel: DataManagementViewModel 
         val m = state.message ?: return@LaunchedEffect
         val text = when (m) {
             is DataMessage.Res -> context.getString(m.res, *m.args.toTypedArray())
-            is DataMessage.Text -> m.text
         }
         snackbar.showSnackbar(text)
         viewModel.messageShown()

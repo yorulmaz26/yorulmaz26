@@ -41,7 +41,10 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
-class BackupFormatException(message: String) : IOException(message)
+/** İçe aktarma hatası. Kullanıcıya [reason] üzerinden yerelleştirilmiş metin gösterilir; [detail] yalnızca teknik bilgidir. */
+class BackupFormatException(val reason: Reason, detail: String? = null) : IOException(listOfNotNull(reason.name, detail).joinToString(": ")) {
+    enum class Reason { NOT_A_BACKUP, NEWER_VERSION, NO_SPACE, CORRUPT }
+}
 
 /** İçe aktarma öncesi kullanıcıya gösterilen doğrulanmış önizleme. */
 data class ImportPreview(
@@ -88,7 +91,7 @@ class BackupManager @Inject constructor(
     }
 
     suspend fun export(target: Uri, onProgress: (Float) -> Unit = {}): Int = withContext(io) {
-        val out = context.contentResolver.openOutputStream(target, "wt") ?: throw IOException("Dosya yazılamadı")
+        val out = context.contentResolver.openOutputStream(target, "wt") ?: throw IOException("cannot open output")
         out.use { export(it, onProgress) }
     }
 
@@ -209,7 +212,7 @@ class BackupManager @Inject constructor(
     }
 
     suspend fun prepareImport(source: Uri): ImportPreview = withContext(io) {
-        val input = context.contentResolver.openInputStream(source) ?: throw IOException("Dosya açılamadı")
+        val input = context.contentResolver.openInputStream(source) ?: throw IOException("cannot open input")
         input.use { prepareImport(it) }
     }
 
@@ -228,8 +231,8 @@ class BackupManager @Inject constructor(
                     val entry = zip.nextEntry ?: break
                     if (entry.isDirectory) continue
                     val name = entry.name
-                    if (!isSafeName(name)) throw BackupFormatException("Geçersiz dosya yolu: $name")
-                    if (++count > MAX_FILES) throw BackupFormatException("Arşivde çok fazla dosya var")
+                    if (!isSafeName(name)) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "unsafe path")
+                    if (++count > MAX_FILES) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "too many files")
                     val target = File(workDir, name)
                     target.parentFile?.mkdirs()
                     target.outputStream().use { out ->
@@ -238,7 +241,7 @@ class BackupManager @Inject constructor(
                             val n = zip.read(buf)
                             if (n < 0) break
                             total += n
-                            if (total > maxImportBytes()) throw BackupFormatException("Arşiv cihazdaki boş alana sığmıyor")
+                            if (total > maxImportBytes()) throw BackupFormatException(BackupFormatException.Reason.NO_SPACE)
                             out.write(buf, 0, n)
                         }
                     }
@@ -246,69 +249,69 @@ class BackupManager @Inject constructor(
             }
             val manifestFile = File(workDir, MANIFEST)
             val entriesFile = File(workDir, ENTRIES)
-            if (!manifestFile.exists() || !entriesFile.exists()) throw BackupFormatException("Bu dosya bir Bugün Ne Oldu? yedeği değil")
+            if (!manifestFile.exists() || !entriesFile.exists()) throw BackupFormatException(BackupFormatException.Reason.NOT_A_BACKUP)
             val manifest = try {
                 json.decodeFromString<BackupManifest>(manifestFile.readText())
             } catch (e: Exception) {
-                throw BackupFormatException("Yedek bilgisi okunamadı")
+                throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "manifest")
             }
-            if (manifest.format != BackupManifest.FORMAT_ID) throw BackupFormatException("Bu dosya bir Bugün Ne Oldu? yedeği değil")
+            if (manifest.format != BackupManifest.FORMAT_ID) throw BackupFormatException(BackupFormatException.Reason.NOT_A_BACKUP)
             if (manifest.formatVersion > BackupManifest.CURRENT_VERSION) {
-                throw BackupFormatException("Bu yedek uygulamanın daha yeni bir sürümüyle oluşturulmuş. Lütfen uygulamayı güncelleyin.")
+                throw BackupFormatException(BackupFormatException.Reason.NEWER_VERSION)
             }
             val entries = try {
                 json.decodeFromString<List<BackupEntry>>(entriesFile.readText())
             } catch (e: Exception) {
-                throw BackupFormatException("Günlük kayıtları okunamadı")
+                throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "entries")
             }
             val capsules = File(workDir, CAPSULES).takeIf { it.isFile }?.let {
                 try {
                     json.decodeFromString<List<BackupCapsule>>(it.readText())
                 } catch (e: Exception) {
-                    throw BackupFormatException("Zaman kapsülleri okunamadı")
+                    throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "capsules")
                 }
             } ?: emptyList()
             val events = File(workDir, EVENTS).takeIf { it.isFile }?.let {
                 try {
                     json.decodeFromString<BackupEvents>(it.readText())
                 } catch (e: Exception) {
-                    throw BackupFormatException("Yaşam olayları okunamadı")
+                    throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "events")
                 }
             } ?: BackupEvents()
 
             fun requireMedia(path: String?) {
                 if (path == null) return
                 if (!isSafeName(path) || !path.startsWith("media/") || !File(workDir, path).isFile) {
-                    throw BackupFormatException("Yedekte eksik medya dosyası var")
+                    throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "missing media")
                 }
             }
             fun requireDate(value: String) {
-                runCatching { LocalDate.parse(value) }.getOrElse { throw BackupFormatException("Geçersiz tarih: $value") }
+                runCatching { LocalDate.parse(value) }.getOrElse { throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "date") }
             }
 
             val ids = HashSet<String>()
             for (e in entries) {
-                if (e.id.isBlank() || !ids.add(e.id)) throw BackupFormatException("Yedekte hatalı veya yinelenen kayıt var")
+                if (e.id.isBlank() || !ids.add(e.id)) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "entry id")
                 requireDate(e.entryDate)
                 for (m in e.media) {
-                    if (m.mediaType !in MEDIA_TYPES) throw BackupFormatException("Yedekte tanınmayan medya türü var")
+                    if (m.mediaType !in MEDIA_TYPES) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "media type")
                     requireMedia(m.file)
                     requireMedia(m.thumbnail)
                 }
             }
             val capsuleIds = HashSet<String>()
             for (c in capsules) {
-                if (c.id.isBlank() || !capsuleIds.add(c.id)) throw BackupFormatException("Yedekte hatalı zaman kapsülü var")
+                if (c.id.isBlank() || !capsuleIds.add(c.id)) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "capsule")
                 requireDate(c.openDate)
                 requireMedia(c.photo)
             }
             val categoryIds = HashSet<String>()
             for (c in events.categories) {
-                if (c.id.isBlank() || c.name.isBlank() || !categoryIds.add(c.id)) throw BackupFormatException("Yedekte hatalı olay kategorisi var")
+                if (c.id.isBlank() || c.name.isBlank() || !categoryIds.add(c.id)) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "category")
             }
             val eventIds = HashSet<String>()
             for (ev in events.events) {
-                if (ev.id.isBlank() || !eventIds.add(ev.id)) throw BackupFormatException("Yedekte hatalı yaşam olayı var")
+                if (ev.id.isBlank() || !eventIds.add(ev.id)) throw BackupFormatException(BackupFormatException.Reason.CORRUPT, "event")
                 requireDate(ev.eventDate)
                 requireMedia(ev.cover)
             }
