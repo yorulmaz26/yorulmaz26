@@ -48,6 +48,32 @@ jobs:
           path: bugun-ne-oldu/app/build/outputs/apk/debug/*.apk
           retention-days: 30
 
+  backend:
+    name: Bulut arka ucu (birim, kural ve emülatör entegrasyon testleri)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: bugun-ne-oldu/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Functions derleme + birim testleri
+        working-directory: bugun-ne-oldu/backend/functions
+        run: npm ci && npm run lint && npm test
+      - name: Güvenlik kuralı testleri (Firestore + Storage emülatörü)
+        working-directory: bugun-ne-oldu/backend/rules-tests
+        run: npm ci && npm run emulators:test
+      - name: Hesap silme ve eşzamanlılık entegrasyon testleri (emülatör)
+        working-directory: bugun-ne-oldu/backend/functions
+        run: PATH="$PWD/../rules-tests/node_modules/.bin:$PATH" npm run test:integration
+
   emulator:
     name: Emülatörde uçtan uca test (API 34)
     runs-on: ubuntu-latest

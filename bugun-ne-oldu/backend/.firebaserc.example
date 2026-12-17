@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "staging": "bugun-ne-oldu-staging",
+    "prod": "bugun-ne-oldu-prod"
+  }
+}

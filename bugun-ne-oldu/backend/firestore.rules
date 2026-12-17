@@ -1,0 +1,65 @@
+rules_version = '2';
+// Bugün Ne Oldu? — Firestore kuralları.
+// İlke: her kullanıcı yalnızca kendi users/{uid} ağacına erişir.
+// private/* ve purchaseTokens/* yalnızca Cloud Functions (Admin SDK) tarafından yazılır.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Senkronlanan her belgede zorunlu alanlar ve tür kontrolleri.
+    function validSyncDoc(id) {
+      let d = request.resource.data;
+      return d.keys().hasAll(['rev', 'deleted', 'serverUpdatedAt', 'updatedAt'])
+        && d.rev is int && d.rev >= 1
+        && d.deleted is bool
+        && d.serverUpdatedAt == request.time
+        && d.updatedAt is int
+        && id.size() <= 64
+        && (!d.keys().hasAny(['ownerUid']) || d.ownerUid == request.auth.uid);
+    }
+    // Sürüm her yazmada tam olarak 1 artar (iyimser kilit; çakışma istemcide çözülür).
+    function revBump() {
+      return resource == null
+        ? request.resource.data.rev == 1
+        : request.resource.data.rev == resource.data.rev + 1;
+    }
+    function smallEnough() {
+      // Firestore belge sınırı 1 MiB; metin alanları için ek güvenli sınır.
+      return (!request.resource.data.keys().hasAny(['text']) || request.resource.data.text.size() <= 200000)
+        && (!request.resource.data.keys().hasAny(['title']) || request.resource.data.title.size() <= 500);
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['createdAt', 'cloudEnabledAt']);
+      // Hesap silme yalnızca deleteAccount fonksiyonu ile (alt ağaç + Storage + Auth birlikte).
+      allow delete: if false;
+
+      match /{collection}/{docId} {
+        allow read: if isOwner(uid)
+          && collection in ['entries', 'capsules', 'events', 'categories', 'links'];
+        allow create, update: if isOwner(uid)
+          && collection in ['entries', 'capsules', 'events', 'categories', 'links']
+          && validSyncDoc(docId) && revBump() && smallEnough();
+        // Fiziksel silme yok: silme tombstone (deleted=true) ile yapılır.
+        allow delete: if false;
+      }
+
+      match /private/{docId} {
+        allow read: if isOwner(uid) && docId in ['entitlement', 'usage'];
+        allow write: if false;
+      }
+    }
+
+    match /purchaseTokens/{hash} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

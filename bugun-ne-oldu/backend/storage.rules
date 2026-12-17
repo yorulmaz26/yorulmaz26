@@ -1,0 +1,58 @@
+rules_version = '2';
+// Bugün Ne Oldu? — Storage kuralları.
+// users/{uid}/media/{name}: yalnızca sahip; izinli türler; dosya başına boyut sınırı;
+// kota: Functions'ın yazdığı private/usage ve private/entitlement belgelerine göre.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    function allowedType() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp|heic|heif)')
+        || request.resource.contentType.matches('video/(mp4|3gpp|webm|quicktime)')
+        || request.resource.contentType.matches('audio/(mp4|aac|mpeg|ogg|webm|m4a|x-m4a)');
+    }
+    function maxBytesFor() {
+      return request.resource.contentType.matches('video/.*') ? 500 * 1024 * 1024 : 50 * 1024 * 1024;
+    }
+    function entitlementPath(uid) {
+      return /databases/(default)/documents/users/$(uid)/private/entitlement;
+    }
+    function usagePath(uid) {
+      return /databases/(default)/documents/users/$(uid)/private/usage;
+    }
+    function quotaBytes(uid) {
+      return firestore.exists(entitlementPath(uid))
+          && firestore.get(entitlementPath(uid)).data.get('premium', false) == true
+        ? firestore.get(entitlementPath(uid)).data.get('quotaBytes', 53687091200)
+        : 1073741824;
+    }
+    function usedBytes(uid) {
+      return firestore.exists(usagePath(uid))
+        ? firestore.get(usagePath(uid)).data.get('storageBytes', 0)
+        : 0;
+    }
+    function withinQuota(uid) {
+      return usedBytes(uid) + request.resource.size <= quotaBytes(uid);
+    }
+    // Dosya adı: UUID + izinli uzantı (yol enjeksiyonu ve tahmin edilebilir ad yok).
+    function validName(name) {
+      return name.matches('[0-9a-fA-F-]{36}(_thumb)?\\.(jpg|jpeg|png|webp|heic|mp4|3gp|webm|mov|m4a|aac|mp3|ogg)');
+    }
+
+    match /users/{uid}/media/{name} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validName(name) && allowedType()
+        && request.resource.size > 0 && request.resource.size <= maxBytesFor()
+        && withinQuota(uid);
+      // Aynı ad = aynı içerik (UUID). Not: Storage emülatörü üzerine yazmayı 'create' sayar;
+      // üretimde 'update' kuralı geçerlidir. Her iki durumda da yalnızca sahip yazabilir.
+      allow update: if false;
+      allow delete: if isOwner(uid);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

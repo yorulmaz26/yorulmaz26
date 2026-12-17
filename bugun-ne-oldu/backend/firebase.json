@@ -1,0 +1,21 @@
+{
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json", "location": "europe-west1" },
+  "storage": { "rules": "storage.rules" },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "bugun-ne-oldu",
+      "ignore": ["node_modules", ".git", "*.local", "test", "lib/test"],
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+    }
+  ],
+  "hosting": { "public": "hosting/public", "ignore": ["firebase.json", "**/.*"] },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "storage": { "port": 9199 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}
