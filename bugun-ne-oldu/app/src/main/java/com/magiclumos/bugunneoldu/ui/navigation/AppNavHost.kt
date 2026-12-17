@@ -53,6 +53,7 @@ import com.magiclumos.bugunneoldu.ui.editor.EditorScreen
 import com.magiclumos.bugunneoldu.ui.home.HomeScreen
 import com.magiclumos.bugunneoldu.ui.lock.LockSetupScreen
 import com.magiclumos.bugunneoldu.ui.memories.MemoriesScreen
+import com.magiclumos.bugunneoldu.ui.stats.StatsScreen
 import com.magiclumos.bugunneoldu.ui.profile.AboutScreen
 import com.magiclumos.bugunneoldu.ui.profile.DataManagementScreen
 import com.magiclumos.bugunneoldu.ui.profile.PrivacyScreen
@@ -146,6 +147,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
                     onOpenData = { navController.navigate(DataManagementRoute) },
                     onOpenPrivacy = { navController.navigate(PrivacyRoute) },
                     onOpenAbout = { navController.navigate(AboutRoute) },
+                    onOpenStats = { navController.navigate(StatsRoute) },
                 )
             }
             composable<EditorRoute> {
@@ -224,6 +226,7 @@ fun AppRoot(launchTarget: LaunchTarget?, onLaunchTargetHandled: () -> Unit) {
             composable<DataManagementRoute> { DataManagementScreen(onBack = { navController.popBackStack() }) }
             composable<PrivacyRoute> { PrivacyScreen(onBack = { navController.popBackStack() }) }
             composable<AboutRoute> { AboutScreen(onBack = { navController.popBackStack() }) }
+            composable<StatsRoute> { StatsScreen(onBack = { navController.popBackStack() }) }
         }
     }
 }

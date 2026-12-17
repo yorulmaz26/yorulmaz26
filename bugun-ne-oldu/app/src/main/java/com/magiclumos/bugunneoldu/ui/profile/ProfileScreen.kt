@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
@@ -82,6 +83,7 @@ fun ProfileScreen(
     onOpenData: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenStats: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val settings by viewModel.state.collectAsStateWithLifecycle()
@@ -206,6 +208,8 @@ fun ProfileScreen(
             item { SectionTitle(stringResource(R.string.profile_section_data)) }
             item {
                 AppCard(contentPadding = 0.dp) {
+                    NavRow(Icons.Outlined.BarChart, stringResource(R.string.stats_title), stringResource(R.string.profile_stats_desc), onOpenStats)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     NavRow(Icons.Outlined.Storage, stringResource(R.string.data_title), stringResource(R.string.profile_data_desc), onOpenData)
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     NavRow(Icons.Outlined.Shield, stringResource(R.string.privacy_title), stringResource(R.string.profile_privacy_desc), onOpenPrivacy)

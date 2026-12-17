@@ -401,4 +401,38 @@
     <string name="cd_day_has_event">önemli olay var</string>
     <string name="entry_linked_events">Bağlı olaylar</string>
     <string name="home_today_events">Bugün</string>
+    <!-- İstatistikler -->
+    <string name="stats_title">İstatistikler</string>
+    <string name="profile_stats_desc">Yazma alışkanlığına sakin bir bakış</string>
+    <string name="stats_empty_title">Henüz istatistik yok</string>
+    <string name="stats_empty_message">İlk anını kaydettiğinde burada küçük bir özet göreceksin.</string>
+    <string name="stats_total">Toplam anı</string>
+    <string name="stats_days">Yazılan gün</string>
+    <string name="stats_photo_entries">Fotoğraflı anı</string>
+    <string name="stats_favorites">Favori</string>
+    <string name="stats_since">İlk anın: %1$s</string>
+    <string name="stats_streak_title">Seri</string>
+    <string name="stats_streak_current">Güncel seri</string>
+    <string name="stats_streak_longest">En uzun seri</string>
+    <string name="stats_streak_note">Bugün henüz yazmadıysan serin dünden devam ediyor sayılır.</string>
+    <string name="stats_streak_zero">Seri tutmak zorunlu değil; istediğin zaman yeniden başlayabilirsin.</string>
+    <plurals name="stats_days_count">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <string name="stats_monthly_title">Aylara göre anılar</string>
+    <string name="stats_prev_year">Önceki yıl</string>
+    <string name="stats_next_year">Sonraki yıl</string>
+    <string name="stats_monthly_none">%1$d yılında kayıtlı anı yok.</string>
+    <string name="stats_monthly_summary">%1$d yılında %2$d anı. En çok yazdığın ay: %3$s (%4$d).</string>
+    <string name="stats_show_table">Tablo olarak göster</string>
+    <string name="stats_hide_table">Tabloyu gizle</string>
+    <string name="stats_yearly_title">Yıllara göre anılar</string>
+    <string name="stats_yearly_desc">Yıllara göre anı sayısı: %1$s</string>
+    <string name="stats_mood_title">Ruh hâli seçimlerin</string>
+    <string name="stats_mood_insufficient">Bu bölüm için henüz yeterli veri yok. Ruh hâli seçtiğin en az %1$d anı olduğunda dağılım görünecek.</string>
+    <string name="stats_mood_based_on">Ruh hâli seçtiğin %1$d anıya göre</string>
+    <string name="stats_mood_disclaimer">Bu yalnızca senin seçimlerinin sayımıdır; bir değerlendirme ya da sağlıkla ilgili bir çıkarım değildir.</string>
+    <string name="stats_definitions_title">Nasıl hesaplanıyor?</string>
+    <string name="stats_definitions">• Toplam anı: kaydedilmiş tüm anılar (taslaklar hariç).\n• Yazılan gün: en az bir anının olduğu farklı günler.\n• Seri: art arda anı yazdığın günler. Güncel seri bugün ya da dün biter.\n• Fotoğraflı anı: en az bir fotoğraf eklenmiş anılar.\n• Tüm hesaplamalar yalnızca bu cihazda yapılır.</string>
 </resources>

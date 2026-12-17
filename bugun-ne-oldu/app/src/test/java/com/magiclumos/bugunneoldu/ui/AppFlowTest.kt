@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -204,6 +205,19 @@ class AppFlowTest {
         node("Profilim").performClick()
         waitForText("Günlük hatırlatma")
         shot("07_profile")
+
+        // 7b) İstatistikler: özet kartlar, aylık grafik, ruh hâli dağılımı (4 ruh hâli seçili kayıt ≥ eşik).
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst()
+            .performScrollToNode(androidx.compose.ui.test.hasText("İstatistikler"))
+        node("İstatistikler").performClick()
+        waitForText("Güncel seri")
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Toplam anı: 4")).onFirst().assertExists()
+        shot("07b_stats")
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst()
+            .performScrollToNode(androidx.compose.ui.test.hasText("Nasıl hesaplanıyor?"))
+        shot("07c_stats_moods")
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Geri")).onFirst().performClick()
+        waitForText("Veri yönetimi")
 
         // 8) Kilit: etkinleştir, arka plana geçince kilitlenir, PIN ile açılır.
         runBlocking { lock.enable("2468") }

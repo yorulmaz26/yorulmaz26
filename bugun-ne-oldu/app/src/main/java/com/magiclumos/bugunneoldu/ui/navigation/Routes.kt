@@ -14,6 +14,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class VideoPlayerRoute(val mediaId: String)
 @Serializable data object PrivacyRoute
 @Serializable data object AboutRoute
+@Serializable data object StatsRoute
 @Serializable data object DataManagementRoute
 @Serializable data object LockSetupRoute
 
