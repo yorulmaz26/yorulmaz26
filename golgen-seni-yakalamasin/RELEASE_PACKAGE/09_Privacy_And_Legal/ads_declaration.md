@@ -1,6 +1,6 @@
 # Reklam Beyanı
 
-**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.golgen.oyun` — v1.1.0
+**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.magiclumos.doppelglow` — v1.2.0
 **Reklam ağı:** Google Mobile Ads SDK (AdMob) + Google User Messaging Platform (UMP, EEA/UK onayı)
 **Play Console — Contains ads:** **Evet**
 
@@ -28,6 +28,13 @@
 - İzlemek zorunlu değildir; reddetmek oyunu engellemez.
 - Ödül şans unsuru içermez (sabit ödül; kumar/ganimet kutusu yok).
 - Ödül yalnızca reklam tamamlandığında (SDK ödül geri çağrısı) verilir.
+
+## 3b. Reklamsız sürüm (1.2.0, uygulama içi satın alma `remove_ads`)
+
+- Tek seferlik satın alma; **banner ve geçiş reklamları kalıcı olarak kapanır** (`GameView.bannerWanted`, `afterRunBreak`).
+- **İsteğe bağlı ödüllü videolar kalır** (yalnızca kullanıcı dokunursa): reklamsız sürümün açıklaması bunu açıkça söyler ("Banner ve geçiş reklamları kapalı").
+- Bu nedenle AdMob SDK reklamsız sürümde de başlatılır; Play Console'da **Contains ads: Evet** kalmalıdır.
+- Satın alma Google Play'den her açılışta doğrulanır; iade edilirse reklamlar geri gelir. Aynı Google hesabıyla yeni cihazda otomatik geri yüklenir.
 
 ## 4. Onay (UMP)
 

@@ -1,6 +1,6 @@
 # Google Play Data Safety Formu — TASLAK
 
-**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.golgen.oyun` — v1.1.0
+**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.magiclumos.doppelglow` — v1.2.0 (uygulama içi satın almalar eklendi)
 **Geliştirici:** Magic Lumos Software
 
 > **ÖNEMLİ — UYARI:** Google'ın resmi AdMob veri beyanı sayfası
@@ -16,7 +16,7 @@
 | Does your app collect or share any of the required user data types? | **Yes** | Yalnızca reklam SDK'sı nedeniyle |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** | Google SDK'ları HTTPS/TLS kullanır — MANUEL KONTROL GEREKLİ |
 | Do you provide a way for users to request that their data is deleted? | **Hayır / açıklama** — aşağıya bakın | Bkz. Bölüm 4 |
-| Privacy policy URL | `[GİZLİLİK POLİTİKASI URL'si]` | Herkese açık URL zorunlu |
+| Privacy policy URL | `https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/` | Yayında (23 Aralık 2026 sürümü satın almaları kapsar) |
 
 ## 2. Data types — Google Mobile Ads SDK (beklenen satırlar)
 
@@ -38,7 +38,8 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 | Category | Cevap |
 |---|---|
 | Personal info (name, email, user IDs, address, phone, etc.) | Not collected |
-| Financial info | Not collected (uygulama içi satın alma yok) |
+| Financial info — Payment info, Credit score, Other financial info | Not collected (ödemeyi Google Play işler; kart/ödeme bilgisi uygulamaya hiç gelmez) |
+| Financial info — **Purchase history** | **Not collected** önerilir — bkz. aşağıdaki not. MANUEL KONTROL GEREKLİ |
 | Health and fitness | Not collected |
 | Messages | Not collected (sohbet yok) |
 | Photos and videos | Not collected |
@@ -49,6 +50,8 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 | Location — Precise location | Not collected (konum izni yok) |
 | App activity — Other user-generated content, In-app search history, Installed apps, Other actions | Not collected — MANUEL KONTROL GEREKLİ |
 | Web browsing | Not collected |
+
+**Uygulama içi satın almalar (1.2.0):** Satın alma Google Play Faturalandırma ile yapılır. Uygulama, Google Play'den cihazda yalnızca ürün kimliği, satın alma durumu, satın alma jetonu ve imzayı alır; bunları hiçbir sunucuya göndermez (uygulamanın sunucusu yoktur). Play'in tanımında veri ancak cihazdan geliştiriciye/üçüncü tarafa aktarılırsa "toplanmış" sayıldığı için **Purchase history: Not collected** önerilir. Google Play'in ödeme için işlediği veriler Google'ın kendi beyanı kapsamındadır. Bu yorum Google'ın Data safety yardım sayfasıyla (Play Billing ile ilgili SSS) doğrulanmalıdır: bu ortamdan support.google.com açılamadı — MANUEL KONTROL GEREKLİ. Emin olunamazsa temkinli seçenek: Purchase history → Collected, Not shared, Required, Purpose: App functionality.
 
 **Yerel ilerleme verisi (SharedPreferences):** Cihazdan çıkmadığı ve geliştiriciye iletilmediği için Play tanımında "toplanan veri" sayılmaz. Android Otomatik Yedekleme (`allowBackup=true`) kullanıcının cihaz ayarlarına bağlı olarak Google tarafından yapılır; uygulama bu veriyi geliştiriciye göndermez.
 
@@ -65,6 +68,7 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 |---|---|
 | Advertising ID declaration — Does your app use advertising ID? | **Yes** — Purpose: Advertising or marketing (+ Analytics, Fraud prevention — MANUEL KONTROL GEREKLİ) |
 | Contains ads | **Yes** |
+| In-app purchases | **Yes** — `remove_ads` (kalıcı) ve `lives_refill` (tüketilebilir); fiyat aralığı Play Console'da ürün fiyatlarından otomatik görünür |
 | Target audience | 13+ (bkz. `content_rating_and_audience.md`) |
 | Independent security review | No (isteğe bağlı) |
 
@@ -72,7 +76,8 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 
 - [ ] Resmi AdMob veri beyanı sayfası açılıp tüm SDK satırları doğrulandı
 - [ ] Kullanılan `play-services-ads` ve UMP sürümleri kontrol edildi
-- [ ] Gizlilik politikası herkese açık URL'de yayımlandı ve forma girildi
+- [x] Gizlilik politikası herkese açık URL'de yayımlandı (23 Aralık 2026 sürümü satın almaları kapsar)
+- [ ] "Purchase history" satırı Google'ın Data safety yardım sayfasıyla doğrulandı
 - [ ] Form içeriği gizlilik politikası ile tutarlı
 
 ---
@@ -80,4 +85,4 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 
 ## Yayınlanan adres
 
-https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/ (GitHub Pages, gh-pages dalı, 16 Aralık 2026)
+https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/ (GitHub Pages, gh-pages dalı; ilk yayın 16 Aralık 2026, satın alma bölümüyle güncelleme 23 Aralık 2026)

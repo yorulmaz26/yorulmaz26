@@ -29,6 +29,40 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+      - name: Yayın ayarları (varsa GitHub Secrets'tan; yoksa test kimlikleri ve debug imzası)
+        # Ayarlar > Secrets and variables > Actions altına eklenirse kullanılır. Değerler loglara yazılmaz.
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+          PLAY_LICENSE_KEY: ${{ secrets.PLAY_LICENSE_KEY }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+          ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
+        run: |
+          mkdir -p ~/.gradle
+          P=~/.gradle/gradle.properties
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ -n "$UPLOAD_STORE_PASSWORD" ]; then
+            echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            { echo "uploadStoreFile=$RUNNER_TEMP/upload.jks"
+              echo "uploadStorePassword=$UPLOAD_STORE_PASSWORD"
+              echo "uploadKeyAlias=${UPLOAD_KEY_ALIAS:-doppelglow-upload}"
+              echo "uploadKeyPassword=${UPLOAD_KEY_PASSWORD:-$UPLOAD_STORE_PASSWORD}"; } >> $P
+            echo "UPLOAD_SIGNED=1" >> $GITHUB_ENV
+            echo "Yükleme anahtarı bulundu: release APK/AAB yükleme anahtarıyla imzalanacak" | tee -a $GITHUB_STEP_SUMMARY
+          else
+            echo "Yükleme anahtarı secret'ı yok: release APK/AAB debug anahtarıyla imzalanır (Play'e yüklenemez)" | tee -a $GITHUB_STEP_SUMMARY
+          fi
+          [ -n "$PLAY_LICENSE_KEY" ] && echo "playLicenseKey=$PLAY_LICENSE_KEY" >> $P && echo "Satın alma imza doğrulaması: açık" | tee -a $GITHUB_STEP_SUMMARY
+          if [ -n "$ADMOB_APP_ID" ] && [ -n "$ADMOB_BANNER_ID" ] && [ -n "$ADMOB_INTERSTITIAL_ID" ] && [ -n "$ADMOB_REWARDED_ID" ]; then
+            { echo "admobAppId=$ADMOB_APP_ID"; echo "admobBannerId=$ADMOB_BANNER_ID"
+              echo "admobInterstitialId=$ADMOB_INTERSTITIAL_ID"; echo "admobRewardedId=$ADMOB_REWARDED_ID"; } >> $P
+            echo "AdMob: gerçek kimlikler kullanılıyor" | tee -a $GITHUB_STEP_SUMMARY
+          else
+            echo "AdMob: Google TEST kimlikleri kullanılıyor" | tee -a $GITHUB_STEP_SUMMARY
+          fi
       - name: Birim testleri, lint, debug/release APK ve AAB
         run: |
           chmod +x gradlew
@@ -53,6 +87,11 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/GolgenSeniYakalamasin-debug.apk
           cp app/build/outputs/apk/release/app-release.apk ../dist/GolgenSeniYakalamasin.apk
           cp app/build/outputs/bundle/release/app-release.aab ../dist/GolgenSeniYakalamasin.aab
+          if [ "${UPLOAD_SIGNED:-0}" = "1" ]; then
+            V=$(grep -oE "versionName '[^']+'" app/build.gradle | cut -d"'" -f2)
+            cp ../dist/GolgenSeniYakalamasin.aab "../dist/Doppelglow-$V-upload-signed.aab"
+            keytool -printcert -jarfile "../dist/Doppelglow-$V-upload-signed.aab" | grep -m1 SHA256 | tee -a $GITHUB_STEP_SUMMARY
+          fi
           # 64 bit / 16 KB: native (.so) kütüphane var mı?
           echo "native kütüphaneler: $(unzip -l ../dist/GolgenSeniYakalamasin.apk | grep -c '\.so$')" | tee -a $GITHUB_STEP_SUMMARY
           ls -la ../dist

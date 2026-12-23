@@ -271,8 +271,8 @@ TAS2=$(timeout 20 adb logcat -d -s GolgenTasma:W 2>/dev/null | grep "olcek=" | s
 echo "$TAS2" >> "$OUT/metin_tasmalari.txt"
 if [ -z "$TAS2" ]; then ok "Satın alma butonları (ayarlar + can penceresi) 6 dilde taşmasız"; else bad "Satın alma metni taşması: $(echo "$TAS2" | head -3 | tr '\n' ';')"; fi
 # Can satın alma: pencere → satın al → canlar dolar ve beklenen bölüm başlar
-adbt shell am start -n $ACT --es magaza demo --es dil tr --ei canlar 0 --es ekran gorevler >/dev/null; sleep 1.4
 clear_log
+adbt shell am start -n $ACT --es magaza demo --es dil tr --ei canlar 0 --es ekran gorevler >/dev/null; sleep 1.4
 tap_target MissionsScreen bolum-0; sleep 1.0
 if log | grep -q "hedef ekran=LivesDialog ad=can-satinal"; then ok "Can penceresinde 'Canları hemen doldur' (Google Play fiyatıyla) gösterildi"; else bad "Can satın alma butonu görünmedi"; fi
 tap_target LivesDialog can-satinal; sleep 1.2

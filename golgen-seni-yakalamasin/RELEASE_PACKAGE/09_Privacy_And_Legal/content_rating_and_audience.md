@@ -1,6 +1,6 @@
 # İçerik Derecelendirmesi ve Hedef Kitle
 
-**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.golgen.oyun` — v1.1.0
+**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.magiclumos.doppelglow` — v1.2.0
 
 ## 1. IARC anketi — önerilen cevaplar
 
@@ -14,12 +14,12 @@ Kategori: **Game (Oyun)** — Arcade
 | Cinsellik / çıplaklık (Sexuality/Nudity) | **Hayır** | |
 | Kaba dil (Language) | **Hayır** | |
 | Uyuşturucu, alkol, tütün (Controlled substances) | **Hayır** | |
-| Kumar / simüle kumar (Gambling) | **Hayır** | Ödüllü reklam şans unsuru içermez; sabit +1 can verir. Ganimet kutusu yok. |
+| Kumar / simüle kumar (Gambling) | **Hayır** | Ödüllü reklam şans unsuru içermez; sabit +1 can verir. Satın almalar sabit içeriklidir; ganimet kutusu yok. |
 | Ayrımcılık / nefret | **Hayır** | |
 | Kullanıcı etkileşimi (Users interact / communicate) | **Hayır** | Sohbet, çok oyunculu mod veya kullanıcı içeriği yok |
 | Kişisel bilgi paylaşımı (Shares personal info) | **Hayır** | |
 | Konum paylaşımı (Shares location with other users) | **Hayır** | Konum izni yok |
-| Dijital ürün satın alma (Digital purchases) | **Hayır** | Uygulama içi satın alma yok |
+| Dijital ürün satın alma (Digital purchases) | **Evet** | 1.2.0: reklamsız sürüm (`remove_ads`) ve can doldurma (`lives_refill`), Google Play Faturalandırma ile. Ganimet kutusu / rastgele ödül yok: ne alındığı satın almadan önce bellidir |
 | Reklam içerir (Contains ads) | **Evet** | AdMob banner, geçiş ve isteğe bağlı ödüllü reklam |
 | İnternet erişimi gereksiz/ sınırsız web | **Hayır** | Tarayıcı yok; internet yalnızca reklamlar için |
 
@@ -55,7 +55,7 @@ Kategori: **Game (Oyun)** — Arcade
 | Field | Cevap |
 |---|---|
 | Contains ads | **Yes / Evet** |
-| In-app purchases | **No / Hayır** |
+| In-app purchases | **Yes / Evet** (IARC: "Users can purchase digital goods" / "In-App Purchases" bilgi etiketi çıkması beklenir) |
 | Government app / News app / COVID-19 / Financial features / Health | Hayır |
 | Data safety | Bkz. `data_safety_form_draft.md` |
 
