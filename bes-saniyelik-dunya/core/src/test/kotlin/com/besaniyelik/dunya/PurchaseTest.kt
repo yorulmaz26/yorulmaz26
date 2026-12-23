@@ -28,7 +28,8 @@ class PurchaseTest {
         val billing = TestBilling()
         val store = Store(billing, profile) { lives }
         val ads = TestAds()
-        val director = AdDirector(ads, profile) { 10_000_000L }.also { it.store = store }
+        var time = 10_000_000L
+        val director = AdDirector(ads, profile) { time }.also { it.store = store }
         val notes = ArrayList<String>()
         init { store.notify = { notes += it }; store.start() }
         fun reload() = ProfileService(SaveManager(FileSaveStorage(dir)), FixedClock(20000))
@@ -39,6 +40,7 @@ class PurchaseTest {
         val e = Env()
         for (id in 1..20) e.profile.onLevelResult(LevelResult(testLevel(id), true, 3, 30, 30, 0, 1800, 20, 6, 0, false))
         repeat(5) { e.director.onBreakEarned() }
+        e.time += 30 * 60_000L // oturumun ilk dakikaları geçti
         assertTrue(e.director.interstitialDue(), "satın almadan önce koşullar sağlanınca geçiş reklamı var")
         e.store.buy(Products.REMOVE_ADS)
         assertEquals(listOf(Products.REMOVE_ADS), e.billing.launched)

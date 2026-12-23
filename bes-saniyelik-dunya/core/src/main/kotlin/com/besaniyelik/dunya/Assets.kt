@@ -88,7 +88,7 @@ class Assets : Disposable {
     companion object {
         /** Türkçe, İngilizce, Almanca, İtalyanca, Fransızca ve İspanyolca için gereken bütün karakterler (Latin-1 + ekler). */
         val FONT_CHARS: String = FreeTypeFontGenerator.DEFAULT_CHARS + (0xA0..0xFF).map { it.toChar() }.joinToString("") +
-            "çÇğĞıİöÖşŞüÜâÂîÎûÛ•…×→←↑↓★✓–—‘’‚“”„‹›«»ŒœŸ€"
+            "çÇğĞıİöÖşŞüÜâÂîÎûÛ•…×→←↑↓★✓–—‘’‚“”„‹›«»ŒœŸ€₺₹₽₩₫₱₴₦₸₡₲₵₭₮₼"
     }
     val ui = TextureAtlas(Gdx.files.internal("atlas/ui.atlas"))
     val game = TextureAtlas(Gdx.files.internal("atlas/game.atlas"))

@@ -57,10 +57,11 @@ class BesSaniyelikDunya(val platform: Platform = Platform.NONE) : Game() {
         L.use(st.language)
         lives = LifeService(profile, platform.time)
         lives.update()
+        ads = com.besaniyelik.dunya.ads.AdDirector(platform.ads, profile)
+        // satın almalar reklam yöneticisinden SONRA kurulur (reklamsız sürüm reklam kararlarını etkiler)
         store = com.besaniyelik.dunya.billing.Store(platform.billing, profile) { lives }
         ads.store = store
         store.start()
-        ads = com.besaniyelik.dunya.ads.AdDirector(platform.ads, profile)
         audio = AudioManager { profile.data.settings }
         kit = UiKit(assets, audio)
         setScreen(IntroScreen(this))
