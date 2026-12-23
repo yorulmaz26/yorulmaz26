@@ -18,10 +18,13 @@ Google'ın resmî "AdMob Play veri açıklaması" sayfası (developers.google.co
 - Veriler aktarımda şifrelenir (SDK HTTPS kullanır). Kullanıcı verilerin silinmesini isteyebilir mi: uygulamada hesap yok; reklam kimliği Android ayarlarından sıfırlanır.
 
 ## İzinler (birleştirilmiş manifest)
-INTERNET, ACCESS_NETWORK_STATE (reklam + saat), ACCESS_WIFI_STATE, CHANGE_WIFI_MULTICAST_STATE (yerel çok oyunculu), AD_ID ve ACCESS_ADSERVICES_* (AdMob), WAKE_LOCK, FOREGROUND_SERVICE (AdMob'un WorkManager bağımlılığı). Gereksiz izin yok; konum, kamera, depolama gibi hassas izin yok.
+INTERNET, ACCESS_NETWORK_STATE (reklam + saat), com.android.vending.BILLING (Google Play Faturalandırma), ACCESS_WIFI_STATE, CHANGE_WIFI_MULTICAST_STATE (yerel çok oyunculu), AD_ID ve ACCESS_ADSERVICES_* (AdMob), WAKE_LOCK, FOREGROUND_SERVICE (AdMob'un WorkManager bağımlılığı). Gereksiz izin yok; konum, kamera, depolama gibi hassas izin yok.
 
 ## Play Console beyanları
-- **Reklam içerir:** Evet. **Uygulama içi satın alma:** Yok (Google Play Billing kullanılmıyor → UYGULANAMAZ).
+- **Reklam içerir:** Evet. **Uygulama içi satın alma:** Evet (sürüm 3.1'den itibaren, Google Play Faturalandırma 8.3.0):
+  - `remove_ads` — tek seferlik, tüketilmeyen; banner ve geçiş reklamlarını kapatır.
+  - `lives_refill` — tüketilebilir; canları doldurur.
+  - Oyun ödeme bilgisi almaz/saklamaz; yalnızca sahip olunan ürünleri Google Play'den okur. Veri güvenliği formunda "Finansal bilgi › Satın alma geçmişi" için: uygulama bu veriyi kendisi toplamıyor/göndermiyor, işlem Google Play tarafından yapılıyor → **MANUEL KONTROL GEREKLİ** (Play Console'daki güncel açıklamayla karşılaştırın).
 - **Hedef yaş:** Öneri 13+ (13 yaş altı seçilirse Aileler politikası, çocuklara yönelik reklam ayarları ve sertifikalı reklam SDK'sı zorunlu olur).
 - **İçerik derecelendirmesi (IARC anketi önerilen yanıtlar):** Şiddet: yok (yalnızca uzay aracı çarpışınca küçük patlama efekti, kan yok) · Korku/cinsellik/kumar/uyuşturucu: yok · Kullanıcı etkileşimi: yerel çok oyunculu, sohbet yok, kullanıcı içeriği yok · Konum paylaşımı: yok · Dijital satın alma: yok. Beklenen sonuç: PEGI 3 / ESRB Everyone / USK 0.
 - **Gizlilik politikası URL'si:** https://yorulmaz26.github.io/yorulmaz26/planetgap/privacy/ → TAMAMLANDI.

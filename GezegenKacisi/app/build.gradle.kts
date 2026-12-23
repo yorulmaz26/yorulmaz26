@@ -21,8 +21,8 @@ android {
         applicationId = "com.magiclumos.planetgap"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "3.0"
+        versionCode = 14
+        versionName = "3.1"
 
         manifestPlaceholders["admobAppId"] = admobAppId
         resValue("string", "ad_banner_id", adBannerId)
@@ -69,6 +69,19 @@ android {
         localeFilters += listOf("en", "tr", "de", "it", "fr", "es")
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // Ekran görüntüsü testi: ROBOLECTRIC_DEPS klasöründeki android-all dosyasıyla çevrim dışı çalışır
+        unitTests.all { test ->
+            // Normal çalıştırmada (ve CI'da) ekran görüntüsü testi atlanır; yalnızca SHOTS_DIR verilince çalışır
+            if (System.getenv("SHOTS_DIR").isNullOrEmpty()) test.exclude("**/ScreenshotTest*")
+            System.getenv("ROBOLECTRIC_DEPS")?.let {
+                test.systemProperty("robolectric.offline", "true")
+                test.systemProperty("robolectric.dependency.dir", it)
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -83,7 +96,11 @@ android {
 dependencies {
     implementation("com.google.android.gms:play-services-ads:24.9.0")
     implementation("com.google.android.ump:user-messaging-platform:3.2.0")
+    // Google Play Faturalandırma: reklamsız sürüm ve can satın alma
+    implementation("com.android.billingclient:billing:8.3.0")
     testImplementation("junit:junit:4.13.2")
+    // Ekran görüntüsü testi (yalnızca SHOTS_DIR ortam değişkeni verilince çalışır)
+    testImplementation("org.robolectric:robolectric:4.14.1")
 }
 
 // --- Çeviri denetimi -------------------------------------------------------------------------------

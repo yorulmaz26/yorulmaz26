@@ -161,6 +161,7 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
         private const val REGEN_MIN = GameRules.LIFE_REGEN_SECONDS / 60
         private const val BRAND = "Magic Lumos Software"
         private const val KEY_LANG = "language"         // "" = telefonun dili
+        private const val KEY_NO_ADS = "no_ads"          // reklamsız sürüm (Google Play'den her açılışta doğrulanır)
         private const val KEY_MP_HELP_SEEN = "mp_help_seen"
         private const val KEY_MP_FULL = "mp_full"
         private const val KEY_COINS = "coins"
@@ -278,6 +279,51 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
 
     // --- Reklamlar (MainActivity verir; testlerde yoktur) ---
     var ads: AdsBridge? = null
+        set(value) {
+            field = value
+            value?.setAdsRemoved(adsRemoved)
+        }
+
+    // --- Uygulama içi satın alma (MainActivity verir; testlerde yoktur) ---
+    private var adsRemoved = prefs.getBoolean(KEY_NO_ADS, false) // reklamsız sürüm satın alındı mı
+    private val setNoAdsBtn = RectF()
+    private val setRestoreBtn = RectF()
+    private val dlgRefillBtn = RectF()
+    var store: StoreBridge? = null
+        set(value) {
+            field = value
+            value?.listener = storeListener
+        }
+    private val storeListener = object : StoreListener {
+        override fun onAdsRemoved(removed: Boolean) {
+            if (removed == adsRemoved) return
+            adsRemoved = removed
+            prefs.edit().putBoolean(KEY_NO_ADS, removed).apply()
+            ads?.setAdsRemoved(removed)
+        }
+
+        override fun onLivesRefilled() {
+            lives.refill()
+            heartPulse = 1f
+            livesDialog = false
+            marketMsg = strLivesAllFull
+            marketMsgT = 2.2f
+            sound.play(SoundManager.Sfx.RECORD)
+        }
+
+        override fun onStoreMessage(message: StoreMessage) {
+            marketMsg = when (message) {
+                StoreMessage.PENDING -> strIapPending
+                StoreMessage.FAILED -> strIapFailed
+                StoreMessage.UNAVAILABLE -> strIapUnavailable
+                StoreMessage.RESTORED -> strIapRestored
+                StoreMessage.NOTHING_TO_RESTORE -> strIapNothing
+                StoreMessage.THANKS_NO_ADS -> strIapThanks
+                StoreMessage.ALREADY_OWNED -> strIapOwned
+            }
+            marketMsgT = 2.6f
+        }
+    }
     private enum class Reward { NONE, LIFE, DOUBLE_LEVEL, DOUBLE_RUN }
     private var bannerOn = false
     private var bannerReserve = 0f              // banner'ın kapladığı alt alan (dünya birimi)
@@ -383,6 +429,19 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
 
     // --- Metinler ---
     private var strTitle1 = ""
+    private var strIapSection = ""
+    private var strIapRemoveAds = ""
+    private var strIapNoAdsOwned = ""
+    private var strIapNoAdsNote = ""
+    private var strIapRestore = ""
+    private var strIapRefill = ""
+    private var strIapPending = ""
+    private var strIapFailed = ""
+    private var strIapUnavailable = ""
+    private var strIapRestored = ""
+    private var strIapNothing = ""
+    private var strIapThanks = ""
+    private var strIapOwned = ""
     private var strLivesRegenInfo = ""
     private var strCoinsHave = ""
     private var strLangCode = ""
@@ -503,6 +562,19 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
 
     private fun loadStrings() {
         val r = res
+        strIapSection = r.getString(R.string.iap_section)
+        strIapRemoveAds = r.getString(R.string.iap_remove_ads)
+        strIapNoAdsOwned = r.getString(R.string.iap_no_ads_owned)
+        strIapNoAdsNote = r.getString(R.string.iap_no_ads_note)
+        strIapRestore = r.getString(R.string.iap_restore)
+        strIapRefill = r.getString(R.string.iap_refill)
+        strIapPending = r.getString(R.string.iap_msg_pending)
+        strIapFailed = r.getString(R.string.iap_msg_failed)
+        strIapUnavailable = r.getString(R.string.iap_msg_unavailable)
+        strIapRestored = r.getString(R.string.iap_msg_restored)
+        strIapNothing = r.getString(R.string.iap_msg_nothing)
+        strIapThanks = r.getString(R.string.iap_msg_thanks)
+        strIapOwned = r.getString(R.string.iap_msg_owned)
         strLangCode = r.getString(R.string.lang_code)
         strTitleSecondary = r.getString(R.string.title_secondary)
         strSettings = r.getString(R.string.settings_title)
@@ -3384,7 +3456,7 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
 
     /** Banner'ın görüneceği ekranlar: oyun oynanırken asla. */
     private fun bannerScreen(): Boolean {
-        if (adShowing) return false
+        if (adShowing || adsRemoved) return false
         return when (state) {
             State.LEVELS, State.MARKET -> true
             // Ana ekranın ve harita seçiminin altında düğme ve yazı var: banner çok yüksekse
@@ -3427,7 +3499,7 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
     private fun afterBreak(then: () -> Unit) {
         val a = ads
         val now = SystemClock.elapsedRealtime()
-        val allowed = a != null && !isMpView() &&
+        val allowed = a != null && !adsRemoved && !isMpView() &&
             runsSinceAd >= 3 &&
             now - lastAdAt >= 150_000L &&
             now - appStartAt >= 90_000L &&
@@ -3758,6 +3830,8 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
         setSoundBtn.set(cx - half, 556f, cx - 6f, 612f)
         setMusicBtn.set(cx + 6f, 556f, cx + half, 612f)
         setPrivacyBtn.set(cx - half, 650f, cx + half, 702f)
+        setNoAdsBtn.set(cx - half, 760f, cx + half, 814f)
+        setRestoreBtn.set(cx - half * 0.8f, 862f, cx + half * 0.8f, 902f)
     }
 
     private fun drawSettings(cv: Canvas, cx: Float) {
@@ -3800,9 +3874,26 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
         labelPaint.textSize = 15f
         labelPaint.color = colDim
         val ver = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
-        drawFit(cv, String.format(strVersion, ver), cx, 900f, labelPaint)
+        // Satın almalar: reklamsız sürüm ve geri yükleme
+        labelPaint.textSize = 17f
+        labelPaint.color = colDim
+        drawFit(cv, strIapSection, cx, 746f, labelPaint)
+        if (adsRemoved) {
+            drawButton(cv, setNoAdsBtn, strIapNoAdsOwned, colGreen, colGreen, false, 255, 17f)
+        } else {
+            val price = store?.price(Products.REMOVE_ADS)
+            drawButton(cv, setNoAdsBtn, if (price != null) "$strIapRemoveAds · $price" else strIapRemoveAds,
+                colGold, colDarkText, true, 255, 17f)
+        }
+        textPaint.textSize = 14f
+        textPaint.color = colDim
+        drawFitW(cv, strIapNoAdsNote, cx, 840f, textPaint, uiW - 40f)
+        drawButton(cv, setRestoreBtn, strIapRestore, colPanelEdge, colText, false, 255, 15f)
+        labelPaint.textSize = 15f
+        labelPaint.color = colDim
+        drawFit(cv, String.format(strVersion, ver), cx, 950f, labelPaint)
         labelPaint.color = withAlpha(colGold, 200)
-        drawFit(cv, BRAND, cx, 930f, labelPaint)
+        drawFit(cv, BRAND, cx, 978f, labelPaint)
         drawToast(cv, cx)
     }
 
@@ -3818,6 +3909,20 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
                 sound.play(SoundManager.Sfx.CLICK)
             }
             !setPrivacyBtn.isEmpty && hit(setPrivacyBtn, x, y, 4f) -> ads?.showPrivacyOptions()
+            hit(setNoAdsBtn, x, y, 4f) -> {
+                sound.play(SoundManager.Sfx.CLICK)
+                val st = store
+                when {
+                    adsRemoved -> { marketMsg = strIapOwned; marketMsgT = 2f }
+                    st == null -> { marketMsg = strIapUnavailable; marketMsgT = 2f }
+                    else -> st.buy(Products.REMOVE_ADS)
+                }
+            }
+            hit(setRestoreBtn, x, y, 4f) -> {
+                sound.play(SoundManager.Sfx.CLICK)
+                val st = store
+                if (st == null) { marketMsg = strIapUnavailable; marketMsgT = 2f } else st.restore()
+            }
             else -> for (l in Lang.entries) {
                 if (hit(langBtns[l.ordinal + 1], x, y, 4f)) {
                     setLanguage(l.code)
@@ -3834,7 +3939,9 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
     private fun drawLivesDialog(cv: Canvas, cx: Float) {
         cv.drawColor(withAlpha(hex(0xFF02040F), 170))
         val pw = min(uiW - 40f, 420f)
-        tmpRect.set(cx - pw / 2f, 250f, cx + pw / 2f, 790f)
+        val refillPrice = store?.price(Products.LIVES_REFILL)
+        val pBottom = if (refillPrice != null) 860f else 790f
+        tmpRect.set(cx - pw / 2f, 250f, cx + pw / 2f, pBottom)
         paint.color = withAlpha(colPanel, 245)
         cv.drawRoundRect(tmpRect, 30f, 30f, paint)
         paint.style = Paint.Style.STROKE
@@ -3888,7 +3995,15 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
         textPaint.color = colDim
         drawFitW(cv, String.format(strCoinsHave, coins), cx, 662f, textPaint, pw - 40f)
 
-        dlgWaitBtn.set(cx - bw / 2f, 690f, cx + bw / 2f, 746f)
+        // Gerçek parayla can doldurma (Google Play; fiyat mağazadan gelmediyse gösterilmez)
+        if (refillPrice != null) {
+            dlgRefillBtn.set(cx - bw / 2f, 690f, cx + bw / 2f, 746f)
+            drawButton(cv, dlgRefillBtn, "$strIapRefill · $refillPrice", hex(0xFFFF4D6D), Color.WHITE, true, 255, 17f)
+        } else {
+            dlgRefillBtn.setEmpty()
+        }
+        val waitTop = if (refillPrice != null) 764f else 690f
+        dlgWaitBtn.set(cx - bw / 2f, waitTop, cx + bw / 2f, waitTop + 56f)
         drawButton(cv, dlgWaitBtn, strWait, colPanelEdge, colText, false, 255, 18f)
     }
 
@@ -3896,6 +4011,10 @@ class GameView(context: Context) : View(context), Choreographer.FrameCallback {
         when {
             !dlgVideoBtn.isEmpty && hit(dlgVideoBtn, x, y, 4f) -> watchReward()
             hit(dlgBuyBtn, x, y, 4f) -> buyLife()
+            !dlgRefillBtn.isEmpty && hit(dlgRefillBtn, x, y, 4f) -> {
+                sound.play(SoundManager.Sfx.CLICK)
+                store?.buy(Products.LIVES_REFILL)
+            }
             hit(dlgWaitBtn, x, y, 4f) -> {
                 sound.play(SoundManager.Sfx.CLICK)
                 livesDialog = false

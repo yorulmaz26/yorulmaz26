@@ -1,12 +1,12 @@
 # Google Play mağaza metinleri — Italiano (it)
 
-Durum: TAMAMLANDI (taslak). Yapay zekâ ile yazıldı; yayından önce ana dili konuşan biri tarafından son kez okunması önerilir.
+Güncelleme: 23 Aralık 2026 (sürüm 3.1: uygulama içi satın alma).
 
 | Alan | Uzunluk | Sınır |
 |---|---|---|
-| title | 27 | 30 |
-| shortDescription | 77 | 80 |
-| longDescription | 3977 | 4000 |
+| Başlık | 27 | 30 |
+| Kısa açıklama | 77 | 80 |
+| Uzun açıklama | 3983 | 4000 |
 
 ## Oyun adı
 Planet Gap – Gezegen Kaçışı
@@ -62,7 +62,7 @@ Vite e pubblicità, in tutta trasparenza
 • Le vite servono solo nella Modalità Livelli. Ne hai 4 e se ne ricarica 1 ogni 20 minuti, anche a gioco chiuso.
 • Iniziare un livello costa una vita; se lo superi, la vita ti viene restituita.
 • Ti serve una vita extra? Guarda un video facoltativo oppure spendi 60 monete.
-• Nessun acquisto in-app: non c'è niente da comprare con soldi veri.
+• Acquisti in-app facoltativi: niente pubblicità e vite ricaricate subito.
 • Il gioco contiene pubblicità: un banner nelle schermate dei menu (mai durante la partita), ogni tanto un annuncio a schermo intero tra una partita e l'altra e video con premio facoltativi per avere +1 vita o raddoppiare le monete.
 • In singolo si gioca anche offline; per gli annunci serve una connessione.
 
@@ -71,8 +71,17 @@ Italiano, inglese, turco, tedesco, francese e spagnolo. Il gioco rileva in autom
 
 Pronto al decollo? Accendi i propulsori, occhio al varco e vola il più lontano possibile con Planet Gap – Gezegen Kaçışı!
 
-## Slogan
-Un tocco e via, tra i pianeti!
+## 3.1 sürüm notları
+Versione 3.1: Nuova versione senza pubblicità (Impostazioni › Rimuovi pubblicità). Ricarica subito le vite quando finiscono. Aggiunto il pulsante Ripristina acquisti. Piccoli miglioramenti.
+
+## İlk sürüm (3.0) notları
+Benvenuto in Planet Gap – Gezegen Kaçışı! In questa prima versione trovi:
+• 500 livelli in 10 mondi spaziali, ognuno con pericoli e musica propri
+• Modalità Infinita con difficoltà Facile, Normale e Difficile
+• Multigiocatore locale da 2 a 4 giocatori sulla stessa rete Wi-Fi, senza internet
+• 10 navicelle da sbloccare con le monete
+• 6 lingue: italiano, inglese, turco, tedesco, francese e spagnolo
+Tocca, vola e occhio al varco. Buon divertimento!
 
 ## Temel özellikler
 - Comandi a un tocco: facile da imparare, difficile da padroneggiare
@@ -82,36 +91,20 @@ Un tocco e via, tra i pianeti!
 - Multigiocatore locale da 2 a 4 giocatori, senza internet
 - 10 navicelle da sbloccare con le monete del gioco
 - Giocatore singolo anche offline, senza registrazione
-- Nessun acquisto in-app; contiene pubblicità
+- Contiene pubblicità; versione senza pubblicità e ricarica vite facoltative
 
-## Oynanış
-Tocca lo schermo per dare una spinta al razzo, poi lascia che la gravità lo riporti giù. Dosa i tocchi per passare nei varchi tra le torri di pianeti senza schiantarti. Raggiungi il punteggio obiettivo di ogni livello per superarlo e affrontare la sfida successiva.
-
-## Hedef kitle
-Giocatori casual dai 10 anni in su che amano le sfide arcade veloci a un tocco. Perfetto per partite brevi quando sei in giro, per giocare offline o per sfidare amici e familiari in multigiocatore locale.
-
-## Araştırılacak anahtar kelimeler
+## Anahtar kelimeler
 giochi spaziali, gioco razzo, giochi offline, giochi senza internet, giochi arcade, gioco astronave, giochi multiplayer locale, giochi da fare con gli amici, giochi senza wifi, gioco a un tocco, giochi pianeti, giochi di abilità, giochi di riflessi, giochi multiplayer wifi, giochi da fare in due, giochi casual, gioco spazio, giochi difficili, giochi a livelli, giochi galassia, giochi per passare il tempo, giochi con una mano
 
-## Kategori
-Arcade
+## Kategori ve etiketler
+Arcade · Arcade, Casual, Single player, Multiplayer, Offline
 
-## Etiket önerileri
-Arcade, Casual, Single player, Multiplayer, Offline
+## Slogan
+Un tocco e via, tra i pianeti!
 
-## İlk sürüm notları
-Benvenuto in Planet Gap – Gezegen Kaçışı! In questa prima versione trovi:
-• 500 livelli in 10 mondi spaziali, ognuno con pericoli e musica propri
-• Modalità Infinita con difficoltà Facile, Normale e Difficile
-• Multigiocatore locale da 2 a 4 giocatori sulla stessa rete Wi-Fi, senza internet
-• 10 navicelle da sbloccare con le monete
-• 6 lingue: italiano, inglese, turco, tedesco, francese e spagnolo
-Tocca, vola e occhio al varco. Buon divertimento!
+## YouTube
+**Planet Gap – Gezegen Kaçışı | Trailer del gioco spaziale a un tocco**
 
-## Tanıtım videosu başlığı
-Planet Gap – Gezegen Kaçışı | Trailer del gioco spaziale a un tocco
-
-## YouTube açıklaması
 Planet Gap – Gezegen Kaçışı è un gioco arcade spaziale a un tocco di Magic Lumos Software, in arrivo su Google Play.
 
 Tocca per dare una spinta al razzo e infilati nei varchi tra torri di pianeti. Facile da imparare, difficile da padroneggiare!
@@ -124,22 +117,18 @@ Cosa ti aspetta:
 • Multigiocatore locale da 2 a 4 via Wi-Fi, senza internet
 • 10 navicelle da sbloccare con le monete
 
-Nessun acquisto in-app. Contiene pubblicità. Lingue: italiano, inglese, turco, tedesco, francese e spagnolo.
+Contiene pubblicità; un acquisto in-app facoltativo la rimuove. Lingue: italiano, inglese, turco, tedesco, francese e spagnolo.
 
 Immagini di gioco reale, con musica ed effetti sonori originali sintetizzati.
 
 #PlanetGap #GiochiSpaziali #IndieGame
 
-## Sosyal medya paylaşımları
+## Sosyal medya
 🚀 Tocca, vola e infilati nel varco! Planet Gap è un gioco arcade spaziale a un tocco con 500 livelli e 10 mondi tutti da scoprire. Presto su Google Play! #PlanetGap #GiochiMobile #IndieGame
 
 Fulmini, palle di fuoco, piogge di meteore e un buco nero affamato 🌌 Il tuo razzo riuscirà a passare? Planet Gap arriva presto su Google Play! #PlanetGap #GiochiSpaziali #Arcade
 
 Chiama fino a 3 amici, collegatevi alla stessa rete Wi-Fi e vediamo chi fa più punti 🏆 Multigiocatore locale da 2 a 4, senza internet. Planet Gap: in arrivo! #PlanetGap #GiochiConAmici
-
-## Harekete geçirme (CTA)
-- Yayın öncesi: Preparati al decollo!
-- Yayın sonrası: Gioca ora!
 
 ## Ekran görüntüsü yazıları
 1. **Vola tra i pianeti** — Facile da imparare, tosto da dominare
@@ -150,26 +139,3 @@ Chiama fino a 3 amici, collegatevi alla stessa rete Wi-Fi e vediamo chi fa più 
 6. **Sfida il buco nero** — Resisti all'attrazione e al vento
 7. **500 livelli da superare** — Raggiungi l'obiettivo, raccogli monete
 8. **Sfide da 2 a 4 giocatori** — Stessa rete Wi-Fi, senza internet
-
-## Kapak görseli sloganı
-Un tocco. 500 livelli. 10 mondi.
-
-## Fragman yazıları
-1. Occhio al varco!
-2. Tocca per volare
-3. Schiva fulmini e meteore
-4. Mondi, navicelle, modalità
-5. Supera 500 livelli
-6. di Magic Lumos Software
-
-## Erişilebilirlik açıklamaları
-- Simge: Icona di Planet Gap: un razzo bianco con punta e alette rosse, oblò azzurro e fiamma arancione, inclinato su un cielo stellato blu notte.
-- Kapak görseli: Grafica di presentazione di Planet Gap: un razzo vola nel varco tra torri di pianeti colorati nello spazio, con il titolo del gioco.
-- Ekran 1: Partita nell'Orbita Terrestre: un razzo vola nel varco tra due torri di pianeti impilati, con il punteggio in alto.
-- Ekran 2: Partita nella Cintura di Ghiaccio: un razzo sale in un varco tra torri di pianeti, con una scia di fiamma luminosa sotto di sé.
-- Ekran 3: Un razzo si fa strada tra torri di pianeti schivando pericoli come fulmini, palle di fuoco e meteore.
-- Ekran 4: Menu della Modalità Infinita con la scheda di selezione della mappa per scegliere uno dei 10 mondi spaziali e la difficoltà.
-- Ekran 5: Il negozio del gioco con 10 navicelle, tra cui razzi, uno Space Shuttle, un UFO e una cometa, ognuna con il prezzo in monete.
-- Ekran 6: Un razzo vola tra torri di pianeti mentre l'attrazione di un buco nero o il vento variabile lo spingono fuori rotta.
-- Ekran 7: Schermata «Livello completato!» con le monete guadagnate e l'elenco dei 500 livelli.
-- Ekran 8: Multigiocatore locale a schermo diviso: le partite di 2–4 giocatori affiancate, ognuna con il proprio razzo e punteggio.

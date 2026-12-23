@@ -43,6 +43,7 @@ class AdManager(private val activity: Activity, private val container: FrameLayo
     private var banner: AdView? = null
     private var bannerLoaded = false
     private var bannerWanted = false
+    private var adsRemoved = false          // reklamsız sürüm: banner ve geçiş reklamı yok
     private var bannerWidthDp = 0
     private var navInsetPx = 0              // altta dokunulabilir gezinme düğmeleri varsa yükseklikleri
     private var bannerRetryMs = 15_000L
@@ -122,6 +123,7 @@ class AdManager(private val activity: Activity, private val container: FrameLayo
     }
 
     private fun createBanner() {
+        if (adsRemoved) return
         if (destroyed || banner != null) return
         val widthDp = screenWidthDp()
         bannerWidthDp = widthDp
@@ -201,6 +203,7 @@ class AdManager(private val activity: Activity, private val container: FrameLayo
     // ---------------------------------------------------------------------
 
     private fun loadInterstitial() {
+        if (adsRemoved) return
         if (destroyed || !ready || interstitial != null || interstitialLoading) return
         interstitialLoading = true
         InterstitialAd.load(
@@ -224,7 +227,21 @@ class AdManager(private val activity: Activity, private val container: FrameLayo
         )
     }
 
-    override fun interstitialReady() = interstitial != null
+    override fun interstitialReady() = !adsRemoved && interstitial != null
+
+    override fun setAdsRemoved(removed: Boolean) {
+        if (removed == adsRemoved) return
+        adsRemoved = removed
+        if (removed) {
+            banner?.let { container.removeView(it); it.destroy() }
+            banner = null
+            bannerLoaded = false
+            interstitial = null
+        } else if (ready) {
+            createBanner()
+            loadInterstitial()
+        }
+    }
 
     override fun showInterstitial(onDone: () -> Unit): Boolean {
         val ad = interstitial ?: return false

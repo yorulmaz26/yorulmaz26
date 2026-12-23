@@ -71,6 +71,14 @@ Reklamlar oyunun akışını bozmayacak şekilde yerleştirildi:
 - Kod: [`AdManager.kt`](app/src/main/java/com/example/gezegenkacisi/AdManager.kt) (AdMob + onay),
   [`Ads.kt`](app/src/main/java/com/example/gezegenkacisi/Ads.kt) (oyunun gördüğü arayüz). Sıklık kuralları `GameView.afterBreak`.
 
+### 3.1: Uygulama içi satın alma
+
+- **Reklamsız sürüm** (`remove_ads`, Ayarlar › Satın alımlar) ve **canları doldur** (`lives_refill`, can bitince açılan pencere);
+  Google Play Faturalandırma 8.3.0. Satın alımlar her açılışta Google Play'den doğrulanır, "Satın alımları geri yükle" düğmesi var.
+- Kod: `Store.kt` (ürünler ve kurallar), `BillingManager.kt` (Play Billing). Testler: `PurchaseRulesTest`.
+- Play Console'da ürün oluşturma, imzalama ve yükleme adımları: `RELEASE_PACKAGE/12_Update_Guide/PlanetGap_Guncelleme_Rehberi_3.1.docx`.
+- Ekran görüntüsü testi (isteğe bağlı): `SHOTS_DIR=/klasör ROBOLECTRIC_DEPS=/android-all-klasörü ./gradlew :app:testDebugUnitTest --tests '*ScreenshotTest*'`.
+
 ### 3.0: Planet Gap – global yayın hazırlığı
 
 - **İki dilli ad:** Gezegen Kaçışı / Planet Gap. Türkçe telefonda "Gezegen Kaçışı", diğer dillerde "Planet Gap".

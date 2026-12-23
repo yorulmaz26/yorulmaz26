@@ -246,6 +246,15 @@ class Lives(private val store: Store, private val clock: Clock) {
         return true
     }
 
+    /** Satın alınan can doldurma: canlar en fazlaya çıkar, varsa saat hilesi borcu da silinir. */
+    fun refill() {
+        update()
+        count = MAX
+        progress = 0L
+        debt = 0L
+        save()
+    }
+
     /** Son çağrıdan beri süre dolarak kazanılan can sayısı (dolum animasyonu için). */
     fun consumeGained(): Int {
         val g = gained

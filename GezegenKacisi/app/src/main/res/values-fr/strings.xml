@@ -213,4 +213,19 @@
         <item quantity="many">1 vie se recharge toutes les %1$d minutes.</item>
         <item quantity="other">1 vie se recharge toutes les %1$d minutes.</item>
     </plurals>
+
+    <!-- Uygulama içi satın alma / In-app purchases -->
+    <string name="iap_section">ACHATS</string>
+    <string name="iap_remove_ads">SUPPRIMER LES PUBS</string>
+    <string name="iap_no_ads_owned">VERSION SANS PUB ✓</string>
+    <string name="iap_no_ads_note">Supprime les bannières et les pubs plein écran. Les vidéos récompensées facultatives restent.</string>
+    <string name="iap_restore">Restaurer les achats</string>
+    <string name="iap_refill">RECHARGER LES VIES</string>
+    <string name="iap_msg_pending">Paiement en attente. Tu le recevras dès qu’il sera validé.</string>
+    <string name="iap_msg_failed">L’achat n’a pas pu être finalisé</string>
+    <string name="iap_msg_unavailable">La boutique est indisponible pour le moment</string>
+    <string name="iap_msg_restored">Achats restaurés</string>
+    <string name="iap_msg_nothing">Aucun achat à restaurer</string>
+    <string name="iap_msg_thanks">Merci&#160;! Les pubs sont supprimées.</string>
+    <string name="iap_msg_owned">Tu possèdes déjà cet article</string>
 </resources>

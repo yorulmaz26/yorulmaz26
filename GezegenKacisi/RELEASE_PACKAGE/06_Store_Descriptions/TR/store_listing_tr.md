@@ -1,12 +1,12 @@
 # Google Play mağaza metinleri — Türkçe (tr)
 
-Durum: TAMAMLANDI (taslak). Yapay zekâ ile yazıldı; yayından önce ana dili konuşan biri tarafından son kez okunması önerilir.
+Güncelleme: 23 Aralık 2026 (sürüm 3.1: uygulama içi satın alma).
 
 | Alan | Uzunluk | Sınır |
 |---|---|---|
-| title | 27 | 30 |
-| shortDescription | 77 | 80 |
-| longDescription | 3369 | 4000 |
+| Başlık | 27 | 30 |
+| Kısa açıklama | 77 | 80 |
+| Uzun açıklama | 3453 | 4000 |
 
 ## Oyun adı
 Gezegen Kaçışı – Planet Gap
@@ -58,7 +58,7 @@ Canlar, reklamlar ve şeffaflık
 • Bölüme başlamak 1 can harcar, bölümü geçersen can geri gelir.
 • Her 20 dakikada 1 can dolar, oyun kapalıyken bile.
 • Ekstra can için istersen bir video izle ya da 60 para öde.
-• Uygulama içi satın alma yok: gerçek parayla satın alınacak hiçbir şey yok.
+• İsteğe bağlı uygulama içi satın alma: reklamsız sürüm (banner ve tam ekran reklamlar kalkar) ve anında can doldurma. Araçlar yalnızca oyun içi parayla açılır.
 • Oyun reklam içerir: menü ekranlarında banner (oyun sırasında asla), turlar arasında ara sıra tam ekran reklam ve isteğe bağlı ödüllü videolar (+1 can, ödülü ya da parayı 2 kat alma).
 • Tek oyunculu mod internetsiz oynanır (reklamlar için bağlantı gerekir). Hesap açmana ya da üye olmana gerek yok.
 
@@ -69,35 +69,10 @@ Kalkışa hazır mısın? Roketini ateşle, boşluğu yakala ve gezegenlerden ka
 
 Magic Lumos Software
 
-## Slogan
-Dokun, uç, gezegenlerden kaç!
+## 3.1 sürüm notları
+Sürüm 3.1: Reklamsız sürüm eklendi (Ayarlar › Reklamları kaldır). Canın bitince canlarını anında doldurabilirsin. Satın alımları geri yükleme düğmesi eklendi. Küçük iyileştirmeler.
 
-## Temel özellikler
-- Tek dokunuşla oynanış: öğrenmesi kolay, ustalaşması zor
-- 500 bölüm, her birinde hedef puan ve özel kurallar
-- Kendi görünümü, tehlikeleri ve müziğiyle 10 harita
-- Sonsuz Mod: Kolay, Orta ve Zor seviyede rekorunu kır
-- Aynı Wi-Fi ağında 2–4 kişilik yerel çok oyunculu, internet gerekmez
-- Marketten oyun içi parayla alınan 10 farklı araç
-- Tek oyunculu mod internetsiz oynanır, üyelik gerekmez
-- Uygulama içi satın alma yok; oyun reklam içerir
-
-## Oynanış
-Ekrana her dokunduğunda roketin kısa bir itkiyle yükselir; dokunmazsan yer çekimi onu aşağı çeker. Gezegen kulelerinin arasındaki boşluklardan geçerek puan topla, yoldaki paraları kap. Bölümün hedef puanına ulaş ve bir sonraki bölümün kilidini aç!
-
-## Hedef kitle
-Kısa ve heyecanlı oyun molaları seven, refleksine güvenen gündelik oyuncular için; 10 yaş ve üzeri herkese uygundur. Aynı odada arkadaşlarıyla ya da ailesiyle yarışmak isteyenler için de birebir.
-
-## Araştırılacak anahtar kelimeler
-uzay oyunu, roket oyunu, internetsiz oyunlar, tek dokunuş oyunu, 2 kişilik oyunlar, arcade oyun, gezegen oyunu, aynı wifi ile oynanan oyunlar, 4 kişilik oyunlar, refleks oyunu, zor oyunlar, uçma oyunu, çevrimdışı oyunlar, arkadaşla oynanan oyunlar, az yer kaplayan oyunlar, zaman geçirmelik oyunlar, engelden kaçma oyunu, uzay gemisi oyunu, yerel çok oyunculu oyun, bölümlü oyunlar, uzay macerası, eğlenceli oyunlar
-
-## Kategori
-Oyun › Arcade (alternatif: Gündelik)
-
-## Etiket önerileri
-Arcade, Casual, Single player, Multiplayer, Offline
-
-## İlk sürüm notları
+## İlk sürüm (3.0) notları
 Gezegen Kaçışı – Planet Gap'in ilk sürümü!
 • Tek dokunuşla uzay macerası: gezegen kulelerinin arasından geç
 • 500 bölüm, her 5 bölümde bir harita finali
@@ -108,10 +83,28 @@ Gezegen Kaçışı – Planet Gap'in ilk sürümü!
 • 6 dil: Türkçe, İngilizce, Almanca, İtalyanca, Fransızca, İspanyolca
 İyi uçuşlar!
 
-## Tanıtım videosu başlığı
-Gezegen Kaçışı – Planet Gap | Tek Dokunuşla Uzay Oyunu | Fragman
+## Temel özellikler
+- Tek dokunuşla oynanış: öğrenmesi kolay, ustalaşması zor
+- 500 bölüm, her birinde hedef puan ve özel kurallar
+- Kendi görünümü, tehlikeleri ve müziğiyle 10 harita
+- Sonsuz Mod: Kolay, Orta ve Zor seviyede rekorunu kır
+- Aynı Wi-Fi ağında 2–4 kişilik yerel çok oyunculu, internet gerekmez
+- Marketten oyun içi parayla alınan 10 farklı araç
+- Tek oyunculu mod internetsiz oynanır, üyelik gerekmez
+- Reklam içerir; isteğe bağlı reklamsız sürüm ve can doldurma
 
-## YouTube açıklaması
+## Anahtar kelimeler
+uzay oyunu, roket oyunu, internetsiz oyunlar, tek dokunuş oyunu, 2 kişilik oyunlar, arcade oyun, gezegen oyunu, aynı wifi ile oynanan oyunlar, 4 kişilik oyunlar, refleks oyunu, zor oyunlar, uçma oyunu, çevrimdışı oyunlar, arkadaşla oynanan oyunlar, az yer kaplayan oyunlar, zaman geçirmelik oyunlar, engelden kaçma oyunu, uzay gemisi oyunu, yerel çok oyunculu oyun, bölümlü oyunlar, uzay macerası, eğlenceli oyunlar
+
+## Kategori ve etiketler
+Oyun › Arcade (alternatif: Gündelik) · Arcade, Casual, Single player, Multiplayer, Offline
+
+## Slogan
+Dokun, uç, gezegenlerden kaç!
+
+## YouTube
+**Gezegen Kaçışı – Planet Gap | Tek Dokunuşla Uzay Oyunu | Fragman**
+
 Ekrana dokun, roketine itki ver, gezegen kulelerinin arasındaki boşluklardan süzül! Gezegen Kaçışı – Planet Gap, öğrenmesi kolay ama ustalaşması zor, tek dokunuşla oynanan bir uzay arcade oyunu.
 
 Seni neler bekliyor:
@@ -121,23 +114,19 @@ Seni neler bekliyor:
 • Aynı Wi-Fi ağında 2–4 kişilik yerel çok oyunculu, internet gerekmez
 • Marketten parayla açılan 10 araç: Uzay Mekiği, UFO, Kristal Gemi ve dahası
 
-Uygulama içi satın alma yok; oyun reklam içerir. Tek oyunculu mod internetsiz oynanır.
+Oyun reklam içerir; isteğe bağlı uygulama içi satın alma ile reklamlar kaldırılabilir. Tek oyunculu mod internetsiz oynanır.
 
 Yakında Google Play'de!
 Geliştirici: Magic Lumos Software
 
 #GezegenKaçışı #PlanetGap #uzayoyunu #mobiloyun
 
-## Sosyal medya paylaşımları
+## Sosyal medya
 🚀 Bir dokunuş, bir roket, 500 bölüm! Gezegen Kaçışı – Planet Gap çok yakında Google Play'de. Gezegen kulelerinin arasından geçmeye hazır mısın? #GezegenKaçışı #uzayoyunu #mobiloyun
 
 Ateş topları, yıldırımlar, meteor yağmuru ve kara delik çekimi... 🌌 10 haritanın her biri ayrı bir sınav. Gezegen Kaçışı yakında geliyor, kalkışa hazır ol! #GezegenKaçışı #PlanetGap #oyun
 
 Arkadaşlarını topla! 👾 Aynı Wi-Fi ağında 2–4 kişi, internet gerekmeden kapışın. En çok puanı kim alacak? Gezegen Kaçışı çok yakında! #GezegenKaçışı #2kişilikoyunlar #mobiloyun
-
-## Harekete geçirme (CTA)
-- Yayın öncesi: Maceraya Başla!
-- Yayın sonrası: Hemen Oyna!
 
 ## Ekran görüntüsü yazıları
 1. **Gezegenlerin Arasından Geç!** — Tek dokunuşla uzay macerası
@@ -148,26 +137,3 @@ Arkadaşlarını topla! 👾 Aynı Wi-Fi ağında 2–4 kişi, internet gerekmed
 6. **Kara Delik Seni Çekiyor!** — Rüzgâra ve çekime karşı dengede kal
 7. **500 Bölüm Seni Bekliyor** — Hedef puana ulaş, ödülü kap
 8. **Arkadaşlarınla Kapış!** — 2–4 oyuncu · aynı Wi-Fi · internetsiz
-
-## Kapak görseli sloganı
-Tek dokunuşla uzay macerası
-
-## Fragman yazıları
-1. Boşluğu yakala!
-2. Dokun ve uç!
-3. Ateş, yıldırım, meteor!
-4. 10 harita, 10 araç!
-5. Bölümü geç, parayı kap!
-6. Gezegen Kaçışı
-
-## Erişilebilirlik açıklamaları
-- Simge: Lacivert, yıldızlı uzay zemininde sağ üste yatık beyaz roket; kırmızı burun, mavi pencere, turuncu alev ve uzakta turuncu bir gezegen.
-- Kapak görseli: Gezegen Kaçışı – Planet Gap logosu ve «Tek dokunuşla uzay macerası» yazısı; yıldızlı uzayda gezegen kuleleri arasından geçen roket.
-- Ekran 1: Dünya Yörüngesi'nde roket, mavi gezegenlerden oluşan iki kulenin arasındaki boşluktan geçiyor; üstte skor sayacı görünüyor.
-- Ekran 2: Buz Kuşağı'nda roket, arkasında alev izi bırakarak buzlu gezegen kulelerinin arasındaki boşluğa doğru yükseliyor.
-- Ekran 3: Elektrik Fırtınası haritasında roket, yukarıdan inen yıldırımlardan kaçarak gezegen kulelerinin arasından geçiyor.
-- Ekran 4: Sonsuz Mod menüsünde harita seçim kartı: harita adı, kısa açıklaması ve Kolay, Orta, Zor seviye seçenekleri.
-- Ekran 5: Market ekranında 10 araç sıralanıyor: roketler, uzay mekiği, kuyruklu yıldız, UFO, gezegenler ve kristal gemi.
-- Ekran 6: Kara Delik haritasında roket, ekranın ortasına doğru çeken kara deliğe karşı gezegen kuleleri arasında dengede kalmaya çalışıyor.
-- Ekran 7: «BÖLÜM GEÇİLDİ!» ekranında kazanılan para ödülü ve sonraki bölüme geçmek için SONRAKİ düğmesi görünüyor.
-- Ekran 8: Bölünmüş ekran çok oyunculu modda oyuncuların oyunları yan yana; her bölmede ayrı bir roket ve o oyuncunun skoru var.

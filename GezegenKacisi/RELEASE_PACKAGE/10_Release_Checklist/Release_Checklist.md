@@ -19,3 +19,13 @@
 | Tanıtım videosu: Play yalnızca YouTube bağlantısı kabul eder | ERİŞİM GEREKLİ — trailer_xx_vertical.mp4 YouTube'a yüklenip bağlantısı girilmeli |
 | Marka araştırması (resmî veritabanları) | MANUEL KONTROL GEREKLİ |
 | Gerçek cihaz testleri | MANUEL KONTROL GEREKLİ |
+
+## Sürüm 3.1 (14) — uygulama içi satın alma
+| Madde | Durum |
+|---|---|
+| Google Play Faturalandırma 8.3.0, `remove_ads` ve `lives_refill` | TAMAMLANDI (kod), TEST EDİLDİ (birim testleri) |
+| Play Console'da iki ürünün oluşturulup etkinleştirilmesi | ERİŞİM GEREKLİ (Güncelleme Rehberi, bölüm 3) |
+| Lisans test kullanıcılarıyla gerçek test satın alması | MANUEL KONTROL GEREKLİ |
+| Gizlilik politikası satın alma bölümü | TAMAMLANDI (yayında) |
+| Mağaza metinleri (6 dil) "uygulama içi satın alma yok" ifadeleri düzeltildi, 3.1 sürüm notları | TAMAMLANDI |
+| Yükleme anahtarıyla imzalı 3.1 AAB | ERİŞİM GEREKLİ (anahtar sizde; Güncelleme Rehberi, bölüm 4) |

@@ -15,6 +15,7 @@ class MainActivity : Activity() {
 
     private lateinit var gameView: GameView
     private var ads: AdManager? = null
+    private var billing: BillingManager? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +36,11 @@ class MainActivity : Activity() {
             gameView.ads = it
             it.start()
         }
+        // Google Play Faturalandırma: reklamsız sürüm ve can doldurma
+        billing = runCatching { BillingManager(this) }.getOrNull()?.also {
+            gameView.store = it
+            it.start()
+        }
         // Android 13+: geri hareketi bu geri çağrıyla gelir (Android 16'yı hedefleyen uygulamalarda
         // onBackPressed artık çağrılmaz). Oyundayken menüye döner, ana ekrandayken uygulama arka plana gider.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -47,6 +53,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         ads?.onResume()
+        billing?.onResume()
         gameView.resume()
     }
 
@@ -65,6 +72,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         gameView.release()
         ads?.onDestroy()
+        billing?.destroy()
         super.onDestroy()
     }
 

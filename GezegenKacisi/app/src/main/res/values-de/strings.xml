@@ -211,4 +211,19 @@
         <item quantity="one">Jede Minute füllt sich 1 Leben auf.</item>
         <item quantity="other">Alle %1$d Minuten füllt sich 1 Leben auf.</item>
     </plurals>
+
+    <!-- Uygulama içi satın alma / In-app purchases -->
+    <string name="iap_section">KÄUFE</string>
+    <string name="iap_remove_ads">WERBUNG ENTFERNEN</string>
+    <string name="iap_no_ads_owned">WERBEFREIE VERSION ✓</string>
+    <string name="iap_no_ads_note">Entfernt Banner- und Vollbildwerbung. Optionale Belohnungsvideos bleiben.</string>
+    <string name="iap_restore">Käufe wiederherstellen</string>
+    <string name="iap_refill">LEBEN AUFFÜLLEN</string>
+    <string name="iap_msg_pending">Zahlung ausstehend. Du erhältst den Kauf, sobald sie abgeschlossen ist.</string>
+    <string name="iap_msg_failed">Der Kauf konnte nicht abgeschlossen werden</string>
+    <string name="iap_msg_unavailable">Der Store ist gerade nicht erreichbar</string>
+    <string name="iap_msg_restored">Käufe wiederhergestellt</string>
+    <string name="iap_msg_nothing">Keine Käufe zum Wiederherstellen</string>
+    <string name="iap_msg_thanks">Danke! Die Werbung ist jetzt weg.</string>
+    <string name="iap_msg_owned">Das besitzt du bereits</string>
 </resources>

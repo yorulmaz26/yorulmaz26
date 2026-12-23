@@ -212,4 +212,19 @@
         <item quantity="one">1 life refills every minute.</item>
         <item quantity="other">1 life refills every %1$d minutes.</item>
     </plurals>
+
+    <!-- Uygulama içi satın alma / In-app purchases -->
+    <string name="iap_section">PURCHASES</string>
+    <string name="iap_remove_ads">REMOVE ADS</string>
+    <string name="iap_no_ads_owned">AD-FREE VERSION ✓</string>
+    <string name="iap_no_ads_note">Removes banner and full-screen ads. Optional reward videos stay.</string>
+    <string name="iap_restore">Restore purchases</string>
+    <string name="iap_refill">REFILL LIVES</string>
+    <string name="iap_msg_pending">Payment pending. You’ll get it once it completes.</string>
+    <string name="iap_msg_failed">The purchase couldn’t be completed</string>
+    <string name="iap_msg_unavailable">The store isn’t available right now</string>
+    <string name="iap_msg_restored">Purchases restored</string>
+    <string name="iap_msg_nothing">No purchases to restore</string>
+    <string name="iap_msg_thanks">Thank you! Ads are now removed.</string>
+    <string name="iap_msg_owned">You already own this</string>
 </resources>

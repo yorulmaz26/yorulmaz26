@@ -1,12 +1,12 @@
 # Google Play mağaza metinleri — Français (fr)
 
-Durum: TAMAMLANDI (taslak). Yapay zekâ ile yazıldı; yayından önce ana dili konuşan biri tarafından son kez okunması önerilir.
+Güncelleme: 23 Aralık 2026 (sürüm 3.1: uygulama içi satın alma).
 
 | Alan | Uzunluk | Sınır |
 |---|---|---|
-| title | 27 | 30 |
-| shortDescription | 76 | 80 |
-| longDescription | 3933 | 4000 |
+| Başlık | 27 | 30 |
+| Kısa açıklama | 76 | 80 |
+| Uzun açıklama | 3953 | 4000 |
 
 ## Oyun adı
 Planet Gap – Gezegen Kaçışı
@@ -61,7 +61,7 @@ Vies et publicités : en toute transparence
 • Les vies ne servent qu'en mode Niveaux : tu en as 4, et 1 vie se recharge toutes les 20 minutes, même quand le jeu est fermé.
 • Lancer un niveau coûte une vie. Réussis-le et tu la récupères.
 • Besoin d'une vie en plus ? Regarde une vidéo facultative ou dépense 60 pièces.
-• Aucun achat intégré : rien à acheter avec de l'argent réel.
+• En option, par achat intégré : version sans pub et recharge immédiate des vies.
 • Le jeu contient des publicités : une bannière sur les écrans de menu (jamais en pleine partie), parfois une pub plein écran entre deux parties, et des vidéos récompensées facultatives pour +1 vie ou des pièces doublées.
 • Le solo fonctionne hors ligne, sans wifi ; seules les pubs ont besoin d'une connexion.
 
@@ -70,8 +70,17 @@ Français, anglais, turc, allemand, italien et espagnol. La langue de ton télé
 
 3, 2, 1… décollage ! Allume tes propulseurs et file le plus loin possible dans la galaxie avec Planet Gap – Gezegen Kaçışı !
 
-## Slogan
-Appuie, décolle, faufile-toi !
+## 3.1 sürüm notları
+Version 3.1 : nouvelle version sans pub (Paramètres › Supprimer les pubs). Recharge tes vies instantanément quand tu n’en as plus. Ajout du bouton Restaurer les achats. Petites améliorations.
+
+## İlk sürüm (3.0) notları
+Bienvenue dans Planet Gap – Gezegen Kaçışı ! Cette première version comprend :
+• 500 niveaux répartis sur 10 mondes spatiaux, chacun avec ses dangers et sa musique
+• Le mode infini en Facile, Normal et Difficile
+• Le multijoueur local de 2 à 4 joueurs sur le même Wi-Fi, sans internet
+• 10 vaisseaux à débloquer avec des pièces
+• 6 langues : français, anglais, turc, allemand, italien et espagnol
+Touche, vole et vise le passage. Bon vol !
 
 ## Temel özellikler
 - Une seule touche : facile à prendre en main, dur à maîtriser
@@ -81,36 +90,20 @@ Appuie, décolle, faufile-toi !
 - Multijoueur local de 2 à 4 joueurs, sans internet
 - 10 vaisseaux à débloquer avec les pièces du jeu
 - Solo jouable hors ligne, sans inscription
-- Aucun achat intégré ; contient des publicités
+- Contient des publicités ; version sans pub et recharge de vies facultatives
 
-## Oynanış
-Touche l'écran pour donner une poussée à ta fusée, puis relâche : la gravité te ramène vers le bas. Trouve le bon rythme pour passer entre les tours de planètes sans t'écraser. Atteins le score objectif de chaque niveau pour le réussir et passer au défi suivant.
-
-## Hedef kitle
-Les joueurs occasionnels de 10 ans et plus qui aiment les défis d'arcade rapides à une touche. Idéal pour de courtes parties en déplacement, pour jouer hors ligne ou pour des duels en multijoueur local entre amis et en famille.
-
-## Araştırılacak anahtar kelimeler
+## Anahtar kelimeler
 jeu de fusée, jeu spatial, jeu d'arcade, jeu hors ligne, jeu sans wifi, jeu espace, jeu multijoueur local, jeu sans internet, jeu de planètes, jeu de vaisseau spatial, jeu à plusieurs, jeu entre amis, jeu d'adresse, jeu de réflexe, jeu à un doigt, jeu à une main, jeu difficile, petit jeu, jeu d'obstacles, jeu de galaxie, jeu de vol, jeu sans fin, jeu casual
 
-## Kategori
-Arcade
+## Kategori ve etiketler
+Arcade · Arcade, Casual, Single player, Multiplayer, Offline
 
-## Etiket önerileri
-Arcade, Casual, Single player, Multiplayer, Offline
+## Slogan
+Appuie, décolle, faufile-toi !
 
-## İlk sürüm notları
-Bienvenue dans Planet Gap – Gezegen Kaçışı ! Cette première version comprend :
-• 500 niveaux répartis sur 10 mondes spatiaux, chacun avec ses dangers et sa musique
-• Le mode infini en Facile, Normal et Difficile
-• Le multijoueur local de 2 à 4 joueurs sur le même Wi-Fi, sans internet
-• 10 vaisseaux à débloquer avec des pièces
-• 6 langues : français, anglais, turc, allemand, italien et espagnol
-Touche, vole et vise le passage. Bon vol !
+## YouTube
+**Planet Gap – Gezegen Kaçışı | Bande-annonce du jeu d'arcade spatial**
 
-## Tanıtım videosu başlığı
-Planet Gap – Gezegen Kaçışı | Bande-annonce du jeu d'arcade spatial
-
-## YouTube açıklaması
 Planet Gap – Gezegen Kaçışı est un jeu d'arcade spatial à une touche signé Magic Lumos Software, bientôt sur Google Play.
 
 Touche l'écran pour donner une poussée à ta fusée et faufile-toi entre des tours de planètes empilées. Facile à prendre en main, difficile à maîtriser !
@@ -123,22 +116,18 @@ Au programme :
 • Multijoueur local de 2 à 4 joueurs en Wi-Fi, sans internet
 • 10 vaisseaux à débloquer avec des pièces
 
-Aucun achat intégré. Contient des publicités. Langues : français, anglais, turc, allemand, italien et espagnol.
+Contient des publicités ; un achat intégré facultatif les supprime. Langues : français, anglais, turc, allemand, italien et espagnol.
 
 Images 100 % en jeu, musiques et sons originaux créés par synthèse.
 
 #PlanetGap #JeuMobile #JeuSpatial #JeuArcade
 
-## Sosyal medya paylaşımları
+## Sosyal medya
 🚀 Appuie, décolle, faufile-toi ! Planet Gap, c'est un jeu d'arcade spatial à une touche avec 500 niveaux et 10 mondes déjantés. Bientôt sur Google Play ! #PlanetGap #JeuMobile #JeuIndé
 
 Éclairs, boules de feu, pluie de météores et un trou noir affamé 🌌 Ta fusée va-t-elle passer ? Planet Gap arrive bientôt sur Google Play ! #PlanetGap #JeuSpatial #Arcade
 
 Jusqu'à 4 joueurs sur le même Wi-Fi, pas besoin d'internet : qui fera le meilleur score ? 🏆 Le multijoueur local de Planet Gap arrive bientôt ! #PlanetGap #Multijoueur #JeuEntreAmis
-
-## Harekete geçirme (CTA)
-- Yayın öncesi: Prépare-toi au décollage !
-- Yayın sonrası: Joue maintenant !
 
 ## Ekran görüntüsü yazıları
 1. **Vole entre les planètes** — Facile à jouer, dur à maîtriser
@@ -149,26 +138,3 @@ Jusqu'à 4 joueurs sur le même Wi-Fi, pas besoin d'internet : qui fera le meil
 6. **Résiste au trou noir** — Gravité folle et vent changeant
 7. **500 niveaux à réussir** — Atteins l'objectif, ramasse des pièces
 8. **Défis à 2, 3 ou 4 joueurs** — Même Wi-Fi, pas besoin d'internet
-
-## Kapak görseli sloganı
-Un doigt, 500 niveaux, 10 mondes
-
-## Fragman yazıları
-1. Vise le passage !
-2. Touche pour voler
-3. Évite éclairs et météores
-4. Mondes, vaisseaux, modes
-5. 500 niveaux à réussir
-6. par Magic Lumos Software
-
-## Erişilebilirlik açıklamaları
-- Simge: Icône de Planet Gap : une fusée blanche au nez et aux ailerons rouges, flamme orange, inclinée vers le haut à droite sur un ciel étoilé.
-- Kapak görseli: Image de présentation de Planet Gap : une fusée passe entre des tours de planètes colorées empilées dans l'espace, avec le titre du jeu.
-- Ekran 1: Orbite terrestre : une fusée passe entre deux tours de planètes empilées, avec le compteur de score en haut de l'écran.
-- Ekran 2: Ceinture de glace : une fusée s'élève entre des tours de planètes, une flamme de propulsion lumineuse sous elle.
-- Ekran 3: Une fusée se faufile entre des tours de planètes en esquivant des éclairs, des boules de feu et des météores.
-- Ekran 4: Menu du mode infini avec une carte de sélection pour choisir l'un des 10 mondes spatiaux et une difficulté.
-- Ekran 5: La boutique avec 10 vaisseaux, dont des fusées, une navette spatiale, un OVNI et une comète, chacun avec son prix en pièces.
-- Ekran 6: Une fusée vole entre des tours de planètes, déviée par l'attraction d'un trou noir ou par un vent changeant.
-- Ekran 7: Écran de niveau réussi affichant les pièces gagnées, avec la liste des 500 niveaux.
-- Ekran 8: Multijoueur local en écran partagé : les parties de 2 à 4 joueurs côte à côte, chacune avec sa fusée et son score.

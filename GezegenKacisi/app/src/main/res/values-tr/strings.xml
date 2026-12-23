@@ -211,4 +211,19 @@
 
     <!-- Çok oyunculu sonuç listesinde sıra -->
     <string name="mp_rank">%1$d.</string>
+
+    <!-- Uygulama içi satın alma / In-app purchases -->
+    <string name="iap_section">SATIN ALIMLAR</string>
+    <string name="iap_remove_ads">REKLAMLARI KALDIR</string>
+    <string name="iap_no_ads_owned">REKLAMSIZ SÜRÜM ✓</string>
+    <string name="iap_no_ads_note">Banner ve tam ekran reklamlar kalkar. İsteğe bağlı ödüllü videolar kalır.</string>
+    <string name="iap_restore">Satın alımları geri yükle</string>
+    <string name="iap_refill">CANLARI DOLDUR</string>
+    <string name="iap_msg_pending">Ödeme bekleniyor; tamamlanınca otomatik verilecek.</string>
+    <string name="iap_msg_failed">Satın alma tamamlanamadı</string>
+    <string name="iap_msg_unavailable">Mağazaya şu an ulaşılamıyor</string>
+    <string name="iap_msg_restored">Satın alımlar geri yüklendi</string>
+    <string name="iap_msg_nothing">Geri yüklenecek satın alım yok</string>
+    <string name="iap_msg_thanks">Teşekkürler! Reklamlar kaldırıldı.</string>
+    <string name="iap_msg_owned">Bu ürün zaten sende</string>
 </resources>

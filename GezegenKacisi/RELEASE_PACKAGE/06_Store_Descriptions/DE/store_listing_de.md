@@ -1,12 +1,12 @@
 # Google Play mağaza metinleri — Deutsch (de)
 
-Durum: TAMAMLANDI (taslak). Yapay zekâ ile yazıldı; yayından önce ana dili konuşan biri tarafından son kez okunması önerilir.
+Güncelleme: 23 Aralık 2026 (sürüm 3.1: uygulama içi satın alma).
 
 | Alan | Uzunluk | Sınır |
 |---|---|---|
-| title | 27 | 30 |
-| shortDescription | 77 | 80 |
-| longDescription | 3975 | 4000 |
+| Başlık | 27 | 30 |
+| Kısa açıklama | 77 | 80 |
+| Uzun açıklama | 3945 | 4000 |
 
 ## Oyun adı
 Planet Gap – Gezegen Kaçışı
@@ -33,7 +33,6 @@ Das erwartet dich
 • Lokaler Mehrspieler-Modus für 2–4 Spieler – ganz ohne Internet
 • 10 Flugobjekte, die du mit Münzen aus dem Spiel freischaltest
 • Eigene, synthetisch erzeugte Musik und Soundeffekte
-• Flüssige, farbenfrohe Weltraumgrafik im Vektor-Stil
 • Hochformat und Steuerung mit einer Hand
 • Kleiner Download, läuft ab Android 8.0
 • Kein Konto, keine Anmeldung nötig
@@ -62,7 +61,7 @@ Leben & Werbung – ganz offen gesagt
 • Leben gibt es nur im Level-Modus. Du hast 4 Leben, alle 20 Minuten kommt 1 Leben zurück – auch wenn das Spiel geschlossen ist.
 • Jeder Levelstart kostet ein Leben. Schaffst du das Level, bekommst du es zurück.
 • Extra-Leben gefällig? Schau freiwillig ein Video oder zahle 60 Münzen.
-• Keine In-App-Käufe – nichts im Spiel kostet echtes Geld.
+• Optional: werbefreie Version und sofortiges Auffüllen der Leben per In-App-Kauf.
 • Das Spiel enthält Werbung: ein Banner in den Menüs (nie während des Spielens), ab und zu eine Vollbild-Werbung zwischen zwei Runden und freiwillige Belohnungsvideos für +1 Leben oder doppelte Münzen.
 • Der Einzelspieler-Modus läuft offline. Werbung braucht eine Internetverbindung.
 
@@ -71,8 +70,17 @@ Deutsch, Englisch, Türkisch, Italienisch, Französisch und Spanisch. Das Spiel 
 
 Bereit zum Abheben? Zünde die Triebwerke, behalte die Lücke im Blick und flieg so weit hinaus in die Galaxie, wie du kannst!
 
-## Slogan
-Tippen. Abheben. Durch die Lücke!
+## 3.1 sürüm notları
+Version 3.1: Neue werbefreie Version (Einstellungen › Werbung entfernen). Fülle deine Leben sofort auf, wenn sie leer sind. Neuer Button „Käufe wiederherstellen“. Kleine Verbesserungen.
+
+## İlk sürüm (3.0) notları
+Willkommen bei Planet Gap – Gezegen Kaçışı! Das steckt in der ersten Version:
+• 500 Level in 10 Welten im All, jede mit eigenen Gefahren und eigener Musik
+• Endlosmodus mit Leicht, Normal und Schwer
+• Lokaler Mehrspieler für 2–4 Spieler im selben WLAN, ohne Internet
+• 10 Flugobjekte zum Freischalten mit Münzen
+• 6 Sprachen: Deutsch, Englisch, Türkisch, Italienisch, Französisch und Spanisch
+Tippen, fliegen, Lücke treffen – viel Spaß!
 
 ## Temel özellikler
 - Ein-Tipp-Steuerung: schnell gelernt, schwer gemeistert
@@ -82,36 +90,20 @@ Tippen. Abheben. Durch die Lücke!
 - Lokaler Mehrspieler für 2–4 Spieler, ohne Internet
 - 10 Flugobjekte – freischaltbar nur mit Spielmünzen
 - Einzelspieler offline spielbar, keine Anmeldung
-- Keine In-App-Käufe; enthält Werbung
+- Enthält Werbung; optional werbefreie Version und Leben-Auffüllung
 
-## Oynanış
-Tippe auf den Bildschirm, um deiner Rakete einen kurzen Schub zu geben – lässt du los, zieht dich die Schwerkraft wieder nach unten. Mit dem richtigen Timing fliegst du ohne Crash durch die Lücken zwischen den Planetentürmen. Erreiche in jedem Level die Zielpunktzahl, um es zu schaffen und zur nächsten Herausforderung weiterzukommen.
-
-## Hedef kitle
-Gelegenheitsspieler ab 10 Jahren, die schnelle Arcade-Herausforderungen mit nur einem Fingertipp lieben. Ideal für kurze Runden unterwegs, zum Offline-Spielen oder für lokale Mehrspieler-Runden mit Freunden und Familie.
-
-## Araştırılacak anahtar kelimeler
+## Anahtar kelimeler
 Weltraum Spiel, Raketen Spiel, Spiele ohne Internet, Offline Spiele, Spiele ohne WLAN, Arcade Spiel, Geschicklichkeitsspiel, Spiele für zwischendurch, 2 Spieler Spiele, Lokaler Multiplayer, Spiele mit Freunden, WLAN Multiplayer, Weltall Spiel, Planeten Spiel, Raumschiff Spiel, One Tap Spiel, Reaktionsspiel, Endlosspiel, Casual Spiel, Schwierige Spiele, Spiele mit einer Hand, Galaxie Spiel
 
-## Kategori
-Arcade
+## Kategori ve etiketler
+Arcade · Arcade, Casual, Single player, Multiplayer, Offline
 
-## Etiket önerileri
-Arcade, Casual, Single player, Multiplayer, Offline
+## Slogan
+Tippen. Abheben. Durch die Lücke!
 
-## İlk sürüm notları
-Willkommen bei Planet Gap – Gezegen Kaçışı! Das steckt in der ersten Version:
-• 500 Level in 10 Welten im All, jede mit eigenen Gefahren und eigener Musik
-• Endlosmodus mit Leicht, Normal und Schwer
-• Lokaler Mehrspieler für 2–4 Spieler im selben WLAN, ohne Internet
-• 10 Flugobjekte zum Freischalten mit Münzen
-• 6 Sprachen: Deutsch, Englisch, Türkisch, Italienisch, Französisch und Spanisch
-Tippen, fliegen, Lücke treffen – viel Spaß!
+## YouTube
+**Planet Gap – Gezegen Kaçışı | Trailer zum Weltraum-Arcade-Spiel**
 
-## Tanıtım videosu başlığı
-Planet Gap – Gezegen Kaçışı | Trailer zum Weltraum-Arcade-Spiel
-
-## YouTube açıklaması
 Planet Gap – Gezegen Kaçışı ist ein Weltraum-Arcade-Spiel mit Ein-Tipp-Steuerung von Magic Lumos Software – bald auf Google Play.
 
 Tippe, um deiner Rakete Schub zu geben, und steuere sie durch die Lücken zwischen Türmen aus gestapelten Planeten. Schnell gelernt, schwer gemeistert!
@@ -124,22 +116,18 @@ Das erwartet dich:
 • Lokaler Mehrspieler für 2–4 Spieler über WLAN, ohne Internet
 • 10 Flugobjekte zum Freischalten mit Münzen
 
-Keine In-App-Käufe. Enthält Werbung. Auf Deutsch, Englisch, Türkisch, Italienisch, Französisch und Spanisch.
+Enthält Werbung; ein optionaler In-App-Kauf entfernt sie. Auf Deutsch, Englisch, Türkisch, Italienisch, Französisch und Spanisch.
 
 Alle Szenen: echtes Gameplay, dazu eigene synthetisierte Musik und Sounds.
 
 #PlanetGap #Weltraumspiel #ArcadeSpiel #IndieGame
 
-## Sosyal medya paylaşımları
+## Sosyal medya
 🚀 Tippen. Abheben. Durch die Lücke! Planet Gap ist ein Weltraum-Arcade-Spiel mit 500 Leveln und 10 wilden Welten – bald auf Google Play. #PlanetGap #IndieGame #Weltraumspiel
 
 Blitze, Feuerbälle, Meteorschauer und ein hungriges Schwarzes Loch 🌌 Schafft es deine Rakete hindurch? Planet Gap kommt bald auf Google Play! #PlanetGap #Handyspiel #ArcadeSpiel
 
 Schnapp dir bis zu 3 Freunde, alle ins selbe WLAN – wer holt die meisten Punkte? 🏆 Lokaler Mehrspieler für 2–4 Spieler, ganz ohne Internet. Planet Gap – bald verfügbar! #PlanetGap #Multiplayer #GameDev
-
-## Harekete geçirme (CTA)
-- Yayın öncesi: Mach dich startklar!
-- Yayın sonrası: Jetzt spielen!
 
 ## Ekran görüntüsü yazıları
 1. **Flieg durch Planetenlücken** — Schnell gelernt, schwer gemeistert
@@ -150,26 +138,3 @@ Schnapp dir bis zu 3 Freunde, alle ins selbe WLAN – wer holt die meisten Punkt
 6. **Entkomm dem Schwarzen Loch** — Trotze Sog, Schwerkraft und Wind
 7. **500 Level zum Meistern** — Knack die Zielpunktzahl, sammle Münzen
 8. **2–4 Spieler gegeneinander** — Selbes WLAN, kein Internet nötig
-
-## Kapak görseli sloganı
-Ein Tipp. 500 Level. 10 Welten.
-
-## Fragman yazıları
-1. Achtung, Lücke!
-2. Tippen zum Fliegen
-3. Blitze! Meteore! Feuer!
-4. 10 Welten, Raketen & Modi
-5. 500 Level meistern
-6. von Magic Lumos Software
-
-## Erişilebilirlik açıklamaları
-- Simge: App-Symbol von Planet Gap: weiße Rakete mit roter Spitze, roten Flossen und oranger Flamme, schräg nach oben vor dunklem Sternenhimmel.
-- Kapak görseli: Feature-Grafik von Planet Gap: Eine Rakete fliegt im All durch eine Lücke zwischen Türmen aus bunten, gestapelten Planeten, dazu der Titel.
-- Ekran 1: Gameplay im Erdorbit: Eine Rakete fliegt durch die Lücke zwischen zwei Türmen aus gestapelten Planeten, oben der Punktezähler.
-- Ekran 2: Gameplay im Eisgürtel: Eine Rakete steigt durch eine Lücke zwischen Planetentürmen auf, darunter eine helle Abgasflamme.
-- Ekran 3: Eine Rakete schlängelt sich zwischen Planetentürmen hindurch und weicht Gefahren wie Blitzen, Feuerbällen und Meteoren aus.
-- Ekran 4: Menü des Endlosmodus mit Kartenauswahl, um eine der 10 Welten im All und einen Schwierigkeitsgrad zu wählen.
-- Ekran 5: Der Shop im Spiel mit 10 Flugobjekten, darunter Raketen, ein Spaceshuttle, ein UFO und ein Komet, jeweils mit Münzpreis.
-- Ekran 6: Eine Rakete fliegt zwischen Planetentürmen, während der Sog eines Schwarzen Lochs oder wechselnder Wind sie vom Kurs abbringt.
-- Ekran 7: Erfolgsbildschirm nach einem geschafften Level mit den verdienten Münzen, daneben die Liste der 500 Level.
-- Ekran 8: Lokaler Mehrspieler im Split-Screen: Die Flüge von 2–4 Spielern nebeneinander, jeder mit eigener Rakete und Punktzahl.

@@ -32,6 +32,9 @@ interface AdsBridge {
     /** AB/İngiltere gibi yerlerde reklam izni ayarlarına erişim düğmesi gösterilmeli mi. */
     fun privacyOptionsRequired(): Boolean
 
+    /** Reklamsız sürüm satın alındı: banner ve geçiş reklamı hiç yüklenmez (ödüllü video isteğe bağlı kalır). */
+    fun setAdsRemoved(removed: Boolean) {}
+
     /** Reklam izni (gizlilik) ayarları penceresini açar. */
     fun showPrivacyOptions()
 }

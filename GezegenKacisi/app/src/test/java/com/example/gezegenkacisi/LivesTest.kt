@@ -234,4 +234,20 @@ class LivesTest {
         c.pass(18_000L); l.update()
         assertEquals("19:42", l.nextText())
     }
+
+    @Test fun paidRefillFillsLivesAndClearsCheatDebt() {
+        val (st, c, l) = fresh()
+        c.online = true; l.update(); c.online = false
+        repeat(4) { l.spend() }
+        c.wallOffset = 10 * 60 * min; c.reboot(1 * min)
+        val a = Lives(st, c)
+        a.spend(); a.spend(); a.spend()
+        c.online = true; c.pass(1000); a.update()          // hile geri alındı: borç var
+        assertTrue(a.msToNext() > 20 * min)
+        a.refill()
+        assertEquals(max, a.count)
+        assertEquals(0L, a.msToNext())
+        a.spend()
+        assertEquals("borç silindi: normal 20 dk", 20 * min, a.msToNext())
+    }
 }
