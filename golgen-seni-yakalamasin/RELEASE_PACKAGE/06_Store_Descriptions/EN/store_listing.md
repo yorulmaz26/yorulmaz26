@@ -49,7 +49,7 @@ Progress and rewards
 • 21 achievements to unlock
 
 Fair by design
-• Diamonds are earned only by playing. There are no in-app purchases.
+• Diamonds are earned only by playing and are never sold. Optional in-app purchases: remove ads, or refill your lives instantly.
 • Map Mode gives you up to 4 lives. One life refills every 20 minutes, even offline. Refill them all with 60 diamonds, or watch an optional video for +1 life (up to 3 per day).
 • Banner ads appear only on menu screens, never during gameplay. Occasional full-screen ads show up only between runs, never in your first 3 games.
 • Optional rewarded videos can double your diamonds after a run.
@@ -76,7 +76,7 @@ Doppelglow is made by Magic Lumos Software.
 - 3 crowns per level for 1,500 crowns in total
 - Wind, ice, darkness, meteor showers and 9 obstacle types
 - 12 unlockable neon characters, daily missions, login rewards and 21 achievements
-- No in-app purchases, plays offline, 6 languages
+- Optional ad-free upgrade, plays offline, 6 languages
 
 ## Oynanış
 
@@ -84,7 +84,7 @@ Drag anywhere on the screen and your glowing character mirrors your finger's mov
 
 ## Hedef kitle
 
-Players aged 13 and up who enjoy quick, skill-based arcade and reflex games, from casual players looking for short one-finger sessions to high-score chasers and completionists who want to earn all 1,500 crowns. A great fit for fans of neon and synthwave aesthetics and for anyone who wants a game that plays offline and has no in-app purchases.
+Players aged 13 and up who enjoy quick, skill-based arcade and reflex games, from casual players looking for short one-finger sessions to high-score chasers and completionists who want to earn all 1,500 crowns. A great fit for fans of neon and synthwave aesthetics and for anyone who wants a fair game that plays offline, with an optional one-time ad-free upgrade.
 
 ## Kategori ve etiket önerileri
 
@@ -104,7 +104,7 @@ Players aged 13 and up who enjoy quick, skill-based arcade and reflex games, fro
 - laser dodge
 - synthwave game
 - reaction game
-- games without in-app purchases
+- games without ads
 - no wifi games
 - level based arcade game
 - glow game
@@ -114,6 +114,13 @@ Players aged 13 and up who enjoy quick, skill-based arcade and reflex games, fro
 
 ## İlk sürüm notları (390/500)
 
+New in 1.2.0
+• Optional "Remove ads": turns off banner and full-screen ads for good.
+• Out of lives? You can now refill them instantly with a purchase.
+• Restore your purchases from Settings.
+• Minor improvements and fixes.
+
+(1.1.0 ilk sürüm notları / first release notes:)
 Welcome to Doppelglow, our very first release! Drag to move, collect stars, and keep your shadow from catching you. Includes Endless Mode with a local top 10, Map Mode with 500 levels on 100 maps, two-shadow stages, 1,500 crowns, 12 neon characters, daily missions, login rewards, 21 achievements and 6 languages. No in-app purchases, and it plays offline. We'd love to hear what you think!
 
 ## Tanıtım videosu
@@ -134,7 +141,7 @@ What's inside:
 - Wind, ice, darkness and meteor showers
 - Shield, Slow Time and Magnet power-ups
 - 12 neon characters to unlock with diamonds earned by playing
-- No in-app purchases, plays offline, 6 languages
+- Optional ad-free upgrade, plays offline, 6 languages
 - Procedurally generated synthwave soundtrack
 
 Doppelglow is coming soon to Google Play for Android.
@@ -148,7 +155,7 @@ Developed by Magic Lumos Software.
 - Your worst enemy? You, five seconds ago. In Doppelglow, your shadow replays every move you make. Let it touch you and it's game over. Coming soon to Google Play. #Doppelglow #IndieGame #AndroidGame
 - Stage 1: one shadow on your tail. Stage 2: two. 500 levels across 100 neon maps, from Classic to Legend. How many of the 1,500 crowns can you earn? Doppelglow is coming soon to Android. #Doppelglow #ArcadeGame #MobileGaming
 - Wind. Ice. Darkness. Meteor showers. Every map in Doppelglow finds a new way to mess with your moves, and your shadow is still right behind you. Pre-launch dev peek, more soon. #Doppelglow #GameDev #IndieDev
-- One finger. Pure reflexes. No in-app purchases. Doppelglow plays offline with a procedurally generated synthwave soundtrack. Coming soon to Google Play. Can you dodge your own past? #Doppelglow #Synthwave #AndroidGame
+- One finger. Pure reflexes. Go ad-free if you like. Doppelglow plays offline with a procedurally generated synthwave soundtrack. Coming soon to Google Play. Can you dodge your own past? #Doppelglow #Synthwave #AndroidGame
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 

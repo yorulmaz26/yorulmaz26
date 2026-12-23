@@ -40,7 +40,7 @@ Power-up e progressione
 • 3 missioni giornaliere, con 8 tipi di missione
 • 21 obiettivi da sbloccare
 
-Nessun acquisto in-app: i diamanti si guadagnano solo giocando.
+I diamanti si guadagnano solo giocando e non si comprano. Acquisti in-app facoltativi: rimozione degli annunci e ricarica immediata delle vite.
 
 Vite nella Modalità Mappe
 
@@ -72,7 +72,7 @@ Ricorda: ogni mossa che fai adesso ti inseguirà tra qualche secondo. Muoviti co
 - Mappe con vento, ghiaccio, oscurità, pioggia di meteore e passaggi stretti, più 9 tipi di ostacoli
 - Power-up Scudo, Rallenta Tempo e Calamita; 12 personaggi neon da sbloccare con i diamanti guadagnati giocando
 - Missioni giornaliere, 21 obiettivi, livello giocatore e ricompense per 7 giorni di accesso consecutivi
-- Nessun acquisto in-app, gioco offline, 6 lingue e annunci mai durante le partite
+- Versione senza annunci facoltativa, gioco offline, 6 lingue e annunci mai durante le partite
 
 ## Oynanış
 
@@ -80,7 +80,7 @@ Trascina il dito in qualsiasi punto dello schermo: il tuo personaggio luminoso s
 
 ## Hedef kitle
 
-Giocatori dai 13 anni in su che amano i giochi arcade e casual basati sui riflessi, le partite brevi da giocare con una mano sola e la sfida di battere il proprio record. Adatto a chi gioca spesso in viaggio o senza connessione, a chi cerca un gioco senza acquisti in-app e a chi apprezza la grafica neon e la musica synthwave. La Modalità Mappe con le sue 1500 corone si rivolge anche ai completisti che vogliono sbloccare tutto.
+Giocatori dai 13 anni in su che amano i giochi arcade e casual basati sui riflessi, le partite brevi da giocare con una mano sola e la sfida di battere il proprio record. Adatto a chi gioca spesso in viaggio o senza connessione, a chi cerca un gioco equo e a chi apprezza la grafica neon e la musica synthwave. La Modalità Mappe con le sue 1500 corone si rivolge anche ai completisti che vogliono sbloccare tutto.
 
 ## Kategori ve etiket önerileri
 
@@ -100,7 +100,7 @@ Giocatori dai 13 anni in su che amano i giochi arcade e casual basati sui rifles
 - gioco infinito
 - giochi casual
 - gioco di abilità
-- giochi senza acquisti in app
+- giochi senza pubblicità
 - gioco neon
 - giochi synthwave
 - gioco a livelli
@@ -110,6 +110,13 @@ Giocatori dai 13 anni in su che amano i giochi arcade e casual basati sui rifles
 
 ## İlk sürüm notları (411/500)
 
+Novità della 1.2.0
+• "Rimuovi pubblicità" facoltativo: banner e annunci a schermo intero disattivati per sempre.
+• Vite finite? Ora puoi ricaricarle subito con un acquisto.
+• Ripristina gli acquisti dalle Impostazioni.
+• Piccoli miglioramenti e correzioni.
+
+(1.1.0 ilk sürüm notları / first release notes:)
 Benvenuto nella prima versione di Doppelglow!
 • Modalità Infinita con velocità crescente e record personali
 • Modalità Mappe: 500 livelli su 100 mappe e 1500 corone
@@ -133,7 +140,7 @@ Nel trailer:
 • Laser, mine, meteore e altri ostacoli da schivare al pelo
 • 12 personaggi neon e musica synthwave
 
-Nessun acquisto in-app: i diamanti si guadagnano solo giocando. Si gioca anche offline ed è disponibile in 6 lingue, tra cui l'italiano.
+I diamanti si guadagnano solo giocando; versione senza annunci facoltativa. Si gioca anche offline ed è disponibile in 6 lingue, tra cui l'italiano.
 
 Doppelglow arriverà presto su Google Play.
 
@@ -144,7 +151,7 @@ Sviluppato da Magic Lumos Software.
 - La tua ombra ricorda ogni mossa che fai. 👀 Qualche secondo dopo rifà il tuo percorso: se ti tocca, è finita. Doppelglow arriva presto su Google Play. #Doppelglow #giochiarcade #indiegame #Android
 - Fase 1: un'ombra ti insegue. Fase 2: le ombre diventano due. 😱 500 livelli, 100 mappe e 1500 corone da conquistare. Pronto alla sfida? Presto su Google Play. #Doppelglow #mobilegame #giochi
 - Vento, ghiaccio, buio e pioggia di meteore: in Doppelglow ogni mappa cambia le regole. Basta un dito, ma servono riflessi da campione. In arrivo su Android. #Doppelglow #neon #synthwave #gamedev
-- Niente acquisti in-app: i diamanti si guadagnano solo giocando. 💎 Sblocca 12 personaggi neon e guarda la tua ombra prendere la loro forma. Doppelglow, presto su Google Play. #Doppelglow #indiedev #giochioffline
+- I diamanti si guadagnano solo giocando, e se vuoi giochi senza annunci. 💎 Sblocca 12 personaggi neon e guarda la tua ombra prendere la loro forma. Doppelglow, presto su Google Play. #Doppelglow #indiedev #giochioffline
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 

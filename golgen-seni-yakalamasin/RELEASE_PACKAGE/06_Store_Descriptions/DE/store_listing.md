@@ -31,17 +31,17 @@ Laserwände mit Lücken, pulsierende Minen, schwenkende Blöcke, rotierende Lase
 
 Sammeln und aufsteigen
 • 12 Neon-Figuren in geometrischen Formen, freischaltbar mit Diamanten – dein Schatten übernimmt automatisch die Form deiner Figur
-• Diamanten verdienst du ausschließlich durchs Spielen. Es gibt keine In-App-Käufe.
+• Diamanten verdienst du ausschließlich durchs Spielen; sie werden nicht verkauft.
 • Spielerlevel mit Erfahrungspunkten und Diamant-Belohnungen
 • Belohnungen für sieben Tage in Folge
 • Drei tägliche Missionen aus acht Missionstypen
 • 21 Erfolge
 
 Leben im Karten-Modus
-Du hast bis zu vier Leben. Alle 20 Minuten lädt sich ein Leben wieder auf – auch offline. Mit 60 Diamanten füllst du alle Leben sofort auf. Alternativ bringt dir ein freiwilliges Video ein zusätzliches Leben (bis zu dreimal pro Tag).
+Du hast bis zu vier Leben. Alle 20 Minuten lädt sich ein Leben wieder auf – auch offline. Mit 60 Diamanten füllst du alle Leben sofort auf. Alternativ bringt dir ein freiwilliges Video ein zusätzliches Leben (bis zu dreimal pro Tag), oder du füllst deine Leben per optionalem In-App-Kauf sofort auf.
 
 Hinweise zur Werbung
-Banner erscheinen nur in den Menüs, nie während des Spiels. Vollbildwerbung gibt es nur gelegentlich zwischen zwei Läufen – nie in deinen ersten drei Spielen und höchstens nach jedem dritten Lauf. Belohnungsvideos, etwa für doppelte Diamanten nach einem Lauf, sind immer freiwillig. Nutzer im EWR und im Vereinigten Königreich sehen vorab ein Einwilligungsformular.
+Banner erscheinen nur in den Menüs, nie während des Spiels. Vollbildwerbung gibt es nur gelegentlich zwischen zwei Läufen – nie in deinen ersten drei Spielen und höchstens nach jedem dritten Lauf. Belohnungsvideos, etwa für doppelte Diamanten nach einem Lauf, sind immer freiwillig. Nutzer im EWR und im Vereinigten Königreich sehen vorab ein Einwilligungsformular. Mit dem einmaligen Kauf „Werbung entfernen“ schaltest du Banner und Vollbildwerbung dauerhaft ab.
 
 Außerdem
 • Offline spielbar (für Werbung ist eine Internetverbindung nötig)
@@ -62,7 +62,7 @@ Wie lange kannst du deinem eigenen Schatten davonlaufen? ✨
 - 1.500 Kronen: abschließen, ohne Treffer abschließen und das Combo-Ziel erreichen
 - 9 Hindernistypen sowie Wind, Eis, Dunkelheit, Meteoritenschauer, enge Passagen und schnelle Schatten
 - Power-ups Schild, Zeitlupe und Magnet; Bonuspunkte für knappe Ausweichmanöver und Combo bis x5
-- 12 Neon-Figuren, freischaltbar mit im Spiel verdienten Diamanten – keine In-App-Käufe
+- 12 Neon-Figuren, freischaltbar mit im Spiel verdienten Diamanten – Diamanten sind nicht käuflich
 - Offline spielbar, 6 Sprachen, interaktives Tutorial und prozedural erzeugte Synthwave-Musik
 
 ## Oynanış
@@ -71,7 +71,7 @@ Du ziehst den Finger irgendwo über den Bildschirm, und deine leuchtende Figur f
 
 ## Hedef kitle
 
-Spielerinnen und Spieler ab 13 Jahren (Empfehlung), die schnelle Arcade- und Reaktionsspiele für kurze Runden mögen: Gelegenheitsspieler für unterwegs, Highscore-Jäger im Endlos-Modus und Komplettisten, die alle 1.500 Kronen holen wollen. Das Spiel eignet sich auch für alle, die offline spielen möchten, keine In-App-Käufe wollen und Neon- bzw. Synthwave-Optik mögen. Die Grafik ist abstrakt und geometrisch, ohne Gewalt. Es gibt keinen Chat und kein Konto.
+Spielerinnen und Spieler ab 13 Jahren (Empfehlung), die schnelle Arcade- und Reaktionsspiele für kurze Runden mögen: Gelegenheitsspieler für unterwegs, Highscore-Jäger im Endlos-Modus und Komplettisten, die alle 1.500 Kronen holen wollen. Das Spiel eignet sich auch für alle, die offline spielen möchten, faire Spiele schätzen und Neon- bzw. Synthwave-Optik mögen. Die Grafik ist abstrakt und geometrisch, ohne Gewalt. Es gibt keinen Chat und kein Konto.
 
 ## Kategori ve etiket önerileri
 
@@ -91,7 +91,7 @@ Spielerinnen und Spieler ab 13 Jahren (Empfehlung), die schnelle Arcade- und Rea
 - Endlos Spiel
 - Offline Spiele
 - Spiele ohne Internet
-- Spiel ohne In-App-Käufe
+- Spiel ohne Werbung
 - Highscore Spiel
 - Hindernisse ausweichen
 - Sterne sammeln Spiel
@@ -103,6 +103,13 @@ Spielerinnen und Spieler ab 13 Jahren (Empfehlung), die schnelle Arcade- und Rea
 
 ## İlk sürüm notları (412/500)
 
+Neu in 1.2.0
+• Optional „Werbung entfernen“: Banner und Vollbildwerbung dauerhaft aus.
+• Keine Leben mehr? Jetzt auch per Kauf sofort auffüllen.
+• Käufe in den Einstellungen wiederherstellen.
+• Kleinere Verbesserungen und Fehlerbehebungen.
+
+(1.1.0 ilk sürüm notları / first release notes:)
 Willkommen bei Doppelglow! Die erste Version enthält:
 • Endlos-Modus mit stetig steigendem Tempo
 • Karten-Modus mit 500 Levels auf 100 Karten und 1.500 Kronen
@@ -126,7 +133,7 @@ Das erwartet dich:
 • 9 Hindernistypen, dazu Wind, Eis, Dunkelheit und Meteoritenschauer
 • Power-ups: Schild, Zeitlupe und Magnet
 • 12 Neon-Figuren, 1.500 Kronen und 21 Erfolge
-• Offline spielbar, keine In-App-Käufe
+• Offline spielbar, optional werbefrei
 • Prozedural erzeugte Synthwave-Musik
 • Auf Deutsch, Englisch, Türkisch, Italienisch, Französisch und Spanisch
 
@@ -139,7 +146,7 @@ Wie lange kannst du deinem eigenen Schatten entkommen?
 - Was, wenn dein größter Gegner du selbst bist? In Doppelglow wiederholt dein Schatten jeden deiner Züge – ein paar Sekunden später. Berührt er dich, ist Schluss. Bald für Android bei Google Play. #Doppelglow #Indiegame #Arcade #MobileGaming
 - 500 Levels, 100 Karten – und in Phase 2 jagen dich gleich zwei Schatten. 👀 Schaffst du alle drei Kronen? Doppelglow kommt bald auf Google Play. #Doppelglow #Neon #Gamedev #AndroidGames
 - POV: Du weichst einem Laser aus … und läufst direkt in deinen eigenen Schatten. 😅 Ein Finger, null Gnade. Doppelglow – bald für Android. #Doppelglow #Gaming #Reaktionsspiel #Synthwave
-- Offline spielbar, keine In-App-Käufe, 12 Neon-Figuren und prozedural erzeugter Synthwave-Sound. Doppelglow erscheint bald bei Google Play. Wie lange entkommst du deinem Schatten? #Doppelglow #IndieDev #AndroidGaming
+- Offline spielbar, optional werbefrei, 12 Neon-Figuren und prozedural erzeugter Synthwave-Sound. Doppelglow erscheint bald bei Google Play. Wie lange entkommst du deinem Schatten? #Doppelglow #IndieDev #AndroidGaming
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 

@@ -49,7 +49,7 @@ Progreso y recompensas
 • 21 logros por desbloquear
 
 Justo por diseño
-• Los diamantes solo se ganan jugando. No hay compras dentro de la app.
+• Los diamantes solo se ganan jugando y no se venden. Compras opcionales dentro de la app: quitar anuncios o recargar vidas al instante.
 • El Modo Mapa te da hasta 4 vidas. Se recupera una vida cada 20 minutos, incluso sin conexión. Recárgalas todas con 60 diamantes o mira un video opcional para obtener +1 vida (hasta 3 veces al día).
 • Los banners publicitarios aparecen solo en los menús, nunca durante el juego. Los anuncios a pantalla completa aparecen de vez en cuando, solo entre partidas y nunca en tus 3 primeras partidas.
 • Los videos con recompensa opcionales pueden duplicar tus diamantes al terminar una partida.
@@ -76,7 +76,7 @@ Doppelglow es un juego de Magic Lumos Software.
 - 3 coronas por nivel, 1500 coronas en total
 - Viento, hielo, oscuridad, lluvias de meteoritos y 9 tipos de obstáculos
 - 12 personajes de neón desbloqueables, misiones diarias, recompensas por iniciar sesión y 21 logros
-- Sin compras dentro de la app, juega sin conexión, 6 idiomas
+- Versión sin anuncios opcional, juega sin conexión, 6 idiomas
 
 ## Oynanış
 
@@ -84,7 +84,7 @@ Arrastra el dedo en cualquier parte de la pantalla y tu personaje brillante imit
 
 ## Hedef kitle
 
-Jugadores a partir de 13 años que disfrutan de juegos arcade y de reflejos rápidos basados en la habilidad: desde jugadores casuales que buscan partidas cortas con un dedo hasta cazadores de récords y completistas que quieren conseguir las 1500 coronas. Ideal para quienes disfrutan de la estética neón y synthwave, y para cualquiera que busque un juego que funcione sin conexión y no tenga compras dentro de la app.
+Jugadores a partir de 13 años que disfrutan de juegos arcade y de reflejos rápidos basados en la habilidad: desde jugadores casuales que buscan partidas cortas con un dedo hasta cazadores de récords y completistas que quieren conseguir las 1500 coronas. Ideal para quienes disfrutan de la estética neón y synthwave, y para cualquiera que busque un juego justo que funcione sin conexión, con versión sin anuncios opcional.
 
 ## Kategori ve etiket önerileri
 
@@ -104,7 +104,7 @@ Jugadores a partir de 13 años que disfrutan de juegos arcade y de reflejos ráp
 - esquivar láseres
 - juego synthwave
 - juego de reacción
-- juegos sin compras
+- juegos sin anuncios
 - juegos sin wifi
 - juego arcade por niveles
 - juego de luces
@@ -114,6 +114,13 @@ Jugadores a partir de 13 años que disfrutan de juegos arcade y de reflejos ráp
 
 ## İlk sürüm notları (445/500)
 
+Novedades de la 1.2.0
+• «Quitar anuncios» opcional: desactiva para siempre los banners y los anuncios a pantalla completa.
+• ¿Sin vidas? Ahora puedes recargarlas al instante con una compra.
+• Restaura tus compras desde Configuración.
+• Pequeñas mejoras y correcciones.
+
+(1.1.0 ilk sürüm notları / first release notes:)
 ¡Te damos la bienvenida a Doppelglow, nuestro primer lanzamiento! Arrastra para moverte, recoge estrellas y no dejes que tu sombra te atrape. Incluye Modo infinito con top 10 local, Modo Mapa con 500 niveles en 100 mapas, fases con dos sombras, 1500 coronas, 12 personajes de neón, misiones diarias, recompensas por iniciar sesión, 21 logros y 6 idiomas. Sin compras dentro de la app y se juega sin conexión. ¡Nos encantaría saber qué te parece!
 
 ## Tanıtım videosu
@@ -134,7 +141,7 @@ Qué incluye:
 - Viento, hielo, oscuridad y lluvias de meteoritos
 - Potenciadores de Escudo, Cámara lenta e Imán
 - 12 personajes de neón para desbloquear con diamantes ganados jugando
-- Sin compras dentro de la app, juega sin conexión, 6 idiomas
+- Versión sin anuncios opcional, juega sin conexión, 6 idiomas
 - Banda sonora synthwave generada por procedimientos
 
 Doppelglow llegará pronto a Google Play para Android.
@@ -148,7 +155,7 @@ Desarrollado por Magic Lumos Software.
 - ¿Tu peor enemigo? Tu yo de hace cinco segundos. En Doppelglow, tu sombra repite cada movimiento que haces. Si te toca, se acabó. Muy pronto en Google Play. #Doppelglow #JuegoIndie #JuegoAndroid
 - Fase 1: una sombra pisándote los talones. Fase 2: dos. 500 niveles en 100 mapas de neón, de Clásica a Leyenda. ¿Cuántas de las 1500 coronas puedes conseguir? Doppelglow llegará pronto a Android. #Doppelglow #JuegoArcade #JuegosMóviles
 - Viento. Hielo. Oscuridad. Lluvias de meteoritos. Cada mapa de Doppelglow encuentra una nueva forma de complicar tus movimientos, y tu sombra sigue justo detrás de ti. Un vistazo al desarrollo antes del lanzamiento; pronto, más. #Doppelglow #GameDev #IndieDev
-- Un dedo. Reflejos puros. Sin compras dentro de la app. Doppelglow se juega sin conexión y con una banda sonora synthwave generada por procedimientos. Muy pronto en Google Play. ¿Podrás esquivar tu propio pasado? #Doppelglow #Synthwave #JuegoAndroid
+- Un dedo. Reflejos puros. Sin anuncios, si quieres. Doppelglow se juega sin conexión y con una banda sonora synthwave generada por procedimientos. Muy pronto en Google Play. ¿Podrás esquivar tu propio pasado? #Doppelglow #Synthwave #JuegoAndroid
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 

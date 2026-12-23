@@ -151,18 +151,18 @@ public final class SettingsScreen extends Screen {
     protected void layout() {
         layoutBack(back);
         bg.s = w / 1000f;
-        float cw = Math.min(w - 80f * u, 900f * u), l = (w - cw) / 2f, top = headerBottom() + 20f * u, rh = 140f * u, gap = 18f * u;
+        float cw = Math.min(w - 80f * u, 900f * u), l = (w - cw) / 2f, top = headerBottom() + 20f * u, rh = 140f * u, rg = 18f * u;
         soundRow.set(l, top, l + cw, top + rh);
-        musicRow.set(l, top + rh + gap, l + cw, top + rh * 2f + gap);
-        vibRow.set(l, top + (rh + gap) * 2f, l + cw, top + rh * 3f + gap * 2f);
-        langRow.set(l, top + (rh + gap) * 3f, l + cw, top + rh * 4f + gap * 3f);
+        musicRow.set(l, top + rh + rg, l + cw, top + rh * 2f + rg);
+        vibRow.set(l, top + (rh + rg) * 2f, l + cw, top + rh * 3f + rg * 2f);
+        langRow.set(l, top + (rh + rg) * 3f, l + cw, top + rh * 4f + rg * 3f);
         float bt = langRow.rect.bottom + 40f * u, bh = 120f * u;
         removeAdsBtn.set(l, bt, l + cw, bt + 130f * u);
         bt = removeAdsBtn.rect.bottom + 8f * u;
         restoreBtn.set(l, bt, l + cw, bt + 90f * u);
         bt = restoreBtn.rect.bottom + 26f * u;
         tutorialBtn.set(l, bt, l + cw, bt + bh);
-        resetBtn.set(l, bt + bh + gap, l + cw, bt + bh * 2f + gap);
+        resetBtn.set(l, bt + bh + rg, l + cw, bt + bh * 2f + rg);
         float cy = h * 0.55f;
         confirmYes.set(w / 2f - 360f * u, cy, w / 2f - 20f * u, cy + 120f * u);
         confirmNo.set(w / 2f + 20f * u, cy, w / 2f + 360f * u, cy + 120f * u);

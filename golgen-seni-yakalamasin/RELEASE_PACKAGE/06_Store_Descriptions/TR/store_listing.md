@@ -47,16 +47,17 @@ Kalkan, Yavaş Zaman ve Mıknatıs ile zor anlardan sıyrıl.
 • 7 günlük giriş serisi ödülleri.
 • Her gün 3 günlük görev, 8 farklı görev türü.
 • Peşine düşeceğin 21 başarım.
-• Elmaslar yalnızca oynayarak kazanılır. Oyunda uygulama içi satın alma yoktur.
+• Elmaslar yalnızca oynayarak kazanılır; elmas satılmaz.
 
 Harita Modu'nda canlar
-En fazla 4 canın olur ve her 20 dakikada 1 can yenilenir; yenilenme internet olmadan da işler. İstersen 60 elmasla tüm canlarını doldurabilir ya da isteğe bağlı bir ödüllü video izleyerek +1 can alabilirsin (günde en fazla 3 kez).
+En fazla 4 canın olur ve her 20 dakikada 1 can yenilenir; yenilenme internet olmadan da işler. İstersen 60 elmasla tüm canlarını doldurabilir ya da isteğe bağlı bir ödüllü video izleyerek +1 can alabilirsin (günde en fazla 3 kez). Beklemek istemezsen canlarını isteğe bağlı bir satın almayla anında da doldurabilirsin.
 
 Reklamlar hakkında
 • Oynarken reklam yok: Banner reklamlar yalnızca menü ekranlarında görünür.
 • Tam ekran reklamlar seyrek ve yalnızca oyunlar arasında çıkar; ilk 3 oyunda hiç gösterilmez.
 • Ödüllü videolar tamamen isteğe bağlıdır: Oyun sonunda elmaslarını ikiye katla ya da +1 can kazan.
 • Avrupa Ekonomik Alanı ve Birleşik Krallık'taki oyunculara reklam izni formu gösterilir.
+• İstersen tek seferlik "Reklamları kaldır" satın alımıyla banner ve tam ekran reklamları kalıcı olarak kapatabilirsin.
 
 Ve dahası
 • İnternetsiz oynanabilir (reklamlar için internet bağlantısı gerekir).
@@ -78,7 +79,7 @@ Lacivert gecede mor, turkuaz ve altın rengi neon ışıklar arasında refleksin
 - Rüzgâr, buz, karanlık, meteor yağmuru, dar geçit, hızlı akış ve hızlı gölgeler gibi harita mekanikleri; 9 engel türü.
 - Kıl payı kaçış bonusu, x5'e kadar kombo çarpanı; Kalkan, Yavaş Zaman ve Mıknatıs güçlendirmeleri.
 - 12 neon karakter, oyuncu seviyesi ve XP, 3 günlük görev, 7 günlük giriş serisi ve 21 başarım.
-- Uygulama içi satın alma yok; elmaslar yalnızca oynayarak kazanılır. İnternetsiz oynanabilir, 6 dil desteği.
+- İsteğe bağlı satın almalar: reklamsız sürüm ve can doldurma; elmaslar yalnızca oynayarak kazanılır. İnternetsiz oynanabilir, 6 dil desteği.
 
 ## Oynanış
 
@@ -118,6 +119,13 @@ Kısa ve yoğun oyun seansları seven, refleks ve dikkat isteyen arcade oyunlard
 
 ## İlk sürüm notları (326/500)
 
+Yeni sürüm 1.2.0
+• İsteğe bağlı "Reklamları kaldır": banner ve tam ekran reklamlar kalıcı olarak kapanır.
+• Canların bittiğinde artık beklemeden, satın alarak da doldurabilirsin.
+• Ayarlar'dan satın alımlarını geri yükleyebilirsin.
+• Küçük iyileştirmeler ve düzeltmeler.
+
+(1.1.0 ilk sürüm notları / first release notes:)
 İlk sürüm! Gölgen Seni Yakalamasın'a hoş geldin.
 • Sonsuz Mod: Hız durmadan artar, rekorunu kır.
 • Harita Modu: 100 haritada 500 bölüm ve 1500 taç.
@@ -143,7 +151,7 @@ Oyunda neler var?
 • Rüzgâr, buz, karanlık ve meteor yağmuru gibi harita mekanikleri.
 • Kalkan, Yavaş Zaman ve Mıknatıs güçlendirmeleri.
 • 12 neon karakter, günlük görevler ve 21 başarım.
-• Prosedürel synthwave müzik. İnternetsiz oynanabilir, uygulama içi satın alma yok.
+• Prosedürel synthwave müzik. İnternetsiz oynanabilir, istersen reklamsız.
 
 Türkçe, İngilizce, Almanca, İtalyanca, Fransızca ve İspanyolca dil seçenekleriyle.
 
@@ -156,7 +164,7 @@ Türkçe, İngilizce, Almanca, İtalyanca, Fransızca ve İspanyolca dil seçene
 - Her hamleni ezbere bilen biri var: gölgen. 👀 / Gölgen Seni Yakalamasın'da gölgen, birkaç saniye önceki hareketlerini birebir tekrarlar. Sana dokunursa oyun biter. / Tek parmak, neon ışıklar, synthwave müzik. Çok yakında Google Play'de! / #GölgenSeniYakalamasın #MobilOyun #ArcadeOyun #IndieOyun
 - Engelden kaçmak kolay… Peki ya kendi gölgenden? 😅 / Bölümün ikinci aşamasında peşine iki gölge birden takılıyor. Sen kaç saniye dayanırdın? / Yakında Google Play'de. / #GölgenSeniYakalamasın #oyun #androidoyun #refleks
 - 100 harita. 500 bölüm. 1500 taç. / Ve seni adım adım takip eden bir gölge. / Gölgen Seni Yakalamasın çok yakında Google Play'de! #GölgenSeniYakalamasın #IndieGame
-- Uygulama içi satın alma yok, hesap yok, internet şart değil. / Elmaslar yalnızca oynayarak kazanılır: 12 neon karakteri tek tek aç, gölgen de seçtiğin şekle bürünsün. / Yakında Google Play'de! / #GölgenSeniYakalamasın #MobilOyun #İnternetsizOyun
+- Hesap yok, internet şart değil, istersen reklamsız oyna. / Elmaslar yalnızca oynayarak kazanılır: 12 neon karakteri tek tek aç, gölgen de seçtiğin şekle bürünsün. / Yakında Google Play'de! / #GölgenSeniYakalamasın #MobilOyun #İnternetsizOyun
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 
