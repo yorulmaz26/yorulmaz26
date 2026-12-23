@@ -149,4 +149,4 @@ Teknik gereksinimler (API 36, AAB, 64-bit, 16 KB) karşılanıyor. Yayın için 
 | Sunucu taraflı satın alma doğrulaması | EKSİK (sunucu yok; isteğe bağlı yerel imza doğrulaması var) |
 | Gizlilik politikası (canlı), veri güvenliği notları, lisanslar, 6 dil mağaza metinleri | TAMAMLANDI |
 | JUnit | 51/51 geçti |
-| AAB imzası | ERİŞİM GEREKLİ — imzasız; kılavuza göre yükleme anahtarıyla imzalanmalı |
+| AAB imzası | TAMAMLANDI — yükleme anahtarıyla imzalı (Miscolor-1.5.0.aab) |
