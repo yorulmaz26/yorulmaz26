@@ -41,7 +41,8 @@ import java.time.temporal.ChronoUnit;
  * Oyunun tek görünümü: Choreographer ile ekran yenilemesine senkron (60 FPS hedefli) döngü,
  * ekran yönetimi, geçiş animasyonları, bildirimler ve paylaşılan servisler.
  */
-public final class GameView extends View implements Choreographer.FrameCallback, com.golgen.oyun.platform.Ads.Listener {
+public final class GameView extends View implements Choreographer.FrameCallback, com.golgen.oyun.platform.Ads.Listener,
+        com.golgen.oyun.platform.Billing.Listener {
     public final Activity activity;
     public final boolean debuggable;
     public final Progress progress = new Progress();
@@ -52,6 +53,8 @@ public final class GameView extends View implements Choreographer.FrameCallback,
     /** Reklam katmanı (MainActivity kurar; test/çevrimdışı durumda reklamsız). */
     public com.golgen.oyun.platform.Ads ads = new com.golgen.oyun.platform.NoAds();
     public final com.golgen.oyun.core.AdPolicy adPolicy = new com.golgen.oyun.core.AdPolicy();
+    /** Uygulama içi satın almalar (Google Play yoksa NoBilling: butonlar gizlenir). */
+    public com.golgen.oyun.platform.Billing billing = new com.golgen.oyun.platform.NoBilling();
     private int bannerInset;
     private int lastEnergySec = -1;
     private String energyText = "";
@@ -289,7 +292,7 @@ public final class GameView extends View implements Choreographer.FrameCallback,
      */
     public void afterRunBreak(Runnable action) {
         long now = clock.elapsedMs();
-        if (adPolicy.shouldShowInterstitial(progress.gamesPlayed, now) && ads.isInterstitialReady()) {
+        if (!progress.adsRemoved && adPolicy.shouldShowInterstitial(progress.gamesPlayed, now) && ads.isInterstitialReady()) {
             adPolicy.onInterstitialShown(now);
             ads.showInterstitial(action);
         } else {
@@ -301,7 +304,90 @@ public final class GameView extends View implements Choreographer.FrameCallback,
     public void attachAds(com.golgen.oyun.platform.Ads a) {
         ads = a;
         ads.setBottomMargin((int) safeB);
-        ads.setBannerWanted(current.wantsBanner());
+        ads.setBannerWanted(bannerWanted(current));
+    }
+
+    /** Banner yalnızca menü ekranlarında ve reklamsız sürüm alınmamışsa gösterilir. */
+    private boolean bannerWanted(Screen s) {
+        return s.wantsBanner() && !progress.adsRemoved;
+    }
+
+    // ---------------- Uygulama içi satın almalar ----------------
+    public void attachBilling(com.golgen.oyun.platform.Billing b) {
+        billing.destroy();
+        billing = b;
+        onBillingStateChanged();
+    }
+
+    @Override
+    public boolean onPurchased(String productId, String purchaseToken) {
+        com.golgen.oyun.core.Shop.Grant r = com.golgen.oyun.core.Shop.grant(progress, productId, purchaseToken, clock);
+        if (r == com.golgen.oyun.core.Shop.Grant.UNKNOWN) return false;
+        progress.saveNow(store);   // ödül diske yazılmadan satın alma tüketilmez
+        android.util.Log.i("GolgenUI", "satinalma urun=" + productId + " sonuc=" + r);
+        switch (r) {
+            case ADS_REMOVED:
+                sound.play(com.golgen.oyun.core.Synth.PURCHASE);
+                haptics.medium();
+                toast(L10n.t("shop.thanks_ads"), Icons.CHECK);
+                adsRemovedChanged();
+                break;
+            case LIVES_REFILLED:
+                sound.play(com.golgen.oyun.core.Synth.PURCHASE);
+                haptics.medium();
+                noteLivesChanged();
+                toast(L10n.t("shop.lives_bought"), Icons.HEART);
+                livesDialog.onLivesPurchased();
+                break;
+            case DIAMONDS_INSTEAD:
+                sound.play(com.golgen.oyun.core.Synth.PURCHASE);
+                toast(L10n.f("shop.diamonds_instead", com.golgen.oyun.core.GameConfig.LIFE_REFILL_COST), Icons.GIFT);
+                break;
+            default:
+                break;
+        }
+        onBillingStateChanged();
+        return true;
+    }
+
+    private final java.util.HashSet<String> pendingShown = new java.util.HashSet<>();
+
+    @Override
+    public void onPurchasePending(String productId) {
+        if (pendingShown.add(productId)) toast(L10n.t("shop.pending"), Icons.CLOCK);   // oturumda bir kez
+    }
+
+    @Override
+    public void onOwnedSynced(java.util.Set<String> owned, boolean userInitiated) {
+        boolean has = owned.contains(com.golgen.oyun.core.Shop.REMOVE_ADS);
+        if (com.golgen.oyun.core.Shop.syncOwned(progress, has)) {
+            progress.saveNow(store);
+            adsRemovedChanged();
+            if (has && !userInitiated) toast(L10n.t("shop.restored"), Icons.CHECK);
+        }
+        if (userInitiated) toast(L10n.t(has ? "shop.restored" : "shop.nothing_to_restore"), has ? Icons.CHECK : Icons.LOCK);
+        onBillingStateChanged();
+    }
+
+    @Override
+    public void onBillingStateChanged() {
+        if (settings != null) settings.refreshShop();
+        if (livesDialog != null) livesDialog.refreshShop();
+    }
+
+    @Override
+    public void onBillingMessage(int code) {
+        String key = code == com.golgen.oyun.platform.Billing.MSG_UNAVAILABLE ? "shop.unavailable"
+                : code == com.golgen.oyun.platform.Billing.MSG_RESTORE_FAILED ? "shop.restore_failed" : "shop.error";
+        toast(L10n.t(key), Icons.LOCK);
+    }
+
+    /** Reklamsız sürüm alındı/geri alındı: banner hemen kalkar (veya geri gelir), ekran yerleşimi güncellenir. */
+    private void adsRemovedChanged() {
+        ads.setBannerWanted(bannerWanted(current));
+        if (progress.adsRemoved) onBannerHeightChanged(0);
+        layoutScreen(current);
+        onBillingStateChanged();
     }
 
     /** Debug: reklamları testte kapat/aç (kalıcı). */
@@ -330,7 +416,7 @@ public final class GameView extends View implements Choreographer.FrameCallback,
     private void switchNow(Screen next) {
         current.exit();
         current = next;
-        ads.setBannerWanted(current.wantsBanner());
+        ads.setBannerWanted(bannerWanted(current));
         layoutScreen(current);
         current.enter();
         android.util.Log.i("GolgenUI", "ekran=" + current.getClass().getSimpleName());
@@ -372,6 +458,14 @@ public final class GameView extends View implements Choreographer.FrameCallback,
             progress.energy.progressMs = 0;
             noteLivesChanged();
             save();
+        }
+        String magaza = intent.getStringExtra("magaza");   // test: "demo" = sahte mağaza (ödemesiz), "yok" = mağaza yok
+        if ("demo".equals(magaza)) attachBilling(new com.golgen.oyun.platform.DemoBilling(this));
+        else if ("yok".equals(magaza)) attachBilling(new com.golgen.oyun.platform.NoBilling());
+        String satinal = intent.getStringExtra("satinal");  // test: ürünü ödemesiz ver (remove_ads | lives_refill)
+        if (satinal != null) onPurchased(satinal, "test-" + android.os.SystemClock.elapsedRealtimeNanos());
+        if (intent.getBooleanExtra("reklamlari_geri_al", false)) {  // test: reklamsız sürümü geri al (iade benzetimi)
+            onOwnedSynced(new java.util.HashSet<>(), false);
         }
         String reklam = intent.getStringExtra("reklam");
         if ("gecis".equals(reklam)) ads.showInterstitial(null);
@@ -492,7 +586,7 @@ public final class GameView extends View implements Choreographer.FrameCallback,
 
     private void layoutScreen(Screen s) {
         if (getWidth() > 0) {
-            int inset = s.wantsBanner() ? bannerInset : 0; // banner yalnızca menülerde; altındaki butonlar yukarı kayar
+            int inset = bannerWanted(s) ? bannerInset : 0; // banner yalnızca menülerde; altındaki butonlar yukarı kayar
             s.resize(getWidth(), getHeight(), u, safeL, safeT, safeR, safeB + inset);
             s.dumpTargets();
         }
@@ -577,6 +671,7 @@ public final class GameView extends View implements Choreographer.FrameCallback,
 
     public void release() {
         ads.destroy();
+        billing.destroy();
         sound.release();
     }
 

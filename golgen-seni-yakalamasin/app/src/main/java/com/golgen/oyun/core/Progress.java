@@ -5,7 +5,10 @@ package com.golgen.oyun.core;
  * Kayıt/okuma KeyValueStore üzerinden yapılır.
  */
 public final class Progress {
-    /** 3: kayıt imzası + dil tercihi eklendi. Anahtar kümesi değişirse artırılmalıdır (imza doğrulaması sürüme bağlıdır). */
+    /**
+     * 3: kayıt imzası + dil tercihi eklendi. 1.2.0'da eklenen satın alma anahtarları (adsRemoved, iapTokens)
+     * sürüm artırmayı gerektirmez: imza yalnızca depoda bulunan anahtarlar üzerinden doğrulanır.
+     */
     public static final int VERSION = 3;
     public static final int TOP_N = 10;
 
@@ -52,6 +55,12 @@ public final class Progress {
     public int rewardedLivesToday;
     /** Görülen en büyük (güvenilir) gün: tarih geri alınarak günlük ödüller tekrar alınamaz. */
     public int maxSeenDay = -1;
+
+    // ---------- Uygulama içi satın almalar (Shop) ----------
+    /** Reklamsız sürüm satın alındı (Google Play ile her açılışta doğrulanır; iade edilirse geri alınır). */
+    public boolean adsRemoved;
+    /** Ödüllendirilmiş tüketilebilir satın alma jetonları (virgülle ayrılmış, en yeni 20): çift ödülü önler. */
+    public String iapTokens = "";
 
     public static final int[] LOGIN_REWARDS = {10, 15, 20, 25, 35, 45, 100};
 
@@ -104,6 +113,9 @@ public final class Progress {
         rewardedLifeDay = s.getInt("rwLifeDay", -1);
         rewardedLivesToday = s.getInt("rwLives", 0);
         maxSeenDay = s.getInt("maxSeenDay", -1);
+        adsRemoved = s.getInt("adsRemoved", 0) == 1;
+        iapTokens = s.getString("iapTokens", "");
+        if (iapTokens == null) iapTokens = "";
         verifySignature(s);
         // Sürüm 1 (100 bölüm) -> 2 (500 bölüm): kimliği aynı kalıp eşiği büyüyen başarılar yeni koşulu sağlamıyorsa geri alınır
         if (s.getInt("version", 1) < 2) {
@@ -170,6 +182,8 @@ public final class Progress {
         s.putInt("rwLifeDay", rewardedLifeDay);
         s.putInt("rwLives", rewardedLivesToday);
         s.putInt("maxSeenDay", maxSeenDay);
+        s.putInt("adsRemoved", adsRemoved ? 1 : 0);
+        s.putString("iapTokens", iapTokens == null ? "" : iapTokens);
     }
 
     // ---------- Kayıt imzası (elle değiştirilmiş kayıt tespiti) ----------
@@ -226,6 +240,7 @@ public final class Progress {
         energy.lives = 0;
         energy.progressMs = 0;
         energy.tamperCount++;
+        adsRemoved = false;   // gerçekten satın alındıysa Google Play sorgusu açılışta geri verir
     }
 
     /** Yazılan her değeri hem hedef depoya iletir hem de imza için kaydeder. */

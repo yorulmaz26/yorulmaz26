@@ -254,6 +254,43 @@ shot 26_can_kalmadi
 tap_target LivesDialog can-kapat; sleep 0.6
 adbt shell am start -n $ACT --es dil tr --ei canlar 4 --es ekran menu >/dev/null; sleep 1.2
 
+# 6d) Uygulama içi satın almalar (DemoBilling: debug'da ödemesiz sahte mağaza; gerçek Google Play akışı emülatörde test edilemez)
+step satinalma
+soft() { echo "BİLGİ  | $1" | tee -a "$RESULTS"; }
+if log | grep -q "hedef ekran=LivesDialog ad=can-satinal"; then soft "Gerçek mağaza: Google Play bağlandı, satın alma butonu göründü"; else soft "Gerçek mağaza: emülatörde Google Play Billing yok, satın alma butonu gizli (beklenen)"; fi
+adb logcat -c
+for L in tr en de it fr es; do
+  adbt shell am start -n $ACT --es magaza demo --es dil $L --es ekran ayarlar >/dev/null; sleep 1.4
+  shot "27_magaza_ayarlar_$L"
+  adbt shell am start -n $ACT --es magaza demo --es dil $L --ei canlar 0 --es ekran gorevler >/dev/null; sleep 1.4
+  tap_target MissionsScreen bolum-0; sleep 1.0
+  shot "28_magaza_can_$L"
+  tap_target LivesDialog can-kapat; sleep 0.5
+done
+TAS2=$(timeout 20 adb logcat -d -s GolgenTasma:W 2>/dev/null | grep "olcek=" | sed -E 's/.*GolgenTasma[^:]*: //' | sort -u)
+echo "$TAS2" >> "$OUT/metin_tasmalari.txt"
+if [ -z "$TAS2" ]; then ok "Satın alma butonları (ayarlar + can penceresi) 6 dilde taşmasız"; else bad "Satın alma metni taşması: $(echo "$TAS2" | head -3 | tr '\n' ';')"; fi
+# Can satın alma: pencere → satın al → canlar dolar ve beklenen bölüm başlar
+adbt shell am start -n $ACT --es magaza demo --es dil tr --ei canlar 0 --es ekran gorevler >/dev/null; sleep 1.4
+clear_log
+tap_target MissionsScreen bolum-0; sleep 1.0
+if log | grep -q "hedef ekran=LivesDialog ad=can-satinal"; then ok "Can penceresinde 'Canları hemen doldur' (Google Play fiyatıyla) gösterildi"; else bad "Can satın alma butonu görünmedi"; fi
+tap_target LivesDialog can-satinal; sleep 1.2
+if log | grep -q "satinalma urun=lives_refill sonuc=LIVES_REFILLED"; then ok "Can satın alındı: canlar dolduruldu"; else bad "Can satın alma sonucu: $(log | grep satinalma | tail -1)"; fi
+if wait_screen PlayScreen 6; then ok "Satın almadan sonra beklenen bölüm başladı"; shot 29_can_satinal_sonra; else bad "Satın almadan sonra bölüm başlamadı ($(current_screen))"; fi
+if [ "$(pref_int enLives)" = "3" ]; then ok "Kayıt: dolan canlardan bölüm için 1 harcandı (3/4)"; else bad "Kayıt: enLives=$(pref_int enLives)"; fi
+# Reklamsız sürüm: ayarlar → satın al → kalıcı kayıt → iade benzetimi geri alır
+adbt shell am start -n $ACT --es magaza demo --es dil tr --es ekran ayarlar >/dev/null; sleep 1.4
+clear_log; adbt shell am start -n $ACT --es ekran ayarlar >/dev/null; sleep 1.0
+tap_target SettingsScreen ayar-reklamsiz; sleep 1.2
+if log | grep -q "satinalma urun=remove_ads sonuc=ADS_REMOVED" && [ "$(pref_int adsRemoved)" = "1" ]; then ok "Reklamsız sürüm satın alındı ve kaydedildi"; else bad "Reklamsız sürüm: $(log | grep satinalma | tail -1) kayıt=$(pref_int adsRemoved)"; fi
+shot 30_reklamsiz_etkin
+adb shell am force-stop $PKG; adb shell am start -W -n $ACT --es ekran ayarlar >/dev/null; sleep 2
+if [ "$(pref_int adsRemoved)" = "1" ]; then ok "Reklamsız sürüm yeniden açılışta korundu"; else bad "Reklamsız sürüm kayboldu: $(pref_int adsRemoved)"; fi
+adbt shell am start -n $ACT --ez reklamlari_geri_al true >/dev/null; sleep 1.0
+if [ "$(pref_int adsRemoved)" = "0" ]; then ok "İade/iptal benzetimi: reklamsız sürüm geri alındı"; else bad "Geri alma: adsRemoved=$(pref_int adsRemoved)"; fi
+adbt shell am start -n $ACT --es magaza yok --es dil tr --ei canlar 4 --es ekran menu >/dev/null; sleep 1.2
+
 # 7) Kalıcılık: uygulamayı öldür ve yeniden aç → öğretici tekrar gelmemeli, veriler korunmalı
 adb shell am force-stop $PKG
 clear_log

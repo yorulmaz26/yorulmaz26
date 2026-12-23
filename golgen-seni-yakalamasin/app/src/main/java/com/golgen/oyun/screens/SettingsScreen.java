@@ -13,10 +13,10 @@ import com.golgen.oyun.ui.Theme;
 import com.golgen.oyun.ui.Ui;
 import com.golgen.oyun.ui.WorldRenderer;
 
-/** Ayarlar: ses, müzik, titreşim, dil, öğretici ve ilerleme sıfırlama. */
+/** Ayarlar: ses, müzik, titreşim, dil, reklamsız sürüm / satın alımları geri yükleme, öğretici ve ilerleme sıfırlama. */
 public final class SettingsScreen extends Screen {
     private final WorldRenderer bg = new WorldRenderer();
-    private final Button back, soundRow, musicRow, vibRow, langRow, tutorialBtn, resetBtn, confirmYes, confirmNo, langClose;
+    private final Button back, soundRow, musicRow, vibRow, langRow, removeAdsBtn, restoreBtn, tutorialBtn, resetBtn, confirmYes, confirmNo, langClose;
     private final Button[] langBtns = new Button[L10n.CODES.length];
     private boolean confirming, picking;
     private final float[] knob = new float[3];
@@ -35,6 +35,13 @@ public final class SettingsScreen extends Screen {
             g.haptics.medium();
         }));
         langRow = add(new Button("", Icons.NONE, Button.GHOST, () -> setPicking(true)));
+        removeAdsBtn = add(new Button(null, Icons.STAR, Button.GOLD, () -> {
+            if (g.progress.adsRemoved) return;
+            g.billing.buy(com.golgen.oyun.core.Shop.REMOVE_ADS);
+        }).key("shop.remove_ads"));
+        removeAdsBtn.id = "ayar-reklamsiz";
+        restoreBtn = add(new Button(null, Icons.RESTART, Button.GHOST, () -> g.billing.restore(true)).key("shop.restore"));
+        restoreBtn.id = "ayar-geri-yukle";
         tutorialBtn = add(new Button(null, Icons.BOOK, Button.SECONDARY, () -> {
             g.tutorial.setFromSettings(true);
             g.go(g.tutorial);
@@ -90,6 +97,7 @@ public final class SettingsScreen extends Screen {
         pickTitle = L10n.t("settings.language.pick_title");
         version = versionName.isEmpty() ? "" : L10n.f("settings.version", versionName);
         credits = L10n.t("settings.credits");
+        refreshShop();
         for (int i = 0; i < langBtns.length; i++) {
             boolean cur = L10n.CODES[i].equals(L10n.code());
             langBtns[i].style = cur ? Button.PRIMARY : Button.SECONDARY;
@@ -97,11 +105,21 @@ public final class SettingsScreen extends Screen {
         }
     }
 
+    /** Reklamsız sürüm butonu: sahipse onay işareti, değilse Google Play fiyatı (mağaza yoksa bilgi). */
+    public void refreshShop() {
+        boolean owned = g.progress.adsRemoved;
+        removeAdsBtn.key(owned ? "shop.ads_removed" : "shop.remove_ads");
+        removeAdsBtn.icon = owned ? Icons.CHECK : Icons.STAR;
+        removeAdsBtn.style = owned ? Button.SECONDARY : Button.GOLD;
+        String price = g.billing.isAvailable() ? g.billing.price(com.golgen.oyun.core.Shop.REMOVE_ADS) : null;
+        removeAdsBtn.sub = owned ? L10n.t("shop.ads_removed_desc") : (price != null ? price : L10n.t("shop.unavailable_short"));
+    }
+
     private void setPicking(boolean on) {
         picking = on;
         for (Button b : langBtns) b.visible = on;
         langClose.visible = on;
-        soundRow.enabled = musicRow.enabled = vibRow.enabled = langRow.enabled = tutorialBtn.enabled = resetBtn.enabled = back.enabled = !on && !confirming;
+        soundRow.enabled = musicRow.enabled = vibRow.enabled = langRow.enabled = removeAdsBtn.enabled = restoreBtn.enabled = tutorialBtn.enabled = resetBtn.enabled = back.enabled = !on && !confirming;
         if (w > 0) dumpTargets();
     }
 
@@ -113,13 +131,14 @@ public final class SettingsScreen extends Screen {
     private void setConfirm(boolean on) {
         confirming = on;
         confirmYes.visible = confirmNo.visible = on;
-        soundRow.enabled = musicRow.enabled = vibRow.enabled = langRow.enabled = tutorialBtn.enabled = resetBtn.enabled = back.enabled = !on && !picking;
+        soundRow.enabled = musicRow.enabled = vibRow.enabled = langRow.enabled = removeAdsBtn.enabled = restoreBtn.enabled = tutorialBtn.enabled = resetBtn.enabled = back.enabled = !on && !picking;
         dumpTargets();
     }
 
     @Override
     public void enter() {
         super.enter();
+        refreshShop();
         setConfirm(false);
         setPicking(false);
         Progress p = g.progress;
@@ -132,14 +151,18 @@ public final class SettingsScreen extends Screen {
     protected void layout() {
         layoutBack(back);
         bg.s = w / 1000f;
-        float cw = Math.min(w - 80f * u, 900f * u), l = (w - cw) / 2f, top = headerBottom() + 30f * u, rh = 150f * u;
+        float cw = Math.min(w - 80f * u, 900f * u), l = (w - cw) / 2f, top = headerBottom() + 20f * u, rh = 140f * u, gap = 18f * u;
         soundRow.set(l, top, l + cw, top + rh);
-        musicRow.set(l, top + rh + 24f * u, l + cw, top + rh * 2f + 24f * u);
-        vibRow.set(l, top + (rh + 24f * u) * 2f, l + cw, top + rh * 3f + 48f * u);
-        langRow.set(l, top + (rh + 24f * u) * 3f, l + cw, top + rh * 4f + 72f * u);
-        float bt = langRow.rect.bottom + 70f * u, bh = 130f * u;
+        musicRow.set(l, top + rh + gap, l + cw, top + rh * 2f + gap);
+        vibRow.set(l, top + (rh + gap) * 2f, l + cw, top + rh * 3f + gap * 2f);
+        langRow.set(l, top + (rh + gap) * 3f, l + cw, top + rh * 4f + gap * 3f);
+        float bt = langRow.rect.bottom + 40f * u, bh = 120f * u;
+        removeAdsBtn.set(l, bt, l + cw, bt + 130f * u);
+        bt = removeAdsBtn.rect.bottom + 8f * u;
+        restoreBtn.set(l, bt, l + cw, bt + 90f * u);
+        bt = restoreBtn.rect.bottom + 26f * u;
         tutorialBtn.set(l, bt, l + cw, bt + bh);
-        resetBtn.set(l, bt + bh + 30f * u, l + cw, bt + bh * 2f + 30f * u);
+        resetBtn.set(l, bt + bh + gap, l + cw, bt + bh * 2f + gap);
         float cy = h * 0.55f;
         confirmYes.set(w / 2f - 360f * u, cy, w / 2f - 20f * u, cy + 120f * u);
         confirmNo.set(w / 2f + 20f * u, cy, w / 2f + 360f * u, cy + 120f * u);
@@ -212,6 +235,8 @@ public final class SettingsScreen extends Screen {
         toggleRow(c, musicRow, mTitle, mDesc, Icons.MUSIC, knob[1]);
         toggleRow(c, vibRow, vTitle, vDesc, Icons.VIBRATE, knob[2]);
         languageRow(c, langRow);
+        removeAdsBtn.draw(c, u);
+        restoreBtn.draw(c, u);
         tutorialBtn.draw(c, u);
         resetBtn.draw(c, u);
         back.draw(c, u);

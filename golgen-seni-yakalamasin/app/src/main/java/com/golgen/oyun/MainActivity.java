@@ -35,6 +35,16 @@ public final class MainActivity extends Activity {
         }
     }
 
+    /** Google Play Billing'i bağlar; Play Store yoksa veya başlatılamazsa satın alma butonları gizli kalır. */
+    private void setupBilling() {
+        try {
+            view.attachBilling(new com.golgen.oyun.platform.PlayBilling(this, view, BuildConfig.PLAY_LICENSE_KEY));
+        } catch (RuntimeException | LinkageError e) {
+            android.util.Log.w("GolgenBilling", "Satın alma başlatılamadı", e);
+            view.attachBilling(new com.golgen.oyun.platform.NoBilling());
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,6 +64,7 @@ public final class MainActivity extends Activity {
         hideSystemBars();
         view.handleDebugIntent(getIntent());
         setupAds(!view.adsDisabledForTest());
+        setupBilling();
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> view.handleBack());
@@ -93,6 +104,7 @@ public final class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         view.onResume();
+        view.billing.onResume();
     }
 
     @Override

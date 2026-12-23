@@ -18,10 +18,10 @@ import com.golgen.oyun.ui.Ui;
 /**
  * "Canın kalmadı" penceresi: tüm ekranların üstünde açılır (GameView katmanı).
  * Sonraki cana geri sayım, video izleyerek +1 can (günlük sınırlı, reklam hazırsa),
- * elmasla doldurma ve kapatma. Can kazanılırsa beklenen bölüm doğrudan başlar.
+ * Google Play ile canları hemen doldurma (mağaza bağlıysa), elmasla doldurma ve kapatma. Can kazanılırsa beklenen bölüm doğrudan başlar.
  */
 public final class LivesDialog extends Screen {
-    private final Button video, refill, close;
+    private final Button video, purchase, refill, close;
     private boolean open;
     private int pendingLevel = -1;
     private float appear;
@@ -34,6 +34,8 @@ public final class LivesDialog extends Screen {
         super(g);
         video = add(new Button(null, Icons.PLAY, Button.PRIMARY, this::watch).key("lives.dialog.video"));
         video.id = "can-video";
+        purchase = add(new Button(null, Icons.HEART, Button.PRIMARY, this::purchase).key("lives.dialog.buy"));
+        purchase.id = "can-satinal";
         refill = add(new Button(null, Icons.HEART, Button.GOLD, this::buy));
         refill.id = "can-elmas";
         close = add(new Button(null, Icons.NONE, Button.SECONDARY, this::dismiss).key("common.close"));
@@ -85,6 +87,21 @@ public final class LivesDialog extends Screen {
         }
     }
 
+    /** Google Play satın alma penceresi; ödeme tamamlanınca GameView.onPurchased → {@link #onLivesPurchased()}. */
+    private void purchase() {
+        g.billing.buy(com.golgen.oyun.core.Shop.LIVES_REFILL);
+    }
+
+    /** Satın alınan canlar verildi: pencere açıksa beklenen bölüm başlar. */
+    public void onLivesPurchased() {
+        if (open) resume();
+    }
+
+    /** Mağaza durumu/fiyat değişti. */
+    public void refreshShop() {
+        if (open) refreshButtons();
+    }
+
     /** Can geldiyse pencere kapanır ve beklenen bölüm başlar. */
     private void resume() {
         int lvl = pendingLevel;
@@ -97,6 +114,9 @@ public final class LivesDialog extends Screen {
         boolean canVideo = g.ads.isRewardedReady() && g.progress.canWatchForLife(g.epochDay(), g.clock);
         video.visible = canVideo;
         video.sub = canVideo ? L10n.p("lives.video_left", g.progress.rewardedLivesLeft(g.epochDay())) : null;
+        String price = g.billing.isAvailable() ? g.billing.price(com.golgen.oyun.core.Shop.LIVES_REFILL) : null;
+        purchase.visible = price != null;
+        purchase.sub = price;
         refill.visible = true;
         refill.enabled = g.progress.diamonds >= Progress.REFILL_COST;
         refill.label = L10n.f("lives.dialog.refill", Progress.REFILL_COST);
@@ -117,7 +137,7 @@ public final class LivesDialog extends Screen {
     @Override
     protected void layout() {
         float pw = Math.min(w - 60f * u, 900f * u), cx = w / 2f;
-        float top = h * 0.5f - 470f * u;
+        float top = top();
         placeButtons();
         infoLines = Ui.wrapFit(info, 34f * u, pw - 120f * u, 3, Ui.MEDIUM, fit);
         infoSize = fit[0];
@@ -127,15 +147,24 @@ public final class LivesDialog extends Screen {
     private void placeButtons() {
         if (w <= 0) return;
         float pw = Math.min(w - 60f * u, 900f * u), cx = w / 2f;
-        float top = h * 0.5f - 470f * u;
+        float top = top();
         float bh = 130f * u, bw = pw - 120f * u, y = top + 560f * u;
         if (video.visible) {
             video.set(cx - bw / 2f, y, cx + bw / 2f, y + bh);
             y += bh + 24f * u;
         }
+        if (purchase.visible) {
+            purchase.set(cx - bw / 2f, y, cx + bw / 2f, y + bh);
+            y += bh + 24f * u;
+        }
         refill.set(cx - bw / 2f, y, cx + bw / 2f, y + bh);
         y += bh + 24f * u;
         close.set(cx - bw / 2f, y, cx + bw / 2f, y + 110f * u);
+    }
+
+    /** Panel üstü: dört buton birden görünüyorsa panel ortalı kalsın diye biraz yukarı alınır. */
+    private float top() {
+        return h * 0.5f - (video.visible && purchase.visible ? 545f : 470f) * u;
     }
 
     @Override
@@ -173,7 +202,7 @@ public final class LivesDialog extends Screen {
         float k = appear;
         c.drawColor(Theme.alpha(Theme.NAVY_DEEP, 0.88f * k));
         float pw = Math.min(w - 60f * u, 900f * u), cx = w / 2f;
-        float top = h * 0.5f - 470f * u, bottom = close.rect.bottom + 60f * u;
+        float top = top(), bottom = close.rect.bottom + 60f * u;
         Ui.glow(c, cx, (top + bottom) / 2f, pw * 0.6f, MissionsScreen.HEART, 0.18f * k);
         Ui.panel(c, cx - pw / 2f, top, cx + pw / 2f, bottom, 48f * u, Theme.alpha(Theme.PANEL, 0.98f * k),
                 Theme.alpha(MissionsScreen.HEART, k), 3f * u);
