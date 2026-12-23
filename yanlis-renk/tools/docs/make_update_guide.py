@@ -121,12 +121,12 @@ steps([
     "Kaydedin ve ürünü 'Etkin' yapın.",
 ])
 table([
-    ["Ürün kimliği", "Tür", "Ad (TR / EN)", "Açıklama (TR)", "Örnek fiyat*"],
-    ["miscolor_remove_ads", "Tek seferlik, tüketilmez", "Reklamsız Sürüm / Ad-Free Version", "Banner ve bölüm arası reklamları kalıcı olarak kaldırır.", "₺99,99"],
-    ["miscolor_lives_refill", "Tek seferlik, tüketilir", "Tam Can / Full Lives", "Tüm canlarını hemen doldurur.", "₺19,99"],
-    ["miscolor_lives_pack5", "Tek seferlik, tüketilir", "5 Tam Can Paketi / 5× Full Lives Pack", "Envanterine 5 Tam Can ekler.", "₺79,99"],
+    ["Ürün kimliği", "Tür", "Ad (TR / EN)", "Açıklama (TR)", "Türkiye fiyatı*"],
+    ["miscolor_remove_ads", "Tek seferlik, tüketilmez", "Reklamsız Sürüm / Ad-Free Version", "Banner ve bölüm arası reklamları kalıcı olarak kaldırır.", "₺89,99 (varsayılan $2,99)"],
+    ["miscolor_lives_refill", "Tek seferlik, tüketilir", "Tam Can / Full Lives", "Tüm canlarını hemen doldurur.", "₺14,99 (varsayılan $0,99)"],
+    ["miscolor_lives_pack5", "Tek seferlik, tüketilir", "5 Tam Can Paketi / 5× Full Lives Pack", "Envanterine 5 Tam Can ekler.", "₺49,99 (varsayılan $2,99)"],
 ], widths=[3.6, 2.6, 3.6, 4.4, 2.0])
-doc.add_paragraph("* Fiyatlar yalnızca örnektir; fiyatı siz belirlersiniz. Oyun fiyatı Google Play'den okur ve yerel para biriminde gösterir.")
+doc.add_paragraph("* Kararlaştırılan Türkiye fiyatları (KDV dahil). Ürünü oluştururken varsayılan fiyatı ABD doları olarak girin, 'Fiyatları diğer ülkelere uygula' deyin, sonra Türkiye satırını elle bu tutarlara ayarlayın. 5'li paket, tek tek almaya göre (5 × ₺14,99 = ₺74,95) yaklaşık %33 avantajlıdır. Fiyatlar Play Console'dan istediğiniz zaman değiştirilebilir; oyun fiyatı Google Play'den okuduğu için kod değişikliği veya güncelleme gerekmez.")
 doc.add_paragraph("Not: Google Play'in yeni 'tek seferlik ürün' ekranında tüketilen/tüketilmeyen ayrımı ürün türünde değil, uygulama kodunda yapılır. "
                   "Oyunun kodu can paketlerini tüketir (consume), reklamsız sürümü onaylar (acknowledge); Console'da ikisini de tek seferlik ürün olarak oluşturmanız yeterlidir.")
 
