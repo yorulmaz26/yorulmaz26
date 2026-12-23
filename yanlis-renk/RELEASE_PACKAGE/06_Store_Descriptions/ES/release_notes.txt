@@ -1,8 +1,6 @@
-Versión 1.4.0
-• 500 niveles en 100 zonas y 20 mundos temáticos
-• Modo Maestría, Modo Infinito, Desafío Semanal y duelo a 2 en un solo móvil
-• 30 personajes, además de disfraces, estelas, efectos de color y temas
-• Misiones diarias y semanales, más de 100 logros y piezas de colección
-• Apoyo para daltónicos: una forma en cada color
-• 4 vidas que se recargan cada 20 minutos; Modo Infinito y duelos siempre gratis
-• Se juega sin conexión, en 6 idiomas
+Novedades de la 1.5.0:
+• Versión sin anuncios: elimina para siempre los banners y los anuncios entre niveles (compra opcional)
+• Packs de vidas: recarga tus vidas al instante o consigue el pack de 5 Vidas llenas
+• Restaurar compras (misma cuenta de Google en otro dispositivo)
+• Los vídeos con recompensa siempre son opcionales
+• Pequeñas correcciones y mejoras

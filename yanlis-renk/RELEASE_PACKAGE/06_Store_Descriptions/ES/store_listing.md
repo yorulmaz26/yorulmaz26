@@ -57,7 +57,7 @@ MÁS FORMAS DE JUGAR
 COLECCIONA Y PERSONALIZA
 • 30 personajes coleccionables
 • Disfraces, efectos de color, estelas y temas
-• Tienda con Oro y Diamantes que ganas jugando – sin compras con dinero real
+• Tienda con Oro y Diamantes que ganas jugando; compras integradas opcionales: versión sin anuncios y packs de vidas
 • Misiones diarias y semanales, más de 100 logros
 • Una pieza de colección en cada zona, premios diarios y niveles de jugador
 
@@ -92,7 +92,7 @@ Alternative: *¿Igual o diferente? ¡Decide rápido!*
 • Mecánicas que llegan paso a paso: zonas de velocidad, puertas de memoria, zonas espejo, puertas arcoíris, señuelos, niebla y más
 • Modo Maestría, Modo Infinito, Desafío Semanal y Duelo a 2 en un solo móvil
 • 30 personajes coleccionables, disfraces, efectos de color, estelas y temas
-• Oro y Diamantes que se ganan jugando – sin compras con dinero real
+• Oro y Diamantes que se ganan jugando; compras opcionales: versión sin anuncios y packs de vidas
 • Misiones diarias y semanales, más de 100 logros, colección, premios diarios, niveles de jugador
 • Sistema de vidas justo: 4 vidas, recarga en 20 minutos, Modo Infinito y duelos siempre gratis
 • Apoyo para daltónicos con formas (círculo, cuadrado, triángulo, estrella)
@@ -113,7 +113,7 @@ Alternative: *¿Igual o diferente? ¡Decide rápido!*
 • Familias y amigos que quieren un duelo a 2 en un solo móvil
 • Fans de los rompecabezas y los juegos de memoria con decisiones rápidas
 • Coleccionistas a los que les gusta desbloquear personajes, disfraces y temas
-• Quienes quieren jugar sin conexión, sin cuenta y sin compras con dinero real
+• Quienes quieren jugar sin conexión y sin cuenta
 • Jugadores daltónicos (una forma en cada color)
 
 ## 8. Keywords
@@ -164,7 +164,7 @@ En este vídeo:
 • Se juega sin conexión y sin cuenta
 
 Idiomas: español, inglés, turco, alemán, italiano, francés.
-El juego contiene anuncios. Sin compras con dinero real.
+El juego contiene anuncios y compras integradas opcionales (versión sin anuncios, packs de vidas).
 
 Desarrollador: Magic Lumos Software
 

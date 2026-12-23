@@ -57,7 +57,7 @@ MORE WAYS TO PLAY
 COLLECT AND CUSTOMIZE
 • 30 collectible characters
 • Costumes, color effects, trails and themes
-• A shop with Gold and Diamonds you earn by playing – no real-money purchases
+• A shop with Gold and Diamonds you earn by playing; optional in-app purchases: ad-free version and life packs
 • Daily and weekly missions and 100+ achievements
 • A collection piece in every area, daily rewards and player levels
 
@@ -92,7 +92,7 @@ Alternative: *Same or different? Decide fast!*
 • Mechanics introduced step by step: speed zones, memory gates, mirror zones, rainbow gates, decoys, fog and more
 • Mastery Mode, Endless Mode, Weekly Challenge and 2-Player Duel on one phone
 • 30 collectible characters, costumes, color effects, trails and themes
-• Gold and Diamonds earned by playing – no real-money purchases
+• Gold and Diamonds earned by playing; optional purchases: ad-free version and life packs
 • Daily and weekly missions, 100+ achievements, collection, daily rewards, player levels
 • Fair lives system: 4 lives, 20-minute refill, Endless Mode and duels always free
 • Color-blind support with shapes (circle, square, triangle, star)
@@ -113,7 +113,7 @@ Alternative: *Same or different? Decide fast!*
 • Families and friends who want a 2-player duel on one phone
 • Puzzle and brain-teaser fans who enjoy fast decisions and memory challenges
 • Collectors who like unlocking characters, costumes and themes
-• Players who want an offline game without accounts or real-money purchases
+• Players who want an offline game without accounts
 • Color-blind players (shapes on every color)
 
 ## 8. Keywords
@@ -164,7 +164,7 @@ In this trailer:
 • Works offline, no account needed
 
 Languages: English, Turkish, German, Italian, French, Spanish.
-The game contains ads. No real-money purchases.
+The game contains ads and optional in-app purchases (ad-free version, life packs).
 
 Developer: Magic Lumos Software
 

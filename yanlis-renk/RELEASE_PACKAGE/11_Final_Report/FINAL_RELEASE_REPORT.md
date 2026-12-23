@@ -134,3 +134,19 @@ Teknik gereksinimler (API 36, AAB, 64-bit, 16 KB) karşılanıyor. Yayın için 
 `RELEASE_PACKAGE/` — 01_Game_Build · 02_Game_Name_Research · 03_Logos · 04_PlayStore · 05_Trailers · 06_Store_Descriptions · 07_Social_Media · 08_Test_Reports · 09_Privacy_And_Legal · 10_Release_Checklist · 11_Final_Report · ZIP
 İkili dosyalar (mp4/apk/aab/png/jpg/zip) git'e eklenmez; metin belgeleri depodadır.
 İmza anahtarı, şifre veya gizli API anahtarı pakette yoktur.
+
+
+---
+## Ek: 1.5.0 güncellemesi (23.12.2026) — uygulama içi satın alma
+| Madde | Durum |
+|---|---|
+| Google Play Billing Library 8.3.0; PlayBillingService (bağlanma, ürün sorgulama, satın alma, onay/tüketim, geri yükleme, isteğe bağlı imza doğrulama) | TAMAMLANDI |
+| Ürünler: miscolor_remove_ads (kalıcı), miscolor_lives_refill, miscolor_lives_pack5 (tüketilen) | TAMAMLANDI (Play Console'da oluşturulması MANUEL) |
+| Reklamsız sürüm: banner + geçiş reklamı kapanır, ödüllü reklam isteğe bağlı kalır | TEST EDİLDİ (birim testi + masaüstü görsel kontrol) |
+| Aynı satın alma iki kez ödül vermez; ilerleme sıfırlama satın alımları silmez | TEST EDİLDİ (uygulamaIciSatinAlma testi) |
+| Arayüz: Premium ekranı, Canlar ekranı, "canlar bitti" penceresi, Market ve Ayarlar girişleri; 6 dil | TEST EDİLDİ (masaüstü 1080×2400, TR/DE/ES) |
+| Gerçek Play satın alma akışı (lisans test kullanıcısıyla) | MANUEL KONTROL GEREKLİ (dahili testte) |
+| Sunucu taraflı satın alma doğrulaması | EKSİK (sunucu yok; isteğe bağlı yerel imza doğrulaması var) |
+| Gizlilik politikası (canlı), veri güvenliği notları, lisanslar, 6 dil mağaza metinleri | TAMAMLANDI |
+| JUnit | 51/51 geçti |
+| AAB imzası | ERİŞİM GEREKLİ — imzasız; kılavuza göre yükleme anahtarıyla imzalanmalı |

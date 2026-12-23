@@ -57,7 +57,7 @@ PIÙ MODI DI GIOCARE
 COLLEZIONA E PERSONALIZZA
 • 30 personaggi da collezionare
 • Costumi, effetti colore, scie e temi
-• Negozio con Oro e Diamanti guadagnati giocando – nessun acquisto con denaro reale
+• Negozio con Oro e Diamanti guadagnati giocando; acquisti in-app facoltativi: versione senza pubblicità e pacchetti vite
 • Missioni giornaliere e settimanali, oltre 100 obiettivi
 • Un pezzo da collezione in ogni area, premi giornalieri e livelli giocatore
 
@@ -92,7 +92,7 @@ Alternative: *Uguale o diverso? Decidi in fretta!*
 • Meccaniche introdotte passo dopo passo: zone di velocità, porte della memoria, zone specchio, porte arcobaleno, porte esca, nebbia e altro
 • Modalità Maestria, Modalità Infinita, Sfida Settimanale e Duello a 2 sullo stesso telefono
 • 30 personaggi da collezionare, costumi, effetti colore, scie e temi
-• Oro e Diamanti si guadagnano giocando – nessun acquisto con denaro reale
+• Oro e Diamanti si guadagnano giocando; acquisti facoltativi: versione senza pubblicità e pacchetti vite
 • Missioni giornaliere e settimanali, oltre 100 obiettivi, collezione, premi giornalieri, livelli giocatore
 • Sistema di vite equo: 4 vite, ricarica in 20 minuti, Modalità Infinita e duelli sempre gratis
 • Supporto per daltonici con forme (cerchio, quadrato, triangolo, stella)
@@ -113,7 +113,7 @@ Alternative: *Uguale o diverso? Decidi in fretta!*
 • Famiglie e amici che vogliono sfidarsi in due sullo stesso telefono
 • Appassionati di rompicapi e giochi di memoria con decisioni rapide
 • Collezionisti a cui piace sbloccare personaggi, costumi e temi
-• Chi vuole giocare offline, senza account e senza acquisti con denaro reale
+• Chi vuole giocare offline e senza account
 • Giocatori daltonici (una forma su ogni colore)
 
 ## 8. Keywords
@@ -164,7 +164,7 @@ Nel trailer:
 • Si gioca offline, senza account
 
 Lingue: italiano, inglese, turco, tedesco, francese, spagnolo.
-Il gioco contiene pubblicità. Nessun acquisto con denaro reale.
+Il gioco contiene pubblicità e acquisti in-app facoltativi (versione senza pubblicità, pacchetti vite).
 
 Sviluppatore: Magic Lumos Software
 

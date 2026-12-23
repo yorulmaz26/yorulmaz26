@@ -57,7 +57,7 @@ DAHA FAZLA OYUN MODU
 TOPLA VE KİŞİSELLEŞTİR
 • 30 toplanabilir karakter
 • Kostümler, renk efektleri, izler ve temalar
-• Oynayarak kazandığın Altın ve Elmaslarla mağaza – gerçek parayla satın alma yok
+• Oynayarak kazandığın Altın ve Elmaslarla mağaza; isteğe bağlı uygulama içi satın alma: reklamsız sürüm ve can paketleri
 • Günlük ve haftalık görevler, 100'den fazla başarım
 • Her alanda bir koleksiyon parçası, günlük ödüller ve oyuncu seviyeleri
 
@@ -92,7 +92,7 @@ Alternative: *Aynı mı, farklı mı? Hızlı karar ver!*
 • Adım adım gelen mekanikler: hız bölgeleri, hafıza kapıları, ayna bölgeleri, gökkuşağı kapıları, tuzaklar, sis ve dahası
 • Ustalık Modu, Sonsuz Mod, Haftalık Meydan Okuma ve tek telefonda 2 Kişilik Düello
 • 30 toplanabilir karakter, kostümler, renk efektleri, izler ve temalar
-• Oynayarak kazanılan Altın ve Elmas – gerçek parayla satın alma yok
+• Oynayarak kazanılan Altın ve Elmas; isteğe bağlı satın alma: reklamsız sürüm ve can paketleri
 • Günlük ve haftalık görevler, 100+ başarım, koleksiyon, günlük ödüller, oyuncu seviyeleri
 • Adil can sistemi: 4 can, 20 dakikada dolum; Sonsuz Mod ve düellolar her zaman ücretsiz
 • Renk körlüğü desteği: daire, kare, üçgen, yıldız şekilleri
@@ -113,7 +113,7 @@ Alternative: *Aynı mı, farklı mı? Hızlı karar ver!*
 • Tek telefonda 2 kişilik düello yapmak isteyen aileler ve arkadaşlar
 • Hızlı karar ve hafıza oyunlarını seven zekâ oyunu meraklıları
 • Karakter, kostüm ve tema toplamayı sevenler
-• Hesap açmadan, gerçek para harcamadan, internetsiz oynamak isteyenler
+• Hesap açmadan, internetsiz oynamak isteyenler
 • Renk körü oyuncular (her renkte bir şekil)
 
 ## 8. Keywords
@@ -164,7 +164,7 @@ Bu videoda:
 • İnternetsiz oynanır, hesap gerekmez
 
 Diller: Türkçe, İngilizce, Almanca, İtalyanca, Fransızca, İspanyolca.
-Oyun reklam içerir. Gerçek parayla satın alma yoktur.
+Oyun reklam ve isteğe bağlı uygulama içi satın alma içerir (reklamsız sürüm, can paketleri).
 
 Geliştirici: Magic Lumos Software
 

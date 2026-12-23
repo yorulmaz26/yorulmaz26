@@ -1,4 +1,4 @@
-# Yayın Kontrol Listesi — Miscolor / Yanlış Renk 1.4.0 (versionCode 15)
+# Yayın Kontrol Listesi — Miscolor / Yanlış Renk 1.5.0 (versionCode 16)
 
 Durum kodları: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · UYGULANAMAZ · MANUEL KONTROL GEREKLİ
 
@@ -10,12 +10,12 @@ Durum kodları: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ · U
 | 64-bit yerel kitaplıklar | TEST EDİLDİ | arm64-v8a, x86_64 (+ armeabi-v7a, x86) |
 | 16 KB sayfa boyutu (zorunluluk 01.02.2027) | TEST EDİLDİ | ELF LOAD hizası 0x4000; `zipalign -c -P 16` başarılı |
 | Paket adı | TAMAMLANDI | com.magiclumos.miscolor (kullanıcı isteğiyle; eski com.yanlisrenk.oyun) |
-| versionCode / versionName | TAMAMLANDI | 15 / 1.4.0 |
-| Yayın imzası | TAMAMLANDI | Yükleme anahtarı (upload key) ile imzalı; Play App Signing ile kullanın |
+| versionCode / versionName | TAMAMLANDI | 16 / 1.5.0 |
+| Yayın imzası | ERİŞİM GEREKLİ | 1.5.0 AAB imzasız teslim edildi (yükleme anahtarı bu ortamda yok). Kılavuzdaki jarsigner komutuyla imzalayın |
 | Gerçek AdMob kimlikleri | ERİŞİM GEREKLİ | Şu an Google TEST kimlikleri. `-PadmobAppId=… -PadmobBanner=… -PadmobInterstitial=… -PadmobRewarded=…` ile derleyin |
 | Reklam SDK güncelliği | TAMAMLANDI | play-services-ads 25.5.0 (23.x kullanımdan kaldırılmış), UMP 4.0.0 |
 | Gereksiz izin | MANUEL KONTROL GEREKLİ | Oyun yalnız INTERNET+VIBRATE ister; diğerleri Ads SDK'dan. FOREGROUND_SERVICE için Console beyanı istenirse yanıtlayın |
-| Uygulama içi satın alma / Billing | UYGULANAMAZ | Gerçek parayla satın alma yok |
+| Uygulama içi satın alma | TAMAMLANDI | Billing 8.3.0; ürünler miscolor_remove_ads, miscolor_lives_refill, miscolor_lives_pack5 → Play Console'da oluşturulup etkinleştirilmeli (MANUEL) |
 
 ## Play Console içerik bölümü
 | Madde | Durum |

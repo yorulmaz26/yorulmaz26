@@ -27,7 +27,7 @@ Google's SDK may automatically collect and share data such as IP address, produc
 The game is designed for a general audience. [If the developer selects children as a target age group in Play Console, the ad configuration must follow the Families policy — fill in after the target-audience decision.]
 
 ## 6. In-app purchases
-Version 1.4.0 contains no real-money purchases. Gold and Diamonds are earned only by playing.
+Optional purchases (Google Play Billing): the Ad-Free Version (permanent) and life packs (single-use). Payments are processed by Google Play; the developer never sees payment details. The purchase token is stored only on the device. The Ad-Free Version can be restored with the same Google account.
 
 ## 7. Your rights
 Because the developer does not receive personal data from the app, there is no developer-held personal data to access or delete. For data processed by Google for advertising, see Google's privacy policy above.

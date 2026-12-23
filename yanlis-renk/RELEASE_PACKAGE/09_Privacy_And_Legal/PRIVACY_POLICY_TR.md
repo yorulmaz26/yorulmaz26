@@ -27,7 +27,7 @@ Google SDK'sı reklam, analiz ve dolandırıcılığı önleme amacıyla IP adre
 Oyun genel kitleye yöneliktir. [Play Console'da hedef yaş grubuna çocuklar seçilirse reklam yapılandırması Aileler politikasına uygun hale getirilmelidir — hedef kitle kararından sonra doldurun.]
 
 ## 6. Uygulama içi satın alma
-1.4.0 sürümünde gerçek parayla satın alma yoktur. Altın ve Elmas yalnızca oynayarak kazanılır.
+İsteğe bağlı satın alımlar (Google Play Faturalandırma): Reklamsız Sürüm (kalıcı) ve can paketleri (tek kullanımlık). Ödemeleri Google Play işler; geliştirici ödeme bilgisi görmez. Satın alma jetonu yalnızca cihazda saklanır. Reklamsız Sürüm aynı Google hesabıyla geri yüklenebilir.
 
 ## 7. Haklarınız
 Geliştirici uygulamadan kişisel veri almadığı için geliştiricide erişilecek veya silinecek kişisel veri bulunmaz. Reklam amacıyla Google'ın işlediği veriler için yukarıdaki Google politikasına bakın.

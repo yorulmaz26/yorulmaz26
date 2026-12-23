@@ -1,2 +1,2 @@
-a9f15b26cb6570faef82a9f417e7d363e6779ef94526406293b45e9b4e3636a3  APK/Miscolor-YanlisRenk-1.4.0.apk
-3eb972f661622f31b64c02633cb845544533dcffddb1bc366e606f9dff097217  AAB/Miscolor-YanlisRenk-1.4.0.aab
+95faeb807d13daaffb69d718d03983ae4c274205c8410027a116b8d7daf6dcf7  APK/Miscolor-1.5.0-test-debugkey.apk
+4e6fee70c8de5e5137246547fae218069820323c8a6a102ba3e86efe765823e2  AAB/Miscolor-1.5.0-UNSIGNED.aab

@@ -57,7 +57,7 @@ MEHR SPIELMODI
 SAMMELN UND GESTALTEN
 • 30 Figuren zum Sammeln
 • Kostüme, Farbeffekte, Spuren und Themes
-• Ein Shop mit Gold und Diamanten, die du beim Spielen verdienst – keine Käufe mit echtem Geld
+• Shop mit Gold und Diamanten, die du beim Spielen verdienst; optionale In-App-Käufe: werbefreie Version und Lebenspakete
 • Tägliche und wöchentliche Missionen, über 100 Erfolge
 • Ein Sammelstück in jedem Gebiet, tägliche Belohnungen und Spielerstufen
 
@@ -92,7 +92,7 @@ Alternative: *Gleich oder anders? Schnell entscheiden!*
 • Mechaniken kommen Schritt für Schritt: Tempozonen, Gedächtnistore, Spiegelzonen, Regenbogentore, Täuschungstore, Nebel und mehr
 • Meistermodus, Endlosmodus, Wochen-Challenge und 2-Spieler-Duell auf einem Handy
 • 30 Sammelfiguren, Kostüme, Farbeffekte, Spuren und Themes
-• Gold und Diamanten verdienst du beim Spielen – keine Käufe mit echtem Geld
+• Shop mit Gold und Diamanten, die du beim Spielen verdienst; optionale In-App-Käufe: werbefreie Version und Lebenspakete
 • Tägliche und wöchentliche Missionen, über 100 Erfolge, Sammlung, tägliche Belohnungen, Spielerstufen
 • Faires Lebenssystem: 4 Leben, Aufladung in 20 Minuten, Endlosmodus und Duelle immer kostenlos
 • Hilfe bei Farbenblindheit mit Formen (Kreis, Quadrat, Dreieck, Stern)
@@ -113,7 +113,7 @@ Alternative: *Gleich oder anders? Schnell entscheiden!*
 • Familien und Freunde, die ein 2-Spieler-Duell auf einem Handy spielen wollen
 • Fans von Denk- und Gedächtnisspielen mit schnellen Entscheidungen
 • Sammler, die gern Figuren, Kostüme und Themes freischalten
-• Alle, die offline spielen möchten – ohne Konto und ohne Echtgeldkäufe
+• Alle, die offline und ohne Konto spielen möchten
 • Farbenblinde Spieler (Formen auf jeder Farbe)
 
 ## 8. Keywords
@@ -164,7 +164,7 @@ Im Trailer:
 • Offline spielbar, kein Konto nötig
 
 Sprachen: Deutsch, Englisch, Türkisch, Italienisch, Französisch, Spanisch.
-Das Spiel enthält Werbung. Keine Käufe mit echtem Geld.
+Das Spiel enthält Werbung und optionale In-App-Käufe (werbefreie Version, Lebenspakete).
 
 Entwickler: Magic Lumos Software
 

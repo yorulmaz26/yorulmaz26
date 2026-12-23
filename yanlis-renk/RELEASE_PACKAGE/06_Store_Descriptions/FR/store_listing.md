@@ -57,7 +57,7 @@ PLUS DE FAÇONS DE JOUER
 COLLECTIONNE ET PERSONNALISE
 • 30 personnages à collectionner
 • Costumes, effets de couleur, traînées et thèmes
-• Une boutique avec de l'Or et des Diamants gagnés en jouant – aucun achat avec de l'argent réel
+• Une boutique avec de l'Or et des Diamants gagnés en jouant ; achats intégrés facultatifs : version sans pub et packs de vies
 • Missions quotidiennes et hebdomadaires, plus de 100 succès
 • Une pièce de collection par zone, des récompenses quotidiennes et des niveaux de joueur
 
@@ -92,7 +92,7 @@ Alternative: *Pareil ou différent ? Décide vite !*
 • Mécaniques introduites pas à pas : zones de vitesse, portes mémoire, zones miroir, portes arc-en-ciel, leurres, brouillard et plus
 • Mode Maîtrise, Mode Infini, Défi de la semaine et Duel à deux sur un seul téléphone
 • 30 personnages à collectionner, costumes, effets de couleur, traînées et thèmes
-• Or et Diamants gagnés en jouant – aucun achat avec de l'argent réel
+• Or et Diamants gagnés en jouant ; achats facultatifs : version sans pub et packs de vies
 • Missions quotidiennes et hebdomadaires, plus de 100 succès, collection, récompenses quotidiennes, niveaux de joueur
 • Système de vies équitable : 4 vies, recharge en 20 minutes, Mode Infini et duels toujours gratuits
 • Aide au daltonisme avec des formes (cercle, carré, triangle, étoile)
@@ -113,7 +113,7 @@ Alternative: *Pareil ou différent ? Décide vite !*
 • Familles et amis qui veulent un duel à deux sur un seul téléphone
 • Amateurs de casse-tête et de jeux de mémoire aux décisions rapides
 • Collectionneurs qui aiment débloquer personnages, costumes et thèmes
-• Celles et ceux qui veulent jouer hors ligne, sans compte et sans achat avec de l'argent réel
+• Celles et ceux qui veulent jouer hors ligne et sans compte
 • Joueurs daltoniens (une forme sur chaque couleur)
 
 ## 8. Keywords
@@ -164,7 +164,7 @@ Dans cette vidéo :
 • Jouable hors ligne, sans compte
 
 Langues : français, anglais, turc, allemand, italien, espagnol.
-Le jeu contient des publicités. Aucun achat avec de l'argent réel.
+Le jeu contient des publicités et des achats intégrés facultatifs (version sans pub, packs de vies).
 
 Développeur : Magic Lumos Software
 

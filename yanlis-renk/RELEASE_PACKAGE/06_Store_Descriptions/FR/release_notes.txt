@@ -1,8 +1,6 @@
-Version 1.4.0
-• 500 niveaux dans 100 zones et 20 mondes à thème
-• Mode Maîtrise, Mode Infini, Défi de la semaine et duel à deux sur un seul téléphone
-• 30 personnages, plus des costumes, traînées, effets de couleur et thèmes
-• Missions quotidiennes et hebdomadaires, plus de 100 succès et pièces de collection
-• Aide au daltonisme : une forme sur chaque couleur
-• 4 vies rechargées toutes les 20 minutes ; Mode Infini et duels toujours gratuits
-• Jouable hors ligne, en 6 langues
+Nouveautés de la 1.5.0 :
+• Version sans pub : supprime définitivement les bannières et les pubs entre les niveaux (achat facultatif)
+• Packs de vies : recharge tes vies tout de suite ou prends le pack 5 Vies pleines
+• Restauration des achats (même compte Google sur un nouvel appareil)
+• Les vidéos récompensées restent toujours facultatives
+• Petites corrections et améliorations

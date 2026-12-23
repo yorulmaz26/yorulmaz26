@@ -1,8 +1,6 @@
-Version 1.4.0
-• 500 Level in 100 Gebieten und 20 Themenwelten
-• Meistermodus, Endlosmodus, Wochen-Challenge und 2-Spieler-Duell auf einem Handy
-• 30 Figuren plus Kostüme, Spuren, Farbeffekte und Themes
-• Tägliche und wöchentliche Missionen, über 100 Erfolge und Sammelstücke
-• Hilfe bei Farbenblindheit: Formen auf jeder Farbe
-• 4 Leben, die sich alle 20 Minuten aufladen; Endlosmodus und Duelle immer kostenlos
-• Offline spielbar, in 6 Sprachen
+Neu in 1.5.0:
+• Werbefreie Version: Banner und Werbung zwischen Levels dauerhaft entfernen (optionaler Kauf)
+• Lebenspakete: Leben sofort auffüllen oder 5× „Alle Leben“ kaufen
+• Käufe wiederherstellen (gleiches Google-Konto, neues Gerät)
+• Belohnungsvideos bleiben immer freiwillig
+• Kleine Korrekturen und Verbesserungen
