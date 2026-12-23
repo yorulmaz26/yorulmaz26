@@ -58,7 +58,7 @@ h('Hızlı özet: 3.1 güncellemesini göndermek için sıra', 2)
 steps([
     'Play Console › Para kazanma › Ürünler › Uygulama içi ürünler: "remove_ads" ve "lives_refill" ürünlerini oluşturup etkinleştirin (bölüm 3).',
     'Lisans test kullanıcılarını ekleyin (bölüm 6) — test satın almaları ücret almaz.',
-    'Yükleme anahtarınızla imzalı AAB üretin (bölüm 4) ya da imzasız AAB\'yi imzalayın.',
+    'İmzalı AAB hazır: PlanetGap_3.1_14_signed.aab (sonraki güncellemelerde imzalama: bölüm 4).',
     'Kapalı test kanalına yeni sürüm oluşturun, AAB\'yi yükleyin, 6 dildeki sürüm notlarını yapıştırın (bölüm 5 ve 9).',
     'Uygulama içeriği › Veri güvenliği formunu satın alma bilgisiyle güncelleyin (bölüm 7).',
     'Test cihazında satın almaları deneyin, sonra sürümü incelemeye gönderin.',
@@ -93,14 +93,14 @@ table([
 h('3. Play Console\'da uygulama içi ürünleri oluşturma')
 para('Ürün kimlikleri koddakiyle birebir aynı olmalıdır; sonradan değiştirilemez. Ürünler, uygulamanın en az bir sürümü (BILLING izniyle) bir test kanalına yüklendikten sonra oluşturulabilir. Gerekirse önce 3.1 AAB\'yi kapalı teste yükleyin, sonra ürünleri oluşturun.')
 table([
-    ['Ürün kimliği', 'Tür', 'Önerilen ad', 'Önerilen fiyat (TR / ABD)', 'Açıklama'],
+    ['Ürün kimliği', 'Tür', 'Ad', 'Fiyat (TR / ABD) — onaylandı', 'Açıklama'],
     ['remove_ads', 'Tek seferlik ürün, tüketilmez', 'Reklamsız Sürüm / Ad-free version', '₺149,99 / 2,99 $', 'Banner ve tam ekran reklamları kalıcı olarak kaldırır.'],
     ['lives_refill', 'Tek seferlik ürün, tüketilebilir', 'Canları Doldur / Refill lives', '₺29,99 / 0,99 $', 'Canları hemen en fazlaya doldurur.'],
 ], widths=[2.6, 3.2, 3.6, 3.2, 4.4])
 steps([
     'Play Console › uygulamanız › Para kazanma › Ürünler › Tek seferlik ürünler (eski adı: Uygulama içi ürünler) › Ürün oluştur.',
     'Ürün kimliğine tam olarak remove_ads yazın. Adı ve açıklamayı girin (isterseniz her dil için çeviri ekleyin).',
-    'Satın alma seçeneği / fiyat: varsayılan fiyatı girin; Play diğer ülkeler için yerel fiyatları önerir. Onaylayın.',
+    'Satın alma seçeneği / fiyat: Türkiye için ₺149,99 (remove_ads) ve ₺29,99 (lives_refill); ABD için 2,99 $ ve 0,99 $ girin. Play diğer ülkeler için yerel fiyatları önerir; onaylayın.',
     'Ürünü Kaydedin ve Etkinleştirin (Active). Etkin olmayan ürün oyunda görünmez.',
     'Aynısını lives_refill için yapın. Play Console bu ürünü "tüketilebilir" diye ayrıca sormaz; tüketme işini oyun yapar.',
     'Birkaç dakika (bazen birkaç saat) sonra ürünler oyunda fiyatlarıyla görünür. Fiyat görünmüyorsa: ürün etkin mi, test hesabı lisans testçisi mi, uygulama Play\'den mi kuruldu kontrol edin.',
@@ -109,7 +109,7 @@ note('Oyun fiyatı Google Play\'den alır; fiyatı değiştirmek için uygulamay
 
 # 4
 h('4. İmzalı AAB (sürüm paketi) üretme')
-para('Google Play yalnızca yükleme anahtarınızla imzalanmış AAB kabul eder. Bu oturumda anahtarınız bulunmadığı için size imzasız 3.1 AAB gönderildi. İki yoldan biriyle imzalayabilirsiniz.')
+para('Google Play yalnızca yükleme anahtarınızla imzalanmış AAB kabul eder. 3.1 için imzalı AAB hazırdır: PlanetGap_3.1_14_signed.aab (parmak izi 15:E0:5E…7D:87 doğrulandı); doğrudan yükleyebilirsiniz. Sonraki güncellemelerde aşağıdaki iki yoldan biriyle kendiniz imzalayabilirsiniz.')
 h('Yol A — Android Studio (en kolay)', 2)
 steps([
     'Android Studio › File › Open › projedeki GezegenKacisi klasörünü açın; Gradle eşitlemesinin bitmesini bekleyin.',
@@ -225,7 +225,7 @@ table([
 
 h('Ekler', 2)
 bullets([
-    'İmzasız 3.1 AAB ve test APK\'sı: bu belgeyle birlikte gönderildi (RELEASE_PACKAGE/01_Game_Build).',
+    'İmzalı 3.1 AAB, sürüm APK\'sı ve test APK\'sı: RELEASE_PACKAGE/01_Game_Build (bu belgeyle birlikte gönderildi).',
     'Güncel son rapor ve kontrol listesi: RELEASE_PACKAGE/FINAL_RELEASE_REPORT.md, 10_Release_Checklist.',
     'Ürün mantığı ve testleri: app/src/main/java/.../Store.kt, BillingManager.kt; app/src/test/.../PurchaseRulesTest.kt.',
 ])

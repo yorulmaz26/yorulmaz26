@@ -28,4 +28,4 @@
 | Lisans test kullanıcılarıyla gerçek test satın alması | MANUEL KONTROL GEREKLİ |
 | Gizlilik politikası satın alma bölümü | TAMAMLANDI (yayında) |
 | Mağaza metinleri (6 dil) "uygulama içi satın alma yok" ifadeleri düzeltildi, 3.1 sürüm notları | TAMAMLANDI |
-| Yükleme anahtarıyla imzalı 3.1 AAB | ERİŞİM GEREKLİ (anahtar sizde; Güncelleme Rehberi, bölüm 4) |
+| Yükleme anahtarıyla imzalı 3.1 AAB | TAMAMLANDI — 01_Game_Build/AAB/PlanetGap_3.1_14_signed.aab (SHA-256 15:E0:5E…7D:87) |

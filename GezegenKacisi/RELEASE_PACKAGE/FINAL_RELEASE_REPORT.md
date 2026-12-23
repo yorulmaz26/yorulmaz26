@@ -64,7 +64,7 @@ Paket adı, yükleme anahtarı + `keystore.properties`, AdMob kimlikleri, gizlil
 | 13 yeni metin × 6 dil (çeviri denetimi 186 anahtar, eksik 0) | TAMAMLANDI |
 | Gizlilik politikası satın alma bölümü (yayında), veri güvenliği notu, 6 dilde mağaza metinleri ve 3.1 sürüm notları | TAMAMLANDI |
 | Testler: 25/25 birim testi, lint 0 hata | TEST EDİLDİ |
-| İmzalı 3.1 AAB | ERİŞİM GEREKLİ — yükleme anahtarı bu ortamda yok; `01_Game_Build/AAB/PlanetGap_3.1_14_UNSIGNED.aab` sizin anahtarınızla imzalanmalı (Güncelleme Rehberi, bölüm 4) |
-| Play Console'da ürünlerin oluşturulması, lisans testçileri | ERİŞİM GEREKLİ (Güncelleme Rehberi, bölüm 3 ve 6) |
+| İmzalı 3.1 AAB | TAMAMLANDI — 01_Game_Build/AAB/PlanetGap_3.1_14_signed.aab (SHA-256 15:E0:5E…7D:87) |
+| Play Console'da ürünlerin oluşturulması (fiyatlar onaylandı: ₺149,99 / ₺29,99), lisans testçileri | ERİŞİM GEREKLİ (Güncelleme Rehberi, bölüm 3 ve 6) |
 
 Güncelleme için gereken her şey: `12_Update_Guide/PlanetGap_Guncelleme_Rehberi_3.1.docx`. 3.0 dosyaları `01_Game_Build/archive_3.0/` klasöründe.
