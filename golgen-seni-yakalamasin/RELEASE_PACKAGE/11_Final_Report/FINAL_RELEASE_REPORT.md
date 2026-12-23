@@ -1,6 +1,6 @@
 # FINAL RELEASE REPORT — Magic Lumos Software
 
-**Tarih:** 28 Kasım 2026 · **Sürüm:** 1.1.0 (versionCode 2) · **Paket:** `com.golgen.oyun` (değişmedi)
+**Tarih:** 28 Kasım 2026 · **Sürüm:** 1.1.0 (versionCode 2) · **Paket:** `com.magiclumos.doppelglow` (kod paketi de aynı, 1.2.0)
 **Yedek:** değişikliklerden önceki durum: commit `4fc4b32` ve GitHub yayını `golgen-v1.0.0-b34` (APK + otomatik kaynak arşivi). Yerel etiket: `yedek/global-oncesi`.
 
 Durum anahtarı: **TAMAMLANDI** · **TEST EDİLDİ** · **EKSİK** · **ERİŞİM GEREKLİ** · **UYGULANAMAZ** · **MANUEL KONTROL GEREKLİ**
@@ -97,7 +97,7 @@ Videolar MP4, H.264 High, AAC 48 kHz, 60 FPS, tam 30 sn. Görüntülerin ~%90'ı
 
 ## 11. Dosya konumları
 `golgen-seni-yakalamasin/RELEASE_PACKAGE/`: `01_Game_Build` (APK, AAB) · `02_Game_Name_Research` · `03_Logos` · `04_PlayStore` · `05_Trailers` · `06_Store_Descriptions` · `07_Social_Media` · `08_Test_Reports` · `09_Privacy_And_Legal` · `10_Release_Checklist` · `11_Final_Report` · `ZIP`.
-Kod: `app/src/main/java/com/golgen/oyun/core/GameConfig.java`, `core/L10n.java`, `core/Energy.java`, `core/Progress.java` (kayıt imzası), `screens/LivesDialog.java`, `screens/SettingsScreen.java` (dil seçimi), `app/src/main/assets/localization/`. Araçlar: `tools/l10n_merge.py`, `tools/media_capture.sh`, `tools/release_check.py`.
+Kod: `app/src/main/java/com/magiclumos/doppelglow/core/GameConfig.java`, `core/L10n.java`, `core/Energy.java`, `core/Progress.java` (kayıt imzası), `screens/LivesDialog.java`, `screens/SettingsScreen.java` (dil seçimi), `app/src/main/assets/localization/`. Araçlar: `tools/l10n_merge.py`, `tools/media_capture.sh`, `tools/release_check.py`.
 
 ## 12. Güncelleme 1.2.0: uygulama içi satın almalar (23 Aralık 2026)
 

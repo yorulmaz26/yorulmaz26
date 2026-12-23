@@ -5,7 +5,7 @@
 set -u
 APK="$1"; OUT="$2"
 PKG=com.magiclumos.doppelglow
-ACT=$PKG/com.golgen.oyun.MainActivity
+ACT=$PKG/com.magiclumos.doppelglow.MainActivity
 mkdir -p "$OUT/ekranlar"
 PASS=0; FAIL=0
 RESULTS="$OUT/test_sonuclari.txt"

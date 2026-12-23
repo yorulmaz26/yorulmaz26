@@ -1,6 +1,6 @@
 # Third-Party Licenses / Üçüncü Taraf Lisansları
 
-**App:** Gölgen Seni Yakalamasın / Doppelglow (provisional) — `com.golgen.oyun` — v1.1.0
+**App:** Gölgen Seni Yakalamasın / Doppelglow (provisional) — `com.magiclumos.doppelglow` — v1.2.0
 **Developer:** Magic Lumos Software
 
 ## 1. Components shipped in the app

@@ -8,7 +8,7 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | Hedef API seviyesi 36 (31 Ağu 2026 kuralı) | ✅ | `targetSdk 36`, `compileSdk 36`; Android 16 emülatöründe UI testi |
 | Android App Bundle (AAB) | ✅ | CI `bundleRelease` → `01_Game_Build/AAB` |
 | 64 bit / 16 KB sayfa boyutu | ✅ | APK'da native (.so) kütüphane yok; yalnızca Java/Kotlin → kural etkilemez |
-| Paket adı / Application ID | ✅ | `com.magiclumos.doppelglow` (kod paketi com.golgen.oyun) |
+| Paket adı / Application ID | ✅ | `com.magiclumos.doppelglow` (kod paketi / namespace da aynı) |
 | Sürüm kodu / adı | ✅ | 3 / 1.2.0 (1.1.0 = versionCode 2) |
 | Yükleme anahtarıyla imzalama (1.2.0) | ✅ | `01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab` (CI derlemesi b48, jarsigner ile yükleme anahtarıyla imzalandı, `jar verified`, SHA-256 47:7A:…:9C:C9). Anahtar depoda değil. Sonraki sürümler: `12_Update_Guide` Bölüm 6 |
 | Uygulama içi satın alma (Google Play Billing 9.2.1) | ✅ | `remove_ads` (kalıcı), `lives_refill` (tüketilebilir); 114 birim testi + emülatörde (Android 14 ve 16) 64/64 uçtan uca test, sahte mağaza ile |

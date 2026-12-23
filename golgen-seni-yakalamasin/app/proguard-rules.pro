@@ -1,1 +1,1 @@
--keep class com.golgen.oyun.MainActivity { *; }
+-keep class com.magiclumos.doppelglow.MainActivity { *; }

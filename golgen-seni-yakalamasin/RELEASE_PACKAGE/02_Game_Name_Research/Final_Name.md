@@ -48,4 +48,4 @@ Elenenler ve gerekçeleri: `Name_Candidates.md`, kaynak bazında bulgular: `Mark
 | Google Play başlığı (≤30) | Gölgen Seni Yakalamasın (23) | Doppelglow + kısa tanım (dil bazlı, ≤30) |
 | Logolar, videolar, mağaza ve sosyal medya görselleri | Türkçe ad önde | İngilizce ad önde |
 
-Değiştirilmeyenler: paket adı / Application ID `com.golgen.oyun`, imzalama anahtarı ve kayıt anahtarları.
+Paket adı / Application ID ve kod paketi: `com.magiclumos.doppelglow` (eski `com.golgen.oyun` kullanılmıyor).

@@ -165,7 +165,7 @@ Tüm metinler Türkçe. Renk paleti: Gece laciverti `#101827`, Neon mor `#6D5DFB
 ## Mimari
 
 ```
-app/src/main/java/com/golgen/oyun/
+app/src/main/java/com/magiclumos/doppelglow/
   MainActivity.java        Tam ekran, dikey, notch/safe-area, geri tuşu
   GameView.java            Choreographer döngüsü, ekran yöneticisi, geçişler, bildirimler, servisler
   core/                    ── Android'den bağımsız, birim testli oyun mantığı ──

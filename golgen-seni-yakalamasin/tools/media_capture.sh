@@ -9,7 +9,7 @@
 set -u
 APK="$1"; OUT="$2"; MODE="${3:-telefon}"
 PKG=com.magiclumos.doppelglow
-ACT=$PKG/com.golgen.oyun.MainActivity
+ACT=$PKG/com.magiclumos.doppelglow.MainActivity
 REMOTE=/sdcard/Android/data/$PKG/files/cekim
 mkdir -p "$OUT"
 adbt() { timeout 60 adb "$@"; }
