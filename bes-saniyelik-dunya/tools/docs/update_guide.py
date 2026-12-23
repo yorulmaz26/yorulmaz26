@@ -44,7 +44,7 @@ table([["Bilgi", "Değer"],
        ["Anahtar parmak izi (SHA-256)", "6E:26:E7:87:CD:B1:6A:A4:DB:64:A3:C8:F6:3C:E8:D8:17:4A:B5:3C:B6:9E:F0:35:C4:42:BA:38:54:C9:D9:63"],
        ["Gizlilik politikası adresi", "https://yorulmaz26.github.io/yorulmaz26/stopwatch-shuffle/privacy/"],
        ["Kaynak kod", "GitHub: yorulmaz26/yorulmaz26, dal ccr-97855c44-bv208j, klasör bes-saniyelik-dunya"],
-       ["Uygulama içi ürünler", "remove_ads (Reklamları Kaldır), lives_refill (Canları Doldur)"]])
+       ["Uygulama içi ürünler", "remove_ads (Reklamları Kaldır, 2,99 USD), lives_refill (Canları Doldur, 0,99 USD)"]])
 warn("Yükleme anahtarını (upload.jks + şifre) en az iki güvenli yerde saklayın. Anahtar olmadan güncelleme yayımlanamaz; kaybolursa Play Console > Kurulum > Uygulama imzalama bölümünden yükleme anahtarı sıfırlama istenir (günler sürebilir).")
 
 h("2. Bu sürümde (1.2.0) neler değişti?")
@@ -61,12 +61,12 @@ para("Ürünler, satın alma kitaplığı içeren bir sürüm (1.2.0) en az bir 
 steps(["Play Console > uygulamanız > Para kazanma > Ürünler > Uygulama içi ürünler (ya da 'Tek seferlik ürünler') bölümünü açın.",
        "Ödeme profili yoksa önce oluşturun (Ayarlar > Ödeme profili): banka hesabı ve vergi bilgileri istenir.",
        "'Ürün oluştur' → Ürün kimliği: remove_ads (birebir bu yazımla). Ad: Reklamları Kaldır / Remove Ads. Açıklama: Menülerdeki ve bölüm arasındaki reklamları kalıcı olarak kaldırır.",
-       "Fiyatı belirleyin, kaydedin ve ETKİNLEŞTİRİN.",
-       "İkinci ürün: kimlik lives_refill. Ad: Canları Doldur / Refill Lives. Açıklama: Canlarını hemen doldurur. Fiyatı belirleyip etkinleştirin.",
+       "Fiyat: varsayılan fiyatı 2,99 USD girin; 'Diğer ülkelerin fiyatlarını otomatik ayarla' (döviz kuru ve yerel vergilerle Play hesaplar) seçeneğini açık bırakın. Türkiye fiyatını Play'in önerdiği TL tutarı olarak bırakabilir ya da yuvarlayabilirsiniz. Kaydedin ve ETKİNLEŞTİRİN.",
+       "İkinci ürün: kimlik lives_refill. Ad: Canları Doldur / Refill Lives. Açıklama: Canlarını hemen doldurur. Varsayılan fiyat 0,99 USD (diğer ülkeler otomatik). Kaydedin ve etkinleştirin.",
        "Ürün adlarını diğer dillerde de girebilirsiniz (Çeviri ekle); oyunun içindeki düğme metinleri zaten 6 dilde hazır."])
-table([["Ürün kimliği", "Tür (kodda)", "Ne yapar", "Fiyat önerisi (karar sizin)"],
-       ["remove_ads", "Tek seferlik, tüketilmez", "Banner ve bölüm arası reklamları kalıcı kaldırır", "≈ 2,99 USD (Türkiye için Play'in otomatik çevirdiği ya da sizin belirlediğiniz TL fiyatı)"],
-       ["lives_refill", "Tekrar alınabilir, tüketilir", "Canları 3/3 yapar", "≈ 0,99 USD"]])
+table([["Ürün kimliği", "Tür (kodda)", "Ne yapar", "Fiyat (onaylandı)"],
+       ["remove_ads", "Tek seferlik, tüketilmez", "Banner ve bölüm arası reklamları kalıcı kaldırır", "2,99 USD (diğer ülkeler Play'in otomatik yerel fiyatı)"],
+       ["lives_refill", "Tekrar alınabilir, tüketilir", "Canları 3/3 yapar", "0,99 USD (diğer ülkeler otomatik)"]])
 warn("Ürün kimlikleri koddakiyle birebir aynı olmalı: remove_ads ve lives_refill. Farklı yazılırsa satın alma düğmeleri 'Mağaza yükleniyor...' olarak kalır.")
 
 h("4. Satın almaları ücretsiz deneme (lisans testi)")
@@ -121,7 +121,7 @@ bullets(["Sürüm kodu artırıldı mı?", "AAB yükleme anahtarıyla imzalı m�
 
 h("10. Dosyaların yerleri")
 table([["Ne", "Nerede"],
-       ["Play'e yüklenecek paket", "RELEASE_PACKAGE/01_Game_Build/AAB/stopwatch-shuffle-1.2.0-*.aab"],
+       ["Play'e yüklenecek paket", "RELEASE_PACKAGE/01_Game_Build/AAB/stopwatch-shuffle-1.2.0-signed-upload.aab (yükleme anahtarıyla imzalı)"],
        ["Telefona kurulacak test paketi", "RELEASE_PACKAGE/01_Game_Build/APK/"],
        ["Mağaza metinleri (6 dil)", "RELEASE_PACKAGE/06_Store_Descriptions/<DİL>/"],
        ["Görseller ve videolar", "RELEASE_PACKAGE/04_PlayStore, 05_Trailers, 07_Social_Media"],

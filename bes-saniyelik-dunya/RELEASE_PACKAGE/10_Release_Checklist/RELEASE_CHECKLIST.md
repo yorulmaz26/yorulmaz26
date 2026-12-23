@@ -6,7 +6,7 @@ Durum etiketleri: TAMAMLANDI · TEST EDİLDİ · EKSİK · ERİŞİM GEREKLİ ·
 | Madde | Durum | Not |
 |---|---|---|
 | Hedef API 36, compileSdk 36, minSdk 24 | TEST EDİLDİ | `aapt2 dump badging` |
-| Android App Bundle | TAMAMLANDI | `01_Game_Build/AAB/stopwatch-shuffle-1.1.0-signed-upload.aab` — yükleme anahtarıyla imzalı (15 Aralık 2026) |
+| Android App Bundle | TAMAMLANDI | `01_Game_Build/AAB/stopwatch-shuffle-1.2.0-signed-upload.aab` — sürüm 1.2.0 (kod 3), yükleme anahtarıyla imzalı (23 Aralık 2026) |
 | 64-bit (arm64-v8a, x86_64) + 16 KB sayfa hizası | TEST EDİLDİ | `zipalign -c -P 16`, `readelf` |
 | İzinler | TEST EDİLDİ | VIBRATE, INTERNET, ACCESS_NETWORK_STATE + reklam kitaplığının ölçüm izinleri; `audience=child` iken AD_ID yok |
 | Paket adı `com.magiclumos.stopwatchshuffle` | TAMAMLANDI | 15 Aralık 2026 kullanıcı isteğiyle değişti; Play'e ilk yüklemeden sonra değiştirilemez |
