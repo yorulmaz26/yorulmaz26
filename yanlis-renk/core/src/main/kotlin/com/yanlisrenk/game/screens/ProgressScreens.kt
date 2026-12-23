@@ -242,7 +242,9 @@ class LivesScreen(game: YanlisRenkGame) : BaseScreen(game) {
             row.add(ui.button(L.f("prog.1_can", single.price), Pal.ORANGE, "coin", Ui.Size.S) { buyAndUse(single.id) }).padRight(10f)
             row.add(ui.button(L.f("prog.tam_can", fullItem.price), Pal.TURQ, "diamond", Ui.Size.S) { buyAndUse(fullItem.id) })
             card.add(row).padBottom(14f).row()
+            iapButton(com.yanlisrenk.logic.iap.IapCatalog.LIVES_REFILL, "iap.refill_now", Pal.GREEN, "heart_full")?.let { card.add(it).width(520f).padBottom(10f).row() }
         }
+        iapButton(com.yanlisrenk.logic.iap.IapCatalog.LIVES_PACK5, "iap.pack5_btn", Pal.ORANGE, "box")?.let { card.add(it).width(520f).padBottom(14f).row() }
         if (!l.isFull && game.rewardedLeftToday() > 0) {
             card.add(ui.button(L.t("prog.reklam_izle_1_can"), Pal.PURPLE, "film", Ui.Size.M) {
                 val started = game.watchRewarded {
@@ -271,4 +273,5 @@ class LivesScreen(game: YanlisRenkGame) : BaseScreen(game) {
     }
 
     override fun onLivesChanged() { root.clear(); build() }
+    override fun onBillingReady() { root.clear(); build() }
 }

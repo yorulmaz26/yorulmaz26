@@ -221,6 +221,37 @@ class MetaTests {
         assertTrue(s3.lives.lives in 0..4)
     }
 
+    @Test fun uygulamaIciSatinAlma() {
+        val IAP = com.yanlisrenk.logic.iap.IapCatalog
+        val st = MemoryStorage(); val c = FakeClock()
+        val s = session(st, c)
+        // reklamsız: kalıcı, tekrar verilse de sorun yok, kayıtla korunur
+        assertFalse(s.data.adsRemoved)
+        assertTrue(s.grantPurchase(IAP.REMOVE_ADS, "tok-ads"))
+        assertFalse(s.grantPurchase(IAP.REMOVE_ADS, "tok-ads"))
+        assertTrue(session(st, c).data.adsRemoved)
+        // can doldurma: canlar eksikken doldurur, aynı jeton ikinci kez ödül vermez
+        repeat(3) { s.startLevel(1); s.failLevel(1) }
+        assertEquals(1, s.lives.lives)
+        assertTrue(s.grantPurchase(IAP.LIVES_REFILL, "tok-1"))
+        assertEquals(4, s.lives.lives)
+        assertFalse(s.grantPurchase(IAP.LIVES_REFILL, "tok-1"))
+        // canlar doluyken envantere eklenir
+        val before = s.count("life_full")
+        assertTrue(s.grantPurchase(IAP.LIVES_REFILL, "tok-2"))
+        assertEquals(before + 1, s.count("life_full"))
+        // 5'li paket
+        assertTrue(s.grantPurchase(IAP.LIVES_PACK5, "tok-3"))
+        assertEquals(before + 6, s.count("life_full"))
+        assertFalse(s.grantPurchase("bilinmeyen_urun", "tok-4"))
+        // ilerlemeyi sıfırlama satın alımları silmez
+        s.resetProgress()
+        assertTrue(s.data.adsRemoved); assertEquals(before + 6, s.count("life_full"))
+        assertFalse(s.grantPurchase(IAP.LIVES_PACK5, "tok-3"))
+        // iade: geri yükleme kalıcı ürünü bulamazsa kapanır
+        s.setAdsRemoved(false); assertFalse(s.data.adsRemoved)
+    }
+
     @Test fun yarimKalanBolumBasarisizSayilir() {
         val c = FakeClock(); val st = MemoryStorage()
         val s = session(st, c); s.startLevel(1) // uygulama burada öldürüldü

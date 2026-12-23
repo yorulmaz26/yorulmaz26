@@ -107,6 +107,7 @@ class ShopScreen(game: YanlisRenkGame, private var category: ShopCategory = Shop
     }
     private fun fill() {
         content.clear()
+        if (game.billing.available) content.add(ui.button(L.t("iap.premium_title"), Pal.PURPLE, "crown", Ui.Size.S) { game.go({ PremiumScreen(game) }) }).padBottom(8f).row()
         content.add(ui.label(category.title, Ui.Size.L)).padBottom(6f).row()
         if (category == ShopCategory.LIFE) {
             content.add(ui.label(L.f("shop.lives_info", session.lives.lives, com.yanlisrenk.logic.config.GameConfig.MAX_LIVES), Ui.Size.S, Pal.TEXT_SOFT, wrap = true)).width(640f).padBottom(6f).row()

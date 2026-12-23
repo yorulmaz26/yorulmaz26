@@ -25,6 +25,7 @@ tasks.register<JavaExec>("screenshots") {
         "size=" + ((project.findProperty("size") as String?) ?: "480x1040"),
         "only=" + ((project.findProperty("only") as String?) ?: ""),
         "banner=" + ((project.findProperty("banner") as String?) ?: "110"),
+        "billing=" + ((project.findProperty("billing") as String?) ?: "0"),
     )
 }
 // Tanıtım videosu: xvfb-run -s "-screen 0 1100x1960x24" ./gradlew :desktop:trailer -Plang=tr -Pvariant=store -Ptrailer_out=/yol/video.mp4

@@ -233,6 +233,7 @@ class SettingsScreen(game: YanlisRenkGame) : BaseScreen(game) {
         misc.add(ui.button(L.t("menu.nasil_oynanir_2"), Pal.BLUE, "info", Ui.Size.S) { game.go({ TutorialScreen(game) }) }).pad(8f)
         misc.add(ui.button(L.t("menu.profil"), Pal.TURQ, "profile", Ui.Size.S) { game.go({ ProfileScreen(game) }) }).pad(8f)
         list.add(misc).row()
+        if (game.billing.available) list.add(ui.button(L.t("iap.premium_title"), Pal.PURPLE, "crown", Ui.Size.S) { game.go({ PremiumScreen(game) }) }).width(520f).row()
         if (game.ads.privacyOptionsRequired) list.add(ui.button(L.t("menu.reklam_gizlilik_secenekleri"), Pal.BLUE, "info", Ui.Size.S) { game.ads.showPrivacyOptions() }).width(520f).row()
         list.add(ui.button(L.t("menu.ilerlemeyi_sifirla"), Pal.RED, "refresh", Ui.Size.S) {
             ui.confirm(stage, L.t("menu.emin_misin"), L.t("menu.tum_bolumler_paralar_karakterler"), L.t("menu.sifirla")) {

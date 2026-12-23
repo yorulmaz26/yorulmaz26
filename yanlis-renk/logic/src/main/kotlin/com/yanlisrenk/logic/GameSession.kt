@@ -125,6 +125,36 @@ class GameSession(
         return credit
     }
 
+    /**
+     * Google Play'de onaylanmış (PURCHASED) bir satın almanın ödülünü verir. Aynı [token] için yalnızca bir kez
+     * ödül verilir (yeniden başlatma / geri yükleme güvenli). Kalıcı ürün (reklamsız) her zaman yeniden etkinleşir.
+     * @return ödül bu çağrıda verildiyse true
+     */
+    fun grantPurchase(productId: String, token: String): Boolean {
+        val IAP = com.yanlisrenk.logic.iap.IapCatalog
+        if (productId == IAP.REMOVE_ADS) {
+            val changed = !data.adsRemoved
+            data.adsRemoved = true
+            data.grantedPurchases.add(token)
+            save()
+            return changed
+        }
+        if (productId !in IAP.CONSUMABLES) return false
+        if (!data.grantedPurchases.add(token)) return false
+        when (productId) {
+            IAP.LIVES_REFILL -> if (lives.isFull) grantConsumable("life_full", 1) else lives.refill()
+            IAP.LIVES_PACK5 -> grantConsumable("life_full", 5)
+        }
+        data.addStat(com.yanlisrenk.logic.progress.Stat.PURCHASES)
+        save()
+        return true
+    }
+
+    /** Geri yüklemede Play'de kalıcı ürün bulunamazsa (iade vb.) reklamsız durumunu kapatır. */
+    fun setAdsRemoved(owned: Boolean) {
+        if (data.adsRemoved != owned) { data.adsRemoved = owned; save() }
+    }
+
     /** Ödüllü reklam tamamlandı: 1 can verir (canlar tamsa vermez). Her reklam için bir kez çağrılır. */
     fun grantAdLife(): Boolean {
         if (lives.isFull) return false
@@ -511,7 +541,7 @@ class GameSession(
         val keepLastDaily = data.daily.lastClaimDay
         // tüm alanları kopyala (zaman/gün koruması ve can durumu hariç)
         SaveData::class.java.declaredFields.forEach { f ->
-            if (java.lang.reflect.Modifier.isStatic(f.modifiers) || f.name in setOf("lives", "clock", "dayGuardKey", "dayGuardStart")) return@forEach
+            if (java.lang.reflect.Modifier.isStatic(f.modifiers) || f.name in setOf("lives", "clock", "dayGuardKey", "dayGuardStart", "adsRemoved", "grantedPurchases", "consumables")) return@forEach
             f.isAccessible = true; f.set(data, f.get(fresh))
         }
         data.settings = keepSettings

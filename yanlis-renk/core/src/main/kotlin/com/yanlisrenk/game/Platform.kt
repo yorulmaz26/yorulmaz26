@@ -17,4 +17,6 @@ interface PlatformServices {
     val versionName: String
     /** Reklam hizmeti (varsayılan: reklamsız). */
     val ads: AdService get() = NoAds
+    /** Uygulama içi satın alma (varsayılan: yok). */
+    val billing: BillingService get() = NoBilling
 }

@@ -30,6 +30,9 @@ class DesktopPlatform(dir: File) : PlatformServices {
     /** QA'da banner alanını görmek için ayarlanabilir. */
     var fakeAds: com.yanlisrenk.game.AdService = com.yanlisrenk.game.NoAds
     override val ads: com.yanlisrenk.game.AdService get() = fakeAds
+    /** Yalnızca görsel QA: fiyatlı satın alma düğmelerini görmek için (gerçek ödeme yok). */
+    var fakeBilling: com.yanlisrenk.game.BillingService = com.yanlisrenk.game.NoBilling
+    override val billing: com.yanlisrenk.game.BillingService get() = fakeBilling
     private val start = System.nanoTime()
     override val clock = object : PlatformClock {
         override fun wallMillis() = System.currentTimeMillis()
@@ -79,4 +82,23 @@ fun main() {
     cfg.setBackBufferConfig(8, 8, 8, 8, 16, 0, 4)
     cfg.setForegroundFPS(60)
     Lwjgl3Application(YanlisRenkGame(DesktopPlatform(File(System.getProperty("user.home"), ".yanlisrenk"))), cfg)
+}
+
+
+/** Görsel QA için örnek fiyatlı sahte faturalandırma; satın alma anında başarılı sayılır (gerçek ödeme yok). */
+class FakeBilling : com.yanlisrenk.game.BillingService {
+    override val available = true
+    override fun price(productId: String): String? = when (productId) {
+        com.yanlisrenk.logic.iap.IapCatalog.REMOVE_ADS -> "₺99,99"
+        com.yanlisrenk.logic.iap.IapCatalog.LIVES_REFILL -> "₺19,99"
+        com.yanlisrenk.logic.iap.IapCatalog.LIVES_PACK5 -> "₺79,99"
+        else -> null
+    }
+    private var n = 0
+    override fun purchase(productId: String, onResult: (com.yanlisrenk.game.BillingService.Result) -> Unit) {
+        onPurchased?.invoke(productId, "qa-${n++}"); onResult(com.yanlisrenk.game.BillingService.Result.OK)
+    }
+    override fun restore(onDone: (Boolean, Boolean) -> Unit) = onDone(false, false)
+    override var onPurchased: ((String, String) -> Unit)? = null
+    override var onReady: (() -> Unit)? = null
 }

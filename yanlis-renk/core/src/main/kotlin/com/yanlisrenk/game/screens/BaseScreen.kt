@@ -273,6 +273,9 @@ abstract class BaseScreen(val game: YanlisRenkGame) : ScreenAdapter() {
                 if (!started) ui.toast(stage, L.t("prog.reklam_su_an_hazir"), "info")
             }).width(520f).padBottom(10f).row()
         }
+        iapButton(com.yanlisrenk.logic.iap.IapCatalog.LIVES_REFILL, "iap.refill_now", Pal.GREEN, "heart_full", Ui.Size.M)?.let { b ->
+            card.add(b).width(520f).padBottom(10f).row()
+        }
         val single = com.yanlisrenk.logic.shop.ShopCatalog.item("life_single")!!
         val full = com.yanlisrenk.logic.shop.ShopCatalog.item("life_full")!!
         val row = Table()
@@ -297,6 +300,38 @@ abstract class BaseScreen(val game: YanlisRenkGame) : ScreenAdapter() {
         }
         val sub = ui.label(com.yanlisrenk.game.Brand.subName, if (subSize >= 36f) Ui.Size.L else Ui.Size.M, Pal.TEXT)
         into.add(sub).padTop(subPadTop).row()
+    }
+
+    // ---------- uygulama içi satın alma ----------
+
+    /** Satın alma tamamlandı (ödül verildi): üst çubuğu ve ekranı yenile. */
+    open fun onPurchaseCompleted(productId: String) {
+        refreshTopBar()
+        val key = if (productId == com.yanlisrenk.logic.iap.IapCatalog.REMOVE_ADS) "iap.thanks_ads" else "iap.thanks_lives"
+        ui.toast(stage, L.t(key), if (productId == com.yanlisrenk.logic.iap.IapCatalog.REMOVE_ADS) "check" else "heart_full")
+        onLivesChanged()
+    }
+
+    /** Faturalandırma hazır oldu (fiyatlar geldi). Satın alma düğmesi gösteren ekranlar kendini yeniler. */
+    open fun onBillingReady() {}
+
+    /** Gerçek parayla satın alma düğmesi; faturalandırma yoksa ya da fiyat bilinmiyorsa null. */
+    fun iapButton(productId: String, labelKey: String, color: com.badlogic.gdx.graphics.Color, icon: String, size: Ui.Size = Ui.Size.S): com.badlogic.gdx.scenes.scene2d.ui.Button? {
+        val price = game.billing.price(productId) ?: return null
+        if (!game.billing.available) return null
+        return ui.button(L.f(labelKey, price), color, icon, size) { startPurchase(productId) }
+    }
+
+    fun startPurchase(productId: String) {
+        game.billing.purchase(productId) { r ->
+            when (r) {
+                com.yanlisrenk.game.BillingService.Result.OK -> {}
+                com.yanlisrenk.game.BillingService.Result.CANCELLED -> {}
+                com.yanlisrenk.game.BillingService.Result.PENDING -> ui.toast(stage, L.t("iap.pending"), "clock")
+                com.yanlisrenk.game.BillingService.Result.ALREADY_OWNED -> ui.toast(stage, L.t("iap.already_owned"), "check")
+                else -> ui.toast(stage, L.t("iap.error"), "info", Pal.RED)
+            }
+        }
     }
 
     /** Altın/elmasla can satın alıp hemen kullanır (onay penceresiyle). */

@@ -42,6 +42,7 @@ class YanlisRenkGame(val platform: PlatformServices) : Game() {
         levels = LevelRepository { name -> runCatching { Gdx.files.internal("levels/$name").readString("UTF-8") }.getOrNull() }
         world = WorldRenderer(assets)
         syncTime()
+        setupBilling()
         setScreen(com.yanlisrenk.game.screens.IntroScreen(this))
     }
 
@@ -64,7 +65,26 @@ class YanlisRenkGame(val platform: PlatformServices) : Game() {
 
     // ---------- reklamlar ----------
 
-    val ads: AdService get() = platform.ads
+    private var adFree: AdFreeAds? = null
+    /** Reklamsız sürüm satın alındıysa banner/geçiş reklamı olmayan sarmalayıcı döner. */
+    val ads: AdService get() = if (session.data.adsRemoved) (adFree ?: AdFreeAds(platform.ads).also { adFree = it }) else platform.ads
+    val billing: BillingService get() = platform.billing
+
+    /** Satın alma ödüllerini bağlar ve açılışta tamamlanmamış/sahip olunan satın almaları geri yükler. */
+    private fun setupBilling() {
+        billing.onPurchased = { id, token ->
+            val granted = session.grantPurchase(id, token)
+            if (id == com.yanlisrenk.logic.iap.IapCatalog.REMOVE_ADS) platform.ads.setBannerVisible(false)
+            if (granted) {
+                audio.play(if (id == com.yanlisrenk.logic.iap.IapCatalog.REMOVE_ADS) "unlock" else "life_refill")
+                (screen as? com.yanlisrenk.game.screens.BaseScreen)?.onPurchaseCompleted(id)
+            }
+        }
+        billing.onReady = {
+            billing.restore { ok, owned -> if (ok) session.setAdsRemoved(owned) }
+            (screen as? com.yanlisrenk.game.screens.BaseScreen)?.onBillingReady()
+        }
+    }
 
     /**
      * Bölüm/koşu sonu molası: kurallar uygunsa geçiş reklamı gösterir, sonra [then] çalışır.

@@ -108,6 +108,10 @@ data class SaveData(
     var achievementsClaimed: MutableSet<String> = mutableSetOf(),
     var stats: MutableMap<String, Long> = mutableMapOf(),
     var daily: DailyLoginState = DailyLoginState(),
+    /** Reklamsız sürüm satın alındı mı (Google Play satın alımı; geri yüklemeyle yeniden kurulur). */
+    var adsRemoved: Boolean = false,
+    /** Ödülü verilmiş satın alma jetonları (aynı satın alma iki kez verilmez). */
+    var grantedPurchases: MutableSet<String> = mutableSetOf(),
     /** Saat dilimi hilesine karşı gün koruması: son kabul edilen gün anahtarı ve o günün başlangıcı (güvenilir ms). */
     var dayGuardKey: Long = -1,
     var dayGuardStart: Long = 0,

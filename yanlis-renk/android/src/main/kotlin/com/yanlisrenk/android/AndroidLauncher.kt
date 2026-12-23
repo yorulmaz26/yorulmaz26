@@ -22,6 +22,7 @@ import java.util.concurrent.Executors
 
 class AndroidLauncher : AndroidApplication() {
     private var adService: AdMobService? = null
+    private var billingService: PlayBillingService? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,7 +37,9 @@ class AndroidLauncher : AndroidApplication() {
         val bannerView = com.google.android.gms.ads.AdView(this)
         val ads = AdMobService(this, bannerView)
         adService = ads
-        val gameView = initializeForView(YanlisRenkGame(AndroidPlatform(this, ads)), cfg)
+        val billing = PlayBillingService(this, BuildConfig.PLAY_LICENSE_KEY)
+        billingService = billing
+        val gameView = initializeForView(YanlisRenkGame(AndroidPlatform(this, ads, billing)), cfg)
         val layout = android.widget.RelativeLayout(this)
         layout.addView(gameView, android.widget.RelativeLayout.LayoutParams(-1, -1))
         val lp = android.widget.RelativeLayout.LayoutParams(-1, -2)
@@ -46,12 +49,13 @@ class AndroidLauncher : AndroidApplication() {
         layout.addView(bannerView, lp)
         setContentView(layout)
         runCatching { ads.start() }
+        runCatching { billing.start() }
         showPreviousCrash()
     }
 
     override fun onPause() { adService?.pause(); super.onPause() }
     override fun onResume() { super.onResume(); adService?.resume() }
-    override fun onDestroy() { adService?.destroy(); super.onDestroy()
+    override fun onDestroy() { adService?.destroy(); billingService?.destroy(); super.onDestroy()
     }
 
     private val crashFile get() = File(filesDir, "son_hata.txt")
@@ -89,7 +93,11 @@ class AndroidLauncher : AndroidApplication() {
 }
 
 /** Android platform hizmetleri. */
-class AndroidPlatform(private val ctx: Context, override val ads: com.yanlisrenk.game.AdService = com.yanlisrenk.game.NoAds) : PlatformServices {
+class AndroidPlatform(
+    private val ctx: Context,
+    override val ads: com.yanlisrenk.game.AdService = com.yanlisrenk.game.NoAds,
+    override val billing: com.yanlisrenk.game.BillingService = com.yanlisrenk.game.NoBilling,
+) : PlatformServices {
     private val io = Executors.newSingleThreadExecutor()
 
     override val clock = object : PlatformClock {

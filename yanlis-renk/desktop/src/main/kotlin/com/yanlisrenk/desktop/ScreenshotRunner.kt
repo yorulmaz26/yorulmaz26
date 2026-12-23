@@ -89,6 +89,9 @@ class ScreenshotGame(platform: DesktopPlatform, private val outDir: File, privat
             Gdx.app.postRunnable { (game.screen as? TwoPlayerScreen)?.debugPlay(40f, loser = 1) }
         })
         go("09_canlar") { LivesScreen(game) }
+        go("27_premium") { PremiumScreen(game) }
+        shots.add("09b_canlar_eksik" to { s.lives.state.lives = 1; game.go({ LivesScreen(game) }, remember = false) })
+        shots.add("09c_canlar_bitti" to { s.lives.state.lives = 0; game.go({ CharactersScreen(game) }, remember = false); Gdx.app.postRunnable { (game.screen as? BaseScreen)?.showOutOfLives() } })
         go("10_market") { ShopScreen(game) }
         go("10b_market_can") { ShopScreen(game, com.yanlisrenk.logic.shop.ShopCategory.LIFE) }
         go("11_karakterler") { CharactersScreen(game) }
@@ -190,7 +193,7 @@ fun main(args: Array<String>) {
     val only = opts["only"]?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() } ?: emptyList()
     val banner = opts["banner"]?.toIntOrNull() ?: 110
     val tmp = kotlin.io.path.createTempDirectory("yrqa").toFile()
-    val platform = DesktopPlatform(tmp).also { it.allowNetwork = false; it.fakeAds = FakeAds(bannerPx = banner) }
+    val platform = DesktopPlatform(tmp).also { it.allowNetwork = false; it.fakeAds = FakeAds(bannerPx = banner); if (opts["billing"] == "1") it.fakeBilling = FakeBilling() }
     val cfg = Lwjgl3ApplicationConfiguration()
     cfg.setTitle("Yanlış Renk QA")
     cfg.setWindowedMode(w, h) // varsayılan telefon oranı (~0,46)

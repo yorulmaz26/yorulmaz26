@@ -87,7 +87,7 @@ class LocalizationTest {
         val tr = load("tr")
         val used = HashSet<String>()
         val re = Regex("""L\.(?:t|f)\("([a-zA-Z0-9_.]+)"""")
-        val re2 = Regex(""""((?:common|game|map|menu|prog|saga|shop|duel|hud|world|intro|lives|settings|brand|store)\.[a-zA-Z0-9_.]+)"""")
+        val re2 = Regex(""""((?:common|game|map|menu|prog|saga|shop|duel|hud|world|intro|lives|settings|brand|store|iap)\.[a-zA-Z0-9_.]+)"""")
         File(root, "core/src/main/kotlin").walkTopDown().filter { it.extension == "kt" }.forEach { f ->
             val src = f.readText()
             re.findAll(src).forEach { used += it.groupValues[1] }
