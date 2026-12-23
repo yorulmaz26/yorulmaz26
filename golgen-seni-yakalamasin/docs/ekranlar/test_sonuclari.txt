@@ -8,8 +8,8 @@ GEÇTİ  | OYNA butonu → PlayScreen
 GEÇTİ  | Duraklatma menüsü açıldı
 GEÇTİ  | Duraklatmada oyun ilerlemiyor (6 sn)
 GEÇTİ  | Hareketsiz kalınca gölge yakalar / oyun sonu → GameOverScreen
-GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (1)
-GEÇTİ  | Kayıt: rekor kaydedildi (103)
+GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (2)
+GEÇTİ  | Kayıt: rekor kaydedildi (61)
 GEÇTİ  | Tekrar oyna → PlayScreen
 GEÇTİ  | Geri tuşu oyunu duraklatır
 GEÇTİ  | Hazır ekranında duraklat → devam: oyun dokunuş bekliyor (8 sn)
@@ -49,12 +49,10 @@ GEÇTİ  | Eksik çeviri anahtarı yok (çalışma anı)
 GEÇTİ  | Can yokken bölüme dokununca 'Canın kalmadı' penceresi açıldı
 BİLGİ  | Gerçek mağaza: emülatörde Google Play Billing yok, satın alma butonu gizli (beklenen)
 GEÇTİ  | Satın alma butonları (ayarlar + can penceresi) 6 dilde taşmasız
-KALDI  | hedef bulunamadı: MissionsScreen/bolum-0
-KALDI  | Can satın alma butonu görünmedi
-KALDI  | hedef bulunamadı: LivesDialog/can-satinal
-KALDI  | Can satın alma sonucu: 
-KALDI  | Satın almadan sonra bölüm başlamadı ()
-KALDI  | Kayıt: enLives=0
+GEÇTİ  | Can penceresinde 'Canları hemen doldur' (Google Play fiyatıyla) gösterildi
+GEÇTİ  | Can satın alındı: canlar dolduruldu
+GEÇTİ  | Satın almadan sonra beklenen bölüm başladı
+GEÇTİ  | Kayıt: dolan canlardan bölüm için 1 harcandı (3/4)
 GEÇTİ  | Reklamsız sürüm satın alındı ve kaydedildi
 GEÇTİ  | Reklamsız sürüm yeniden açılışta korundu
 GEÇTİ  | İade/iptal benzetimi: reklamsız sürüm geri alındı
@@ -68,4 +66,4 @@ BİLGİ  | Geçiş (görsel) reklamı gösterildi
 BİLGİ  | Ödüllü video reklamı gösterildi
 GEÇTİ  | Reklamlar sırasında çökme yok
 GEÇTİ  | Çökme veya ANR yok
-TOPLAM: 60 geçti, 6 kaldı
+TOPLAM: 64 geçti, 0 kaldı
