@@ -130,6 +130,39 @@ doc.add_paragraph("* Kararlaştırılan Türkiye fiyatları (KDV dahil). Ürün�
 doc.add_paragraph("Not: Google Play'in yeni 'tek seferlik ürün' ekranında tüketilen/tüketilmeyen ayrımı ürün türünde değil, uygulama kodunda yapılır. "
                   "Oyunun kodu can paketlerini tüketir (consume), reklamsız sürümü onaylar (acknowledge); Console'da ikisini de tek seferlik ürün olarak oluşturmanız yeterlidir.")
 
+doc.add_heading("3.2.1 Ürün adları ve açıklamaları (6 dil)", 3)
+doc.add_paragraph("Her ürünü açıp 'Dil ekle' ile dilleri ekleyin ve aşağıdaki metinleri yapıştırın. Metinler oyun içindeki satın alma ekranıyla aynıdır.")
+PRODUCTS = [
+    ("miscolor_remove_ads — Reklamsız Sürüm", [
+        ("Türkçe (tr-TR)", "Reklamsız Sürüm", "Banner ve bölüm arası reklamları kalıcı olarak kaldırır. Ödüllü reklamlar isteğe bağlı kalır."),
+        ("İngilizce (en-US)", "Ad-Free Version", "Permanently removes banner ads and ads between levels. Rewarded ads stay optional."),
+        ("Almanca (de-DE)", "Werbefreie Version", "Entfernt Banner und Werbung zwischen den Levels dauerhaft. Belohnungsvideos bleiben freiwillig."),
+        ("İtalyanca (it-IT)", "Versione senza pubblicità", "Rimuove per sempre i banner e la pubblicità tra i livelli. I video con premio restano facoltativi."),
+        ("Fransızca (fr-FR)", "Version sans pub", "Supprime définitivement les bannières et les pubs entre les niveaux. Les vidéos récompensées restent facultatives."),
+        ("İspanyolca (es-ES)", "Versión sin anuncios", "Elimina para siempre los banners y los anuncios entre niveles. Los vídeos con recompensa siguen siendo opcionales."),
+    ]),
+    ("miscolor_lives_refill — Tam Can", [
+        ("Türkçe (tr-TR)", "Tam Can", "Tüm canlarını hemen doldurur. Canlar doluysa envanterine 1 Tam Can eklenir."),
+        ("İngilizce (en-US)", "Full Lives", "Instantly refills all your lives. If they are already full, 1 Full Lives item is added to your inventory."),
+        ("Almanca (de-DE)", "Alle Leben", "Füllt sofort alle Leben auf. Sind sie schon voll, kommt 1× „Alle Leben“ in dein Inventar."),
+        ("İtalyanca (it-IT)", "Vite piene", "Ricarica subito tutte le vite. Se sono già piene, 1 «Vite piene» viene aggiunto al tuo inventario."),
+        ("Fransızca (fr-FR)", "Vies pleines", "Recharge immédiatement toutes tes vies. Si elles sont déjà pleines, 1 « Vies pleines » est ajouté à ton inventaire."),
+        ("İspanyolca (es-ES)", "Vidas llenas", "Recarga al instante todas tus vidas. Si ya están llenas, se añade 1 «Vidas llenas» a tu inventario."),
+    ]),
+    ("miscolor_lives_pack5 — 5 Tam Can Paketi", [
+        ("Türkçe (tr-TR)", "5 Tam Can Paketi", "Envanterine 5 Tam Can ekler; dilediğin zaman kullan."),
+        ("İngilizce (en-US)", "5× Full Lives Pack", "Adds 5 Full Lives items to your inventory to use whenever you like."),
+        ("Almanca (de-DE)", "5× Alle-Leben-Paket", "Legt 5× „Alle Leben“ in dein Inventar – nutze sie, wann du willst."),
+        ("İtalyanca (it-IT)", "Pacchetto 5 Vite piene", "Aggiunge 5 «Vite piene» al tuo inventario da usare quando vuoi."),
+        ("Fransızca (fr-FR)", "Pack 5 Vies pleines", "Ajoute 5 « Vies pleines » à ton inventaire, à utiliser quand tu veux."),
+        ("İspanyolca (es-ES)", "Pack de 5 Vidas llenas", "Añade 5 «Vidas llenas» a tu inventario para usarlas cuando quieras."),
+    ]),
+]
+for title, rows in PRODUCTS:
+    p = doc.add_paragraph(); r = p.add_run(title); r.bold = True; r.font.color.rgb = NAVY
+    table([["Dil", "Ad", "Açıklama"]] + [list(x) for x in rows], widths=[3.2, 4.0, 9.5])
+doc.add_paragraph("Play Console bir metni karakter sınırı nedeniyle kabul etmezse kısaltın; anlam korunmalıdır.")
+
 doc.add_heading("3.3 Lisans test kullanıcıları (gerçek para harcamadan test)", 2)
 steps([
     "Play Console ana sayfası → Ayarlar → Lisans testi.",
