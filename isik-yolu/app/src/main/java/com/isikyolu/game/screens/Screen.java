@@ -30,4 +30,7 @@ public abstract class Screen extends FrameLayout {
 
     /** Bir reklam yüklendi ya da video izlendi: reklam düğmeleri olan ekran kendini yenileyebilir. */
     public void onAdsChanged() {}
+
+    /** Google Play satın alma durumu değişti (fiyat yüklendi, reklamsız sürüm alındı, ödeme bekliyor…). */
+    public void onStoreChanged() {}
 }

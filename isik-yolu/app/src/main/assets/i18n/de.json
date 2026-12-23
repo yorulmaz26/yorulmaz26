@@ -458,6 +458,7 @@
   "market.tab.boosts": "Booster",
   "market.tab.deals": "Angebote",
   "market.tab.earn": "Verdienen",
+  "market.tab.premium": "Premium",
   "market.tab.lives": "Leben",
   "market.tab.looks": "Designs",
   "market.title": "Shop",
@@ -513,6 +514,7 @@
   "privacy.intro": "{0} ist ein Rätselspiel. Das Spiel selbst verlangt nicht, dass du ein Konto erstellst, fragt keine persönlichen Daten ab und sendet keine Daten an uns. Dein Fortschritt, deine Einstellungen, deine Leben und die Gegenstände, die du im Spiel kaufst, werden auf deinem Gerät gespeichert. Wenn die Android-Sicherung aktiviert ist, können diese Daten auch in die Sicherung deines eigenen Google-Kontos aufgenommen und auf einem neuen Gerät wiederhergestellt werden; wir haben keinen Zugriff auf diese Sicherung.",
   "privacy.open_web": "Im Browser öffnen",
   "privacy.rewarded": "Videos mit Belohnung sind optional. Das Spiel ist auch ohne Internetverbindung vollständig spielbar.",
+  "privacy.purchases": "Käufe: Die werbefreie Version und das Auffüllen von Leben sind freiwillig und werden mit echtem Geld über Google Play gekauft. Die Zahlung wickelt Google ab; Zahlungsdaten wie deine Karte erreichen weder das Spiel noch uns. Das Spiel speichert deinen Kaufstatus auf deinem Gerät und prüft ihn über Google Play. Google Play stellt uns Bestell- und Verkaufsberichte bereit (z. B. Bestellnummer, Artikel, Betrag, Datum, Gerätemodell, Land und in manchen Fällen Stadt und Postleitzahl); wir nutzen sie nur für Verkäufe, Erstattungen und gesetzliche Pflichten. Das Zurücksetzen des Fortschritts entfernt die werbefreie Version nicht.",
   "privacy.title": "Datenschutzerklärung",
   "settings.about_achievements": {
     "one": "{0} Erfolg",
@@ -523,6 +525,7 @@
     "other": "{0} Level"
   },
   "settings.about_local": "Dein Fortschritt wird auf deinem Gerät gespeichert (und in deiner Android-Sicherung, falls aktiviert).",
+  "settings.about_no_ads": "Werbefreie Version aktiv: keine Banner und keine Werbung zwischen den Levels.",
   "settings.about_offline": "Du kannst offline spielen. Wenn du online bist, wird Werbung über Google AdMob angezeigt; Videos anzusehen ist freiwillig.",
   "settings.about_summary": "{0} · {1} · {2} · Tagesrätsel",
   "settings.about_test_ads": "(Diese Version zeigt Google-Testanzeigen.)",
@@ -586,5 +589,49 @@
   "world.4.name": "Sternenwerkstatt",
   "world.5.intro": "Die letzte Prüfung: die längsten Wege und die meisten falschen Fährten. Für wahre Lichtmeister.",
   "world.5.level": "Legende",
-  "world.5.name": "Tempel des Lichts"
+  "world.5.name": "Tempel des Lichts",
+  "iap.note": "Diese Artikel werden mit echtem Geld über Google Play gekauft. Deine Zahlungsdaten (z. B. Kartendaten) erreichen weder das Spiel noch uns.",
+  "iap.unavailable_body": "Käufe sind gerade nicht verfügbar. Prüfe, ob das Spiel aus Google Play installiert wurde, du im Play Store angemeldet bist und eine Internetverbindung hast.",
+  "iap.remove_ads_name": "Werbefreie Version",
+  "iap.remove_ads_desc": "Entfernt Banner und Werbung zwischen den Levels dauerhaft. Freiwillige Belohnungsvideos kannst du weiterhin nutzen, wenn du möchtest.",
+  "iap.refill_name": "Leben-Auffüllpaket",
+  "iap.refill_desc": {
+    "one": "Füllt sofort alle deine Leben auf ({0} Leben).",
+    "other": "Füllt sofort alle deine Leben auf ({0} Leben)."
+  },
+  "iap.bank_info": {
+    "one": "Gespeicherte Auffüllung: {0} (wird automatisch genutzt, wenn deine Leben aufgebraucht sind)",
+    "other": "Gespeicherte Auffüllungen: {0} (werden automatisch genutzt, wenn deine Leben aufgebraucht sind)"
+  },
+  "iap.owned": "Gekauft",
+  "iap.pending": "Ausstehend",
+  "iap.full": "Leben voll",
+  "iap.loading_short": "Lädt…",
+  "iap.unavailable": "Nicht verfügbar",
+  "iap.restore": "Käufe wiederherstellen",
+  "iap.restoring": "Abgleich mit Google Play…",
+  "iap.legal": "Zahlungen werden von Google Play abgewickelt und unterliegen den Google Play-Bedingungen. Die werbefreie Version ist an dein Google-Konto gebunden: Auf einem anderen Gerät mit demselben Konto erhältst du sie mit „Käufe wiederherstellen“ zurück.",
+  "iap.refill_button": "Leben auffüllen · {0}",
+  "iap.owned_toast": "Diesen Artikel besitzt du bereits.",
+  "iap.pending_title": "Zahlung ausstehend",
+  "iap.pending_body": "Der Artikel wird automatisch hinzugefügt, sobald die Zahlung abgeschlossen ist.",
+  "iap.loading": "Die Preise werden von Google Play geladen. Bitte versuche es gleich noch einmal.",
+  "iap.unavailable_toast": "Käufe sind gerade nicht verfügbar.",
+  "iap.ads_removed_title": "Werbefreie Version aktiv",
+  "iap.ads_removed_body": "Danke! Banner und Werbung zwischen den Levels werden nicht mehr angezeigt.",
+  "iap.refilled_title": "Leben aufgefüllt",
+  "iap.refilled_body": {
+    "one": "Dein {0} Leben ist bereit. Viel Spaß!",
+    "other": "Alle {0} Leben sind bereit. Viel Spaß!"
+  },
+  "iap.banked_title": "Auffüllung gespeichert",
+  "iap.banked_body": "Deine Leben waren bereits voll. Die Auffüllung wurde gespeichert und wird automatisch genutzt, wenn deine Leben aufgebraucht sind.",
+  "iap.bank_used": "Eine gespeicherte Leben-Auffüllung wurde genutzt.",
+  "iap.canceled": "Kauf abgebrochen.",
+  "iap.already_owned": "Diesen Artikel besitzt du bereits; deine Käufe wurden wiederhergestellt.",
+  "iap.network": "Keine Verbindung zu Google Play. Prüfe deine Internetverbindung und versuche es erneut.",
+  "iap.error": "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es später erneut.",
+  "iap.restore_ads": "Werbefreie Version aktiv.",
+  "iap.restore_none": "Es wurden keine Käufe zum Wiederherstellen gefunden.",
+  "iap.remove_ads_button": "Werbung entfernen"
 }

@@ -1,6 +1,6 @@
 # Üçüncü taraf bileşenler ve lisanslar
 
-**Hazırlanma:** 28 Kasım 2026, sürüm 1.8.0 (12).
+**Hazırlanma:** 28 Kasım 2026, sürüm 1.8.0 (12). **Güncelleme:** 23 Aralık 2026, sürüm 1.9.0 (13): Google Play Faturalandırma Kitaplığı eklendi.
 
 ## Uygulamaya giren bileşenler
 
@@ -10,7 +10,8 @@ Kaynak: release çalışma zamanı bağımlılık ağacı.
 |---|---|---|---|
 | Google Mobile Ads SDK (`play-services-ads`) | 25.5.0 | Google APIs Terms of Service, AdMob politikaları | Reklam gösterimi. Ücretsiz ticari kullanım; AdMob hesabı ve politikalarına uyum gerekir. |
 | Google User Messaging Platform (`user-messaging-platform`) | 4.0.0 | Google APIs Terms of Service | AB/İngiltere izin formu. |
-| Play services temel kütüphaneleri (`basement`, `base`, `tasks`, `ads-identifier`, `appset`, `measurement-*`) | 18.x / 16.x / 20.1.2 | Google APIs Terms of Service | AdMob'un getirdiği bağımlılıklar. |
+| Google Play Faturalandırma Kitaplığı (`com.android.billingclient:billing`) | 9.2.1 | Android Software Development Kit License (Maven POM'daki lisans: https://developer.android.com/studio/terms.html) | Uygulama içi satın almalar (Reklamsız Sürüm, Can Doldurma Paketi). Play Billing için Google Play Geliştirici Dağıtım Sözleşmesi ve Ödemeler politikası da geçerli. |
+| Play services temel kütüphaneleri (`basement`, `base`, `tasks`, `ads-identifier`, `appset`, `measurement-*`, `location`) ve Google Datatransport (`transport-*`) | 18.x / 16.x / 20.1.2 / 21.x / 3.x | Google APIs Terms of Service / Apache License 2.0 | AdMob ve Faturalandırma Kitaplığı'nın getirdiği bağımlılıklar. |
 | AndroidX (core, activity, fragment, lifecycle, work, room, sqlite, startup, browser, webkit, privacysandbox ads …) | çeşitli | Apache License 2.0 | AdMob'un getirdiği bağımlılıklar. |
 | Kotlin standart kütüphanesi (dolaylı) | — | Apache License 2.0 | androidx core-ktx üzerinden. |
 | Oyun motoru, arayüz, bölümler, grafikler | — | Magic Lumos Software (kendi eseri) | Tüm kod ve 500 bölüm proje içinde üretildi. |

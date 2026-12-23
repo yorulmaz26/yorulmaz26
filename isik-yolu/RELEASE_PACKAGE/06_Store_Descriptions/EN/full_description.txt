@@ -14,6 +14,6 @@ Rotate mirrors and send the beam to every target. Split white light into colors 
 How to play
 Light leaves the source and travels in a straight line. Tap the mirrors with turquoise rings to rotate them and guide the beam to all targets. Each level has a limited number of moves; your first move in a level uses 1 life, and you get it back when you finish. Lives refill on their own, 1 every 20 minutes. The daily puzzle never costs a life.
 
-The game is free to play and contains ads. There are no in-app purchases: everything in the shop is bought with crystals you earn by playing.
+The game is free to play and contains ads. Items in the shop are bought with crystals you earn by playing. If you like, you can buy the Ad-Free Version, which removes ads, and the Life Refill Pack, which refills your lives instantly, through Google Play; both are optional.
 
 Perfect for a quick break or a long thinking session. Guide the light and solve the puzzle!

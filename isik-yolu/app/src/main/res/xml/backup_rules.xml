@@ -2,4 +2,5 @@
 <full-backup-content>
     <include domain="sharedpref" path="isik_yolu.xml" />
     <include domain="sharedpref" path="isik_yolu_dil.xml" />
+    <include domain="sharedpref" path="isik_yolu_magaza.xml" />
 </full-backup-content>

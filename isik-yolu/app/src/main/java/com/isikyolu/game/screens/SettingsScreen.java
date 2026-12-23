@@ -28,6 +28,10 @@ public final class SettingsScreen extends Screen {
 
     private interface Flag { boolean get(); void set(boolean v); }
 
+    /** Reklamsız sürüm alınınca gizlenen düğme ve hakkında metni (satın alma durumu değişince yenilenir). */
+    private final View removeAdsButton;
+    private final TextView info;
+
     public SettingsScreen(MainActivity a) {
         super(a);
         Context c = a;
@@ -61,6 +65,13 @@ public final class SettingsScreen extends Screen {
                 Ui.lpMargins(c, -1, -2, 0, 16, 0, 0));
         col.addView(Ui.button(c, L.t("settings.reset"), Ui.SECONDARY, Icon.RESET, v -> confirmReset(a)),
                 Ui.lpMargins(c, -1, -2, 0, 10, 0, 0));
+        // Google Play satın almaları: reklamsız sürüm (Market > Premium) ve geri yükleme
+        removeAdsButton = Ui.button(c, L.t("iap.remove_ads_button"), Ui.GOLD, Icon.STAR, v -> a.goMarket(MarketScreen.TAB_PREMIUM));
+        col.addView(removeAdsButton, Ui.lpMargins(c, -1, -2, 0, 10, 0, 0));
+        col.addView(Ui.button(c, L.t("iap.restore"), Ui.SECONDARY, Icon.RESET, v -> {
+            com.isikyolu.game.billing.Shop.restore();
+            a.toast(L.t("iap.restoring"));
+        }), Ui.lpMargins(c, -1, -2, 0, 10, 0, 0));
         col.addView(Ui.button(c, L.t("privacy.title"), Ui.SECONDARY, Icon.HELP, v -> showPrivacy(a)),
                 Ui.lpMargins(c, -1, -2, 0, 10, 0, 0));
         if (com.isikyolu.game.ads.Ads.get().privacyOptionsRequired()) // AB/İngiltere: reklam izni değiştirilebilir
@@ -76,9 +87,8 @@ public final class SettingsScreen extends Screen {
         about.addView(Ui.text(c, L.t("settings.version", com.isikyolu.game.BuildConfig.VERSION_NAME), 13, Palette.TURQUOISE, Ui.MEDIUM));
         String summary = L.t("settings.about_summary", L.n("settings.about_levels", Progress.LEVEL_COUNT),
                 L.n("settings.about_worlds", Chapters.WORLDS), L.n("settings.about_achievements", Achievements.ALL.size()));
-        String infoText = summary + "\n" + L.t("settings.about_offline") + "\n" + L.t("settings.about_local")
-                + (com.isikyolu.game.BuildConfig.AD_TEST_IDS ? "\n" + L.t("settings.about_test_ads") : "");
-        TextView info = Ui.text(c, infoText, 13, Palette.TEXT_DIM, Ui.REGULAR);
+        info = Ui.text(c, aboutText(summary), 13, Palette.TEXT_DIM, Ui.REGULAR);
+        info.setTag(summary);
         info.setGravity(Gravity.CENTER);
         info.setLineSpacing(0, 1.2f);
         about.addView(info, Ui.lpMargins(c, -2, -2, 0, 10, 0, 0));
@@ -87,6 +97,18 @@ public final class SettingsScreen extends Screen {
         sv.addView(col);
         root.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
         addView(root, new LayoutParams(-1, -1));
+        onStoreChanged();
+    }
+
+    private static String aboutText(String summary) {
+        return summary + "\n" + L.t("settings.about_offline") + "\n" + L.t("settings.about_local")
+                + (com.isikyolu.game.billing.Shop.adsRemoved() ? "\n" + L.t("settings.about_no_ads") : "")
+                + (com.isikyolu.game.BuildConfig.AD_TEST_IDS ? "\n" + L.t("settings.about_test_ads") : "");
+    }
+
+    @Override public void onStoreChanged() {
+        removeAdsButton.setVisibility(com.isikyolu.game.billing.Shop.adsRemoved() ? View.GONE : View.VISIBLE);
+        info.setText(aboutText((String) info.getTag()));
     }
 
     /** Satır: yuvarlak zeminde simge, uzayabilen etiket (uzun çeviriler alt satıra geçer); sağ taraf çağırana kalır. */
@@ -213,6 +235,7 @@ public final class SettingsScreen extends Screen {
                 + L.t("privacy.ads") + "\n\n"
                 + L.t("privacy.consent") + "\n\n"
                 + L.t("privacy.rewarded") + "\n\n"
+                + L.t("privacy.purchases") + "\n\n"
                 + L.t("privacy.children") + "\n\n"
                 + L.t("privacy.delete");
     }

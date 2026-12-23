@@ -1,4 +1,7 @@
-# Test Raporu — Işık Yolu (Prismway) 1.8.0
+# Test Raporu — Işık Yolu (Prismway) 1.9.0
+
+> 1.9.0 (23.12.2026): 169 test, 0 hata, 4 atlandı; yeni `ShopTest` (9) ve `PurchaseUiTest` (5). Ayrıntı:
+> `RELEASE_PACKAGE/08_Test_Reports/Test_Report.md`.
 
 > 1.8.0'ın ayrıntılı test raporu: `RELEASE_PACKAGE/08_Test_Reports/Test_Report.md`.
 > 154 test (150 geçti, 0 başarısız, 4 yalnızca kayıt modunda çalışır). Can sistemi (21), 6 dil (I18nTest,

@@ -17,6 +17,8 @@ import com.isikyolu.engine.Progress;
 import com.isikyolu.game.Audio;
 import com.isikyolu.game.Game;
 import com.isikyolu.game.MainActivity;
+import com.isikyolu.game.billing.BillingProvider;
+import com.isikyolu.game.billing.Shop;
 import com.isikyolu.game.i18n.EconomyTexts;
 import com.isikyolu.game.i18n.L;
 import com.isikyolu.game.ui.BoardView;
@@ -30,9 +32,11 @@ import com.isikyolu.game.ui.Ui;
 
 import java.util.List;
 
-/** Market: günlük teklifler, güçlendiriciler, canlar, görünümler ve kazanç rehberi. */
+/** Market: günlük teklifler, güçlendiriciler, canlar, görünümler, kazanç rehberi ve Premium (Google Play satın almaları). */
 public final class MarketScreen extends Screen {
-    private static final int[] TAB_ICONS = {Icon.TAG, Icon.BULB, Icon.HEART, Icon.BRUSH, Icon.CRYSTAL};
+    private static final int[] TAB_ICONS = {Icon.TAG, Icon.BULB, Icon.HEART, Icon.BRUSH, Icon.CRYSTAL, Icon.STAR};
+    /** Gerçek parayla (Google Play) satın alınan ürünler sekmesi. */
+    public static final int TAB_PREMIUM = 5;
 
     private final LinearLayout tabs, list;
     private final ScrollView sv;
@@ -73,7 +77,7 @@ public final class MarketScreen extends Screen {
     /** Sekme adları (seçili dilde; sıra TAB_ICONS ile aynı). */
     private static String[] tabLabels() {
         return new String[]{L.t("market.tab.deals"), L.t("market.tab.boosts"), L.t("market.tab.lives"), L.t("market.tab.looks"),
-                L.t("market.tab.earn")};
+                L.t("market.tab.earn"), L.t("market.tab.premium")};
     }
 
     private void buildTabs() {
@@ -115,6 +119,7 @@ public final class MarketScreen extends Screen {
             case 1: renderCategory(Economy.CAT_BOOST); break;
             case 2: renderLives(); break;
             case 3: renderLooks(); break;
+            case TAB_PREMIUM: renderPremium(); break;
             default: renderGuide();
         }
         if (animate) { list.setAlpha(0f); list.animate().alpha(1f).setDuration(200).start(); sv.scrollTo(0, 0); }
@@ -171,7 +176,73 @@ public final class MarketScreen extends Screen {
         list.addView(row, Ui.lpMargins(c, -1, -2, 0, 4, 0, 6));
         list.addView(note(L.n("market.lives_note", Lives.regenMinutes())));
         for (Economy.Item it : Economy.ITEMS) if (it.category == Economy.CAT_LIVES) list.addView(itemCard(p, it), Ui.lpMargins(c, -1, -2, 0, 6, 0, 6));
+        // gerçek parayla doldurma: yalnızca Play'de satın alma kullanılabiliyorsa
+        if (Shop.offer(BillingProvider.LIVES_REFILL) != Shop.Offer.UNAVAILABLE)
+            list.addView(refillCard(), Ui.lpMargins(c, -1, -2, 0, 6, 0, 6));
     }
+
+    // ---------- Premium (Google Play) ----------
+
+    private void renderPremium() {
+        Context c = getContext();
+        list.addView(note(L.t("iap.note")));
+        boolean unavailable = Shop.offer(BillingProvider.REMOVE_ADS) == Shop.Offer.UNAVAILABLE && !Shop.adsRemoved();
+        if (unavailable || Shop.unavailable()) {
+            TextView w = Ui.text(c, L.t("iap.unavailable_body"), 13, 0xFFFF9AA8, Ui.MEDIUM);
+            w.setLineSpacing(0, 1.15f);
+            list.addView(w, Ui.lpMargins(c, -1, -2, 4, 2, 4, 8));
+        }
+        list.addView(iapCard(Icon.STAR, Palette.GOLD, L.t("iap.remove_ads_name"), L.t("iap.remove_ads_desc"), null, BillingProvider.REMOVE_ADS),
+                Ui.lpMargins(c, -1, -2, 0, 6, 0, 6));
+        list.addView(refillCard(), Ui.lpMargins(c, -1, -2, 0, 6, 0, 6));
+        View restore = Ui.button(c, L.t("iap.restore"), Ui.SECONDARY, Icon.RESET, v -> { Shop.restore(); act.toast(L.t("iap.restoring")); });
+        list.addView(restore, Ui.lpMargins(c, -1, -2, 0, 14, 0, 0));
+        TextView legal = Ui.text(c, L.t("iap.legal"), 12, Palette.TEXT_DIM, Ui.REGULAR);
+        legal.setLineSpacing(0, 1.15f);
+        list.addView(legal, Ui.lpMargins(c, -1, -2, 4, 12, 4, 0));
+    }
+
+    private View refillCard() {
+        int bank = Shop.bankedRefills();
+        String info = bank > 0 ? L.n("iap.bank_info", bank) : null;
+        return iapCard(Icon.HEART, 0xFFFF5C7A, L.t("iap.refill_name"), L.n("iap.refill_desc", Lives.MAX), info, BillingProvider.LIVES_REFILL);
+    }
+
+    /** Gerçek para ürünü kartı: fiyat Play'den gelir; sahip olunan/bekleyen/alınamayan durumlar düğmede yazar. */
+    private View iapCard(int icon, int color, String name, String desc, String info, String productId) {
+        Context c = getContext();
+        LinearLayout r = Ui.horizontal(c);
+        r.setBackground(Ui.card(c));
+        r.setPadding(Ui.dp(c, 12), Ui.dp(c, 12), Ui.dp(c, 12), Ui.dp(c, 12));
+        FrameLayout ic = new FrameLayout(c);
+        ic.setBackground(Ui.round(Palette.withAlpha(color, 50), Ui.dp(c, 24)));
+        ic.addView(Ui.icon(c, icon, color, 26), new FrameLayout.LayoutParams(Ui.dp(c, 26), Ui.dp(c, 26), Gravity.CENTER));
+        r.addView(ic, new LinearLayout.LayoutParams(Ui.dp(c, 50), Ui.dp(c, 50)));
+        LinearLayout tc = Ui.vertical(c);
+        tc.setPadding(Ui.dp(c, 12), 0, Ui.dp(c, 8), 0);
+        tc.addView(Ui.text(c, name, 16, Palette.WHITE, Ui.BOLD));
+        tc.addView(Ui.text(c, desc, 13, Palette.TEXT_DIM, Ui.REGULAR));
+        if (info != null) tc.addView(Ui.text(c, info, 12, Palette.GOLD, Ui.MEDIUM));
+        r.addView(tc, new LinearLayout.LayoutParams(0, -2, 1f));
+        Shop.Offer st = Shop.offer(productId);
+        String label;
+        switch (st) {
+            case BUY: label = Shop.price(productId); break;
+            case OWNED: label = L.t("iap.owned"); break;
+            case PENDING: label = L.t("iap.pending"); break;
+            case LIVES_FULL: label = L.t("iap.full"); break;
+            case LOADING: label = L.t("iap.loading_short"); break;
+            default: label = L.t("iap.unavailable");
+        }
+        View b = actionButton(label, st == Shop.Offer.BUY, () -> act.buyProduct(productId));
+        if (st != Shop.Offer.BUY && st != Shop.Offer.OWNED) // nedenini dokununca söyle
+            Ui.clickable(b, v -> { Game.audio().play(Audio.LOCKED); act.toast(L.t(MainActivity.offerMessageKey(st))); });
+        b.setContentDescription(name + ", " + label);
+        r.addView(b);
+        return r;
+    }
+
+    @Override public void onStoreChanged() { if (tab == TAB_PREMIUM || tab == 2) render(false); }
 
     private void renderLooks() {
         Context c = getContext();

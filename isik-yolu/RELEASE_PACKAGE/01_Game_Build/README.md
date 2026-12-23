@@ -1,32 +1,47 @@
-# Derleme çıktıları — Prismway (Işık Yolu) 1.8.0 (versionCode 12)
+# Derleme çıktıları — Prismway (Işık Yolu) 1.9.0 (versionCode 13)
+
+**Paket adı (applicationId):** `com.magiclumossoftware.prismway` (23.12.2026'da `com.isikyolu.game` yerine).
+Play'e ilk yüklemeden sonra bu ad bir daha değiştirilemez.
 
 | Dosya | Boyut | SHA-256 | Durum |
 |---|---|---|---|
-| `APK/Prismway-IsikYolu-1.8.0-test.apk` | 2,86 MB (2.861.697 bayt) | `86408b9e3a85f4062a738e30aa9cbdbc33f95896fc3d76f5d14837a39c6fcd5f` | Test APK'sı. R8 ile küçültülmüş release derlemesi, **debug anahtarıyla** imzalı (APK Signature Scheme v2). Telefona doğrudan kurulabilir. |
-| `AAB/Prismway-IsikYolu-1.8.0-upload-signed-test-ads.aab` | 5,18 MB (5.184.427 bayt) | `7b0dcc09481c595554def94fe13dad321112110ea2069fa7d089f0a72adf6375` | **Play Console'a yüklenecek AAB.** Yükleme anahtarıyla imzalı (sertifika SHA-256 aşağıda). Reklamlar **test** kimlikleri: dahili/kapalı test için. İçerik (dex, manifest, kaynaklar) aşağıdaki debug AAB ile birebir aynı. |
-| `AAB/Prismway-IsikYolu-1.8.0-debug-signed.aab` | 5,18 MB (5.183.599 bayt) | `239e0248f005b8c73e9d492c1acc8d572ff08324033719a744757d29d1c8de44` | Play biçiminde paket, ama **debug anahtarıyla imzalı**. **Play Console'a yüklenmemeli.** |
+| `APK/Prismway-IsikYolu-1.9.0-test.apk` | 3,02 MB (3.017.560 bayt) | `698c967edaefeece5ddcb3e0f9096baba0e14b0e6eac0f9e5bc88d387dd85ca9` | Test APK'sı. R8 ile küçültülmüş release derlemesi, **debug anahtarıyla** imzalı. Telefona doğrudan kurulabilir. Satın alma, Play'den kurulmadığı için bu APK'da çalışmaz ("Satın alma şu an kullanılamıyor"). |
+| `AAB/Prismway-IsikYolu-1.9.0-upload-signed-test-ads.aab` | 5,55 MB (5.549.223 bayt) | `c162f1e02e85e8835c5f3d0b115eeda484759dd124f48f081b0cd379de8df3c8` | **Play Console'a yüklenecek AAB.** Yeni yükleme anahtarıyla imzalı (sertifika aşağıda). Reklamlar **test** kimlikleri: dahili/kapalı test için. |
+| `AAB/Prismway-IsikYolu-1.9.0-debug-signed.aab` | 5,55 MB (5.548.384 bayt) | `ab31926475ef1a7edae02ac6c1d83b4f9bfa4d4698d1f1fbca0bcb15f47cd974` | Play biçiminde paket, ama **debug anahtarıyla imzalı**. **Play Console'a yüklenmemeli.** |
 
-## Doğrulananlar
+## Doğrulananlar (23.12.2026)
 
-- **Kimlik:** `apksigner verify` başarılı. Paket `com.isikyolu.game`. targetSdk 36, minSdk 26.
-- **16 KB:** yerel (.so) kütüphane yok. `zipalign -c -P 16 -v 4` → "Verification succesful".
-- **Dil ve ad:** APK'da yalnızca 6 oyun dili var. Uygulama adı Türkçe telefonda "Işık Yolu", diğerlerinde "Prismway".
+- **Kimlik:** `aapt2 dump badging` → `package: name='com.magiclumossoftware.prismway' versionCode='13'
+  versionName='1.9.0'`, targetSdk 36, minSdk 26. `apksigner verify` ve `jarsigner -verify` başarılı.
+- **İzinler** (`aapt2 dump permissions`): VIBRATE, INTERNET, ACCESS_NETWORK_STATE, AD_ID, ACCESS_ADSERVICES_AD_ID /
+  ATTRIBUTION / TOPICS, **com.android.vending.BILLING** (yeni, Faturalandırma Kitaplığı), WAKE_LOCK,
+  FOREGROUND_SERVICE ve androidx'in iç izni. Konum, kişiler, depolama gibi izin yok.
+- **16 KB:** yerel (.so) kütüphane yok. `zipalign -c -P 16 4` başarılı.
+- **Uygulama içi satın alma:** Google Play Faturalandırma Kitaplığı 9.2.1. Ürün kimlikleri `remove_ads` (tüketilmeyen)
+  ve `lives_refill` (tüketilebilir). Ürünler Play Console'da oluşturulmadan oyunda fiyat görünmez.
 - **Reklam kimlikleri:** test kimlikleri (Google'ın resmî test reklam birimleri). Gerçek kimlikler verilmedi.
-- **Gizlilik adresi:** derlemede `https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/`; Ayarlar > Gizlilik
-  Politikası > "Web'de Aç" seçili dilin sayfasını açar (15.12.2026 derlemesi).
+- **Gizlilik adresi:** `https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/` (satın alma bölümüyle güncellendi,
+  23.12.2026'da 7 sayfa da HTTP 200).
+- **Testler:** 169 test, 0 hata, 4 atlandı (`./gradlew :engine:test :app:testDebugUnitTest`).
 
-## Yükleme anahtarı
+## Yükleme anahtarı (yeni paket için yeni anahtar)
 
-16.12.2026'da oluşturuldu (PKCS12, RSA 4096, takma ad `upload`, geçerlilik 2054'e kadar).
-Sertifika SHA-256: `D2:CA:4F:6B:AC:E1:6F:F6:1C:E5:FB:56:4D:3A:67:2E:00:9B:4D:1F:B6:20:BB:24:80:46:0A:27:17:FA:31:AA`.
+23.12.2026'da oluşturuldu: PKCS12, RSA 4096, takma ad `upload`, `CN=Magic Lumos Software, O=Magic Lumos Software,
+C=TR`, geçerlilik 10.05.2054'e kadar.
+- Sertifika SHA-256: `9A:93:06:9C:89:3E:34:21:7B:5C:E3:44:DC:01:12:4E:FF:7A:15:A6:F0:D0:F7:A7:36:DF:60:F8:7C:66:E1:7B`
+- Sertifika SHA-1: `13:E8:D7:FA:D7:0C:E5:D8:25:ED:72:B6:04:5F:B4:F4:59:89:EC:89`
 
 **Anahtar ve şifresi bu depoda ve bu klasörde yoktur.** Yalnızca sahibine verilen teslim zipinde
-(`Prismway_PlayConsole_1.8.0.zip` › `02_IMZA_ANAHTARI_GIZLI/`) bulunur. Sonraki sürümleri (ör. gerçek AdMob
-kimlikleriyle versionCode 13) aynı anahtarla imzala:
+(`Prismway_PlayConsole_1.9.0.zip` › `02_IMZA_ANAHTARI_GIZLI/`) bulunur.
+
+1.8.0'ın `com.isikyolu.game` için oluşturulan eski anahtarı bu yeni paket için kullanılmaz. Play Console'da yeni
+paket adı **yeni bir uygulama** olarak oluşturulur; ilk AAB'yi yüklediğinde bu yükleme anahtarı kaydolur.
+
+Sonraki sürümleri aynı anahtarla imzala (adımlar `Prismway_Guncelleme_Rehberi.docx` içinde):
 
 ```
 # 1) ~/.gradle/gradle.properties (proje klasörüne değil)
-uploadStoreFile=/home/<kullanıcı>/prismway-upload.jks
+uploadStoreFile=/home/<kullanıcı>/magiclumos-prismway-upload.jks
 uploadStorePassword=<şifre>
 uploadKeyAlias=upload
 uploadKeyPassword=<şifre>
@@ -34,9 +49,10 @@ admobAppId=ca-app-pub-…~…        # gerçek AdMob kimlikleri (dördü birlikt
 admobBanner=ca-app-pub-…/…
 admobInterstitial=ca-app-pub-…/…
 admobRewarded=ca-app-pub-…/…
-# privacyPolicyUrl gerekmez: varsayılan https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/
+# isteğe bağlı: playLicenseKey=<Play Console › Para kazanma kurulumu › Lisanslama'daki Base64 anahtar>
 
-# 2) derle
+# 2) app/build.gradle içinde versionCode'u 1 artır (13 → 14 …), versionName'i değiştir
+# 3) derle
 ./gradlew :app:bundleRelease
 # → app/build/outputs/bundle/release/app-release.aab
 ```

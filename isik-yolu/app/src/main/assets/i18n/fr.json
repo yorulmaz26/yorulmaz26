@@ -458,6 +458,7 @@
   "market.tab.boosts": "Boosters",
   "market.tab.deals": "Offres",
   "market.tab.earn": "Comment gagner",
+  "market.tab.premium": "Premium",
   "market.tab.lives": "Vies",
   "market.tab.looks": "Apparences",
   "market.title": "Boutique",
@@ -513,6 +514,7 @@
   "privacy.intro": "{0} est un jeu de réflexion. Le jeu lui-même ne te demande pas de créer de compte, ne demande aucune donnée personnelle et ne nous envoie aucune donnée. Ta progression, tes paramètres, tes vies et les objets du jeu que tu achètes sont stockés sur ton appareil. Si la sauvegarde Android est activée, ces données peuvent aussi être incluses dans la sauvegarde de ton propre compte Google et restaurées sur un nouvel appareil ; nous n’avons pas accès à cette sauvegarde.",
   "privacy.open_web": "Ouvrir dans le navigateur",
   "privacy.rewarded": "Les vidéos récompensées sont facultatives. Le jeu est entièrement jouable sans connexion Internet.",
+  "privacy.purchases": "Achats : la version sans publicité et la recharge de vies sont facultatives et s'achètent avec de l'argent réel via Google Play. Le paiement est traité par Google ; les informations de paiement comme ta carte ne parviennent jamais au jeu ni à nous. Le jeu enregistre l'état de tes achats sur ton appareil et le vérifie auprès de Google Play. Google Play nous fournit des rapports de commandes et de ventes (par ex. numéro de commande, article, montant, date, modèle d'appareil, pays et, dans certains cas, ville et code postal) ; nous les utilisons uniquement pour les ventes, les remboursements et nos obligations légales. Réinitialiser ta progression ne supprime pas la version sans publicité.",
   "privacy.title": "Politique de confidentialité",
   "settings.about_achievements": {
     "one": "{0} succès",
@@ -523,6 +525,7 @@
     "other": "{0} niveaux"
   },
   "settings.about_local": "Ta progression est enregistrée sur ton appareil (et dans ta sauvegarde Android, si elle est activée).",
+  "settings.about_no_ads": "Version sans publicité active : ni bannières ni publicités entre les niveaux.",
   "settings.about_offline": "Tu peux jouer hors ligne. Quand tu es en ligne, des publicités sont affichées via Google AdMob ; regarder des vidéos est facultatif.",
   "settings.about_summary": "{0} · {1} · {2} · puzzles du jour",
   "settings.about_test_ads": "(Cette version affiche des publicités de test Google.)",
@@ -586,5 +589,49 @@
   "world.4.name": "Atelier des étoiles",
   "world.5.intro": "L’épreuve finale : les trajets les plus longs et un maximum de leurres. Pour les vrais Maîtres de la lumière.",
   "world.5.level": "Légende",
-  "world.5.name": "Temple de lumière"
+  "world.5.name": "Temple de lumière",
+  "iap.note": "Ces articles s'achètent avec de l'argent réel via Google Play. Tes informations de paiement (par ex. ta carte) ne parviennent jamais au jeu ni à nous.",
+  "iap.unavailable_body": "Les achats ne sont pas disponibles pour le moment. Vérifie que le jeu a été installé depuis Google Play, que tu es connecté au Play Store et que tu as accès à Internet.",
+  "iap.remove_ads_name": "Version sans publicité",
+  "iap.remove_ads_desc": "Supprime définitivement les bannières et les publicités entre les niveaux. Les vidéos récompensées facultatives restent disponibles si tu le souhaites.",
+  "iap.refill_name": "Pack recharge de vies",
+  "iap.refill_desc": {
+    "one": "Recharge immédiatement toutes tes vies ({0} vie).",
+    "other": "Recharge immédiatement toutes tes vies ({0} vies)."
+  },
+  "iap.bank_info": {
+    "one": "Recharge gardée : {0} (utilisée automatiquement quand tu n'as plus de vies)",
+    "other": "Recharges gardées : {0} (utilisées automatiquement quand tu n'as plus de vies)"
+  },
+  "iap.owned": "Acheté",
+  "iap.pending": "En attente",
+  "iap.full": "Vies pleines",
+  "iap.loading_short": "Chargement…",
+  "iap.unavailable": "Indisponible",
+  "iap.restore": "Restaurer les achats",
+  "iap.restoring": "Synchronisation avec Google Play…",
+  "iap.legal": "Les paiements sont traités par Google Play et soumis aux conditions de Google Play. La version sans publicité est liée à ton compte Google : sur un autre appareil avec le même compte, utilise « Restaurer les achats » pour la récupérer.",
+  "iap.refill_button": "Recharger les vies · {0}",
+  "iap.owned_toast": "Tu possèdes déjà cet article.",
+  "iap.pending_title": "Paiement en attente",
+  "iap.pending_body": "L'article sera ajouté automatiquement une fois le paiement terminé.",
+  "iap.loading": "Les prix se chargent depuis Google Play. Réessaie dans un instant.",
+  "iap.unavailable_toast": "Les achats ne sont pas disponibles pour le moment.",
+  "iap.ads_removed_title": "Version sans publicité active",
+  "iap.ads_removed_body": "Merci ! Les bannières et les publicités entre les niveaux ne seront plus affichées.",
+  "iap.refilled_title": "Vies rechargées",
+  "iap.refilled_body": {
+    "one": "Ta {0} vie est prête. Amuse-toi bien !",
+    "other": "Tes {0} vies sont prêtes. Amuse-toi bien !"
+  },
+  "iap.banked_title": "Recharge gardée",
+  "iap.banked_body": "Tes vies étaient déjà pleines : la recharge a été gardée et sera utilisée automatiquement quand tu n'auras plus de vies.",
+  "iap.bank_used": "Une recharge de vies gardée a été utilisée.",
+  "iap.canceled": "Achat annulé.",
+  "iap.already_owned": "Tu possèdes déjà cet article ; tes achats ont été restaurés.",
+  "iap.network": "Impossible de se connecter à Google Play. Vérifie ta connexion Internet et réessaie.",
+  "iap.error": "L'achat n'a pas pu être finalisé. Réessaie plus tard.",
+  "iap.restore_ads": "Version sans publicité active.",
+  "iap.restore_none": "Aucun achat à restaurer n'a été trouvé.",
+  "iap.remove_ads_button": "Supprimer les pubs"
 }

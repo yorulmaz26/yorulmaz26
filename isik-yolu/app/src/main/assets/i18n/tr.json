@@ -458,6 +458,7 @@
   "market.tab.boosts": "Güçlendiriciler",
   "market.tab.deals": "Teklifler",
   "market.tab.earn": "Nasıl Kazanılır",
+  "market.tab.premium": "Premium",
   "market.tab.lives": "Canlar",
   "market.tab.looks": "Görünüm",
   "market.title": "Market",
@@ -513,6 +514,7 @@
   "privacy.intro": "{0} bir bulmaca oyunudur. Oyunun kendisi hesap açtırmaz, kişisel veri istemez ve bize veri göndermez. İlerlemen, ayarların, canların ve satın aldığın oyun içi ürünler cihazında saklanır. Cihazında Android yedeklemesi açıksa bu veriler kendi Google hesabındaki yedeğe de girebilir ve yeni cihaza geri yüklenebilir; bizim bu yedeğe erişimimiz yoktur.",
   "privacy.open_web": "Web'de Aç",
   "privacy.rewarded": "Ödüllü videolar isteğe bağlıdır. Oyun internet olmadan da tamamen oynanır.",
+  "privacy.purchases": "Satın almalar: Reklamsız sürüm ve can doldurma isteğe bağlıdır ve Google Play üzerinden gerçek parayla satın alınır. Ödemeyi Google işler; kart gibi ödeme bilgilerin oyuna ve bize ulaşmaz. Oyun satın alma durumunu cihazında saklar ve Google Play'den doğrular. Google Play bize sipariş ve satış raporları sunar (ör. sipariş numarası, ürün, tutar, tarih, cihaz modeli, ülke; bazı durumlarda şehir ve posta kodu); bunları yalnızca satış, iade ve yasal yükümlülükler için kullanırız. İlerlemeyi sıfırlamak reklamsız sürümü silmez.",
   "privacy.title": "Gizlilik Politikası",
   "settings.about_achievements": {
     "one": "{0} başarı",
@@ -523,6 +525,7 @@
     "other": "{0} bölüm"
   },
   "settings.about_local": "İlerlemen cihazına kaydedilir (Android yedeklemesi açıksa yedeğe de girer).",
+  "settings.about_no_ads": "Reklamsız sürüm etkin: banner ve bölüm arası reklamlar gösterilmez.",
   "settings.about_offline": "Oyun çevrimdışı oynanır. İnternet varken reklamlar Google AdMob ile gösterilir; video izlemek isteğe bağlıdır.",
   "settings.about_summary": "{0} · {1} · {2} · günlük bulmaca",
   "settings.about_test_ads": "(Bu derleme Google test reklamlarını gösterir.)",
@@ -586,5 +589,49 @@
   "world.4.name": "Yıldız Atölyesi",
   "world.5.intro": "Son sınav: en uzun yollar, en çok yanıltıcı nesne. Gerçek Işık Ustaları için.",
   "world.5.level": "Efsane",
-  "world.5.name": "Işık Tapınağı"
+  "world.5.name": "Işık Tapınağı",
+  "iap.note": "Bu ürünler gerçek parayla Google Play üzerinden satın alınır. Ödeme bilgilerin (ör. kart bilgileri) oyuna ve bize ulaşmaz.",
+  "iap.unavailable_body": "Satın alma şu an kullanılamıyor. Oyunun Google Play'den yüklendiğinden, Play Store'da oturum açık olduğundan ve internete bağlı olduğundan emin ol.",
+  "iap.remove_ads_name": "Reklamsız Sürüm",
+  "iap.remove_ads_desc": "Banner ve bölüm arası reklamları kalıcı olarak kaldırır. İsteğe bağlı ödüllü videolar istersen kullanılmaya devam eder.",
+  "iap.refill_name": "Can Doldurma Paketi",
+  "iap.refill_desc": {
+    "one": "Bütün canlarını hemen doldurur ({0} can).",
+    "other": "Bütün canlarını hemen doldurur ({0} can)."
+  },
+  "iap.bank_info": {
+    "one": "Saklanan doldurma: {0} (canların bitince kendiliğinden kullanılır)",
+    "other": "Saklanan doldurma: {0} (canların bitince kendiliğinden kullanılır)"
+  },
+  "iap.owned": "Sahipsin",
+  "iap.pending": "Bekliyor",
+  "iap.full": "Canlar dolu",
+  "iap.loading_short": "Yükleniyor…",
+  "iap.unavailable": "Kullanılamıyor",
+  "iap.restore": "Satın Alımları Geri Yükle",
+  "iap.restoring": "Google Play ile eşitleniyor…",
+  "iap.legal": "Ödemeler Google Play tarafından işlenir ve Google Play koşullarına tabidir. Reklamsız sürüm Google hesabına bağlıdır: aynı hesapla başka bir cihazda “Satın Alımları Geri Yükle” ile geri gelir.",
+  "iap.refill_button": "Canları doldur · {0}",
+  "iap.owned_toast": "Bu ürüne zaten sahipsin.",
+  "iap.pending_title": "Ödeme bekleniyor",
+  "iap.pending_body": "Ödeme tamamlanınca ürün otomatik olarak eklenecek.",
+  "iap.loading": "Fiyatlar Google Play'den yükleniyor, birazdan tekrar dene.",
+  "iap.unavailable_toast": "Satın alma şu an kullanılamıyor.",
+  "iap.ads_removed_title": "Reklamsız sürüm etkin",
+  "iap.ads_removed_body": "Teşekkürler! Banner ve bölüm arası reklamlar artık gösterilmeyecek.",
+  "iap.refilled_title": "Canlar dolduruldu",
+  "iap.refilled_body": {
+    "one": "{0} canın hazır. İyi oyunlar!",
+    "other": "{0} canın hazır. İyi oyunlar!"
+  },
+  "iap.banked_title": "Can doldurma saklandı",
+  "iap.banked_body": "Canların zaten doluydu; doldurma saklandı ve canların bitince kendiliğinden kullanılacak.",
+  "iap.bank_used": "Saklanan can doldurma kullanıldı.",
+  "iap.canceled": "Satın alma iptal edildi.",
+  "iap.already_owned": "Bu ürüne zaten sahipsin; satın alımların geri yüklendi.",
+  "iap.network": "Google Play'e bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.",
+  "iap.error": "Satın alma tamamlanamadı. Lütfen daha sonra tekrar dene.",
+  "iap.restore_ads": "Reklamsız sürüm etkin.",
+  "iap.restore_none": "Geri yüklenecek bir satın alma bulunamadı.",
+  "iap.remove_ads_button": "Reklamları Kaldır"
 }

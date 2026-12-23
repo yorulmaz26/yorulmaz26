@@ -14,6 +14,6 @@ Gira los espejos y lleva el rayo hasta cada objetivo. Descompón la luz blanca e
 Cómo jugar
 La luz sale de la fuente y avanza en línea recta. Toca los espejos con anillo turquesa para girarlos y guiar el rayo hasta todos los objetivos. Cada nivel tiene un número limitado de movimientos; tu primer movimiento en un nivel cuesta 1 vida, y la recuperas al completarlo. Las vidas se recargan solas, 1 cada 20 minutos. El puzle diario nunca cuesta vidas.
 
-El juego es gratuito y contiene anuncios. No hay compras dentro de la aplicación: todo lo que hay en la tienda se compra con cristales que ganas jugando.
+El juego es gratuito y contiene anuncios. Los artículos de la tienda se compran con cristales que ganas jugando. Si quieres, a través de Google Play puedes comprar la versión sin anuncios, que elimina los anuncios, y el paquete de recarga de vidas, que recarga tus vidas al instante; ambos son opcionales.
 
 Ideal para un descanso rápido o para pasar un buen rato pensando. ¡Guía la luz y resuelve el puzle!

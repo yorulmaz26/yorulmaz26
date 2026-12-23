@@ -1,4 +1,4 @@
-# Build Raporu — Işık Yolu 1.7.1
+# Build Raporu — Işık Yolu (Prismway) 1.9.0 (aşağıda önceki sürümler)
 
 Tarih: 22 Kasım 2026 · Ortam: Linux bulut kapsayıcısı (4 çekirdek), OpenJDK 21, Gradle 8.14.3
 
@@ -11,11 +11,24 @@ Tarih: 22 Kasım 2026 · Ortam: Linux bulut kapsayıcısı (4 çekirdek), OpenJD
 | minSdk | 26 (Android 8.0) |
 | Build tools | 35.0.0 |
 | Java kaynak/hedef | 17 |
-| Bağımlılıklar (uygulama) | `:engine` modülü, Google Mobile Ads 25.5.0, Google UMP 4.0.0 (reklam ve izin) |
+| Bağımlılıklar (uygulama) | `:engine` modülü, Google Mobile Ads 25.5.0, Google UMP 4.0.0 (reklam ve izin), Google Play Billing 9.2.1 (1.9.0) |
 | Test bağımlılıkları | JUnit 4.13.2, Robolectric 4.14.1 |
 
 Unity bu ortamda kurulu değildi. Talimatın son satırındaki "Android Studio Java" isteğine göre proje
 yerel Android (Java) olarak kuruldu. Android SDK, command-line tools ile `/opt/android-sdk` altına kuruldu.
+
+## 1.9.0 değişiklikleri (23.12.2026: uygulama içi satın alma)
+
+- **Sürüm:** versionCode 13, versionName 1.9.0. **applicationId `com.magiclumossoftware.prismway`** (namespace ve Java
+  paketleri `com.isikyolu.game` olarak kaldı).
+- **Bağımlılık:** `com.android.billingclient:billing:9.2.1` (v9 için son tarih 31.08.2028).
+- **Kod:** `app/.../billing/` — `BillingProvider` (arayüz), `PlayBilling` (gerçek), `NoBilling` (Robolectric),
+  `Shop` (hak yönetimi; imzalı `isik_yolu_magaza.xml`), `PurchaseVerifier` (isteğe bağlı `playLicenseKey`).
+- **Arayüz:** Market › Premium sekmesi, can kalmadı penceresinde doldurma düğmesi, Ayarlar'da "Reklamları Kaldır" ve
+  "Satın Alımları Geri Yükle". Reklamsız sürümde banner ve geçiş reklamı yüklenmez.
+- **Yerelleştirme:** 38 yeni anahtar (her dilde 503).
+- **Testler:** `ShopTest` (9), `PurchaseUiTest` (5); toplam 169, 0 hata, 4 atlandı.
+- **Boyut:** test APK'sı 3,02 MB, AAB 5,55 MB.
 
 ## 1.8.0 değişiklikleri (küresel yayın hazırlığı)
 

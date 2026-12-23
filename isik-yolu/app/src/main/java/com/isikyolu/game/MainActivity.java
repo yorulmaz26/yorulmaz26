@@ -30,8 +30,11 @@ public final class MainActivity extends Activity {
     private View barTop, barBottom;
     private Screen current;
     private View banner;
-    private boolean bannerLoaded, adsStarted, bannerRunning, resumed;
+    private boolean bannerLoaded, adsStarted, bannerRunning, resumed, firstResume = true;
     private int bannerWidthDp;
+    /** Açık "can kalmadı" penceresi (can doldurma satın alınınca kapanıp bölüm açılır). */
+    private com.isikyolu.game.ui.Overlay noLivesOverlay;
+    private int noLivesRetry;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -67,6 +70,9 @@ public final class MainActivity extends Activity {
         if (android.os.Build.VERSION.SDK_INT >= 33) // tahmine dayalı geri hareketi (Android 13+; 16'da zorunlu)
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
         show(new com.isikyolu.game.screens.StudioIntroScreen(this), true);
+        // Google Play satın almaları: bekleyen/tamamlanmış satın almalar açılışta işlenir (görünümler kurulduktan sonra)
+        com.isikyolu.game.billing.Shop.setUi(shopUi);
+        com.isikyolu.game.billing.Shop.start(this);
     }
 
     public FrameLayout overlayLayer() { return root; }
@@ -171,6 +177,7 @@ public final class MainActivity extends Activity {
         com.isikyolu.game.ads.AdProvider ads = com.isikyolu.game.ads.Ads.get();
         ads.setOnAvailabilityChanged(() -> { if (current != null) current.onAdsChanged(); });
         ads.start(this);
+        ads.setInterstitialsWanted(!com.isikyolu.game.billing.Shop.adsRemoved());
         createBanner();
         // döndürme, katlama, bölünmüş ekran: banner yuvanın gerçek genişliğine göre yeniden kurulur
         root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
@@ -186,6 +193,7 @@ public final class MainActivity extends Activity {
     }
 
     private void createBanner() {
+        if (com.isikyolu.game.billing.Shop.adsRemoved()) return; // reklamsız sürüm: banner hiç istenmez
         bannerWidthDp = slotWidthDp();
         bannerLoaded = false;
         banner = com.isikyolu.game.ads.Ads.get().createBanner(this, bannerWidthDp,
@@ -216,7 +224,7 @@ public final class MainActivity extends Activity {
      */
     private void updateBanner() {
         boolean show = banner != null && bannerLoaded && current != null && current.wantsBanner()
-                && com.isikyolu.engine.AdPolicy.bannersAllowed(Game.progress());
+                && com.isikyolu.engine.AdPolicy.bannersAllowed(Game.progress()) && !com.isikyolu.game.billing.Shop.adsRemoved();
         boolean covered = show && hasOverlay();
         bannerHost.setVisibility(!show ? View.GONE : covered ? View.INVISIBLE : View.VISIBLE);
         setBannerRunning(show && !covered && resumed);
@@ -254,7 +262,7 @@ public final class MainActivity extends Activity {
         com.isikyolu.engine.Progress p = Game.progress();
         long now = Game.trustedNow();
         com.isikyolu.game.ads.AdProvider ads = com.isikyolu.game.ads.Ads.get();
-        if (com.isikyolu.engine.AdPolicy.interstitialDue(p, levelId, now) && ads.interstitialReady()) {
+        if (!com.isikyolu.game.billing.Shop.adsRemoved() && com.isikyolu.engine.AdPolicy.interstitialDue(p, levelId, now) && ads.interstitialReady()) {
             // sayaç yalnızca reklam gerçekten ekrana gelince ilerler
             ads.showInterstitial(this, () -> { com.isikyolu.engine.AdPolicy.onInterstitialShown(Game.progress(), Game.trustedNow()); Game.save(); }, next);
         } else next.run();
@@ -327,6 +335,12 @@ public final class MainActivity extends Activity {
 
     /** Can kalmadı penceresi; retryLevel > 0 ise can alınınca o bölüm açılır. Aynı anda tek pencere. */
     public void showNoLives(int retryLevel) {
+        // daha önce canlar doluyken alınmış (saklanan) bir doldurma varsa pencere yerine o kullanılır
+        if (com.isikyolu.game.billing.Shop.useBankedRefill()) {
+            toast(com.isikyolu.game.i18n.L.t("iap.bank_used"));
+            if (retryLevel > 0) goLevel(retryLevel);
+            return;
+        }
         if (hasOverlay()) return;
         com.isikyolu.game.ui.Overlay o = new com.isikyolu.game.ui.Overlay(this);
         FrameLayout ic = new FrameLayout(this);
@@ -366,13 +380,108 @@ public final class MainActivity extends Activity {
             checkAchievements();
             if (retryLevel > 0) goLevel(retryLevel);
         });
+        // gerçek parayla (Google Play) bütün canları doldur: fiyat Play'den gelir, yoksa düğme gösterilmez
+        if (com.isikyolu.game.billing.Shop.offer(com.isikyolu.game.billing.BillingProvider.LIVES_REFILL) == com.isikyolu.game.billing.Shop.Offer.BUY)
+            o.button(com.isikyolu.game.i18n.L.t("iap.refill_button", com.isikyolu.game.billing.Shop.price(com.isikyolu.game.billing.BillingProvider.LIVES_REFILL)),
+                    Ui.PRIMARY, com.isikyolu.game.ui.Icon.HEART, v -> buyProduct(com.isikyolu.game.billing.BillingProvider.LIVES_REFILL));
         o.button(com.isikyolu.game.i18n.L.t("lives.dialog_shop"), Ui.PURPLE, com.isikyolu.game.ui.Icon.BAG, v -> { o.dismiss(); goMarket(2); });
         o.button(com.isikyolu.game.i18n.L.t("lives.dialog_daily"), Ui.SECONDARY, com.isikyolu.game.ui.Icon.CALENDAR, v -> { o.dismiss(); goDaily(); });
         o.button(com.isikyolu.game.i18n.L.t("common.ok"), Ui.SECONDARY, -1, v -> o.dismiss());
-        o.setOnDismiss(() -> body.removeCallbacks(tick[0]));
+        o.setOnDismiss(() -> { body.removeCallbacks(tick[0]); if (noLivesOverlay == o) noLivesOverlay = null; });
+        noLivesOverlay = o;
+        noLivesRetry = retryLevel;
         o.show(overlayLayer());
         Game.audio().play(Audio.LOCKED);
     }
+
+    // ---------- Google Play satın almaları ----------
+
+    /** Gerçek parayla satın alma penceresini açar; ürün şu an alınamıyorsa nedenini söyler. */
+    public void buyProduct(String productId) {
+        com.isikyolu.game.billing.Shop.Offer s = com.isikyolu.game.billing.Shop.offer(productId);
+        if (s == com.isikyolu.game.billing.Shop.Offer.BUY && com.isikyolu.game.billing.Shop.buy(this, productId)) return;
+        Game.audio().play(Audio.LOCKED);
+        toast(com.isikyolu.game.i18n.L.t(offerMessageKey(s)));
+    }
+
+    /** Satın alınamayan ürün için kısa açıklama anahtarı. */
+    public static String offerMessageKey(com.isikyolu.game.billing.Shop.Offer s) {
+        switch (s) {
+            case OWNED: return "iap.owned_toast";
+            case PENDING: return "iap.pending_body";
+            case LIVES_FULL: return "ads.lives_already_full";
+            case LOADING: return "iap.loading";
+            default: return "iap.unavailable_toast";
+        }
+    }
+
+    /** Reklamsız sürüm durumunu reklamlara uygular (banner kaldırılır ya da yeniden kurulur). */
+    private void applyAdsState() {
+        boolean removed = com.isikyolu.game.billing.Shop.adsRemoved();
+        if (adsStarted) {
+            com.isikyolu.game.ads.Ads.get().setInterstitialsWanted(!removed);
+            if (removed && banner != null) {
+                bannerHost.removeView(banner);
+                com.isikyolu.game.ads.Ads.get().destroyBanner(banner);
+                banner = null;
+                bannerLoaded = false;
+                bannerRunning = false;
+            } else if (!removed && banner == null) createBanner();
+        }
+        updateBanner();
+    }
+
+    private final com.isikyolu.game.billing.Shop.Ui shopUi = new com.isikyolu.game.billing.Shop.Ui() {
+        @Override public void onShopChanged() {
+            if (isDestroyed() || bannerHost == null) return;
+            applyAdsState();
+            if (current != null) current.onStoreChanged();
+        }
+
+        @Override public void onAdsRemoved() {
+            if (isDestroyed()) return;
+            Game.audio().play(Audio.ACHIEVE);
+            banner(com.isikyolu.game.ui.Icon.STAR, com.isikyolu.game.i18n.L.t("iap.ads_removed_title"), com.isikyolu.game.i18n.L.t("iap.ads_removed_body"));
+        }
+
+        @Override public void onLivesRefilled() {
+            if (isDestroyed()) return;
+            Game.audio().play(Audio.ACHIEVE);
+            banner(com.isikyolu.game.ui.Icon.HEART, com.isikyolu.game.i18n.L.t("iap.refilled_title"),
+                    com.isikyolu.game.i18n.L.n("iap.refilled_body", com.isikyolu.engine.Lives.MAX));
+            if (noLivesOverlay != null) { // can bekleyen bölüm hemen açılır
+                int retry = noLivesRetry;
+                noLivesOverlay.dismiss();
+                if (retry > 0) goLevel(retry);
+            }
+        }
+
+        @Override public void onRefillBanked() {
+            if (isDestroyed()) return;
+            banner(com.isikyolu.game.ui.Icon.HEART, com.isikyolu.game.i18n.L.t("iap.banked_title"), com.isikyolu.game.i18n.L.t("iap.banked_body"));
+        }
+
+        @Override public void onPending() {
+            if (isDestroyed()) return;
+            banner(com.isikyolu.game.ui.Icon.BAG, com.isikyolu.game.i18n.L.t("iap.pending_title"), com.isikyolu.game.i18n.L.t("iap.pending_body"));
+        }
+
+        @Override public void onFlowResult(com.isikyolu.game.billing.BillingProvider.Result r) {
+            if (isDestroyed()) return;
+            switch (r) {
+                case CANCELED: toast(com.isikyolu.game.i18n.L.t("iap.canceled")); break;
+                case ALREADY_OWNED: toast(com.isikyolu.game.i18n.L.t("iap.already_owned")); break;
+                case UNAVAILABLE: toast(com.isikyolu.game.i18n.L.t("iap.unavailable_toast")); break;
+                case NETWORK: toast(com.isikyolu.game.i18n.L.t("iap.network")); break;
+                default: toast(com.isikyolu.game.i18n.L.t("iap.error"));
+            }
+        }
+
+        @Override public void onRestoreFinished(boolean adsRemoved) {
+            if (isDestroyed()) return;
+            toast(com.isikyolu.game.i18n.L.t(adsRemoved ? "iap.restore_ads" : "iap.restore_none"));
+        }
+    };
     public void goDailyGame(Level level, int epochDay) { show(new GameScreen(this, level, epochDay), true); }
     public void goDaily() { show(new DailyScreen(this), true); }
     public void goAchievements() { show(new AchievementsScreen(this), true); }
@@ -467,6 +576,9 @@ public final class MainActivity extends Activity {
         Game.audio().onResume();
         updateBanner();
         retryAds();
+        // Google'ın önerisi: öne gelişte satın almalar yeniden sorgulanır (ilk açılışta Shop.start sorguladı)
+        if (!firstResume) com.isikyolu.game.billing.Shop.refresh();
+        firstResume = false;
         if (current != null) current.onAppResume();
     }
 
@@ -488,6 +600,7 @@ public final class MainActivity extends Activity {
         com.isikyolu.game.i18n.L.removeListener(languageListener);
         com.isikyolu.game.ads.Ads.get().setOnAvailabilityChanged(null); // eski etkinlik tutulmasın
         com.isikyolu.game.ads.Ads.get().destroyBanner(banner);
+        if (com.isikyolu.game.billing.Shop.ui() == shopUi) com.isikyolu.game.billing.Shop.setUi(null);
         super.onDestroy();
         if (isFinishing()) Game.audio().release();
     }

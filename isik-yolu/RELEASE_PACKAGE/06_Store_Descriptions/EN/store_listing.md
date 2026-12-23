@@ -7,7 +7,7 @@ Dil / language: `en`
 | title | 20 | 30 |
 | title_alt_aso | 27 | 30 |
 | short_description | 70 | 80 |
-| long_description | 1341 | 4000 |
+| long_description | 1473 | 4000 |
 
 ## Title
 Prismway – Işık Yolu
@@ -39,7 +39,7 @@ Rotate mirrors and send the beam to every target. Split white light into colors 
 How to play
 Light leaves the source and travels in a straight line. Tap the mirrors with turquoise rings to rotate them and guide the beam to all targets. Each level has a limited number of moves; your first move in a level uses 1 life, and you get it back when you finish. Lives refill on their own, 1 every 20 minutes. The daily puzzle never costs a life.
 
-The game is free to play and contains ads. There are no in-app purchases: everything in the shop is bought with crystals you earn by playing.
+The game is free to play and contains ads. Items in the shop are bought with crystals you earn by playing. If you like, you can buy the Ad-Free Version, which removes ads, and the Life Refill Pack, which refills your lives instantly, through Google Play; both are optional.
 
 Perfect for a quick break or a long thinking session. Guide the light and solve the puzzle!
 
@@ -74,6 +74,7 @@ Prismway (Işık Yolu) is here!
 • Daily puzzle and achievements
 • Available in 6 languages
 • Lives refill every 20 minutes
+• Optional: Ad-Free Version and Life Refill Pack
 
 ## Promo video title
 Prismway (Işık Yolu) – Gameplay Trailer

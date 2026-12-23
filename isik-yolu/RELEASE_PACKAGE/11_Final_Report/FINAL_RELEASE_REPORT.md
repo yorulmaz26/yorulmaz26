@@ -1,4 +1,25 @@
-# FINAL RELEASE REPORT — Prismway (Işık Yolu) 1.8.0
+# FINAL RELEASE REPORT — Prismway (Işık Yolu) 1.9.0
+
+> **23 Aralık 2026 güncellemesi (1.9.0, versionCode 13):**
+> - **Paket adı** kullanıcının isteğiyle `com.magiclumossoftware.prismway` oldu. Play'de yeni uygulama olarak
+>   oluşturulur. Bu yeni paket için **yeni yükleme anahtarı** oluşturuldu (sertifika SHA-256
+>   `9A:93:06:9C:89:3E:34:21:7B:5C:E3:44:DC:01:12:4E:FF:7A:15:A6:F0:D0:F7:A7:36:DF:60:F8:7C:66:E1:7B`). Anahtar ve şifresi
+>   depoda yok, yalnızca `Prismway_PlayConsole_1.9.0.zip` içinde. 1.8.0'ın zipi ve eski anahtarı bu paket için
+>   geçersiz.
+> - **Uygulama içi satın almalar** (Google Play Faturalandırma Kitaplığı 9.2.1): `remove_ads` (Reklamsız Sürüm,
+>   tüketilmeyen: banner ve geçiş reklamları kalkar, ödüllü videolar isteğe bağlı kalır) ve `lives_refill` (Can
+>   Doldurma Paketi, tüketilebilir; canlar doluysa saklanır). Market'te yeni **Premium** sekmesi, can kalmadı
+>   penceresinde "Canları doldur" düğmesi, Ayarlar'da "Reklamları Kaldır" ve "Satın Alımları Geri Yükle". TEST EDİLDİ
+>   (sahte faturalandırmayla `ShopTest` 9, `PurchaseUiTest` 5); gerçek Play akışı MANUEL KONTROL GEREKLİ.
+> - **Gizlilik politikası** 6 dilde satın alma bölümüyle güncellendi ve yeniden yayımlandı (7 sayfa HTTP 200).
+>   Veri güvenliği (§5), içerik derecelendirmesi, mağaza metinleri ("satın alma yok" ifadeleri kaldırıldı, sürüm
+>   notları), Play gereksinimleri, test raporu, lisanslar güncellendi.
+> - **Testler:** 169 test, 0 hata, 4 atlandı. **Derlemeler:** `01_Game_Build/` (1.9.0 APK ve AAB'ler, SHA-256 değerleri
+>   README'de).
+> - **Güncelleme rehberi:** `11_Final_Report/Prismway_Guncelleme_Rehberi.docx` (Türkçe Word belgesi).
+>
+> Aşağıdaki bölümler 1.8.0 çalışmasını anlatır; paket adı, sürüm ve dosya adları için yukarıdaki güncel bilgiler
+> geçerlidir.
 
 **Geliştirici:** Magic Lumos Software
 **Rapor tarihi:** 28 Kasım 2026 (güncelleme: 15 Aralık 2026)
@@ -9,8 +30,8 @@ reklam sıklığı sayaçları. Oyun bu adresi varsayılan kullanıyor ("Web'de 
 APK ve AAB yeniden derlendi.
 **16 Aralık güncellemesi:** yükleme anahtarı oluşturuldu; Play'e yüklenecek AAB bu anahtarla imzalandı (test
 reklamlı, içerik test edilen derlemeyle aynı). Anahtar ve şifresi depoda yok, yalnızca sahibine verilen teslim zipinde.
-**Sürüm:** 1.8.0 (versionCode 12)
-**Paket adı:** `com.isikyolu.game` (değişmedi)
+**Sürüm:** 1.9.0 (versionCode 13) (bu raporun ana bölümleri 1.8.0 / 12 için yazıldı)
+**Paket adı:** `com.magiclumossoftware.prismway` (23.12.2026'ya kadar `com.isikyolu.game`)
 **Dal:** `ccr-015fd7c3-q10ggh`
 
 Durum etiketleri:
@@ -318,9 +339,9 @@ Bilinçli olarak değiştirilmeyenler:
 
 | Çıktı | Durum |
 |---|---|
-| `01_Game_Build/APK/Prismway-IsikYolu-1.8.0-test.apk`: imza doğrulandı, 16 KB hizalı, hedef API 36 | TEST EDİLDİ |
-| `01_Game_Build/AAB/Prismway-IsikYolu-1.8.0-debug-signed.aab` | TAMAMLANDI, ama Play'e yüklenmemeli |
-| Play'e yüklenecek AAB | TAMAMLANDI: `01_Game_Build/AAB/Prismway-IsikYolu-1.8.0-upload-signed-test-ads.aab` (yükleme anahtarıyla imzalı, `jarsigner` doğrulandı; test reklamlı). Anahtar depoda yok, yalnızca teslim zipinde. |
+| `01_Game_Build/APK/Prismway-IsikYolu-1.9.0-test.apk`: imza doğrulandı, 16 KB hizalı, hedef API 36, paket `com.magiclumossoftware.prismway` | TEST EDİLDİ (23.12.2026) |
+| `01_Game_Build/AAB/Prismway-IsikYolu-1.9.0-debug-signed.aab` | TAMAMLANDI, ama Play'e yüklenmemeli |
+| Play'e yüklenecek AAB | TAMAMLANDI: `01_Game_Build/AAB/Prismway-IsikYolu-1.9.0-upload-signed-test-ads.aab` (yeni yükleme anahtarıyla imzalı, `jarsigner` doğrulandı; test reklamlı). Anahtar depoda yok, yalnızca teslim zipinde. |
 | Emülatörde ya da cihazda çalıştırma | ERİŞİM GEREKLİ (bu ortamda yok). Robolectric ile gerçek çizimle 33 arayüz akışı çalıştırıldı. |
 | Gerçek AdMob kimlikleri | ERİŞİM GEREKLİ (test kimlikleriyle derlendi) |
 
@@ -438,6 +459,7 @@ Adım adım liste: `10_Release_Checklist/Release_Checklist.md`.
 
 **Paylaşılmayanlar ve yayımlananlar:**
 - İmza anahtarı, şifre ya da gizli API anahtarı bu depoda ve `RELEASE_PACKAGE` klasöründe yok. Yükleme anahtarı
-  yalnızca sahibine verilen teslim zipinde (`Prismway_PlayConsole_1.8.0.zip`).
-- Yayımlanan tek şey, sahibinin onayıyla, GitHub Pages'teki gizlilik politikası (15.12.2026). Play Console'a ya da
+  yalnızca sahibine verilen teslim zipinde (`Prismway_PlayConsole_1.9.0.zip`; 1.8.0 zipindeki eski anahtar yeni paket için geçersiz).
+- Yayımlanan tek şey, sahibinin onayıyla, GitHub Pages'teki gizlilik politikası (15.12.2026; satın alma bölümüyle
+  güncelleme 23.12.2026). Play Console'a ya da
   başka bir platforma hiçbir şey yüklenmedi.

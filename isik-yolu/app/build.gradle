@@ -26,17 +26,24 @@ if (uploadKeyGiven && realAdKeys.isEmpty() && !project.hasProperty('allowTestAds
 // Başka adres için: privacyPolicyUrl=https://...
 def PRIVACY_URL_DEFAULT = 'https://yorulmaz26.github.io/yorulmaz26/prismway/privacy/'
 def privacyUrl = project.hasProperty('privacyPolicyUrl') ? project.property('privacyPolicyUrl').toString().trim() : PRIVACY_URL_DEFAULT
+// Uygulama içi satın alma imza doğrulaması (isteğe bağlı ama önerilir): Play Console > Para kazanma kurulumu >
+// Lisanslama > "Base64 kodlu RSA ortak anahtarı". ~/.gradle/gradle.properties içine: playLicenseKey=MIIBIjANBg...
+// Gizli değildir ama uygulamaya özeldir; yanlış anahtar bütün satın almaları reddeder (önce lisans testçisiyle dene).
+def playLicenseKey = project.hasProperty('playLicenseKey') ? project.property('playLicenseKey').toString().replaceAll('\\s', '') : ''
 
 android {
     namespace 'com.isikyolu.game'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.isikyolu.game'
+        // Google Play'deki kalıcı kimlik: Play'e bir kez yüklendikten sonra DEĞİŞTİRİLEMEZ.
+        // (namespace ve Java paketleri com.isikyolu.game olarak kalır; bu yalnızca kaynak kodun iç adıdır.)
+        applicationId 'com.magiclumossoftware.prismway'
         minSdk 26
         targetSdk 36
-        versionCode 12
-        versionName '1.8.0'
+        // her Play yüklemesinde versionCode en az 1 artırılmalı
+        versionCode 13
+        versionName '1.9.0'
     }
 
     // yalnızca oyunun dilleri: kütüphanelerin diğer dillerdeki kaynakları APK'ya girmez
@@ -44,6 +51,7 @@ android {
 
     buildFeatures { buildConfig true }
     defaultConfig.buildConfigField 'String', 'PRIVACY_URL', "\"${privacyUrl}\""
+    defaultConfig.buildConfigField 'String', 'PLAY_LICENSE_KEY', "\"${playLicenseKey}\""
 
     signingConfigs {
         // Google Play'e yüklemek için kendi yükleme anahtarın: ~/.gradle/gradle.properties (depoya KONMAZ) içine
@@ -117,6 +125,8 @@ dependencies {
     implementation project(':engine')
     implementation 'com.google.android.gms:play-services-ads:25.5.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    // Google Play Faturalandırma (uygulama içi satın alma). Sürüm 9: yeni uygulama/güncelleme son tarihi 31.08.2028
+    implementation 'com.android.billingclient:billing:9.2.1'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
 

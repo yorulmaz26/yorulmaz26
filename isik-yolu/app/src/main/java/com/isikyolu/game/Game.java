@@ -50,6 +50,7 @@ public final class Game {
             Lives.update(progress, clock());
             save();
         }
+        com.isikyolu.game.billing.Shop.init(app); // satın alma durumu (reklamsız sürüm, saklanan can doldurma)
         if (audio == null) audio = new Audio(app);
         if (haptics == null) haptics = new Haptics(app);
     }

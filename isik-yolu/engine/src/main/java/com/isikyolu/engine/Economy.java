@@ -201,6 +201,18 @@ public final class Economy {
         }
     }
 
+    /**
+     * Canları en fazlaya doldurur (gerçek parayla "Canları Doldur" satın alması). Doluysa false: çağıran
+     * doldurmayı saklar. Zamanla yenilenme bildirimi bu doldurmayı kendi yenilenmesi saymaz.
+     */
+    public static boolean refillLives(Progress p, Lives.Clock clock) {
+        if (clock != null) Lives.update(p, clock);
+        if (p.lives >= Lives.MAX) return false;
+        addLives(p, Lives.MAX, clock);
+        p.regenGained = 0;
+        return true;
+    }
+
     static void addLives(Progress p, int n, Lives.Clock clock) {
         if (clock != null) Lives.update(p, clock);
         p.lives = Math.min(Lives.MAX, p.lives + n);

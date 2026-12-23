@@ -26,6 +26,9 @@ public interface AdProvider {
 
     void resume(View banner);
 
+    /** Geçiş reklamları istenmiyorsa (reklamsız sürüm) önceden yükleme durur; tekrar istenirse yeniden başlar. */
+    default void setInterstitialsWanted(boolean wanted) {}
+
     /** Geçiş (resim) reklamı yüklü mü? */
     boolean interstitialReady();
 

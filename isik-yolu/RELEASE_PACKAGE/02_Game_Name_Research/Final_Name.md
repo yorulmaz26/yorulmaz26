@@ -46,4 +46,6 @@
   - Türkçe: "Işık Yolu – Prismway" (20 karakter).
   - Diğer diller: "Prismway – Işık Yolu" (20 karakter).
   - Ayrıntı: `06_Store_Descriptions`.
-- **Değişmeyenler:** paket adı `com.isikyolu.game`, uygulama kimliği, imza anahtarı ve kayıt anahtarları.
+- **Değişmeyenler (1.8.0):** paket adı `com.isikyolu.game`, uygulama kimliği, imza anahtarı ve kayıt anahtarları.
+- **23.12.2026 (1.9.0):** kullanıcının isteğiyle paket adı İngilizce ada göre `com.magiclumossoftware.prismway` oldu
+  (yeni yükleme anahtarıyla). Kayıt anahtarları ve Java paketleri değişmedi.

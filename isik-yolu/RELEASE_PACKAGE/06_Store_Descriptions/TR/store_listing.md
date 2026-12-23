@@ -7,7 +7,7 @@ Dil / language: `tr`
 | title | 20 | 30 |
 | title_alt_aso | 25 | 30 |
 | short_description | 69 | 80 |
-| long_description | 1263 | 4000 |
+| long_description | 1396 | 4000 |
 
 ## Title
 Işık Yolu – Prismway
@@ -39,7 +39,7 @@ Aynaları döndür, ışık hüzmesini hedeflere ulaştır. Prizmalarla beyaz ı
 Nasıl oynanır?
 Işık kaynaktan çıkar ve düz gider. Turkuaz halkalı aynalara dokunarak onları çevir, ışını bütün hedeflere ulaştır. Her bölümde sınırlı hamle hakkın var; bölümdeki ilk hamlen 1 can harcar, bölümü bitirirsen can geri gelir. Canlar 20 dakikada bir kendiliğinden yenilenir. Günlük bulmaca can harcamaz.
 
-Oyun ücretsizdir ve reklam içerir. Uygulama içi satın alma yoktur: marketteki her şey oyunda kazanılan kristallerle alınır.
+Oyun ücretsizdir ve reklam içerir. Marketteki ürünler oyunda kazanılan kristallerle alınır. İstersen reklamları kaldıran Reklamsız Sürüm'ü ve canlarını hemen dolduran Can Doldurma Paketi'ni Google Play üzerinden satın alabilirsin; ikisi de isteğe bağlıdır.
 
 Kısa molalar için de, uzun düşünme oturumları için de uygun. Işığı yönlendir, bulmacayı çöz!
 
@@ -74,6 +74,7 @@ Işık Yolu (Prismway) yayında!
 • Günlük bulmaca ve başarılar
 • 6 dil desteği
 • Canlar 20 dakikada bir yenilenir
+• İsteğe bağlı: Reklamsız Sürüm ve Can Doldurma Paketi
 
 ## Promo video title
 Işık Yolu (Prismway) – Oynanış Fragmanı

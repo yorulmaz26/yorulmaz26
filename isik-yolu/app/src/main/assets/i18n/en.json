@@ -458,6 +458,7 @@
   "market.tab.boosts": "Boosters",
   "market.tab.deals": "Deals",
   "market.tab.earn": "How to Earn",
+  "market.tab.premium": "Premium",
   "market.tab.lives": "Lives",
   "market.tab.looks": "Skins",
   "market.title": "Shop",
@@ -513,6 +514,7 @@
   "privacy.intro": "{0} is a puzzle game. The game itself doesn't ask you to create an account, doesn't ask for personal data and doesn't send data to us. Your progress, settings, lives and the in-game items you buy are stored on your device. If Android backup is turned on, this data can also be included in your own Google account backup and restored on a new device; we have no access to that backup.",
   "privacy.open_web": "Open in Browser",
   "privacy.rewarded": "Rewarded videos are optional. The game is fully playable without an internet connection.",
+  "privacy.purchases": "Purchases: The ad-free version and life refills are optional and are bought with real money through Google Play. Google processes the payment; payment details such as your card never reach the game or us. The game stores your purchase status on your device and verifies it with Google Play. Google Play provides us with order and sales reports (for example order number, item, amount, date, device model, country and, in some cases, city and postal code); we use them only for sales, refunds and legal obligations. Resetting your progress does not remove the ad-free version.",
   "privacy.title": "Privacy Policy",
   "settings.about_achievements": {
     "one": "{0} achievement",
@@ -523,6 +525,7 @@
     "other": "{0} levels"
   },
   "settings.about_local": "Your progress is saved on your device (and in your Android backup, if it's on).",
+  "settings.about_no_ads": "Ad-free version active: no banner ads or ads between levels.",
   "settings.about_offline": "You can play offline. When you're online, ads are shown through Google AdMob; watching videos is optional.",
   "settings.about_summary": "{0} · {1} · {2} · daily puzzles",
   "settings.about_test_ads": "(This build shows Google test ads.)",
@@ -586,5 +589,49 @@
   "world.4.name": "Star Workshop",
   "world.5.intro": "The final test: the longest paths and the most decoys. For true Light Masters.",
   "world.5.level": "Legend",
-  "world.5.name": "Temple of Light"
+  "world.5.name": "Temple of Light",
+  "iap.note": "These items are bought with real money through Google Play. Your payment details (such as card details) never reach the game or us.",
+  "iap.unavailable_body": "Purchases are not available right now. Make sure the game was installed from Google Play, you are signed in to the Play Store and you are online.",
+  "iap.remove_ads_name": "Ad-Free Version",
+  "iap.remove_ads_desc": "Permanently removes banner ads and ads between levels. Optional rewarded videos stay available if you want them.",
+  "iap.refill_name": "Life Refill Pack",
+  "iap.refill_desc": {
+    "one": "Instantly refills all your lives ({0} life).",
+    "other": "Instantly refills all your lives ({0} lives)."
+  },
+  "iap.bank_info": {
+    "one": "Saved refill: {0} (used automatically when you run out of lives)",
+    "other": "Saved refills: {0} (used automatically when you run out of lives)"
+  },
+  "iap.owned": "Owned",
+  "iap.pending": "Pending",
+  "iap.full": "Lives full",
+  "iap.loading_short": "Loading…",
+  "iap.unavailable": "Unavailable",
+  "iap.restore": "Restore Purchases",
+  "iap.restoring": "Syncing with Google Play…",
+  "iap.legal": "Payments are processed by Google Play and are subject to the Google Play terms. The ad-free version is linked to your Google account: on another device with the same account, use “Restore Purchases” to get it back.",
+  "iap.refill_button": "Refill lives · {0}",
+  "iap.owned_toast": "You already own this item.",
+  "iap.pending_title": "Payment pending",
+  "iap.pending_body": "The item will be added automatically once the payment is complete.",
+  "iap.loading": "Prices are loading from Google Play. Please try again in a moment.",
+  "iap.unavailable_toast": "Purchases are not available right now.",
+  "iap.ads_removed_title": "Ad-free version active",
+  "iap.ads_removed_body": "Thank you! Banner ads and ads between levels will no longer be shown.",
+  "iap.refilled_title": "Lives refilled",
+  "iap.refilled_body": {
+    "one": "Your {0} life is ready. Have fun!",
+    "other": "All {0} lives are ready. Have fun!"
+  },
+  "iap.banked_title": "Refill saved",
+  "iap.banked_body": "Your lives were already full, so the refill was saved. It will be used automatically when you run out of lives.",
+  "iap.bank_used": "A saved life refill was used.",
+  "iap.canceled": "Purchase canceled.",
+  "iap.already_owned": "You already own this item; your purchases have been restored.",
+  "iap.network": "Could not connect to Google Play. Check your internet connection and try again.",
+  "iap.error": "The purchase could not be completed. Please try again later.",
+  "iap.restore_ads": "Ad-free version active.",
+  "iap.restore_none": "No purchases to restore were found.",
+  "iap.remove_ads_button": "Remove Ads"
 }

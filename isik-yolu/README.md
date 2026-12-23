@@ -1,5 +1,9 @@
 # Işık Yolu (Prismway)
 
+> **1.9.0 (23.12.2026):** paket adı `com.magiclumossoftware.prismway`; Google Play uygulama içi satın almaları
+> (Reklamsız Sürüm `remove_ads`, Can Doldurma Paketi `lives_refill`); güncelleme rehberi
+> `RELEASE_PACKAGE/11_Final_Report/Prismway_Guncelleme_Rehberi.docx`.
+>
 > **1.8.0 — küresel yayın hazırlığı:** İngilizce ad **Prismway**; 6 dil (tr, en, de, it, fr, es); canlar 20 dakikada bir
 > yenilenir; Google Play paketi, görseller ve fragmanlar `RELEASE_PACKAGE/` klasöründe. Özet rapor:
 > `RELEASE_PACKAGE/11_Final_Report/FINAL_RELEASE_REPORT.md`.
@@ -17,7 +21,7 @@ tamamen çevrimdışı; Türkçe, İngilizce, Almanca, İtalyanca, Fransızca ve
 
 | İş | Komut (proje klasöründe: `isik-yolu/`) |
 |---|---|
-| Hazır APK'yı telefona kur | `RELEASE_PACKAGE/01_Game_Build/APK/Prismway-IsikYolu-1.8.0-test.apk` (1.8.0, R8 ile küçültülmüş, test imzalı) |
+| Hazır APK'yı telefona kur | `RELEASE_PACKAGE/01_Game_Build/APK/Prismway-IsikYolu-1.9.0-test.apk` (1.9.0, R8 ile küçültülmüş, test imzalı) |
 | Google Play paketi (AAB) | `./gradlew :app:bundleRelease` — yükleme anahtarı için `RELEASE_PACKAGE/01_Game_Build/README.md` |
 | Yayın paketini baştan üret | `tools/magaza/build_release_package.sh <Roboto klasörü>` |
 | Çeviri denetimi | `python3 tools/i18n_check.py` (asıl denetim: `I18nTest`, `LocalizedUiTest`) |

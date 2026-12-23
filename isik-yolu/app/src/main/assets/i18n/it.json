@@ -458,6 +458,7 @@
   "market.tab.boosts": "Potenziamenti",
   "market.tab.deals": "Offerte",
   "market.tab.earn": "Come guadagnare",
+  "market.tab.premium": "Premium",
   "market.tab.lives": "Vite",
   "market.tab.looks": "Aspetti",
   "market.title": "Negozio",
@@ -513,6 +514,7 @@
   "privacy.intro": "{0} è un gioco di puzzle. Il gioco in sé non ti chiede di creare un account, non chiede dati personali e non ci invia dati. I tuoi progressi, le impostazioni, le vite e gli oggetti di gioco che acquisti vengono memorizzati sul tuo dispositivo. Se il backup di Android è attivo, questi dati possono essere inclusi anche nel backup del tuo account Google e ripristinati su un nuovo dispositivo; noi non abbiamo accesso a quel backup.",
   "privacy.open_web": "Apri nel browser",
   "privacy.rewarded": "I video con premio sono facoltativi. Il gioco è completamente giocabile anche senza internet.",
+  "privacy.purchases": "Acquisti: la versione senza pubblicità e la ricarica delle vite sono facoltative e si acquistano con denaro reale tramite Google Play. Il pagamento è elaborato da Google; i dati di pagamento come la carta non arrivano mai al gioco né a noi. Il gioco salva lo stato degli acquisti sul tuo dispositivo e lo verifica con Google Play. Google Play ci fornisce report su ordini e vendite (ad es. numero d'ordine, articolo, importo, data, modello del dispositivo, paese e in alcuni casi città e CAP); li usiamo solo per vendite, rimborsi e obblighi di legge. Azzerare i progressi non rimuove la versione senza pubblicità.",
   "privacy.title": "Informativa sulla privacy",
   "settings.about_achievements": {
     "one": "{0} obiettivo",
@@ -523,6 +525,7 @@
     "other": "{0} livelli"
   },
   "settings.about_local": "I tuoi progressi vengono salvati sul dispositivo (e nel backup di Android, se attivo).",
+  "settings.about_no_ads": "Versione senza pubblicità attiva: niente banner né pubblicità tra i livelli.",
   "settings.about_offline": "Puoi giocare offline. Quando sei online, gli annunci vengono mostrati tramite Google AdMob; guardare i video è facoltativo.",
   "settings.about_summary": "{0} · {1} · {2} · puzzle del giorno",
   "settings.about_test_ads": "(Questa build mostra annunci di prova di Google.)",
@@ -586,5 +589,49 @@
   "world.4.name": "Officina delle stelle",
   "world.5.intro": "La prova finale: i percorsi più lunghi e più oggetti ingannevoli che mai. Per veri Maestri della Luce.",
   "world.5.level": "Leggenda",
-  "world.5.name": "Tempio della luce"
+  "world.5.name": "Tempio della luce",
+  "iap.note": "Questi articoli si acquistano con denaro reale tramite Google Play. I tuoi dati di pagamento (ad es. i dati della carta) non arrivano mai al gioco né a noi.",
+  "iap.unavailable_body": "Gli acquisti non sono disponibili al momento. Assicurati che il gioco sia stato installato da Google Play, di aver effettuato l'accesso al Play Store e di essere online.",
+  "iap.remove_ads_name": "Versione senza pubblicità",
+  "iap.remove_ads_desc": "Rimuove per sempre i banner e la pubblicità tra i livelli. I video con premio facoltativi restano disponibili, se li vuoi.",
+  "iap.refill_name": "Pacchetto ricarica vite",
+  "iap.refill_desc": {
+    "one": "Ricarica subito tutte le tue vite ({0} vita).",
+    "other": "Ricarica subito tutte le tue vite ({0} vite)."
+  },
+  "iap.bank_info": {
+    "one": "Ricarica salvata: {0} (usata automaticamente quando finisci le vite)",
+    "other": "Ricariche salvate: {0} (usate automaticamente quando finisci le vite)"
+  },
+  "iap.owned": "Acquistato",
+  "iap.pending": "In attesa",
+  "iap.full": "Vite piene",
+  "iap.loading_short": "Caricamento…",
+  "iap.unavailable": "Non disponibile",
+  "iap.restore": "Ripristina acquisti",
+  "iap.restoring": "Sincronizzazione con Google Play…",
+  "iap.legal": "I pagamenti sono elaborati da Google Play e sono soggetti ai termini di Google Play. La versione senza pubblicità è collegata al tuo account Google: su un altro dispositivo con lo stesso account, usa «Ripristina acquisti» per riaverla.",
+  "iap.refill_button": "Ricarica vite · {0}",
+  "iap.owned_toast": "Possiedi già questo articolo.",
+  "iap.pending_title": "Pagamento in attesa",
+  "iap.pending_body": "L'articolo verrà aggiunto automaticamente al termine del pagamento.",
+  "iap.loading": "I prezzi si stanno caricando da Google Play. Riprova tra un attimo.",
+  "iap.unavailable_toast": "Gli acquisti non sono disponibili al momento.",
+  "iap.ads_removed_title": "Versione senza pubblicità attiva",
+  "iap.ads_removed_body": "Grazie! I banner e la pubblicità tra i livelli non verranno più mostrati.",
+  "iap.refilled_title": "Vite ricaricate",
+  "iap.refilled_body": {
+    "one": "La tua {0} vita è pronta. Buon divertimento!",
+    "other": "Tutte le {0} vite sono pronte. Buon divertimento!"
+  },
+  "iap.banked_title": "Ricarica salvata",
+  "iap.banked_body": "Le tue vite erano già piene, quindi la ricarica è stata salvata. Verrà usata automaticamente quando finirai le vite.",
+  "iap.bank_used": "È stata usata una ricarica di vite salvata.",
+  "iap.canceled": "Acquisto annullato.",
+  "iap.already_owned": "Possiedi già questo articolo; i tuoi acquisti sono stati ripristinati.",
+  "iap.network": "Impossibile connettersi a Google Play. Controlla la connessione a Internet e riprova.",
+  "iap.error": "Impossibile completare l'acquisto. Riprova più tardi.",
+  "iap.restore_ads": "Versione senza pubblicità attiva.",
+  "iap.restore_none": "Nessun acquisto da ripristinare.",
+  "iap.remove_ads_button": "Rimuovi pubblicità"
 }

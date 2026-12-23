@@ -13,7 +13,10 @@ Bu yanıtlar Play Console'da **senin hesabınla** doldurulmalıdır. Aşağıdak
   - uyuşturucu, alkol, tütün,
   - kumar ya da benzetimi, gerçek parayla şans oyunu.
 - **Kullanıcı etkileşimi:** Kullanıcılar arası iletişim yok, kullanıcı içeriği paylaşımı yok, konum paylaşımı yok.
-- **Dijital satın alma:** Yok. Oyun içi kristaller yalnızca oynayarak kazanılır.
+- **Dijital satın alma:** **Var** (1.9.0). Google Play üzerinden gerçek parayla "Reklamsız Sürüm" (`remove_ads`) ve
+  "Can Doldurma Paketi" (`lives_refill`). Ankette "kullanıcılar dijital ürün satın alabilir mi" sorusuna **Evet** de.
+  Rastgele ödül/ganimet kutusu yok: ne alınacağı satın almadan önce bellidir. Oyun içi kristaller yalnızca oynayarak
+  kazanılır.
 - **Reklam:** Var. Reklam içeriği uygulamada "PG" ile sınırlı.
 - **Beklenen sonuç:** Tüm bölgelerde en düşük yaş derecesi (ör. PEGI 3 / ESRB Everyone / USK 0). Kesin sonucu
   IARC verir.
@@ -34,7 +37,7 @@ Bu yanıtlar Play Console'da **senin hesabınla** doldurulmalıdır. Aşağıdak
 |---|---|
 | Reklam içerir | Evet |
 | Reklam kimliği | Evet (reklam, analiz, dolandırıcılığı önleme) |
-| Uygulama içi satın alma | Hayır |
+| Uygulama içi satın alma | **Evet** (Google Play Faturalandırma; `remove_ads`, `lives_refill`). Ürünler Play Console › Para kazanma › Ürünler › Uygulama içi ürünler altında oluşturulur; ödeme profili gerekir. |
 | Kamu kurumu / haber / sağlık / finans uygulaması | Hayır |
 | Ön plan hizmeti (FGS) beyanı | Gerekmiyor görünüyor. Birleşik manifestte yalnızca WorkManager'ın türü belirtilmemiş `SystemForegroundService` hizmeti ve `FOREGROUND_SERVICE` izni var (AdMob → WorkManager). Oyun ön plan hizmeti başlatmaz, tür izni (ör. `FOREGROUND_SERVICE_DATA_SYNC`) yok. Play Console yine de sorarsa "kullanılmıyor" de. **Manuel kontrol gerekli.** |
 | Veri güvenliği | `Data_Safety_Form.md` |

@@ -7,7 +7,7 @@ Dil / language: `it`
 | title | 20 | 30 |
 | title_alt_aso | 27 | 30 |
 | short_description | 77 | 80 |
-| long_description | 1574 | 4000 |
+| long_description | 1729 | 4000 |
 
 ## Title
 Prismway – Işık Yolu
@@ -39,7 +39,7 @@ Ruota gli specchi e porta il raggio fino a ogni bersaglio. Scomponi la luce bian
 Come si gioca
 La luce parte dalla sorgente e viaggia in linea retta. Tocca gli specchi con l'anello turchese per ruotarli e guida il raggio verso tutti i bersagli. Ogni livello ha un numero limitato di mosse; la prima mossa in un livello costa 1 vita, che ti viene restituita quando lo completi. Le vite si ricaricano da sole, 1 ogni 20 minuti. Il puzzle del giorno non costa mai vite.
 
-Il gioco è gratuito e contiene pubblicità. Non ci sono acquisti in-app: tutto ciò che trovi nel negozio si compra con i cristalli che guadagni giocando.
+Il gioco è gratuito e contiene pubblicità. Gli oggetti del negozio si comprano con i cristalli che guadagni giocando. Se vuoi, tramite Google Play puoi acquistare la versione senza pubblicità, che rimuove gli annunci, e il pacchetto ricarica vite, che ricarica subito le tue vite; entrambi sono facoltativi.
 
 Perfetto per una pausa veloce o per lunghe sessioni di riflessione. Guida la luce e risolvi il rompicapo!
 
@@ -74,6 +74,7 @@ Prismway (Işık Yolu) è arrivato!
 • Puzzle del giorno e obiettivi
 • Disponibile in 6 lingue
 • Le vite si ricaricano ogni 20 minuti
+• Facoltativi: versione senza pubblicità e pacchetto ricarica vite
 
 ## Promo video title
 Prismway (Işık Yolu) – Trailer di gameplay

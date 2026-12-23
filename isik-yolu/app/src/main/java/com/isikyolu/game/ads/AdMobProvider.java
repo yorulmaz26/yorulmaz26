@@ -57,6 +57,8 @@ public final class AdMobProvider implements AdProvider {
     private InterstitialAd interstitial;
     private RewardedAd rewarded;
     private boolean loadingInterstitial, loadingRewarded;
+    /** Reklamsız sürüm alındıysa geçiş reklamı hiç istenmez (gösterilmeyecek reklam yüklenmesin). */
+    private boolean interstitialsWanted = true;
     private long retryInterstitial = RETRY_MIN_MS, retryRewarded = RETRY_MIN_MS;
 
     @Override public void setOnAvailabilityChanged(Runnable r) { onAvailability = r == null ? () -> { } : r; }
@@ -168,12 +170,19 @@ public final class AdMobProvider implements AdProvider {
 
     // ---------- geçiş reklamı ----------
 
+    @Override public void setInterstitialsWanted(boolean wanted) {
+        interstitialsWanted = wanted;
+        if (!wanted) interstitial = null;
+        else loadInterstitial();
+    }
+
     private void loadInterstitial() {
-        if (!ready || loadingInterstitial || interstitial != null) return;
+        if (!ready || !interstitialsWanted || loadingInterstitial || interstitial != null) return;
         loadingInterstitial = true;
         InterstitialAd.load(app, BuildConfig.AD_INTERSTITIAL, new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
             @Override public void onAdLoaded(@NonNull InterstitialAd ad) {
                 loadingInterstitial = false;
+                if (!interstitialsWanted) return; // bu arada reklamsız sürüm alındı
                 interstitial = ad;
                 retryInterstitial = RETRY_MIN_MS;
             }

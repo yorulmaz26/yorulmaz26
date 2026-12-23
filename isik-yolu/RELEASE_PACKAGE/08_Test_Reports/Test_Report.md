@@ -1,6 +1,6 @@
-# Test raporu — Prismway (Işık Yolu) 1.8.0
+# Test raporu — Prismway (Işık Yolu) 1.9.0
 
-**Tarih:** 28 Kasım 2026.
+**Tarih:** 28 Kasım 2026 · **Güncelleme:** 23 Aralık 2026 (1.9.0: uygulama içi satın almalar, yeni paket adı).
 **Ortam:** Linux bulut konteyneri, JDK 17, Robolectric 4.14.1 (Android 14 çalışma zamanı, gerçek grafik çizimi),
 JUnit 4. **Emülatör ve fiziksel cihaz yok.**
 **Komut:** `./gradlew :engine:test :app:testDebugUnitTest`
@@ -9,8 +9,8 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
 
 | | Sayı |
 |---|---|
-| Toplam test | **155** |
-| Geçen | **151** |
+| Toplam test | **169** |
+| Geçen | **165** |
 | Başarısız | **0** |
 | Atlanan | 4 — `PromoCaptureTest` ve `TabletCaptureTest`, yalnızca `-PpromoDir` ile kayıt yapar. Bu çalışmada 6 dilde ayrıca çalıştırıldı. |
 
@@ -18,7 +18,9 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
 |---|---|---|
 | **LivesTest** | 22 | Can sistemi (aşağıda ayrıntılı) |
 | **UiFlowTest** | 33 | Arayüz akışları: bütün ekranlar, 500 bölümün arayüzden oynanması, can akışı, reklamlar, market, dil değişimi … |
-| **LocalizedUiTest** | 6 | 6 dilde 14 ekran/pencerede metin taşması |
+| **LocalizedUiTest** | 6 | 6 dilde ekran/pencerelerde metin taşması (market 6 sekme, Premium sahip, reklamsız Ayarlar dahil) |
+| **ShopTest** | 9 | Satın alma mantığı (aşağıda ayrıntılı) |
+| **PurchaseUiTest** | 5 | Satın alma arayüzü: Premium sekmesi, can kalmadı penceresinden doldurma, saklanan doldurma, geri yükleme, Google Play yokken |
 | **LanguageDetectionTest** | 7 | Sistem dili, İngilizce yedek, kalıcı seçim, çoğul, sayı biçimi, iki dilli ad |
 | **I18nTest** | 3 | Eksik/fazla anahtar, yer tutucu, çoğul; koddaki anahtarlar; sabit Türkçe metin taraması |
 | **WorldKeysTest** | 2 | Dünya, bölüm grubu, konu, mekanik, renk ve başarı anahtarları; Türkçe metinler motorla aynı |
@@ -61,7 +63,7 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
 
 ## Çok dilli arayüz (§3) — TEST EDİLDİ
 
-- **Eksik çeviri:** 0 (tr, en, de, it, fr, es; her dilde 464 anahtar).
+- **Eksik çeviri:** 0 (tr, en, de, it, fr, es; her dilde 503 anahtar).
 - **Sabit Türkçe metin:** arayüz kodunda 0.
 - **`LocalizedUiTest`:** 6 dilde, 360×640 dp (küçük telefon) ekranda şu ekranlar açılır, kesik ya da sığmayan metin
   aranır. **6/6 dil temiz.**
@@ -75,7 +77,8 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
   - can kalmadı,
   - günlük bulmaca,
   - başarılar,
-  - market (4 sekme),
+  - market (6 sekme, Premium dahil),
+  - Reklamsız Sürüm alındıktan sonra Premium sekmesi ve Ayarlar,
   - ayarlar,
   - dil seçimi,
 - gizlilik penceresi ("Web'de Aç" düğmesiyle).
@@ -118,9 +121,29 @@ JUnit 4. **Emülatör ve fiziksel cihaz yok.**
 | Geçiş reklamı sıklığı (ilk 10 bölüm yok, ≥3 bölüm ve ≥4 dk ara) | `interstitialBetweenLevelsWithFrequencyCap`, `AdPolicyTest` |
 | İnternetsiz | Oyun tamamen oynanır; reklam yoksa düğme "hazırlanıyor" der |
 | İzin (UMP) | Kod incelemesi; Ayarlar'da "Reklam Gizlilik Seçenekleri" |
-| Uygulama içi satın alma / Billing | UYGULANAMAZ (gerçek para yok) |
+| Reklamsız Sürüm alınınca banner ve geçiş reklamı yok, ödüllü video var | `PurchaseUiTest.premiumTabRemovesAdsEverywhere` |
 
 Gerçek reklam tıklaması ve gerçek satın alma yapılmadı.
+
+## Uygulama içi satın alma (1.9.0) — sahte faturalandırmayla TEST EDİLDİ
+
+Testler `FakeBilling` ile çalışır (Google Play'e bağlanmaz). Gerçek Play akışı lisans testçisi hesabıyla, Play'den
+kurulan sürümde denenmeli: **MANUEL KONTROL GEREKLİ**.
+
+| Kontrol | Test | Sonuç |
+|---|---|---|
+| Reklamsız Sürüm verilir, onaylanır (acknowledge), yeniden açılışta korunur | `ShopTest` | geçti |
+| İade/iptal: tam satın alma listesinde ürün yoksa (2 dk bekleme payıyla) reklamlar geri gelir | `ShopTest` | geçti |
+| Can doldurma bir kez verilir ve tüketilir (consume); aynı kod ikinci kez hak vermez | `ShopTest` | geçti |
+| Canlar doluyken alınan doldurma saklanır, canlar bitince kendiliğinden kullanılır | `ShopTest`, `PurchaseUiTest.bankedRefillIsUsedInsteadOfTheDialog` | geçti |
+| Bekleyen ödeme (PENDING) hak vermez, "bekliyor" gösterilir | `ShopTest` | geçti |
+| Kurcalanmış satın alma kaydı (imza tutmuyor) yok sayılır | `ShopTest` | geçti |
+| İsteğe bağlı imza doğrulaması (`playLicenseKey`) | `ShopTest` | geçti |
+| Can kalmadı penceresinde "Canları doldur · fiyat" düğmesi bölümü açar | `PurchaseUiTest.noLivesDialogRefillOpensTheLevel` | geçti |
+| Ayarlar > Satın Alımları Geri Yükle | `PurchaseUiTest.restoreFromSettings` | geçti |
+| Google Play yoksa ürün sunulmaz, açıklama gösterilir | `PurchaseUiTest.withoutGooglePlayNothingIsOffered` | geçti |
+
+Ekran görüntüleri: `docs/ekranlar/21_premium.png`, `22_premium_sahip.png`, `23_can_kalmadi_doldur.png`.
 
 ## Performans (§8.3)
 

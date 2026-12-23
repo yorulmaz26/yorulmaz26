@@ -7,7 +7,7 @@ Dil / language: `de`
 | title | 20 | 30 |
 | title_alt_aso | 28 | 30 |
 | short_description | 75 | 80 |
-| long_description | 1597 | 4000 |
+| long_description | 1754 | 4000 |
 
 ## Title
 Prismway – Işık Yolu
@@ -39,7 +39,7 @@ Drehe Spiegel und schicke den Strahl zu jedem Ziel. Zerlege weißes Licht mit Pr
 So wird gespielt
 Das Licht tritt aus der Lichtquelle aus und verläuft geradeaus. Tippe auf die Spiegel mit den türkisfarbenen Ringen, um sie zu drehen, und lenke den Strahl zu allen Zielen. Jedes Level hat eine begrenzte Anzahl an Zügen. Dein erster Zug in einem Level kostet 1 Leben – schaffst du es, bekommst du das Leben zurück. Alle 20 Minuten füllt sich von selbst 1 Leben wieder auf. Das Tagesrätsel kostet nie ein Leben.
 
-Das Spiel ist kostenlos spielbar und enthält Werbung. Es gibt keine In-App-Käufe: Alles im Shop kaufst du mit Kristallen, die du beim Spielen verdienst.
+Das Spiel ist kostenlos spielbar und enthält Werbung. Artikel im Shop kaufst du mit Kristallen, die du beim Spielen verdienst. Wenn du möchtest, kannst du über Google Play die werbefreie Version, die Werbung entfernt, und das Leben-Auffüllpaket, das deine Leben sofort auffüllt, kaufen; beides ist freiwillig.
 
 Perfekt für eine kurze Pause oder eine lange Knobelrunde. Lenke das Licht und löse das Rätsel!
 
@@ -74,6 +74,7 @@ Prismway (Işık Yolu) ist da!
 • Tagesrätsel und Erfolge
 • In 6 Sprachen verfügbar
 • Alle 20 Minuten füllt sich 1 Leben auf
+• Optional: werbefreie Version und Leben-Auffüllpaket
 
 ## Promo video title
 Prismway (Işık Yolu) – Gameplay-Trailer

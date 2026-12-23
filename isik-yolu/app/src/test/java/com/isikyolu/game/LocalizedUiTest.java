@@ -52,7 +52,11 @@ public class LocalizedUiTest {
     private File shots;
     private String lang;
 
-    @After public void reset() { L.override = null; }
+    @After public void reset() {
+        L.override = null;
+        com.isikyolu.game.billing.Shop.resetForTests();
+        com.isikyolu.game.billing.Billing.resetForTests();
+    }
 
     private void idle(long ms) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms)); }
 
@@ -122,6 +126,9 @@ public class LocalizedUiTest {
         String dir = System.getProperty("i18n.dir");
         shots = dir == null || dir.isEmpty() ? null : new File(dir, code);
         if (shots != null) shots.mkdirs();
+        // sahte Google Play: Premium sekmesi, can doldurma düğmesi ve fiyatlar her dilde görünür (gerçek ödeme yok)
+        FakeBilling play = new FakeBilling();
+        com.isikyolu.game.billing.Billing.setForTests(play);
         act = Robolectric.buildActivity(MainActivity.class).setup().get();
         idle(100);
         for (int i = 0; i < 700 && !(act.currentScreen() instanceof MenuScreen); i++) { Thread.sleep(10); idle(30); }
@@ -167,7 +174,7 @@ public class LocalizedUiTest {
         p.lives = 3;
         act.goDaily(); idle(600); check("09_gunluk");
         act.goAchievements(); idle(600); check("10_basarilar");
-        for (int tab = 0; tab < 4; tab++) { act.goMarket(tab); idle(700); check("11_market_" + tab); }
+        for (int tab = 0; tab < 6; tab++) { act.goMarket(tab); idle(700); check("11_market_" + tab); }
         act.goSettings(); idle(600); check("12_ayarlar");
         // dil listesi
         View langRow = findText(act.currentScreen(), L.t("settings.language"));
@@ -179,6 +186,11 @@ public class LocalizedUiTest {
         if (!BuildConfig.PRIVACY_URL.isEmpty())
             assertNotNull("web düğmesi " + L.lang(), findText(topOverlay(), L.t("privacy.open_web")));
         check("14_gizlilik"); closeOverlays();
+        // reklamsız sürüm satın alındı: bildirim, "Sahipsin" düğmesi ve ayarlardaki durum satırı
+        act.goMarket(com.isikyolu.game.screens.MarketScreen.TAB_PREMIUM); idle(600);
+        play.complete(com.isikyolu.game.billing.BillingProvider.REMOVE_ADS, "t-" + code, false);
+        idle(400); check("15_premium_sahip");
+        act.goSettings(); idle(3500); check("16_ayarlar_reklamsiz");
         act.finish();
         idle(300);
     }
