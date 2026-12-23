@@ -98,3 +98,18 @@ Videolar MP4, H.264 High, AAC 48 kHz, 60 FPS, tam 30 sn. Görüntülerin ~%90'ı
 ## 11. Dosya konumları
 `golgen-seni-yakalamasin/RELEASE_PACKAGE/`: `01_Game_Build` (APK, AAB) · `02_Game_Name_Research` · `03_Logos` · `04_PlayStore` · `05_Trailers` · `06_Store_Descriptions` · `07_Social_Media` · `08_Test_Reports` · `09_Privacy_And_Legal` · `10_Release_Checklist` · `11_Final_Report` · `ZIP`.
 Kod: `app/src/main/java/com/golgen/oyun/core/GameConfig.java`, `core/L10n.java`, `core/Energy.java`, `core/Progress.java` (kayıt imzası), `screens/LivesDialog.java`, `screens/SettingsScreen.java` (dil seçimi), `app/src/main/assets/localization/`. Araçlar: `tools/l10n_merge.py`, `tools/media_capture.sh`, `tools/release_check.py`.
+
+## 12. Güncelleme 1.2.0: uygulama içi satın almalar (23 Aralık 2026)
+
+| İş | Durum |
+|---|---|
+| Google Play Billing Library 9.2.1 (`platform/PlayBilling.java`); Play yoksa butonlar gizli | TAMAMLANDI, derleme CI'da başarılı |
+| `remove_ads` (kalıcı): banner ve geçiş reklamı kapanır, isteğe bağlı ödüllü video kalır; her açılışta Play'den doğrulama, iade edilirse geri alınır, yeni cihazda geri yüklenir | TEST EDİLDİ (birim testleri; emülatörde sahte mağaza ile satın alma, yeniden açılış, iade benzetimi) |
+| `lives_refill` (tüketilebilir): canlar 4/4; canlar doluysa 60 elmas; aynı satın alma jetonu iki kez verilmez | TEST EDİLDİ (birim testleri; emülatörde satın al → canlar doldu → bölüm başladı → kayıtta 3/4) |
+| Emülatör uçtan uca testi (CI b48) | TEST EDİLDİ: Android 14 ve 16'da 64/64 geçti |
+| Ayarlar: Reklamları kaldır + Satın alımları geri yükle; Can penceresi: Canları hemen doldur; 6 dilde metin taşması yok | TEST EDİLDİ (emülatör, 6 dil) |
+| Kayıt imzası: elle `adsRemoved=1` yazılması tespit edilir | TEST EDİLDİ (birim testi) |
+| Gerçek Google Play ödeme akışı | MANUEL KONTROL GEREKLİ: Play Console'da ürünler oluşturulup lisans testçisiyle denenmeli |
+| 1.2.0 AAB'nin yükleme anahtarıyla imzalanması | TAMAMLANDI: `01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab` (jarsigner doğrulandı) |
+| Mağaza metinleri (6 dil), gizlilik politikası (TR/EN, yayında), veri güvenliği, içerik derecelendirmesi, reklam beyanı | TAMAMLANDI |
+| Güncelleme kılavuzu (Word) | `12_Update_Guide/Doppelglow_Guncelleme_Kilavuzu.docx` |

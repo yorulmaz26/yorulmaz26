@@ -39,12 +39,12 @@ for L in ['TR', 'EN', 'DE', 'IT', 'FR', 'ES']:
     for k, m in LIM.items(): chk(f'{L} {k} <= {m}', len(x[k]) <= m, str(len(x[k])))
 keys = {l: set(json.load(open(f'{A}/{l}.json'))) for l in ['tr', 'en', 'de', 'it', 'fr', 'es']}
 miss = sum(len(keys['tr'] ^ keys[l]) for l in keys); chk('eksik/fazla çeviri anahtarı', miss == 0, f'{len(keys["tr"])} anahtar x 6 dil, fark={miss}')
-for f in ['01_Game_Build/APK/Doppelglow_GolgenSeniYakalamasin_1.1.0.apk', '01_Game_Build/AAB/Doppelglow_GolgenSeniYakalamasin_1.1.0.aab', '02_Game_Name_Research/Final_Name.md', '09_Privacy_And_Legal/privacy_policy_tr.md', '09_Privacy_And_Legal/privacy_policy_en.md', '09_Privacy_And_Legal/data_safety_form_draft.md', '10_Release_Checklist/RELEASE_CHECKLIST.md']:
+for f in ['01_Game_Build/APK/Doppelglow-1.2.0-test.apk', '01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab', '02_Game_Name_Research/Final_Name.md', '09_Privacy_And_Legal/privacy_policy_tr.md', '09_Privacy_And_Legal/privacy_policy_en.md', '09_Privacy_And_Legal/data_safety_form_draft.md', '10_Release_Checklist/RELEASE_CHECKLIST.md']:
     chk('dosya ' + f, os.path.exists(f'{R}/{f}'))
 for z in sorted(os.listdir(f'{R}/ZIP')):
     p = f'{R}/ZIP/{z}'; ok = zipfile.ZipFile(p).testzip() is None and os.path.getsize(p) <= 30 * 1024 * 1024
     chk('ZIP ' + z, ok, f'{os.path.getsize(p)/1048576:.1f} MB')
-apk = zipfile.ZipFile(f'{R}/01_Game_Build/APK/Doppelglow_GolgenSeniYakalamasin_1.1.0.apk').namelist()
+apk = zipfile.ZipFile(f'{R}/01_Game_Build/APK/Doppelglow-1.2.0-test.apk').namelist()
 chk('APK native kütüphane yok (16 KB kuralı etkilemez)', not any(n.endswith('.so') for n in apk))
 chk('APK 6 dil dosyası', all(f'assets/localization/{l}.json' in apk for l in keys))
 fails = [r for r in res if r[0] != 'GEÇTİ']

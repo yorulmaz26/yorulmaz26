@@ -10,9 +10,8 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | 64 bit / 16 KB sayfa boyutu | ✅ | APK'da native (.so) kütüphane yok; yalnızca Java/Kotlin → kural etkilemez |
 | Paket adı / Application ID | ✅ | `com.magiclumos.doppelglow` (kod paketi com.golgen.oyun) |
 | Sürüm kodu / adı | ✅ | 3 / 1.2.0 (1.1.0 = versionCode 2) |
-| Yükleme anahtarıyla imzalama (1.1.0) | ✅ | `01_Game_Build/AAB/Doppelglow-1.1.0-upload-signed.aab` yükleme anahtarıyla imzalı (anahtar depoda değil, sahibinde); Play App Signing açılmalı |
-| Yükleme anahtarıyla imzalama (1.2.0) | 🔑 | Anahtar bu oturumun sunucusunda yok. Android Studio / jarsigner ile imzalayın veya GitHub Secrets ekleyin (CI imzalı AAB üretir). Bkz. `12_Update_Guide` Bölüm 6 |
-| Uygulama içi satın alma (Google Play Billing) | ✅ | `remove_ads` (kalıcı), `lives_refill` (tüketilebilir); birim testleri + emülatörde sahte mağaza ile uçtan uca test |
+| Yükleme anahtarıyla imzalama (1.2.0) | ✅ | `01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab` (CI derlemesi b48, jarsigner ile yükleme anahtarıyla imzalandı, `jar verified`, SHA-256 47:7A:…:9C:C9). Anahtar depoda değil. Sonraki sürümler: `12_Update_Guide` Bölüm 6 |
+| Uygulama içi satın alma (Google Play Billing 9.2.1) | ✅ | `remove_ads` (kalıcı), `lives_refill` (tüketilebilir); 114 birim testi + emülatörde (Android 14 ve 16) 64/64 uçtan uca test, sahte mağaza ile |
 | Play Console'da ürünleri oluşturma | ✋ | Ödeme profili gerekli; ürün kimlikleri ve 6 dilde metinler `12_Update_Guide` Bölüm 3-4 |
 | Gerçek Google Play ödeme akışı (lisans testçisiyle) | ✋ | Emülatörde test edilemez; test kanalından kurup deneyin |
 | AdMob gerçek kimlikleri | 🔑 | Şu an Google TEST kimlikleri. `-PadmobAppId -PadmobBannerId -PadmobInterstitialId -PadmobRewardedId` |

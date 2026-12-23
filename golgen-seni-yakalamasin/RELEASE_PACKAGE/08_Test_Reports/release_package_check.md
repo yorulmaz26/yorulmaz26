@@ -118,25 +118,25 @@ Toplam 146 kontrol: 146 geçti, 0 kaldı.
 | GEÇTİ | altyazı en |  |
 | GEÇTİ | TR title <= 30 | 23 |
 | GEÇTİ | TR shortDescription <= 80 | 75 |
-| GEÇTİ | TR longDescription <= 4000 | 3414 |
+| GEÇTİ | TR longDescription <= 4000 | 3599 |
 | GEÇTİ | EN title <= 30 | 29 |
 | GEÇTİ | EN shortDescription <= 80 | 80 |
-| GEÇTİ | EN longDescription <= 4000 | 3167 |
+| GEÇTİ | EN longDescription <= 4000 | 3226 |
 | GEÇTİ | DE title <= 30 | 26 |
 | GEÇTİ | DE shortDescription <= 80 | 79 |
-| GEÇTİ | DE longDescription <= 4000 | 3464 |
+| GEÇTİ | DE longDescription <= 4000 | 3627 |
 | GEÇTİ | IT title <= 30 | 28 |
 | GEÇTİ | IT shortDescription <= 80 | 80 |
-| GEÇTİ | IT longDescription <= 4000 | 3684 |
+| GEÇTİ | IT longDescription <= 4000 | 3764 |
 | GEÇTİ | FR title <= 30 | 30 |
 | GEÇTİ | FR shortDescription <= 80 | 78 |
-| GEÇTİ | FR longDescription <= 4000 | 3836 |
+| GEÇTİ | FR longDescription <= 4000 | 3887 |
 | GEÇTİ | ES title <= 30 | 29 |
 | GEÇTİ | ES shortDescription <= 80 | 78 |
-| GEÇTİ | ES longDescription <= 4000 | 3612 |
-| GEÇTİ | eksik/fazla çeviri anahtarı | 335 anahtar x 6 dil, fark=0 |
-| GEÇTİ | dosya 01_Game_Build/APK/Doppelglow_GolgenSeniYakalamasin_1.1.0.apk |  |
-| GEÇTİ | dosya 01_Game_Build/AAB/Doppelglow_GolgenSeniYakalamasin_1.1.0.aab |  |
+| GEÇTİ | ES longDescription <= 4000 | 3677 |
+| GEÇTİ | eksik/fazla çeviri anahtarı | 350 anahtar x 6 dil, fark=0 |
+| GEÇTİ | dosya 01_Game_Build/APK/Doppelglow-1.2.0-test.apk |  |
+| GEÇTİ | dosya 01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab |  |
 | GEÇTİ | dosya 02_Game_Name_Research/Final_Name.md |  |
 | GEÇTİ | dosya 09_Privacy_And_Legal/privacy_policy_tr.md |  |
 | GEÇTİ | dosya 09_Privacy_And_Legal/privacy_policy_en.md |  |
