@@ -48,4 +48,4 @@
   - Ayrıntı: `06_Store_Descriptions`.
 - **Değişmeyenler (1.8.0):** paket adı `com.isikyolu.game`, uygulama kimliği, imza anahtarı ve kayıt anahtarları.
 - **23.12.2026 (1.9.0):** kullanıcının isteğiyle paket adı İngilizce ada göre `com.magiclumossoftware.prismway` oldu
-  (yeni yükleme anahtarıyla). Kayıt anahtarları ve Java paketleri değişmedi.
+  (aynı yükleme anahtarıyla imzalanır). Kayıt anahtarları ve Java paketleri değişmedi.

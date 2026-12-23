@@ -1,7 +1,7 @@
 # Yayın kontrol listesi — Prismway (Işık Yolu) 1.9.0
 
 > 23.12.2026: paket adı `com.magiclumossoftware.prismway` oldu, Google Play uygulama içi satın almaları (Reklamsız
-> Sürüm, Can Doldurma Paketi) eklendi, yeni yükleme anahtarı oluşturuldu. Güncelleme adımları:
+> Sürüm, Can Doldurma Paketi) eklendi; AAB mevcut yükleme anahtarıyla imzalandı. Güncelleme adımları:
 > `Prismway_Guncelleme_Rehberi.docx` (teslim zipinde ve `11_Final_Report/` içinde).
 
 İşaretli [x] maddeler bu çalışmada yapıldı ve doğrulandı. İşaretsiz [ ] maddeler **senin hesabınla / senin kararınla**
@@ -13,14 +13,14 @@ yapılmalı. Hiçbir şey Play Console'a, YouTube'a ya da başka bir platforma y
 - [x] Hedef API 36 (Android 16). minSdk 26.
 - [x] Release APK ve AAB derlendi (R8 küçültme, kaynak küçültme, 6 dil filtresi).
 - [x] Yerel (.so) kütüphane yok. 16 KB hizalama doğrulandı.
-- [x] **Yeni yükleme anahtarı oluşturuldu** (23.12.2026; sertifika SHA-256 `9A:93:06:9C:…:E1:7B`). Anahtar ve
+- [x] **Yükleme anahtarı:** sahibinin mevcut `prismway-upload.jks` anahtarı (sertifika SHA-256 `D2:CA:4F:6B:…:31:AA`). Anahtar ve
       şifresi depoda yok, yalnızca teslim zipinde (`02_IMZA_ANAHTARI_GIZLI`). Play'e yüklenecek dosya:
       `01_Game_Build/AAB/Prismway-IsikYolu-1.9.0-upload-signed-test-ads.aab` (test reklamlı; dahili/kapalı test).
-      1.8.0'ın eski anahtarı (`D2:CA:4F:6B:…`) yeni paket için kullanılmaz.
+      Yeni paket Play'de yeni uygulama olduğu için bu anahtar ilk yüklemede yeniden kaydolur.
       Sonraki sürümler için anahtarı `~/.gradle/gradle.properties` dosyasına ekle:
   ```
   # ~/.gradle/gradle.properties:
-  uploadStoreFile=/home/<sen>/magiclumos-prismway-upload.jks
+  uploadStoreFile=/home/<sen>/prismway-upload.jks
   uploadStorePassword=…
   uploadKeyAlias=upload
   uploadKeyPassword=…

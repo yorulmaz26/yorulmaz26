@@ -2,10 +2,9 @@
 
 > **23 Aralık 2026 güncellemesi (1.9.0, versionCode 13):**
 > - **Paket adı** kullanıcının isteğiyle `com.magiclumossoftware.prismway` oldu. Play'de yeni uygulama olarak
->   oluşturulur. Bu yeni paket için **yeni yükleme anahtarı** oluşturuldu (sertifika SHA-256
->   `9A:93:06:9C:89:3E:34:21:7B:5C:E3:44:DC:01:12:4E:FF:7A:15:A6:F0:D0:F7:A7:36:DF:60:F8:7C:66:E1:7B`). Anahtar ve şifresi
->   depoda yok, yalnızca `Prismway_PlayConsole_1.9.0.zip` içinde. 1.8.0'ın zipi ve eski anahtarı bu paket için
->   geçersiz.
+>   oluşturulur. AAB, sahibinin gönderdiği **mevcut yükleme anahtarıyla** (`prismway-upload.jks`, sertifika SHA-256
+>   `D2:CA:4F:6B:AC:E1:6F:F6:1C:E5:FB:56:4D:3A:67:2E:00:9B:4D:1F:B6:20:BB:24:80:46:0A:27:17:FA:31:AA`) imzalandı. Anahtar ve şifresi depoda yok, yalnızca
+>   `Prismway_PlayConsole_1.9.0.zip` içinde. 1.8.0'ın AAB'si (eski paket adı) bu uygulamaya yüklenmez.
 > - **Uygulama içi satın almalar** (Google Play Faturalandırma Kitaplığı 9.2.1): `remove_ads` (Reklamsız Sürüm,
 >   tüketilmeyen: banner ve geçiş reklamları kalkar, ödüllü videolar isteğe bağlı kalır) ve `lives_refill` (Can
 >   Doldurma Paketi, tüketilebilir; canlar doluysa saklanır). Market'te yeni **Premium** sekmesi, can kalmadı
@@ -341,7 +340,7 @@ Bilinçli olarak değiştirilmeyenler:
 |---|---|
 | `01_Game_Build/APK/Prismway-IsikYolu-1.9.0-test.apk`: imza doğrulandı, 16 KB hizalı, hedef API 36, paket `com.magiclumossoftware.prismway` | TEST EDİLDİ (23.12.2026) |
 | `01_Game_Build/AAB/Prismway-IsikYolu-1.9.0-debug-signed.aab` | TAMAMLANDI, ama Play'e yüklenmemeli |
-| Play'e yüklenecek AAB | TAMAMLANDI: `01_Game_Build/AAB/Prismway-IsikYolu-1.9.0-upload-signed-test-ads.aab` (yeni yükleme anahtarıyla imzalı, `jarsigner` doğrulandı; test reklamlı). Anahtar depoda yok, yalnızca teslim zipinde. |
+| Play'e yüklenecek AAB | TAMAMLANDI: `01_Game_Build/AAB/Prismway-IsikYolu-1.9.0-upload-signed-test-ads.aab` (mevcut yükleme anahtarıyla imzalı, `jarsigner` doğrulandı; test reklamlı). Anahtar depoda yok, yalnızca teslim zipinde. |
 | Emülatörde ya da cihazda çalıştırma | ERİŞİM GEREKLİ (bu ortamda yok). Robolectric ile gerçek çizimle 33 arayüz akışı çalıştırıldı. |
 | Gerçek AdMob kimlikleri | ERİŞİM GEREKLİ (test kimlikleriyle derlendi) |
 
@@ -459,7 +458,7 @@ Adım adım liste: `10_Release_Checklist/Release_Checklist.md`.
 
 **Paylaşılmayanlar ve yayımlananlar:**
 - İmza anahtarı, şifre ya da gizli API anahtarı bu depoda ve `RELEASE_PACKAGE` klasöründe yok. Yükleme anahtarı
-  yalnızca sahibine verilen teslim zipinde (`Prismway_PlayConsole_1.9.0.zip`; 1.8.0 zipindeki eski anahtar yeni paket için geçersiz).
+  yalnızca sahibine verilen teslim zipinde (`Prismway_PlayConsole_1.9.0.zip`).
 - Yayımlanan tek şey, sahibinin onayıyla, GitHub Pages'teki gizlilik politikası (15.12.2026; satın alma bölümüyle
   güncelleme 23.12.2026). Play Console'a ya da
   başka bir platforma hiçbir şey yüklenmedi.
