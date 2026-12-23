@@ -37,7 +37,7 @@ CANLAR
 Başarısız bir deneme 1 can götürür; bölümü geçersen can geri gelir. Canlar her 20 dakikada bir, oyun kapalıyken bile yenilenir. İlk 10 bölüm ve Sonsuz Dünya can harcamaz.
 
 İNTERNETSİZ DE OYNANIR
-Oyunun tamamı çevrimdışı oynanabilir. Gerçek parayla satın alma yoktur. Ödüllü reklamlar yalnızca sen istersen açılır; bölüm aralarındaki reklamlar seyrek gösterilir ve oyun sırasında ekranda reklam durmaz.
+Oyunun tamamı çevrimdışı oynanabilir. İsteğe bağlı uygulama içi satın almalar vardır: reklamları kaldır ya da canlarını hemen doldur. Ödüllü reklamlar yalnızca sen istersen açılır; bölüm aralarındaki reklamlar seyrek gösterilir ve oyun sırasında ekranda reklam durmaz.
 
 NASIL OYNANIR
 Dokun: zıpla. Basılı tut: daha yükseğe zıpla. Dikenlerden ve testerelerden kaç, yıldızları topla, kapıya ulaş!

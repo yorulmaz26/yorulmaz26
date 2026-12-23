@@ -146,9 +146,19 @@ data class SaveData(
     var ads: AdState = AdState(),
     var pendingEndless: PendingEndless? = null,
     var lives: LivesState = LivesState(),
+    var purchases: PurchaseState = PurchaseState(),
 ) {
     val totalStars get() = levels.values.sumOf { it.stars }
     fun stars(id: Int) = levels[id]?.stars ?: 0
     fun isCompleted(id: Int) = levels[id]?.completed == true
     fun isUnlocked(id: Int) = id <= highestUnlocked
 }
+
+/** Uygulama içi satın alma kaydı (ödeme bilgisi yok; yalnızca sonuç). Reklamsız sürüm her açılışta Play'den doğrulanır. */
+@Serializable
+data class PurchaseState(
+    var adsRemoved: Boolean = false,
+    var livesRefills: Int = 0,
+    /** İşlenmiş tüketilen satın alma jetonları (aynı satın alma iki kez ödül vermesin). */
+    var tokens: MutableList<String> = mutableListOf(),
+)

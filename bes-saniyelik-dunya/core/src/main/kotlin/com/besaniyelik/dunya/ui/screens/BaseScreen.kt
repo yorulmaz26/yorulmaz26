@@ -120,7 +120,17 @@ abstract class BaseScreen(val game: BesSaniyelikDunya) : ScreenAdapter() {
 
     open fun onBack() { game.go(MainMenuScreen(game)) }
 
+    /** Satın alma sonucu geldi (fiyatlar yüklendi, satın alma tamamlandı vb.): mağaza ekranı kendini yeniler. */
+    open fun onStoreChanged() {}
+
     override fun show() {
+        game.store.notify = { key ->
+            if (game.screen === this) {
+                if (key.isNotEmpty()) toast(L.t(key))
+                game.ads.setBanner(bannerAllowed) // reklamsız sürüm alındıysa afiş hemen kalkar
+                onStoreChanged()
+            }
+        }
         game.ads.setBanner(bannerAllowed)
         Gdx.input.inputProcessor = input
         build()

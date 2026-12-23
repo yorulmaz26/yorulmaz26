@@ -160,5 +160,8 @@ class LifeService(private val profile: ProfileService, private val time: TimeSou
         return true
     }
 
+    /** Gerçek parayla alınan can paketi: canları doldurur (canlar doluysa da sorun olmaz). */
+    fun fillPurchased() { update(); LifeManager.fill(s); profile.save(); onChanged?.invoke(1) }
+
     class Start(val ok: Boolean, val spent: Boolean)
 }

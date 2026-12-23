@@ -37,7 +37,7 @@ VIES
 Un essai raté coûte 1 vie ; réussis le niveau et elle t’est rendue. Les vies se rechargent toutes les 20 minutes, même quand le jeu est fermé. Les 10 premiers niveaux et le Monde infini ne coûtent pas de vies.
 
 JOUE HORS LIGNE
-Tout le jeu se joue hors ligne, sans connexion Internet. Il n’y a aucun achat avec de l’argent réel. Les pubs récompensées ne s’ouvrent que si tu le choisis ; les pubs entre les niveaux sont rares, et aucune pub ne reste à l’écran pendant que tu joues.
+Tout le jeu se joue hors ligne, sans connexion Internet. Des achats intégrés facultatifs permettent de supprimer les pubs ou de remplir tes vies tout de suite. Les pubs récompensées ne s’ouvrent que si tu le choisis ; les pubs entre les niveaux sont rares, et aucune pub ne reste à l’écran pendant que tu joues.
 
 COMMENT JOUER
 Touche : saute. Maintiens appuyé : saute plus haut. Évite les pics et les scies, ramasse les étoiles et atteins la porte !

@@ -100,7 +100,7 @@ Başarılı: 99/99 birim/entegrasyon testi, 274/274 paket denetimi, 6 dilde uçt
 | Reklam beyanı: Evet | MANUEL KONTROL GEREKLİ (formu siz doldurursunuz) |
 | İçerik derecelendirmesi / hedef yaş | MANUEL KONTROL GEREKLİ (`audience` ayarıyla tutarlı olmalı) |
 | SDK güncelliği | play-services-ads 25.5.0 (30 Haz 2027'de kullanımdan kalkıyor, 2028'den önce yeni nesil SDK'ya geçilmeli) |
-| Uygulama içi satın alma / Play Billing | UYGULANAMAZ (gerçek parayla satın alma yok) |
+| Uygulama içi satın alma / Play Billing | 1.2.0 ile eklendi (Billing 9.2.1, remove_ads + lives_refill); ürünler Play Console'da oluşturulmalı — MANUEL KONTROL GEREKLİ |
 | İmza | TAMAMLANDI (yükleme anahtarı) |
 | Üçüncü taraf lisansları | Nunito (OFL), libGDX (Apache 2.0), Google Mobile Ads (Google şartları); görseller kullanıcıya ait; müzik ve sesler kodla üretildi |
 

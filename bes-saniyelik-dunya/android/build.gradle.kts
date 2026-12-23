@@ -63,8 +63,8 @@ android {
         applicationId = "com.magiclumos.stopwatchshuffle"
         minSdk = 24 // Google Mobile Ads 25.x en az Android 7.0 (API 24) ister
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         manifestPlaceholders["admobAppId"] = admobAppId
         buildConfigField("String", "AD_REWARDED_UNIT", "\"$rewardedUnitId\"")
         buildConfigField("String", "AD_INTERSTITIAL_UNIT", "\"$interstitialUnitId\"")
@@ -123,6 +123,8 @@ dependencies {
     implementation("com.badlogicgames.gdx:gdx-backend-android:$gdxVersion")
     // Reklam: Google Mobile Ads (AdMob) + kullanıcı onayı (UMP). Bütün kullanım AndroidAds.kt içindedir.
     implementation("com.google.android.gms:play-services-ads:25.5.0")
+    // Google Play uygulama içi satın alma (Play şu an en az 8 istiyor)
+    implementation("com.android.billingclient:billing:9.2.1")
     implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     for (abi in listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")) {
         natives("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-$abi")

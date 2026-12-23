@@ -37,7 +37,7 @@ VITE
 Un tentativo fallito costa 1 vita; se superi il livello, la recuperi. Le vite si ricaricano ogni 20 minuti, anche a gioco chiuso. I primi 10 livelli e il Mondo Infinito non consumano vite.
 
 GIOCA OFFLINE
-Puoi giocare tutto il gioco senza connessione. Non ci sono acquisti con denaro reale. Le pubblicità con premio si aprono solo quando lo scegli tu; le pubblicità tra un livello e l'altro sono rare e non c'è nessuna pubblicità sullo schermo mentre giochi.
+Puoi giocare tutto il gioco senza connessione. Con gli acquisti in-app facoltativi puoi rimuovere la pubblicità o ricaricare subito le vite. Le pubblicità con premio si aprono solo quando lo scegli tu; le pubblicità tra un livello e l'altro sono rare e non c'è nessuna pubblicità sullo schermo mentre giochi.
 
 COME SI GIOCA
 Tocca: salta. Tieni premuto: salta più in alto. Evita spuntoni e lame rotanti, raccogli le stelle e raggiungi la porta!

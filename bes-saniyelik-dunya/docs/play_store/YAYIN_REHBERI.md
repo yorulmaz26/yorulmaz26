@@ -12,7 +12,7 @@ Durum tarihi: 21 Kasım 2026. Kurallar her yıl değişir; yüklemeden önce Pla
 | 16 KB bellek sayfası desteği | Tamam: 64-bit `.so` dosyalarında LOAD hizası 0x4000 | `readelf -lW`, `zipalign -c -P 16` |
 | İzinler | `VIBRATE` ve reklam kitaplığının ekledikleri (`INTERNET`, `ACCESS_NETWORK_STATE`, reklam ölçüm izinleri). `audience=child` iken reklam kimliği izni pakette yok | `aapt2 dump badging` |
 | Reklam | Google AdMob: isteğe bağlı ödüllü reklamlar, seyrek geçiş reklamı ve yalnızca liste menülerinin altında afiş (oyun sırasında afiş yok). Ayrıntı ve sizin yapacaklarınız: `REKLAM_REHBERI.md` | birim testleri, masaüstü denemesi; **gerçek cihazda denenmedi** |
-| Satın alma / analiz | Yok | kaynak taraması |
+| Uygulama içi satın alma | Google Play Billing 9.2.1: `remove_ads` (Reklamları Kaldır, tek seferlik), `lives_refill` (Canları Doldur, tekrar alınabilir). Ürünler Play Console'da oluşturulmalı (bkz. `RELEASE_PACKAGE/12_Update_Guide`) | birim testleri; **gerçek cihazda denenmedi** |
 | En düşük Android sürümü | 7.0 (API 24): reklam kitaplığı gerektiriyor | `aapt2 dump badging` |
 | Uygulama içinde gizlilik politikası | Tamam: Ayarlar > Gizlilik Politikası | masaüstü ekran görüntüsü |
 | Android 16 geri tuşu | Eski davranış korunuyor (`enableOnBackInvokedCallback="false"`): geri tuşu oyunun kendi menüsüne gider | manifest; **gerçek cihazda denenmedi** |
@@ -51,7 +51,7 @@ Geçerlilik süresi 22 Ekim 2033'ten sonra bitmeli (10000 gün yeterli). İlk y�
 |---|---|
 | Uygulama erişimi | Tüm işlevler özel erişim olmadan kullanılabilir |
 | Reklamlar | **Evet, reklam içeriyor** |
-| İçerik derecelendirmesi (IARC) | Kategori: oyun. Gerçekçi olmayan çizgi film tehlikeleri (diken, testere), karakter yenilip yeniden doğar, kan yok, kullanıcılar arası etkileşim yok, satın alma yok, konum paylaşımı yok; reklam var |
+| İçerik derecelendirmesi (IARC) | Kategori: oyun. Uygulama içi satın alma: EVET. Gerçekçi olmayan çizgi film tehlikeleri (diken, testere), karakter yenilip yeniden doğar, kan yok, kullanıcılar arası etkileşim yok, konum paylaşımı yok; reklam var |
 | Hedef kitle | Sizin kararınız ve `ads.properties` içindeki `audience` ile aynı olmalı. 13 yaş altını da seçerseniz (`audience=child`) Aileler Politikası uygulanır: reklamlar çocuklara uygun modda istenir. Yalnızca 13 yaş üstü seçerseniz (`audience=general`) çizgi film tarzı "çocuklara hitap ediyor" sayılıp sorgulanabilir |
 | Veri güvenliği | Reklam kitaplığı nedeniyle toplanıyor ve paylaşılıyor: yaklaşık konum, uygulama etkileşimleri, tanılama, cihaz kimlikleri (ayrıntı: `REKLAM_REHBERI.md` bölüm 2.7). Hesap oluşturma yok |
 | Haber / sağlık / finans / devlet uygulaması | Hayır |

@@ -102,6 +102,9 @@ class AdDirector(
     private var breaksSinceInterstitial = 0
 
     private val data get() = profile.data
+    /** Satın almalar: "Reklamları Kaldır" alındıysa banner ve geçiş reklamı gösterilmez (ödüllü reklamlar isteğe bağlı kalır). */
+    var store: com.besaniyelik.dunya.billing.Store? = null
+    val adsRemoved: Boolean get() = store?.adsRemoved == true
 
     /** Reklam altyapısı olan bir platformda mıyız (reklamla ilgili arayüz yalnızca o zaman gösterilir)? */
     val supported: Boolean get() = service.supported()
@@ -141,13 +144,14 @@ class AdDirector(
     /** Bir bölüm tamamlandı: doğal ara sayacı ilerler; sıradaki arada reklam gösterilebilecekse yükleme başlatılır. */
     fun onBreakEarned() {
         breaksSinceInterstitial++
+        if (adsRemoved) return
         if (data.stats.levelsCompleted + 1 >= INTERSTITIAL_AFTER_LEVELS && breaksSinceInterstitial + 1 >= INTERSTITIAL_EVERY_BREAKS) service.prepareInterstitial()
     }
 
     /** Şu anda (doğal bir arada) geçiş reklamı göstermek kurallara uygun mu? */
     fun interstitialDue(): Boolean {
         val t = now()
-        return service.interstitialReady() &&
+        return !adsRemoved && service.interstitialReady() &&
             data.stats.levelsCompleted >= INTERSTITIAL_AFTER_LEVELS &&
             breaksSinceInterstitial >= INTERSTITIAL_EVERY_BREAKS &&
             t - lastInterstitialAt >= INTERSTITIAL_MIN_GAP_MS &&
@@ -240,8 +244,8 @@ class AdDirector(
     // ------------------------------------------------------------------ afiş
 
     /** Afiş yalnızca ekran izin veriyorsa görünür (bkz. BaseScreen.bannerAllowed). */
-    fun setBanner(visible: Boolean) = service.setBannerVisible(visible)
-    val bannerHeightPx: Int get() = service.bannerHeightPx()
+    fun setBanner(visible: Boolean) = service.setBannerVisible(visible && !adsRemoved)
+    val bannerHeightPx: Int get() = if (adsRemoved) 0 else service.bannerHeightPx()
 
     val childDirected: Boolean get() = service.childDirected()
     val privacyOptionsRequired: Boolean get() = service.privacyOptionsRequired()

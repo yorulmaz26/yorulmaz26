@@ -37,7 +37,7 @@ VIDAS
 Un intento fallido cuesta 1 vida; si superas el nivel, la recuperas. Las vidas se recargan cada 20 minutos, incluso con el juego cerrado. Los primeros 10 niveles y el Mundo Infinito no gastan vidas. En cada intento tienes 3 corazones.
 
 JUEGA SIN INTERNET
-Todo el juego se puede jugar sin conexión, sin wifi. No hay compras con dinero real. Los anuncios con recompensa solo se abren cuando tú quieres; los anuncios entre niveles son poco frecuentes y no hay ningún anuncio en pantalla mientras juegas.
+Todo el juego se puede jugar sin conexión, sin wifi. Con compras opcionales dentro de la app puedes quitar los anuncios o rellenar tus vidas al instante. Los anuncios con recompensa solo se abren cuando tú quieres; los anuncios entre niveles son poco frecuentes y no hay ningún anuncio en pantalla mientras juegas.
 
 CÓMO JUGAR
 Toca: salta. Mantén presionado: salta más alto. Esquiva pinchos y sierras, recoge las estrellas y ¡llega a la puerta!

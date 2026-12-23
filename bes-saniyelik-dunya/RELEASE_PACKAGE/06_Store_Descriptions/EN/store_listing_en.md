@@ -37,7 +37,7 @@ LIVES
 A failed attempt costs 1 life; beat the level and you get it back. Lives refill every 20 minutes, even while the game is closed. The first 10 levels and Endless World don't cost lives.
 
 PLAY OFFLINE
-The whole game can be played offline. There are no real-money purchases. Rewarded ads only open when you choose; ads between levels are rare, and no ad sits on screen while you play.
+The whole game can be played offline. Optional in-app purchases let you remove ads or refill your lives instantly. Rewarded ads only open when you choose; ads between levels are rare, and no ad sits on screen while you play.
 
 HOW TO PLAY
 Tap: jump. Hold: jump higher. Dodge spikes and saws, collect the stars and reach the door!

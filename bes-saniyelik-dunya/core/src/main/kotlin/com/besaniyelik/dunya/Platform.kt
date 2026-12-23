@@ -8,6 +8,9 @@ interface Platform {
     /** Reklam altyapısı; reklamsız platformlarda [AdService.NONE]. */
     val ads: com.besaniyelik.dunya.ads.AdService get() = com.besaniyelik.dunya.ads.AdService.NONE
 
+    /** Uygulama içi satın alma (Android: Google Play Billing); desteklenmeyen platformlarda [BillingService.NONE]. */
+    val billing: com.besaniyelik.dunya.billing.BillingService get() = com.besaniyelik.dunya.billing.BillingService.NONE
+
     /** Can yenilenmesi için zaman kaynağı (Android: elapsedRealtime + açılış sayacı). */
     val time: com.besaniyelik.dunya.progress.TimeSource get() = com.besaniyelik.dunya.progress.SystemTimeSource
 

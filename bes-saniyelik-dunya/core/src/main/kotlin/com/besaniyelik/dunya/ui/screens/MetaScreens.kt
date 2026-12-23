@@ -119,10 +119,30 @@ class ShopScreen(game: BesSaniyelikDunya) : BaseScreen(game) {
         gemButton?.enabled = ready
         gemStatus?.setText(if (ready) "" else L.t("ads.preparing"))
     }
+    override fun onStoreChanged() { rebuild() }
     override fun build() {
         val d = game.profile.data
         root.add(header(L.t("shop.title"))).growX().padTop(20f).row()
         val list = Table()
+        // Uygulama içi satın alma: reklamları kaldır (tek seferlik). Fiyat Google Play'den, oyuncunun para biriminde gelir.
+        if (game.store.supported) {
+            val st = game.store
+            val card = Table().apply { background = kit.patch(if (st.adsRemoved) "panel" else "panel_yellow"); pad(14f, 22f, 18f, 22f) }
+            card.add(Image(a.ui(if (st.adsRemoved) "g_check" else "b_star")).apply { if (st.adsRemoved) color = Palette.GRASS }).size(72f).padRight(16f)
+            val txt = Table()
+            txt.add(kit.label(if (st.adsRemoved) L.t("shop.remove_ads_owned") else L.t("shop.remove_ads_title"), a.f28, Palette.INK, Align.left)).left().row()
+            txt.add(kit.label(L.t("shop.remove_ads_text"), a.f22, Palette.INK_SOFT, Align.left, wrap = true)).width(440f).left()
+            card.add(txt).padRight(16f)
+            if (!st.adsRemoved) {
+                val price = st.price(com.besaniyelik.dunya.billing.Products.REMOVE_ADS)
+                val b = kit.button(if (price != null) L.t("chars.buy", "price" to price) else L.t("store.loading"), "green", "g_check", a.f28) {
+                    st.buy(com.besaniyelik.dunya.billing.Products.REMOVE_ADS)
+                }
+                b.enabled = price != null
+                card.add(b).width(300f).height(92f)
+            }
+            list.add(card).padTop(6f).padBottom(10f).row()
+        }
         // Kalıcı canlar: 20 dakikada bir yenilenir; beklemek istemeyen oyuncu elmasla doldurabilir ya da reklam izleyebilir
         if (game.lives.enabled) {
             val lc = Table().apply { background = kit.patch("panel"); pad(14f, 22f, 18f, 22f) }
@@ -181,7 +201,8 @@ class ShopScreen(game: BesSaniyelikDunya) : BaseScreen(game) {
         }
         list.add(packs).row()
         list.add(kit.label(L.t("shop.chars_hint"), a.f22, Palette.INK_SOFT, wrap = true)).width(600f).padTop(14f).row()
-        list.add(kit.button(L.t("menu.characters"), "pink", "b_person") { game.go(CharacterScreen(game)) }).width(380f).height(110f).padTop(8f).padBottom(30f)
+        list.add(kit.button(L.t("menu.characters"), "pink", "b_person") { game.go(CharacterScreen(game)) }).width(380f).height(110f).padTop(8f).padBottom(if (game.store.supported) 10f else 30f).row()
+        if (game.store.supported) list.add(kit.button(L.t("shop.restore"), "white", "g_retry", a.f28, Palette.INK) { game.store.restore() }).width(420f).height(88f).padBottom(30f)
         root.add(scroll(list)).grow().padTop(10f)
     }
 }
@@ -355,6 +376,7 @@ class SettingsScreen(game: BesSaniyelikDunya) : BaseScreen(game) {
             rebuild()
         }).width(420f).height(92f).padTop(12f).row()
         side.add(kit.button(L.t("settings.privacy"), "white", "g_info", a.f28, Palette.INK) { showPrivacy() }).width(420f).height(88f).padTop(12f).row()
+        if (game.store.supported) side.add(kit.button(L.t("shop.restore"), "white", "g_retry", a.f28, Palette.INK) { game.store.restore() }).width(420f).height(88f).padTop(10f).row()
         // Reklam onayı gereken bölgelerde (ör. AB) oyuncu tercihini buradan değiştirebilir
         if (game.ads.privacyOptionsRequired) side.add(kit.button(L.t("settings.ad_prefs"), "white", "g_info", a.f28, Palette.INK) { game.ads.showPrivacyOptions() }).width(420f).height(88f).padTop(10f).row()
         val about = Table().apply { background = kit.patch("chip"); pad(10f, 14f, 14f, 14f) }
@@ -397,7 +419,7 @@ class SettingsScreen(game: BesSaniyelikDunya) : BaseScreen(game) {
         }
     }
 
-    companion object { const val APP_VERSION = "1.1.0" }
+    companion object { const val APP_VERSION = "1.2.0" }
 }
 
 /**

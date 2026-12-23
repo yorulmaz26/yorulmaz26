@@ -38,6 +38,8 @@ class BesSaniyelikDunya(val platform: Platform = Platform.NONE) : Game() {
     lateinit var ads: com.besaniyelik.dunya.ads.AdDirector
     /** Kalıcı canlar (20 dakikada bir yenilenir). */
     lateinit var lives: LifeService
+    /** Uygulama içi satın almalar (reklamsız sürüm, can paketi). */
+    lateinit var store: com.besaniyelik.dunya.billing.Store
     lateinit var batch: SpriteBatch
     private var pending: BaseScreen? = null
 
@@ -55,6 +57,9 @@ class BesSaniyelikDunya(val platform: Platform = Platform.NONE) : Game() {
         L.use(st.language)
         lives = LifeService(profile, platform.time)
         lives.update()
+        store = com.besaniyelik.dunya.billing.Store(platform.billing, profile) { lives }
+        ads.store = store
+        store.start()
         ads = com.besaniyelik.dunya.ads.AdDirector(platform.ads, profile)
         audio = AudioManager { profile.data.settings }
         kit = UiKit(assets, audio)
@@ -98,7 +103,7 @@ class BesSaniyelikDunya(val platform: Platform = Platform.NONE) : Game() {
     fun vibrate(ms: Int) { if (profile.data.settings.vibration) platform.vibrate(ms) }
 
     override fun pause() { super.pause(); ads.onAppPaused(); lives.update(); profile.save(); audio.pause() }
-    override fun resume() { super.resume(); ads.onAppResumed(); lives.update(); audio.resume() }
+    override fun resume() { super.resume(); ads.onAppResumed(); lives.update(); store.onResume(); audio.resume() }
 
     override fun dispose() {
         screen?.dispose()

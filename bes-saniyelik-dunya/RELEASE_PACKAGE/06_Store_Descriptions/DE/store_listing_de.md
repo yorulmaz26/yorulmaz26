@@ -37,7 +37,7 @@ LEBEN
 Ein gescheiterter Versuch kostet 1 Leben; schaffst du das Level, bekommst du es zurück. Alle 20 Minuten kommt ein Leben zurück, auch wenn das Spiel geschlossen ist. Die ersten 10 Level und die Endlose Welt kosten keine Leben.
 
 OFFLINE SPIELEN
-Das ganze Spiel ist ohne Internet spielbar. Es gibt keine Käufe mit echtem Geld. Werbung mit Belohnung startet nur, wenn du es willst; Werbung zwischen den Leveln ist selten, und während du spielst, ist keine Werbung auf dem Bildschirm.
+Das ganze Spiel ist ohne Internet spielbar. Mit optionalen In-App-Käufen kannst du die Werbung entfernen oder deine Leben sofort auffüllen. Werbung mit Belohnung startet nur, wenn du es willst; Werbung zwischen den Leveln ist selten, und während du spielst, ist keine Werbung auf dem Bildschirm.
 
 SO WIRD GESPIELT
 Tippen: springen. Gedrückt halten: höher springen. Weich Stacheln und Sägen aus, sammle die Sterne und erreiche die Tür!

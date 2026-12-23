@@ -34,7 +34,7 @@ Bir an yer çekimi ters döner ve tavanda koşarsın. Sonra zaman yavaşlar, zem
 - Kontrol noktaları ve 3 can: hata yapınca bölümün en başına dönmezsin
 
 İNTERNETSİZ DE OYNANIR
-Oyunun tamamı çevrimdışı oynanabilir. Gerçek parayla satın alma yoktur. Reklamlar seni yormaz: ödüllü reklamlar yalnızca sen istersen açılır (ek can, ek altın, elmas), bölüm aralarındaki reklamlar seyrek gösterilir, oyun sırasında ekranda reklam durmaz.
+Oyunun tamamı çevrimdışı oynanabilir. İsteğe bağlı uygulama içi satın almalar vardır (reklamları kaldır, canları doldur). Reklamlar seni yormaz: ödüllü reklamlar yalnızca sen istersen açılır (ek can, ek altın, elmas), bölüm aralarındaki reklamlar seyrek gösterilir, oyun sırasında ekranda reklam durmaz.
 
 NASIL OYNANIR
 Dokun: zıpla. Basılı tut: daha yükseğe zıpla. Dikenlerden ve testerelerden kaç, yıldızları topla, kapıya ulaş.

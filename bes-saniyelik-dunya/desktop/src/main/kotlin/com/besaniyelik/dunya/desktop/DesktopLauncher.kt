@@ -25,12 +25,15 @@ fun main(args: Array<String>) {
     }
     // -Dads=fake : reklam akışlarını masaüstünde denemek için sahte reklam hizmeti (gerçek reklam yalnızca Android'de)
     val fakeAds = if (System.getProperty("ads") == "fake") FakeAds() else null
+    // -Dbilling=fake : mağaza ekranlarını masaüstünde denemek için sahte satın alma (fiyatlar örnek)
+    val fakeBilling = if (System.getProperty("billing") == "fake") FakeBilling() else null
     // -Dlang=de : oyunu o dilde açar (telefon dilinin masaüstü karşılığı; kayıtlı dil tercihi yoksa geçerlidir)
     val game = BesSaniyelikDunya(object : Platform {
         override val name = "desktop"
         override fun vibrate(ms: Int) {}
         override val ads: AdService get() = fakeAds ?: AdService.NONE
         override fun systemLanguage(): String = System.getProperty("lang") ?: java.util.Locale.getDefault().language
+        override val billing: com.besaniyelik.dunya.billing.BillingService get() = fakeBilling ?: com.besaniyelik.dunya.billing.BillingService.NONE
     })
     val record = System.getProperty("record")
     val store = System.getProperty("store")
@@ -41,6 +44,18 @@ fun main(args: Array<String>) {
         shots != null -> game.debugHook = ScreenshotTour(shots, fakeAds)::step
     }
     Lwjgl3Application(game, config)
+}
+
+/** Masaüstü denemesi için sahte mağaza: satın almalar hemen tamamlanır. */
+class FakeBilling : com.besaniyelik.dunya.billing.BillingService {
+    private var l: com.besaniyelik.dunya.billing.BillingListener? = null
+    private var n = 0
+    override fun start(listener: com.besaniyelik.dunya.billing.BillingListener) { l = listener; listener.onRestoreResult(emptySet()); listener.onProductsChanged() }
+    override fun price(productId: String) = when (productId) { com.besaniyelik.dunya.billing.Products.REMOVE_ADS -> "₺49,99"; else -> "₺9,99" }
+    override fun launch(productId: String) {
+        if (productId in com.besaniyelik.dunya.billing.Products.CONSUMABLE) l?.onConsumed(productId, "deneme-${n++}") else l?.onOwned(productId, false)
+    }
+    override fun restore() { l?.onRestoreResult(emptySet()) }
 }
 
 /**

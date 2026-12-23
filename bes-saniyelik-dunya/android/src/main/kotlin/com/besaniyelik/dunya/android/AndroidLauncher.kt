@@ -25,9 +25,13 @@ class AndroidLauncher : AndroidApplication() {
         // Reklam altyapısı kurulamazsa oyun reklamsız çalışır
         val adService = try { AndroidAds(this) } catch (t: Throwable) { android.util.Log.w("Reklam", "reklam altyapısı kurulamadı", t); null }
         androidAds = adService
+        // Uygulama içi satın alma; kurulamazsa oyun satın almasız çalışır
+        val billing = try { AndroidBilling(this) } catch (t: Throwable) { android.util.Log.w("Satinalma", "satın alma kurulamadı", t); null }
+        androidBilling = billing
         val platform = object : Platform {
             override val name = "android"
             override val ads: AdService get() = adService ?: AdService.NONE
+            override val billing: com.besaniyelik.dunya.billing.BillingService get() = billing ?: com.besaniyelik.dunya.billing.BillingService.NONE
             override val time: com.besaniyelik.dunya.progress.TimeSource = AndroidTimeSource(applicationContext)
             override fun systemLanguage(): String =
                 if (Build.VERSION.SDK_INT >= 24) resources.configuration.locales[0].language else java.util.Locale.getDefault().language
@@ -45,6 +49,7 @@ class AndroidLauncher : AndroidApplication() {
     }
 
     private var androidAds: AndroidAds? = null
+    private var androidBilling: AndroidBilling? = null
 
     override fun onResume() {
         super.onResume()
@@ -69,6 +74,7 @@ class AndroidLauncher : AndroidApplication() {
 
     override fun onDestroy() {
         androidAds?.onHostDestroyed()
+        androidBilling?.destroy()
         super.onDestroy()
     }
 }

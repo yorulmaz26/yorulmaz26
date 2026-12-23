@@ -1,6 +1,6 @@
 # Gizlilik Politikası — 5 Saniyelik Dünya (Stopwatch Shuffle)
 
-Son güncelleme: 28 Kasım 2026
+Son güncelleme: 23 Aralık 2026
 
 5 Saniyelik Dünya / Stopwatch Shuffle (paket adı: `com.magiclumos.stopwatchshuffle`), Magic Lumos Software tarafından geliştirilen ve çevrimdışı da oynanabilen bir oyundur. Oyunun kendisi sizden hiçbir kişisel bilgi istemez; hesap açmanız gerekmez.
 
@@ -27,9 +27,9 @@ Bu veriler oyunun geliştiricisine iletilmez; Google tarafından reklam, analiz 
 
 Ödüllü reklamlar isteğe bağlıdır: yalnızca siz üzerinde "Reklam izle" yazan bir düğmeye bastığınızda gösterilir.
 
-## Satın alma
+## Uygulama içi satın almalar
 
-Gerçek parayla satın alma yoktur. Altın ve elmaslar oynayarak ya da isteğe bağlı reklam izleyerek kazanılır.
+Oyunda isteğe bağlı satın almalar vardır: **Reklamları Kaldır** (tek seferlik; menülerdeki banner ve bölüm arası reklamları kalıcı olarak kaldırır, ödül veren isteğe bağlı reklamlar kullanılabilir kalır) ve **Canları Doldur** (tekrar alınabilir). Ödemeler tamamen Google Play tarafından işlenir; kart ya da ödeme bilgileriniz oyuna ve geliştiriciye ulaşmaz. Oyun yalnızca satın almanın sonucunu ve Google Play'in verdiği satın alma kodunu cihazınızda saklar (aynı satın almanın iki kez işlenmemesi için); bu bilgi geliştiriciye gönderilmez. Reklamsız sürüm her açılışta Google Play'den doğrulanır. Satın alımlar Mağaza ya da Ayarlar ekranındaki "Satın Alımları Geri Yükle" düğmesiyle geri yüklenir; iadeler Google Play üzerinden yapılır. Altın ve elmaslar gerçek parayla satılmaz.
 
 ## Kayıt dosyası
 
@@ -37,7 +37,7 @@ Gerçek parayla satın alma yoktur. Altın ve elmaslar oynayarak ya da isteğe b
 
 ## İzinler
 
-Titreşim (Ayarlar ekranından kapatılabilir); reklam kitaplığı için internet erişimi, ağ durumu, reklam ölçümü ve arka plan işleri.
+Titreşim (Ayarlar ekranından kapatılabilir); reklam kitaplığı için internet erişimi, ağ durumu, reklam ölçümü ve arka plan işleri; satın alma için Google Play faturalandırma izni.
 
 ## Çocuklar
 
@@ -59,7 +59,7 @@ Sorularınız için: **magiclumossoftware@gmail.com**.
 
 # Privacy Policy — Stopwatch Shuffle (5 Saniyelik Dünya)
 
-Last updated: 28 November 2026
+Last updated: 23 December 2026
 
 Stopwatch Shuffle / 5 Saniyelik Dünya (package name `com.magiclumos.stopwatchshuffle`) is a game developed by Magic Lumos Software that can also be played offline. The game itself asks you for no personal information and requires no account.
 
@@ -80,11 +80,11 @@ This data is not sent to the developer of the game; it is processed by Google fo
 
 **Rewarded ads** are optional: they are shown only when you tap a button labelled "Reklam izle" (Watch ad).
 
-**Purchases:** There are no real-money purchases. Coins and gems are earned by playing or by optionally watching ads.
+**In-app purchases:** The game offers optional purchases: **Remove Ads** (one-time; permanently removes banner ads in menus and ads between levels, while optional rewarded ads stay available) and **Refill Lives** (can be bought again). Payments are processed entirely by Google Play; your card or payment details never reach the game or the developer. The game only stores the result of a purchase and the purchase code issued by Google Play on your device (so the same purchase is not processed twice); this is not sent to the developer. The ad-free version is verified with Google Play each time the game starts. Purchases can be restored with the "Restore Purchases" button on the Shop or Settings screen; refunds are handled through Google Play. Coins and gems are not sold for real money.
 
 **Save file:** Your progress (unlocked levels, stars, lives, language preference and other settings) is stored only on your device. If Android backup is enabled on your device, this file may be included in the backup of your own Google account; the developer has no access to that backup. You can delete the save with the "Reset Progress" button on the Settings screen or by uninstalling the app.
 
-**Permissions:** Vibration (can be turned off in Settings); for the ads library: internet access, network state, ad measurement and background work.
+**Permissions:** Vibration (can be turned off in Settings); for the ads library: internet access, network state, ad measurement and background work; the Google Play billing permission for purchases.
 
 **Children:** The game does not knowingly ask children for personal information.
 

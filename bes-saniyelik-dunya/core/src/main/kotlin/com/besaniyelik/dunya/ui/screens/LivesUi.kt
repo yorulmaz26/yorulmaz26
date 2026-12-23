@@ -114,6 +114,13 @@ fun BaseScreen.showLives(onReady: (() -> Unit)? = null, onCancel: () -> Unit = {
         val adCell = opts.add(adBtn).width(420f).height(92f).pad(6f)
         opts.add(gemBtn).width(420f).height(92f).pad(6f)
         p.add(opts).padTop(12f).row()
+        // Uygulama içi satın alma: canları hemen doldur (fiyat Google Play'den gelir)
+        val store = game.store
+        val buyBtn = if (store.supported) kit.button(L.t("store.loading"), "green", "b_heart", a.f28) {
+            if (!lives.full) store.buy(com.besaniyelik.dunya.billing.Products.LIVES_REFILL)
+        } else null
+        val buyLabel = buyBtn?.children?.firstOrNull { it is com.badlogic.gdx.scenes.scene2d.ui.Label } as? com.badlogic.gdx.scenes.scene2d.ui.Label
+        if (buyBtn != null) p.add(buyBtn).width(500f).height(92f).padTop(2f).row()
         val exits = Table()
         val play = if (onReady != null) kit.button(L.t("lives.play"), "green", "g_play") { close(); onReady() } else null
         if (play != null) exits.add(play).width(300f).height(96f).pad(6f)
@@ -135,6 +142,12 @@ fun BaseScreen.showLives(onReady: (() -> Unit)? = null, onCancel: () -> Unit = {
             adCell.width(if (showAd) 420f else 0f).pad(if (showAd) 6f else 0f)
             gemBtn.enabled = !lives.full && game.profile.data.gems >= GameConfig.LIFE_REFILL_GEMS
             play?.enabled = n > 0
+            if (buyBtn != null) {
+                val price = store.price(com.besaniyelik.dunya.billing.Products.LIVES_REFILL)
+                buyLabel?.setText(if (price != null) L.t("lives.buy_money", "price" to price) else L.t("store.loading"))
+                buyBtn.enabled = price != null && !lives.full
+                buyBtn.isVisible = !lives.full
+            }
         }
         refresh()
         p.addAction(Actions.forever(Actions.sequence(Actions.delay(0.25f), Actions.run { refresh(); p.invalidateHierarchy() })))
