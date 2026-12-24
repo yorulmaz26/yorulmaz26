@@ -1,4 +1,4 @@
-# Google Play yayın kontrol listesi — Doppelglow / Gölgen Seni Yakalamasın 1.2.0 (versionCode 4)
+# Google Play yayın kontrol listesi — Doppelglow / Gölgen Seni Yakalamasın 1.2.0 (versionCode 5)
 
 Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · ✋ MANUEL KONTROL GEREKLİ · ➖ UYGULANAMAZ
 
