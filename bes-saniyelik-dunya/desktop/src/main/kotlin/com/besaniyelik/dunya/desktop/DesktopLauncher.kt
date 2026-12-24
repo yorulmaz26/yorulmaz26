@@ -308,10 +308,13 @@ class MediaTour(private val dir: String, private val mode: Mode) {
     private var ffmpeg: Process? = null
     private var recW = 0; private var recH = 0
     private val log = StringBuilder()
+    /** Kayıt kare hızı (-DrecFps=60: tanıtım videosunda ağır çekim için akıcı görüntü). */
+    private val recFps = (System.getProperty("recFps") ?: "30").toInt()
+    private val k = recFps / 30
 
     init {
         java.io.File(dir).mkdirs()
-        if (mode == Mode.RECORD) BaseScreen.fixedDelta = 1f / 30f
+        if (mode == Mode.RECORD) BaseScreen.fixedDelta = 1f / recFps
         fun screen(name: String, wait: Int = 50, f: (BesSaniyelikDunya) -> Unit) { steps.add(Step.Run(f)); steps.add(Step.Wait(wait)); steps.add(Step.Shot(name)) }
         steps.add(Step.Wait(20))
         steps.add(Step.Run { g -> showcaseSave(g) })
@@ -352,13 +355,13 @@ class MediaTour(private val dir: String, private val mode: Mode) {
         } else {
             // kayıt listesi: ad=bölüm,... ve ekran kayıtları
             val lv = (System.getProperty("recLevels") ?: "2,61,160,215,280,330,377,420,470,120").split(",").map { it.trim().toInt() }
-            for (id in lv) steps.add(Step.Play(id, rec = "lv%03d".format(id), afterFrames = 120))
+            for (id in lv) steps.add(Step.Play(id, rec = "lv%03d".format(id), afterFrames = 120 * k))
             steps.add(Step.Run { g -> g.go(MapSelectScreen(g)) }); steps.add(Step.Wait(30)); steps.add(Step.RecStart("maps")); steps.add(Step.Wait(90)); steps.add(Step.RecStop())
             steps.add(Step.Run { g -> g.go(CharacterScreen(g)) }); steps.add(Step.Wait(30)); steps.add(Step.RecStart("characters")); steps.add(Step.Wait(90)); steps.add(Step.RecStop())
             steps.add(Step.Run { g -> g.go(LevelSelectScreen(g, 6)) }); steps.add(Step.Wait(30)); steps.add(Step.RecStart("levelmap")); steps.add(Step.Wait(90)); steps.add(Step.RecStop())
             steps.add(Step.Run { g -> g.go(GameScreen(g, null, 42L, emptyList())) }); steps.add(Step.Wait(40))
             steps.add(Step.RecStart("endless")); steps.add(Step.Run { tap(true) }); steps.add(Step.Wait(2)); steps.add(Step.Run { tap(false) })
-            steps.add(Step.Wait(30 * 8)); steps.add(Step.RecStop())
+            steps.add(Step.Wait(recFps * (System.getProperty("recEndlessSec") ?: "8").toInt())); steps.add(Step.RecStop())
             steps.add(Step.Run { g -> g.go(MainMenuScreen(g)) }); steps.add(Step.Wait(30)); steps.add(Step.RecStart("menu")); steps.add(Step.Wait(90)); steps.add(Step.RecStop())
         }
         steps.add(Step.Run { java.io.File("$dir/media_log.txt").writeText(log.toString()); BaseScreen.fixedDelta = null; Gdx.app.exit() })
@@ -396,8 +399,8 @@ class MediaTour(private val dir: String, private val mode: Mode) {
         val pl = play
         if (pg != null && pl != null) {
             playFrames++
-            if (playFrames == 30) { tap(true) }
-            if (playFrames == 32) { tap(false) }
+            if (playFrames == 30 * k) { tap(true) }
+            if (playFrames == 32 * k) { tap(false) }
             val sim = pg.simulation
             pl.shotsAt.forEach { (t, name) -> if (sim.tick >= t && !taken.contains(name)) { taken.add(name); shot(name) } }
             if ((sim.status == com.besaniyelik.dunya.sim.SimStatus.COMPLETE || sim.tick >= pl.untilTick) && doneAt < 0) doneAt = playFrames
@@ -405,7 +408,7 @@ class MediaTour(private val dir: String, private val mode: Mode) {
                 log.append("bölüm ${pl.id}: ${sim.status} tick ${sim.tick} yıldız ${sim.starsCollected}\n")
                 if (pl.rec != null) stopRec()
                 playing = null; play = null
-            } else if (playFrames > 30 * 600 || sim.status == com.besaniyelik.dunya.sim.SimStatus.GAME_OVER) {
+            } else if (playFrames > recFps * 600 || sim.status == com.besaniyelik.dunya.sim.SimStatus.GAME_OVER) {
                 log.append("bölüm ${pl.id}: BAŞARISIZ ${sim.status}\n")
                 if (pl.rec != null) stopRec()
                 playing = null; play = null
@@ -436,8 +439,8 @@ class MediaTour(private val dir: String, private val mode: Mode) {
     private fun startRec(name: String) {
         stopRec()
         recW = Gdx.graphics.backBufferWidth; recH = Gdx.graphics.backBufferHeight
-        val pb = ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "${recW}x$recH", "-r", "30", "-i", "-",
-            "-vf", "vflip", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "$dir/$name.mp4")
+        val pb = ProcessBuilder("ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "${recW}x$recH", "-r", "$recFps", "-i", "-",
+            "-vf", "vflip", "-c:v", "libx264", "-preset", "veryfast", "-crf", if (recFps > 30) "15" else "12", "-pix_fmt", "yuv420p", "$dir/$name.mp4")
         pb.redirectErrorStream(true); pb.redirectOutput(java.io.File("$dir/$name.ffmpeg.log"))
         ffmpeg = pb.start()
         log.append("kayıt: $name ${recW}x$recH\n")
