@@ -192,6 +192,7 @@ def build(dur):
                 for s in range(16):
                     if s % 2 == 1: mx.add(tb + s * BEAT / 4, hat(), 0.25 + 0.04 * s / 16, pan=0.3 if s % 4 == 1 else -0.3)
                 if b == 0: mx.add(tb, impact(3.0), 0.5, verb=0.3)
+                if b == 1: mx.add(tb, impact(2.5), 0.5, verb=0.4); mx.add(tb, kick(True), 0.6)
                 if last:
                     mx.add(tb, riser(BAR), 0.8, verb=0.3)
                     mx.add(tb + BAR - 1.4, rev_cymbal(1.4), 0.8)

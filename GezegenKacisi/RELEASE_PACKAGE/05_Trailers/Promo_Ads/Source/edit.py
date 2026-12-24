@@ -43,11 +43,9 @@ def count(t0, t1, n, word, y=0.3):
 def b(n): return n * B
 
 if DUR == 30:
-    # GİRİŞ (0 – 3,75)
-    G(0, BAR, 'hard', key=4, at=0.55, speed='slow', z=(1.22, 1.38), follow=0.9)
-    slam(0.23, BAR - 0.05, 'ONE TAP.', y=0.27)
-    G(BAR, 2 * BAR, 'storm', key=3, at=0.45, speed='n', z=(1.0, 1.18), follow=0.5, fx='flash')
-    slam(BAR + 0.23, 2 * BAR - 0.02, 'ONE GAP.', y=0.27, accent=WARM)
+    # GİRİŞ (0 – 3,75): Magic Lumos açılışı + oyun logosu
+    C(0, BAR, 'studio')
+    C(BAR, 2 * BAR, 'logo', fx='flash', intro=True)
     # PATLAMA (3,75 – 15): her 2 vuruşta bir dünya
     t = 2 * BAR
     seq = [('lava', 3, 'LAVA SEA'), ('storm', 6, 'ELECTRIC STORM'), ('meteor', 4, 'METEOR SHOWER'), ('blackhole', 4, 'BLACK HOLE'),
@@ -57,9 +55,11 @@ if DUR == 30:
     for i, (c, k, lab) in enumerate(seq):
         G(t, t + b(2), c, key=k, at=0.5, z=(1.05, 1.16), follow=0.55, fx=fxs[i % 4] if i else 'flash',
           tri=[seq[(i + 4) % len(seq)][0], c, seq[(i + 7) % len(seq)][0]] if (not V and i in (0, 1, 8, 9)) else None)
-        if lab and i >= 2: label(t + 0.05, t + b(2) - 0.05, lab)
+        if lab and i >= 4: label(t + 0.05, t + b(2) - 0.05, lab)
         t += b(2)
-    slam(2 * BAR + 0.02, 3 * BAR - 0.05, '10 WILD WORLDS', y=0.24, size=132, accent=WARM)
+    slam(2 * BAR + 0.02, 2 * BAR + b(2) - 0.04, 'ONE TAP.', y=0.27)
+    slam(2 * BAR + b(2) + 0.02, 3 * BAR - 0.04, 'ONE GAP.', y=0.27, accent=WARM)
+    slam(3 * BAR + 0.02, 4 * BAR - 0.05, '10 WILD WORLDS', y=0.24, size=132, accent=WARM)
     words(5 * BAR - 0.05, [('FIREBALLS.', 4 * BAR), ('LIGHTNING.', 4 * BAR + B), ('BLACK HOLES.', 4 * BAR + 2 * B)], y=0.22, size=112)
     count(6 * BAR, 7 * BAR - 0.05, 500, 'LEVELS', y=0.25)
     # kalan 2 bar içinde son çekim: bölüm geçildi (7. bar sonu)
@@ -92,11 +92,9 @@ if DUR == 30:
     C(15 * BAR, 30.0, 'cta')
     impacts += [14 * BAR]
 else:
-    # GİRİŞ (0 – 3,75)
-    G(0, BAR, 'hard', key=4, at=0.55, speed='slow', z=(1.22, 1.38), follow=0.9)
-    slam(0.23, BAR - 0.05, 'ONE TAP.', y=0.27)
-    G(BAR, 2 * BAR, 'storm', key=3, at=0.45, speed='n', z=(1.0, 1.18), follow=0.5, fx='flash')
-    slam(BAR + 0.23, 2 * BAR - 0.02, 'ONE GAP.', y=0.27, accent=WARM)
+    # GİRİŞ (0 – 3,75): Magic Lumos açılışı + oyun logosu
+    C(0, BAR, 'studio')
+    C(BAR, 2 * BAR, 'logo', fx='flash', intro=True)
     # NASIL OYNANIR (3,75 – 7,5)
     G(2 * BAR, 3 * BAR, 'earth', key=1, at=0.3, z=(1.0, 1.06), follow=0.3, fx='whip', taps=True)
     slam(2 * BAR + 0.1, 3 * BAR - 0.05, 'TAP TO THRUST', y=0.2, size=128)
@@ -367,12 +365,78 @@ def render_logo(sh, t_loc, cta=False, features=False):
             blit(out, pill, W / 2, by, kb * pulse, min(1, kb))
             tl = text_layer('PLAY FREE NOW', 76 if V else 62, F_SLAM, (26, 16, 6), None, glow=None, shadow=False)
             blit(out, tl, W / 2, by, kb * pulse, min(1, kb))
-        kbad = ease_out((t_loc - 0.6) / 0.35)
-        bw_t = 470 if V else 380
-        blit(out, badge, W / 2, H * (0.75 if V else 0.88), bw_t / badge.shape[1], kbad)
+        kbad = ease_back((t_loc - 0.3) / 0.35)
+        bw_t = 560 if V else 440
+        blit(out, badge, W / 2, H * (0.76 if V else 0.88), bw_t / badge.shape[1] * max(0.0, kbad), min(1.0, max(0.0, kbad) * 1.4))
         if V:
             ms = text_layer('MAGIC LUMOS SOFTWARE', 34, F_BOLD, GOLD, None, glow=None, spacing=0.28, shadow=False)
             blit(out, ms, W / 2, H * 0.92, 1, kbad * 0.85)
+    return out
+
+STUDIO = cv2.imread(os.path.join(TOOLS, 'magic_lumos_logo.jpg'))[:725]   # alt şerit (filigran) kırpıldı
+STUDIO_FG = STUDIO[262:518, 228:1132].copy()                              # yazı bölgesi
+_m = np.zeros(STUDIO.shape[:2], np.uint8); _m[250:530, 215:1145] = 255
+STUDIO_BG = cv2.inpaint(STUDIO, _m, 25, cv2.INPAINT_TELEA)                # arka plan: yazı silinmiş
+def feather(w, h, f):
+    m = np.ones((h, w), np.float32)
+    for i in range(f):
+        a = (i + 1) / f
+        m[i, :] *= a; m[h - 1 - i, :] *= a; m[:, i] *= a; m[:, w - 1 - i] *= a
+    return m[:, :, None]
+_srng = np.random.default_rng(11)
+STREAKS = [(_srng.uniform(0, 2 * np.pi), _srng.uniform(0.05, 1.0), _srng.uniform(0.6, 1.6), _srng.integers(0, 3)) for _ in range(140)]
+
+def render_studio(t_loc):
+    dur = BAR
+    # arka plan: görselin kendisi, bulanık ve karartılmış, yavaş yakınlaşma
+    z = 1.22 - 0.16 * ease_out(t_loc / 0.6) + 0.05 * (t_loc / dur)
+    bg = camera(STUDIO_BG, W, H, z)
+    bg = darken(blur_bg(bg, 25 if V else 14), 0.3)
+    if t_loc < 0.5: bg = zoom_blur(bg, 0.22 * (1 - t_loc / 0.5))
+    out = bg
+    # hiper uzay çizgileri (merkezden dışa)
+    lay = np.zeros_like(out)
+    cx, cy = W / 2, H / 2
+    for ang, r0, sp, colk in STREAKS:
+        r = ((r0 + t_loc * sp * 0.9) % 1.2) * max(W, H) * 0.75
+        l = 30 + r * 0.25 * (1.6 if t_loc < 0.4 else 1)
+        x0, y0 = cx + math.cos(ang) * r, cy + math.sin(ang) * r
+        x1, y1 = cx + math.cos(ang) * (r + l), cy + math.sin(ang) * (r + l)
+        col = [(255, 200, 120), (130, 215, 255), (255, 255, 255)][colk]
+        cv2.line(lay, (int(x0), int(y0)), (int(x1), int(y1)), col, 2, cv2.LINE_AA)
+    lay = cv2.GaussianBlur(lay, (0, 0), 1.2)
+    out = cv2.add(out, (lay * (0.55 * min(1, t_loc / 0.2))).astype(np.uint8))
+    # logo yazısı: soldan sağa ışıklı açılış
+    fw = int(W * (0.94 if V else 0.6)); fh = int(fw * STUDIO_FG.shape[0] / STUDIO_FG.shape[1])
+    ex = 1.0
+    if t_loc > dur - 0.32: ex = 1 + 1.4 * ((t_loc - (dur - 0.32)) / 0.32) ** 2
+    sc = (1.06 - 0.06 * ease_out((t_loc - 0.15) / 0.8)) * ex
+    fw2, fh2 = int(fw * sc), int(fh * sc)
+    fg = cv2.resize(STUDIO_FG, (fw2, fh2), interpolation=cv2.INTER_CUBIC)
+    m = feather(fw2, fh2, max(8, int(fh2 * 0.16)))
+    rv = ease_in_out((t_loc - 0.12) / 0.55)
+    xs = np.arange(fw2)[None, :, None] / fw2
+    edge = rv * 1.15 - 0.075
+    wipe = np.clip((edge - xs) / 0.06 + 0.5, 0, 1)
+    glow_line = np.exp(-((xs - edge) / 0.012) ** 2) * (1 if 0 < rv < 1 else 0)
+    x0, y0 = int(cx - fw2 / 2), int(cy - fh2 / 2 - (H * 0.02 if V else 0))
+    xa, ya = max(0, x0), max(0, y0); xb, yb = min(W, x0 + fw2), min(H, y0 + fh2)
+    sub = fg[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
+    mm = (m * wipe)[ya - y0:yb - y0, xa - x0:xb - x0]
+    gl = (glow_line * m)[ya - y0:yb - y0, xa - x0:xb - x0]
+    roi = out[ya:yb, xa:xb].astype(np.float32)
+    roi = roi * (1 - mm) + sub * mm + gl * np.array([200, 230, 255], np.float32)
+    # parlama geçişi
+    if 0.85 < t_loc < 1.45:
+        p_ = (t_loc - 0.85) / 0.6
+        xx = np.arange(xb - xa)[None, :] / max(1, fw2); yy = np.arange(yb - ya)[:, None] / max(1, fh2)
+        band = np.exp(-((xx - (p_ * 1.6 - 0.3) + yy * 0.35) / 0.05) ** 2)[:, :, None]
+        roi += band * mm * 90
+    out[ya:yb, xa:xb] = roi.clip(0, 255).astype(np.uint8)
+    if t_loc < 0.12: out = flash(out, 0.6 * (1 - t_loc / 0.12))
+    if t_loc > dur - 0.32:
+        k = (t_loc - (dur - 0.32)) / 0.32
+        out = zoom_blur(out, 0.18 * k); out = flash(out, 0.85 * k ** 2)
     return out
 
 # ------------------------------------------------------------------ yazı çizimi
@@ -489,7 +553,12 @@ def render(fi):
     elif kind == 'maps': img = render_ui(sh, 'maps', t_loc * 1.4, zm, 1.0, (1.28, 1.32), 1420)
     elif kind == 'mp': img = render_ui(sh, 'mp', t_loc + 0.3, zm, 1.0, (1.0, 1.1))
     elif kind == 'crafts': img = render_crafts(sh, t_loc, zm)
-    elif kind == 'logo': img = render_logo(sh, t_loc)
+    elif kind == 'studio': img = render_studio(t_loc)
+    elif kind == 'logo':
+        img = render_logo(sh, t_loc)
+        if sh.get('intro') and t_loc > BAR - 0.3:
+            k = (t_loc - (BAR - 0.3)) / 0.3
+            img = zoom_blur(camera(img, W, H, 1 + 0.9 * k ** 2), 0.16 * k)
     elif kind == 'cta': img = render_logo(sh, t_loc, cta=True, features=sh.get('features', False))
     else: img = np.zeros((H, W, 3), np.uint8)
     # geçiş efekti (çekim başında)
@@ -526,6 +595,7 @@ def collect_sfx():
             for f in range(a + 1, b2 + 1):
                 if f in c.score_frames: ev.append((t, 'score', 0.22))
                 if sh.get('taps') and f in c.tap_frames: ev.append((t, 'flap', 0.28))
+    ev.append((BAR - 0.4, 'whoosh', 0.5)); ev.append((2 * BAR - 0.35, 'whoosh', 0.5))
     for s in shots:
         if s['kind'] == 'shop': ev.append((s['t0'] + 0.8, 'coin', 0.5))
     return ev
