@@ -233,7 +233,8 @@ def render(sections, total):
             m.add(a, impact(1.0), 0.75)
         if kind == "groove" and a > 0:
             m.add(a, impact(0.6)[: int(1.2 * SR)], 0.4)
-    m.add(0, impact(0.8), 0.6)  # açılış vuruşu
+    m.add(0, impact(0.8), 0.6)  # açılış vuruşu (stüdyo logosu)
+    m.add(2.0, impact(0.75), 0.5)  # oyun logosu vuruşu
     # oda yankısı (kısa)
     ir_n = int(0.9 * SR); ir = rng.standard_normal(ir_n) * np.exp(-np.arange(ir_n) / SR / 0.25); ir[0] = 0
     ir = fft_lp(ir, 5000) * 0.08

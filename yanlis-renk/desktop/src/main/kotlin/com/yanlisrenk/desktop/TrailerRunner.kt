@@ -175,11 +175,11 @@ class TrailerGame(
         }
         setCaption(sh.caption)
         hits += totalFrames
-        if (cut.startsWith("ad")) {
+        if (cut.startsWith("ad") && shotIndex > 0) {
             val fl = Image(game.assets.drawable("white")); fl.setFillParent(true); fl.color.set(1f, 1f, 1f, 0.9f)
             fl.addAction(Actions.sequence(Actions.fadeOut(0.14f), Actions.removeActor())); overlay.addActor(fl)
-            for (sl in sh.slams) overlay.addAction(Actions.delay(sl.at, Actions.run { slam(sl) }))
         }
+        if (cut.startsWith("ad")) for (sl in sh.slams) overlay.addAction(Actions.delay(sl.at, Actions.run { slam(sl) }))
         if (cut == "highlight") {
             // geçişte kısa beyaz parlama
             val fl = Image(game.assets.drawable("white")); fl.setFillParent(true); fl.color.set(1f, 1f, 1f, 0.85f)
@@ -236,6 +236,67 @@ class TrailerGame(
         return "%02d:%02d:%02d,%03d".format(ms / 3600000, ms / 60000 % 60, ms / 1000 % 60, ms % 1000)
     }
 
+    private val texCache = HashMap<String, com.badlogic.gdx.graphics.Texture>()
+    /** tools/trailer/assets içindeki görseller (çalışma klasörü android/assets). */
+    private fun tex(name: String) = texCache.getOrPut(name) {
+        com.badlogic.gdx.graphics.Texture(Gdx.files.absolute(File("../../tools/trailer/assets/$name").canonicalPath), true).also {
+            it.setFilter(com.badlogic.gdx.graphics.Texture.TextureFilter.MipMapLinearLinear, com.badlogic.gdx.graphics.Texture.TextureFilter.Linear)
+        }
+    }
+
+    /** Stüdyo açılışı: koyu arka plan yavaşça yaklaşır, Magic Lumos logosu büyüyerek gelir, ışık süzülür, parlayarak çıkar. */
+    private fun studioIntro() {
+        game.go({ SplashLikeBackground(game) }, remember = false)
+        val bg = Image(com.badlogic.gdx.graphics.g2d.TextureRegion(tex("magic_lumos_bg.jpg"))); bg.setFillParent(true)
+        overlay.addActor(bg)
+        bg.setOrigin(360f, 640f); bg.color.a = 0f; bg.setScale(1.12f)
+        bg.addAction(Actions.parallel(Actions.fadeIn(0.25f), Actions.scaleTo(1f, 1f, 2f, com.badlogic.gdx.math.Interpolation.sineOut)))
+        val reg = com.badlogic.gdx.graphics.g2d.TextureRegion(tex("magic_lumos_intro.png"))
+        val w = 720f; val h = w * reg.regionHeight / reg.regionWidth
+        val holder = Table(); holder.setFillParent(true)
+        val logo = Image(reg); holder.add(logo).size(w, h)
+        overlay.addActor(holder); holder.layout()
+        logo.setOrigin(Align.center); logo.setScale(0.55f); logo.color.a = 0f
+        logo.addAction(Actions.sequence(Actions.delay(0.1f), Actions.run { hits += totalFrames },
+            Actions.parallel(Actions.fadeIn(0.2f), Actions.scaleTo(1f, 1f, 0.6f, com.badlogic.gdx.math.Interpolation.pow3Out)),
+            Actions.scaleTo(1.05f, 1.05f, 0.9f),
+            Actions.parallel(Actions.scaleTo(1.25f, 1.25f, 0.2f), Actions.fadeOut(0.2f))))
+        // altta küçük "presents" yok; sade marka
+        val fl = Image(game.assets.drawable("white")); fl.setFillParent(true); fl.color.set(1f, 1f, 1f, 0f)
+        overlay.addActor(fl)
+        fl.addAction(Actions.sequence(Actions.delay(1.82f), Actions.alpha(0.9f, 0.16f)))
+    }
+
+    /** Oyun logosu: çarparak gelir, zıplar, yıldızlar saçılır, alt başlık belirir. */
+    private fun gameLogoIntro() {
+        game.go({ SplashLikeBackground(game) }, remember = false)
+        val ui = game.ui
+        val t = Table(); t.setFillParent(true); t.padBottom(120f)
+        val logo = Image(game.assets.drawable(Brand.logo(game.assets)), Scaling.fit)
+        t.add(logo).size(680f, if (Brand.turkishMain) 500f else 280f).row()
+        val sub = ui.label(Brand.subName, Ui.Size.XL, Pal.TEXT); t.add(sub).padTop(6f).row()
+        overlay.addActor(t); t.layout()
+        logo.setOrigin(Align.center); logo.setScale(2.4f); logo.rotation = 8f; logo.color.a = 0f
+        logo.addAction(Actions.sequence(Actions.run { hits += totalFrames },
+            Actions.parallel(Actions.fadeIn(0.06f), Actions.scaleTo(1f, 1f, 0.32f, com.badlogic.gdx.math.Interpolation.pow3Out), Actions.rotateTo(0f, 0.32f)),
+            Actions.scaleTo(1.06f, 0.94f, 0.08f), Actions.scaleTo(1f, 1f, 0.22f, com.badlogic.gdx.math.Interpolation.swingOut),
+            Actions.forever(Actions.sequence(Actions.scaleTo(1.03f, 1.03f, 0.45f), Actions.scaleTo(1f, 1f, 0.45f)))))
+        sub.color.a = 0f
+        sub.addAction(Actions.sequence(Actions.delay(0.45f), Actions.fadeIn(0.25f)))
+        // yıldız patlaması
+        val cx = 360f; val cy = 720f
+        for (k in 0 until 10) {
+            val st = ui.icon(if (k % 2 == 0) "star_full" else "sparkle", 70f)
+            st.setPosition(cx - 35f, cy - 35f); st.setOrigin(Align.center); st.color.a = 0f; st.setScale(0.4f)
+            val ang = Math.toRadians(k * 36.0 + 10); val r = 300f + (k % 3) * 60f
+            st.addAction(Actions.sequence(Actions.delay(0.25f),
+                Actions.parallel(Actions.fadeIn(0.05f), Actions.moveBy((Math.cos(ang) * r).toFloat(), (Math.sin(ang) * r).toFloat(), 0.7f, com.badlogic.gdx.math.Interpolation.pow2Out),
+                    Actions.scaleTo(1f, 1f, 0.3f), Actions.rotateBy(180f, 0.7f)),
+                Actions.fadeOut(0.3f)))
+            overlay.addActor(st)
+        }
+    }
+
     private val YEL = Pal.hex(0xFFC933); private val RED = Pal.hex(0xFF5A5F); private val BLU = Pal.hex(0x3D8BFF)
     private val GRN = Pal.hex(0x3CC46B); private val PNK = Pal.hex(0xFF5E8E); private val NAVY = Pal.hex(0x1B2440)
 
@@ -267,23 +328,26 @@ class TrailerGame(
         fun lv(level: Int, skip: Float, dur: Float, speed: Float = 1f, vararg sl: Slam) =
             Shot(dur, null, speed = speed, slams = sl.toList(), setup = play(Mode.LEVEL, level, skip))
         fun t(k: String, d: String) = captions[k] ?: d
-        // kanca
-        shots += lv(64, 7.0f, 2f, 0.45f, Slam(0.15f, t("ad_hook1", "THINK YOU'RE\nFAST?"), YEL, 1.75f))
-        shots += lv(489, 8.0f, 2f, 1.15f, Slam(0.0f, t("ad_hook2", "THINK AGAIN."), RED, 1.9f))
-        // kural
-        shots += lv(4, 3.5f, 2f, 1f, Slam(0.0f, t("ad_tap", "TAP"), BLU, 0.9f), Slam(1.0f, t("ad_switch", "SWITCH\nCOLORS"), PNK, 0.95f))
+        // 0–4 sn: açılış — Magic Lumos Software logosu (2 sn) + oyun logosu (2 sn), müziğin giriş bölümüyle hizalı
+        shots += Shot(2f, null) { studioIntro() }
+        shots += Shot(2f, null) { gameLogoIntro() }
+        // kanca (davullar 4. saniyede girer)
+        shots += lv(64, 7.0f, 2f, 0.45f, Slam(0.1f, t("ad_hook1", "THINK YOU'RE\nFAST?"), YEL, 1.8f))
         if (long) {
-            shots += lv(4, 6.0f, 2f, 1f, Slam(0.0f, t("ad_same", "SAME\nCOLOR"), GRN, 1.9f))
-            shots += lv(9, 5.0f, 2f, 1f, Slam(0.0f, t("ad_diff", "DIFFERENT\nCOLOR"), RED, 1.9f))
-            shots += lv(19, 6.0f, 2f, 1.2f, Slam(0.0f, t("ad_faster", "THEN\nFASTER"), YEL, 1.9f))
+            shots += lv(489, 8.0f, 2f, 1.15f, Slam(0.0f, t("ad_hook2", "THINK AGAIN."), RED, 1.9f))
+            shots += lv(4, 3.5f, 2f, 1f, Slam(0.0f, t("ad_tap", "TAP"), BLU, 0.9f), Slam(1.0f, t("ad_switch", "SWITCH\nCOLORS"), PNK, 0.95f))
+            shots += lv(4, 6.0f, 1f, 1f, Slam(0.0f, t("ad_same", "SAME\nCOLOR"), GRN, 0.95f))
+            shots += lv(9, 5.0f, 1f, 1f, Slam(0.0f, t("ad_diff", "DIFFERENT\nCOLOR"), RED, 0.95f))
         } else {
+            shots += lv(489, 8.0f, 1f, 1.15f, Slam(0.0f, t("ad_hook2", "THINK AGAIN."), RED, 0.95f))
+            shots += lv(4, 3.5f, 1f, 1f, Slam(0.0f, t("ad_tap", "TAP"), BLU, 0.95f))
             shots += lv(4, 6.0f, 1f, 1f, Slam(0.0f, t("ad_same", "SAME\nCOLOR"), GRN, 0.95f))
             shots += lv(9, 5.0f, 1f, 1f, Slam(0.0f, t("ad_diff", "DIFFERENT\nCOLOR"), RED, 0.95f))
         }
         // dünyalar montajı (her vuruşta bir kesme)
         val worlds = if (long) listOf(34 to 6f, 54 to 9f, 84 to 6f, 134 to 7f, 159 to 8f, 194 to 7f, 209 to 7f, 239 to 7f,
             279 to 8f, 289 to 8f, 304 to 7f, 334 to 7f, 384 to 8f, 409 to 8f, 459 to 8f, 499 to 9f)
-        else listOf(34 to 6f, 54 to 9f, 84 to 6f, 134 to 7f, 159 to 8f, 194 to 7f, 209 to 7f, 239 to 7f)
+        else listOf(34 to 6f, 54 to 9f, 84 to 6f, 134 to 7f, 194 to 7f, 239 to 7f)
         val montageSlams = mapOf(0 to Slam(0f, t("ad_worlds", "20\nWORLDS"), YEL), 2 to Slam(0f, t("ad_levels", "500\nLEVELS"), BLU),
             4 to Slam(0f, t("ad_twists", "NEW\nTWISTS"), PNK), 8 to Slam(0f, t("ad_cute", "CUTE"), GRN), 10 to Slam(0f, t("ad_tricky", "TRICKY"), RED),
             12 to Slam(0f, t("ad_fast", "FAST"), YEL))
@@ -333,12 +397,16 @@ class TrailerGame(
         t.add(tag).padTop(40f).row()
         val b = ui.button(captions["ad_cta"] ?: "PLAY FREE", Pal.GREEN, "play", Ui.Size.XL) {}
         t.add(b).width(540f).height(150f).padTop(44f).row()
-        t.add(ui.label(Brand.DEVELOPER, Ui.Size.M, Pal.TEXT_SOFT)).padTop(70f).row()
+        val badge = Image(com.badlogic.gdx.graphics.g2d.TextureRegion(tex("google_play_badge_${if (lang == "tr") "tr" else "en"}.png")))
+        t.add(badge).size(440f, 170f).padTop(28f).row()
+        t.add(ui.label(Brand.DEVELOPER, Ui.Size.M, Pal.TEXT_SOFT)).padTop(36f).row()
         overlay.addActor(t); t.layout()
         logo.setOrigin(Align.center); logo.setScale(0.2f); logo.color.a = 0f
         logo.addAction(Actions.sequence(Actions.parallel(Actions.fadeIn(0.08f), Actions.scaleTo(1f, 1f, 0.55f, com.badlogic.gdx.math.Interpolation.swingOut))))
         tag.color.a = 0f; tag.setOrigin(Align.center)
         tag.addAction(Actions.sequence(Actions.delay(0.5f), Actions.run { hits += totalFrames }, Actions.fadeIn(0.08f)))
+        badge.color.a = 0f; badge.setOrigin(Align.center)
+        badge.addAction(Actions.sequence(Actions.delay(1.3f), Actions.parallel(Actions.fadeIn(0.15f), Actions.sequence(Actions.scaleTo(0.8f, 0.8f), Actions.scaleTo(1f, 1f, 0.3f, com.badlogic.gdx.math.Interpolation.swingOut)))))
         b.isTransform = true; b.setOrigin(Align.center); b.color.a = 0f; b.setScale(0.6f)
         b.addAction(Actions.sequence(Actions.delay(1.0f), Actions.parallel(Actions.fadeIn(0.1f), Actions.scaleTo(1f, 1f, 0.3f, com.badlogic.gdx.math.Interpolation.swingOut)),
             Actions.forever(Actions.sequence(Actions.scaleTo(1.07f, 1.07f, 0.25f), Actions.scaleTo(1f, 1f, 0.25f)))))
