@@ -17,3 +17,4 @@ RELEASE_PACKAGE/**/*.aab
 RELEASE_PACKAGE/**/*.zip
 RELEASE_PACKAGE/**/*.png
 RELEASE_PACKAGE/**/*.jpg
+__pycache__/
