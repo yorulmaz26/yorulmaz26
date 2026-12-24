@@ -11,7 +11,9 @@
 - Video: H.264 High, yuv420p, faststart. Ses: AAC 256 kbps 48 kHz, -14 LUFS (YouTube/TikTok/Meta normu).
 - Müzik ve ses efektleri bu proje için sentezlendi (`tools/media/ad_music.py`), lisanslı örnek kullanılmadı.
 - Metinlerdeki iddialar oyunla birebir: 500 bölüm, 10 dünya, 9 kural (Normal Dünya hariç), 20 kahraman, Sonsuz Mod, çevrimdışı oynanış.
-- Bitiş kartı: logo, "A NEW WORLD EVERY 5 SECONDS", "PLAY FREE NOW", "Free on Google Play", Magic Lumos Software.
+- Açılış (ilk 3,75 sn): animasyonlu Magic Lumos Software stüdyo logosu (ışık süzülmesi, veri çizgileri), ardından animasyonlu oyun logosu.
+- Bitiş kartı: oyun logosu, "A NEW WORLD EVERY 5 SECONDS", "PLAY FREE NOW", resmi "GET IT ON Google Play" rozeti, Magic Lumos Software ve Google marka uyarı satırı.
+- Google Play rozeti play.google.com'daki resmi dosyadır (`tools/media/brand/google_play_badge_en.png`), değiştirilmeden yalnızca ölçeklendi.
 
 ## Yeniden üretmek
 1. Oynanış kaydı (2560x1440, 60 fps):

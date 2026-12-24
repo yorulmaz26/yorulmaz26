@@ -54,24 +54,27 @@ def slam(c, t0, t1, text, size, y=None, fill=WHITE, glow=None, sfx="pop", angle=
 def size_for(c, h_size):
     return int(h_size * (0.92 if c.vertical else 1.0))
 
+def intro(c, tl):
+    """İlk 8 vuruş: Magic Lumos Software stüdyo logosu (4 vuruş) + oyun logosu (4 vuruş)."""
+    c.card(0, b(4), studio_card(c.W, c.H, b(4))); c.sfx(0.0, "swoosh_up"); c.sfx(b(1), "ding")
+    c.card(b(4), b(8), game_logo_card(c.W, c.H, b(4))); c.flash(b(4), 0.9, 0.18); c.shake(b(4), 14, 0.25); c.sfx(b(4), "impact")
+    c.sfx(b(8) - 0.35, "whoosh")
+    tl.t = b(8)
+
 # ------------------------------------------------------------------ 30 saniye
 def build30(c):
     tl = Timeline(c); v = c.vertical; ty = c.H * (0.40 if not v else 0.17); tyb = c.H * (0.40 if not v else 0.86)
-    # 0–1.875: kanca — ters yer çekimi + "THE RULES CHANGE EVERY 5 SECONDS"
-    tl.put(S("rev_ceiling", b(2), zoom=(1.45, 1.3), tin="cut"))
+    # 0–3.75: animasyonlu açılış — stüdyo logosu, ardından oyun logosu
+    intro(c, tl)
+    # 3.75–5.6: kanca — "THE RULES / CHANGE"
+    tl.put(S("rev_ceiling", b(2), zoom=(1.45, 1.3), tin="glitch"))
     tl.put(S("fast_jump", b(2), zoom=(1.35, 1.2), tin="glitch"))
     for i, (w, sz) in enumerate([("THE RULES", 190), ("CHANGE", 230)]):
-        slam(c, b(i * 2), b(i * 2 + 2), w, size_for(c, sz), y=ty, sfx="impact" if i == 0 else "pop")
-    # 1.875–7.5: kurallar (her 2 vuruşta bir), sonra 3-2-1
-    tl.put(S("ice_slide", b(2), zoom=(1.3, 1.15), tin="glitch"), "ice")
-    tl.put(S("ghost_plat", b(2), zoom=(1.3, 1.15), tin="glitch"), "ghost")
-    slam(c, b(4), b(8), "EVERY 5 SECONDS!", size_for(c, 150 if not v else 120), y=ty, fill=WHITE, glow=None, sfx="impact")
-    tl.put(S("bouncy", b(2), zoom=(1.3, 1.15), tin="glitch"), "bouncy")
-    tl.put(S("small", b(2), zoom=(1.4, 1.2), tin="glitch"), "small")
-    tl.mark(12)
-    tl.put(S("saw_near", b(4), speed=[(0, 1.0), (0.4, 0.45), (1, 0.45)], zoom=(1.25, 1.5), tin="whip"))
-    for k, d in enumerate((3, 2, 1)):
-        c.overlay(b(13 + k), b(14 + k), countdown_disc(d, c.W / 2, c.H * (0.50 if not v else 0.42), B, r=210 if not v else 230)); c.sfx(b(13 + k), "tick")
+        slam(c, b(8 + i * 2), b(10 + i * 2), w, size_for(c, sz), y=ty, sfx="impact" if i == 0 else "pop")
+    # 5.6–7.5: dört kural, vuruş başına kesme
+    for nm, lab in [("ice_slide", "ice"), ("ghost_plat", "ghost"), ("bouncy", "bouncy"), ("small", "small")]:
+        tl.put(S(nm, b(1), zoom=(1.3, 1.15), tin="glitch"), lab)
+    slam(c, b(12), b(16), "EVERY 5 SECONDS!", size_for(c, 150 if not v else 120), y=ty, fill=WHITE, glow=None, sfx="impact")
     tl.mark(16)
     # 7.5 DROP
     c.flash(b(16), 0.8, 0.25); c.shake(b(16), 22, 0.35); c.sfx(b(16), "impact")
@@ -111,16 +114,16 @@ def build30(c):
     slam(c, b(54), b(56), "3 STARS!", size_for(c, 170), y=c.H * (0.66 if not v else 0.80), x=c.W * (0.66 if not v else 0.5), fill=GOLD, sfx="ding", angle=-6)
     # 26.25–30 bitiş kartı
     c.card(b(56), c.total, end_card(c.W, c.H, c.total - b(56))); c.flash(b(56), 0.9, 0.2); c.shake(b(56), 16, 0.3)
-    return [(0, 4, "build"), (4, 11, "drop"), (11, 12, "stop"), (12, 14, "drop"), (14, 16, "outro")]
+    return [(0, 2, "intro"), (2, 4, "build"), (4, 11, "drop"), (11, 12, "stop"), (12, 14, "drop"), (14, 16, "outro")]
 
 # ------------------------------------------------------------------ 60 saniye
 def build60(c):
     tl = Timeline(c); v = c.vertical; ty = c.H * (0.40 if not v else 0.17); tyb = c.H * (0.40 if not v else 0.86)
     # 0–7.5 giriş: sakin başlangıç, tik-tak, ilk kural değişimi
-    tl.put(S("calm_start", b(8), zoom=(1.0, 1.25), tin="cut"))
-    slam(c, b(1), b(7.6), "EVERY 5 SECONDS...", size_for(c, 140 if not v else 110), y=ty, sfx="impact")
+    intro(c, tl)
     tl.put(S("rev_ceiling", b(4), zoom=(1.5, 1.3), tin="glitch"), "rev")
-    slam(c, b(8), b(12), "THE WORLD CHANGES!", size_for(c, 128 if not v else 100), y=ty, sfx="impact", fill=GOLD)
+    slam(c, b(8), b(10), "EVERY 5 SECONDS...", size_for(c, 140 if not v else 110), y=ty, sfx="impact")
+    slam(c, b(10), b(12), "THE WORLD CHANGES!", size_for(c, 128 if not v else 100), y=ty, sfx="impact", fill=GOLD)
     for k, d in enumerate((3, 2, 1)):
         c.overlay(b(13 + k), b(14 + k), countdown_disc(d, c.W / 2, c.H * (0.50 if not v else 0.42), B, r=210 if not v else 230)); c.sfx(b(13 + k), "tick")
     tl.put(S("ice_slide", b(1), tin="glitch")); tl.put(S("ghost_plat", b(1), tin="glitch")); tl.put(S("bouncy", b(1), tin="glitch")); tl.put(S("small", b(1), tin="glitch"))
