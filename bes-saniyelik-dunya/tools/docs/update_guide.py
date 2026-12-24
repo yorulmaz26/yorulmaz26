@@ -32,7 +32,7 @@ def warn(t):
 
 t = doc.add_heading("Stopwatch Shuffle / 5 Saniyelik Dünya", 0)
 para("Güncelleme ve Yayın Rehberi — Magic Lumos Software", bold=True)
-para("Sürüm 1.2.0 (sürüm kodu 3) · 23 Aralık 2026")
+para("Sürüm 1.2.0 (sürüm kodu 3) · 24 Aralık 2026")
 
 h("1. Temel bilgiler (her güncellemede gerekir)")
 table([["Bilgi", "Değer"],
@@ -46,6 +46,42 @@ table([["Bilgi", "Değer"],
        ["Kaynak kod", "GitHub: yorulmaz26/yorulmaz26, dal ccr-97855c44-bv208j, klasör bes-saniyelik-dunya"],
        ["Uygulama içi ürünler", "remove_ads (Reklamları Kaldır, 2,99 USD), lives_refill (Canları Doldur, 0,99 USD)"]])
 warn("Yükleme anahtarını (upload.jks + şifre) en az iki güvenli yerde saklayın. Anahtar olmadan güncelleme yayımlanamaz; kaybolursa Play Console > Kurulum > Uygulama imzalama bölümünden yükleme anahtarı sıfırlama istenir (günler sürebilir).")
+
+h("İLK YAYIN: Play Console adım adım")
+para("Bu bölüm oyunun Play'e ilk kez yüklenmesi içindir. Sonraki güncellemeler için 5. bölüme bakın.")
+h("A. Uygulamayı oluşturma", 2)
+table([["Alan", "Yazılacak / seçilecek"],
+       ["Uygulama adı", "Varsayılan dil İngilizce ise: Stopwatch Shuffle · Türkçe ise: 5 Saniyelik Dünya"],
+       ["Varsayılan dil", "Öneri: İngilizce (ABD). Çeviri olmayan dillerdeki kullanıcılar varsayılan dili görür; dünyada İngilizce daha çok anlaşılır."],
+       ["Paket adı", "com.magiclumos.stopwatchshuffle"],
+       ["Uygulama mı oyun mu", "Oyun"],
+       ["Ücretsiz mi ücretli mi", "Ücretsiz (sonradan ücretliye çevrilemez; uygulama içi satın almalar bundan etkilenmez)"],
+       ["Beyanlar", "Geliştirici Program Politikaları ve ABD ihracat yasaları kutularını işaretleyin (oyunda yalnızca standart HTTPS şifrelemesi var)"]])
+h("B. Uygulama içeriği formları (Politika ve programlar > Uygulama içeriği)", 2)
+table([["Form", "Yanıt"],
+       ["Gizlilik politikası", "https://yorulmaz26.github.io/yorulmaz26/stopwatch-shuffle/privacy/"],
+       ["Uygulama erişimi", "Tüm işlevler özel erişim gerektirmez (hesap, giriş yok)"],
+       ["Reklamlar", "Evet, uygulamam reklam içeriyor"],
+       ["İçerik derecelendirmesi (IARC)", "Kategori: Oyun. Şiddet: yalnızca gerçekçi olmayan çizgi film tehlikeleri (diken, testere), kan yok. Kullanıcılar arası iletişim yok, konum paylaşımı yok. Dijital ürün satın alma: EVET. Kumar / rastgele ödül kutusu: Hayır."],
+       ["Hedef kitle ve içerik", "Oyun ayarı 'audience=child' (çocuklara uygun reklam). 13 yaş altı bir yaş grubu seçerseniz Aileler Politikası geçerli olur; bu ayarla uyumludur. Yalnızca 13+ seçerseniz ads.properties içinde audience=general yapılıp yeniden derlenmeli."],
+       ["Veri güvenliği", "Veri toplanıyor ve paylaşılıyor (reklam SDK'sı nedeniyle): yaklaşık konum (IP), uygulama etkileşimleri, tanılama verileri, cihaz ya da diğer kimlikler. Amaç: reklam, analiz, dolandırıcılık önleme. Veriler aktarım sırasında şifreleniyor: Evet. Kullanıcı veri silme isteyebilir mi: oyun hesap tutmaz, veriler cihazdadır (oyun silinince silinir). Satın almalar: ödeme bilgisini Google Play işler, oyun toplamaz. Formu doldururken Google Mobile Ads SDK'nın güncel veri bildirimi sayfasını esas alın."],
+       ["Reklam kimliği", "audience=child olduğu için reklam kimliği kullanılmıyor: Hayır"],
+       ["Devlet / finans / sağlık / haber uygulaması", "Hayır"]])
+h("C. Mağaza girişi (Büyüme > Mağaza varlığı > Ana mağaza girişi)", 2)
+bullets(["Ad, kısa ve tam açıklama: 06_Store_Descriptions/<DİL>/store_listing_<dil>.md (6 dil, karakter sınırları kontrol edildi).",
+         "Uygulama simgesi 512×512: 04_PlayStore/App_Icon/app_icon_512.png",
+         "Özellik grafiği 1024×500: 04_PlayStore/Feature_Graphics/feature_graphic_en.png (Türkçe giriş için feature_graphic_tr.png)",
+         "Telefon ekran görüntüleri (8 adet, her dil için ayrı): 04_PlayStore/Phone_Screenshots/<DİL>/",
+         "Tablet ekran görüntüleri: 04_PlayStore/Tablet_7_Inch ve Tablet_10_Inch",
+         "Tanıtım videosu (isteğe bağlı): videoyu YouTube'a yükleyip bağlantısını girin (05_Trailers).",
+         "Kategori: Oyun > Arcade. Etiketler (en fazla 5): Platformer, Runner, Casual, Offline, Single player.",
+         "İletişim e-postası: magiclumossoftware@gmail.com"])
+h("D. Yayın sırası", 2)
+steps(["Dahili test: AAB'yi yükleyin, kendi Gmail adresinizi test listesine ekleyin, oyunu Play'den kurup deneyin.",
+       "Uygulama içi ürünleri oluşturun (3. bölüm) ve lisans testiyle satın almaları deneyin (4. bölüm).",
+       "Kapalı test: aynı sürümü kapalı teste tanıtın. Kişisel hesap 13 Kasım 2023'ten sonra açıldıysa üretim için en az 12 testçinin 14 gün kesintisiz katılımı gerekir (birkaç fazla kişi ekleyin).",
+       "Üretim erişimi başvurusu, ardından üretim sürümü (aşamalı: önce %10–20)."])
+warn("Reklam kimlikleri şu an Google'ın DENEME kimlikleridir: reklamlarda 'Test Ad' yazar ve gelir oluşmaz. Test kanalları için sorun değil; üretime çıkmadan önce AdMob'da uygulamayı oluşturup gerçek kimlikleri ads.properties dosyasına yazdırın ve sürüm kodunu artırarak yeniden derleyin (8. bölüm ve REKLAM_REHBERI.md).")
 
 h("2. Bu sürümde (1.2.0) neler değişti?")
 bullets(["Reklamları Kaldır (tek seferlik satın alma): menülerdeki banner ve bölüm arası reklamlar kalıcı olarak kalkar. Ödül veren isteğe bağlı reklamlar (ör. +1 can) oyuncu isterse kullanılmaya devam eder.",
@@ -99,14 +135,27 @@ table([["Form", "Ne yapılmalı"],
        ["Hedef kitle ve içerik", "13 yaş altı seçiliyse Aileler Politikası geçerlidir: satın almalar açıkça etiketli ve isteğe bağlıdır (oyunda öyle); oyuna 'ebeveyn onayı' eklemek gerekmez, Google Play'in kendi satın alma onayı (aile kütüphanesi / satın alma doğrulaması) geçerlidir."],
        ["Mağaza girişi", "6 dildeki açıklamalarda 'gerçek parayla satın alma yoktur' cümlesi 'isteğe bağlı uygulama içi satın almalar' olarak değiştirildi; yeni metinleri RELEASE_PACKAGE/06_Store_Descriptions klasöründen kopyalayın."]])
 
-h("7. Sürüm notları (1.2.0)")
-table([["Dil", "Sürüm notu"],
-       ["Türkçe", "Yeni: Reklamları kaldırma ve canları hemen doldurma seçenekleri. Satın alımlarını geri yükleyebilirsin. Küçük düzeltmeler."],
-       ["English", "New: remove ads and refill your lives instantly. You can now restore your purchases. Small fixes."],
-       ["Deutsch", "Neu: Werbung entfernen und Leben sofort auffüllen. Käufe lassen sich jetzt wiederherstellen. Kleine Verbesserungen."],
-       ["Italiano", "Novità: rimuovi la pubblicità e ricarica subito le vite. Ora puoi ripristinare i tuoi acquisti. Piccole correzioni."],
-       ["Français", "Nouveau : supprime les pubs et remplis tes vies tout de suite. Tu peux maintenant restaurer tes achats. Petites corrections."],
-       ["Español", "Novedad: quita los anuncios y rellena tus vidas al instante. Ahora puedes restaurar tus compras. Pequeñas mejoras."]])
+h("7. Sürüm notları")
+para("İlk yayın (1.2.0) için — Play Console'daki sürüm notları kutusuna dil etiketleriyle birlikte yapıştırın:", bold=True)
+code("""<tr-TR>
+İlk sürüm! 500 bölüm, 10 harita ve her 5 saniyede değişen 10 dünya kuralı. Sonsuz Dünya modu, 20 karakter, görevler ve başarılar. 6 dilde, internetsiz oynanır.
+</tr-TR>
+<en-US>
+First release! 500 levels, 10 maps and 10 world rules that change every 5 seconds. Endless World mode, 20 characters, missions and achievements. Available in 6 languages and playable offline.
+</en-US>
+<de-DE>
+Die erste Version ist da! 500 Level, 10 Karten und 10 Weltregeln, die sich alle 5 Sekunden ändern. Dazu der Modus „Endlose Welt“, 20 Figuren, Aufgaben und Erfolge. In 6 Sprachen verfügbar und offline spielbar.
+</de-DE>
+<it-IT>
+Prima versione! 500 livelli, 10 mappe e 10 regole del mondo che cambiano ogni 5 secondi. Modalità Mondo Infinito, 20 personaggi, missioni e obiettivi. Disponibile in 6 lingue e giocabile offline.
+</it-IT>
+<fr-FR>
+Première version ! 500 niveaux, 10 cartes et 10 règles du monde qui changent toutes les 5 secondes. Mode Monde infini, 20 personnages, missions et succès. Disponible en 6 langues et jouable hors ligne.
+</fr-FR>
+<es-ES>
+¡Primera versión! 500 niveles, 10 mapas y 10 reglas del mundo que cambian cada 5 segundos. Modo Mundo Infinito, 20 personajes, misiones y logros. Disponible en 6 idiomas y se juega sin internet.
+</es-ES>""")
+para("Play yalnızca mağaza girişine eklenmiş dillerin notlarını kabul eder; eklenmemiş bir dilin bloğunu silin. Sonraki güncellemelerde kısa bir 'yenilikler' metni yazın (her dil en fazla 500 karakter).")
 
 h("8. Gelir için kalan ayarlar")
 bullets(["AdMob: hesabınızda uygulamayı com.magiclumos.stopwatchshuffle paket adıyla ekleyin; ödüllü, geçiş ve banner reklam birimlerini oluşturup kimlikleri ads.properties dosyasına yazdırın (şu an Google'ın deneme kimlikleri var, gelir oluşmaz). Ayrıntı: REKLAM_REHBERI.md.",
@@ -122,7 +171,8 @@ bullets(["Sürüm kodu artırıldı mı?", "AAB yükleme anahtarıyla imzalı m�
 h("10. Dosyaların yerleri")
 table([["Ne", "Nerede"],
        ["Play'e yüklenecek paket", "RELEASE_PACKAGE/01_Game_Build/AAB/stopwatch-shuffle-1.2.0-signed-upload.aab (yükleme anahtarıyla imzalı)"],
-       ["Telefona kurulacak test paketi", "RELEASE_PACKAGE/01_Game_Build/APK/"],
+       ["Telefona kurulacak test paketi", "RELEASE_PACKAGE/01_Game_Build/APK/stopwatch-shuffle-1.2.0-signed.apk"],
+       ["Reklam kimlikleri", "ads.properties (proje ana klasörü)"],
        ["Mağaza metinleri (6 dil)", "RELEASE_PACKAGE/06_Store_Descriptions/<DİL>/"],
        ["Görseller ve videolar", "RELEASE_PACKAGE/04_PlayStore, 05_Trailers, 07_Social_Media"],
        ["Gizlilik politikası metni", "RELEASE_PACKAGE/09_Privacy_And_Legal/ (web: GitHub gh-pages dalı)"],
