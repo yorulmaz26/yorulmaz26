@@ -124,6 +124,12 @@ def build(total, sections, out_path):
                 for s8 in range(8): place(music, pluck(chord[(s8*2) % 3]+24), t0+s8*BEAT/2, 0.24)
                 for b in range(4): place(drums, K, t0+b*BEAT, 0.55); place(drums, HO, t0+b*BEAT+BEAT/2, 0.6)
                 place(drums, C, t0+BEAT, 0.5); place(drums, C, t0+3*BEAT, 0.5)
+            elif kind == "logo":
+                place(music, pad_chord(chord, BAR, 1200 + 1800 * pos), t0, 0.42)
+                place(music, bass(root - 24, BAR * 0.98), t0, 0.3)
+                for s8 in range(8): place(music, pluck(chord[(s8 * 2) % 3] + 24), t0 + s8 * BEAT / 2, 0.10 + 0.08 * pos)
+                if bar == b1 - 1:
+                    for b in range(4): place(drums, K, t0 + b * BEAT, 0.5 + 0.1 * b)
             elif kind == "outro":
                 if bar == b0:
                     place(music, pad_chord(PROG[0][1], BAR*(b1-b0), 2200), t0, 0.35)
@@ -156,11 +162,12 @@ def finish(mix, total, hits, risers, whooshes, out_path):
 if __name__ == "__main__":
     which = sys.argv[1]; out = sys.argv[2]
     if which == "30":
-        # 15 ölçü: 0-1 kanca(drop1 kısa) 1-3 intro 3-4 build 4-8 drop 8-11 break->build 11-13 drop2 13-15 outro
-        sec = [(0,1,"drop"),(1,3,"intro"),(3,4,"build"),(4,8,"drop"),(8,10,"break"),(10,11,"build"),(11,13,"drop2"),(13,15,"outro")]
+        sec = [(0,2,"logo"),(2,3,"drop"),(3,5,"intro"),(5,6,"build"),(6,9,"drop"),(9,11,"break"),(11,13,"drop2"),(13,15,"outro")]
         mix, _ = build(30, sec, out)
-        finish(mix, 30, hits=[0.0, 8.0, 22.0, 26.0], risers=[(8.0, 2.0), (22.0, 2.0), (26.0, 1.0)], whooshes=[2.0, 16.0], out_path=out)
+        finish(mix, 30, hits=[0.15, 2.0, 4.0, 12.0, 22.0, 26.0], risers=[(2.0, 1.2), (4.0, 1.0), (12.0, 2.0), (22.0, 2.0), (26.0, 1.0)],
+               whooshes=[1.6, 3.2, 18.0], out_path=out)
     else:
-        sec = [(0,1,"drop"),(1,4,"intro"),(4,6,"build"),(6,12,"drop"),(12,16,"break"),(16,18,"build"),(18,26,"drop2"),(26,27,"build"),(27,30,"outro")]
+        sec = [(0,2,"logo"),(2,3,"drop"),(3,5,"intro"),(5,7,"build"),(7,13,"drop"),(13,17,"break"),(17,19,"build"),(19,26,"drop2"),(26,27,"build"),(27,30,"outro")]
         mix, _ = build(60, sec, out)
-        finish(mix, 60, hits=[0.0, 12.0, 36.0, 54.0], risers=[(12.0, 4.0), (36.0, 4.0), (54.0, 2.0)], whooshes=[2.0, 24.0, 52.0], out_path=out)
+        finish(mix, 60, hits=[0.15, 2.0, 4.0, 14.0, 38.0, 54.0], risers=[(2.0, 1.2), (4.0, 1.0), (14.0, 4.0), (38.0, 4.0), (54.0, 2.0)],
+               whooshes=[1.6, 3.2, 26.0, 52.0], out_path=out)

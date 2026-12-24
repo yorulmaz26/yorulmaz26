@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Prismway reklam fragmanı (30/60 sn; 9:16, 1:1, 16:9). Gerçek oynanış kayıtlarından (PromoCaptureTest.adClips, 60 FPS).
+"""Prismway reklam fragmanı (30/60 sn; 9:16, 1:1, 16:9; İngilizce/Türkçe). Gerçek oynanış kayıtlarından (PromoCaptureTest.adClips, 60 FPS).
 
-Kullanım (isik-yolu klasöründen):
-  ./gradlew :app:testDebugUnitTest --tests '*PromoCaptureTest.adClips' -PpromoDir=KAYIT -PpromoLang=en -PpromoAd
+Akış: Magic Lumos Software açılışı (2 sn) → oyun logosu (2 sn) → oynanış → kapanış kartı (resmî Google Play rozeti).
+Kullanım (isik-yolu klasöründen; dil başına ayrı kayıt):
+  ./gradlew :app:testDebugUnitTest --tests '*PromoCaptureTest.adClips' -PpromoDir=KAYIT_EN -PpromoLang=en -PpromoAd
   python3 tools/magaza/reklam/music.py 30 MUZIK/music30.wav ; python3 tools/magaza/reklam/music.py 60 MUZIK/music60.wav
-  AD_MUSIC_DIR=MUZIK python3 tools/magaza/reklam/ad_video.py KAYIT 30 v cikti_30s_9x16.mp4   # v | h | s
+  AD_LANG=en AD_MUSIC_DIR=MUZIK python3 tools/magaza/reklam/ad_video.py KAYIT_EN 30 v cikti.mp4   # v | h | s ; AD_LANG=tr
 Gereken: Python 3, numpy, scipy, Pillow, ffmpeg (libx264, aac).
 """
 import json, os, sys, subprocess, math, wave
@@ -18,6 +19,10 @@ import logos as LG  # noqa
 FONTS = ROOT + "/RELEASE_PACKAGE/05_Trailers/Source_Files/kit/fonts"
 SOUNDS = ROOT + "/app/src/main/res/raw"
 FPS = 60
+LANG = os.environ.get("AD_LANG", "en")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.environ.get("AD_ASSETS", os.path.join(HERE, "assets"))
+def tr(x): return (x[1] if LANG == "tr" else x[0]) if isinstance(x, tuple) else x
 CYAN = (90, 232, 255); GOLD = (255, 200, 70); WHITE = (255, 255, 255); NAVY = (14, 18, 46)
 
 def font(name, size): return ImageFont.truetype(os.path.join(FONTS, name), size)
@@ -79,7 +84,7 @@ def ease_back(t):
 class Text:
     """Kinetik yazı: start/end (shot içi kare), stil: slam (büyükten çarpar), rise (alttan kayar), kicker."""
     def __init__(self, txt, start, end, style="slam", size=150, y=None, color=WHITE, glow=CYAN, fname="Roboto-Black.ttf", track=0.02):
-        self.txt, self.start, self.end, self.style, self.size, self.y = txt, start, end, style, size, y
+        self.txt, self.start, self.end, self.style, self.size, self.y = tr(txt), start, end, style, size, y
         self.color, self.glow, self.fname, self.track = color, glow, fname, track
         self.img = None
     def render(self, canvas, k, W, ybase, maxw):
@@ -301,76 +306,240 @@ def compose(L, shot, k, rng, si):
     return np.asarray(img.convert("RGB"))
 
 # ---------- kapanış kartı ----------
-class EndCard(Shot):
-    def __init__(self, length, cta="DOWNLOAD NOW", sub="Free to play  ·  Google Play", tagline="Guide the light, find the way."):
-        self.length, self.texts, self.kind = length, [], "end"
-        self.flash_in, self.sweep_in, self.win_fx, self.whoosh = True, False, False, False
-        self.cta, self.sub, self.tagline = cta, sub, tagline
+class _Card(Shot):
+    """Oyun görüntüsü olmayan, tamamen çizilen sahnelerin ortak tabanı."""
+    flash_in, sweep_in, win_fx, whoosh = True, False, False, False
+
+    def __init__(self, length):
+        self.length, self.texts, self.kind = length, [], "card"
         self.win_out = None; self.move_out = []
         self._cache = None
+
     def sfx(self): return []
+
+
+def _navy_bg(W, H, cy_frac):
+    bgc = np.zeros((H, W, 3), np.float32)
+    yy, xx = np.ogrid[0:H, 0:W]
+    r = np.sqrt((xx - W / 2) ** 2 + (yy - H * cy_frac) ** 2) / max(W, H)
+    bgc[:] = np.array(NAVY, np.float32)
+    bgc += (np.array([60, 70, 170], np.float32) * np.clip(1 - r * 1.8, 0, 1)[..., None] ** 2)
+    return bgc
+
+
+def _rays(W, H, cx, cy, k, amt):
+    yy, xx = np.ogrid[0:H, 0:W]
+    ang = np.arctan2(yy - cy, xx - cx)
+    rays = (0.5 + 0.5 * np.cos(ang * 6 + k * 0.035)) ** 6
+    rr = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / max(W, H)
+    return np.array([90, 140, 255], np.float32) * (rays * np.clip(1 - rr * 1.6, 0, 1) * 0.35 * amt)[..., None]
+
+
+def _alpha(im, a):
+    if a >= 0.999: return im
+    im = im.copy(); im.putalpha(im.split()[3].point(lambda v: int(v * max(0.0, a)))); return im
+
+
+def _brand():
+    return ("IŞIK YOLU", "PRISMWAY") if LANG == "tr" else ("PRISMWAY", "IŞIK YOLU")
+
+
+class StudioIntro(_Card):
+    """Magic Lumos Software açılışı: devre deseni içinden ışıkla açılan logo, parıltı süpürmesi, beyaz çakmayla çıkış."""
+    flash_in = False
     def kind_render(self, L, k):
         W, H = L.W, L.H
         if self._cache is None:
-            v = L.fmt == "v"; s = L.fmt == "s"
-            bgc = np.zeros((H, W, 3), np.float32)
-            yy, xx = np.ogrid[0:H, 0:W]
-            r = np.sqrt((xx - W / 2) ** 2 + (yy - H * (0.40 if v else 0.36)) ** 2) / max(W, H)
-            bgc[:] = np.array(NAVY, np.float32)
-            bgc += (np.array([60, 70, 170], np.float32) * np.clip(1 - r * 1.8, 0, 1)[..., None] ** 2)
-            em_size = 560 if v else (340 if s else 320)
-            self._cache = dict(bg=bgc, em=LG.emblem(em_size), ems=em_size,
-                               title=text_img("PRISMWAY", 190 if v else (150 if s else 170), WHITE, CYAN, 0.08, glow_r=22, maxw=W - 120),
-                               tr=text_img("IŞIK YOLU", 52 if v else 42, (200, 215, 255), None, 0.45, "Roboto-Bold.ttf"),
-                               tag=text_img(self.tagline, 50 if v else 42, CYAN, None, 0.0, "Roboto-Bold.ttf", maxw=W - 140),
-                               cta=text_img(self.cta, 66 if v else 56, NAVY, None, 0.06, "Roboto-Black.ttf"),
-                               sub=text_img(self.sub, 40 if v else 34, (210, 220, 245), None, 0.02, "Roboto-Medium.ttf"),
-                               studio=text_img("MAGIC LUMOS SOFTWARE", 30, (170, 185, 225), None, 0.3, "Roboto-Medium.ttf"))
-        c = self._cache; v = L.fmt == "v"; s = L.fmt == "s"
+            src = Image.open(os.path.join(ASSETS, "studio_logo.png")).convert("RGB")
+            sw, sh = src.size
+            # arka plan: logonun kendisi, ekranı kaplayacak şekilde, bulanık ve koyu
+            sc = max(W / sw, H / sh)
+            bg = src.resize((int(sw * sc) + 2, int(sh * sc) + 2), Image.BILINEAR)
+            bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+            bg = bg.filter(ImageFilter.GaussianBlur(18 if L.fmt != "h" else 0))
+            bga = np.asarray(bg, np.float32) * (0.55 if L.fmt != "h" else 1.0)
+            # keskin logo katmanı: yazı genişliği ekranın ~%90'ı (yatayda tam kaplama)
+            if L.fmt == "h":
+                fw = W
+            else:
+                fw = int(W * 1.38)
+            fh = int(sh * fw / sw)
+            fg = src.resize((fw, fh), Image.LANCZOS)
+            m = np.ones((fh, fw), np.float32)
+            if L.fmt != "h":
+                e = int(fh * 0.22)
+                ramp = np.linspace(0, 1, e) ** 1.5
+                m[:e] *= ramp[:, None]; m[-e:] *= ramp[::-1][:, None]
+                e2 = int(fw * 0.10)
+                r2 = np.linspace(0, 1, e2)
+                m[:, :e2] *= r2[None, :]; m[:, -e2:] *= r2[::-1][None, :]
+            self._cache = dict(bg=bga, fg=np.asarray(fg, np.float32), fm=m, fw=fw, fh=fh)
+        c = self._cache
+        n = self.length
+        # kamera: yavaş geri çekilme, çıkışta hızlı yaklaşma
+        z = 1.10 - 0.10 * ease_out(k / (n * 0.8))
+        if k > n - 16: z += 0.25 * ((k - (n - 16)) / 16.0) ** 2
         a = c["bg"].copy()
-        # dönen ışık hüzmeleri
-        cx, cy = W / 2, H * (0.33 if v else (0.30 if s else 0.27))
-        yy, xx = np.ogrid[0:H, 0:W]
-        ang = np.arctan2(yy - cy, xx - cx)
-        rays = (0.5 + 0.5 * np.cos(ang * 6 + k * 0.035)) ** 6
-        rr = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / max(W, H)
-        a += np.array([90, 140, 255], np.float32) * (rays * np.clip(1 - rr * 1.6, 0, 1) * 0.35 * min(1, k / 20))[..., None]
+        a = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR,
+                       box=(W * (1 - 1 / z) / 2, H * (1 - 1 / z) / 2, W * (1 + 1 / z) / 2, H * (1 + 1 / z) / 2)), np.float32)
+        fw, fh = int(c["fw"] * z), int(c["fh"] * z)
+        fg = np.asarray(Image.fromarray(c["fg"].astype(np.uint8)).resize((fw, fh), Image.BILINEAR), np.float32)
+        fm = np.asarray(Image.fromarray((c["fm"] * 255).astype(np.uint8)).resize((fw, fh), Image.BILINEAR), np.float32) / 255
+        # ışıkla açılma: merkezden genişleyen yatay şerit
+        p = ease_out((k - 4) / 30.0)
+        yy, xx = np.ogrid[0:fh, 0:fw]
+        reveal = np.clip((p * fw * 0.62 - np.abs(xx - fw / 2)) / (fw * 0.06), 0, 1) * np.ones((fh, 1))
+        line = np.exp(-((np.abs(xx - fw / 2) - p * fw * 0.62) / (fw * 0.012)) ** 2) * (1 - p) * np.exp(-((yy - fh * 0.52) / (fh * 0.18)) ** 2)
+        x0, y0 = (W - fw) // 2, (H - fh) // 2 + (int(H * 0.0) if L.fmt != "h" else 0)
+        # yapıştırma (ekrandan taşan kısım kırpılır)
+        sx0, sy0 = max(0, -x0), max(0, -y0)
+        dx0, dy0 = max(0, x0), max(0, y0)
+        ww, hh = min(fw - sx0, W - dx0), min(fh - sy0, H - dy0)
+        mm = (fm * reveal)[sy0:sy0 + hh, sx0:sx0 + ww, None]
+        a[dy0:dy0 + hh, dx0:dx0 + ww] = a[dy0:dy0 + hh, dx0:dx0 + ww] * (1 - mm) + fg[sy0:sy0 + hh, sx0:sx0 + ww] * mm
+        a[dy0:dy0 + hh, dx0:dx0 + ww] += (np.array([200, 235, 255], np.float32) * 1.6 * line[sy0:sy0 + hh, sx0:sx0 + ww, None])
+        # parıltı süpürmesi
+        if 44 <= k < 84:
+            a = a + sweep(W, H, (k - 44) / 40.0, (255, 235, 190), 0.12, 0.45)
+        # girişte siyahtan açılma
+        if k < 10: a *= (k / 10.0) ** 1.5
+        # çıkış: beyaz çakma
+        if k > n - 10:
+            f = ((k - (n - 10)) / 10.0) ** 2
+            a = a * (1 - f) + np.array([235, 248, 255], np.float32) * f
+        return a
+
+
+class GameLogoIntro(_Card):
+    """Oyun logosu: amblem yaylanarak gelir, şok halkası, ad ışıkla 'yazılır', alt ad açılır, parıltı, çıkış."""
+    flash_in = False
+
+    def kind_render(self, L, k):
+        W, H = L.W, L.H
+        v, s = L.fmt == "v", L.fmt == "s"
+        main, second = _brand()
+        if self._cache is None:
+            cy = 0.40 if v else 0.36
+            ems = 600 if v else (380 if s else 400)
+            self._cache = dict(bg=_navy_bg(W, H, cy), cy=H * cy, ems=ems, em=LG.emblem(ems),
+                               title=text_img(main, 200 if v else (160 if s else 180), WHITE, CYAN, 0.08, glow_r=24, maxw=W - 110),
+                               sub=text_img(second, 56 if v else 46, (200, 215, 255), None, 0.5, "Roboto-Bold.ttf"))
+        c = self._cache; n = self.length
+        cx, cy = W / 2, c["cy"] - (0 if L.fmt != "h" else 60)
+        a = c["bg"] + _rays(W, H, cx, cy, k, min(1, k / 16))
+        # şok halkası
+        if 6 <= k < 40:
+            q = (k - 6) / 34.0
+            yy, xx = np.ogrid[0:H, 0:W]
+            rr = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+            R = 60 + q * max(W, H) * 0.55
+            ring = np.exp(-((rr - R) / (14 + 30 * q)) ** 2) * (1 - q) ** 1.5
+            a = a + np.array([150, 230, 255], np.float32) * ring[..., None] * 1.2
+        if k < 8: a = a + np.array([235, 248, 255], np.float32) * (1 - k / 8.0) ** 2 * 0.9
+        img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+        # amblem
+        e = ease_back(k / 22.0)
+        sz = max(2, int(c["ems"] * (0.2 + 0.8 * e)))
+        if k > n - 14: sz = int(sz * (1 + 0.6 * ((k - (n - 14)) / 14.0) ** 2))
+        em = _alpha(c["em"].resize((sz, sz), Image.LANCZOS), min(1, k / 6.0))
+        img.alpha_composite(em, (int(cx - sz / 2), int(cy - sz / 2)))
+        # ad: soldan sağa ışıkla yazılır
+        t = c["title"]
+        ty = cy + c["ems"] * 0.55 + (40 if v else 10)
+        if k >= 16:
+            p = ease_out((k - 16) / 26.0)
+            tw = t.width
+            edge = int(p * (tw + 60))
+            m = np.clip((edge - np.arange(tw)) / 40.0, 0, 1).astype(np.float32)
+            ta = np.asarray(t, np.float32).copy()
+            ta[..., 3] *= m[None, :]
+            ti = Image.fromarray(ta.astype(np.uint8), "RGBA")
+            x0 = int(cx - tw / 2); y0 = int(ty - t.height / 2)
+            img.alpha_composite(ti, (x0, y0))
+            if p < 1:  # yazma ucunda parlama
+                fl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                fx = x0 + edge - 20
+                ImageDraw.Draw(fl).ellipse([fx - 70, ty - 110, fx + 70, ty + 110], fill=(190, 240, 255, int(200 * (1 - p))))
+                img = Image.alpha_composite(img, fl.filter(ImageFilter.GaussianBlur(30)))
+        # alt ad: harf aralığı açılarak belirir
+        if k >= 36:
+            q = ease_out((k - 36) / 18.0)
+            sb = c["sub"]
+            sc = 0.85 + 0.15 * q
+            sbi = _alpha(sb.resize((int(sb.width * sc), int(sb.height * sc)), Image.BILINEAR), q)
+            img.alpha_composite(sbi, (int(cx - sbi.width / 2), int(ty + t.height * 0.42 - sbi.height / 2 + (1 - q) * 20)))
+        a = np.asarray(img.convert("RGB"), np.float32)
+        if 58 <= k < 92:
+            a = a + sweep(W, H, (k - 58) / 34.0, (200, 240, 255), 0.14, 0.4)
+        if k > n - 8:
+            f = ((k - (n - 8)) / 8.0) ** 2
+            a = a * (1 - f) + np.array([235, 248, 255], np.float32) * f * 0.85
+        return a
+
+
+class EndCard(_Card):
+    def __init__(self, length):
+        super().__init__(length)
+        self.kind = "end"
+        self.cta = tr(("DOWNLOAD FREE", "ÜCRETSİZ İNDİR"))
+        self.tagline = tr(("Guide the light, find the way.", "Işığı yönlendir, yolu bul."))
+
+    def kind_render(self, L, k):
+        W, H = L.W, L.H
+        v, s = L.fmt == "v", L.fmt == "s"
+        main, second = _brand()
+        if self._cache is None:
+            em_size = 560 if v else (300 if s else 290)
+            badge = Image.open(os.path.join(ASSETS, "badge_%s.png" % ("tr" if LANG == "tr" else "en"))).convert("RGBA")
+            bh = 150 if v else (104 if s else 104)
+            badge = badge.resize((int(badge.width * bh / badge.height), bh), Image.LANCZOS)
+            self._cache = dict(bg=_navy_bg(W, H, 0.40 if v else 0.36), em=LG.emblem(em_size), ems=em_size,
+                               title=text_img(main, 190 if v else (140 if s else 160), WHITE, CYAN, 0.08, glow_r=22, maxw=W - 120),
+                               tr=text_img(second, 52 if v else 40, (200, 215, 255), None, 0.45, "Roboto-Bold.ttf"),
+                               tag=text_img(self.tagline, 50 if v else 40, CYAN, None, 0.0, "Roboto-Bold.ttf", maxw=W - 140),
+                               cta=text_img(self.cta, 64 if v else 50, NAVY, None, 0.06, "Roboto-Black.ttf"),
+                               badge=badge,
+                               studio=text_img("MAGIC LUMOS SOFTWARE", 28 if v else 24, (170, 185, 225), None, 0.3, "Roboto-Medium.ttf"),
+                               legal=text_img("Google Play and the Google Play logo are trademarks of Google LLC.", 18 if v else 15,
+                                              (130, 145, 190), None, 0.0, "Roboto-Medium.ttf"))
+        c = self._cache
+        cx, cy = W / 2, H * (0.30 if v else (0.25 if s else 0.24))
+        a = c["bg"] + _rays(W, H, cx, cy, k, min(1, k / 20))
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
         t = k
         e = ease_back(t / 22.0)
         sz = max(2, int(c["ems"] * (0.5 + 0.5 * e)))
-        em = c["em"].resize((sz, sz), Image.LANCZOS)
-        if t < 10: em.putalpha(em.split()[3].point(lambda q: int(q * t / 10)))
-        img.alpha_composite(em, (int(cx - sz / 2), int(cy - sz / 2)))
-        def put(im, y, start, dur=14, style="rise"):
+        img.alpha_composite(_alpha(c["em"].resize((sz, sz), Image.LANCZOS), min(1, t / 10)), (int(cx - sz / 2), int(cy - sz / 2)))
+
+        def put(im, y, start, dur=14, rise=True):
             if t < start: return
-            q = ease_out((t - start) / dur); im2 = im
-            if q < 1: im2 = im.copy(); im2.putalpha(im.split()[3].point(lambda v_: int(v_ * q)))
-            dy = int(40 * (1 - q)) if style == "rise" else 0
-            img.alpha_composite(im2, (int(W / 2 - im.width / 2), int(y - im.height / 2 + dy)))
+            q = ease_out((t - start) / dur)
+            dy = int(40 * (1 - q)) if rise else 0
+            img.alpha_composite(_alpha(im, q), (int(W / 2 - im.width / 2), int(y - im.height / 2 + dy)))
         if L.fmt == "h":
-            ys = dict(title=560, tr=662, tag=735, cta=845, sub=940, studio=1030)
+            ys = dict(title=455, tr=552, tag=622, cta=730, badge=865, studio=985, legal=1050)
         elif s:
-            ys = dict(title=585, tr=685, tag=760, cta=875, sub=965, studio=1042)
+            ys = dict(title=470, tr=560, tag=628, cta=735, badge=868, studio=985, legal=1050)
         else:
-            ys = dict(title=1010, tr=1120, tag=1230, cta=1460, sub=1580, studio=1830)
+            ys = dict(title=960, tr=1070, tag=1170, cta=1360, badge=1560, studio=1760, legal=1860)
         put(c["title"], ys["title"], 10, 16)
         put(c["tr"], ys["tr"], 18)
         put(c["tag"], ys["tag"], 26)
-        if t >= 36:
-            q = ease_back((t - 36) / 14.0); pulse = 1 + 0.03 * math.sin((t - 50) * 0.25) if t > 50 else 1
-            cw_, ch_ = c["cta"].width + 120, c["cta"].height + 44
+        if t >= 34:
+            q = ease_back((t - 34) / 14.0); pulse = 1 + 0.03 * math.sin((t - 50) * 0.25) if t > 50 else 1
+            cw_, ch_ = c["cta"].width + 120, c["cta"].height + 40
             pill = Image.new("RGBA", (cw_, ch_), (0, 0, 0, 0))
             ImageDraw.Draw(pill).rounded_rectangle([0, 0, cw_ - 1, ch_ - 1], ch_ // 2, fill=GOLD + (255,))
-            pill.alpha_composite(c["cta"], (60, 22))
+            pill.alpha_composite(c["cta"], (60, 20))
             g = Image.new("RGBA", (cw_ + 120, ch_ + 120), (0, 0, 0, 0))
             ImageDraw.Draw(g).rounded_rectangle([60, 60, cw_ + 60, ch_ + 60], ch_ // 2, fill=GOLD + (140,))
             g = g.filter(ImageFilter.GaussianBlur(26)); g.alpha_composite(pill, (60, 60))
             sc = max(0.05, q * pulse)
             g = g.resize((int(g.width * sc), int(g.height * sc)), Image.BILINEAR)
             img.alpha_composite(g, (int(W / 2 - g.width / 2), int(ys["cta"] - g.height / 2)))
-        put(c["sub"], ys["sub"], 44)
+        put(c["badge"], ys["badge"], 42, 14)
         put(c["studio"], ys["studio"], 50)
+        put(c["legal"], ys["legal"], 50)
         return np.asarray(img.convert("RGB"), np.float32)
 
 # ---------- senaryolar ----------
@@ -386,6 +555,10 @@ def build_shot(rec, spec):
     spec = dict(spec)
     if spec.get("end"):
         return EndCard(spec["length"])
+    if spec.get("studio"):
+        return StudioIntro(spec["length"])
+    if spec.get("gamelogo"):
+        return GameLogoIntro(spec["length"])
     clip = Clip(rec, spec.pop("clip"))
     texts = [Text(**t) for t in spec.pop("texts", [])]
     kind = spec.pop("kind", "game")
@@ -411,95 +584,93 @@ def build_shot(rec, spec):
 
 B = 30  # bir vuruş (120 BPM) = 30 kare
 def T(txt, s, e, style="slam", size=150, y=0, **kw): return dict(txt=txt, start=s, end=e, style=style, size=size, y=y, **kw)
+G = dict(color=GOLD, glow=(255, 150, 40))
+
+def _intro():
+    return [dict(studio=True, length=4 * B), dict(gamelogo=True, length=4 * B)]
+
+def _hook():
+    return dict(clip="ad_500", mode="win", n=0, length=4 * B, before=150, after=30, slow=(0.3, 8, 22), zoom=(1.18, 1.0),
+                texts=[T(("CAN YOU SOLVE", "500. BÖLÜMÜ"), 2, 4 * B, "slam", 112, -70),
+                       T(("LEVEL 500?", "ÇÖZEBİLİR MİSİN?"), 22, 4 * B, "slam", 170, 70, **G)])
+
+def _mechanics():
+    return [
+        dict(clip="ad_300", mode="move", idx=2, length=2 * B, zoom=(1.25, 1.35), texts=[T(("ROTATE", "DÖNDÜR"), 3, 2 * B, "slam", 170)]),
+        dict(clip="ad_292", mode="move", idx=4, length=2 * B, zoom=(1.2, 1.3), texts=[T(("REFLECT", "YANSIT"), 3, 2 * B, "slam", 170)]),
+        dict(clip="ad_52", mode="win", n=0, length=2 * B, before=40, after=24, slow=None, zoom=(1.25, 1.35), focus=(540, 900), texts=[T(("SPLIT", "AYIR"), 3, 2 * B, "slam", 180)]),
+        dict(clip="ad_40", mode="win", n=0, length=2 * B, before=40, after=22, slow=None, zoom=(1.2, 1.3), texts=[T(("MIX", "KARIŞTIR"), 3, 2 * B, "slam", 190)]),
+    ]
+
+def _bend():
+    return [
+        dict(clip="ad_40", mode="move", idx=4, length=B, zoom=(1.3, 1.45), texts=[T(("BEND", "IŞIĞI"), 1, B, "slam", 210)]),
+        dict(clip="ad_352", mode="move", idx=5, length=B, zoom=(1.35, 1.5), texts=[T(("THE", "BÜK"), 1, B, "slam", 210)]),
+        dict(clip="ad_300", mode="move", idx=6, length=B, zoom=(1.4, 1.55), texts=[T(("LIGHT", "YOLU"), 1, B, "slam", 230)]),
+        dict(clip="ad_500", mode="move", idx=1, length=B, zoom=(1.5, 1.8), texts=[T(("LIGHT", "BUL"), 0, B - 6, "slam", 230, **G)]),
+    ]
+
+def _keys(): return dict(clip="ad_86", mode="win", n=0, length=4 * B, before=110, after=36, slow=(0.4, 8, 20), zoom=(1.05, 1.15), texts=[T(("KEYS & DOORS", "ANAHTARLAR VE KAPILAR"), 4, 4 * B, "slam", 140)])
+def _push(): return dict(clip="ad_74", mode="win", n=0, length=4 * B, before=110, after=36, slow=(0.4, 8, 20), zoom=(1.05, 1.15), texts=[T(("PUSH THE BLOCKS", "TAŞLARI KAYDIR"), 4, 4 * B, "slam", 124)])
+def _skins(): return dict(clip="ad_skin1", mode="win", n=0, length=4 * B, before=140, after=30, slow=None, zoom=(1.0, 1.12), sweep_in=True, texts=[T(("UNLOCK SKINS", "GÖRÜNÜMLERİ AÇ"), 4, 4 * B, "rise", 132)])
+def _stars(): return dict(clip="ad_40", mode="win", n=0, length=4 * B, before=30, after=110, slow=None, keep_dialog=True, zoom=(1.0, 1.06), texts=[T(("EARN 3 STARS", "3 YILDIZI TOPLA"), 4, 4 * B, "pop", 140, **G)])
 
 def plan30():
-    return [
-        # 0–2 sn kanca
-        dict(clip="ad_500", mode="win", n=0, length=4 * B, before=150, after=30, slow=(0.3, 8, 22), zoom=(1.18, 1.0),
-             texts=[T("CAN YOU SOLVE", 2, 4 * B, "slam", 112, -70, color=WHITE), T("LEVEL 500?", 22, 4 * B, "slam", 170, 70, color=GOLD, glow=(255, 150, 40))]),
-        # 2–6 sn mekanikler
-        dict(clip="ad_300", mode="move", idx=2, length=2 * B, zoom=(1.25, 1.35), texts=[T("ROTATE", 3, 2 * B, "slam", 170)]),
-        dict(clip="ad_292", mode="move", idx=4, length=2 * B, zoom=(1.2, 1.3), texts=[T("REFLECT", 3, 2 * B, "slam", 170)]),
-        dict(clip="ad_52", mode="win", n=0, length=2 * B, before=40, after=24, slow=None, zoom=(1.25, 1.35), focus=(540, 900), texts=[T("SPLIT", 3, 2 * B, "slam", 180)]),
-        dict(clip="ad_40", mode="win", n=0, length=2 * B, before=40, after=22, slow=None, zoom=(1.2, 1.3), texts=[T("MIX", 3, 2 * B, "slam", 190)]),
-        # 6–8 sn yükseliş
-        dict(clip="ad_40", mode="move", idx=4, length=B, zoom=(1.3, 1.45), texts=[T("BEND", 1, B, "slam", 210)]),
-        dict(clip="ad_352", mode="move", idx=5, length=B, zoom=(1.35, 1.5), texts=[T("THE", 1, B, "slam", 210)]),
-        dict(clip="ad_300", mode="move", idx=6, length=B, zoom=(1.4, 1.55), texts=[T("LIGHT", 1, B, "slam", 230, color=WHITE)]),
-        dict(clip="ad_500", mode="move", idx=1, length=B, zoom=(1.5, 1.8), flash_in=True, texts=[T("LIGHT", 0, B - 6, "slam", 230, color=GOLD, glow=(255, 150, 40))]),
-        # 8–16 sn drop
+    return _intro() + [_hook()] + _mechanics() + _bend() + [
+        # 12–18 sn drop
         dict(clip="ad_169", mode="win", n=0, length=4 * B, before=90, after=40, slow=(0.3, 8, 26), zoom=(1.0, 1.1), sweep_in=True,
-             texts=[T("500", 4, 4 * B, "slam", 230, -40, color=GOLD, glow=(255, 150, 40)), T("MIND-BENDING LEVELS", 14, 4 * B, "rise", 64, 100)]),
-        dict(clip="ad_worlds", kind="scroll", length=4 * B, texts=[T("5 WORLDS", 4, 4 * B, "slam", 170)]),
-        dict(clip="ad_86", mode="win", n=0, length=4 * B, before=110, after=36, slow=(0.4, 8, 20), zoom=(1.05, 1.15),
-             texts=[T("KEYS & DOORS", 4, 4 * B, "slam", 140)]),
-        dict(clip="ad_74", mode="win", n=0, length=4 * B, before=110, after=36, slow=(0.4, 8, 20), zoom=(1.05, 1.15),
-             texts=[T("PUSH THE BLOCKS", 4, 4 * B, "slam", 124)]),
-        # 16–22 sn ara
-        dict(clip="ad_skin1", mode="win", n=0, length=4 * B, before=140, after=30, slow=None, zoom=(1.0, 1.12), sweep_in=True,
-             texts=[T("UNLOCK SKINS", 4, 4 * B, "rise", 132)]),
-        dict(clip="ad_40", mode="win", n=0, length=4 * B, before=30, after=110, slow=None, keep_dialog=True, zoom=(1.0, 1.06),
-             texts=[T("EARN 3 STARS", 4, 4 * B, "pop", 140, color=GOLD, glow=(255, 150, 40))]),
-        dict(clip="ad_daily", kind="scroll", length=2 * B, zoom=(1.0, 1.08), texts=[T("DAILY PUZZLE", 3, 2 * B, "slam", 136)]),
-        dict(clip="ad_292", mode="win", n=0, length=2 * B, before=60, after=20, slow=None, zoom=(1.1, 1.25), texts=[T("PLAY OFFLINE", 3, 2 * B, "slam", 136)]),
+             texts=[T("500", 4, 4 * B, "slam", 230, -40, **G), T(("LEVELS · 5 WORLDS", "BÖLÜM · 5 DÜNYA"), 14, 4 * B, "rise", 70, 100)]),
+        _keys(), _push(),
+        # 18–22 sn ara
+        _skins(), _stars(),
         # 22–26 sn drop 2
         dict(clip="ad_400", mode="win", n=0, length=4 * B, before=110, after=30, slow=(0.35, 8, 20), zoom=(1.15, 1.05),
-             texts=[T("THINK FIRST.", 4, 4 * B, "slam", 150)]),
+             texts=[T(("THINK FIRST.", "ÖNCE DÜŞÜN."), 4, 4 * B, "slam", 150)]),
         dict(clip="ad_457", mode="win", n=0, length=4 * B, before=110, after=30, slow=(0.35, 8, 20), zoom=(1.15, 1.05),
-             texts=[T("THEN MOVE.", 4, 4 * B, "slam", 150, color=GOLD, glow=(255, 150, 40))]),
+             texts=[T(("THEN MOVE.", "SONRA OYNA."), 4, 4 * B, "slam", 150, **G)]),
         # 26–30 sn kapanış
         dict(end=True, length=8 * B),
     ]
 
 def plan60():
-    G = dict(color=GOLD, glow=(255, 150, 40))
-    return [
-        # 0–2 sn kanca (0–4 vuruş)
-        dict(clip="ad_500", mode="win", n=0, length=4 * B, before=150, after=30, slow=(0.3, 8, 22), zoom=(1.18, 1.0),
-             texts=[T("CAN YOU SOLVE", 2, 4 * B, "slam", 112, -70), T("LEVEL 500?", 22, 4 * B, "slam", 170, 70, **G)]),
-        # 2–8 sn giriş (4–16)
-        dict(clip="ad_menu", kind="scroll", length=4 * B, zoom=(1.0, 1.1), texts=[T("GUIDE THE LIGHT", 6, 4 * B, "rise", 120), T("TO EVERY TARGET", 18, 4 * B, "rise", 78, 120)]),
-        dict(clip="ad_300", mode="move", idx=2, length=2 * B, zoom=(1.25, 1.35), texts=[T("ROTATE", 3, 2 * B, "slam", 170)]),
-        dict(clip="ad_292", mode="move", idx=4, length=2 * B, zoom=(1.2, 1.3), texts=[T("REFLECT", 3, 2 * B, "slam", 170)]),
-        dict(clip="ad_52", mode="win", n=0, length=2 * B, before=40, after=24, slow=None, zoom=(1.25, 1.35), focus=(540, 900), texts=[T("SPLIT", 3, 2 * B, "slam", 180)]),
-        dict(clip="ad_40", mode="win", n=0, length=2 * B, before=40, after=22, slow=None, zoom=(1.2, 1.3), texts=[T("MIX", 3, 2 * B, "slam", 190)]),
-        # 8–12 sn yükseliş (16–24)
-        dict(clip="ad_267", mode="win", n=0, length=4 * B, before=150, after=10, slow=None, zoom=(1.0, 1.3), texts=[T("EVERY LEVEL", 4, 4 * B, "rise", 118), T("A NEW PUZZLE", 30, 4 * B, "rise", 118, 130, color=CYAN)]),
-        dict(clip="ad_40", mode="move", idx=4, length=B, zoom=(1.3, 1.45), texts=[T("BEND", 1, B, "slam", 210)]),
-        dict(clip="ad_352", mode="move", idx=5, length=B, zoom=(1.35, 1.5), texts=[T("THE", 1, B, "slam", 210)]),
-        dict(clip="ad_300", mode="move", idx=6, length=B, zoom=(1.4, 1.55), texts=[T("LIGHT", 1, B, "slam", 230)]),
-        dict(clip="ad_500", mode="move", idx=1, length=B, zoom=(1.5, 1.8), texts=[T("LIGHT", 0, B - 6, "slam", 230, **G)]),
-        # 12–24 sn drop (24–48)
+    return _intro() + [_hook()] + _mechanics() + [
+        # 10–14 sn yükseliş
+        dict(clip="ad_267", mode="win", n=0, length=4 * B, before=150, after=10, slow=None, zoom=(1.0, 1.3),
+             texts=[T(("EVERY LEVEL", "HER BÖLÜM"), 4, 4 * B, "rise", 118), T(("A NEW PUZZLE", "YENİ BİR BULMACA"), 30, 4 * B, "rise", 118, 130, color=CYAN)]),
+    ] + _bend() + [
+        # 14–26 sn drop
         dict(clip="ad_169", mode="win", n=0, length=4 * B, before=90, after=40, slow=(0.3, 8, 26), zoom=(1.0, 1.1), sweep_in=True,
-             texts=[T("500", 4, 4 * B, "slam", 230, -40, **G), T("MIND-BENDING LEVELS", 14, 4 * B, "rise", 64, 100)]),
-        dict(clip="ad_worlds", kind="scroll", length=4 * B, texts=[T("5 WORLDS", 4, 4 * B, "slam", 170)]),
-        dict(clip="ad_52", mode="win", n=0, length=4 * B, before=110, after=30, slow=(0.4, 8, 20), zoom=(1.05, 1.2), texts=[T("PRISMS", 4, 4 * B, "slam", 170)]),
-        dict(clip="ad_267", mode="win", n=0, length=4 * B, before=100, after=30, slow=(0.4, 8, 20), zoom=(1.05, 1.2), texts=[T("COLOR FILTERS", 4, 4 * B, "slam", 132)]),
-        dict(clip="ad_86", mode="win", n=0, length=4 * B, before=110, after=36, slow=(0.4, 8, 20), zoom=(1.05, 1.15), texts=[T("KEYS & DOORS", 4, 4 * B, "slam", 140)]),
-        dict(clip="ad_74", mode="win", n=0, length=4 * B, before=110, after=36, slow=(0.4, 8, 20), zoom=(1.05, 1.15), texts=[T("PUSH THE BLOCKS", 4, 4 * B, "slam", 124)]),
-        # 24–32 sn ara (48–64)
-        dict(clip="ad_skin1", mode="win", n=0, length=4 * B, before=140, after=30, slow=None, zoom=(1.0, 1.12), sweep_in=True, texts=[T("UNLOCK SKINS", 4, 4 * B, "rise", 132)]),
-        dict(clip="ad_skin2", mode="win", n=0, length=4 * B, before=120, after=30, slow=None, zoom=(1.0, 1.12), texts=[T("MAKE IT YOURS", 4, 4 * B, "rise", 132, **G)]),
-        dict(clip="ad_40", mode="win", n=0, length=4 * B, before=30, after=110, slow=None, keep_dialog=True, zoom=(1.0, 1.06), texts=[T("EARN 3 STARS", 4, 4 * B, "pop", 140, **G)]),
-        dict(clip="ad_daily", kind="scroll", length=4 * B, zoom=(1.0, 1.08), texts=[T("A NEW PUZZLE", 4, 4 * B, "rise", 124), T("EVERY DAY", 16, 4 * B, "rise", 124, 130, color=CYAN)]),
-        # 32–36 sn yükseliş (64–72)
-        dict(clip="ad_457", mode="win", n=0, length=8 * B, before=220, after=20, slow=None, zoom=(1.0, 1.3), texts=[T("NO WIFI?", 6, 8 * B, "slam", 150), T("NO PROBLEM.", 4 * B, 8 * B, "slam", 150, 140, color=CYAN)]),
-        # 36–52 sn drop 2 (72–104)
-        dict(clip="ad_300", mode="win", n=0, length=4 * B, before=120, after=30, slow=(0.3, 8, 24), zoom=(1.0, 1.12), sweep_in=True, texts=[T("THINK FIRST.", 4, 4 * B, "slam", 150)]),
-        dict(clip="ad_400", mode="win", n=0, length=4 * B, before=120, after=30, slow=(0.3, 8, 24), zoom=(1.0, 1.12), texts=[T("THEN MOVE.", 4, 4 * B, "slam", 150, **G)]),
-        dict(clip="ad_169", mode="win", n=0, length=4 * B, before=200, after=10, slow=None, zoom=(1.1, 1.25), texts=[T("PLAN EVERY MOVE", 4, 4 * B, "slam", 128)]),
-        dict(clip="ad_95", mode="win", n=0, length=4 * B, before=120, after=30, slow=(0.35, 8, 20), zoom=(1.05, 1.15), texts=[T("EVERY MOVE COUNTS", 4, 4 * B, "slam", 118, **G)]),
-        dict(clip="ad_352", mode="win", n=0, length=2 * B, before=60, after=20, slow=None, zoom=(1.1, 1.25), texts=[T("FEWER MOVES", 3, 2 * B, "slam", 136)]),
-        dict(clip="ad_292", mode="win", n=0, length=2 * B, before=60, after=20, slow=None, zoom=(1.1, 1.25), texts=[T("MORE STARS", 3, 2 * B, "slam", 136, **G)]),
-        dict(clip="ad_74", mode="win", n=0, length=4 * B, before=60, after=60, slow=(0.35, 8, 20), zoom=(1.05, 1.15), texts=[T("OUTSMART", 4, 4 * B, "slam", 150), T("EVERY PUZZLE", 16, 4 * B, "rise", 110, 130, color=CYAN)]),
-        dict(clip="ad_457", mode="win", n=0, length=4 * B, before=100, after=30, slow=(0.3, 8, 24), zoom=(1.0, 1.12), texts=[T("BECOME A", 4, 4 * B, "rise", 120), T("LIGHT MASTER", 16, 4 * B, "slam", 150, 130, **G)]),
-        dict(clip="ad_500", mode="win", n=0, length=4 * B, before=60, after=30, slow=(0.3, 8, 24), zoom=(1.2, 1.05), texts=[T("LEVEL 500", 4, 4 * B, "slam", 170, **G), T("IS WAITING.", 24, 4 * B, "rise", 100, 120)]),
-        # 52–54 sn son yükseliş (104–108)
-        dict(clip="ad_86", mode="move", idx=1, length=B, zoom=(1.3, 1.5), texts=[T("JUST", 1, B, "slam", 210)]),
-        dict(clip="ad_95", mode="move", idx=2, length=B, zoom=(1.35, 1.55), texts=[T("ONE", 1, B, "slam", 220)]),
-        dict(clip="ad_267", mode="move", idx=1, length=B, zoom=(1.4, 1.6), texts=[T("MORE", 1, B, "slam", 220)]),
-        dict(clip="ad_169", mode="move", idx=2, length=B, zoom=(1.5, 1.8), texts=[T("LEVEL", 0, B - 6, "slam", 230, **G)]),
-        # 54–60 sn kapanış (108–120)
+             texts=[T("500", 4, 4 * B, "slam", 230, -40, **G), T(("MIND-BENDING LEVELS", "AKIL ZORLAYAN BÖLÜM"), 14, 4 * B, "rise", 64, 100)]),
+        dict(clip="ad_worlds", kind="scroll", length=4 * B, texts=[T(("5 WORLDS", "5 DÜNYA"), 4, 4 * B, "slam", 170)]),
+        dict(clip="ad_52", mode="win", n=0, length=4 * B, before=110, after=30, slow=(0.4, 8, 20), zoom=(1.05, 1.2), texts=[T(("PRISMS", "PRİZMALAR"), 4, 4 * B, "slam", 170)]),
+        dict(clip="ad_267", mode="win", n=0, length=4 * B, before=100, after=30, slow=(0.4, 8, 20), zoom=(1.05, 1.2), texts=[T(("COLOR FILTERS", "RENK SÜZGEÇLERİ"), 4, 4 * B, "slam", 132)]),
+        _keys(), _push(),
+        # 26–34 sn ara
+        _skins(),
+        dict(clip="ad_skin2", mode="win", n=0, length=4 * B, before=120, after=30, slow=None, zoom=(1.0, 1.12), texts=[T(("MAKE IT YOURS", "TARZINI YARAT"), 4, 4 * B, "rise", 132, **G)]),
+        _stars(),
+        dict(clip="ad_daily", kind="scroll", length=4 * B, zoom=(1.0, 1.08), texts=[T(("A NEW PUZZLE", "HER GÜN"), 4, 4 * B, "rise", 124), T(("EVERY DAY", "YENİ BİR BULMACA"), 16, 4 * B, "rise", 124, 130, color=CYAN)]),
+        # 34–38 sn yükseliş
+        dict(clip="ad_457", mode="win", n=0, length=8 * B, before=220, after=20, slow=None, zoom=(1.0, 1.3),
+             texts=[T(("NO WIFI?", "İNTERNET YOK MU?"), 6, 8 * B, "slam", 150), T(("NO PROBLEM.", "SORUN DEĞİL."), 4 * B, 8 * B, "slam", 150, 140, color=CYAN)]),
+        # 38–52 sn drop 2
+        dict(clip="ad_300", mode="win", n=0, length=4 * B, before=120, after=30, slow=(0.3, 8, 24), zoom=(1.0, 1.12), sweep_in=True, texts=[T(("THINK FIRST.", "ÖNCE DÜŞÜN."), 4, 4 * B, "slam", 150)]),
+        dict(clip="ad_400", mode="win", n=0, length=4 * B, before=120, after=30, slow=(0.3, 8, 24), zoom=(1.0, 1.12), texts=[T(("THEN MOVE.", "SONRA OYNA."), 4, 4 * B, "slam", 150, **G)]),
+        dict(clip="ad_95", mode="win", n=0, length=4 * B, before=120, after=30, slow=(0.35, 8, 20), zoom=(1.05, 1.15), texts=[T(("EVERY MOVE COUNTS", "HER HAMLE ÖNEMLİ"), 4, 4 * B, "slam", 118, **G)]),
+        dict(clip="ad_352", mode="win", n=0, length=2 * B, before=60, after=20, slow=None, zoom=(1.1, 1.25), texts=[T(("FEWER MOVES", "DAHA AZ HAMLE"), 3, 2 * B, "slam", 136)]),
+        dict(clip="ad_292", mode="win", n=0, length=2 * B, before=60, after=20, slow=None, zoom=(1.1, 1.25), texts=[T(("MORE STARS", "DAHA ÇOK YILDIZ"), 3, 2 * B, "slam", 136, **G)]),
+        dict(clip="ad_74", mode="win", n=0, length=4 * B, before=60, after=60, slow=(0.35, 8, 20), zoom=(1.05, 1.15),
+             texts=[T(("OUTSMART", "TÜM BULMACALARI"), 4, 4 * B, "slam", 150), T(("EVERY PUZZLE", "ALT ET"), 16, 4 * B, "rise", 110, 130, color=CYAN)]),
+        dict(clip="ad_457", mode="win", n=0, length=4 * B, before=100, after=30, slow=(0.3, 8, 24), zoom=(1.0, 1.12),
+             texts=[T(("BECOME A", "IŞIĞIN"), 4, 4 * B, "rise", 120), T(("LIGHT MASTER", "USTASI OL"), 16, 4 * B, "slam", 150, 130, **G)]),
+        dict(clip="ad_500", mode="win", n=0, length=4 * B, before=60, after=30, slow=(0.3, 8, 24), zoom=(1.2, 1.05),
+             texts=[T(("LEVEL 500", "500. BÖLÜM"), 4, 4 * B, "slam", 170, **G), T(("IS WAITING.", "SENİ BEKLİYOR."), 24, 4 * B, "rise", 100, 120)]),
+        # 52–54 sn son yükseliş
+        dict(clip="ad_86", mode="move", idx=1, length=B, zoom=(1.3, 1.5), texts=[T(("JUST", "SADECE"), 1, B, "slam", 210)]),
+        dict(clip="ad_95", mode="move", idx=2, length=B, zoom=(1.35, 1.55), texts=[T(("ONE", "BİR"), 1, B, "slam", 220)]),
+        dict(clip="ad_267", mode="move", idx=1, length=B, zoom=(1.4, 1.6), texts=[T(("MORE", "BÖLÜM"), 1, B, "slam", 220)]),
+        dict(clip="ad_169", mode="move", idx=2, length=B, zoom=(1.5, 1.8), texts=[T(("LEVEL", "DAHA"), 0, B - 6, "slam", 230, **G)]),
+        # 54–60 sn kapanış
         dict(end=True, length=12 * B),
     ]
 
