@@ -322,7 +322,7 @@
    0.31
   ],
   "manual": true,
-  "vfocus": 0.5
+  "vfocus": 0.45
  },
  "calm_start": {
   "clip": "lv046",
@@ -476,7 +476,7 @@
    0.4
   ],
   "manual": true,
-  "vfocus": 0.5
+  "vfocus": 0.45
  },
  "endless2": {
   "clip": "lv447",
