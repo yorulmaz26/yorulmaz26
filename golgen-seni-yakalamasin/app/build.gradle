@@ -12,7 +12,7 @@ android {
         minSdk 26
         // Google Play: 31 Ağustos 2026'dan itibaren yeni uygulama ve güncellemeler API 36 hedeflemeli
         targetSdk 36
-        versionCode 3
+        versionCode 4
         versionName '1.2.0'
         // Yalnızca desteklenen 6 dilin kaynakları paketlenir (kütüphanelerin diğer dilleri APK'yı şişirmez)
         resourceConfigurations += ['tr', 'en', 'de', 'it', 'fr', 'es']
