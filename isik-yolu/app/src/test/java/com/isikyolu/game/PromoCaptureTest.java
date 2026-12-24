@@ -50,7 +50,9 @@ import java.util.Locale;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @LooperMode(LooperMode.Mode.PAUSED)
 public class PromoCaptureTest {
-    private static final int FPS = 30, FRAME_MS = 1000 / FPS;
+    private static final int FPS = 30;
+    // reklam fragmanı kaydı 60 FPS (daha akıcı, ağır çekime uygun)
+    private int fps = FPS, frameMs = 1000 / FPS;
     private MainActivity act;
     private File out;
     private Bitmap bmp;
@@ -78,7 +80,7 @@ public class PromoCaptureTest {
     }
 
     /** Animasyonları ilerletmeden (kayıtsız) bekler: kare çizmek BoardView animasyonunu ilerletir. */
-    private void warm(int frames) { for (int i = 0; i < frames; i++) { idle(FRAME_MS); draw(); } }
+    private void warm(int frames) { for (int i = 0; i < frames; i++) { idle(frameMs); draw(); } }
 
     private void begin(String name) {
         clipDir = new File(out, "clips/" + name);
@@ -90,9 +92,9 @@ public class PromoCaptureTest {
     }
 
     private void rec(double seconds) throws Exception {
-        int n = (int) Math.round(seconds * FPS);
+        int n = (int) Math.round(seconds * fps);
         for (int i = 0; i < n; i++) {
-            idle(FRAME_MS);
+            idle(frameMs);
             draw();
             uptimes.append(',').append(android.os.SystemClock.uptimeMillis());
             try (FileOutputStream o = new FileOutputStream(new File(clipDir, String.format(Locale.ROOT, "%05d.jpg", frame)))) {
@@ -104,7 +106,7 @@ public class PromoCaptureTest {
 
     private void end() throws Exception {
         try (FileWriter w = new FileWriter(new File(clipDir, "events.json"), StandardCharsets.UTF_8)) {
-            w.write("{\"fps\":" + FPS + ",\"frames\":" + frame + ",\"w\":" + bmp.getWidth() + ",\"h\":" + bmp.getHeight()
+            w.write("{\"fps\":" + fps + ",\"frames\":" + frame + ",\"w\":" + bmp.getWidth() + ",\"h\":" + bmp.getHeight()
                     + ",\"events\":[" + (events.length() > 0 ? events.substring(1) : "") + "]"
                     + ",\"uptime\":[" + (uptimes.length() > 0 ? uptimes.substring(1) : "") + "]}");
         }
@@ -264,7 +266,7 @@ public class PromoCaptureTest {
         for (int i = 0; i < 84; i++) {
             float t = i / 83f;
             sv.scrollTo(0, from + (int) ((to - from) * (0.5f - 0.5f * (float) Math.cos(Math.PI * t))));
-            rec(1.0 / FPS);
+            rec(1.0 / fps);
         }
         rec(0.8);
         end();
@@ -279,6 +281,67 @@ public class PromoCaptureTest {
         end();
         assertTrue(new File(out, "clips/f_mantik/events.json").exists());
         assertTrue(act.currentScreen() instanceof com.isikyolu.game.screens.DailyScreen || act.currentScreen() instanceof LevelSelectScreen);
+    }
+
+    /**
+     * Reklam fragmanı (30/60 sn) için 60 FPS kayıtlar: görsel olarak zengin bölümler (5 hedef, prizma, renk süzgeci,
+     * blok, anahtar–kapı), görünümler, dünyalar ve günlük bulmaca. Yalnızca -PpromoDir ve -PpromoAd ile çalışır.
+     */
+    @Test public void adClips() throws Exception {
+        String dir = System.getProperty("promo.dir");
+        Assume.assumeTrue("yalnızca -PpromoDir ve -PpromoAd ile", dir != null && !dir.isEmpty() && System.getProperty("promo.ad") != null);
+        out = new File(dir);
+        com.isikyolu.game.i18n.L.override = System.getProperty("promo.lang", "en");
+        fps = 60; frameMs = 1000 / 60;
+        act = Robolectric.buildActivity(MainActivity.class).setup().get();
+        idle(100);
+        for (int i = 0; i < 600 && !(act.currentScreen() instanceof MenuScreen); i++) { Thread.sleep(10); idle(30); }
+        assertTrue(act.currentScreen() instanceof MenuScreen);
+        idle(800);
+        prepareProgress();
+        act.goMenu();
+        idle(700);
+        warm(60);
+        begin("ad_menu");
+        rec(3.0);
+        end();
+        String only = System.getProperty("promo.only", "");
+        Object[][] list = {
+                {"ad_500", 500, 0.42}, {"ad_300", 300, 0.42}, {"ad_400", 400, 0.42}, {"ad_169", 169, 0.42},
+                {"ad_267", 267, 0.45}, {"ad_352", 352, 0.45}, {"ad_292", 292, 0.45}, {"ad_52", 52, 0.5},
+                {"ad_40", 40, 0.5}, {"ad_74", 74, 0.5}, {"ad_86", 86, 0.5}, {"ad_95", 95, 0.45}, {"ad_457", 457, 0.42},
+        };
+        for (Object[] c : list) {
+            if (!only.isEmpty() && !only.contains((String) c[0])) continue;
+            try { levelClip((String) c[0], (Integer) c[1], (Double) c[2], -1, null, null); }
+            catch (Throwable t) { System.out.println("ad clip skipped " + c[0] + ": " + t); closeOverlays(); act.goLevels(); idle(500); }
+        }
+        skins("mirror_rainbow", "board_galaxy", "beam_plasma");
+        levelClip("ad_skin1", 60, 0.45, -1, null, null);
+        skins("mirror_gold", "board_sunset", "beam_stardust");
+        levelClip("ad_skin2", 57, 0.45, -1, null, null);
+        skins(com.isikyolu.engine.Economy.DEFAULT_MIRROR, com.isikyolu.engine.Economy.DEFAULT_BOARD, com.isikyolu.engine.Economy.DEFAULT_BEAM);
+        act.goLevels();
+        idle(700);
+        android.widget.ScrollView sv = (android.widget.ScrollView) field(act.currentScreen(), "sv");
+        int to = Math.max(0, sv.getScrollY() - (int) (sv.getHeight() * 0.62)), from = Math.max(0, to - 2200);
+        sv.scrollTo(0, from);
+        warm(6);
+        begin("ad_worlds");
+        rec(0.3);
+        for (int i = 0; i < 150; i++) {
+            float t = i / 149f;
+            sv.scrollTo(0, from + (int) ((to - from) * (0.5f - 0.5f * (float) Math.cos(Math.PI * t))));
+            rec(1.0 / fps);
+        }
+        rec(0.5);
+        end();
+        act.goDaily();
+        idle(700);
+        warm(40);
+        begin("ad_daily");
+        rec(2.5);
+        end();
     }
 
     /** Play Store simgesi (512×512): uyarlanabilir simgenin arka planı + ön yüzü, tam kare (Play kendi maskesini uygular). */

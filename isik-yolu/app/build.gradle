@@ -109,6 +109,8 @@ android {
                 systemProperty 'screens.dir', rootProject.file('docs/ekranlar').absolutePath
                 if (project.hasProperty('promoDir')) systemProperty 'promo.dir', project.property('promoDir').toString()
                 if (project.hasProperty('promoLang')) systemProperty 'promo.lang', project.property('promoLang').toString()
+                if (project.hasProperty('promoAd')) systemProperty 'promo.ad', 'true'
+                if (project.hasProperty('promoOnly')) systemProperty 'promo.only', project.property('promoOnly').toString()
                 if (project.hasProperty('i18nDir')) systemProperty 'i18n.dir', project.property('i18nDir').toString()
                 testLogging { events 'passed', 'failed'; exceptionFormat 'full'; showStandardStreams = true }
             }
