@@ -6,7 +6,7 @@ Toplam 146 kontrol: 146 geçti, 0 kaldı.
 |---|---|---|
 | GEÇTİ | 04_PlayStore/App_Icon/app_icon_512.png | 512x512 RGBA 158 KB |
 | GEÇTİ | 04_PlayStore/Feature_Graphics/feature_graphic_tr.png | 1024x500 RGB 438 KB |
-| GEÇTİ | 04_PlayStore/Feature_Graphics/feature_graphic_en.png | 1024x500 RGB 427 KB |
+| GEÇTİ | 04_PlayStore/Feature_Graphics/feature_graphic_en.png | 1024x500 RGB 183 KB |
 | GEÇTİ | 04_PlayStore/Phone_Screenshots/TR/tr_01.png | 1080x1920 RGB 769 KB |
 | GEÇTİ | 04_PlayStore/Phone_Screenshots/TR/tr_02.png | 1080x1920 RGB 743 KB |
 | GEÇTİ | 04_PlayStore/Phone_Screenshots/TR/tr_03.png | 1080x1920 RGB 696 KB |
