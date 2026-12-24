@@ -14,3 +14,4 @@ keystore.properties
 
 # Teslim ZIP arşivleri (RELEASE_PACKAGE ile aynı içerik)
 RELEASE_PACKAGE_ZIPS/
+RELEASE_PACKAGE/05_Trailers/Promo_Ads/*.mp4
