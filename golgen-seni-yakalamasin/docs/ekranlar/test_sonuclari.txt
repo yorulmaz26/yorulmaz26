@@ -9,7 +9,7 @@ GEÇTİ  | Duraklatma menüsü açıldı
 GEÇTİ  | Duraklatmada oyun ilerlemiyor (6 sn)
 GEÇTİ  | Hareketsiz kalınca gölge yakalar / oyun sonu → GameOverScreen
 GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (1)
-GEÇTİ  | Kayıt: rekor kaydedildi (91)
+GEÇTİ  | Kayıt: rekor kaydedildi (108)
 GEÇTİ  | Tekrar oyna → PlayScreen
 GEÇTİ  | Geri tuşu oyunu duraklatır
 GEÇTİ  | Hazır ekranında duraklat → devam: oyun dokunuş bekliyor (8 sn)
@@ -49,7 +49,7 @@ GEÇTİ  | Gölge avı 50. aşamada 5 gölgeyle başladı
 GEÇTİ  | Gölgeler yendi, av bitti (yenen=5 kalan=0)
 GEÇTİ  | Av müziği çaldı
 GEÇTİ  | Müzik hatasız
-BİLGİ  | Ses günlüğü (sonra): sarki=2;sarki=6;sarki=5;
+BİLGİ  | Ses günlüğü (sonra): sarki=0;sarki=2;sarki=6;sarki=5;
 GEÇTİ  | Ayarlar → Dil: Deutsch seçildi, yeniden başlatmadan uygulandı ve kaydedildi
 GEÇTİ  | 6 dilde 9 ekran: metin taşması yok
 GEÇTİ  | Eksik çeviri anahtarı yok (çalışma anı)
