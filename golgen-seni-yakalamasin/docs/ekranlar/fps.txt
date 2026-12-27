@@ -1,5 +1,5 @@
-12-24 09:07:54.181  8999  8999 I GolgenFPS: fps=29.9 ekran=LogoScreen
-12-24 09:07:59.376  8999  8999 I GolgenFPS: fps=30.4 ekran=MenuScreen
-12-24 09:08:07.246  8999  8999 I GolgenFPS: fps=21.3 ekran=MenuScreen
-12-24 09:08:14.600  8999  8999 I GolgenFPS: fps=20.5 ekran=MenuScreen
-12-24 09:08:22.313  8999  8999 I GolgenFPS: fps=22.5 ekran=PlayScreen
+12-27 20:55:21.269  8779  8779 I GolgenFPS: fps=26.2 ekran=LogoScreen
+12-27 20:55:26.729  8779  8779 I GolgenFPS: fps=26.3 ekran=MenuScreen
+12-27 20:55:35.725  8779  8779 I GolgenFPS: fps=20.9 ekran=MenuScreen
+12-27 20:55:45.404  8779  8779 I GolgenFPS: fps=20.9 ekran=PlayScreen
+12-27 20:56:05.746  8779  8779 I GolgenFPS: fps=21.6 ekran=MenuScreen
