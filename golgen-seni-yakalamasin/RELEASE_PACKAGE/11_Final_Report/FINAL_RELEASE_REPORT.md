@@ -1,6 +1,6 @@
 # FINAL RELEASE REPORT — Magic Lumos Software
 
-> **Güncel ad: Phantrail · paket: `com.magiclumos.phantrail` · sürüm kodu 6 (27 Aralık 2026).** Aşağıdaki eski bölümlerde geçen "Doppelglow" önceki addır; bkz. Bölüm 13.
+> **Güncel ad: Phantrail · paket: `com.magiclumos.phantrail` · sürüm 1.3.0, sürüm kodu 7 (27 Aralık 2026).** Aşağıdaki eski bölümlerde geçen "Doppelglow" önceki addır; bkz. Bölüm 13.
 
 **Tarih:** 28 Kasım 2026 · **Sürüm:** 1.1.0 (versionCode 2) · **Paket:** `com.magiclumos.doppelglow` (kod paketi de aynı, 1.2.0)
 **Yedek:** değişikliklerden önceki durum: commit `4fc4b32` ve GitHub yayını `golgen-v1.0.0-b34` (APK + otomatik kaynak arşivi). Yerel etiket: `yedek/global-oncesi`.
@@ -127,3 +127,15 @@ Kod: `app/src/main/java/com/magiclumos/doppelglow/core/GameConfig.java`, `core/L
 | Logolar, 48 telefon ve 16 tablet görüntüsü, kapaklar, sosyal medya görselleri, 12 video | TAMAMLANDI (menü sahneleri yeniden çekildi) |
 | Mağaza metinleri (6 dil), beyanlar, gizlilik politikası (`/phantrail/privacy/`), Word belgeleri | TAMAMLANDI; yayındaki sayfa bu ortamdan açılamadı, MANUEL KONTROL GEREKLİ |
 | "Phantrail" marka tescil araştırması; gerçek Google Play ödemesi; gerçek AdMob kimlikleri | MANUEL KONTROL GEREKLİ |
+
+## 14. Güncelleme 1.3.0: sonsuz mod haritaları, gölge avı, yeni müzik (27 Aralık 2026)
+| İş | Durum |
+|---|---|
+| Sonsuz Mod: aşama 6 sn; her 10 aşamada harita, renk, engel, özellik ve müzik değişimi | TEST EDİLDİ (birim + emülatör) |
+| Gölge Avı: her 50 aşamada 5 sn; yenen gölgeler 6 sn arayla birer birer döner, yenmeyenler yeniden tehlikeli olur | TEST EDİLDİ (birim + emülatör) |
+| Kalkan 1 dk korunursa +1 çarpma hakkı (en fazla 5) | TEST EDİLDİ (birim) |
+| 7 müzik × 4 katman (gölge sayısına göre), 12 yeni efekt | TEST EDİLDİ: farklılık ve kırpılma ölçümle; kulakla dinlenmedi |
+| Müzik çıkışı hata verir veya takılırsa kendini yeniden açar | TAMAMLANDI (gerçek kulaklık/bluetooth değişimi denenmedi) |
+| Birim testleri 126/126; uçtan uca test Android 14 ve 16'da 69/69 (CI b56) | TEST EDİLDİ |
+| `01_Game_Build/AAB/Phantrail-1.3.0-upload-signed.aab`, sürüm kodu 7, aynı yükleme anahtarı | TAMAMLANDI |
+| Gerçek telefon, gerçek ödeme, gerçek AdMob reklamı | TEST EDİLMEDİ |

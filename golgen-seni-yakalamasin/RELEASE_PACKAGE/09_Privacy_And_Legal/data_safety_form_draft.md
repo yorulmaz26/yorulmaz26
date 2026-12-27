@@ -1,6 +1,6 @@
 # Google Play Data Safety Formu — TASLAK
 
-**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.2.0 (uygulama içi satın almalar eklendi)
+**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.3.0 (uygulama içi satın almalar eklendi)
 **Geliştirici:** Magic Lumos Software
 
 > **ÖNEMLİ — UYARI:** Google'ın resmi AdMob veri beyanı sayfası

@@ -118,25 +118,25 @@ Toplam 146 kontrol: 146 geçti, 0 kaldı.
 | GEÇTİ | altyazı en |  |
 | GEÇTİ | TR title <= 30 | 23 |
 | GEÇTİ | TR shortDescription <= 80 | 75 |
-| GEÇTİ | TR longDescription <= 4000 | 3599 |
+| GEÇTİ | TR longDescription <= 4000 | 3797 |
 | GEÇTİ | EN title <= 30 | 28 |
 | GEÇTİ | EN shortDescription <= 80 | 80 |
-| GEÇTİ | EN longDescription <= 4000 | 3224 |
+| GEÇTİ | EN longDescription <= 4000 | 3424 |
 | GEÇTİ | DE title <= 30 | 25 |
 | GEÇTİ | DE shortDescription <= 80 | 79 |
-| GEÇTİ | DE longDescription <= 4000 | 3626 |
+| GEÇTİ | DE longDescription <= 4000 | 3759 |
 | GEÇTİ | IT title <= 30 | 27 |
 | GEÇTİ | IT shortDescription <= 80 | 80 |
-| GEÇTİ | IT longDescription <= 4000 | 3763 |
+| GEÇTİ | IT longDescription <= 4000 | 3871 |
 | GEÇTİ | FR title <= 30 | 29 |
 | GEÇTİ | FR shortDescription <= 80 | 78 |
-| GEÇTİ | FR longDescription <= 4000 | 3885 |
+| GEÇTİ | FR longDescription <= 4000 | 3965 |
 | GEÇTİ | ES title <= 30 | 28 |
 | GEÇTİ | ES shortDescription <= 80 | 78 |
-| GEÇTİ | ES longDescription <= 4000 | 3675 |
-| GEÇTİ | eksik/fazla çeviri anahtarı | 350 anahtar x 6 dil, fark=0 |
-| GEÇTİ | dosya 01_Game_Build/APK/Phantrail-1.2.0-test.apk |  |
-| GEÇTİ | dosya 01_Game_Build/AAB/Phantrail-1.2.0-upload-signed.aab |  |
+| GEÇTİ | ES longDescription <= 4000 | 3834 |
+| GEÇTİ | eksik/fazla çeviri anahtarı | 352 anahtar x 6 dil, fark=0 |
+| GEÇTİ | dosya 01_Game_Build/APK/Phantrail-1.3.0-test.apk |  |
+| GEÇTİ | dosya 01_Game_Build/AAB/Phantrail-1.3.0-upload-signed.aab |  |
 | GEÇTİ | dosya 02_Game_Name_Research/Final_Name.md |  |
 | GEÇTİ | dosya 09_Privacy_And_Legal/privacy_policy_tr.md |  |
 | GEÇTİ | dosya 09_Privacy_And_Legal/privacy_policy_en.md |  |
