@@ -561,7 +561,7 @@ public final class PlayScreen extends Screen implements GameEvents {
         }
         // Gölge avı: kalan süre çubuğu
         if (world.feastTimer > 0f) {
-            float bw = Math.min(w - 260f * u, 560f * u), by = top + 196f * u, k = world.feastTimer / GameWorld.FEAST_TIME;
+            float bw = Math.min(w - 260f * u, 560f * u), by = top + 212f * u, k = world.feastTimer / GameWorld.FEAST_TIME;
             Ui.textFit(c, feastText, cx, by, 34f * u, w - 2f * Math.max(safeL, safeR) - 240f * u, Theme.GOLD, Paint.Align.CENTER, Ui.BOLD);
             Ui.panel(c, cx - bw / 2f, by + 18f * u, cx + bw / 2f, by + 36f * u, 9f * u, Theme.alpha(Theme.PANEL, 0.9f), Theme.LINE, 2f * u);
             Ui.panel(c, cx - bw / 2f, by + 18f * u, cx - bw / 2f + bw * k, by + 36f * u, 9f * u, Theme.GOLD, 0, 0);

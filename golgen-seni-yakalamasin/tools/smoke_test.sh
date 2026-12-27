@@ -228,6 +228,8 @@ if wait_screen MenuScreen 8; then ok "Harita bölümlerinden ana menüye dönü�
 
 # 6b2) Sonsuz mod: 10. aşamada harita değişimi, 50. aşamada gölge avı, haritaya göre müzik (debug: aşamadan başlat)
 step asamalar
+seslog() { timeout 20 adb logcat -d -s SoundSystem:V 2>/dev/null | grep SoundSystem | sed -E 's/^[^:]*:[^:]*:[^:]*: *//' | tail -"${1:-6}"; }
+echo "BİLGİ  | Ses günlüğü (önce): $(seslog 5 | tr '\n' ';')" | tee -a "$RESULTS"
 clear_log
 adbt shell am start -n $ACT --ez reklamsiz true --es ekran oyun --ei asama 10 >/dev/null
 sleep 2; shot 19a_yeni_harita
@@ -247,7 +249,8 @@ if log | grep -qE "olay=av_bitti yenen=[1-5]"; then ok "Gölgeler yendi, av bitt
 shot 19c_av_sonrasi
 SARKI=$(timeout 20 adb logcat -d -s SoundSystem:V 2>/dev/null)
 if echo "$SARKI" | grep -q "sarki=6"; then ok "Av müziği çaldı"; else bad "Av müziği çalmadı: $(echo "$SARKI" | tail -2)"; fi
-if echo "$SARKI" | grep -qiE "çalınamadı|üretilemedi|yazılamadı"; then bad "Müzik hatası: $(echo "$SARKI" | tail -3)"; else ok "Müzik hatasız"; fi
+if echo "$SARKI" | grep -qiE "üretilemedi"; then bad "Müzik hatası: $(echo "$SARKI" | tail -3)"; else ok "Müzik hatasız"; fi
+echo "BİLGİ  | Ses günlüğü (sonra): $(seslog 6 | tr '\n' ';')" | tee -a "$RESULTS"
 adbt shell am start -n $ACT --es ekran menu >/dev/null; sleep 1
 
 # 6c) Çoklu dil: dil seçici, 6 dilde tüm ekranlar, metin taşması ve eksik çeviri taraması

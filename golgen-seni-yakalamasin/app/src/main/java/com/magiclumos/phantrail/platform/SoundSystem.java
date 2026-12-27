@@ -121,34 +121,50 @@ public final class SoundSystem {
         }
     }
 
-    /** Müzik iş parçacığı: katmanları karıştırıp AudioTrack'e yazar; kapalıyken uyur. */
+    private static final long STALL_MS = 3000;
+
+    private static AudioTrack openTrack() {
+        int min = AudioTrack.getMinBufferSize(MusicEngine.RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        AudioTrack t = new AudioTrack.Builder()
+                .setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_GAME)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setAudioFormat(new AudioFormat.Builder().setSampleRate(MusicEngine.RATE)
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setBufferSizeInBytes(Math.max(min, 8192))
+                .setTransferMode(AudioTrack.MODE_STREAM).build();
+        t.setVolume(0.6f);
+        return t;
+    }
+
+    /**
+     * Müzik iş parçacığı: katmanları karıştırıp AudioTrack'e yazar; kapalıyken uyur.
+     * Ses aygıtı hata verir veya takılırsa (kulaklık/bluetooth değişimi, ses sunucusu yeniden başlaması)
+     * çıkış yeniden açılır; müzik oyun kapanana dek ölmez.
+     */
     private void musicLoop() {
         android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
         final MusicEngine engine = new MusicEngine();
         final short[][][] cache = new short[MusicEngine.SONG_COUNT][][];
         final int[] loading = {-1};   // yalnız cache kilidi altında
         final short[] buf = new short[1024];
+        int off = buf.length;         // tampondan yazılan kısım (dolu = yeni parça üret)
         int playing = -1;
+        long lastProgress = 0;
         AudioTrack track = null;
         try {
-            int min = AudioTrack.getMinBufferSize(MusicEngine.RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
-            track = new AudioTrack.Builder()
-                    .setAudioAttributes(new AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_GAME)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(MusicEngine.RATE)
-                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                    .setBufferSizeInBytes(Math.max(min, 8192))
-                    .setTransferMode(AudioTrack.MODE_STREAM).build();
-            track.setVolume(0.6f);
             while (!released) {
+                boolean paused = false;
                 synchronized (musicLock) {
                     if (!musicOn && !released) {
-                        track.pause();
+                        if (track != null) track.pause();
                         while (!musicOn && !released) musicLock.wait();
+                        paused = true;
                     }
                 }
                 if (released) break;
+                long now = android.os.SystemClock.elapsedRealtime();
+                if (paused) lastProgress = now;
                 int want = wantedSong;
                 if (want != playing) {
                     short[][] ready;
@@ -163,18 +179,37 @@ public final class SoundSystem {
                 } else {
                     compose(cache, loading, MusicEngine.HUNT); // av müziği gecikmesin: boşta önceden hazırlanır
                 }
-                engine.setIntensity(intensity);
-                engine.render(buf, buf.length);
-                if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) track.play();
-                if (track.write(buf, 0, buf.length) < 0) {
-                    Log.w(TAG, "Müzik yazılamadı");
-                    Thread.sleep(200);
+                try {
+                    if (track == null) {
+                        track = openTrack();
+                        track.play();
+                        lastProgress = now;
+                    } else if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) {
+                        track.play();
+                    }
+                    if (off >= buf.length) {
+                        engine.setIntensity(intensity);
+                        engine.render(buf, buf.length);
+                        off = 0;
+                    }
+                    int n = track.write(buf, off, buf.length - off, AudioTrack.WRITE_NON_BLOCKING);
+                    if (n < 0) throw new IllegalStateException("yazma hatası " + n);
+                    if (n > 0) {
+                        off += n;
+                        lastProgress = now;
+                    } else if (now - lastProgress > STALL_MS) {
+                        throw new IllegalStateException("ses çıkışı takıldı");
+                    } else {
+                        Thread.sleep(8);
+                    }
+                } catch (RuntimeException e) {
+                    Log.w(TAG, "Ses çıkışı yeniden açılıyor: " + e);
+                    if (track != null) { track.release(); track = null; }
+                    Thread.sleep(700);
                 }
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-        } catch (RuntimeException e) {
-            Log.e(TAG, "Müzik çalınamadı", e);
         } finally {
             if (track != null) track.release();
         }
