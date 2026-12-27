@@ -1,300 +1,300 @@
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:01.969 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:03.569 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:03.570 I/GolgenUI( 2736): ekran=SettingsScreen
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:03.570 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:04.318 I/GolgenFPS( 2736): fps=22.8 ekran=SettingsScreen
-12-27 22:37:04.523 I/GolgenUI( 2736): dokunma a=0 x=540 y=1037 fade=0 ekranAdi=SettingsScreen
-12-27 22:37:04.526 I/GolgenUI( 2736): dokunma a=1 x=540 y=1037 fade=0 ekranAdi=SettingsScreen
-12-27 22:37:04.527 I/GolgenUI( 2736): tik ad=ayar-reklamsiz
-12-27 22:37:04.533 I/GolgenUI( 2736): satinalma urun=remove_ads sonuc=ADS_REMOVED
-12-27 22:37:04.536 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:04.536 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:04.536 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:04.537 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:04.537 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:04.540 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:04.540 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:04.540 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:04.540 I/GolgenUI( 2736): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:08.523 W/ActivityManager(  522): setHasOverlayUi called on unknown pid: 2736
-12-27 22:37:09.106 I/GolgenUI( 8951): ekran=LogoScreen
-12-27 22:37:09.843 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:09.847 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset_yes x=350 y=1380
-12-27 22:37:09.848 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=common.cancel x=730 y=1380
-12-27 22:37:09.849 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:09.849 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:09.849 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:09.849 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:09.849 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:09.849 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:09.850 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:09.851 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:09.851 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:09.851 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:09.851 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:09.851 I/GolgenUI( 8951): ekran=SettingsScreen
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:09.852 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:12.177 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:12.178 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:12.178 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:12.179 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:12.179 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:12.179 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:12.180 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:12.180 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:12.180 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
-12-27 22:37:13.530 I/GolgenUI( 8951): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
-12-27 22:37:13.530 I/GolgenUI( 8951): dil=tr
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:13.675 I/GolgenUI( 8951): ekran=MenuScreen
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:13.675 I/GolgenUI( 8951): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:14.952 W/ActivityManager(  522): Slow operation: 70ms so far, now at startProcess: returned from zygote!
-12-27 22:37:14.952 W/ActivityManager(  522): Slow operation: 71ms so far, now at startProcess: done updating battery stats
-12-27 22:37:14.952 W/ActivityManager(  522): Slow operation: 71ms so far, now at startProcess: building log message
-12-27 22:37:14.952 W/ActivityManager(  522): Slow operation: 71ms so far, now at startProcess: starting to update pids map
-12-27 22:37:15.039 W/ActivityManager(  522): Slow operation: 157ms so far, now at startProcess: done updating pids map
-12-27 22:37:15.046 W/ActivityManager(  522): setHasOverlayUi called on unknown pid: 8951
-12-27 22:37:16.200 I/GolgenUI( 9141): ekran=LogoScreen
-12-27 22:37:22.648 I/GolgenFPS( 9141): fps=29.9 ekran=LogoScreen
-12-27 22:37:25.134 I/GolgenUI( 9141): ekran=SplashScreen
-12-27 22:37:27.798 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:27.799 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:27.799 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:27.799 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:27.800 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:27.800 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:27.800 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:27.804 I/GolgenUI( 9141): ekran=MenuScreen
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:27.804 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:28.102 I/GolgenFPS( 9141): fps=31.9 ekran=MenuScreen
-12-27 22:37:34.915 I/GolgenAds( 9141): SDK hazır
-12-27 22:37:35.570 I/GolgenFPS( 9141): fps=21.5 ekran=MenuScreen
-12-27 22:37:35.969 W/ActivityManager(  522): Slow operation: 198ms so far, now at startProcess: returned from zygote!
-12-27 22:37:35.970 W/ActivityManager(  522): Slow operation: 199ms so far, now at startProcess: done updating battery stats
-12-27 22:37:35.970 W/ActivityManager(  522): Slow operation: 199ms so far, now at startProcess: building log message
-12-27 22:37:35.970 W/ActivityManager(  522): Slow operation: 199ms so far, now at startProcess: starting to update pids map
-12-27 22:37:35.970 W/ActivityManager(  522): Slow operation: 199ms so far, now at startProcess: done updating pids map
-12-27 22:37:42.048 I/GolgenAds( 9141): banner yüklendi
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:42.049 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:42.081 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:42.098 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:42.270 I/GolgenAds( 9141): geçiş reklamı hazır
-12-27 22:37:42.715 I/GolgenFPS( 9141): fps=20.3 ekran=MenuScreen
-12-27 22:37:45.652 I/GolgenUI( 9141): dokunma a=0 x=540 y=1595 fade=0 ekranAdi=MenuScreen
-12-27 22:37:45.654 I/GolgenUI( 9141): dokunma a=1 x=540 y=1595 fade=0 ekranAdi=MenuScreen
-12-27 22:37:45.654 I/GolgenUI( 9141): tik ad=menu.play
-12-27 22:37:45.788 I/GolgenAds( 9141): ödüllü video hazır
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-1 x=988 y=214
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.resume x=540 y=1025
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.restart x=540 y=1185
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.main_menu x=540 y=1345
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-7 x=380 y=1530
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-9 x=540 y=1530
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-10 x=700 y=1530
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-1 x=988 y=214
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.resume x=540 y=1025
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.restart x=540 y=1185
-12-27 22:37:45.921 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.main_menu x=540 y=1345
-12-27 22:37:45.941 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-7 x=380 y=1530
-12-27 22:37:45.941 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-9 x=540 y=1530
-12-27 22:37:45.941 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-10 x=700 y=1530
-12-27 22:37:45.941 I/GolgenUI( 9141): ekran=PlayScreen
-12-27 22:37:45.941 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-1 x=988 y=214
-12-27 22:37:48.499 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.resume x=540 y=1025
-12-27 22:37:48.500 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.restart x=540 y=1185
-12-27 22:37:48.500 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=play.pause.main_menu x=540 y=1345
-12-27 22:37:48.500 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-7 x=380 y=1530
-12-27 22:37:48.501 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-9 x=540 y=1530
-12-27 22:37:48.501 I/GolgenUI( 9141): hedef ekran=PlayScreen ad=ikon-10 x=700 y=1530
-12-27 22:37:49.343 I/GolgenUI( 9141): dokunma a=0 x=540 y=1345 fade=0 ekranAdi=PlayScreen
-12-27 22:37:49.390 I/GolgenUI( 9141): dokunma a=1 x=540 y=1345 fade=0 ekranAdi=PlayScreen
-12-27 22:37:49.391 I/GolgenUI( 9141): tik ad=play.pause.main_menu
-12-27 22:37:49.574 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:49.577 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:49.578 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:49.579 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:49.579 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:49.579 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:49.579 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:49.579 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:49.579 I/GolgenUI( 9141): ekran=MenuScreen
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:49.580 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:50.121 I/GolgenFPS( 9141): fps=22.5 ekran=MenuScreen
-12-27 22:37:50.734 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:50.736 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:50.736 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:50.736 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:50.736 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:50.736 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:50.736 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:50.935 I/GolgenAds( 9141): geçiş reklamı gösterildi
-12-27 22:37:51.128 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:51.129 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:51.129 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:51.129 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:51.129 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:51.129 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:51.129 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:55.168 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:55.168 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:55.170 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:55.170 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:55.170 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:55.171 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:55.171 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:55.459 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:56.765 I/GolgenAds( 9141): geçiş reklamı hazır
-12-27 22:37:57.467 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:57.467 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:57.470 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:57.471 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:57.471 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:57.471 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:57.471 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:37:57.653 I/GolgenAds( 9141): ödüllü video gösterildi
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:37:58.906 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:38:04.308 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:38:04.309 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:38:04.310 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:38:04.310 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:38:04.311 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:38:04.311 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:38:04.311 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
-12-27 22:38:04.615 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
-12-27 22:38:04.616 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
-12-27 22:38:04.617 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
-12-27 22:38:04.617 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
-12-27 22:38:04.618 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
-12-27 22:38:04.618 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
-12-27 22:38:04.618 I/GolgenUI( 9141): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:55.037 I/GolgenUI( 3675): ekran=SettingsScreen
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:53:55.037 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:53:55.038 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:53:55.038 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:53:55.038 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:55.038 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:56.781 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:53:56.782 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:53:56.792 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:53:56.792 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:56.792 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:56.794 I/GolgenUI( 3675): ekran=SettingsScreen
+12-27 22:53:56.794 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:53:56.794 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:53:56.794 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:53:56.794 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:53:56.794 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:53:56.795 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:53:56.795 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:53:56.795 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:56.795 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:57.655 I/GolgenUI( 3675): dokunma a=0 x=540 y=1037 fade=0 ekranAdi=SettingsScreen
+12-27 22:53:57.703 I/GolgenUI( 3675): dokunma a=1 x=540 y=1037 fade=0 ekranAdi=SettingsScreen
+12-27 22:53:57.703 I/GolgenUI( 3675): tik ad=ayar-reklamsiz
+12-27 22:53:57.712 I/GolgenUI( 3675): satinalma urun=remove_ads sonuc=ADS_REMOVED
+12-27 22:53:57.714 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:53:57.714 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:53:57.714 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:53:57.716 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:53:57.716 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:53:57.717 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:53:57.717 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:53:57.717 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:53:57.717 I/GolgenUI( 3675): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:53:58.268 I/GolgenFPS( 3675): fps=24.2 ekran=SettingsScreen
+12-27 22:54:01.945 W/ActivityManager(  521): setHasOverlayUi called on unknown pid: 3675
+12-27 22:54:02.675 I/GolgenUI( 8689): ekran=LogoScreen
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset_yes x=350 y=1380
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=common.cancel x=730 y=1380
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:54:03.416 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:54:03.417 I/GolgenUI( 8689): ekran=SettingsScreen
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:54:03.417 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:54:05.333 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ikon-3 x=96 y=216
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-ses x=540 y=388
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-muzik x=540 y=546
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-titresim x=540 y=704
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-dil x=540 y=862
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-reklamsiz x=540 y=1037
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=ayar-geri-yukle x=540 y=1155
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.tutorial x=540 y=1286
+12-27 22:54:06.833 I/GolgenUI( 8689): hedef ekran=SettingsScreen ad=settings.reset x=540 y=1424
+12-27 22:54:06.834 I/GolgenUI( 8689): dil=tr
+12-27 22:54:07.029 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:07.030 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:07.030 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:07.030 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:07.030 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:07.030 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:07.031 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:07.031 I/GolgenUI( 8689): ekran=MenuScreen
+12-27 22:54:07.032 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:07.032 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:07.032 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:07.032 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:07.032 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:07.032 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:07.033 I/GolgenUI( 8689): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:08.208 W/ActivityManager(  521): setHasOverlayUi called on unknown pid: 8689
+12-27 22:54:08.420 W/ActivityManager(  521): Slow operation: 84ms so far, now at startProcess: returned from zygote!
+12-27 22:54:08.420 W/ActivityManager(  521): Slow operation: 84ms so far, now at startProcess: done updating battery stats
+12-27 22:54:08.420 W/ActivityManager(  521): Slow operation: 84ms so far, now at startProcess: building log message
+12-27 22:54:08.420 W/ActivityManager(  521): Slow operation: 84ms so far, now at startProcess: starting to update pids map
+12-27 22:54:08.421 W/ActivityManager(  521): Slow operation: 85ms so far, now at startProcess: done updating pids map
+12-27 22:54:09.236 I/GolgenUI( 8891): ekran=LogoScreen
+12-27 22:54:15.437 I/GolgenFPS( 8891): fps=31.4 ekran=LogoScreen
+12-27 22:54:17.842 I/GolgenUI( 8891): ekran=SplashScreen
+12-27 22:54:20.403 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:20.403 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:20.403 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:20.403 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:20.404 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:20.404 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:20.404 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:20.404 I/GolgenUI( 8891): ekran=MenuScreen
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:20.405 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:20.657 I/GolgenFPS( 8891): fps=33.3 ekran=MenuScreen
+12-27 22:54:27.083 I/GolgenFPS( 8891): fps=21.3 ekran=MenuScreen
+12-27 22:54:27.465 I/GolgenAds( 8891): SDK hazır
+12-27 22:54:33.702 I/GolgenAds( 8891): banner yüklendi
+12-27 22:54:33.706 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:33.707 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:33.707 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:33.708 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:33.709 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:33.710 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:33.710 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:33.727 I/GolgenAds( 8891): geçiş reklamı hazır
+12-27 22:54:33.736 I/GolgenFPS( 8891): fps=20.6 ekran=MenuScreen
+12-27 22:54:33.739 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:33.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:33.741 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:33.741 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:33.741 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:33.742 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:33.742 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:33.798 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:33.799 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:33.799 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:33.799 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:33.799 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:33.799 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:33.799 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:36.390 I/GolgenAds( 8891): ödüllü video hazır
+12-27 22:54:36.860 I/GolgenUI( 8891): dokunma a=0 x=540 y=1595 fade=0 ekranAdi=MenuScreen
+12-27 22:54:36.865 I/GolgenUI( 8891): dokunma a=1 x=540 y=1595 fade=0 ekranAdi=MenuScreen
+12-27 22:54:36.866 I/GolgenUI( 8891): tik ad=menu.play
+12-27 22:54:37.043 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-1 x=988 y=214
+12-27 22:54:37.044 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.resume x=540 y=1025
+12-27 22:54:37.044 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.restart x=540 y=1185
+12-27 22:54:37.044 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.main_menu x=540 y=1345
+12-27 22:54:37.044 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-7 x=380 y=1530
+12-27 22:54:37.044 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-9 x=540 y=1530
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-10 x=700 y=1530
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-1 x=988 y=214
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.resume x=540 y=1025
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.restart x=540 y=1185
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.main_menu x=540 y=1345
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-7 x=380 y=1530
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-9 x=540 y=1530
+12-27 22:54:37.045 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-10 x=700 y=1530
+12-27 22:54:37.046 I/GolgenUI( 8891): ekran=PlayScreen
+12-27 22:54:37.046 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-1 x=988 y=214
+12-27 22:54:39.767 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.resume x=540 y=1025
+12-27 22:54:39.787 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.restart x=540 y=1185
+12-27 22:54:39.787 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=play.pause.main_menu x=540 y=1345
+12-27 22:54:39.787 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-7 x=380 y=1530
+12-27 22:54:39.790 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-9 x=540 y=1530
+12-27 22:54:39.790 I/GolgenUI( 8891): hedef ekran=PlayScreen ad=ikon-10 x=700 y=1530
+12-27 22:54:40.554 I/GolgenUI( 8891): dokunma a=0 x=540 y=1345 fade=0 ekranAdi=PlayScreen
+12-27 22:54:40.557 I/GolgenUI( 8891): dokunma a=1 x=540 y=1345 fade=0 ekranAdi=PlayScreen
+12-27 22:54:40.558 I/GolgenUI( 8891): tik ad=play.pause.main_menu
+12-27 22:54:40.560 I/GolgenFPS( 8891): fps=23.7 ekran=PlayScreen
+12-27 22:54:40.737 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:40.737 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:40.738 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:40.738 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:40.739 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:40.739 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:40.739 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:40.740 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:40.743 I/GolgenUI( 8891): ekran=MenuScreen
+12-27 22:54:40.743 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:40.743 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:40.743 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:40.744 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:40.744 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:40.744 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:40.744 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:41.764 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:41.911 I/GolgenAds( 8891): geçiş reklamı gösterildi
+12-27 22:54:42.128 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:42.131 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:42.131 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:42.131 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:42.131 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:42.132 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:42.132 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:46.188 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:46.189 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:46.192 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:46.193 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:46.194 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:46.194 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:46.194 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:46.394 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:46.394 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:46.395 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:46.395 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:46.395 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:46.395 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:46.395 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:47.430 I/GolgenAds( 8891): geçiş reklamı hazır
+12-27 22:54:48.504 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:48.510 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:48.510 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:48.510 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:48.510 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:48.510 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:48.510 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:48.671 I/GolgenAds( 8891): ödüllü video gösterildi
+12-27 22:54:48.846 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1763
+12-27 22:54:48.846 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1962
+12-27 22:54:48.847 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=2167
+12-27 22:54:48.847 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=2167
+12-27 22:54:48.847 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=2167
+12-27 22:54:48.848 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:48.848 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:55.894 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:55.894 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:55.894 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:55.894 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:55.899 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:55.899 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:55.899 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
+12-27 22:54:56.071 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.play x=540 y=1595
+12-27 22:54:56.073 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=haritalar x=540 y=1794
+12-27 22:54:56.074 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.character x=244 y=1999
+12-27 22:54:56.074 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.tasks x=540 y=1999
+12-27 22:54:56.074 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=menu.records x=836 y=1999
+12-27 22:54:56.074 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-2 x=984 y=216
+12-27 22:54:56.074 I/GolgenUI( 8891): hedef ekran=MenuScreen ad=ikon-17 x=848 y=216
