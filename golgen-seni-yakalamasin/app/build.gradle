@@ -3,16 +3,16 @@ plugins {
 }
 
 android {
-    namespace 'com.magiclumos.doppelglow'
+    namespace 'com.magiclumos.phantrail'
     compileSdk 36
 
     defaultConfig {
         // Google Play uygulama kimliği (kalıcıdır, yayından sonra değiştirilemez). Kod paketi (namespace) de aynıdır.
-        applicationId 'com.magiclumos.doppelglow'
+        applicationId 'com.magiclumos.phantrail'
         minSdk 26
         // Google Play: 31 Ağustos 2026'dan itibaren yeni uygulama ve güncellemeler API 36 hedeflemeli
         targetSdk 36
-        versionCode 5
+        versionCode 6
         versionName '1.2.0'
         // Yalnızca desteklenen 6 dilin kaynakları paketlenir (kütüphanelerin diğer dilleri APK'yı şişirmez)
         resourceConfigurations += ['tr', 'en', 'de', 'it', 'fr', 'es']

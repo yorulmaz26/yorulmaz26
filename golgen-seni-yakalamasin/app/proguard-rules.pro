@@ -1,1 +1,1 @@
--keep class com.magiclumos.doppelglow.MainActivity { *; }
+-keep class com.magiclumos.phantrail.MainActivity { *; }

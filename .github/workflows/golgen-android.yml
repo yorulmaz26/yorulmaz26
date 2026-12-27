@@ -89,8 +89,8 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab ../dist/GolgenSeniYakalamasin.aab
           if [ "${UPLOAD_SIGNED:-0}" = "1" ]; then
             V=$(grep -oE "versionName '[^']+'" app/build.gradle | cut -d"'" -f2)
-            cp ../dist/GolgenSeniYakalamasin.aab "../dist/Doppelglow-$V-upload-signed.aab"
-            keytool -printcert -jarfile "../dist/Doppelglow-$V-upload-signed.aab" | grep -m1 SHA256 | tee -a $GITHUB_STEP_SUMMARY
+            cp ../dist/GolgenSeniYakalamasin.aab "../dist/Phantrail-$V-upload-signed.aab"
+            keytool -printcert -jarfile "../dist/Phantrail-$V-upload-signed.aab" | grep -m1 SHA256 | tee -a $GITHUB_STEP_SUMMARY
           fi
           # 64 bit / 16 KB: native (.so) kütüphane var mı?
           echo "native kütüphaneler: $(unzip -l ../dist/GolgenSeniYakalamasin.apk | grep -c '\.so$')" | tee -a $GITHUB_STEP_SUMMARY
@@ -219,7 +219,7 @@ jobs:
         with:
           tag_name: golgen-v1.2.0-b${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: "Gölgen Seni Yakalamasın / Doppelglow 1.2.0 (derleme ${{ github.run_number }})"
+          name: "Gölgen Seni Yakalamasın / Phantrail 1.2.0 (derleme ${{ github.run_number }})"
           prerelease: true
           body: |
             Otomatik derlenmiş Android APK ve AAB (test sürümü; mağazada yayınlanmadı).
