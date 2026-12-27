@@ -8,8 +8,8 @@ GEÇTİ  | OYNA butonu → PlayScreen
 GEÇTİ  | Duraklatma menüsü açıldı
 GEÇTİ  | Duraklatmada oyun ilerlemiyor (6 sn)
 GEÇTİ  | Hareketsiz kalınca gölge yakalar / oyun sonu → GameOverScreen
-GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (1)
-GEÇTİ  | Kayıt: rekor kaydedildi (112)
+GEÇTİ  | Kayıt: oynanan oyun sayısı kaydedildi (2)
+GEÇTİ  | Kayıt: rekor kaydedildi (62)
 GEÇTİ  | Tekrar oyna → PlayScreen
 GEÇTİ  | Geri tuşu oyunu duraklatır
 GEÇTİ  | Hazır ekranında duraklat → devam: oyun dokunuş bekliyor (8 sn)
@@ -43,6 +43,11 @@ GEÇTİ  | Bölüm 350 oynanabilir (girdi işlendi, donma yok)
 GEÇTİ  | Bölüm 450 oynanabilir (girdi işlendi, donma yok)
 GEÇTİ  | Bölüm 500 oynanabilir (girdi işlendi, donma yok)
 GEÇTİ  | Harita bölümlerinden ana menüye dönüş
+GEÇTİ  | Sonsuz mod: 10. aşamada harita değişti
+GEÇTİ  | Gölge avı 50. aşamada 5 gölgeyle başladı
+GEÇTİ  | Gölgeler yendi, av bitti (yenen=5 kalan=0)
+GEÇTİ  | Av müziği çaldı
+GEÇTİ  | Müzik hatasız
 GEÇTİ  | Ayarlar → Dil: Deutsch seçildi, yeniden başlatmadan uygulandı ve kaydedildi
 GEÇTİ  | 6 dilde 9 ekran: metin taşması yok
 GEÇTİ  | Eksik çeviri anahtarı yok (çalışma anı)
@@ -66,4 +71,4 @@ BİLGİ  | Geçiş (görsel) reklamı gösterildi
 BİLGİ  | Ödüllü video reklamı gösterildi
 GEÇTİ  | Reklamlar sırasında çökme yok
 GEÇTİ  | Çökme veya ANR yok
-TOPLAM: 64 geçti, 0 kaldı
+TOPLAM: 69 geçti, 0 kaldı
