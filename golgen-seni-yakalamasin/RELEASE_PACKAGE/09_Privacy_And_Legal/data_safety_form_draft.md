@@ -1,6 +1,6 @@
 # Google Play Data Safety Formu — TASLAK
 
-**Uygulama:** Gölgen Seni Yakalamasın / Doppelglow (geçici) — `com.magiclumos.doppelglow` — v1.2.0 (uygulama içi satın almalar eklendi)
+**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.2.0 (uygulama içi satın almalar eklendi)
 **Geliştirici:** Magic Lumos Software
 
 > **ÖNEMLİ — UYARI:** Google'ın resmi AdMob veri beyanı sayfası
@@ -16,7 +16,7 @@
 | Does your app collect or share any of the required user data types? | **Yes** | Yalnızca reklam SDK'sı nedeniyle |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** | Google SDK'ları HTTPS/TLS kullanır — MANUEL KONTROL GEREKLİ |
 | Do you provide a way for users to request that their data is deleted? | **Hayır / açıklama** — aşağıya bakın | Bkz. Bölüm 4 |
-| Privacy policy URL | `https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/` | Yayında (23 Aralık 2026 sürümü satın almaları kapsar) |
+| Privacy policy URL | `https://yorulmaz26.github.io/yorulmaz26/phantrail/privacy/` | Yayında (27 Aralık 2026) |
 
 ## 2. Data types — Google Mobile Ads SDK (beklenen satırlar)
 
@@ -76,7 +76,7 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 
 - [ ] Resmi AdMob veri beyanı sayfası açılıp tüm SDK satırları doğrulandı
 - [ ] Kullanılan `play-services-ads` ve UMP sürümleri kontrol edildi
-- [x] Gizlilik politikası herkese açık URL'de yayımlandı (23 Aralık 2026 sürümü satın almaları kapsar)
+- [x] Gizlilik politikası herkese açık URL'de yayımlandı (27 Aralık 2026)
 - [ ] "Purchase history" satırı Google'ın Data safety yardım sayfasıyla doğrulandı
 - [ ] Form içeriği gizlilik politikası ile tutarlı
 
@@ -85,4 +85,4 @@ Tüm satırlar: **MANUEL KONTROL GEREKLİ** (resmi sayfa ile doğrulayın).
 
 ## Yayınlanan adres
 
-https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/ (GitHub Pages, gh-pages dalı; ilk yayın 16 Aralık 2026, satın alma bölümüyle güncelleme 23 Aralık 2026)
+https://yorulmaz26.github.io/yorulmaz26/phantrail/privacy/ (GitHub Pages, gh-pages dalı; yeni ad ve paket adıyla yayın 27 Aralık 2026)

@@ -1,8 +1,8 @@
 # Gizlilik Politikası — Gölgen Seni Yakalamasın
 
-> **Yürürlük tarihi:** 23 Aralık 2026 (önceki sürüm: 16 Aralık 2026)
-> **Uygulama:** Gölgen Seni Yakalamasın (geçici İngilizce marka adı: "Doppelglow" — marka tescil araştırması devam ediyor)
-> **Paket adı:** com.magiclumos.doppelglow — **Sürüm:** 1.2.0
+> **Yürürlük tarihi:** 27 Aralık 2026 (önceki sürüm: 23 Aralık 2026)  
+> **Uygulama:** Gölgen Seni Yakalamasın (geçici İngilizce marka adı: "Phantrail" — marka tescil araştırması devam ediyor)
+> **Paket adı:** com.magiclumos.phantrail — **Sürüm:** 1.2.0
 > **Geliştirici:** Magic Lumos Software
 > **İletişim:** magiclumossoftware@gmail.com
 

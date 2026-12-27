@@ -1,4 +1,4 @@
-# Google Play yayın kontrol listesi — Doppelglow / Gölgen Seni Yakalamasın 1.2.0 (versionCode 5)
+# Google Play yayın kontrol listesi — Phantrail / Gölgen Seni Yakalamasın 1.2.0 (versionCode 6)
 
 Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · ✋ MANUEL KONTROL GEREKLİ · ➖ UYGULANAMAZ
 
@@ -8,9 +8,9 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | Hedef API seviyesi 36 (31 Ağu 2026 kuralı) | ✅ | `targetSdk 36`, `compileSdk 36`; Android 16 emülatöründe UI testi |
 | Android App Bundle (AAB) | ✅ | CI `bundleRelease` → `01_Game_Build/AAB` |
 | 64 bit / 16 KB sayfa boyutu | ✅ | APK'da native (.so) kütüphane yok; yalnızca Java/Kotlin → kural etkilemez |
-| Paket adı / Application ID | ✅ | `com.magiclumos.doppelglow` (kod paketi / namespace da aynı) |
-| Sürüm kodu / adı | ✅ | 3 / 1.2.0 (1.1.0 = versionCode 2) |
-| Yükleme anahtarıyla imzalama (1.2.0) | ✅ | `01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab` (CI derlemesi b52, versionCode 5, jarsigner ile yükleme anahtarıyla imzalandı, `jar verified`, SHA-256 47:7A:…:9C:C9). Anahtar depoda değil. Sonraki sürümler: `12_Update_Guide` Bölüm 6 |
+| Paket adı / Application ID | ✅ | `com.magiclumos.phantrail` (kod paketi / namespace da aynı) |
+| Sürüm kodu / adı | ✅ | 6 / 1.2.0 |
+| Yükleme anahtarıyla imzalama (1.2.0) | ✅ | `01_Game_Build/AAB/Phantrail-1.2.0-upload-signed.aab` (CI derlemesi b52, versionCode 5, jarsigner ile yükleme anahtarıyla imzalandı, `jar verified`, SHA-256 47:7A:…:9C:C9). Anahtar depoda değil. Sonraki sürümler: `12_Update_Guide` Bölüm 6 |
 | Uygulama içi satın alma (Google Play Billing 9.2.1) | ✅ | `remove_ads` (kalıcı), `lives_refill` (tüketilebilir); 114 birim testi + emülatörde (Android 14 ve 16) 64/64 uçtan uca test, sahte mağaza ile |
 | Play Console'da ürünleri oluşturma | ✋ | Ödeme profili gerekli; ürün kimlikleri ve 6 dilde metinler `12_Update_Guide` Bölüm 3-4 |
 | Gerçek Google Play ödeme akışı (lisans testçisiyle) | ✋ | Emülatörde test edilemez; test kanalından kurup deneyin |
@@ -28,7 +28,7 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | Telefon ekran görüntüleri (6 dil × 8) | ✅ | `04_PlayStore/Phone_Screenshots` |
 | Tablet 7"/10" ekran görüntüleri | ✅ | `04_PlayStore/Tablet_*` |
 | Tanıtım videosu | ✋ | Play, YouTube bağlantısı ister: videoyu YouTube'a sizin yüklemeniz gerekir |
-| Gizlilik politikası URL'si | ✅ | https://yorulmaz26.github.io/yorulmaz26/doppelglow/privacy/ (23 Aralık 2026: satın alma bölümü eklendi) |
+| Gizlilik politikası URL'si | ✅ | https://yorulmaz26.github.io/yorulmaz26/phantrail/privacy/ (27 Aralık 2026: yeni ad ve paket adı) |
 | Veri güvenliği formu | ✋ | Taslak hazır; AdMob satırları Google'ın resmî sayfasıyla doğrulanmalı |
 | İçerik derecelendirmesi (IARC) | ✋ | Önerilen yanıtlar hazır; anketi Play Console'da doldurun |
 | Hedef kitle 13+ / reklam içerir: Evet / uygulama içi satın alma: **Var** (1.2.0) | ✋ | Play Console'da beyan; IARC anketinde "dijital ürün satın alma: Evet" |

@@ -28,15 +28,15 @@ if(mode==='caption'){
 } else if(mode==='deco'){
   // yatay video: kenarlarda koyu-lacivert geçiş + sağ panelde marka (siyah kenarlık yerine tasarım)
   const logo = lang==='tr'
-   ? `<div class="big" style="font-size:${92*u}px"><span class="echo">GÖLGEN</span>GÖLGEN</div><div class="mid" style="font-size:${38*u}px">SENİ YAKALAMASIN</div><div class="small" style="font-size:${20*u}px">DOPPELGLOW</div>`
-   : `<div class="big" style="font-size:${74*u}px"><span class="echo">DOPPELGLOW</span>DOPPEL<span class="t">GLOW</span></div><div class="small" style="font-size:${17*u}px;letter-spacing:.16em">GÖLGEN SENİ YAKALAMASIN</div>`;
+   ? `<div class="big" style="font-size:${92*u}px"><span class="echo">GÖLGEN</span>GÖLGEN</div><div class="mid" style="font-size:${38*u}px">SENİ YAKALAMASIN</div><div class="small" style="font-size:${20*u}px">PHANTRAIL</div>`
+   : `<div class="big" style="font-size:${74*u}px"><span class="echo">PHANTRAIL</span>PHAN<span class="t">TRAIL</span></div><div class="small" style="font-size:${17*u}px;letter-spacing:.16em">GÖLGEN SENİ YAKALAMASIN</div>`;
   root.innerHTML=`<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,40,.55) 0%,rgba(10,16,40,0) 30%,rgba(10,16,40,0) 70%,rgba(10,16,40,.55) 100%)"></div>
   <div style="position:absolute;right:4%;width:26%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">${logo}</div>`;
 } else {
-  const cta=/!|¡/.test(t) && !/^(Gölgen|Doppel)/.test(t);
+  const cta=/!|¡/.test(t) && !/^(Gölgen|Phantrail)/.test(t);
   const logo = lang==='tr'
-   ? `<div class="big" style="font-size:${150*u}px"><span class="echo">GÖLGEN</span>GÖLGEN</div><div class="mid" style="font-size:${62*u}px">SENİ YAKALAMASIN</div><div class="small" style="font-size:${30*u}px">DOPPELGLOW</div>`
-   : `<div class="big" style="font-size:${128*u}px"><span class="echo">DOPPELGLOW</span>DOPPEL<span class="t">GLOW</span></div><div class="small" style="font-size:${28*u}px;letter-spacing:.16em">GÖLGEN SENİ YAKALAMASIN</div>`;
+   ? `<div class="big" style="font-size:${150*u}px"><span class="echo">GÖLGEN</span>GÖLGEN</div><div class="mid" style="font-size:${62*u}px">SENİ YAKALAMASIN</div><div class="small" style="font-size:${30*u}px">PHANTRAIL</div>`
+   : `<div class="big" style="font-size:${128*u}px"><span class="echo">PHANTRAIL</span>PHAN<span class="t">TRAIL</span></div><div class="small" style="font-size:${28*u}px;letter-spacing:.16em">GÖLGEN SENİ YAKALAMASIN</div>`;
   root.innerHTML=`<div class="end"><img src="../brand/icon_512_test.png" style="width:${230*u}px;height:${230*u}px;border-radius:${50*u}px;margin-bottom:${50*u}px;box-shadow:0 0 ${60*u}px rgba(32,184,166,.45)">${logo}<div class="line ${cta?'':'plain'}" style="font-size:${46*u}px">${t}</div></div><div class="mls" style="font-size:${26*u}px">MAGIC LUMOS SOFTWARE</div>`;
 }
 </script></body></html>

@@ -1,6 +1,6 @@
 # Google Play mağaza metinleri — EN
 
-**Oyun adı (29/30):** Doppelglow: Dodge Your Shadow
+**Oyun adı (29/30):** Phantrail: Dodge Your Shadow
 
 **Kısa açıklama (80/80):** Your shadow replays every move you make. Dodge it, dodge lasers, grab the stars.
 
@@ -10,7 +10,7 @@
 
 Every move you make comes back to chase you.
 
-In Doppelglow, a glowing neon hero follows your finger across the screen, and a few seconds later your shadow replays your exact path. If it touches you, the run is over. So every swipe counts twice: once to dodge what's in front of you, and once more when your past catches up.
+In Phantrail, a glowing neon hero follows your finger across the screen, and a few seconds later your shadow replays your exact path. If it touches you, the run is over. So every swipe counts twice: once to dodge what's in front of you, and once more when your past catches up.
 
 Slip through laser gates, weave around mines and meteors, scoop up stars and diamonds, and cut it close for near-miss bonus points. Chain your moves together to push your combo multiplier all the way to x5.
 
@@ -64,7 +64,7 @@ Also included
 
 Stay sharp, think ahead, and don't let your shadow catch you.
 
-Doppelglow is made by Magic Lumos Software.
+Phantrail is made by Magic Lumos Software.
 
 ## Temel özellikler
 
@@ -121,16 +121,16 @@ New in 1.2.0
 • Minor improvements and fixes.
 
 (1.1.0 ilk sürüm notları / first release notes:)
-Welcome to Doppelglow, our very first release! Drag to move, collect stars, and keep your shadow from catching you. Includes Endless Mode with a local top 10, Map Mode with 500 levels on 100 maps, two-shadow stages, 1,500 crowns, 12 neon characters, daily missions, login rewards, 21 achievements and 6 languages. No in-app purchases, and it plays offline. We'd love to hear what you think!
+Welcome to Phantrail, our very first release! Drag to move, collect stars, and keep your shadow from catching you. Includes Endless Mode with a local top 10, Map Mode with 500 levels on 100 maps, two-shadow stages, 1,500 crowns, 12 neon characters, daily missions, login rewards, 21 achievements and 6 languages. No in-app purchases, and it plays offline. We'd love to hear what you think!
 
 ## Tanıtım videosu
-- Başlık: Doppelglow - Don't Let Your Shadow Catch You | Gameplay Trailer
+- Başlık: Phantrail - Don't Let Your Shadow Catch You | Gameplay Trailer
 
 ### YouTube açıklaması
 
 Every move you make comes back to chase you.
 
-Doppelglow is a one-finger neon arcade reflex game. Drag anywhere to move your glowing character, while your shadow replays your exact path a few seconds later. If it touches you, the run is over.
+Phantrail is a one-finger neon arcade reflex game. Drag anywhere to move your glowing character, while your shadow replays your exact path a few seconds later. If it touches you, the run is over.
 
 Dodge laser gates, pulsing mines and meteors, collect stars and diamonds, and pull off near misses to build a combo of up to x5.
 
@@ -144,18 +144,18 @@ What's inside:
 - Optional ad-free upgrade, plays offline, 6 languages
 - Procedurally generated synthwave soundtrack
 
-Doppelglow is coming soon to Google Play for Android.
+Phantrail is coming soon to Google Play for Android.
 
 Developed by Magic Lumos Software.
 
-#Doppelglow #ArcadeGame #IndieGame #AndroidGame #Synthwave
+#Phantrail #ArcadeGame #IndieGame #AndroidGame #Synthwave
 
 ## Sosyal medya paylaşımları
 
-- Your worst enemy? You, five seconds ago. In Doppelglow, your shadow replays every move you make. Let it touch you and it's game over. Coming soon to Google Play. #Doppelglow #IndieGame #AndroidGame
-- Stage 1: one shadow on your tail. Stage 2: two. 500 levels across 100 neon maps, from Classic to Legend. How many of the 1,500 crowns can you earn? Doppelglow is coming soon to Android. #Doppelglow #ArcadeGame #MobileGaming
-- Wind. Ice. Darkness. Meteor showers. Every map in Doppelglow finds a new way to mess with your moves, and your shadow is still right behind you. Pre-launch dev peek, more soon. #Doppelglow #GameDev #IndieDev
-- One finger. Pure reflexes. Go ad-free if you like. Doppelglow plays offline with a procedurally generated synthwave soundtrack. Coming soon to Google Play. Can you dodge your own past? #Doppelglow #Synthwave #AndroidGame
+- Your worst enemy? You, five seconds ago. In Phantrail, your shadow replays every move you make. Let it touch you and it's game over. Coming soon to Google Play. #Phantrail #IndieGame #AndroidGame
+- Stage 1: one shadow on your tail. Stage 2: two. 500 levels across 100 neon maps, from Classic to Legend. How many of the 1,500 crowns can you earn? Phantrail is coming soon to Android. #Phantrail #ArcadeGame #MobileGaming
+- Wind. Ice. Darkness. Meteor showers. Every map in Phantrail finds a new way to mess with your moves, and your shadow is still right behind you. Pre-launch dev peek, more soon. #Phantrail #GameDev #IndieDev
+- One finger. Pure reflexes. Go ad-free if you like. Phantrail plays offline with a procedurally generated synthwave soundtrack. Coming soon to Google Play. Can you dodge your own past? #Phantrail #Synthwave #AndroidGame
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 
@@ -171,5 +171,5 @@ Developed by Magic Lumos Software.
 | 8 | Endless Mode or Maps | Chase high scores or conquer levels | Main menu with glowing buttons for Endless Mode and Maps on a dark navy background with purple, teal and gold neon accents. |
 
 - Kapak görseli sloganı: Your shadow never forgets
-- Kapak görseli alt metni: Doppelglow feature graphic: a glowing white-and-teal neon character races ahead of its purple-edged dark shadow on a dark navy background with gold diamonds, next to the tagline Your shadow never forgets.
-- Simge alt metni: Doppelglow app icon: a white rounded square with a teal glow, followed by a dark rounded square shadow with purple outline and glowing eyes, a dotted motion trail and a gold diamond on a dark navy background.
+- Kapak görseli alt metni: Phantrail feature graphic: a glowing white-and-teal neon character races ahead of its purple-edged dark shadow on a dark navy background with gold diamonds, next to the tagline Your shadow never forgets.
+- Simge alt metni: Phantrail app icon: a white rounded square with a teal glow, followed by a dark rounded square shadow with purple outline and glowing eyes, a dotted motion trail and a gold diamond on a dark navy background.

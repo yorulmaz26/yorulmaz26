@@ -1,3 +1,19 @@
+# Seçilen İngilizce isim: **Phantrail** (27 Aralık 2026'dan itibaren)
+
+| | |
+|---|---|
+| Türkçe ad (korunur) | **Gölgen Seni Yakalamasın** |
+| İngilizce ad | **Phantrail** (phantom + trail: izini süren hayalet) |
+| Paket adı / Application ID ve kod paketi | `com.magiclumos.phantrail` |
+| Google Play başlığı (EN) | Phantrail: Dodge Your Shadow (28/30) |
+| Neden değişti | Önceki ad "Doppelglow" geliştiricinin başka bir oyununda kullanılmış; Play'de bir paket adı yalnızca tek uygulamada kullanılabilir |
+| Araştırma | 27 Kasım 2026 aday listesinde 61/100 (6. sıra). 27 Aralık 2026 web aramasında bu adla oyun veya uygulama bulunmadı |
+| Durum | **MANUEL KONTROL GEREKLİ**: WIPO, EUIPO, USPTO ve TÜRKPATENT kayıtları sorgulanamadı; arama sonucu çıkmaması tescil uygunluğu anlamına gelmez |
+
+---
+
+*Aşağısı önceki ad (Doppelglow) için yapılan araştırmanın kaydıdır.*
+
 # Seçilen İngilizce isim: **Doppelglow** (geçici aday)
 
 | | |

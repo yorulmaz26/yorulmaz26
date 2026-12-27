@@ -1,5 +1,7 @@
 # FINAL RELEASE REPORT — Magic Lumos Software
 
+> **Güncel ad: Phantrail · paket: `com.magiclumos.phantrail` · sürüm kodu 6 (27 Aralık 2026).** Aşağıdaki eski bölümlerde geçen "Doppelglow" önceki addır; bkz. Bölüm 13.
+
 **Tarih:** 28 Kasım 2026 · **Sürüm:** 1.1.0 (versionCode 2) · **Paket:** `com.magiclumos.doppelglow` (kod paketi de aynı, 1.2.0)
 **Yedek:** değişikliklerden önceki durum: commit `4fc4b32` ve GitHub yayını `golgen-v1.0.0-b34` (APK + otomatik kaynak arşivi). Yerel etiket: `yedek/global-oncesi`.
 

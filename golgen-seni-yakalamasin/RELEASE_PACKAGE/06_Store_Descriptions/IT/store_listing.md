@@ -1,6 +1,6 @@
 # Google Play mağaza metinleri — IT
 
-**Oyun adı (28/30):** Doppelglow: Sfuggi all'ombra
+**Oyun adı (28/30):** Phantrail: Sfuggi all'ombra
 
 **Kısa açıklama (80/80):** Arcade di riflessi con un dito: la tua ombra rifà ogni mossa. Non farti toccare!
 
@@ -10,7 +10,7 @@
 
 La tua ombra non dimentica nemmeno una mossa. ✨
 
-Doppelglow è un gioco arcade di riflessi che si gioca con un solo dito. Trascina il dito in qualsiasi punto dello schermo e il tuo personaggio luminoso segue ogni tuo movimento. Ma attenzione: qualche secondo dopo, la tua ombra ripercorre esattamente la strada che hai fatto tu. Se ti tocca, la partita finisce.
+Phantrail è un gioco arcade di riflessi che si gioca con un solo dito. Trascina il dito in qualsiasi punto dello schermo e il tuo personaggio luminoso segue ogni tuo movimento. Ma attenzione: qualche secondo dopo, la tua ombra ripercorre esattamente la strada che hai fatto tu. Se ti tocca, la partita finisce.
 
 Schiva gli ostacoli, raccogli stelle e diamanti e non tornare mai sui tuoi passi. Più rischi, più punti: ogni schivata al pelo vale punti bonus e il moltiplicatore combo può arrivare fino a x5.
 
@@ -117,7 +117,7 @@ Novità della 1.2.0
 • Piccoli miglioramenti e correzioni.
 
 (1.1.0 ilk sürüm notları / first release notes:)
-Benvenuto nella prima versione di Doppelglow!
+Benvenuto nella prima versione di Phantrail!
 • Modalità Infinita con velocità crescente e record personali
 • Modalità Mappe: 500 livelli su 100 mappe e 1500 corone
 • 9 tipi di ostacoli, 3 power-up e 12 personaggi neon
@@ -126,11 +126,11 @@ Benvenuto nella prima versione di Doppelglow!
 Grazie per aver provato il gioco: i tuoi suggerimenti ci aiuteranno a migliorarlo.
 
 ## Tanıtım videosu
-- Başlık: Doppelglow – Non farti prendere dalla tua ombra | Trailer
+- Başlık: Phantrail – Non farti prendere dalla tua ombra | Trailer
 
 ### YouTube açıklaması
 
-Doppelglow è un gioco arcade di riflessi per Android che si gioca con un solo dito. Trascina il dito ovunque sullo schermo: il tuo personaggio luminoso ti segue, ma qualche secondo dopo la tua ombra ripercorre esattamente la tua strada. Se ti tocca, la partita finisce.
+Phantrail è un gioco arcade di riflessi per Android che si gioca con un solo dito. Trascina il dito ovunque sullo schermo: il tuo personaggio luminoso ti segue, ma qualche secondo dopo la tua ombra ripercorre esattamente la tua strada. Se ti tocca, la partita finisce.
 
 Nel trailer:
 • Modalità Infinita con velocità sempre crescente
@@ -142,16 +142,16 @@ Nel trailer:
 
 I diamanti si guadagnano solo giocando; versione senza annunci facoltativa. Si gioca anche offline ed è disponibile in 6 lingue, tra cui l'italiano.
 
-Doppelglow arriverà presto su Google Play.
+Phantrail arriverà presto su Google Play.
 
 Sviluppato da Magic Lumos Software.
 
 ## Sosyal medya paylaşımları
 
-- La tua ombra ricorda ogni mossa che fai. 👀 Qualche secondo dopo rifà il tuo percorso: se ti tocca, è finita. Doppelglow arriva presto su Google Play. #Doppelglow #giochiarcade #indiegame #Android
-- Fase 1: un'ombra ti insegue. Fase 2: le ombre diventano due. 😱 500 livelli, 100 mappe e 1500 corone da conquistare. Pronto alla sfida? Presto su Google Play. #Doppelglow #mobilegame #giochi
-- Vento, ghiaccio, buio e pioggia di meteore: in Doppelglow ogni mappa cambia le regole. Basta un dito, ma servono riflessi da campione. In arrivo su Android. #Doppelglow #neon #synthwave #gamedev
-- I diamanti si guadagnano solo giocando, e se vuoi giochi senza annunci. 💎 Sblocca 12 personaggi neon e guarda la tua ombra prendere la loro forma. Doppelglow, presto su Google Play. #Doppelglow #indiedev #giochioffline
+- La tua ombra ricorda ogni mossa che fai. 👀 Qualche secondo dopo rifà il tuo percorso: se ti tocca, è finita. Phantrail arriva presto su Google Play. #Phantrail #giochiarcade #indiegame #Android
+- Fase 1: un'ombra ti insegue. Fase 2: le ombre diventano due. 😱 500 livelli, 100 mappe e 1500 corone da conquistare. Pronto alla sfida? Presto su Google Play. #Phantrail #mobilegame #giochi
+- Vento, ghiaccio, buio e pioggia di meteore: in Phantrail ogni mappa cambia le regole. Basta un dito, ma servono riflessi da campione. In arrivo su Android. #Phantrail #neon #synthwave #gamedev
+- I diamanti si guadagnano solo giocando, e se vuoi giochi senza annunci. 💎 Sblocca 12 personaggi neon e guarda la tua ombra prendere la loro forma. Phantrail, presto su Google Play. #Phantrail #indiedev #giochioffline
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 
@@ -164,8 +164,8 @@ Sviluppato da Magic Lumos Software.
 | 5 | 12 personaggi neon | Sbloccali con i diamanti vinti giocando | Schermata dei personaggi con 12 forme geometriche neon, alcune da sbloccare con i diamanti. |
 | 6 | Al buio, sul ghiaccio | Mappe speciali che cambiano le regole | Mappa buia e ghiacciata: solo una zona di luce attorno al personaggio, mentre il resto dello schermo resta al buio. |
 | 7 | Conquista 3 corone | Finisci, resta illeso e centra la combo | Schermata di fine livello con le 3 corone, il punteggio e le ricompense in diamanti ed esperienza. |
-| 8 | Infinita o Mappe? | Sfida il tuo record o completa i livelli | Menu principale di Doppelglow con i pulsanti Modalità Infinita e Mappe su sfondo neon viola, turchese e oro. |
+| 8 | Infinita o Mappe? | Sfida il tuo record o completa i livelli | Menu principale di Phantrail con i pulsanti Modalità Infinita e Mappe su sfondo neon viola, turchese e oro. |
 
 - Kapak görseli sloganı: Non farti prendere dall'ombra
-- Kapak görseli alt metni: Grafica di Doppelglow: un personaggio neon luminoso inseguito dalla sua ombra su sfondo blu notte con bagliori viola, turchese e oro, e lo slogan del gioco.
-- Simge alt metni: Icona di Doppelglow: una forma geometrica neon luminosa con la sua ombra, su sfondo blu notte con bagliori viola, turchese e oro.
+- Kapak görseli alt metni: Grafica di Phantrail: un personaggio neon luminoso inseguito dalla sua ombra su sfondo blu notte con bagliori viola, turchese e oro, e lo slogan del gioco.
+- Simge alt metni: Icona di Phantrail: una forma geometrica neon luminosa con la sua ombra, su sfondo blu notte con bagliori viola, turchese e oro.

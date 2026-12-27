@@ -1,6 +1,6 @@
 # Google Play mağaza metinleri — DE
 
-**Oyun adı (26/30):** Doppelglow: Schattenflucht
+**Oyun adı (26/30):** Phantrail: Schattenflucht
 
 **Kısa açıklama (79/80):** Dein Schatten kopiert jeden Zug: Weiche aus und lass dich nicht von ihm fangen!
 
@@ -10,7 +10,7 @@
 
 Dein gefährlichster Gegner kennt jeden deiner Schritte – denn er ist dein eigener Schatten.
 
-Doppelglow ist ein Arcade-Reaktionsspiel, das du mit nur einem Finger steuerst. Zieh den Finger irgendwo über den Bildschirm, und deine leuchtende Figur folgt seiner Bewegung. Doch Vorsicht: Dein Schatten wiederholt jede deiner Bewegungen exakt – nur ein paar Sekunden später. Berührt er dich, ist der Lauf vorbei.
+Phantrail ist ein Arcade-Reaktionsspiel, das du mit nur einem Finger steuerst. Zieh den Finger irgendwo über den Bildschirm, und deine leuchtende Figur folgt seiner Bewegung. Doch Vorsicht: Dein Schatten wiederholt jede deiner Bewegungen exakt – nur ein paar Sekunden später. Berührt er dich, ist der Lauf vorbei.
 
 Weiche Hindernissen aus, sammle Sterne und Diamanten und behalte im Blick, welchen Weg du hinter dir lässt. Knappe Ausweichmanöver bringen Bonuspunkte, und mit sauberen Serien treibst du deinen Combo-Multiplikator bis auf x5.
 
@@ -110,7 +110,7 @@ Neu in 1.2.0
 • Kleinere Verbesserungen und Fehlerbehebungen.
 
 (1.1.0 ilk sürüm notları / first release notes:)
-Willkommen bei Doppelglow! Die erste Version enthält:
+Willkommen bei Phantrail! Die erste Version enthält:
 • Endlos-Modus mit stetig steigendem Tempo
 • Karten-Modus mit 500 Levels auf 100 Karten und 1.500 Kronen
 • 9 Hindernistypen sowie die Power-ups Schild, Zeitlupe und Magnet
@@ -119,13 +119,13 @@ Willkommen bei Doppelglow! Die erste Version enthält:
 Viel Spaß – und lass dich nicht von deinem Schatten fangen!
 
 ## Tanıtım videosu
-- Başlık: Doppelglow – Entkomme deinem Schatten | Arcade-Trailer für Android
+- Başlık: Phantrail – Entkomme deinem Schatten | Arcade-Trailer für Android
 
 ### YouTube açıklaması
 
 Dein Schatten wiederholt jede deiner Bewegungen – nur ein paar Sekunden später. Berührt er dich, ist der Lauf vorbei.
 
-Doppelglow ist ein Arcade-Reaktionsspiel für einen Finger von Magic Lumos Software und erscheint bald für Android bei Google Play.
+Phantrail ist ein Arcade-Reaktionsspiel für einen Finger von Magic Lumos Software und erscheint bald für Android bei Google Play.
 
 Das erwartet dich:
 • Endlos-Modus mit stetig steigendem Tempo
@@ -139,14 +139,14 @@ Das erwartet dich:
 
 Wie lange kannst du deinem eigenen Schatten entkommen?
 
-#Doppelglow #Arcade #Androidspiel #Synthwave #Indiegame
+#Phantrail #Arcade #Androidspiel #Synthwave #Indiegame
 
 ## Sosyal medya paylaşımları
 
-- Was, wenn dein größter Gegner du selbst bist? In Doppelglow wiederholt dein Schatten jeden deiner Züge – ein paar Sekunden später. Berührt er dich, ist Schluss. Bald für Android bei Google Play. #Doppelglow #Indiegame #Arcade #MobileGaming
-- 500 Levels, 100 Karten – und in Phase 2 jagen dich gleich zwei Schatten. 👀 Schaffst du alle drei Kronen? Doppelglow kommt bald auf Google Play. #Doppelglow #Neon #Gamedev #AndroidGames
-- POV: Du weichst einem Laser aus … und läufst direkt in deinen eigenen Schatten. 😅 Ein Finger, null Gnade. Doppelglow – bald für Android. #Doppelglow #Gaming #Reaktionsspiel #Synthwave
-- Offline spielbar, optional werbefrei, 12 Neon-Figuren und prozedural erzeugter Synthwave-Sound. Doppelglow erscheint bald bei Google Play. Wie lange entkommst du deinem Schatten? #Doppelglow #IndieDev #AndroidGaming
+- Was, wenn dein größter Gegner du selbst bist? In Phantrail wiederholt dein Schatten jeden deiner Züge – ein paar Sekunden später. Berührt er dich, ist Schluss. Bald für Android bei Google Play. #Phantrail #Indiegame #Arcade #MobileGaming
+- 500 Levels, 100 Karten – und in Phase 2 jagen dich gleich zwei Schatten. 👀 Schaffst du alle drei Kronen? Phantrail kommt bald auf Google Play. #Phantrail #Neon #Gamedev #AndroidGames
+- POV: Du weichst einem Laser aus … und läufst direkt in deinen eigenen Schatten. 😅 Ein Finger, null Gnade. Phantrail – bald für Android. #Phantrail #Gaming #Reaktionsspiel #Synthwave
+- Offline spielbar, optional werbefrei, 12 Neon-Figuren und prozedural erzeugter Synthwave-Sound. Phantrail erscheint bald bei Google Play. Wie lange entkommst du deinem Schatten? #Phantrail #IndieDev #AndroidGaming
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 
@@ -162,5 +162,5 @@ Wie lange kannst du deinem eigenen Schatten entkommen?
 | 8 | Endlos oder Karten? | Zwei Spielmodi – auch offline spielbar | Hauptmenü im Neon-Look mit den Auswahlmöglichkeiten Endlos-Modus und Karten. |
 
 - Kapak görseli sloganı: Entkomme deinem Schatten!
-- Kapak görseli alt metni: Feature-Grafik von Doppelglow: Eine leuchtende geometrische Neon-Figur auf dunkelblauem Hintergrund, dicht verfolgt von ihrem Schatten, der ihre Bahn nachzeichnet. Violettes, türkises und goldenes Leuchten, daneben der Schriftzug „Entkomme deinem Schatten!“.
-- Simge alt metni: App-Symbol von Doppelglow: Eine leuchtende geometrische Neon-Figur mit einem versetzten Schatten dahinter, auf dunkelblauem Hintergrund mit violettem, türkisem und goldenem Leuchten.
+- Kapak görseli alt metni: Feature-Grafik von Phantrail: Eine leuchtende geometrische Neon-Figur auf dunkelblauem Hintergrund, dicht verfolgt von ihrem Schatten, der ihre Bahn nachzeichnet. Violettes, türkises und goldenes Leuchten, daneben der Schriftzug „Entkomme deinem Schatten!“.
+- Simge alt metni: App-Symbol von Phantrail: Eine leuchtende geometrische Neon-Figur mit einem versetzten Schatten dahinter, auf dunkelblauem Hintergrund mit violettem, türkisem und goldenem Leuchten.

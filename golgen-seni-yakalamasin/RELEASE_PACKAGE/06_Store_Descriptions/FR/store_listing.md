@@ -1,6 +1,6 @@
 # Google Play mağaza metinleri — FR
 
-**Oyun adı (30/30):** Doppelglow : Esquive ton ombre
+**Oyun adı (30/30):** Phantrail : Esquive ton ombre
 
 **Kısa açıklama (78/80):** Ton ombre rejoue tes gestes. Esquive-la, évite les lasers, prends les étoiles.
 
@@ -10,7 +10,7 @@
 
 Chacun de tes mouvements revient te pourchasser.
 
-Dans Doppelglow, un héros néon lumineux suit ton doigt sur l'écran, et quelques secondes plus tard, ton ombre rejoue exactement ton trajet. Si elle te touche, la partie est terminée. Chaque geste compte donc deux fois : une première pour éviter ce qui se dresse devant toi, et une seconde quand ton passé te rattrape.
+Dans Phantrail, un héros néon lumineux suit ton doigt sur l'écran, et quelques secondes plus tard, ton ombre rejoue exactement ton trajet. Si elle te touche, la partie est terminée. Chaque geste compte donc deux fois : une première pour éviter ce qui se dresse devant toi, et une seconde quand ton passé te rattrape.
 
 Faufile-toi entre les portes laser, contourne les mines et les météores, ramasse étoiles et diamants, et frôle le danger pour décrocher des points bonus. Enchaîne les mouvements pour faire grimper ton multiplicateur de combo jusqu'à x5.
 
@@ -64,7 +64,7 @@ Mais aussi
 
 Garde la tête froide, anticipe et ne laisse pas ton ombre te rattraper.
 
-Doppelglow est développé par Magic Lumos Software.
+Phantrail est développé par Magic Lumos Software.
 
 ## Temel özellikler
 
@@ -121,16 +121,16 @@ Nouveautés de la 1.2.0
 • Petites améliorations et corrections.
 
 (1.1.0 ilk sürüm notları / first release notes:)
-Bienvenue dans Doppelglow, notre toute première version ! Fais glisser ton doigt pour te déplacer, ramasse des étoiles et ne laisse pas ton ombre te rattraper. Au menu : Mode infini avec top 10 local, Mode Carte avec 500 niveaux sur 100 cartes, phases à deux ombres, 1 500 couronnes, 12 personnages néon, missions quotidiennes, récompenses de connexion, 21 succès et 6 langues. Aucun achat intégré, et le jeu fonctionne hors ligne. Dis-nous ce que tu en penses !
+Bienvenue dans Phantrail, notre toute première version ! Fais glisser ton doigt pour te déplacer, ramasse des étoiles et ne laisse pas ton ombre te rattraper. Au menu : Mode infini avec top 10 local, Mode Carte avec 500 niveaux sur 100 cartes, phases à deux ombres, 1 500 couronnes, 12 personnages néon, missions quotidiennes, récompenses de connexion, 21 succès et 6 langues. Aucun achat intégré, et le jeu fonctionne hors ligne. Dis-nous ce que tu en penses !
 
 ## Tanıtım videosu
-- Başlık: Doppelglow - Ne laisse pas ton ombre t'attraper | Bande-annonce
+- Başlık: Phantrail - Ne laisse pas ton ombre t'attraper | Bande-annonce
 
 ### YouTube açıklaması
 
 Chacun de tes mouvements revient te pourchasser.
 
-Doppelglow est un jeu d'arcade néon et de réflexes qui se joue à un doigt. Fais glisser ton doigt n'importe où pour déplacer ton personnage lumineux, pendant que ton ombre rejoue exactement ton trajet quelques secondes plus tard. Si elle te touche, la partie est terminée.
+Phantrail est un jeu d'arcade néon et de réflexes qui se joue à un doigt. Fais glisser ton doigt n'importe où pour déplacer ton personnage lumineux, pendant que ton ombre rejoue exactement ton trajet quelques secondes plus tard. Si elle te touche, la partie est terminée.
 
 Esquive les portes laser, les mines pulsantes et les météores, ramasse étoiles et diamants, et frôle les obstacles pour faire monter ton combo jusqu'à x5.
 
@@ -144,18 +144,18 @@ Au programme :
 - Version sans pub facultative, jouable hors ligne, 6 langues
 - Une bande-son synthwave générée de façon procédurale
 
-Doppelglow arrive bientôt sur Google Play pour Android.
+Phantrail arrive bientôt sur Google Play pour Android.
 
 Développé par Magic Lumos Software.
 
-#Doppelglow #JeuArcade #JeuIndé #JeuAndroid #Synthwave
+#Phantrail #JeuArcade #JeuIndé #JeuAndroid #Synthwave
 
 ## Sosyal medya paylaşımları
 
-- Ton pire ennemi ? Toi, il y a cinq secondes. Dans Doppelglow, ton ombre rejoue chacun de tes gestes. Si elle te touche, c'est terminé. Bientôt sur Google Play. #Doppelglow #JeuIndé #JeuAndroid
-- Phase 1 : une ombre à tes trousses. Phase 2 : deux. 500 niveaux sur 100 cartes néon, de Classique à Légende. Combien des 1 500 couronnes vas-tu décrocher ? Doppelglow arrive bientôt sur Android. #Doppelglow #JeuArcade #JeuMobile
-- Vent. Glace. Obscurité. Pluies de météores. Chaque carte de Doppelglow trouve une nouvelle façon de perturber tes mouvements, et ton ombre est toujours juste derrière toi. Aperçu de développement avant la sortie, la suite bientôt. #Doppelglow #GameDev #IndieDev
-- Un doigt. Des réflexes purs. Sans pub si tu le souhaites. Doppelglow se joue hors ligne, sur une bande-son synthwave générée de façon procédurale. Bientôt sur Google Play. Sauras-tu esquiver ton propre passé ? #Doppelglow #Synthwave #JeuAndroid
+- Ton pire ennemi ? Toi, il y a cinq secondes. Dans Phantrail, ton ombre rejoue chacun de tes gestes. Si elle te touche, c'est terminé. Bientôt sur Google Play. #Phantrail #JeuIndé #JeuAndroid
+- Phase 1 : une ombre à tes trousses. Phase 2 : deux. 500 niveaux sur 100 cartes néon, de Classique à Légende. Combien des 1 500 couronnes vas-tu décrocher ? Phantrail arrive bientôt sur Android. #Phantrail #JeuArcade #JeuMobile
+- Vent. Glace. Obscurité. Pluies de météores. Chaque carte de Phantrail trouve une nouvelle façon de perturber tes mouvements, et ton ombre est toujours juste derrière toi. Aperçu de développement avant la sortie, la suite bientôt. #Phantrail #GameDev #IndieDev
+- Un doigt. Des réflexes purs. Sans pub si tu le souhaites. Phantrail se joue hors ligne, sur une bande-son synthwave générée de façon procédurale. Bientôt sur Google Play. Sauras-tu esquiver ton propre passé ? #Phantrail #Synthwave #JeuAndroid
 
 ## Ekran görüntüsü başlıkları ve erişilebilirlik açıklamaları
 
@@ -171,5 +171,5 @@ Développé par Magic Lumos Software.
 | 8 | Mode infini ou Cartes | Vise le record ou conquiers les niveaux | Menu principal avec des boutons lumineux Mode infini et Cartes sur fond bleu marine, avec des touches néon violet, turquoise et or. |
 
 - Kapak görseli sloganı: Ton ombre n'oublie jamais
-- Kapak görseli alt metni: Visuel de présentation de Doppelglow : un personnage néon blanc et turquoise file devant son ombre sombre bordée de violet sur fond bleu marine parsemé de diamants dorés, à côté du slogan Ton ombre n'oublie jamais.
-- Simge alt metni: Icône de l'application Doppelglow : un carré arrondi blanc à la lueur turquoise, suivi d'une ombre en carré arrondi sombre au contour violet et aux yeux lumineux, d'une traînée en pointillés et d'un diamant doré sur fond bleu marine.
+- Kapak görseli alt metni: Visuel de présentation de Phantrail : un personnage néon blanc et turquoise file devant son ombre sombre bordée de violet sur fond bleu marine parsemé de diamants dorés, à côté du slogan Ton ombre n'oublie jamais.
+- Simge alt metni: Icône de l'application Phantrail : un carré arrondi blanc à la lueur turquoise, suivi d'une ombre en carré arrondi sombre au contour violet et aux yeux lumineux, d'une traînée en pointillés et d'un diamant doré sur fond bleu marine.

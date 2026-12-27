@@ -25,11 +25,11 @@ body.transparent{background:transparent}
 </style></head><body><div class="wrap" id="logo"></div>
 <script>
 const q=new URLSearchParams(location.search);
-const v=q.get('v'), theme=q.get('theme')||'dark', on=q.get('on')||'onDark', EN=q.get('name')||'DOPPELGLOW';
+const v=q.get('v'), theme=q.get('theme')||'dark', on=q.get('on')||'onDark', EN=q.get('name')||'PHANTRAIL';
 document.body.className=theme+' '+(theme==='transparent'?on:'');
 const W=innerWidth, H=innerHeight, k=Math.min(W/2000,H/1000);
 const split=n=>{const i=Math.ceil(n.length*0.6);return [n.slice(0,6),n.slice(6)]};
-const [a,b]=EN.length>6?[EN.slice(0,6),EN.slice(6)]:[EN,''];
+const [a,b]=[EN.slice(0,4),EN.slice(4)];
 const enBig=s=>`<div class="row"><div class="big" style="font-size:${s}px"><span class="echo">${EN}</span><span class="w">${a}</span><span class="t">${b}</span></div></div>`;
 const trBig=s=>`<div class="row"><div class="big w" style="font-size:${s}px"><span class="echo">GÖLGEN</span>GÖLGEN</div></div><div class="mid t" style="font-size:${s*0.41}px">SENİ YAKALAMASIN</div>`;
 let html='';

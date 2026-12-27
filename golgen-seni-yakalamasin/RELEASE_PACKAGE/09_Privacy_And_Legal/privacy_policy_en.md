@@ -1,8 +1,8 @@
-# Privacy Policy — Gölgen Seni Yakalamasın (Doppelglow)
+# Privacy Policy — Gölgen Seni Yakalamasın (Phantrail)
 
-> **Effective date:** 23 December 2026 (previous version: 16 December 2026)
-> **App:** Gölgen Seni Yakalamasın (provisional English brand: "Doppelglow" — trademark clearance pending)
-> **Package name:** com.magiclumos.doppelglow — **Version:** 1.2.0
+> **Effective date:** 27 December 2026 (previous version: 23 December 2026)
+> **App:** Gölgen Seni Yakalamasın (provisional English brand: "Phantrail" — trademark clearance pending)
+> **Package name:** com.magiclumos.phantrail — **Version:** 1.2.0
 > **Developer:** Magic Lumos Software
 > **Contact:** magiclumossoftware@gmail.com
 

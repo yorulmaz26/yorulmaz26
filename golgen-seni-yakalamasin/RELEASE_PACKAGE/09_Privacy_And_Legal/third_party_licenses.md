@@ -1,6 +1,6 @@
 # Third-Party Licenses / Üçüncü Taraf Lisansları
 
-**App:** Gölgen Seni Yakalamasın / Doppelglow (provisional) — `com.magiclumos.doppelglow` — v1.2.0
+**App:** Gölgen Seni Yakalamasın / Phantrail (provisional) — `com.magiclumos.phantrail` — v1.2.0
 **Developer:** Magic Lumos Software
 
 ## 1. Components shipped in the app
@@ -32,7 +32,7 @@ All in-game graphics, sound effects and the trailer music are **original works c
 
 ## 5. Trademarks
 
-"Google", "AdMob", "Google Play" and "Android" are trademarks of Google LLC. The English brand name "Doppelglow" is **provisional** and subject to pending trademark clearance; do not register or market it as final until clearance is completed.
+"Google", "AdMob", "Google Play" and "Android" are trademarks of Google LLC. The English brand name "Phantrail" is **provisional** and subject to pending trademark clearance; do not register or market it as final until clearance is completed.
 
 ---
 *Legal review of this package (privacy policy, licenses and trademark) before release is recommended.*
