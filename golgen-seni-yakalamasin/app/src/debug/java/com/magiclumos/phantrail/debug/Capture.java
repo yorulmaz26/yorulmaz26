@@ -31,6 +31,7 @@ import java.util.Map;
  *   <li>bitir=1;once=2.5: koşunun bittiği andan 'once' sn önce kayda başla (oyun sonu ekranı dahil)</li>
  *   <li>ekran=menu|karakter|gorevler|gunluk|basarilar|rekorlar|ayarlar|canyok: oyun dışı ekran</li>
  *   <li>bekle: kayıttan önce ekranı (sn) ilerlet; kare: kaydedilecek kare sayısı; png=1: PNG (tek kare için)</li>
+ *   <li>baslangic=N: sonsuz modda N. aşamadan başla ('atla' o andan sayılır)</li>
  *   <li>parmak=1: tek parmak kontrolünü gösteren dokunma işareti çizer</li>
  * </ul>
  * Çıktı: getExternalFilesDir(null)/cekim/&lt;ad&gt;/00000.jpg … ve bitince "bitti" dosyası; logcat: GolgenCekim.
@@ -117,6 +118,8 @@ public final class Capture {
                 skipTo(g, Math.max(0f, tEnd - num(m, "once", 2.5f)));
             } else {
                 startRun(g, endless, level, seed);
+                int stage = (int) num(m, "baslangic", 0);     // sonsuz modda bu aşamadan başla
+                if (endless && stage > 1) { g.play.debugWorld().debugSkipToStage(stage); startAt += g.play.debugWorld().time; }
                 if ("2".equals(m.get("asama"))) {
                     float limit = 400f;
                     while (g.play.debugWorld().levelStage < 2 && g.play.debugWorld().state == GameWorld.RUNNING && g.play.debugWorld().time < limit) {

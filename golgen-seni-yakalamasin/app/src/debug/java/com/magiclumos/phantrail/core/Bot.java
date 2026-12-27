@@ -201,6 +201,8 @@ public final class Bot {
         int steps = Math.round(h / GameWorld.STEP);
         int st = 0;
         double minShadow = 1e9;
+        boolean hunt = s.feastTimer > 0f;
+        int eaten0 = s.shadowsEaten;
         for (; st < steps && s.state == GameWorld.RUNNING; st++) {
             if (!switched && s.time - t0 >= t1) switched = true;
             // gerçek oyunda bot hedefi her karede (2 adım) yeniden yazar; rüzgâr kaymasını aynı şekilde modelle
@@ -216,6 +218,7 @@ public final class Bot {
         int starsGained = s.totalStars - stars0;
         if (s.state == GameWorld.WON) return 1e9 - (s.hits - hits0) * 2e9 - ((shield0 && !s.shield) ? 2e7 : 0);
         score += starsGained * 4000.0;
+        if (hunt) score += (s.shadowsEaten - eaten0) * 1e6;
         if (s.state == GameWorld.DEAD) {
             score -= 1e10;
             score += (s.time - t0) * 1e9; // geç ölüm daha iyi
@@ -223,7 +226,7 @@ public final class Bot {
         }
         score -= (s.hits - hits0) * 5e8;
         if (shield0 && !s.shield) score -= 2e7;
-        if (minShadow < 110) score -= (110 - minShadow) * 2000;
+        if (!hunt && minShadow < 110) score -= (110 - minShadow) * 2000;
         score -= endPenalty(s);
         return score;
     }
@@ -232,7 +235,12 @@ public final class Bot {
         double pen = 0;
         float px = s.px, py = s.py;
         // Gölgelerin gelecekteki konumları (kendi geçmiş yolumuz)
-        for (int i = 0; i < s.shadows.size(); i++) {
+        if (s.feastTimer > 0.4f) {      // gölge avı: en yakın gölgeye git
+            double near = 1e9;
+            for (int i = 0; i < s.shadows.size(); i++) near = Math.min(near, Math.sqrt(Geometry.dist2(px, py, s.shadows.get(i).x, s.shadows.get(i).y)));
+            if (near < 1e8) pen += near * 60;
+        }
+        for (int i = 0; s.feastTimer <= 0.4f && i < s.shadows.size(); i++) {
             Shadow sh = s.shadows.get(i);
             for (int k = 0; k <= 12; k++) {
                 float t = s.time - sh.delay + k * 0.1f;

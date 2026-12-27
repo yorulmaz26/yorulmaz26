@@ -306,7 +306,8 @@ public final class GameWorld {
         shieldTime = Math.min(SHIELD_HOLD, shieldTime + dt);
         if (shieldTime >= SHIELD_HOLD && lives < MAX_LIVES) {
             lives++;
-            shieldTime = 0f; // kalkan durur; bir dakika daha korunursa yeni hak
+            shield = false;  // kalkan çarpma hakkına dönüşür; hak zaten en fazlaysa kalkan oyuncuda kalır
+            shieldTime = 0f;
             if (events != null) events.onEvent(GameEvents.EXTRA_HIT, px, py);
         }
     }

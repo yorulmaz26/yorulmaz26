@@ -129,12 +129,18 @@ public class EndlessStagesTest {
         assertEquals(3, w.lives);
         circle(w, 1.5f);
         assertEquals(4, w.lives);
-        assertTrue(w.shield);
+        assertFalse("kalkan hakka dönüştü", w.shield);
         assertEquals(1, count(GameEvents.EXTRA_HIT));
-        circle(w, 60f);
+        circle(w, 61f);
+        assertEquals("kalkansız yeni hak yok", 4, w.lives);
+        w.shield = true;
+        circle(w, 61f);
         assertEquals(5, w.lives);
+        assertFalse(w.shield);
+        w.shield = true;
         circle(w, 61f);
         assertEquals("üst sınır", 5, w.lives);
+        assertTrue("hak doluyken kalkan boşa gitmez", w.shield);
     }
 
     @Test public void losingShieldResetsTheMinute() {

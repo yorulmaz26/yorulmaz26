@@ -49,7 +49,7 @@ Hazır APK: GitHub Actions her push'ta APK'yı derler, emülatörde test eder ve
 | Gölge | `Shadow` konumu her adımda kayıttan `t − gecikme` anına enterpolasyonla okunur → gerçek hareket geçmişi. |
 | Duraklatma | Oyun zamanı yalnızca simülasyon adımında ilerler; duraklatınca kayıt da gölge de donar, gecikme bozulmaz. |
 | Yeni gölgeler | Sonsuz modda 3, 20, 40, 62, 88. sn'de farklı gecikmelerle (3,0 / 4,6 / 2,3 / 6,0 / 3,7 sn); en fazla 5 gölge. |
-| Kalkan | 1 darbe emer; 1 dakika kaybedilmezse +1 çarpma hakkı verir (en fazla 5). |
+| Kalkan | 1 darbe emer; 1 dakika kaybedilmezse +1 çarpma hakkına dönüşür ve kaybolur (en fazla 5 hak; hak doluyken kalkan kalır). |
 | Uyarlanabilir müzik | `MusicEngine`: 7 şarkı × 4 katman; gölge sayısı arttıkça katman eklenir ve tempo artar. |
 | Gölge belirmesi | Yeni gölge 1 sn boyunca daralan halka ile uyarır, bu sürede zararsızdır. |
 | Engeller | Boşluklu duvar, nabız atan mayın, salınan blok, dönen lazer; türler zorlukla açılır. |

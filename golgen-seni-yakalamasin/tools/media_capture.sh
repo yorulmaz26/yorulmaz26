@@ -51,7 +51,24 @@ cek() {
   echo "TAMAM $ad ($(ls "$OUT/raw/$ad" | grep -c -E 'jpg|png') kare, ${t}s)"
 }
 
-if [ "$MODE" = "vitrin" ]; then
+if [ "$MODE" = "reklam" ]; then
+  # Reklam filmi: uzun ve yoğun oynanış sahneleri, gölge avı, sonsuz modda harita geçişleri (TR ve EN)
+  ekran 1080x1920 420
+  for L in en tr; do
+    cek "ad=v_${L}_r01;dil=$L;sonsuz=1;baslangic=49;tohum=3;atla=5.0;kare=440"
+    cek "ad=v_${L}_r02;dil=$L;sonsuz=1;baslangic=49;tohum=6;atla=5.4;kare=400"
+    cek "ad=v_${L}_r03;dil=$L;sonsuz=1;baslangic=29;tohum=2;atla=4.6;kare=270"
+    cek "ad=v_${L}_r04;dil=$L;sonsuz=1;baslangic=39;tohum=5;atla=5.0;kare=240"
+    cek "ad=v_${L}_r05;dil=$L;sonsuz=1;baslangic=69;tohum=4;atla=5.0;kare=240"
+    cek "ad=v_${L}_r06;dil=$L;sonsuz=1;baslangic=89;tohum=7;atla=5.0;kare=240"
+    cek "ad=v_${L}_r07;dil=$L;gorev=83;tohum=11;asama=2;atla=6.0;kare=330"
+    cek "ad=v_${L}_r08;dil=$L;gorev=497;tohum=11;asama=2;atla=5.0;kare=300"
+    cek "ad=v_${L}_r09;dil=$L;gorev=37;tohum=5;atla=22;kare=300;parmak=1"
+    cek "ad=v_${L}_r10;dil=$L;gorev=377;tohum=9;atla=22;kare=240"
+    cek "ad=v_${L}_r11;dil=$L;gorev=237;tohum=8;atla=22;kare=240"
+    cek "ad=v_${L}_r12;dil=$L;gorev=117;tohum=3;atla=20;kare=240"
+  done
+elif [ "$MODE" = "vitrin" ]; then
   # Tanıtım vitrini: tüm kademelerden ve özelliklerden kısa sahneler (TR ve EN)
   ekran 1080x1920 420
   for L in tr en; do
