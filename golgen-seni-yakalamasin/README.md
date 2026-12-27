@@ -201,3 +201,5 @@ HUD metinleri, dokuya önceden işlenmiş ışıma), donanım hızlandırmalı C
   ve ekran görüntüleri. Debug derlemede ekranlar dokunma hedeflerini `GolgenUI` etiketiyle loglar.
 
 Sonuçlar: [`docs/TEST_RAPORU.md`](docs/TEST_RAPORU.md) · Derleme: [`docs/BUILD_RAPORU.md`](docs/BUILD_RAPORU.md)
+
+> Oyunun adı veya logosu değişirse vitrin klipleri de yeniden çekilmelidir (commit mesajında `[vitrin]`): günlük ödül penceresinin arkasında menü logosu görünür.
