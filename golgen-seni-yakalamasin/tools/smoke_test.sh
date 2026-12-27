@@ -226,6 +226,30 @@ done
 adbt shell am start -n $ACT --es ekran menu >/dev/null
 if wait_screen MenuScreen 8; then ok "Harita bölümlerinden ana menüye dönüş"; else bad "Harita bölümlerinden menüye dönüş"; fi
 
+# 6b2) Sonsuz mod: 10. aşamada harita değişimi, 50. aşamada gölge avı, haritaya göre müzik (debug: aşamadan başlat)
+step asamalar
+clear_log
+adbt shell am start -n $ACT --ez reklamsiz true --es ekran oyun --ei asama 10 >/dev/null
+sleep 2; shot 19a_yeni_harita
+if log | grep -q "olay=tema asama=10 harita=1"; then ok "Sonsuz mod: 10. aşamada harita değişti"; else bad "Sonsuz mod: harita değişmedi"; fi
+clear_log
+adbt shell am start -n $ACT --es ekran oyun --ei asama 49 >/dev/null
+sleep 1
+for i in $(seq 1 40); do
+  adbt shell input swipe 300 1400 800 1800 260; log | grep -q "olay=av asama=50" && break
+  adbt shell input swipe 800 1800 300 1400 260; log | grep -q "olay=av asama=50" && break
+done
+shot 19b_golge_avi
+adbt shell input swipe 300 1400 800 1800 500; adbt shell input swipe 800 1800 300 1400 500
+sleep 6
+if log | grep -q "olay=av asama=50 golge=5"; then ok "Gölge avı 50. aşamada 5 gölgeyle başladı"; else bad "Gölge avı: $(log | grep 'olay=' | tail -2)"; fi
+if log | grep -qE "olay=av_bitti yenen=[1-5]"; then ok "Gölgeler yendi, av bitti ($(log | grep -oE 'yenen=[0-9]+ kalan=[0-9]+' | tail -1))"; else bad "Gölge avı bitişi: $(log | grep 'olay=' | tail -2)"; fi
+shot 19c_av_sonrasi
+SARKI=$(timeout 20 adb logcat -d -s SoundSystem:V 2>/dev/null)
+if echo "$SARKI" | grep -q "sarki=6"; then ok "Av müziği çaldı"; else bad "Av müziği çalmadı: $(echo "$SARKI" | tail -2)"; fi
+if echo "$SARKI" | grep -qiE "çalınamadı|üretilemedi|yazılamadı"; then bad "Müzik hatası: $(echo "$SARKI" | tail -3)"; else ok "Müzik hatasız"; fi
+adbt shell am start -n $ACT --es ekran menu >/dev/null; sleep 1
+
 # 6c) Çoklu dil: dil seçici, 6 dilde tüm ekranlar, metin taşması ve eksik çeviri taraması
 step diller
 pref_str() { prefs | grep "name=\"$1\"" | sed -E 's/.*>([^<]*)<.*/\1/'; }

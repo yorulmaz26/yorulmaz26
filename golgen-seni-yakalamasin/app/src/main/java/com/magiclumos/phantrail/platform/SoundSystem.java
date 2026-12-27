@@ -2,12 +2,14 @@ package com.magiclumos.phantrail.platform;
 
 import android.content.Context;
 import android.media.AudioAttributes;
-import android.media.MediaPlayer;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
 import android.media.SoundPool;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.magiclumos.phantrail.core.MusicEngine;
 import com.magiclumos.phantrail.core.Synth;
 
 import java.io.File;
@@ -15,24 +17,27 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 /**
- * Ses efektleri (SoundPool) ve döngüsel arka plan müziği (MediaPlayer).
- * Tüm sesler ilk açılışta arka planda sentezlenip önbellek klasörüne WAV olarak yazılır.
+ * Ses efektleri (SoundPool) ve uyarlanabilir müzik ({@link MusicEngine} → AudioTrack).
+ * Efektler ilk açılışta arka planda sentezlenip önbellek klasörüne WAV olarak yazılır.
  */
 public final class SoundSystem {
     private static final String TAG = "SoundSystem";
-    private static final int AUDIO_VERSION = 1;
+    private static final int AUDIO_VERSION = 2;
 
     private final Context ctx;
     private final Handler main = new Handler(Looper.getMainLooper());
     private SoundPool pool;
     private final int[] ids = new int[Synth.SFX_COUNT];
     private volatile boolean sfxReady;
-    private MediaPlayer music;
-    private File musicFile;
+    private Thread musicThread;
+    private final Object musicLock = new Object();
+    private volatile int wantedSong = MusicEngine.MENU;
+    private volatile int intensity;
+    private volatile boolean musicOn;
     public boolean soundEnabled = true;
     private boolean musicEnabled = true;
     private boolean resumed = true;
-    private boolean released;
+    private volatile boolean released;
 
     public SoundSystem(Context ctx) {
         this.ctx = ctx.getApplicationContext();
@@ -44,6 +49,7 @@ public final class SoundSystem {
         Thread t = new Thread(this::prepare, "ses-hazirla");
         t.setPriority(Thread.MIN_PRIORITY);
         t.start();
+        updateMusic();
     }
 
     private void prepare() {
@@ -55,14 +61,10 @@ public final class SoundSystem {
                 files[i] = new File(dir, "sfx_" + i + ".wav");
                 if (!files[i].exists() || files[i].length() < 100) write(files[i], Synth.wav(Synth.sfx(i), Synth.SFX_RATE));
             }
-            File m = new File(dir, "muzik.wav");
-            if (!m.exists() || m.length() < 1000) write(m, Synth.wav(Synth.music(), Synth.MUSIC_RATE));
             main.post(() -> {
                 if (released) return;
                 for (int i = 0; i < Synth.SFX_COUNT; i++) ids[i] = pool.load(files[i].getAbsolutePath(), 1);
                 sfxReady = true;
-                musicFile = m;
-                updateMusic();
             });
         } catch (IOException | RuntimeException e) {
             Log.e(TAG, "Sesler hazırlanamadı", e);
@@ -101,34 +103,118 @@ public final class SoundSystem {
         updateMusic();
     }
 
+    /** Çalınacak şarkı ve yoğunluk (0..5, gölge sayısı); her karede çağrılabilir. */
+    public void setMusic(int song, int intensity) {
+        this.intensity = intensity;
+        wantedSong = song;
+    }
+
     private void updateMusic() {
-        if (released) return;
-        boolean shouldPlay = musicEnabled && resumed && musicFile != null;
+        boolean on = musicEnabled && resumed && !released;
+        synchronized (musicLock) {
+            musicOn = on;
+            musicLock.notifyAll();
+        }
+        if (on && musicThread == null) {
+            musicThread = new Thread(this::musicLoop, "muzik");
+            musicThread.start();
+        }
+    }
+
+    /** Müzik iş parçacığı: katmanları karıştırıp AudioTrack'e yazar; kapalıyken uyur. */
+    private void musicLoop() {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
+        final MusicEngine engine = new MusicEngine();
+        final short[][][] cache = new short[MusicEngine.SONG_COUNT][][];
+        final int[] loading = {-1};   // yalnız cache kilidi altında
+        final short[] buf = new short[1024];
+        int playing = -1;
+        AudioTrack track = null;
         try {
-            if (shouldPlay) {
-                if (music == null) {
-                    music = new MediaPlayer();
-                    music.setAudioAttributes(new AudioAttributes.Builder()
+            int min = AudioTrack.getMinBufferSize(MusicEngine.RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            track = new AudioTrack.Builder()
+                    .setAudioAttributes(new AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_GAME)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
-                    music.setDataSource(musicFile.getAbsolutePath());
-                    music.setLooping(true);
-                    music.setVolume(0.55f, 0.55f);
-                    music.prepare();
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(MusicEngine.RATE)
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                    .setBufferSizeInBytes(Math.max(min, 8192))
+                    .setTransferMode(AudioTrack.MODE_STREAM).build();
+            track.setVolume(0.6f);
+            while (!released) {
+                synchronized (musicLock) {
+                    if (!musicOn && !released) {
+                        track.pause();
+                        while (!musicOn && !released) musicLock.wait();
+                    }
                 }
-                if (!music.isPlaying()) music.start();
-            } else if (music != null && music.isPlaying()) {
-                music.pause();
+                if (released) break;
+                int want = wantedSong;
+                if (want != playing) {
+                    short[][] ready;
+                    synchronized (cache) { ready = cache[want]; }
+                    if (ready != null) {
+                        engine.setSong(ready);
+                        playing = want;
+                        Log.i(TAG, "sarki=" + want);
+                    } else {
+                        compose(cache, loading, want);
+                    }
+                } else {
+                    compose(cache, loading, MusicEngine.HUNT); // av müziği gecikmesin: boşta önceden hazırlanır
+                }
+                engine.setIntensity(intensity);
+                engine.render(buf, buf.length);
+                if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) track.play();
+                if (track.write(buf, 0, buf.length) < 0) {
+                    Log.w(TAG, "Müzik yazılamadı");
+                    Thread.sleep(200);
+                }
             }
-        } catch (IOException | RuntimeException e) {
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (RuntimeException e) {
             Log.e(TAG, "Müzik çalınamadı", e);
-            if (music != null) { music.release(); music = null; }
+        } finally {
+            if (track != null) track.release();
+        }
+    }
+
+    /** Şarkıyı ayrı iş parçacığında besteler (~yarım sn): çalan müzik kesilmez. Aynı anda tek beste. */
+    private void compose(short[][][] cache, int[] loading, int song) {
+        synchronized (cache) {
+            if (cache[song] != null || loading[0] >= 0) return;
+            loading[0] = song;
+        }
+        Thread t = new Thread(() -> {
+            short[][] st;
+            try {
+                st = MusicEngine.stems(song);
+            } catch (RuntimeException | OutOfMemoryError e) {
+                Log.e(TAG, "Şarkı üretilemedi: " + song, e);
+                st = new short[MusicEngine.LAYERS][MusicEngine.RATE]; // sessiz: sonsuz yeniden deneme olmasın
+            }
+            synchronized (cache) {
+                evict(cache, song, wantedSong); // menü ve av hep kalır; harita şarkılarından en çok üçü tutulur
+                cache[song] = st;
+                loading[0] = -1;
+            }
+        }, "beste");
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
+    }
+
+    private static void evict(short[][][] cache, int keepA, int keepB) {
+        int map = 0;
+        for (int i = MusicEngine.NEON; i <= MusicEngine.ABYSS; i++) if (cache[i] != null) map++;
+        for (int i = MusicEngine.NEON; i <= MusicEngine.ABYSS && map >= 3; i++) {
+            if (cache[i] != null && i != keepA && i != keepB) { cache[i] = null; map--; }
         }
     }
 
     public void release() {
         released = true;
-        if (music != null) { music.release(); music = null; }
+        synchronized (musicLock) { musicLock.notifyAll(); }
         if (pool != null) { pool.release(); pool = null; }
     }
 }

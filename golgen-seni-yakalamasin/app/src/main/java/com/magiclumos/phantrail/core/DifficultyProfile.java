@@ -4,7 +4,7 @@ package com.magiclumos.phantrail.core;
  * Zorluk eğrisini tanımlayan veri nesnesi (Unity'deki ScriptableObject karşılığı).
  * Oyun modları ve görevler farklı profiller kullanır; kod değiştirmeden ayar yapılabilir.
  */
-public final class DifficultyProfile {
+public final class DifficultyProfile implements Cloneable {
     public float rampSeconds = 150f;     // zorluğun maksimuma ulaşma süresi
     public float timeOffset = 0f;        // görevlerde zorluğa ön başlangıç
     public float scrollStart = 260f, scrollMax = 560f;          // birim/sn
@@ -32,6 +32,14 @@ public final class DifficultyProfile {
 
     public static DifficultyProfile endless() {
         return new DifficultyProfile();
+    }
+
+    public DifficultyProfile copy() {
+        try {
+            return (DifficultyProfile) clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 
     public float maxDelay() {

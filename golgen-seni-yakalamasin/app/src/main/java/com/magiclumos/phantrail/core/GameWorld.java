@@ -21,7 +21,15 @@ public final class GameWorld {
     public static final float MAGNET_TIME = 7f;
     public static final float MAGNET_RANGE = 430f;
     public static final float COMBO_WINDOW = 4f;
-    public static final float STAGE_SECONDS = 30f;
+    /** Sonsuz modda bir aşamanın süresi: 10 aşama = 1 dk (yeni harita), 50 aşama = 5 dk (gölge avı). */
+    public static final float STAGE_SECONDS = 6f;
+    public static final int THEME_EVERY = 10;        // her 10 aşamada harita/engeller değişir (sonsuz mod)
+    public static final int FEAST_EVERY = 50;        // her 50 aşamada gölge avı (sonsuz mod)
+    public static final float FEAST_TIME = 5f;       // gölgelerin yenebildiği süre (gerçek sn)
+    public static final float RESPAWN_FIRST = 1f, RESPAWN_GAP = 6f; // av bitince yenen gölgeler birer birer döner
+    public static final int FEAST_POINTS = 100;      // n. yenen gölge n × 100 puan
+    public static final float SHIELD_HOLD = 60f;     // kalkan bu kadar kaybedilmezse +1 çarpma hakkı
+    public static final int MAX_LIVES = 5;           // kalkanla çıkılabilecek en fazla çarpma hakkı
     public static final float STAR_R = 24f;
 
     public static final int RUNNING = 0, DEAD = 1, WON = 2;
@@ -64,6 +72,19 @@ public final class GameWorld {
     private float ivx, ivy;   // buz ataleti
     public final Pool<Diamond> starPool = new Pool<>(24, Diamond::new);
     private float nextStarAt, nextMeteorAt;
+    /** Kalkanın kesintisiz taşındığı süre; SHIELD_HOLD'a varınca +1 çarpma hakkı verir. */
+    public float shieldTime;
+    /** Sonsuz modun o anki haritası (görev modunda bölümün haritası). */
+    public MapTheme theme = Maps.ENDLESS;
+    /** &gt;0 iken gölgeler zararsızdır ve yenebilir. */
+    public float feastTimer;
+    public int feastEaten;       // bu avda yenen gölge
+    public int shadowsEaten;     // tüm oyunda yenen gölge
+    private final float[] respawn = new float[8]; // yenen gölgelerin gecikmeleri (dönüş sırası)
+    private int respawnCount;
+    private float nextRespawnAt;
+    private float shadowScale = 1f;  // "Hızlı Gölgeler" haritasında gecikme çarpanı
+    private float narrowTarget;
 
     public final MotionRecorder recorder;
     public final Pool<Shadow> shadows;
@@ -129,6 +150,13 @@ public final class GameWorld {
         slowTimer = magnetTimer = shadowGrace = comboTimer = 0f;
         combo = maxCombo = bonus = powerupsCollected = 0;
         stage = 1;
+        shieldTime = 0f;
+        theme = m != null ? m.map : Maps.ENDLESS;
+        feastTimer = 0f;
+        feastEaten = shadowsEaten = respawnCount = 0;
+        nextRespawnAt = 0f;
+        shadowScale = 1f;
+        narrowTarget = p.narrow;
         levelStage = 1;
         stageStars = totalStars = 0;
         windX = ivx = ivy = 0f;
@@ -205,10 +233,20 @@ public final class GameWorld {
         if (slowTimer > 0f) slowTimer -= dt;
         if (magnetTimer > 0f) magnetTimer -= dt;
         if (comboTimer > 0f) { comboTimer -= dt; if (comboTimer <= 0f) combo = 0; }
+        updateShieldReward(dt);
+        updateFeast(dt);
         int st = 1 + (int) (time / STAGE_SECONDS);
-        if (st > stage) {
-            stage = st;
+        while (stage < st) {
+            stage++;
             if (events != null) events.onEvent(GameEvents.STAGE, px, py);
+            if (mission == null && stage % THEME_EVERY == 0) applyTheme(Maps.ALL[(stage / THEME_EVERY) % Maps.ALL.length]);
+            if (mission == null && stage % FEAST_EVERY == 0) startFeast();
+        }
+        if (profile.narrow != narrowTarget) {
+            // Yan duvarlar yavaşça kapanır/açılır; oyuncu sıçramadan içeri itilir
+            float dn = narrowTarget - profile.narrow, mv = 40f * dt;
+            profile.narrow = Math.abs(dn) <= mv ? narrowTarget : profile.narrow + Math.signum(dn) * mv;
+            tx = Geometry.clamp(tx, minPlayerX(), maxPlayerX());
         }
 
         // Rüzgâr: hedefi (ve dolayısıyla karakteri) yavaşça yana iter
@@ -263,7 +301,85 @@ public final class GameWorld {
         checkMission();
     }
 
+    private void updateShieldReward(float dt) {
+        if (!shield) { shieldTime = 0f; return; }
+        shieldTime = Math.min(SHIELD_HOLD, shieldTime + dt);
+        if (shieldTime >= SHIELD_HOLD && lives < MAX_LIVES) {
+            lives++;
+            shieldTime = 0f; // kalkan durur; bir dakika daha korunursa yeni hak
+            if (events != null) events.onEvent(GameEvents.EXTRA_HIT, px, py);
+        }
+    }
+
+    /** Sonsuz modda yeni haritaya geçiş: renkler, engel karışımı ve harita özellikleri (rüzgâr, buz, karanlık...). */
+    void applyTheme(MapTheme m) {
+        theme = m;
+        DifficultyProfile p = profile;
+        p.weights = m.weights;
+        p.wind = m.has(MapTheme.F_WIND) ? 110f : 0f;
+        if (p.wind == 0f) windX = 0f;
+        boolean ice = m.has(MapTheme.F_ICE);
+        if (ice && p.iceGrip <= 0f) { ivx = pvx; ivy = pvy; }
+        p.iceGrip = ice ? 4f : 0f;
+        narrowTarget = m.has(MapTheme.F_NARROW) ? 60f : 0f;
+        p.meteorInterval = m.has(MapTheme.F_STORM) ? 3.4f : 0f;
+        nextMeteorAt = p.meteorInterval > 0f ? time + 3f : Float.MAX_VALUE;
+        p.scrollMul = m.has(MapTheme.F_RUSH) ? 1.06f : 1f;
+        shadowScale = m.has(MapTheme.F_FAST_SHADOWS) ? 0.9f : 1f;
+        invuln = Math.max(invuln, 1.5f); // geçişte adil bir nefes
+        if (events != null) events.onEvent(GameEvents.THEME, px, py);
+    }
+
+    /** Gölge avı: gölgeler FEAST_TIME boyunca zararsızdır, dokununca yenir. */
+    void startFeast() {
+        feastTimer = FEAST_TIME;
+        feastEaten = 0;
+        if (events != null) events.onEvent(GameEvents.FEAST_START, px, py);
+    }
+
+    private void updateFeast(float dt) {
+        if (feastTimer <= 0f) return;
+        feastTimer -= slowTimer > 0f ? dt / SLOW_SCALE : dt; // Yavaş Zaman'da da gerçek 5 sn
+        if (feastTimer <= 0f) {
+            feastTimer = 0f;
+            shadowGrace = Math.max(shadowGrace, 1.2f); // yenmeyenler normale dönerken anında yakalamasın
+            nextRespawnAt = time + RESPAWN_FIRST;
+            if (events != null) events.onEvent(GameEvents.FEAST_END, px, py);
+        }
+    }
+
+    private void eatShadow(int i) {
+        Shadow s = shadows.get(i);
+        if (respawnCount < respawn.length) respawn[respawnCount++] = s.base;
+        feastEaten++;
+        shadowsEaten++;
+        bonus += FEAST_POINTS * feastEaten;
+        float x = s.x, y = s.y;
+        shadows.free(i);
+        if (events != null) events.onEvent(GameEvents.SHADOW_EATEN, x, y);
+    }
+
+    /** Test/çekim: oyunu verilen aşamanın başına taşır (yalnızca debug build kullanır). */
+    public void debugSkipToStage(int target) {
+        if (target <= stage) return;
+        time = (target - 1) * STAGE_SECONDS - 0.5f;
+        recorder.clear();
+        recorder.record(time, px, py);
+        nextObstacleAt = nextDiamondAt = nextPowerupAt = nextStarAt = time + 1f;
+        stage = target - 1;
+        applyTheme(Maps.ALL[(stage / THEME_EVERY) % Maps.ALL.length]);
+    }
+
     private void updateShadowSpawns() {
+        if (feastTimer > 0f) return;
+        if (respawnCount > 0 && time >= nextRespawnAt) {
+            if (addShadow(respawn[0])) {
+                respawnCount--;
+                System.arraycopy(respawn, 1, respawn, 0, respawnCount);
+            }
+            nextRespawnAt = time + RESPAWN_GAP;
+            return;
+        }
         DifficultyProfile p = profile;
         if (nextShadow >= p.shadowSpawnTimes.length || nextShadow >= p.maxShadows) return;
         float at = p.shadowSpawnTimes[nextShadow];
@@ -279,7 +395,8 @@ public final class GameWorld {
         Shadow s = shadows.obtain();
         if (s == null) return false;
         s.set(delay, time);
-        recorder.sample(time - delay, tmp);
+        s.delay = delay * shadowScale;
+        recorder.sample(time - s.delay, tmp);
         s.x = tmp[0];
         s.y = tmp[1];
         if (events != null) events.onEvent(GameEvents.SHADOW_SPAWN, s.x, s.y);
@@ -289,11 +406,22 @@ public final class GameWorld {
     private void updateShadows(float dt) {
         float hitR = PLAYER_R * HIT_SCALE * 2f;
         float nearR = PLAYER_R * 2f + NEAR_MISS;
-        for (int i = 0; i < shadows.size(); i++) {
+        float eatR = PLAYER_R * 2.3f;
+        for (int i = shadows.size() - 1; i >= 0; i--) {
             Shadow s = shadows.get(i);
+            float want = s.base * shadowScale;
+            if (s.delay != want) { // harita değişince gölge yavaşça yaklaşır/uzaklaşır (sıçramaz)
+                float dd = want - s.delay, mv = 0.1f * dt;
+                s.delay = Math.abs(dd) <= mv ? want : s.delay + Math.signum(dd) * mv;
+            }
             recorder.sample(time - s.delay, tmp);
             s.x = tmp[0];
             s.y = tmp[1];
+            if (feastTimer > 0f) {
+                s.wasClose = false;
+                if (Geometry.dist2(px, py, s.x, s.y) < eatR * eatR) eatShadow(i);
+                continue;
+            }
             if (s.dodgeCooldown > 0f) s.dodgeCooldown -= dt;
             if (!s.isSolid(time)) continue;
             float d2 = Geometry.dist2(px, py, s.x, s.y);

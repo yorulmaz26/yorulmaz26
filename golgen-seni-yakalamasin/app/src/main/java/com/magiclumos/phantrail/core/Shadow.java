@@ -5,7 +5,8 @@ package com.magiclumos.phantrail.core;
  * Konumu her zaman kayıttan (MotionRecorder) okunur; kendi fiziği yoktur.
  */
 public final class Shadow {
-    public float delay;        // saniye
+    public float delay;        // saniye (o anki)
+    public float base;         // saniye (haritadan bağımsız asıl gecikme)
     public float spawnTime;    // oyun zamanı
     public float x, y;
     public float dodgeCooldown;
@@ -15,7 +16,7 @@ public final class Shadow {
     public static final float GRACE = 1.0f;
 
     public void set(float delay, float spawnTime) {
-        this.delay = delay;
+        this.delay = this.base = delay;
         this.spawnTime = spawnTime;
         this.dodgeCooldown = 0f;
         this.wasClose = false;

@@ -3,8 +3,8 @@ package com.magiclumos.phantrail.core;
 import java.util.Random;
 
 /**
- * Programatik ses üretimi: tüm ses efektleri ve arka plan müziği kodla sentezlenir
- * (lisans gerektiren harici ses dosyası yoktur). 16 bit mono PCM + WAV başlığı.
+ * Programatik ses üretimi: tüm ses efektleri kodla sentezlenir
+ * (lisans gerektiren harici ses dosyası yoktur; müzik: {@link MusicEngine}). 16 bit mono PCM + WAV başlığı.
  */
 public final class Synth {
     private Synth() {}
@@ -13,7 +13,10 @@ public final class Synth {
     public static final int MUSIC_RATE = 22050;
 
     public static final int TAP = 0, DIAMOND = 1, HIT = 2, SHADOW = 3, DODGE = 4, GAME_OVER = 5, SUCCESS = 6, PURCHASE = 7;
-    public static final int SFX_COUNT = 8;
+    /** Oyun içi olayların kendine özgü sesleri (tınıları birbirinden bilerek uzak seçildi). */
+    public static final int STAR = 8, SHIELD_UP = 9, SLOW_ON = 10, MAGNET_ON = 11, SHIELD_BREAK = 12, THEME = 13,
+            EXTRA_HIT = 14, FEAST_START = 15, SHADOW_EATEN = 16, FEAST_END = 17, COMBO = 18, STAGE_TWO = 19;
+    public static final int SFX_COUNT = 20;
 
     private static float freq(int midi) {
         return (float) (440.0 * Math.pow(2.0, (midi - 69) / 12.0));
@@ -50,6 +53,18 @@ public final class Synth {
             case DODGE: dur = 0.3f; break;
             case GAME_OVER: dur = 1.1f; break;
             case SUCCESS: dur = 0.75f; break;
+            case STAR: dur = 0.14f; break;
+            case SHIELD_UP: dur = 0.6f; break;
+            case SLOW_ON: dur = 0.8f; break;
+            case MAGNET_ON: dur = 0.5f; break;
+            case SHIELD_BREAK: dur = 0.55f; break;
+            case THEME: dur = 1.4f; break;
+            case EXTRA_HIT: dur = 0.9f; break;
+            case FEAST_START: dur = 0.9f; break;
+            case SHADOW_EATEN: dur = 0.26f; break;
+            case FEAST_END: dur = 0.7f; break;
+            case COMBO: dur = 0.18f; break;
+            case STAGE_TWO: dur = 1.0f; break;
             default: dur = 0.4f; break;
         }
         int n = (int) (dur * rate);
@@ -112,6 +127,86 @@ public final class Synth {
                     v = (tri(ph) * 0.5f + sq(ph, 0.25) * 0.15f) * e;
                     break;
                 }
+                case STAR: { // kısa, tahta gibi "tık"
+                    ph += freq(100) / rate;
+                    ph2 += freq(100) * 2.76 / rate;
+                    v = ((float) Math.sin(ph * 2 * Math.PI) * 0.6f + (float) Math.sin(ph2 * 2 * Math.PI) * 0.35f) * (float) Math.exp(-k * 7f);
+                    break;
+                }
+                case SHIELD_UP: { // yükselen sıcak akor
+                    ph += freq(60) * (1f + 0.5f * k) / rate;
+                    ph2 += freq(67) * (1f + 0.5f * k) / rate;
+                    v = (tri(ph) + tri(ph2)) * 0.4f * (float) Math.sin(Math.PI * Math.min(1f, k * 1.02f));
+                    break;
+                }
+                case SLOW_ON: { // zamanın bükülmesi: titreyerek alçalan sinüs
+                    ph += (520.0 * Math.pow(0.22, k)) * (1.0 + 0.06 * Math.sin(t * 38f)) / rate;
+                    v = (float) Math.sin(ph * 2 * Math.PI) * 0.7f * (1f - k * k);
+                    break;
+                }
+                case MAGNET_ON: { // elektrikli vızıltı
+                    ph += (95.0 + 140.0 * k) / rate;
+                    ph2 += 24.0 / rate;
+                    v = sq(ph, 0.12) * (0.35f + 0.25f * sq(ph2, 0.5)) * (1f - k);
+                    break;
+                }
+                case SHIELD_BREAK: { // cam kırılması: tiz gürültü + uyumsuz kısmi tonlar
+                    float noise = rnd.nextFloat() * 2f - 1f;
+                    lp += (noise - lp) * 0.35f;
+                    ph += 3170.0 / rate;
+                    ph2 += 4630.0 / rate;
+                    v = ((noise - lp) * 0.55f + (float) Math.sin(ph * 2 * Math.PI) * 0.22f + (float) Math.sin(ph2 * 2 * Math.PI) * 0.18f)
+                            * (float) Math.exp(-k * 5f);
+                    break;
+                }
+                case THEME: { // geçit: süpüren rüzgâr + açılan beşli
+                    float noise = rnd.nextFloat() * 2f - 1f;
+                    lp += (noise - lp) * (0.02f + 0.3f * k * k);
+                    ph += freq(48) * (k < 0.55f ? 1f : 2f) / rate;
+                    ph2 += freq(55) * (k < 0.55f ? 1f : 2f) / rate;
+                    float chord = (tri(ph) + tri(ph2)) * 0.3f * (k < 0.55f ? k / 0.55f : (1f - k) / 0.45f);
+                    v = lp * 0.9f * (float) Math.sin(Math.PI * k) + chord;
+                    break;
+                }
+                case EXTRA_HIT: { // ödül: hızlı majör tırmanış
+                    int[] notes = {67, 72, 76, 79, 84, 88};
+                    int step = Math.min(5, (int) (t / 0.075f));
+                    ph += freq(notes[step]) / rate;
+                    float local = t - step * 0.075f;
+                    v = sq(ph, 0.5) * 0.3f * (step < 5 ? 1f - local * 5f : (float) Math.exp(-local * 6f));
+                    break;
+                }
+                case FEAST_START: { // siren: iki kez yükselen testere
+                    float u = (k * 2f) % 1f;
+                    ph += (260.0 + 620.0 * u) / rate;
+                    double sp = ph - Math.floor(ph);
+                    v = (float) (2 * sp - 1) * 0.42f * Math.min(1f, (1f - k) * 6f);
+                    break;
+                }
+                case SHADOW_EATEN: { // "hap": ağız gibi açılıp kapanan kare dalga
+                    float u = k < 0.5f ? k * 2f : (k - 0.5f) * 2f;
+                    ph += (k < 0.5f ? 180.0 + 760.0 * u : 940.0 - 560.0 * u) / rate;
+                    v = sq(ph, 0.35) * 0.45f * (float) Math.sin(Math.PI * u);
+                    break;
+                }
+                case FEAST_END: { // büyünün sönmesi: basamak basamak alçalan FM
+                    int step = (int) (t / 0.14f);
+                    ph += freq(64 - step * 5) / rate;
+                    ph2 += freq(64 - step * 5) * 1.41 / rate;
+                    v = (float) Math.sin(ph * 2 * Math.PI + 2.5 * Math.sin(ph2 * 2 * Math.PI)) * 0.5f * (1f - k);
+                    break;
+                }
+                case COMBO: { // iki hızlı parlak nota
+                    ph += freq(k < 0.4f ? 91 : 98) / rate;
+                    v = tri(ph) * 0.5f * (1f - k);
+                    break;
+                }
+                case STAGE_TWO: { // gong
+                    ph += 98.0 / rate;
+                    ph2 += 98.0 * 2.41 / rate;
+                    v = ((float) Math.sin(ph * 2 * Math.PI) * 0.6f + (float) Math.sin(ph2 * 2 * Math.PI + Math.sin(ph * 4)) * 0.35f) * (float) Math.exp(-k * 3.2f);
+                    break;
+                }
                 default: { // PURCHASE
                     ph += (freq(79) + 400f * k) / rate;
                     v = (float) Math.sin(ph * 2 * Math.PI) * 0.6f * env(t, 0.005f, 0.08f, 0.5f, 0.2f, 0.2f);
@@ -127,60 +222,6 @@ public final class Synth {
         if (v > 1f) v = 1f;
         if (v < -1f) v = -1f;
         return (short) (v * 32767f);
-    }
-
-    /**
-     * 16 ölçülük (Am - F - C - G) synthwave döngüsü, 96 BPM.
-     * Bas, yumuşak pad ve arpej katmanlarından oluşur; sorunsuz döngü için sonu başa bağlanır.
-     */
-    public static short[] music() {
-        int rate = MUSIC_RATE;
-        float bpm = 96f;
-        float beat = 60f / bpm;
-        int bars = 8;
-        float dur = bars * 4 * beat;
-        int n = (int) (dur * rate);
-        short[] out = new short[n];
-        int[][] chords = {{57, 60, 64}, {53, 57, 60}, {48, 52, 55}, {55, 59, 62}};
-        int[] bass = {45, 41, 36, 43};
-        double[] padPh = new double[3];
-        double bassPh = 0, arpPh = 0;
-        Random noise = new Random(99);
-        float lp = 0f;
-        for (int i = 0; i < n; i++) {
-            float t = i / (float) rate;
-            int bar = (int) (t / (4 * beat));
-            int chord = (bar / 2) % 4;
-            float inBeat = (t % beat) / beat;
-            // Pad
-            float pad = 0f;
-            for (int c = 0; c < 3; c++) {
-                padPh[c] += freq(chords[chord][c] + 12) / rate;
-                pad += tri(padPh[c]);
-            }
-            pad *= 0.06f;
-            // Bas: sekizlik nabız
-            bassPh += freq(bass[chord]) / rate;
-            float eighth = (t % (beat / 2)) / (beat / 2);
-            float bassEnv = (float) Math.exp(-eighth * 4.0);
-            float b = sq(bassPh, 0.5) * 0.12f * bassEnv;
-            lp += (b - lp) * 0.08f;
-            // Arpej: onaltılık
-            float sixteenth = beat / 4f;
-            int stepIdx = (int) (t / sixteenth);
-            int note = chords[chord][stepIdx % 3] + 24 + ((stepIdx / 3) % 2 == 0 ? 0 : 12);
-            arpPh += freq(note) / rate;
-            float local = (t % sixteenth) / sixteenth;
-            float arp = (float) Math.sin(arpPh * 2 * Math.PI) * 0.05f * (float) Math.exp(-local * 3.0);
-            // Hafif tik (hi-hat)
-            float hat = 0f;
-            if (inBeat > 0.5f && inBeat < 0.53f) hat = (noise.nextFloat() * 2f - 1f) * 0.025f;
-            float v = pad + lp * 2.2f + arp + hat;
-            // Döngü kenarlarında tıklamayı önlemek için kısa geçiş
-            float edge = Math.min(1f, Math.min(t, dur - t) / 0.02f);
-            out[i] = toShort(v * edge);
-        }
-        return out;
     }
 
     /** PCM verisini WAV (RIFF) baytlarına çevirir. */

@@ -10,6 +10,7 @@ import com.magiclumos.phantrail.core.GameWorld;
 import com.magiclumos.phantrail.core.L10n;
 import com.magiclumos.phantrail.core.MissionDef;
 import com.magiclumos.phantrail.core.Missions;
+import com.magiclumos.phantrail.core.MusicEngine;
 import com.magiclumos.phantrail.core.PowerUp;
 import com.magiclumos.phantrail.core.Progress;
 import com.magiclumos.phantrail.core.RunResult;
@@ -42,6 +43,8 @@ public final class PlayScreen extends Screen implements GameEvents {
     private float shake, flash;
     private float worldH;
     private float stageBanner;
+    private String bannerTitle = "", bannerSub = "", feastText = "";
+    private int bannerColor = Theme.TEAL;
     private String stageText = "";
     private int lastStage = -1, lastMult = -1;
     private String multText = "";
@@ -56,6 +59,12 @@ public final class PlayScreen extends Screen implements GameEvents {
     public Pilot debugPilot;
     public void debugBegin() { if (phase == READY) phase = PLAYING; }
     public GameWorld debugWorld() { return world; }
+    /** Yalnızca debug: sonsuz modu verilen aşamadan, zararsız olarak başlatır (UI testi). */
+    public void debugStage(int stage) {
+        world.shadowsHarmless = world.obstaclesHarmless = true;
+        world.debugSkipToStage(stage);
+        debugBegin();
+    }
     /** Oyuncunun ekran koordinatı (çekimde dokunma işareti için). */
     public boolean debugPlayerScreenPos(float[] out) {
         if (phase != PLAYING) return false;
@@ -76,7 +85,7 @@ public final class PlayScreen extends Screen implements GameEvents {
     private int hudVer = Integer.MIN_VALUE;
 
     // Yerelleştirilmiş metin önbelleği (onLocalize'da ve bölüm değişince yenilenir)
-    private String readyHint = "", readySub = "", pausedTitle = "", stageSub = "", levelBannerTitle = "", levelBannerSub = "";
+    private String readyHint = "", readySub = "", pausedTitle = "", levelBannerTitle = "", levelBannerSub = "";
     private String endWin = "", endCaught = "", endObstacle = "";
     private String pauseInfo = "";
     private int pauseInfoScore = -1, pauseInfoSec = -1, pauseInfoVer = Integer.MIN_VALUE;
@@ -125,7 +134,7 @@ public final class PlayScreen extends Screen implements GameEvents {
     protected void onLocalize() {
         readyHint = L10n.t("play.ready.hint");
         pausedTitle = L10n.t("play.pause.title");
-        stageSub = L10n.t("play.banner.stage_sub");
+        feastText = L10n.t("play.banner.feast");
         levelBannerTitle = L10n.t("play.banner.level_stage");
         levelBannerSub = L10n.p("play.banner.level_stage_sub", MissionDef.STARS_PER_STAGE);
         endWin = L10n.t("play.end.level_complete");
@@ -184,6 +193,7 @@ public final class PlayScreen extends Screen implements GameEvents {
         lastScore = lastSec = lastDiamonds = lastProg = -1;
         lastStage = lastMult = -1;
         stageBanner = 0f;
+        world.shadowsHarmless = world.obstaclesHarmless = false;
         dark = mission != null && mission.has(com.magiclumos.phantrail.core.MapTheme.F_DARK);
         renderer.setTheme(mission != null ? mission.map : com.magiclumos.phantrail.core.Maps.ENDLESS);
         lastLevelStage = -1;
@@ -203,6 +213,23 @@ public final class PlayScreen extends Screen implements GameEvents {
         soundBtn.style = g.progress.sound ? Button.ICON : Button.GHOST;
         musicBtn.style = g.progress.music ? Button.ICON : Button.GHOST;
         vibBtn.style = g.progress.vibration ? Button.ICON : Button.GHOST;
+    }
+
+    @Override
+    public void exit() {
+        super.exit();
+        g.sound.setMusic(MusicEngine.MENU, 0);
+    }
+
+    /** Müzik haritaya göre değişir, gölge çoğaldıkça katmanlanıp hızlanır; av sırasında av müziği çalar. */
+    private void updateMusic() {
+        int song = world.feastTimer > 0f ? MusicEngine.HUNT : MusicEngine.songFor(world.theme);
+        int level = 0;
+        if (phase == PLAYING) {
+            if (world.feastTimer > 0f) level = MusicEngine.MAX_INTENSITY;
+            else level = mission != null ? world.shadows.size() * 2 : world.shadows.size();
+        }
+        g.sound.setMusic(song, Math.min(MusicEngine.MAX_INTENSITY, level));
     }
 
     private void pause() {
@@ -297,6 +324,7 @@ public final class PlayScreen extends Screen implements GameEvents {
         if (levelBanner > 0f && phase != PAUSED) levelBanner -= dt;
         if (phase == ENDING && phaseTime > 1.15f) finishRun();
         refreshHud();
+        if (g.current() == this) updateMusic();
     }
 
     private void finishRun() {
@@ -372,36 +400,67 @@ public final class PlayScreen extends Screen implements GameEvents {
                 flash = 0.8f;
                 break;
             case POWERUP:
-                g.sound.play(Synth.PURCHASE);
+                g.sound.play(world.lastPowerup == PowerUp.SHIELD ? Synth.SHIELD_UP : (world.lastPowerup == PowerUp.SLOW ? Synth.SLOW_ON : Synth.MAGNET_ON));
                 g.haptics.light();
                 renderer.particles.burst(x, y, 18, com.magiclumos.phantrail.ui.WorldRenderer.powerupColor(world.lastPowerup), 420f, 7f, 0.7f);
                 popups.add(L10n.f("hud.popup.powerup", PowerUp.name(world.lastPowerup)), x, y - 50f, com.magiclumos.phantrail.ui.WorldRenderer.powerupColor(world.lastPowerup));
                 break;
             case SHIELD_BREAK:
-                g.sound.play(Synth.HIT, 0.8f, 1.3f);
+                g.sound.play(Synth.SHIELD_BREAK);
                 g.haptics.medium();
                 renderer.particles.burst(x, y, 26, Theme.TEAL, 650f, 7f, 0.7f);
                 popups.add(L10n.t("hud.popup.shield_break"), x, y - 70f, Theme.TEAL);
                 shake = 0.6f;
                 break;
             case STAGE:
-                if (mission == null) {
-                    g.sound.play(Synth.SUCCESS, 0.5f, 1.2f);
-                    stageBanner = 1.8f;
-                }
+                break; // aşama sayacı HUD'da artar; duyuru yalnız harita değişince
+            case THEME: {
+                com.magiclumos.phantrail.core.MapTheme m = world.theme;
+                renderer.setTheme(m);
+                dark = m.has(com.magiclumos.phantrail.core.MapTheme.F_DARK);
+                g.sound.play(Synth.THEME);
+                g.haptics.medium();
+                flash = 0.6f;
+                showBanner(L10n.f("hud.stage", world.stage) + " · " + m.name(), m.featuresText(), m.accent);
+                android.util.Log.i("GolgenUI", "olay=tema asama=" + world.stage + " harita=" + m.id);
+                break;
+            }
+            case EXTRA_HIT:
+                g.sound.play(Synth.EXTRA_HIT);
+                g.haptics.medium();
+                renderer.particles.burst(x, y, 30, Theme.TEAL, 600f, 8f, 0.9f);
+                popups.add(L10n.t("hud.popup.extra_hit"), x, y - 80f, Theme.TEAL);
+                break;
+            case FEAST_START:
+                g.sound.play(Synth.FEAST_START);
+                g.haptics.heavy();
+                flash = 0.7f;
+                showBanner(L10n.t("play.banner.feast"), L10n.t("play.banner.feast_sub"), Theme.GOLD);
+                android.util.Log.i("GolgenUI", "olay=av asama=" + world.stage + " golge=" + world.shadows.size());
+                break;
+            case SHADOW_EATEN:
+                g.sound.play(Synth.SHADOW_EATEN, 1f, 0.9f + 0.12f * world.feastEaten);
+                g.haptics.medium();
+                renderer.particles.burst(x, y, 34, 0xFF2F6BFF, 700f, 9f, 0.8f);
+                popups.add("+" + GameWorld.FEAST_POINTS * world.feastEaten, x, y - 60f, Theme.GOLD);
+                shake = 0.4f;
+                break;
+            case FEAST_END:
+                g.sound.play(Synth.FEAST_END);
+                android.util.Log.i("GolgenUI", "olay=av_bitti yenen=" + world.feastEaten + " kalan=" + world.shadows.size());
                 break;
             case STAR:
-                g.sound.play(Synth.DIAMOND, 0.7f, 1.25f);
+                g.sound.play(Synth.STAR, 0.8f, 1f + 0.03f * Math.min(8, world.combo % 9));
                 renderer.particles.burst(x, y, 10, Theme.GOLD, 380f, 6f, 0.5f);
                 break;
             case LEVEL_STAGE:
-                g.sound.play(Synth.SHADOW, 1f, 0.8f);
-                g.sound.play(Synth.SUCCESS, 0.7f, 1f);
+                g.sound.play(Synth.STAGE_TWO);
                 g.haptics.medium();
                 levelBanner = 2.4f;
                 flash = 0.3f;
                 break;
             case COMBO:
+                g.sound.play(Synth.COMBO, 0.7f, 1f + 0.08f * world.multiplier());
                 g.haptics.light();
                 popups.add(L10n.f("hud.popup.combo", world.multiplier()), x, y - 95f, Theme.GOLD);
                 break;
@@ -468,12 +527,12 @@ public final class PlayScreen extends Screen implements GameEvents {
         }
         // Etkin güçlendirmeler
         float ex = w - safeR - 80f * u, ey = pauseBtn.rect.bottom + 120f * u;
-        if (world.shield) { drawEffect(c, ex, ey, Icons.SHIELD, Theme.TEAL, 1f); ey += 84f * u; }
+        if (world.shield) { drawEffect(c, ex, ey, Icons.SHIELD, Theme.TEAL, world.lives >= GameWorld.MAX_LIVES ? 1f : world.shieldTime / GameWorld.SHIELD_HOLD); ey += 84f * u; }
         if (world.slowTimer > 0f) { drawEffect(c, ex, ey, Icons.CLOCK, Theme.PURPLE_LIGHT, world.slowTimer / GameWorld.SLOW_TIME); ey += 84f * u; }
         if (world.magnetTimer > 0f) { drawEffect(c, ex, ey, Icons.MAGNET, Theme.GOLD, world.magnetTimer / GameWorld.MAGNET_TIME); }
         // Sol: canlar + elmaslar
         float lx = safeL + 44f * u;
-        for (int i = 0; i < world.profile().lives; i++) {
+        for (int i = 0, n = Math.max(world.profile().lives, world.lives); i < n; i++) {
             boolean full = i < world.lives;
             // Dayanıklılık (bölüm içi darbe hakkı) — bölüm canlarıyla karışmasın diye kalkan simgesi
             Icons.draw(c, Icons.SHIELD, lx + 30f * u + i * 56f * u, top + 40f * u, 24f * u, full ? Theme.TEAL : Theme.alpha(Theme.LINE, 0.9f));
@@ -500,6 +559,13 @@ public final class PlayScreen extends Screen implements GameEvents {
             Icons.draw(c, Icons.STAR, cx - 40f * u, barT + 52f * u, 16f * u, Theme.GOLD);
             Ui.text(c, progText, cx - 16f * u, barT + 62f * u, 30f * u, Theme.WHITE, Paint.Align.LEFT, Ui.NUMBERS);
         }
+        // Gölge avı: kalan süre çubuğu
+        if (world.feastTimer > 0f) {
+            float bw = Math.min(w - 260f * u, 560f * u), by = top + 196f * u, k = world.feastTimer / GameWorld.FEAST_TIME;
+            Ui.textFit(c, feastText, cx, by, 34f * u, w - 2f * Math.max(safeL, safeR) - 240f * u, Theme.GOLD, Paint.Align.CENTER, Ui.BOLD);
+            Ui.panel(c, cx - bw / 2f, by + 18f * u, cx + bw / 2f, by + 36f * u, 9f * u, Theme.alpha(Theme.PANEL, 0.9f), Theme.LINE, 2f * u);
+            Ui.panel(c, cx - bw / 2f, by + 18f * u, cx - bw / 2f + bw * k, by + 36f * u, 9f * u, Theme.GOLD, 0, 0);
+        }
         // Gölge sayısı
         int sh = world.shadows.size();
         if (sh > 0) {
@@ -524,13 +590,22 @@ public final class PlayScreen extends Screen implements GameEvents {
         Icons.draw(c, icon, x, y, 16f * u, color);
     }
 
+    private void showBanner(String title, String sub, int color) {
+        bannerTitle = title;
+        bannerSub = sub;
+        bannerColor = color;
+        stageBanner = BANNER_TIME;
+    }
+
+    private static final float BANNER_TIME = 2.2f;
+
     private void drawStageBanner(Canvas c) {
-        float t = stageBanner / 1.8f;
+        float t = stageBanner / BANNER_TIME;
         float a = t > 0.8f ? (1f - t) / 0.2f : Math.min(1f, t / 0.3f);
         float cy = h * 0.42f;
-        Ui.glow(c, w / 2f, cy - 20f * u, 420f * u, Theme.TEAL, 0.3f * a);
-        Ui.textFit(c, stageText, w / 2f, cy, 84f * u, w - 100f * u, Theme.alpha(Theme.WHITE, a), Paint.Align.CENTER, Ui.DISPLAY);
-        Ui.textFit(c, stageSub, w / 2f, cy + 60f * u, 34f * u, w - 100f * u, Theme.alpha(Theme.TEAL, a), Paint.Align.CENTER, Ui.MEDIUM);
+        Ui.glow(c, w / 2f, cy - 20f * u, 420f * u, bannerColor, 0.3f * a);
+        Ui.textFit(c, bannerTitle, w / 2f, cy, 84f * u, w - 100f * u, Theme.alpha(Theme.WHITE, a), Paint.Align.CENTER, Ui.DISPLAY);
+        Ui.textFit(c, bannerSub, w / 2f, cy + 60f * u, 34f * u, w - 100f * u, Theme.alpha(bannerColor, a), Paint.Align.CENTER, Ui.MEDIUM);
     }
 
     private void drawLevelBanner(Canvas c) {

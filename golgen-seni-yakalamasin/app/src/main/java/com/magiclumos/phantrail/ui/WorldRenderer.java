@@ -398,6 +398,11 @@ public final class WorldRenderer {
                 Ui.stroke.setStrokeWidth(4f * s);
                 c.drawCircle(x, y, ringR, Ui.stroke);
             }
+            boolean prey = w.feastTimer > 0f;
+            if (prey) {
+                drawPrey(c, w, skin, sh, x, y, pr);
+                continue;
+            }
             float flicker = m < 1f ? (0.4f + 0.6f * (float) Math.abs(Math.sin(t * 22f))) * m : 1f;
             Ui.glow(c, x, y, pr * 3.6f, Theme.PURPLE, 0.75f * flicker);
             Ui.fill.setShader(null);
@@ -414,6 +419,34 @@ public final class WorldRenderer {
             float ex = dx * pr * 0.22f, ey = dy * pr * 0.22f;
             c.drawCircle(x - pr * 0.3f + ex, y - pr * 0.1f + ey, pr * 0.14f, Ui.fill);
             c.drawCircle(x + pr * 0.3f + ex, y - pr * 0.1f + ey, pr * 0.14f, Ui.fill);
+        }
+    }
+
+    private static final int PREY = 0xFF2F6BFF, PREY_LIGHT = 0xFFBFD4FF;
+
+    /** Gölge avı: gölge maviye döner, titrer ve kaçar gibi bakar; son 1,5 sn beyaz yanıp sönerek uyarır. */
+    private void drawPrey(Canvas c, GameWorld w, SkinDef skin, Shadow sh, float x, float y, float pr) {
+        boolean warn = w.feastTimer < 1.5f && ((int) (w.feastTimer * 8f)) % 2 == 0;
+        int body = warn ? Theme.WHITE : PREY, line = warn ? PREY : PREY_LIGHT;
+        x += (float) Math.sin(t * 40f + sh.base * 9f) * 3f * s;
+        Ui.glow(c, x, y, pr * 4f, PREY, 0.9f);
+        Ui.stroke.setColor(Theme.alpha(PREY_LIGHT, 0.5f));
+        Ui.stroke.setStrokeWidth(3f * s);
+        c.drawCircle(x, y, pr * (1.6f + 0.3f * (float) Math.sin(t * 9f)), Ui.stroke);
+        Ui.fill.setShader(null);
+        Ui.fill.setColor(body);
+        Ui.shape(c, skin.shape, x, y, pr * 1.05f, 0f, Ui.fill);
+        Ui.stroke.setColor(line);
+        Ui.stroke.setStrokeWidth(4f * s);
+        Ui.shape(c, skin.shape, x, y, pr * 1.05f, 0f, Ui.stroke);
+        // Korkmuş yüz: iki göz ve zikzak ağız
+        Ui.fill.setColor(line);
+        c.drawCircle(x - pr * 0.3f, y - pr * 0.2f, pr * 0.13f, Ui.fill);
+        c.drawCircle(x + pr * 0.3f, y - pr * 0.2f, pr * 0.13f, Ui.fill);
+        Ui.stroke.setStrokeWidth(3f * s);
+        for (int k = 0; k < 4; k++) {
+            float a = x + (-0.4f + k * 0.2f) * pr, up = y + 0.22f * pr, dn = y + 0.38f * pr;
+            c.drawLine(a, k % 2 == 0 ? dn : up, a + 0.2f * pr, k % 2 == 0 ? up : dn, Ui.stroke);
         }
     }
 
@@ -437,6 +470,12 @@ public final class WorldRenderer {
         Ui.stroke.setColor(Theme.alpha(skin.glowColor, alpha));
         Ui.stroke.setStrokeWidth(3f * s);
         Ui.shape(c, skin.shape, x, y, pr * 1.12f, rot, Ui.stroke);
+        if (w.feastTimer > 0f) { // avcı: altın halka
+            Ui.glow(c, x, y, pr * 4f, Theme.GOLD, 0.6f);
+            Ui.stroke.setColor(Theme.GOLD);
+            Ui.stroke.setStrokeWidth(5f * s);
+            c.drawCircle(x, y, pr * (1.55f + 0.15f * (float) Math.sin(t * 16f)), Ui.stroke);
+        }
         if (w.shield) {
             float sr = pr * (1.9f + 0.08f * (float) Math.sin(t * 6f));
             Ui.glow(c, x, y, sr * 1.5f, Theme.TEAL, 0.35f);
@@ -463,7 +502,7 @@ public final class WorldRenderer {
         for (int i = 0; i < w.shadows.size(); i++) {
             Shadow sh = w.shadows.get(i);
             float a = 0.5f + 0.5f * (float) Math.abs(Math.sin(t * 4f + i));
-            Ui.fill.setColor(Theme.alpha(Theme.PURPLE_LIGHT, a));
+            Ui.fill.setColor(Theme.alpha(w.feastTimer > 0f ? PREY_LIGHT : Theme.PURPLE_LIGHT, a));
             c.drawCircle(sh.x * s - pr * 0.3f, sh.y * s - pr * 0.1f, pr * 0.14f, Ui.fill);
             c.drawCircle(sh.x * s + pr * 0.3f, sh.y * s - pr * 0.1f, pr * 0.14f, Ui.fill);
         }

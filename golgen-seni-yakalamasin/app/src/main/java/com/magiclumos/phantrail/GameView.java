@@ -480,7 +480,12 @@ public final class GameView extends View implements Choreographer.FrameCallback,
         progress.tutorialDone = true;
         switch (e) {
             case "menu": go(menu); break;
-            case "oyun": startEndless(); break;
+            case "oyun":
+                if (intent.hasExtra("asama")) {  // test: sonsuz modu verilen aşamadan başlat
+                    debugStartEndless();
+                    play.debugStage(intent.getIntExtra("asama", 10));
+                } else startEndless();
+                break;
             case "karakter": go(skins); break;
             case "gorevler": missions.showTab(MissionsScreen.TAB_LEVELS); go(missions); break;
             case "gunluk": missions.showTab(MissionsScreen.TAB_DAILY); go(missions); break;

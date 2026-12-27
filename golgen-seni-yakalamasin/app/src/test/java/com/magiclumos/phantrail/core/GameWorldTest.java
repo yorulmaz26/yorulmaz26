@@ -169,11 +169,14 @@ public class GameWorldTest {
         w.obstaclesHarmless = true;
         float lastGap = -1;
         int walls = 0;
-        java.util.IdentityHashMap<Obstacle, Float> seen = new java.util.IdentityHashMap<>();
+        java.util.IdentityHashMap<Obstacle, Float> seen = new java.util.IdentityHashMap<>(), zig = new java.util.IdentityHashMap<>();
         for (int f = 0; f < 60 * 300; f++) {
             w.update(1f / 60f);
             for (int i = 0; i < w.obstacles.size(); i++) {
                 Obstacle o = w.obstacles.get(i);
+                // Sonraki haritalarda araya giren zikzak da erişim zincirinin halkasıdır (doğduğu andaki boşluk)
+                if (o.type == Obstacle.ZIGZAG && o.y < 0 && zig.put(o, o.y) == null) lastGap = o.gapX;
+                if (o.type == Obstacle.ZIGZAG && o.y > 0) zig.remove(o);
                 Float prev = o.type == Obstacle.WALL && o.y < 0 ? seen.put(o, o.gapX) : Float.valueOf(o.gapX);
                 if (o.type == Obstacle.WALL && o.y < 0 && (prev == null || prev != o.gapX)) {
                     assertTrue(o.gapW >= 4 * GameWorld.PLAYER_R * 1.9f);

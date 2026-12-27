@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 /** GameWorld durumunu başka bir GameWorld örneğine (ileri tahmin için) birebir kopyalar. Oyun koduna dokunmaz. */
 final class WorldCopier {
     private static final Field[] SCALARS;
-    private static final Field RNG, REC_T, REC_X, REC_Y, REC_HEAD, REC_COUNT, POOL_ITEMS, POOL_ACTIVE, RAND_SEED;
+    private static final Field RNG, REC_T, REC_X, REC_Y, REC_HEAD, REC_COUNT, POOL_ITEMS, POOL_ACTIVE, RAND_SEED, RESPAWN;
 
     static {
         try {
@@ -22,6 +22,7 @@ final class WorldCopier {
                 fs.add(f);
             }
             SCALARS = fs.toArray(new Field[0]);
+            RESPAWN = acc(GameWorld.class, "respawn");
             RNG = acc(GameWorld.class, "rng");
             REC_T = acc(MotionRecorder.class, "times");
             REC_X = acc(MotionRecorder.class, "xs");
@@ -52,10 +53,13 @@ final class WorldCopier {
                 else if (t == int.class) f.setInt(d, f.getInt(s));
                 else if (t == boolean.class) f.setBoolean(d, f.getBoolean(s));
                 else if (t == long.class) f.setLong(d, f.getLong(s));
+                else if (t == DifficultyProfile.class) f.set(d, ((DifficultyProfile) f.get(s)).copy()); // sonsuz mod profili oyunda değiştirir
                 else f.set(d, f.get(s));
             }
             // Bot için: gelecekteki rastgele doğumlar tahmin dışıdır; tohum kopyalanamıyorsa simülasyon kendi rastgeleliğiyle ilerler
             if (RAND_SEED != null) ((AtomicLong) RAND_SEED.get(RNG.get(d))).set(((AtomicLong) RAND_SEED.get(RNG.get(s))).get());
+            float[] rq = (float[]) RESPAWN.get(s);
+            System.arraycopy(rq, 0, (float[]) RESPAWN.get(d), 0, rq.length);
             MotionRecorder rs = s.recorder, rd = d.recorder;
             int cnt = REC_COUNT.getInt(rs);
             System.arraycopy((float[]) REC_T.get(rs), 0, (float[]) REC_T.get(rd), 0, rs.capacity());
@@ -101,7 +105,7 @@ final class WorldCopier {
         int n = s.size();
         for (int i = 0; i < n; i++) {
             Shadow x = (Shadow) a[i], y = (Shadow) b[i];
-            y.delay = x.delay; y.spawnTime = x.spawnTime; y.x = x.x; y.y = x.y; y.dodgeCooldown = x.dodgeCooldown; y.wasClose = x.wasClose;
+            y.delay = x.delay; y.base = x.base; y.spawnTime = x.spawnTime; y.x = x.x; y.y = x.y; y.dodgeCooldown = x.dodgeCooldown; y.wasClose = x.wasClose;
         }
         POOL_ACTIVE.setInt(d, n);
     }

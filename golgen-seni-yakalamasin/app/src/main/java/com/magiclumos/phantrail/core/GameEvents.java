@@ -14,6 +14,11 @@ public interface GameEvents {
     int COMBO = 10;        // çarpan arttı
     int STAR = 11;         // bölüm yıldızı toplandı
     int LEVEL_STAGE = 12;  // bölümde 2. aşamaya geçildi
+    int THEME = 13;        // sonsuz mod: yeni harita (GameWorld.theme)
+    int EXTRA_HIT = 14;    // kalkan 1 dk korundu: +1 çarpma hakkı
+    int FEAST_START = 15;  // gölge avı başladı
+    int SHADOW_EATEN = 16; // gölge yendi (GameWorld.feastEaten)
+    int FEAST_END = 17;    // av bitti, gölgeler birer birer döner
 
     void onEvent(int type, float x, float y);
 }

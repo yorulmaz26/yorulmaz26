@@ -98,7 +98,7 @@ public class LongevityTest {
             w.setTarget(500f + (float) Math.cos(circle) * 300f, 1200f + (float) Math.sin(circle) * 300f);
             w.update(1f / 60f);
         }
-        assertEquals(1 + (int) (w.time / 30f), w.stage);
+        assertEquals(1 + (int) (w.time / GameWorld.STAGE_SECONDS), w.stage);
         assertEquals(w.stage - 1, stages[0]);
         DifficultyProfile p = w.profile();
         assertTrue(p.overdrive(200f) > p.overdrive(160f));
