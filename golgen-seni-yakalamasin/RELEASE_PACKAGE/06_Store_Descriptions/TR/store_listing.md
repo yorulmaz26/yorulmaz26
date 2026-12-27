@@ -119,7 +119,7 @@ Kısa ve yoğun oyun seansları seven, refleks ve dikkat isteyen arcade oyunlard
 
 ## İlk sürüm notları (300/500)
 
-Yeni sürüm 1.3.0
+Yeni sürüm 1.3.1
 • Sonsuz Mod'da her 10 aşamada yeni harita, engeller ve müzik.
 • Gölge Avı: her 50 aşamada 5 saniye boyunca gölgeleri ye!
 • Kalkanını 1 dakika koru, +1 çarpma hakkı kazan.

@@ -2,7 +2,7 @@
 
 > **Yürürlük tarihi:** 27 Aralık 2026 (önceki sürüm: 23 Aralık 2026)  
 > **Uygulama:** Gölgen Seni Yakalamasın (geçici İngilizce marka adı: "Phantrail" — marka tescil araştırması devam ediyor)
-> **Paket adı:** com.magiclumos.phantrail — **Sürüm:** 1.3.0
+> **Paket adı:** com.magiclumos.phantrail — **Sürüm:** 1.3.1
 > **Geliştirici:** Magic Lumos Software
 > **İletişim:** magiclumossoftware@gmail.com
 

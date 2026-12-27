@@ -1,6 +1,6 @@
 # FINAL RELEASE REPORT — Magic Lumos Software
 
-> **Güncel ad: Phantrail · paket: `com.magiclumos.phantrail` · sürüm 1.3.0, sürüm kodu 7 (27 Aralık 2026).** Aşağıdaki eski bölümlerde geçen "Doppelglow" önceki addır; bkz. Bölüm 13.
+> **Güncel ad: Phantrail · paket: `com.magiclumos.phantrail` · sürüm 1.3.1, sürüm kodu 8 (27 Aralık 2026).** Aşağıdaki eski bölümlerde geçen "Doppelglow" önceki addır; bkz. Bölüm 13.
 
 **Tarih:** 28 Kasım 2026 · **Sürüm:** 1.1.0 (versionCode 2) · **Paket:** `com.magiclumos.doppelglow` (kod paketi de aynı, 1.2.0)
 **Yedek:** değişikliklerden önceki durum: commit `4fc4b32` ve GitHub yayını `golgen-v1.0.0-b34` (APK + otomatik kaynak arşivi). Yerel etiket: `yedek/global-oncesi`.
@@ -139,3 +139,12 @@ Kod: `app/src/main/java/com/magiclumos/doppelglow/core/GameConfig.java`, `core/L
 | Birim testleri 126/126; uçtan uca test Android 14 ve 16'da 69/69 (CI b56) | TEST EDİLDİ |
 | `01_Game_Build/AAB/Phantrail-1.3.0-upload-signed.aab`, sürüm kodu 7, aynı yükleme anahtarı | TAMAMLANDI |
 | Gerçek telefon, gerçek ödeme, gerçek AdMob reklamı | TEST EDİLMEDİ |
+
+## 15. Güncelleme 1.3.1 ve reklam filmleri (28 Aralık 2026)
+| İş | Durum |
+|---|---|
+| Kalkan 1 dk sonunda +1 çarpma hakkına dönüşür ve kaybolur (hak zaten 5 ise kalkan oyuncuda kalır) | TEST EDİLDİ (birim) |
+| Birim testleri 126/126; uçtan uca test Android 14 ve 16'da 69/69 (CI b58) | TEST EDİLDİ |
+| `01_Game_Build/AAB/Phantrail-1.3.1-upload-signed.aab`, sürüm kodu 8, aynı yükleme anahtarı | TAMAMLANDI |
+| Reklam filmleri: 30 ve 60 sn; İngilizce ve Türkçe; dikey 9:16, yatay 16:9, kare 1:1 (12 video). Magic Lumos ve Phantrail logo animasyonu, gerçek oynanış, özgün müzik, Google Play rozeti | TAMAMLANDI; ses ölçümle denetlendi, kulakla dinlenmedi |
+| Eski 12 tanıtım videosu | Yenileriyle değiştirildi |

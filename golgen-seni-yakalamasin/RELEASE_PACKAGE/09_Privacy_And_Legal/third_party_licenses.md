@@ -1,6 +1,6 @@
 # Third-Party Licenses / Üçüncü Taraf Lisansları
 
-**App:** Gölgen Seni Yakalamasın / Phantrail (provisional) — `com.magiclumos.phantrail` — v1.3.0
+**App:** Gölgen Seni Yakalamasın / Phantrail (provisional) — `com.magiclumos.phantrail` — v1.3.1
 **Developer:** Magic Lumos Software
 
 ## 1. Components shipped in the app

@@ -24,27 +24,29 @@ for lang, folder in [('tr', 'Turkish'), ('en', 'English')]:
 for root, _, files in os.walk(f'{R}/03_Logos'):
     for f in files:
         im = Image.open(os.path.join(root, f)); chk(os.path.relpath(os.path.join(root, f), R), im.size[0] >= 1024, f'{im.size} {im.mode}')
-def video(p, w, h):
+def video(p, w, h, sec):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate:format=duration', '-of', 'json', p], capture_output=True, text=True).stdout
     j = json.loads(out); v = [s for s in j['streams'] if s.get('width')][0]; a = [s for s in j['streams'] if not s.get('width')]
     d = float(j['format']['duration'])
-    ok = v['codec_name'] == 'h264' and (v['width'], v['height']) == (w, h) and a and a[0]['codec_name'] == 'aac' and 29.9 <= d <= 30.1 and v['r_frame_rate'] in ('60/1', '30/1')
+    ok = v['codec_name'] == 'h264' and (v['width'], v['height']) == (w, h) and a and a[0]['codec_name'] == 'aac' and abs(d - sec) <= 0.1 and v['r_frame_rate'] in ('60/1', '30/1')
     chk(os.path.relpath(p, R), ok, f"{v['codec_name']} {v['width']}x{v['height']} {v['r_frame_rate']} {a[0]['codec_name'] if a else '-'} {d:.2f}s")
-for p, w, h in [('Turkish/trailer_tr_vertical.mp4', 1080, 1920), ('English/trailer_en_vertical.mp4', 1080, 1920), ('Horizontal/trailer_tr_horizontal.mp4', 1920, 1080), ('Horizontal/trailer_en_horizontal.mp4', 1920, 1080)] + [('Social_Media/' + f, 1080, 1920) for f in sorted(os.listdir(f'{R}/05_Trailers/Social_Media')) if f.endswith('.mp4')]:
-    video(f'{R}/05_Trailers/{p}', w, h)
-for l in ['tr', 'en']: chk(f'altyazı {l}', os.path.getsize(f'{R}/05_Trailers/Subtitles/trailer_{l}.srt') > 50)
+for lang, folder in [('tr', 'Turkish'), ('en', 'English')]:
+    for sec in (30, 60):
+        for ad, w, h in [('vertical', 1080, 1920), ('horizontal', 1920, 1080), ('square', 1080, 1080)]:
+            video(f'{R}/05_Trailers/{folder}/phantrail_{lang}_{sec}s_{ad}.mp4', w, h, sec)
+        chk(f'altyazı {lang} {sec}', os.path.getsize(f'{R}/05_Trailers/Subtitles/phantrail_{lang}_{sec}s.srt') > 50)
 LIM = {'title': 30, 'shortDescription': 80, 'longDescription': 4000}
 for L in ['TR', 'EN', 'DE', 'IT', 'FR', 'ES']:
     x = json.load(open(f'{R}/06_Store_Descriptions/{L}/store_listing.json'))
     for k, m in LIM.items(): chk(f'{L} {k} <= {m}', len(x[k]) <= m, str(len(x[k])))
 keys = {l: set(json.load(open(f'{A}/{l}.json'))) for l in ['tr', 'en', 'de', 'it', 'fr', 'es']}
 miss = sum(len(keys['tr'] ^ keys[l]) for l in keys); chk('eksik/fazla çeviri anahtarı', miss == 0, f'{len(keys["tr"])} anahtar x 6 dil, fark={miss}')
-for f in ['01_Game_Build/APK/Phantrail-1.3.0-test.apk', '01_Game_Build/AAB/Phantrail-1.3.0-upload-signed.aab', '02_Game_Name_Research/Final_Name.md', '09_Privacy_And_Legal/privacy_policy_tr.md', '09_Privacy_And_Legal/privacy_policy_en.md', '09_Privacy_And_Legal/data_safety_form_draft.md', '10_Release_Checklist/RELEASE_CHECKLIST.md']:
+for f in ['01_Game_Build/APK/Phantrail-1.3.1-test.apk', '01_Game_Build/AAB/Phantrail-1.3.1-upload-signed.aab', '02_Game_Name_Research/Final_Name.md', '09_Privacy_And_Legal/privacy_policy_tr.md', '09_Privacy_And_Legal/privacy_policy_en.md', '09_Privacy_And_Legal/data_safety_form_draft.md', '10_Release_Checklist/RELEASE_CHECKLIST.md']:
     chk('dosya ' + f, os.path.exists(f'{R}/{f}'))
 for z in sorted(os.listdir(f'{R}/ZIP')):
     p = f'{R}/ZIP/{z}'; ok = zipfile.ZipFile(p).testzip() is None and os.path.getsize(p) <= 30 * 1024 * 1024
     chk('ZIP ' + z, ok, f'{os.path.getsize(p)/1048576:.1f} MB')
-apk = zipfile.ZipFile(f'{R}/01_Game_Build/APK/Phantrail-1.3.0-test.apk').namelist()
+apk = zipfile.ZipFile(f'{R}/01_Game_Build/APK/Phantrail-1.3.1-test.apk').namelist()
 chk('APK native kütüphane yok (16 KB kuralı etkilemez)', not any(n.endswith('.so') for n in apk))
 chk('APK 6 dil dosyası', all(f'assets/localization/{l}.json' in apk for l in keys))
 fails = [r for r in res if r[0] != 'GEÇTİ']

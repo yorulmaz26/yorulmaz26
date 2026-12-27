@@ -1,6 +1,6 @@
 # İçerik Derecelendirmesi ve Hedef Kitle
 
-**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.3.0
+**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.3.1
 
 ## 1. IARC anketi — önerilen cevaplar
 

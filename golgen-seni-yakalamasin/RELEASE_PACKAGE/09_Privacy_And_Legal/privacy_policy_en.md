@@ -2,7 +2,7 @@
 
 > **Effective date:** 27 December 2026 (previous version: 23 December 2026)
 > **App:** Gölgen Seni Yakalamasın (provisional English brand: "Phantrail" — trademark clearance pending)
-> **Package name:** com.magiclumos.phantrail — **Version:** 1.3.0
+> **Package name:** com.magiclumos.phantrail — **Version:** 1.3.1
 > **Developer:** Magic Lumos Software
 > **Contact:** magiclumossoftware@gmail.com
 

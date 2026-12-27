@@ -103,7 +103,7 @@ Spielerinnen und Spieler ab 13 Jahren (Empfehlung), die schnelle Arcade- und Rea
 
 ## İlk sürüm notları (362/500)
 
-Neu in 1.3.0
+Neu in 1.3.1
 • Endlos-Modus: alle 10 Etappen neue Karte, Hindernisse und Musik.
 • Schattenjagd: Alle 50 Etappen frisst du 5 Sekunden lang die Schatten!
 • Behalte deinen Schild 1 Minute und erhalte einen Extratreffer.

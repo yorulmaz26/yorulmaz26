@@ -110,7 +110,7 @@ Giocatori dai 13 anni in su che amano i giochi arcade e casual basati sui rifles
 
 ## İlk sürüm notları (339/500)
 
-Novità della 1.3.0
+Novità della 1.3.1
 • Modalità Infinita: ogni 10 fasi nuova mappa, ostacoli e musica.
 • Caccia alle ombre: ogni 50 fasi, mangia le ombre per 5 secondi!
 • Conserva lo scudo per 1 minuto e ottieni un colpo extra.

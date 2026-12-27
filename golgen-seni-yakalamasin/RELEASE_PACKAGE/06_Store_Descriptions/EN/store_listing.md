@@ -114,7 +114,7 @@ Players aged 13 and up who enjoy quick, skill-based arcade and reflex games, fro
 
 ## İlk sürüm notları (316/500)
 
-New in 1.3.0
+New in 1.3.1
 • Endless Mode: a new map, obstacles and music every 10 stages.
 • Shadow Hunt: every 50 stages, eat the shadows for 5 seconds!
 • Keep your shield for a minute to earn an extra hit.

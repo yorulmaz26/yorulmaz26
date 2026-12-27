@@ -114,7 +114,7 @@ Joueurs à partir de 13 ans qui aiment les jeux d'arcade et de réflexes rapides
 
 ## İlk sürüm notları (393/500)
 
-Nouveautés de la 1.3.0
+Nouveautés de la 1.3.1
 • Mode infini : nouvelle carte, nouveaux obstacles et nouvelle musique toutes les 10 étapes.
 • Chasse aux ombres : toutes les 50 étapes, mange les ombres pendant 5 secondes !
 • Garde ton bouclier 1 minute pour gagner un coup de réserve.

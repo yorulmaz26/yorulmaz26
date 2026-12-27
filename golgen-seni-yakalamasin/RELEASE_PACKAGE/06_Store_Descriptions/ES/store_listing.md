@@ -114,7 +114,7 @@ Jugadores a partir de 13 años que disfrutan de juegos arcade y de reflejos ráp
 
 ## İlk sürüm notları (351/500)
 
-Novedades de la 1.3.0
+Novedades de la 1.3.1
 • Modo infinito: mapa, obstáculos y música nuevos cada 10 fases.
 • Caza de sombras: cada 50 fases, ¡cómete las sombras durante 5 segundos!
 • Conserva el escudo 1 minuto y gana un golpe extra.

@@ -1,6 +1,6 @@
 # Reklam Beyanı
 
-**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.3.0
+**Uygulama:** Gölgen Seni Yakalamasın / Phantrail (geçici) — `com.magiclumos.phantrail` — v1.3.1
 **Reklam ağı:** Google Mobile Ads SDK (AdMob) + Google User Messaging Platform (UMP, EEA/UK onayı)
 **Play Console — Contains ads:** **Evet**
 
