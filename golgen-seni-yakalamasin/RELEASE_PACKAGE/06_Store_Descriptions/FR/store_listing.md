@@ -6,7 +6,7 @@
 
 **Slogan:** Ne laisse pas ton ombre t'attraper.
 
-## Uzun açıklama (3836/4000)
+## Uzun açıklama (3965/4000)
 
 Chacun de tes mouvements revient te pourchasser.
 
@@ -22,7 +22,7 @@ Comment jouer
 • Enchaîne les combos pour un multiplicateur allant jusqu'à x5
 
 Mode infini
-Tiens le plus longtemps possible pendant que la vitesse ne cesse d'augmenter. Ton meilleur score et un top 10 sont enregistrés directement sur ton appareil.
+Tiens le plus longtemps possible pendant que la vitesse ne cesse d'augmenter. Ton meilleur score et un top 10 sont enregistrés directement sur ton appareil. Nouvelle carte toutes les 10 étapes ; toutes les 50, chasse aux ombres de 5 s !
 
 Mode Carte
 500 niveaux répartis sur 100 cartes. Vingt cartes de base reviennent sous cinq paliers : Classique, Nuit, Tempête, Cauchemar et Légende. Chaque niveau se joue en deux phases : ramasse 20 étoiles avec une ombre à tes trousses, puis 20 autres pendant que deux ombres te traquent. Chaque niveau cache 3 couronnes : termine-le, termine-le sans te faire toucher et atteins l'objectif de combo. Au total, 1 500 couronnes à collectionner.

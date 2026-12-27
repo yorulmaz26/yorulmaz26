@@ -6,7 +6,7 @@
 
 **Slogan:** Don't let your shadow catch you.
 
-## Uzun açıklama (3167/4000)
+## Uzun açıklama (3424/4000)
 
 Every move you make comes back to chase you.
 
@@ -22,7 +22,7 @@ How to play
 • Build combos for a multiplier of up to x5
 
 Endless Mode
-Survive as long as you can while the speed keeps rising. Your best score and a top-10 list are saved right on your device.
+Survive as long as you can while the speed keeps rising. Every 10 stages the map, obstacles and music change. Every 50 stages a 5-second Shadow Hunt begins: now you eat the shadows! Your best score and a top-10 list are saved right on your device.
 
 Map Mode
 500 levels across 100 maps. Twenty base maps return in five tiers: Classic, Night, Storm, Nightmare and Legend. Every level has two stages: collect 20 stars with one shadow on your tail, then grab 20 more while two shadows hunt you down. Each level hides 3 crowns: finish it, finish without getting hit, and reach the combo goal. That's 1,500 crowns to collect.
@@ -37,7 +37,7 @@ Maps that change the rules
 Laser walls with gaps, pulsing mines, sweeping blocks, rotating lasers, blinking laser gates, bouncing balls, meteors with warnings, orbiting twin balls and sliding gap walls.
 
 Power-ups
-• Shield absorbs one hit
+• Shield absorbs one hit; keep it for a minute to earn an extra hit
 • Slow Time slows everything down for a few seconds
 • Magnet pulls in nearby stars and diamonds
 
@@ -58,7 +58,7 @@ Also included
 • Play offline (ads need an internet connection)
 • 6 languages: English, Turkish, German, Italian, French and Spanish
 • Interactive tutorial to learn the shadow mechanic
-• Procedurally generated synthwave music, punchy sound effects and vibration, all adjustable in Settings
+• Procedurally generated synthwave music that builds as shadows multiply, punchy sound effects and vibration, all adjustable in Settings
 • No account, no chat and no location permission needed
 • Clean geometric neon visuals with no violence
 

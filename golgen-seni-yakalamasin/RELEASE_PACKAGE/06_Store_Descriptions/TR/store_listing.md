@@ -6,7 +6,7 @@
 
 **Slogan:** En büyük rakibin: birkaç saniye önceki sen.
 
-## Uzun açıklama (3414/4000)
+## Uzun açıklama (3797/4000)
 
 Her hamlen bir iz bırakır. Gölgen ise o izi birkaç saniye sonra adım adım takip eder.
 
@@ -22,7 +22,7 @@ Nasıl oynanır?
 • Ve ne olursa olsun gölgene yakalanma!
 
 İki oyun modu
-• Sonsuz Mod: Hız durmadan artar. Ne kadar dayanabilirsin? En iyi skorun ve ilk 10 listen cihazında saklanır.
+• Sonsuz Mod: Hız durmadan artar, her 10 aşamada harita ve engeller değişir, her 50 aşamada 5 saniyelik Gölge Avı başlar: bu kez sen gölgeleri ye! Ne kadar dayanabilirsin? En iyi skorun ve ilk 10 listen cihazında saklanır.
 • Harita Modu: 100 haritada 500 bölüm! 20 temel harita, Klasik'ten başlayıp Gece, Fırtına, Kâbus ve Efsane kademelerinde giderek zorlaşan hâlleriyle karşına çıkar.
 
 Her bölüm iki aşamadan oluşur. İlk aşamada tek bir gölgeden kaçarak 20 yıldız toplarsın. İkinci aşamada peşine iki gölge birden takılır ve bölümü bitirmek için 20 yıldız daha toplaman gerekir.
@@ -39,7 +39,7 @@ Haritaların sürprizleri
 Boşluklu lazer duvarlar, nabız gibi atan mayınlar, süpüren bloklar, dönen lazerler, yanıp sönen lazer kapıları, seken toplar, uyarıyla gelen meteorlar, yörüngede dönen ikiz toplar ve boşluğu kayan duvarlar. Her biri refleksini başka bir yoldan sınar.
 
 Güçlendirmeler
-Kalkan, Yavaş Zaman ve Mıknatıs ile zor anlardan sıyrıl.
+Kalkan, Yavaş Zaman ve Mıknatıs ile zor anlardan sıyrıl. Kalkanını 1 dakika koru, fazladan bir çarpma hakkı kazan.
 
 İlerleme ve ödüller
 • Elmaslarla açılan 12 neon karakter. Gölgen de seçtiğin karakterin şeklini alır.
@@ -63,7 +63,7 @@ Ve dahası
 • İnternetsiz oynanabilir (reklamlar için internet bağlantısı gerekir).
 • 6 dil: Türkçe, İngilizce, Almanca, İtalyanca, Fransızca ve İspanyolca.
 • Oyunu adım adım öğreten etkileşimli eğitim.
-• Prosedürel olarak üretilen synthwave müzik ve ses efektleri.
+• Prosedürel olarak üretilen, gölgeler çoğaldıkça coşan synthwave müzik ve ses efektleri.
 • Titreşim desteği; ses, müzik ve titreşim ayarları.
 • Hesap yok, sohbet yok, konum izni yok.
 

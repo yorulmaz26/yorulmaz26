@@ -6,7 +6,7 @@
 
 **Slogan:** Lass dich nicht von deinem Schatten fangen.
 
-## Uzun açıklama (3464/4000)
+## Uzun açıklama (3759/4000)
 
 Dein gefährlichster Gegner kennt jeden deiner Schritte – denn er ist dein eigener Schatten.
 
@@ -15,7 +15,7 @@ Phantrail ist ein Arcade-Reaktionsspiel, das du mit nur einem Finger steuerst. Z
 Weiche Hindernissen aus, sammle Sterne und Diamanten und behalte im Blick, welchen Weg du hinter dir lässt. Knappe Ausweichmanöver bringen Bonuspunkte, und mit sauberen Serien treibst du deinen Combo-Multiplikator bis auf x5.
 
 Zwei Spielmodi
-• Endlos-Modus: Überlebe so lange wie möglich, während das Tempo immer weiter steigt. Dein Rekord und eine Liste deiner zehn höchsten Punktzahlen werden auf deinem Gerät gespeichert.
+• Endlos-Modus: Überlebe so lange wie möglich, während das Tempo immer weiter steigt. Alle 10 Etappen wechseln Karte und Hindernisse, alle 50 Etappen beginnt eine 5-sekündige Schattenjagd: Jetzt frisst du die Schatten! Dein Rekord und eine Liste deiner zehn höchsten Punktzahlen werden auf deinem Gerät gespeichert.
 • Karten-Modus: 500 Levels auf 100 Karten. 20 Grundkarten kehren in fünf Stufen zurück – Klassisch, Nacht, Sturm, Albtraum und Legende.
 
 So läuft ein Level ab

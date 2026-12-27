@@ -6,7 +6,7 @@
 
 **Slogan:** Non farti prendere dalla tua ombra.
 
-## Uzun açıklama (3684/4000)
+## Uzun açıklama (3871/4000)
 
 La tua ombra non dimentica nemmeno una mossa. ✨
 
@@ -16,7 +16,7 @@ Schiva gli ostacoli, raccogli stelle e diamanti e non tornare mai sui tuoi passi
 
 Due modalità di gioco
 
-• Modalità Infinita: resisti il più a lungo possibile mentre la velocità continua a salire. Batti il tuo record e scala la tua classifica personale dei 10 punteggi più alti, salvata sul dispositivo.
+• Modalità Infinita: resisti il più a lungo possibile mentre la velocità continua a salire. Ogni 10 fasi cambiano mappa e ostacoli; ogni 50 fasi parte la Caccia alle ombre: per 5 secondi le mangi tu! Batti il tuo record e scala la tua classifica personale dei 10 punteggi più alti, salvata sul dispositivo.
 • Modalità Mappe: 500 livelli su 100 mappe. Le 20 mappe di base tornano in 5 gradi di sfida: Classica, Notte, Tempesta, Incubo e Leggenda.
 
 Ogni livello è diviso in due fasi. Nella prima ti insegue un'ombra e devi raccogliere 20 stelle; nella seconda le ombre diventano due e servono altre 20 stelle per arrivare al traguardo. In ogni livello puoi conquistare 3 corone: completalo, completalo senza essere colpito e raggiungi l'obiettivo combo. In tutto ci sono 1500 corone da collezionare.

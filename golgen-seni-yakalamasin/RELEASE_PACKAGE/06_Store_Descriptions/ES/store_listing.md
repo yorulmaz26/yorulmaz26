@@ -6,7 +6,7 @@
 
 **Slogan:** No dejes que tu sombra te atrape.
 
-## Uzun açıklama (3612/4000)
+## Uzun açıklama (3834/4000)
 
 Cada movimiento que haces vuelve para perseguirte.
 
@@ -22,7 +22,7 @@ Cómo se juega
 • Encadena combos para un multiplicador de hasta x5
 
 Modo infinito
-Aguanta todo lo que puedas mientras la velocidad no deja de subir. Tu mejor puntuación y un top 10 se guardan directamente en tu dispositivo.
+Aguanta todo lo que puedas mientras la velocidad no deja de subir. Tu mejor puntuación y un top 10 se guardan directamente en tu dispositivo. Cada 10 fases cambian el mapa y los obstáculos; cada 50, empieza la Caza de sombras: ¡5 segundos para comértelas!
 
 Modo Mapa
 500 niveles repartidos en 100 mapas. Veinte mapas base regresan en cinco rangos: Clásica, Noche, Tormenta, Pesadilla y Leyenda. Cada nivel tiene dos fases: recoge 20 estrellas con una sombra pisándote los talones y luego otras 20 mientras dos sombras te dan caza. Cada nivel esconde 3 coronas: complétalo, complétalo sin recibir golpes y alcanza el objetivo de combo. En total, 1500 coronas por conseguir.
@@ -37,7 +37,7 @@ Mapas que cambian las reglas
 Muros láser con huecos, minas pulsantes, bloques que barren la pantalla, láseres giratorios, compuertas láser intermitentes, pelotas que rebotan, meteoritos con aviso previo, pelotas gemelas en órbita y muros con huecos deslizantes.
 
 Potenciadores
-• El Escudo absorbe un golpe
+• El Escudo absorbe un golpe; consérvalo un minuto y ganas un golpe extra
 • Cámara lenta lo ralentiza todo durante unos segundos
 • El Imán atrae las estrellas y los diamantes cercanos
 

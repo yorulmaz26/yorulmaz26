@@ -49,6 +49,8 @@ Hazır APK: GitHub Actions her push'ta APK'yı derler, emülatörde test eder ve
 | Gölge | `Shadow` konumu her adımda kayıttan `t − gecikme` anına enterpolasyonla okunur → gerçek hareket geçmişi. |
 | Duraklatma | Oyun zamanı yalnızca simülasyon adımında ilerler; duraklatınca kayıt da gölge de donar, gecikme bozulmaz. |
 | Yeni gölgeler | Sonsuz modda 3, 20, 40, 62, 88. sn'de farklı gecikmelerle (3,0 / 4,6 / 2,3 / 6,0 / 3,7 sn); en fazla 5 gölge. |
+| Kalkan | 1 darbe emer; 1 dakika kaybedilmezse +1 çarpma hakkı verir (en fazla 5). |
+| Uyarlanabilir müzik | `MusicEngine`: 7 şarkı × 4 katman; gölge sayısı arttıkça katman eklenir ve tempo artar. |
 | Gölge belirmesi | Yeni gölge 1 sn boyunca daralan halka ile uyarır, bu sürede zararsızdır. |
 | Engeller | Boşluklu duvar, nabız atan mayın, salınan blok, dönen lazer; türler zorlukla açılır. |
 | Adil üretim | Duvar boşluğu ≥ 215 birim (karakter çapının ~3,8 katı); ardışık boşluklar arası kayma oyuncu hızına göre sınırlı; dönen lazerin bir yanında her zaman geçiş payı; engeller dikeyde aralıklı. |
@@ -58,7 +60,8 @@ Hazır APK: GitHub Actions her push'ta APK'yı derler, emülatörde test eder ve
 | Kıl payı kaçış | Katı gölge çok yaklaşıp temas etmeden uzaklaşınca sayılır. |
 
 ### Modlar
-- **Sonsuz Mod:** mümkün olduğunca uzun hayatta kal. Her 30 sn'de yeni **aşama**; zorluk tavana ulaştıktan sonra da
+- **Sonsuz Mod:** mümkün olduğunca uzun hayatta kal. Her 6 sn'de yeni **aşama** (`GameWorld.STAGE_SECONDS`). Her 10 aşamada harita, engeller, renkler ve müzik değişir;
+  her 50 aşamada 5 sn süren **gölge avı** başlar (gölgeler yenir, sonra birer birer döner). Zorluk tavana ulaştıktan sonra da
   akış hızlanmaya devam eder (hiç bitmeyen artış). Rekor ve ilk 10 skor cihazda saklanır.
 - **Görev Modu — 500 bölüm, 100 harita:** 20 temel harita 5 kademede yeniden ziyaret edilir:
   **Klasik → II Gece → III Fırtına → IV Kabus → V Efsane**. Her kademede renkler kayar, haritaya yeni bir özellik eklenir
@@ -177,7 +180,8 @@ app/src/main/java/com/magiclumos/phantrail/
     MissionDef/Missions    Görev seviyeleri verisi (ScriptableObject karşılığı)
     SkinDef/Skins          Karakter verisi (ScriptableObject karşılığı)
     DailyMissions, Achievements, Progress (kayıt modeli), KeyValueStore
-    Synth.java             Ses efekti ve müzik sentezi + WAV yazımı
+    Synth.java             Ses efekti sentezi + WAV yazımı
+    MusicEngine.java       Haritaya ve gölge sayısına göre uyarlanan müzik
   platform/                PrefsStore (SharedPreferences), SoundSystem (SoundPool + MediaPlayer), Haptics
   ui/                      Theme, Ui (çizim yardımcıları), Icons (vektör ikonlar), Button, Screen, WorldRenderer, Particles
   screens/                 10 ekran
