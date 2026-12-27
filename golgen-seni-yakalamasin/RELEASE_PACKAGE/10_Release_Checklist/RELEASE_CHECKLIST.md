@@ -10,7 +10,7 @@ Durum anahtarı: ✅ TAMAMLANDI / TEST EDİLDİ · 🔑 ERİŞİM GEREKLİ · �
 | 64 bit / 16 KB sayfa boyutu | ✅ | APK'da native (.so) kütüphane yok; yalnızca Java/Kotlin → kural etkilemez |
 | Paket adı / Application ID | ✅ | `com.magiclumos.phantrail` (kod paketi / namespace da aynı) |
 | Sürüm kodu / adı | ✅ | 6 / 1.2.0 |
-| Yükleme anahtarıyla imzalama (1.2.0) | ✅ | `01_Game_Build/AAB/Phantrail-1.2.0-upload-signed.aab` (CI derlemesi b52, versionCode 5, jarsigner ile yükleme anahtarıyla imzalandı, `jar verified`, SHA-256 47:7A:…:9C:C9). Anahtar depoda değil. Sonraki sürümler: `12_Update_Guide` Bölüm 6 |
+| Yükleme anahtarıyla imzalama (1.2.0) | ✅ | `01_Game_Build/AAB/Phantrail-1.2.0-upload-signed.aab` (CI derlemesi b53, versionCode 6, jarsigner ile yükleme anahtarıyla imzalandı, `jar verified`, SHA-256 47:7A:…:9C:C9). Anahtar depoda değil. Sonraki sürümler: `12_Update_Guide` Bölüm 6 |
 | Uygulama içi satın alma (Google Play Billing 9.2.1) | ✅ | `remove_ads` (kalıcı), `lives_refill` (tüketilebilir); 114 birim testi + emülatörde (Android 14 ve 16) 64/64 uçtan uca test, sahte mağaza ile |
 | Play Console'da ürünleri oluşturma | ✋ | Ödeme profili gerekli; ürün kimlikleri ve 6 dilde metinler `12_Update_Guide` Bölüm 3-4 |
 | Gerçek Google Play ödeme akışı (lisans testçisiyle) | ✋ | Emülatörde test edilemez; test kanalından kurup deneyin |

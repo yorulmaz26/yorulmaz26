@@ -115,3 +115,15 @@ Kod: `app/src/main/java/com/magiclumos/doppelglow/core/GameConfig.java`, `core/L
 | 1.2.0 AAB'nin yükleme anahtarıyla imzalanması | TAMAMLANDI: `01_Game_Build/AAB/Doppelglow-1.2.0-upload-signed.aab` (jarsigner doğrulandı) |
 | Mağaza metinleri (6 dil), gizlilik politikası (TR/EN, yayında), veri güvenliği, içerik derecelendirmesi, reklam beyanı | TAMAMLANDI |
 | Güncelleme kılavuzu (Word) | `12_Update_Guide/Doppelglow_Guncelleme_Kilavuzu.docx` |
+
+## 13. Yeni ad ve paket adı: Phantrail (27 Aralık 2026)
+
+| İş | Durum |
+|---|---|
+| İngilizce ad Doppelglow → **Phantrail**; Türkçe ad aynı | TAMAMLANDI |
+| applicationId ve kod paketi `com.magiclumos.phantrail`, sürüm kodu 6, sürüm 1.2.0 | TAMAMLANDI |
+| Birim testleri 114/114; uçtan uca test Android 14 ve 16'da 64/64 (CI b53) | TEST EDİLDİ |
+| `01_Game_Build/AAB/Phantrail-1.2.0-upload-signed.aab` aynı yükleme anahtarıyla (SHA-1 D6:8C:60:3A…) imzalı | TAMAMLANDI, jarsigner ve bundletool doğruladı |
+| Logolar, 48 telefon ve 16 tablet görüntüsü, kapaklar, sosyal medya görselleri, 12 video | TAMAMLANDI (menü sahneleri yeniden çekildi) |
+| Mağaza metinleri (6 dil), beyanlar, gizlilik politikası (`/phantrail/privacy/`), Word belgeleri | TAMAMLANDI; yayındaki sayfa bu ortamdan açılamadı, MANUEL KONTROL GEREKLİ |
+| "Phantrail" marka tescil araştırması; gerçek Google Play ödemesi; gerçek AdMob kimlikleri | MANUEL KONTROL GEREKLİ |
