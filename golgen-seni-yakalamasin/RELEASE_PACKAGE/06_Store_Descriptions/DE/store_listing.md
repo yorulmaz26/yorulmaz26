@@ -101,13 +101,14 @@ Spielerinnen und Spieler ab 13 Jahren (Empfehlung), die schnelle Arcade- und Rea
 - Zeitvertreib Spiel
 - Hyper Casual
 
-## İlk sürüm notları (412/500)
+## İlk sürüm notları (362/500)
 
-Neu in 1.2.0
-• Optional „Werbung entfernen“: Banner und Vollbildwerbung dauerhaft aus.
-• Keine Leben mehr? Jetzt auch per Kauf sofort auffüllen.
-• Käufe in den Einstellungen wiederherstellen.
-• Kleinere Verbesserungen und Fehlerbehebungen.
+Neu in 1.3.0
+• Endlos-Modus: alle 10 Etappen neue Karte, Hindernisse und Musik.
+• Schattenjagd: Alle 50 Etappen frisst du 5 Sekunden lang die Schatten!
+• Behalte deinen Schild 1 Minute und erhalte einen Extratreffer.
+• 7 neue Musikstücke, die mit jedem Schatten intensiver werden, und neue Soundeffekte.
+• Optional: werbefreie Version und Leben sofort auffüllen.
 
 (1.1.0 ilk sürüm notları / first release notes:)
 Willkommen bei Phantrail! Die erste Version enthält:

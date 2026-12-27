@@ -117,13 +117,14 @@ Kısa ve yoğun oyun seansları seven, refleks ve dikkat isteyen arcade oyunlard
 - beceri oyunları
 - hyper casual oyun
 
-## İlk sürüm notları (326/500)
+## İlk sürüm notları (300/500)
 
-Yeni sürüm 1.2.0
-• İsteğe bağlı "Reklamları kaldır": banner ve tam ekran reklamlar kalıcı olarak kapanır.
-• Canların bittiğinde artık beklemeden, satın alarak da doldurabilirsin.
-• Ayarlar'dan satın alımlarını geri yükleyebilirsin.
-• Küçük iyileştirmeler ve düzeltmeler.
+Yeni sürüm 1.3.0
+• Sonsuz Mod'da her 10 aşamada yeni harita, engeller ve müzik.
+• Gölge Avı: her 50 aşamada 5 saniye boyunca gölgeleri ye!
+• Kalkanını 1 dakika koru, +1 çarpma hakkı kazan.
+• Gölgeler çoğaldıkça coşan 7 yeni müzik ve yeni ses efektleri.
+• İsteğe bağlı reklamsız sürüm ve can doldurma.
 
 (1.1.0 ilk sürüm notları / first release notes:)
 İlk sürüm! Gölgen Seni Yakalamasın'a hoş geldin.

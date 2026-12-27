@@ -112,13 +112,14 @@ Joueurs à partir de 13 ans qui aiment les jeux d'arcade et de réflexes rapides
 - jeu boucle temporelle
 - hyper casual arcade
 
-## İlk sürüm notları (462/500)
+## İlk sürüm notları (393/500)
 
-Nouveautés de la 1.2.0
-• « Supprimer les pubs » en option : bannières et pubs plein écran désactivées pour de bon.
-• Plus de vies ? Recharge-les instantanément grâce à un achat.
-• Restaure tes achats depuis les Paramètres.
-• Petites améliorations et corrections.
+Nouveautés de la 1.3.0
+• Mode infini : nouvelle carte, nouveaux obstacles et nouvelle musique toutes les 10 étapes.
+• Chasse aux ombres : toutes les 50 étapes, mange les ombres pendant 5 secondes !
+• Garde ton bouclier 1 minute pour gagner un coup de réserve.
+• 7 nouveaux morceaux qui montent avec les ombres et de nouveaux effets sonores.
+• En option : version sans pub et recharge des vies.
 
 (1.1.0 ilk sürüm notları / first release notes:)
 Bienvenue dans Phantrail, notre toute première version ! Fais glisser ton doigt pour te déplacer, ramasse des étoiles et ne laisse pas ton ombre te rattraper. Au menu : Mode infini avec top 10 local, Mode Carte avec 500 niveaux sur 100 cartes, phases à deux ombres, 1 500 couronnes, 12 personnages néon, missions quotidiennes, récompenses de connexion, 21 succès et 6 langues. Aucun achat intégré, et le jeu fonctionne hors ligne. Dis-nous ce que tu en penses !

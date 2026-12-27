@@ -112,13 +112,14 @@ Players aged 13 and up who enjoy quick, skill-based arcade and reflex games, fro
 - time loop game
 - hyper casual arcade
 
-## İlk sürüm notları (390/500)
+## İlk sürüm notları (316/500)
 
-New in 1.2.0
-• Optional "Remove ads": turns off banner and full-screen ads for good.
-• Out of lives? You can now refill them instantly with a purchase.
-• Restore your purchases from Settings.
-• Minor improvements and fixes.
+New in 1.3.0
+• Endless Mode: a new map, obstacles and music every 10 stages.
+• Shadow Hunt: every 50 stages, eat the shadows for 5 seconds!
+• Keep your shield for a minute to earn an extra hit.
+• 7 new tracks that build as shadows multiply, plus new sound effects.
+• Optional ad-free version and instant life refill.
 
 (1.1.0 ilk sürüm notları / first release notes:)
 Welcome to Phantrail, our very first release! Drag to move, collect stars, and keep your shadow from catching you. Includes Endless Mode with a local top 10, Map Mode with 500 levels on 100 maps, two-shadow stages, 1,500 crowns, 12 neon characters, daily missions, login rewards, 21 achievements and 6 languages. No in-app purchases, and it plays offline. We'd love to hear what you think!

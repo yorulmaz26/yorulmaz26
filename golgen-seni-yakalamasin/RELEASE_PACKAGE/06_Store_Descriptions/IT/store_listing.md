@@ -108,13 +108,14 @@ Giocatori dai 13 anni in su che amano i giochi arcade e casual basati sui rifles
 - giochi veloci
 - gioco reflex
 
-## İlk sürüm notları (411/500)
+## İlk sürüm notları (339/500)
 
-Novità della 1.2.0
-• "Rimuovi pubblicità" facoltativo: banner e annunci a schermo intero disattivati per sempre.
-• Vite finite? Ora puoi ricaricarle subito con un acquisto.
-• Ripristina gli acquisti dalle Impostazioni.
-• Piccoli miglioramenti e correzioni.
+Novità della 1.3.0
+• Modalità Infinita: ogni 10 fasi nuova mappa, ostacoli e musica.
+• Caccia alle ombre: ogni 50 fasi, mangia le ombre per 5 secondi!
+• Conserva lo scudo per 1 minuto e ottieni un colpo extra.
+• 7 nuovi brani che crescono con le ombre e nuovi effetti sonori.
+• Facoltativi: versione senza pubblicità e ricarica delle vite.
 
 (1.1.0 ilk sürüm notları / first release notes:)
 Benvenuto nella prima versione di Phantrail!

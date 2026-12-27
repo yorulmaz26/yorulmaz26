@@ -112,13 +112,14 @@ Jugadores a partir de 13 años que disfrutan de juegos arcade y de reflejos ráp
 - juego bucle temporal
 - hiper casual arcade
 
-## İlk sürüm notları (445/500)
+## İlk sürüm notları (351/500)
 
-Novedades de la 1.2.0
-• «Quitar anuncios» opcional: desactiva para siempre los banners y los anuncios a pantalla completa.
-• ¿Sin vidas? Ahora puedes recargarlas al instante con una compra.
-• Restaura tus compras desde Configuración.
-• Pequeñas mejoras y correcciones.
+Novedades de la 1.3.0
+• Modo infinito: mapa, obstáculos y música nuevos cada 10 fases.
+• Caza de sombras: cada 50 fases, ¡cómete las sombras durante 5 segundos!
+• Conserva el escudo 1 minuto y gana un golpe extra.
+• 7 temas nuevos que suben de intensidad con las sombras y nuevos efectos de sonido.
+• Opcional: versión sin anuncios y recarga de vidas.
 
 (1.1.0 ilk sürüm notları / first release notes:)
 ¡Te damos la bienvenida a Phantrail, nuestro primer lanzamiento! Arrastra para moverte, recoge estrellas y no dejes que tu sombra te atrape. Incluye Modo infinito con top 10 local, Modo Mapa con 500 niveles en 100 mapas, fases con dos sombras, 1500 coronas, 12 personajes de neón, misiones diarias, recompensas por iniciar sesión, 21 logros y 6 idiomas. Sin compras dentro de la app y se juega sin conexión. ¡Nos encantaría saber qué te parece!
