@@ -1,6 +1,6 @@
 # Yayın paketi otomatik kontrolü
 
-Toplam 146 kontrol: 146 geçti, 0 kaldı.
+Toplam 152 kontrol: 152 geçti, 0 kaldı.
 
 | Sonuç | Kontrol | Ayrıntı |
 |---|---|---|
@@ -106,16 +106,22 @@ Toplam 146 kontrol: 146 geçti, 0 kaldı.
 | GEÇTİ | 03_Logos/Bilingual/logo_bilingual_en_primary_light_bg.png | (4000, 2000) RGB |
 | GEÇTİ | 03_Logos/Turkish/logo_tr_dark_bg.png | (4000, 2000) RGB |
 | GEÇTİ | 03_Logos/Turkish/logo_tr_light_bg.png | (4000, 2000) RGB |
-| GEÇTİ | 05_Trailers/Turkish/trailer_tr_vertical.mp4 | h264 1080x1920 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/English/trailer_en_vertical.mp4 | h264 1080x1920 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/Horizontal/trailer_tr_horizontal.mp4 | h264 1920x1080 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/Horizontal/trailer_en_horizontal.mp4 | h264 1920x1080 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/Social_Media/trailer_en_social_play_now.mp4 | h264 1080x1920 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/Social_Media/trailer_en_social_start_your_adventure.mp4 | h264 1080x1920 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/Social_Media/trailer_tr_social_hemen_oyna.mp4 | h264 1080x1920 60/1 aac 30.00s |
-| GEÇTİ | 05_Trailers/Social_Media/trailer_tr_social_maceraya_basla.mp4 | h264 1080x1920 60/1 aac 30.00s |
-| GEÇTİ | altyazı tr |  |
-| GEÇTİ | altyazı en |  |
+| GEÇTİ | 05_Trailers/Turkish/phantrail_tr_30s_vertical.mp4 | h264 1080x1920 60/1 aac 30.00s |
+| GEÇTİ | 05_Trailers/Turkish/phantrail_tr_30s_horizontal.mp4 | h264 1920x1080 60/1 aac 30.00s |
+| GEÇTİ | 05_Trailers/Turkish/phantrail_tr_30s_square.mp4 | h264 1080x1080 60/1 aac 30.00s |
+| GEÇTİ | altyazı tr 30 |  |
+| GEÇTİ | 05_Trailers/Turkish/phantrail_tr_60s_vertical.mp4 | h264 1080x1920 60/1 aac 60.00s |
+| GEÇTİ | 05_Trailers/Turkish/phantrail_tr_60s_horizontal.mp4 | h264 1920x1080 60/1 aac 60.00s |
+| GEÇTİ | 05_Trailers/Turkish/phantrail_tr_60s_square.mp4 | h264 1080x1080 60/1 aac 60.00s |
+| GEÇTİ | altyazı tr 60 |  |
+| GEÇTİ | 05_Trailers/English/phantrail_en_30s_vertical.mp4 | h264 1080x1920 60/1 aac 30.00s |
+| GEÇTİ | 05_Trailers/English/phantrail_en_30s_horizontal.mp4 | h264 1920x1080 60/1 aac 30.00s |
+| GEÇTİ | 05_Trailers/English/phantrail_en_30s_square.mp4 | h264 1080x1080 60/1 aac 30.00s |
+| GEÇTİ | altyazı en 30 |  |
+| GEÇTİ | 05_Trailers/English/phantrail_en_60s_vertical.mp4 | h264 1080x1920 60/1 aac 60.00s |
+| GEÇTİ | 05_Trailers/English/phantrail_en_60s_horizontal.mp4 | h264 1920x1080 60/1 aac 60.00s |
+| GEÇTİ | 05_Trailers/English/phantrail_en_60s_square.mp4 | h264 1080x1080 60/1 aac 60.00s |
+| GEÇTİ | altyazı en 60 |  |
 | GEÇTİ | TR title <= 30 | 23 |
 | GEÇTİ | TR shortDescription <= 80 | 75 |
 | GEÇTİ | TR longDescription <= 4000 | 3797 |
@@ -135,8 +141,8 @@ Toplam 146 kontrol: 146 geçti, 0 kaldı.
 | GEÇTİ | ES shortDescription <= 80 | 78 |
 | GEÇTİ | ES longDescription <= 4000 | 3834 |
 | GEÇTİ | eksik/fazla çeviri anahtarı | 352 anahtar x 6 dil, fark=0 |
-| GEÇTİ | dosya 01_Game_Build/APK/Phantrail-1.3.0-test.apk |  |
-| GEÇTİ | dosya 01_Game_Build/AAB/Phantrail-1.3.0-upload-signed.aab |  |
+| GEÇTİ | dosya 01_Game_Build/APK/Phantrail-1.3.1-test.apk |  |
+| GEÇTİ | dosya 01_Game_Build/AAB/Phantrail-1.3.1-upload-signed.aab |  |
 | GEÇTİ | dosya 02_Game_Name_Research/Final_Name.md |  |
 | GEÇTİ | dosya 09_Privacy_And_Legal/privacy_policy_tr.md |  |
 | GEÇTİ | dosya 09_Privacy_And_Legal/privacy_policy_en.md |  |
